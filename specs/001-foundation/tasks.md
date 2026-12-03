@@ -67,8 +67,9 @@ Kết quả của mỗi spike ghi vào mục 9 của `plan.md`. Nếu phải dù
 
 ## C. Database
 
-- [ ] **T008: Bảng tra cứu và quyền**
+- [x] **T008: Bảng tra cứu và quyền**
   - Migration: `positions`, `responsibilities`, `permissions`, `position_permissions`, `responsibility_permissions` kèm dữ liệu khởi tạo (plan 3.2). Bật RLS, chỉ cho đọc.
+  - Hàm trigger dùng chung `public.set_updated_at()` được tạo ở đây (các bảng này đã cần); T009 dùng lại. Quyền bảng (GRANT) khớp với policy: `anon` không có quyền gì, `authenticated` chỉ `SELECT`.
   - **Hoàn thành khi**: pgTAP xác nhận đủ 4 chức vụ, 5 nhiệm vụ, 4 quyền và cách gán quyền đúng bảng trong plan.
 
 - [ ] **T009: Hồ sơ người dùng, chức danh, nhiệm vụ**

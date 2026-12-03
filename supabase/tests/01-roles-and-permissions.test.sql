@@ -1,0 +1,142 @@
+-- 001-foundation T008: lookup tables for positions, responsibilities and permissions.
+begin;
+select plan(25);
+
+-- Structure
+select has_table('public', 'positions', 'positions table exists');
+select has_table('public', 'responsibilities', 'responsibilities table exists');
+select has_table('public', 'permissions', 'permissions table exists');
+select has_table('public', 'position_permissions', 'position_permissions table exists');
+select has_table('public', 'responsibility_permissions', 'responsibility_permissions table exists');
+
+select ok(
+    (select bool_and(relrowsecurity) from pg_class
+     where oid in ('public.positions'::regclass, 'public.responsibilities'::regclass,
+                   'public.permissions'::regclass, 'public.position_permissions'::regclass,
+                   'public.responsibility_permissions'::regclass)),
+    'RLS is enabled on all five tables'
+);
+
+-- Initial data matches plan 3.2
+select set_eq(
+    'select code from public.positions',
+    array['pastoral_team', 'deacon', 'leader', 'staff'],
+    '4 positions'
+);
+select set_eq(
+    'select code from public.responsibilities',
+    array['treasurer', 'secretary', 'media', 'offering_counter', 'system_admin'],
+    '5 responsibilities'
+);
+select set_eq(
+    'select code from public.permissions',
+    array['admin.access', 'users.manage', 'titles.manage', 'audit.view'],
+    '4 permissions'
+);
+select is(
+    (select count(*)::int from public.positions where name_en = '' or name_vi = ''),
+    0,
+    'every position has English and Vietnamese names'
+);
+
+select set_eq(
+    'select position_code || '':'' || permission_code from public.position_permissions',
+    array[
+        'pastoral_team:admin.access', 'pastoral_team:users.manage', 'pastoral_team:audit.view',
+        'deacon:admin.access', 'deacon:audit.view',
+        'leader:admin.access'
+    ],
+    'position permissions match the plan'
+);
+select is_empty(
+    $$select 1 from public.position_permissions where position_code = 'staff'$$,
+    'staff has no default permissions'
+);
+select set_eq(
+    'select responsibility_code || '':'' || permission_code from public.responsibility_permissions',
+    array[
+        'treasurer:admin.access', 'secretary:admin.access', 'media:admin.access',
+        'offering_counter:admin.access',
+        'system_admin:admin.access', 'system_admin:users.manage',
+        'system_admin:titles.manage', 'system_admin:audit.view'
+    ],
+    'responsibility permissions match the plan'
+);
+
+-- Constraints
+select throws_ok(
+    $$insert into public.permissions (code, description) values ('NoDot', 'x')$$,
+    '23514',
+    null,
+    'permission codes must look like module.action'
+);
+select throws_ok(
+    $$insert into public.position_permissions (position_code, permission_code) values ('pastor', 'admin.access')$$,
+    '23503',
+    null,
+    'cannot assign a permission to an unknown position'
+);
+
+-- updated_at trigger
+update public.positions set updated_at = '2000-01-01' where code = 'staff';
+select ok(
+    (select updated_at > '2000-01-01' from public.positions where code = 'staff'),
+    'updated_at is set automatically on update'
+);
+
+-- anon: no access at all
+set local role anon;
+select throws_ok(
+    'select * from public.positions',
+    '42501',
+    null,
+    'anon cannot read positions'
+);
+select throws_ok(
+    'select * from public.position_permissions',
+    '42501',
+    null,
+    'anon cannot read position permissions'
+);
+reset role;
+
+-- authenticated: read-only
+set local role authenticated;
+set local request.jwt.claims = '{"sub": "00000000-0000-0000-0000-000000000001", "role": "authenticated"}';
+
+select is((select count(*)::int from public.positions), 4, 'signed-in user reads positions');
+select is((select count(*)::int from public.responsibility_permissions), 8, 'signed-in user reads responsibility permissions');
+select throws_ok(
+    $$insert into public.positions (code, name_en, name_vi, sort_order) values ('boss', 'Boss', 'Sếp', 99)$$,
+    '42501',
+    null,
+    'signed-in user cannot add a position'
+);
+select throws_ok(
+    $$update public.positions set name_en = 'X' where code = 'staff'$$,
+    '42501',
+    null,
+    'signed-in user cannot rename a position'
+);
+select throws_ok(
+    $$insert into public.position_permissions (position_code, permission_code) values ('staff', 'users.manage')$$,
+    '42501',
+    null,
+    'signed-in user cannot grant a permission to a position'
+);
+select throws_ok(
+    $$insert into public.responsibility_permissions (responsibility_code, permission_code) values ('media', 'users.manage')$$,
+    '42501',
+    null,
+    'signed-in user cannot grant a permission to a responsibility'
+);
+select throws_ok(
+    $$delete from public.permissions where code = 'audit.view'$$,
+    '42501',
+    null,
+    'signed-in user cannot delete a permission'
+);
+reset role;
+
+select * from finish();
+rollback;
