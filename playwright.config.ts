@@ -1,11 +1,24 @@
 import { defineConfig, devices } from "@playwright/test";
+import { readSupabaseLocal } from "./scripts/supabase-local.mts";
+
+// Supabase local values for the tests and the dev server (never staging/production).
+const local = readSupabaseLocal();
+if (local) {
+  process.env.SUPABASE_URL ??= local.apiUrl;
+  process.env.SUPABASE_PUBLISHABLE_KEY ??= local.publishableKey;
+  process.env.SUPABASE_SECRET_KEY ??= local.secretKey;
+  process.env.MAILPIT_URL ??= local.mailpitUrl;
+} else {
+  console.warn(
+    "Supabase local is not running (pnpm db:start); tests that need it are skipped.",
+  );
+}
 
 const port = Number(process.env.E2E_PORT ?? 3000);
 const baseURL = `http://localhost:${port}`;
 
 export default defineConfig({
   testDir: "tests/e2e",
-  globalSetup: "./tests/e2e/global-setup.ts",
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
@@ -25,5 +38,10 @@ export default defineConfig({
     url: baseURL,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
+    env: {
+      NEXT_PUBLIC_SUPABASE_URL: process.env.SUPABASE_URL ?? "",
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:
+        process.env.SUPABASE_PUBLISHABLE_KEY ?? "",
+    },
   },
 });

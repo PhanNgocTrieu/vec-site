@@ -286,6 +286,24 @@ Làm thành task "spike" ở đầu `tasks.md`, trước khi xây phần phụ t
 2. **Mẫu email song ngữ** bằng điều kiện Go template trên `.Data.locale`. Nếu không được: dùng Auth Hook "Send Email" gửi qua Resend với mẫu tự viết.
 3. **`proxy.ts` kết hợp next-intl và Supabase SSR** trong cùng một file, cho hai khu vực có cách chọn ngôn ngữ khác nhau.
 
+### Kết quả spike
+
+**Spike 3 (T005, 2026-12-04): đạt, giữ phương án chính.** Một `src/proxy.ts` xử lý cả hai khu vực:
+
+- Đường dẫn ngoài `/admin`: chỉ chạy middleware của next-intl (`localePrefix: 'as-needed'`, `localeDetection: false`). **Không gọi Supabase** ở trang công khai, nên trang không đặt cookie `sb-*` và vẫn được dựng tĩnh (`/en`, `/vi` là trang tĩnh khi build).
+- `/admin/*`: làm mới phiên bằng `@supabase/ssr` (`getClaims()`), chuyển về `/admin/login` khi chưa đăng nhập; `/admin/login` và `/admin/auth/*` mở cho người chưa đăng nhập. Đây chỉ là kiểm tra lạc quan; page và server action vẫn tự kiểm tra quyền (mục 4.3).
+- Locale lạ (`/fr`) được hiểu là đường dẫn tiếng Anh `/fr`, rơi vào trang bắt mọi đường dẫn `[locale]/[...rest]` gọi `notFound()` → 404 có bản dịch.
+
+Phát hiện thêm, đã áp dụng:
+
+| # | Phát hiện | Quyết định |
+|---|---|---|
+| S3.1 | Next.js 16 bật sẵn `cacheComponents`. Layout admin đọc cookie (ngôn ngữ, phiên) ngoài `<Suspense>` thì build lỗi "runtime data during prerendering" | Giữ `cacheComponents` (có lợi cho trang công khai). Layout admin khai báo `export const instant = false`: mọi trang admin render theo request. Trang `[...rest]` cũng `instant = false` |
+| S3.2 | Có hai root layout nên không có `app/layout.tsx` chung | `globals.css` import ở cả hai root layout. Trang 404 cho URL không khớp route nào dùng mặc định của Next; nếu cần đẹp hơn thì làm `global-not-found` ở T026 |
+| S3.3 | `request.ts` dùng chung: có locale trên URL thì dùng, không thì đọc cookie `NEXT_LOCALE` | T016 thêm bước đọc `profiles.locale` trước cookie |
+| S3.4 | Test e2e cần phiên đăng nhập thật | Helper `tests/e2e/helpers/supabase-session.ts` tạo user trên Supabase local bằng secret key local và đăng nhập bằng mật khẩu **chỉ trong test**, rồi đặt cookie đúng định dạng của `@supabase/ssr`. Ứng dụng vẫn chỉ đăng nhập bằng mã email và Google |
+| S3.5 | Biến môi trường cho local | `pnpm env:local` ghi `.env.local` từ `supabase status`; Playwright tự đọc `supabase status` và truyền URL, publishable key cho dev server |
+
 ## 10. Phạm vi so với spec
 
 | User story | Đáp ứng bởi |

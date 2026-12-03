@@ -1,0 +1,13 @@
+{
+  "Public": {
+    "churchName": "Vision English Church",
+    "vision": "Trở nên gia đình môn đồ, môn đồ hóa người khác, tích cực sai phái giáo sĩ.",
+    "switchLanguage": "English",
+    "notFoundTitle": "Không tìm thấy trang",
+    "notFoundBody": "Trang bạn tìm không tồn tại."
+  },
+  "Admin": {
+    "loginTitle": "Đăng nhập",
+    "dashboardTitle": "Tổng quan"
+  }
+}

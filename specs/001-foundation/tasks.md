@@ -49,7 +49,7 @@
 
 Kết quả của mỗi spike ghi vào mục 9 của `plan.md`. Nếu phải dùng phương án dự phòng thì cập nhật plan trước khi làm tiếp.
 
-- [ ] **T005: Spike `proxy.ts` (next-intl và Supabase SSR)**
+- [x] **T005: Spike `proxy.ts` (next-intl và Supabase SSR)**
   - Một `proxy.ts` xử lý: i18n cho trang công khai (`/` tiếng Anh, `/vi` tiếng Việt), làm mới phiên Supabase, chuyển `/admin/*` về `/admin/login` khi chưa đăng nhập.
   - **Hoàn thành khi**: `/` và `/vi` hiển thị đúng ngôn ngữ; `/fr` trả 404; `/admin` chuyển về login; test e2e cho các trường hợp này.
 
