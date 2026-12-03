@@ -59,7 +59,7 @@ Kết quả của mỗi spike ghi vào mục 9 của `plan.md`. Nếu phải dù
   - Mẫu email phải có **mã 6 số** (`{{ .Token }}`): mẫu mặc định của Supabase chỉ có đường dẫn. Thêm vào `tests/e2e/mailpit.spec.ts` bước đọc mã bằng `extractOtp()`.
   - **Hoàn thành khi**: mỗi người nhận đúng ngôn ngữ. Nếu không được: ghi quyết định chuyển sang Auth Hook "Send Email" vào plan.
 
-- [ ] **T007: Spike đăng nhập Google khi đã tắt đăng ký**
+- [x] **T007: Spike đăng nhập Google khi đã tắt đăng ký**
   - Cấu hình Google provider ở local (client secret đọc từ `.env.local`).
   - Thử 3 trường hợp: email đã mời đăng nhập Google; người đó đăng nhập bằng mã email (phải là **cùng** tài khoản); email Google chưa mời (phải bị chặn).
   - **Hoàn thành khi**: cả 3 đúng như mong đợi, hoặc đã ghi quyết định dùng Auth Hook "Before User Created" vào plan.

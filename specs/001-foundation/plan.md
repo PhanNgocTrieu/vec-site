@@ -293,7 +293,23 @@ Làm thành task "spike" ở đầu `tasks.md`, trước khi xây phần phụ t
 - Mẫu email dùng inline style (màu, cỡ chữ) vì email không đọc được design token; đây là ngoại lệ của quy tắc "không viết mã màu trong component".
 - **Staging và production**: `config.jsonc` chỉ áp dụng cho local. Vì không dùng Supabase access token (mục 7), ở T029 và T031 cần **dán tay** tiêu đề và nội dung hai mẫu vào Supabase dashboard (Authentication → Email Templates). File trong `supabase/templates/` là bản gốc; sửa ở đây trước rồi dán lại.
 
-**Spike 3 (T005, 2026-12-04): đạt, giữ phương án chính.** Một `src/proxy.ts` xử lý cả hai khu vực:
+**Spike 1 (T007, 2026-12-04): đạt, giữ phương án chính** (tắt đăng ký; không cần Auth Hook "Before User Created"). Thử tay trên Supabase local với một tài khoản Google thật:
+
+1. Email đã được mời (người dùng tạo sẵn, chỉ có identity `email`) đăng nhập Google: vào được; Supabase **tự liên kết** identity `google` vào **cùng** người dùng (cùng `id`, `providers = [email, google]`).
+2. Cùng người đó đăng nhập bằng mã email: ra đúng `id` đó.
+3. Xóa người dùng rồi đăng nhập Google: bị từ chối với `error=access_denied&error_code=signup_disabled`; không có người dùng hay identity nào được tạo.
+
+Ghi chú cho các task sau:
+
+| # | Ghi chú | Áp dụng ở |
+|---|---|---|
+| S1.1 | Lỗi trả về `redirect_to` dưới dạng query (`?error=...&error_code=signup_disabled`) và lặp lại sau `#`. Callback phải đọc `error_code` và chuyển về `/admin/login?error=not_invited` với thông báo chung | T018 |
+| S1.2 | Ngôn ngữ email đọc từ `user_metadata.locale`. Đăng nhập Google **không** ghi đè giá trị này trong lần thử (tài khoản thử không gửi `locale`), nhưng chưa loại trừ được với tài khoản Google có gửi `locale`. Phòng ngừa: callback đồng bộ `user_metadata.locale` từ `profiles.locale` sau mỗi lần đăng nhập; trang cá nhân cập nhật cả hai khi đổi ngôn ngữ | T018, T020 |
+| S1.3 | Spike dùng luồng implicit (token sau `#`) cho nhanh; ứng dụng dùng luồng PKCE mặc định của `@supabase/ssr` (`exchangeCodeForSession` ở callback) | T018 |
+| S1.4 | `skip_nonce_check: true` chỉ ở local (theo hướng dẫn của Supabase CLI). Client ID và secret ở `supabase/.env` (git bỏ qua; mẫu `supabase/.env.example`); staging và production nhập trong dashboard | T029, T031 |
+| S1.5 | Google Cloud: OAuth consent screen phải ở trạng thái "In production" (hoặc thêm test user) thì tài khoản khác mới đăng nhập được | T031 |
+
+: đạt, giữ phương án chính.** Một `src/proxy.ts` xử lý cả hai khu vực:
 
 - Đường dẫn ngoài `/admin`: chỉ chạy middleware của next-intl (`localePrefix: 'as-needed'`, `localeDetection: false`). **Không gọi Supabase** ở trang công khai, nên trang không đặt cookie `sb-*` và vẫn được dựng tĩnh (`/en`, `/vi` là trang tĩnh khi build).
 - `/admin/*`: làm mới phiên bằng `@supabase/ssr` (`getClaims()`), chuyển về `/admin/login` khi chưa đăng nhập; `/admin/login` và `/admin/auth/*` mở cho người chưa đăng nhập. Đây chỉ là kiểm tra lạc quan; page và server action vẫn tự kiểm tra quyền (mục 4.3).
