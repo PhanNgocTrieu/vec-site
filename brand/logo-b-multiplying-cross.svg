@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Vision English Church">
+  <!-- Disciples making disciples: a cross of circles multiplying outward -->
+  <circle cx="60" cy="52" r="14" fill="#E0A326"/>
+  <g fill="#1B2A4E">
+    <circle cx="60" cy="26" r="9"/><circle cx="60" cy="8" r="6"/>
+    <circle cx="34" cy="52" r="9"/><circle cx="15" cy="52" r="6"/>
+    <circle cx="86" cy="52" r="9"/><circle cx="105" cy="52" r="6"/>
+    <circle cx="60" cy="78" r="9"/><circle cx="60" cy="97" r="6"/><circle cx="60" cy="113" r="4.5"/>
+  </g>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Vision English Church">
+  <!-- V: the path going out (vision, sending) -->
+  <polygon points="10,30 33,30 60,94 87,30 110,30 69,112 51,112" fill="#1B2A4E"/>
+  <!-- Cross held at the heart of the V -->
+  <rect x="55.5" y="6" width="9" height="62" rx="1.5" fill="#E0A326"/>
+  <rect x="41" y="22" width="38" height="9" rx="1.5" fill="#E0A326"/>
+</svg>

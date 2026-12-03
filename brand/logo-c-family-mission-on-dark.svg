@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 126" role="img" aria-label="Vision English Church">
+  <!-- Cross above a roof (family) sheltering the world (mission) -->
+  <g stroke="#E0A326" stroke-width="7" stroke-linecap="round">
+    <line x1="60" y1="5" x2="60" y2="27"/><line x1="51" y1="13" x2="69" y2="13"/>
+  </g>
+  <polyline points="12,72 60,36 108,72" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="5">
+    <circle cx="60" cy="94" r="27"/>
+    <ellipse cx="60" cy="94" rx="11" ry="27"/>
+    <line x1="33" y1="94" x2="87" y2="94"/>
+  </g>
+</svg>

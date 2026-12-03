@@ -1,0 +1,299 @@
+# 001: Nền tảng: Plan kỹ thuật
+
+> Trạng thái: **Đã duyệt** (2026-12-03)
+> Spec: [spec.md](spec.md) (đã duyệt)
+
+Tài liệu này mô tả **cách làm**. Tên bảng, hàm, file viết bằng tiếng Anh theo quy ước trong `CLAUDE.md`.
+
+## 1. Quyết định kỹ thuật chính
+
+| # | Quyết định | Lý do | Phương án đã loại |
+|---|---|---|---|
+| D1 | Quyền tính từ **bảng trong DB** (`position_permissions`, `responsibility_permissions`); RLS và server cùng gọi một hàm `has_permission()` | Một nguồn sự thật duy nhất; đổi quyền có hiệu lực ngay lần tải trang tiếp theo (US2) | Đưa quyền vào JWT claims: quyền cũ tồn tại tới khi token hết hạn |
+| D2 | Chức vụ, nhiệm vụ là **bảng tra cứu** (`positions`, `responsibilities`), không dùng Postgres enum | Thêm hoặc đổi tên không cần migration phức tạp; có sẵn tên Anh/Việt | Postgres enum: khó sửa |
+| D3 | Danh sách quyền (permission) là **chuỗi dạng `module.action`** khai báo trong migration, mỗi feature thêm quyền của mình | Feature sau mở rộng mà không sửa nền tảng | Kiểm tra theo tên vai trò rải rác trong code |
+| D4 | **Tắt đăng ký công khai** trên Supabase; tạo người dùng chỉ qua lời mời (Admin API, server) | Google hoặc email chưa mời không tạo được tài khoản (US1) | Cho đăng ký rồi chặn bằng app: dễ sót |
+| D5 | Trạng thái `profiles.status` (`invited`, `active`, `disabled`) được `has_permission()` kiểm tra | Vô hiệu hóa có hiệu lực **ngay**, kể cả khi token cũ còn hạn | Chỉ ban tài khoản trong Supabase Auth: token cũ còn dùng được tới khi hết hạn |
+| D6 | Nhật ký bằng **trigger Postgres dùng chung** (`audit.log_change()`) | Feature sau chỉ cần gắn trigger vào bảng mới (US4); không thể "quên" ghi log ở tầng app | Ghi log trong server action: dễ sót |
+| D7 | Thao tác cần quyền đặc biệt của Auth (mời, ban) dùng service-role key **chỉ ở server**; mọi ghi dữ liệu còn lại dùng **phiên của người dùng** | RLS luôn được áp dụng và nhật ký ghi đúng người thực hiện (`auth.uid()`) | Dùng service-role cho mọi thứ: bỏ qua RLS |
+| D8 | Hai root layout tách biệt: `(public)/[locale]` và `(admin)/admin` | Trang công khai dùng ngôn ngữ trên URL, admin dùng ngôn ngữ theo tài khoản; mỗi bên có `<html lang>` riêng | Một cây route chung: phức tạp khi trộn hai cách chọn ngôn ngữ |
+| D9 | i18n bằng **next-intl** cho cả hai khu vực, chung file messages | Một công cụ, một cách viết; tiếng Anh là bản gốc và bản dự phòng | Hai thư viện khác nhau |
+| D10 | Email dùng **SMTP riêng** (Resend) qua Supabase; mẫu email song ngữ theo `user_metadata.locale` | Email mặc định của Supabase giới hạn rất thấp, không dùng được cho thật | |
+| D11 | Môi trường: **local** (Supabase CLI), **staging** (Supabase project riêng, dùng cho mọi Vercel preview, chỉ dữ liệu giả), **production** | Rẻ, đơn giản; không cần Supabase Branching (trả phí) | Mỗi PR một database: tốn chi phí |
+| D12 | pnpm, Node LTS, phiên bản ổn định mới nhất của Next.js, Supabase CLI, next-intl tại thời điểm dựng dự án | | |
+
+## 2. Cấu trúc thư mục
+
+```
+.
+├── CLAUDE.md
+├── README.md                        # cách chạy local, deploy, biến môi trường
+├── brand/                           # logo gốc (SVG)
+├── fake-data/                       # TOÀN BỘ dữ liệu giả, không nơi nào khác
+│   ├── README.md                    # mô tả từng file
+│   ├── seed/
+│   │   ├── 01-users.sql             # tài khoản thử cho mỗi chức vụ và nhiệm vụ
+│   │   └── 02-titles.sql            # gán chức danh cho tài khoản thử
+│   ├── fixtures/                    # dữ liệu dùng chung cho Vitest và Playwright (TS/JSON)
+│   └── imports/                     # file Excel mẫu (từ phase 2)
+├── messages/
+│   ├── en.json                      # bản gốc
+│   └── vi.json
+├── supabase/
+│   ├── config.toml                  # seed.sql_paths trỏ sang ../fake-data/seed/*.sql
+│   ├── migrations/                  # mọi thay đổi schema
+│   ├── templates/                   # mẫu email song ngữ (invite, magic link/OTP)
+│   └── tests/                       # pgTAP: test RLS và quyền
+├── scripts/
+│   ├── check-i18n.ts                # mọi key trong vi.json phải có trong en.json và ngược lại (cảnh báo)
+│   └── check-no-fake-data.ts        # chặn dữ liệu giả ở production
+├── src/
+│   ├── app/
+│   │   ├── (public)/[locale]/       # layout.tsx (html lang), page.tsx (trang chủ tạm), not-found
+│   │   └── (admin)/admin/
+│   │       ├── login/               # đăng nhập: email + mã, Google
+│   │       ├── auth/callback/       # đổi code lấy phiên (Google, magic link)
+│   │       ├── (protected)/         # layout kiểm tra phiên + trạng thái + quyền
+│   │       │   ├── page.tsx         # tổng quan (trống)
+│   │       │   ├── users/           # danh sách, mời, sửa, vô hiệu hóa
+│   │       │   ├── titles/          # quản lý danh sách chức danh
+│   │       │   ├── audit-log/
+│   │       │   └── account/         # ngôn ngữ, thông tin cá nhân
+│   │       └── forbidden/
+│   ├── components/
+│   │   ├── ui/                      # shadcn/ui
+│   │   ├── brand/Logo.tsx
+│   │   └── admin/                   # sidebar, header, language switcher...
+│   ├── i18n/                        # cấu hình next-intl (routing public, request config admin)
+│   ├── lib/
+│   │   ├── supabase/
+│   │   │   ├── server.ts            # client theo phiên người dùng (cookies)
+│   │   │   ├── browser.ts
+│   │   │   └── admin.ts             # service-role, có `import "server-only"`
+│   │   ├── auth/
+│   │   │   ├── session.ts           # getCurrentUser() (cache theo request)
+│   │   │   └── permissions.ts       # requirePermission(), can()
+│   │   └── validation/              # zod schemas dùng chung
+│   ├── styles/tokens.css            # design tokens
+│   └── proxy.ts                     # (tên mới của middleware.ts): refresh phiên, i18n public, chặn /admin khi chưa đăng nhập
+└── tests/
+    ├── unit/                        # Vitest
+    └── e2e/                         # Playwright
+```
+
+`CLAUDE.md` sẽ được cập nhật theo cấu trúc route này (hiện ghi `src/app/[locale]/(public)/`).
+
+## 3. Database
+
+### 3.1 Bảng
+
+Mọi bảng nằm trong schema `public` (trừ nhật ký ở schema `audit`). Mọi bảng có `created_at`, `updated_at` (trigger tự cập nhật).
+
+**`positions`**: tra cứu chức vụ
+
+| Cột | Kiểu | Ghi chú |
+|---|---|---|
+| `code` | text PK | `pastoral_team`, `deacon`, `leader`, `staff` |
+| `name_en`, `name_vi` | text | |
+| `sort_order` | int | |
+
+**`responsibilities`**: tra cứu nhiệm vụ. Cấu trúc như `positions`. Mã: `treasurer`, `secretary`, `media`, `offering_counter`, `system_admin`.
+
+**`permissions`**: danh sách quyền
+
+| Cột | Kiểu | Ghi chú |
+|---|---|---|
+| `code` | text PK | ví dụ `users.manage` |
+| `description` | text | |
+
+**`position_permissions`** (`position_code`, `permission_code`) và **`responsibility_permissions`** (`responsibility_code`, `permission_code`): PK kép.
+
+**`profiles`**: một dòng cho mỗi tài khoản
+
+| Cột | Kiểu | Ghi chú |
+|---|---|---|
+| `id` | uuid PK, FK → `auth.users.id` | |
+| `full_name` | text not null | |
+| `email` | citext unique not null | đồng bộ từ `auth.users` |
+| `position_code` | text not null FK → `positions` | |
+| `locale` | text not null default `'en'` | check `in ('en','vi')` |
+| `status` | text not null default `'invited'` | check `in ('invited','active','disabled')` |
+| `invited_by` | uuid FK → `profiles` | |
+| `invited_at`, `activated_at`, `disabled_at` | timestamptz | |
+
+**`user_responsibilities`** (`user_id`, `responsibility_code`): PK kép.
+
+**`titles`**
+
+| Cột | Kiểu | Ghi chú |
+|---|---|---|
+| `id` | uuid PK | |
+| `code` | text unique | ví dụ `senior_pastor` |
+| `name_en`, `name_vi` | text not null | |
+| `abbreviation_vi` | text | ví dụ `MSQN` |
+| `sort_order` | int | |
+| `is_hidden` | boolean default false | |
+
+**`user_titles`** (`user_id`, `title_id`): PK kép. Chức danh đang được gán thì không xóa được (FK `on delete restrict`), chỉ ẩn.
+
+**`audit.log`**
+
+| Cột | Kiểu | Ghi chú |
+|---|---|---|
+| `id` | bigint identity PK | |
+| `occurred_at` | timestamptz default now() | |
+| `actor_id` | uuid | `auth.uid()` lúc thao tác; null nếu do hệ thống |
+| `action` | text | `insert`, `update`, `delete` |
+| `table_name` | text | |
+| `record_id` | text | |
+| `old_data`, `new_data` | jsonb | |
+
+Index: `(occurred_at desc)`, `(actor_id)`, `(table_name)`.
+
+### 3.2 Dữ liệu khởi tạo (trong migration, không phải dữ liệu giả)
+
+- 4 chức vụ, 5 nhiệm vụ, 10 chức danh theo spec (tên Anh/Việt).
+- Quyền của feature này và cách gán:
+
+| Quyền | Gán cho |
+|---|---|
+| `admin.access` | mọi chức vụ trừ `staff`; mọi nhiệm vụ |
+| `users.manage` | chức vụ `pastoral_team`; nhiệm vụ `system_admin` |
+| `titles.manage` | nhiệm vụ `system_admin` |
+| `audit.view` | chức vụ `pastoral_team`, `deacon`; nhiệm vụ `system_admin` |
+
+Staff không có nhiệm vụ thì không có `admin.access`, nên thấy thông báo "chưa được giao nhiệm vụ" (US3). Quyền của các feature sau (ví dụ `members.view`, `pastoral_notes.create`) được thêm trong migration của feature đó.
+
+- **Tài khoản Quản trị đầu tiên**: không đưa vào migration. README hướng dẫn chạy script `pnpm bootstrap:admin <email> <full name>` (dùng service-role) một lần trên production.
+
+### 3.3 Hàm
+
+| Hàm | Mô tả |
+|---|---|
+| `public.my_permissions() returns setof text` | Quyền của người đang đăng nhập = quyền từ chức vụ ∪ quyền từ nhiệm vụ. Trả về rỗng nếu `status <> 'active'`. `security definer`, `stable`, `search_path` cố định |
+| `public.has_permission(p text) returns boolean` | `p in (select my_permissions())`. Dùng trong RLS |
+| `public.activate_current_user()` | Gọi sau khi đăng nhập lần đầu: `invited` → `active`, ghi `activated_at` |
+| `audit.log_change()` | Trigger function dùng chung, ghi `old_data`/`new_data`. Gắn bằng `create trigger ... after insert or update or delete ... execute function audit.log_change()` |
+| `public.ensure_user_manager_remains()` | Constraint trigger trên `profiles` và `user_responsibilities`: chặn thay đổi nếu sau thay đổi không còn người `active` nào có `users.manage` |
+
+Leader scope (theo nhóm) sẽ thêm hàm `leads_group(group_id)` ở `004-members`; nền tảng không cần.
+
+### 3.4 RLS
+
+Bật RLS trên mọi bảng. `anon` không có quyền gì trên các bảng này.
+
+| Bảng | SELECT | INSERT / UPDATE / DELETE |
+|---|---|---|
+| `positions`, `responsibilities`, `permissions`, `*_permissions` | người đăng nhập | không ai (chỉ migration) |
+| `titles` | người đăng nhập | `has_permission('titles.manage')`; DELETE chỉ khi không ai được gán (FK chặn) |
+| `profiles` | chính mình, hoặc `users.manage` | INSERT/UPDATE: `users.manage`. Người dùng tự sửa **chỉ** `locale` và `full_name` của mình (kiểm bằng trigger chặn đổi các cột khác) |
+| `user_responsibilities`, `user_titles` | chính mình, hoặc `users.manage` | `users.manage` |
+| `audit.log` | `audit.view` | không ai; thêm trigger chặn UPDATE/DELETE kể cả với role sở hữu bảng (trừ superuser) |
+
+Gắn `audit.log_change()` vào: `profiles`, `user_responsibilities`, `user_titles`, `titles`.
+
+## 4. Đăng nhập và phiên
+
+### 4.1 Cấu hình Supabase Auth
+
+- Tắt "Allow new users to sign up".
+- Bật Email (OTP + magic link), độ dài mã 6 số, hạn 10 phút; dùng giới hạn gửi mặc định của Supabase để chống spam.
+- Bật Google provider. Liên kết tài khoản (identity linking) tự động theo email đã xác thực, để Google và email là cùng một tài khoản.
+- Redirect URL cho phép: `http://localhost:3000/admin/auth/callback`, URL production, mẫu URL preview của Vercel.
+- SMTP: Resend.
+  - **Staging** (trước khi có tên miền): chế độ thử nghiệm của Resend, người gửi `onboarding@resend.dev`. Chế độ này **chỉ gửi được đến email của chủ tài khoản Resend** (người quản trị), đủ để thử toàn bộ luồng đăng nhập.
+  - **Production**: Resend với tên miền đã xác minh. Chưa có tên miền thì **chưa mời được người dùng thật**.
+
+### 4.2 Luồng
+
+**Đăng nhập bằng email**: form ở `/admin/login` → server action gọi `signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo } })` → **luôn** hiển thị "Nếu email có trong hệ thống, bạn sẽ nhận được mã" (không tiết lộ email có tồn tại) → người dùng nhập mã (`verifyOtp`) hoặc bấm đường dẫn (→ `/admin/auth/callback`).
+
+**Đăng nhập bằng Google**: `signInWithOAuth({ provider: 'google', redirectTo: .../admin/auth/callback })`. Vì đã tắt đăng ký, email Google chưa được mời sẽ bị Supabase từ chối; callback chuyển về `/admin/login?error=not_invited` với thông báo chung.
+
+**Callback**: `exchangeCodeForSession` → gọi `activate_current_user()` → kiểm tra `status`; nếu `disabled` thì đăng xuất và báo lỗi → chuyển tới `/admin`.
+
+**Mời người dùng** (server action, cần `users.manage`):
+1. Kiểm tra quyền bằng phiên người dùng.
+2. `auth.admin.inviteUserByEmail(email, { data: { locale, full_name }, redirectTo })` bằng service-role.
+3. INSERT `profiles`, `user_responsibilities`, `user_titles` bằng **phiên người dùng** (để RLS áp dụng và nhật ký ghi đúng người).
+4. Nếu bước 3 lỗi: xóa auth user vừa tạo (bù trừ), báo lỗi.
+
+**Vô hiệu hóa**: UPDATE `profiles.status = 'disabled'` (phiên người dùng, có nhật ký) → service-role ban tài khoản trong Supabase Auth để không làm mới token được. Vì `my_permissions()` trả về rỗng khi `status <> 'active'`, mọi truy vấn của người bị vô hiệu hóa bị chặn ngay lập tức. Layout admin cũng kiểm tra trạng thái ở mỗi lần tải trang và đăng xuất nếu cần.
+
+### 4.3 Kiểm tra quyền ở server
+
+- `getCurrentUser()`: lấy user, profile, danh sách quyền (một lần gọi `my_permissions()`), cache bằng React `cache()` theo request.
+- `requirePermission(code)`: dùng ở đầu mỗi page và server action; không đủ quyền thì `redirect('/admin/forbidden')` hoặc trả lỗi 403.
+- Menu admin dựng từ danh sách quyền: mỗi mục khai báo quyền cần có.
+
+## 5. i18n
+
+- **Trang công khai**: next-intl routing, `locales: ['en','vi']`, `defaultLocale: 'en'`, `localePrefix: 'as-needed'` (tiếng Anh ở `/`, tiếng Việt ở `/vi`). Tắt tự nhận ngôn ngữ trình duyệt để URL luôn ổn định. Layout xuất `<html lang>` và `alternates.languages` (hreflang). Locale lạ → 404 (next-intl xử lý).
+- **Admin**: next-intl không dùng routing. `i18n/request.ts` chọn ngôn ngữ theo thứ tự: `profiles.locale` → cookie `NEXT_LOCALE` (trang login) → `en`. Đổi ngôn ngữ ở trang cá nhân cập nhật `profiles.locale` và cookie.
+- **Messages**: `messages/en.json` là bản gốc; khi nạp `vi` thì merge sâu lên trên `en`, nên chuỗi thiếu tự hiển thị tiếng Anh. `scripts/check-i18n.ts` chạy trong CI: **lỗi** nếu `vi.json` có key không có trong `en.json`; **cảnh báo** nếu `vi.json` thiếu key.
+- **Định dạng**: dùng `useFormatter` của next-intl cho ngày giờ và số. Múi giờ cố định `Asia/Ho_Chi_Minh`.
+- **Tên chức vụ, nhiệm vụ, chức danh**: lấy `name_en`/`name_vi` từ DB theo ngôn ngữ hiện tại.
+- **Email**: mẫu trong `supabase/templates/` dùng điều kiện `{{ if eq .Data.locale "vi" }}...{{ else }}...{{ end }}`. Cần kiểm chứng sớm (xem mục 9).
+
+## 6. Giao diện
+
+- Tailwind CSS (cấu hình bằng CSS) và shadcn/ui. Token trong `src/styles/tokens.css`:
+  - `--color-brand-navy: #1B2A4E`, `--color-brand-gold: #E0A326`
+  - `--color-brand-gold-text`: bản vàng đậm hơn cho chữ trên nền sáng, chọn giá trị đạt tương phản WCAG AA (≥ 4.5:1) khi làm task
+  - Màu trung tính, màu báo lỗi/thành công, font (Inter hoặc font hệ thống có đủ dấu tiếng Việt), bo góc
+- `Logo.tsx`: dựng từ `brand/logo-b-multiplying-cross.svg`; có biến thể nền sáng/nền tối và bản chỉ có hình.
+- Favicon: bản rút gọn (chấm tâm vàng + 4 chấm navy), xuất `icon.svg` và `apple-icon.png`.
+- Admin: sidebar thu gọn thành drawer trên điện thoại; header có tên người dùng, nút chuyển ngôn ngữ, đăng xuất. Hộp xác nhận cho thao tác vô hiệu hóa.
+
+## 7. Dữ liệu giả và môi trường
+
+| Môi trường | Supabase Project ID | URL | Dữ liệu |
+|---|---|---|---|
+| Local | (Supabase CLI) | `http://127.0.0.1:54321` | Giả |
+| Staging | `ahrsviqufjcniwgrbfkh` | `https://ahrsviqufjcniwgrbfkh.supabase.co` | Giả |
+| Production | `cbrhzhtxvhdnzryzwtcr` | `https://cbrhzhtxvhdnzryzwtcr.supabase.co` | Thật |
+
+Publishable key của staging và production đặt trong biến môi trường của Vercel (Preview và Production). Secret key không bao giờ ghi vào tài liệu hay repo.
+
+- `supabase/config.toml`: `[db.seed] sql_paths = ["../fake-data/seed/*.sql"]`. Seed chạy khi `supabase db reset` (local; staging dùng `supabase db reset --db-url`); **không bao giờ** chạy trên production (`supabase db push` không chạy seed).
+- **Không dùng Supabase access token** (token cá nhân có phạm vi quá rộng). CI kết nối thẳng bằng chuỗi kết nối database của từng môi trường, lưu trong GitHub Secrets: `STAGING_DATABASE_URL`, `PROD_DATABASE_URL`.
+- Tài khoản giả dùng tên miền dành riêng `@vision-fake.test` (đuôi `.test` không bao giờ tồn tại thật), UUID cố định để test tham chiếu. Có ít nhất: 1 người cho mỗi chức vụ, 1 người cho mỗi nhiệm vụ, 1 Staff chưa có nhiệm vụ, 1 người đã bị vô hiệu hóa, 1 người có nhiều nhiệm vụ.
+- `scripts/check-no-fake-data.ts`: chạy sau mỗi lần deploy production, truy vấn production và **báo lỗi** nếu có email `@vision-fake.test`.
+- Biến môi trường (`.env.example` có trong repo, giá trị thật thì không): `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (khóa công khai, trước đây gọi là anon key), `SUPABASE_SECRET_KEY` (khóa bí mật, trước đây gọi là service-role key), `NEXT_PUBLIC_SITE_URL`, cấu hình SMTP và Google OAuth đặt trong Supabase dashboard.
+- **Google OAuth**: tạo project trên Google Cloud, màn hình đồng ý (External) chỉ dùng scope `email`, `profile`, chuyển sang trạng thái "In production" để không bị giới hạn người dùng thử.
+- **Vercel**: Preview dùng biến môi trường của staging, Production dùng của production. Cần xem lại điều khoản gói Hobby (chỉ dùng cá nhân, phi thương mại); nếu không phù hợp thì dùng Pro hoặc Cloudflare.
+
+## 8. Kiểm thử và CI
+
+| Loại | Công cụ | Nội dung chính |
+|---|---|---|
+| RLS & quyền | pgTAP (`supabase test db`) | Với mỗi tài khoản giả: đọc/ghi được đúng những gì ma trận cho phép, bị chặn phần còn lại; người bị vô hiệu hóa không đọc được gì; không sửa/xóa được nhật ký; không gỡ được người quản lý cuối cùng; người dùng không tự nâng chức vụ của mình |
+| Unit | Vitest | Hàm quyền phía server, zod schemas, merge messages |
+| End-to-end | Playwright | Đăng nhập bằng mã (đọc email qua Inbucket/Mailpit của Supabase local); mời → nhận email → đăng nhập; đổi nhiệm vụ → menu thay đổi; vô hiệu hóa → bị đăng xuất; URL không đủ quyền → trang forbidden; chuyển ngôn ngữ public và admin |
+| Tĩnh | ESLint, `tsc --noEmit`, `check-i18n` | |
+
+Đăng nhập Google không test tự động (cần tài khoản thật); kiểm tra tay trên staging theo checklist trong README.
+
+**GitHub Actions** (mỗi PR): cài đặt → lint → typecheck → check-i18n → Vitest → `supabase start` + `db reset` + `test db` → build → Playwright. Bật branch protection: PR phải qua CI mới merge vào `main`.
+
+**Deploy production** (merge vào `main`): job chạy `supabase db push --db-url $PROD_DATABASE_URL` lên production → Vercel deploy → `check-no-fake-data`.
+
+## 9. Rủi ro và điểm cần kiểm chứng sớm
+
+Làm thành task "spike" ở đầu `tasks.md`, trước khi xây phần phụ thuộc:
+
+1. **Google khi đã tắt đăng ký**: xác nhận người đã được mời đăng nhập Google được và liên kết đúng vào tài khoản sẵn có, còn email lạ bị chặn. Nếu không được như mong đợi: bật đăng ký và chặn bằng Auth Hook "Before User Created" (chỉ cho phép email có trong danh sách mời).
+2. **Mẫu email song ngữ** bằng điều kiện Go template trên `.Data.locale`. Nếu không được: dùng Auth Hook "Send Email" gửi qua Resend với mẫu tự viết.
+3. **`proxy.ts` kết hợp next-intl và Supabase SSR** trong cùng một file, cho hai khu vực có cách chọn ngôn ngữ khác nhau.
+
+## 10. Phạm vi so với spec
+
+| User story | Đáp ứng bởi |
+|---|---|
+| US1 Đăng nhập | 4.1, 4.2 |
+| US2 Mời, gán chức danh/chức vụ/nhiệm vụ | 3.1, 3.4, 4.2, trang `users/`, `titles/` |
+| US3 Phân quyền | 3.2–3.4, 4.3 |
+| US4 Nhật ký | 3.1 (`audit.log`), 3.3 (`audit.log_change`), trang `audit-log/` |
+| US5 Admin song ngữ | 5, 6 |
+| US6 Trang công khai song ngữ | 5, 6 |
+| US7 Môi trường & deploy | 7, 8 |

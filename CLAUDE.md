@@ -1,0 +1,94 @@
+# Vision English Church: website & church management
+
+Public website (bilingual, English default) and internal management system for a church of under 300 members. Built by one developer with an AI agent, using spec-driven development. Operated day to day by the church's Media team.
+
+Roadmap and decisions: `specs/000-roadmap.md` (Vietnamese). Read it before starting a feature.
+
+**Resuming work in a new session:** read `specs/000-roadmap.md`, then the lowest-numbered `specs/NNN-*/tasks.md` with unchecked tasks; continue at its first unchecked task (`/sdd-implement`). The process itself is documented in `spec-drv-dev/README.md`; skills `/sdd-spec`, `/sdd-plan`, `/sdd-tasks`, `/sdd-implement`, `/sdd-change` follow it.
+
+## Workflow: spec-driven development
+
+Every feature lives in `specs/NNN-feature-name/`:
+
+1. `spec.md`: what and why (user stories, acceptance criteria, edge cases). No technical design here.
+2. `plan.md`: how (schema, RLS policies, routes, components, technical decisions).
+3. `tasks.md`: ordered checklist of small tasks, each testable on its own.
+
+Rules:
+
+- Do not write code for a feature until its `spec.md` and `plan.md` are approved by the user.
+- Work through `tasks.md` in order. Tick a task only when its tests pass.
+- If a requirement changes, update `spec.md` first, then `plan.md` and `tasks.md`, then code.
+- If implementation reveals that the spec is wrong or incomplete, stop and raise it. Do not silently diverge.
+- New ideas outside the current feature go to the roadmap backlog, not into the current work.
+
+## Stack
+
+- Next.js (App Router), TypeScript (strict), Tailwind CSS, shadcn/ui
+- Supabase: Postgres, Auth, Storage. Region: Singapore
+- next-intl for the public site
+- react-hook-form + zod for forms; zod schemas shared between client and server
+- Vitest (unit), Playwright (end-to-end), SQL tests for RLS policies
+- Hosting: Vercel (on `*.vercel.app` until a custom domain is bought)
+- CI: GitHub Actions running lint, typecheck and tests on every PR
+
+## Structure
+
+- `src/app/(public)/[locale]/`: public site. Static or ISR where possible.
+- `src/app/(admin)/admin/`: management area (English/Vietnamese). Authorized users only.
+- `src/app/(portal)/portal/`: member portal (phase 5).
+- `supabase/migrations/`: all schema changes as migrations. Never change the schema by hand in the dashboard.
+- `fake-data/`: the **only** place for fake data (seed SQL, test accounts, test fixtures, sample Excel files for import). Do not put fake data anywhere else. Fake data must never be loaded into production.
+- `brand/`: logo and brand assets. Chosen logo: `logo-b-multiplying-cross.svg` (navy #1B2A4E, gold #E0A326).
+- Never put real member data in the repo.
+
+## Permissions
+
+Admin access is for authorized people only. A user's permissions = their one **position** (Pastoral Team, Deacon, Leader, Staff) plus any number of **responsibilities** (Treasurer, Secretary, Media, Offering counter, System admin). Leaders are scoped to the groups they lead. **Titles** (Senior Pastor, Evangelist, Small Group Leader...) are configurable display data and never grant permissions. Member records are edited only by System admin and Secretary. Definitions and the permission matrix: `specs/001-foundation/spec.md`.
+
+## Languages
+
+- Public site: English (default, served at `/`) and Vietnamese (`/vi/...`). Every public UI string goes through next-intl; no hard-coded text.
+- Translatable content (posts, sermons, events, pages) stores one version per locale. Fall back to English when the Vietnamese version is missing.
+- Admin UI: English and Vietnamese (leaders and collaborators include foreigners). Each user picks a language, stored on their profile; default English. System emails follow the recipient's language. Every admin UI string goes through the same i18n setup as the public site.
+- Code, identifiers, commit messages and code comments: English. Specs and user-facing docs for the church: Vietnamese.
+
+## Security and privacy (non-negotiable)
+
+Religious affiliation is sensitive personal data under Vietnamese law. Treat all member data accordingly.
+
+- Enable RLS on every table, with no exceptions. Every new table ships with its policies and RLS tests in the same migration or PR.
+- Check permissions on the server too (server actions, route handlers). Never rely on hiding UI alone.
+- The Supabase service-role key is used only in server code. It must never reach the browser or a `NEXT_PUBLIC_` variable.
+- Write to `audit_log` for every create, update and delete on member, pastoral and finance data.
+- Never expose member lists, contact details or pastoral notes on public pages.
+- Least privilege: each role sees only what it needs (for example, the Treasurer does not see pastoral notes).
+- No real personal data in seed files, tests, fixtures, screenshots or logs.
+- Sign-in by email (OTP or link) or Google, for invited emails only. No public sign-up.
+
+## Finance rules
+
+- Never hard-delete a financial record. Void it with a reason; the record stays visible in reports.
+- Offering counts need two distinct confirming users before they post to a fund.
+- Closed accounting periods are read-only.
+- Funds are configuration data, never hard-coded.
+- Money is stored as integer VND (`bigint`). Never use floating point for money.
+
+## UI
+
+- Colors, fonts and radii come from design tokens (CSS variables in one place). No raw hex values in components.
+- The admin area is used by non-technical volunteers: clear labels, confirmations for destructive actions, helpful empty states.
+- Mobile-first for attendance and offering-count screens.
+- Accessibility: semantic HTML, labelled form fields, keyboard navigation, sufficient contrast.
+
+## Commands
+
+Package manager: pnpm. More commands are added as `001-foundation` tasks land.
+
+- `pnpm dev`: run the app at http://localhost:3000
+- `pnpm lint`: ESLint
+- `pnpm typecheck`: generate Next route types, then `tsc --noEmit`
+- `pnpm format` / `pnpm format:check`: Prettier
+- `pnpm build`: production build
+
+Next.js 16 differs from older versions (for example `middleware.ts` is now `proxy.ts`). Read the guides in `node_modules/next/dist/docs/` before using a Next API you are unsure of (see `AGENTS.md`).
