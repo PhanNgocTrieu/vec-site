@@ -94,8 +94,9 @@ Kết quả của mỗi spike ghi vào mục 9 của `plan.md`. Nếu phải dù
   - Schema `audit`, bảng `audit.log`, hàm `audit.log_change()`, chặn UPDATE/DELETE; gắn trigger vào `profiles`, `user_responsibilities`, `user_titles`, `titles`. RLS: đọc cần `audit.view`.
   - **Hoàn thành khi**: pgTAP: thay đổi trên 4 bảng sinh đúng dòng nhật ký (người thực hiện, dữ liệu trước/sau); không sửa/xóa được nhật ký; chỉ người có `audit.view` đọc được.
 
-- [ ] **T014: Giữ lại ít nhất một người quản lý**
+- [x] **T014: Giữ lại ít nhất một người quản lý**
   - Constraint trigger `ensure_user_manager_remains()` trên `profiles` và `user_responsibilities`.
+  - Kiểm tra hoãn tới cuối transaction (cho phép bàn giao trong một thao tác) và chỉ chạy khi thay đổi lấy đi `users.manage` của một người. Mã lỗi `VEC01` để giao diện (T023) hiện thông báo dễ hiểu.
   - **Hoàn thành khi**: pgTAP: gỡ hoặc vô hiệu hóa người quản lý cuối cùng bị chặn; khi còn người khác thì được phép.
 
 ## D. Ứng dụng
