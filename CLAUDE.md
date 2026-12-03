@@ -93,5 +93,7 @@ Package manager: pnpm. More commands are added as `001-foundation` tasks land.
 - `pnpm db:start` / `pnpm db:stop`: Supabase local (needs Docker). Studio http://127.0.0.1:54323, Mailpit http://127.0.0.1:54324
 - `pnpm db:reset`: re-apply migrations and seed from `fake-data/seed/`
 - `pnpm db:test`: pgTAP tests in `supabase/tests/`
+- `pnpm test`: Vitest unit tests in `tests/unit/`
+- `pnpm test:e2e`: Playwright in `tests/e2e/` (desktop and mobile). Starts `pnpm dev` itself; reads Supabase local keys from `supabase status`, so run `pnpm db:start` first. Emails are read from Mailpit via `tests/e2e/helpers/mailpit.ts`
 
 Next.js 16 differs from older versions (for example `middleware.ts` is now `proxy.ts`). Read the guides in `node_modules/next/dist/docs/` before using a Next API you are unsure of (see `AGENTS.md`).

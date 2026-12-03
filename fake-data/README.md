@@ -22,4 +22,5 @@
 
 | File | Mô tả |
 |---|---|
-| (chưa có) | Tài khoản thử được thêm ở task T010 của `001-foundation` |
+| `fixtures/emails.ts` | Hàm `fakeEmail()` tạo email giả đuôi `@vision-fake.test`; dùng cho mọi email trong test |
+| `seed/` (trống) | Tài khoản thử được thêm ở task T010 của `001-foundation` |

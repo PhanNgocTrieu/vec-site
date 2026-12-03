@@ -40,7 +40,7 @@
   - Tạo `fake-data/{seed,fixtures,imports}/` và `fake-data/README.md` (quy tắc: mọi dữ liệu giả ở đây, email đuôi `@vision-fake.test`, UUID cố định).
   - **Hoàn thành khi**: `pnpm db:reset` chạy không lỗi với thư mục seed (đang rỗng).
 
-- [ ] **T004: Khung kiểm thử**
+- [x] **T004: Khung kiểm thử**
   - Vitest (`tests/unit/`), Playwright (`tests/e2e/`), pgTAP (`supabase/tests/`), mỗi loại một test mẫu.
   - Helper Playwright đọc email từ Mailpit (dùng cho đăng nhập bằng mã).
   - **Hoàn thành khi**: `pnpm test`, `pnpm test:e2e`, `pnpm db:test` đều chạy qua.
@@ -56,6 +56,7 @@ Kết quả của mỗi spike ghi vào mục 9 của `plan.md`. Nếu phải dù
 - [ ] **T006: Spike email song ngữ**
   - Mẫu `invite` và `magic_link` trong `supabase/templates/`, dùng `{{ if eq .Data.locale "vi" }}`.
   - Mời thử 2 tài khoản (locale `en`, `vi`) ở local, xem email trong Mailpit.
+  - Mẫu email phải có **mã 6 số** (`{{ .Token }}`): mẫu mặc định của Supabase chỉ có đường dẫn. Thêm vào `tests/e2e/mailpit.spec.ts` bước đọc mã bằng `extractOtp()`.
   - **Hoàn thành khi**: mỗi người nhận đúng ngôn ngữ. Nếu không được: ghi quyết định chuyển sang Auth Hook "Send Email" vào plan.
 
 - [ ] **T007: Spike đăng nhập Google khi đã tắt đăng ký**
