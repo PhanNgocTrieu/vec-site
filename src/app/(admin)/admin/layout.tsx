@@ -7,12 +7,12 @@ import "../../globals.css";
 export const instant = false;
 
 export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
-  const locale = await getLocale();
-  return (
-    <html lang={locale}>
-      <body>
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
-      </body>
-    </html>
-  );
+    const locale = await getLocale();
+    return (
+        <html lang={locale}>
+            <body>
+                <NextIntlClientProvider>{children}</NextIntlClientProvider>
+            </body>
+        </html>
+    );
 }

@@ -156,5 +156,6 @@ Các skill trong `.claude/skills/` giúp AI agent làm đúng từng bước. G�
 | `/sdd-tasks` | Plan đã duyệt: viết `tasks.md` |
 | `/sdd-implement` | Làm task tiếp theo trong `tasks.md` |
 | `/sdd-change` | Yêu cầu thay đổi: cập nhật tài liệu từ trên xuống |
+| `/code-style` | Quy tắc định dạng code: thụt lề 4 dấu cách, Prettier (agent tự dùng khi viết code) |
 
 Skills theo công nghệ cụ thể (thêm migration có RLS, thêm chuỗi i18n...) **chưa tạo**, vì chưa có code mẫu để dựa vào. Xem `checklists.md` mục "Skills sẽ tạo sau".

@@ -8,27 +8,27 @@ import { supabasePublicEnv } from "./env";
  * pages and server actions still verify the user and permissions themselves.
  */
 export async function updateSession(request: NextRequest) {
-  const { url, publishableKey } = supabasePublicEnv();
-  let response = NextResponse.next({ request });
+    const { url, publishableKey } = supabasePublicEnv();
+    let response = NextResponse.next({ request });
 
-  const supabase = createServerClient(url, publishableKey, {
-    cookies: {
-      getAll() {
-        return request.cookies.getAll();
-      },
-      setAll(cookiesToSet) {
-        cookiesToSet.forEach(({ name, value }) =>
-          request.cookies.set(name, value),
-        );
-        response = NextResponse.next({ request });
-        cookiesToSet.forEach(({ name, value, options }) =>
-          response.cookies.set(name, value, options),
-        );
-      },
-    },
-  });
+    const supabase = createServerClient(url, publishableKey, {
+        cookies: {
+            getAll() {
+                return request.cookies.getAll();
+            },
+            setAll(cookiesToSet) {
+                cookiesToSet.forEach(({ name, value }) =>
+                    request.cookies.set(name, value),
+                );
+                response = NextResponse.next({ request });
+                cookiesToSet.forEach(({ name, value, options }) =>
+                    response.cookies.set(name, value, options),
+                );
+            },
+        },
+    });
 
-  // Do not put code between createServerClient and getClaims: it refreshes the session.
-  const { data } = await supabase.auth.getClaims();
-  return { response, isSignedIn: Boolean(data?.claims?.sub) };
+    // Do not put code between createServerClient and getClaims: it refreshes the session.
+    const { data } = await supabase.auth.getClaims();
+    return { response, isSignedIn: Boolean(data?.claims?.sub) };
 }

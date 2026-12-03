@@ -89,7 +89,7 @@ Package manager: pnpm. More commands are added as `001-foundation` tasks land.
 - `pnpm dev`: run the app at http://localhost:3000
 - `pnpm lint`: ESLint
 - `pnpm typecheck`: generate Next route types, then `tsc --noEmit`
-- `pnpm format` / `pnpm format:check`: Prettier
+- `pnpm format` / `pnpm format:check`: Prettier, 4-space indentation (see skill `code-style`; `.editorconfig` and `.vscode/settings.json` match)
 - `pnpm build`: production build
 - `pnpm db:start` / `pnpm db:stop`: Supabase local (needs Docker). Studio http://127.0.0.1:54323, Mailpit http://127.0.0.1:54324
 - `pnpm db:reset`: re-apply migrations and seed from `fake-data/seed/`

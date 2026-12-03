@@ -11,26 +11,26 @@ const SECRET_KEY = process.env.SUPABASE_SECRET_KEY;
 const PUBLISHABLE_KEY = process.env.SUPABASE_PUBLISHABLE_KEY;
 
 test.skip(
-  !SECRET_KEY || !PUBLISHABLE_KEY,
-  "needs Supabase local keys (see README)",
+    !SECRET_KEY || !PUBLISHABLE_KEY,
+    "needs Supabase local keys (see README)",
 );
 
 test("reads a sign-in email from Mailpit", async ({ request }, testInfo) => {
-  const email = fakeEmail(`mailpit-helper-${testInfo.project.name}`);
-  await request.post(`${SUPABASE_URL}/auth/v1/admin/users`, {
-    headers: { apikey: SECRET_KEY!, Authorization: `Bearer ${SECRET_KEY}` },
-    data: { email, email_confirm: true },
-  });
-  await clearMailbox(email);
-  const since = new Date();
+    const email = fakeEmail(`mailpit-helper-${testInfo.project.name}`);
+    await request.post(`${SUPABASE_URL}/auth/v1/admin/users`, {
+        headers: { apikey: SECRET_KEY!, Authorization: `Bearer ${SECRET_KEY}` },
+        data: { email, email_confirm: true },
+    });
+    await clearMailbox(email);
+    const since = new Date();
 
-  const otp = await request.post(`${SUPABASE_URL}/auth/v1/otp`, {
-    headers: { apikey: PUBLISHABLE_KEY! },
-    data: { email, create_user: false },
-  });
-  expect(otp.ok()).toBe(true);
+    const otp = await request.post(`${SUPABASE_URL}/auth/v1/otp`, {
+        headers: { apikey: PUBLISHABLE_KEY! },
+        data: { email, create_user: false },
+    });
+    expect(otp.ok()).toBe(true);
 
-  const message = await waitForEmail(email, { since });
-  expect(message.To[0]?.Address).toBe(email);
-  expect(message.Text).toContain("/auth/v1/verify?token=");
+    const message = await waitForEmail(email, { since });
+    expect(message.To[0]?.Address).toBe(email);
+    expect(message.Text).toContain("/auth/v1/verify?token=");
 });

@@ -36,7 +36,7 @@ Dùng khi duyệt từng tài liệu. Người viết (AI agent) tự kiểm tr�
 ## Trước khi đánh dấu một task là xong
 
 - [ ] Tiêu chí hoàn thành đạt.
-- [ ] `pnpm lint`, `pnpm typecheck`, test liên quan chạy qua.
+- [ ] `pnpm format:check`, `pnpm lint`, `pnpm typecheck`, test liên quan chạy qua (định dạng: thụt lề 4 dấu cách, xem skill `code-style`).
 - [ ] Chuỗi giao diện mới có trong cả `en.json` và `vi.json`.
 - [ ] Không có dữ liệu thật hay secret trong code, test, log.
 - [ ] Tài liệu bị ảnh hưởng (plan, README, CLAUDE.md) đã cập nhật.
@@ -53,3 +53,9 @@ Chưa đủ cơ sở để tạo vì chưa có code mẫu. Tạo khi các task t
 | `admin-page` | T019–T021 | Thêm trang admin mới: kiểm tra quyền, menu, layout, e2e test |
 | `fake-data` | T010 | Thêm dữ liệu giả đúng quy ước `fake-data/` |
 | `deploy` | T029–T031 | Quy trình deploy staging và production, kiểm tra sau deploy |
+
+Đã tạo:
+
+| Skill | Ngày | Nội dung |
+|---|---|---|
+| `code-style` | 2026-12-04 | Thụt lề 4 dấu cách, Prettier là chuẩn duy nhất; chạy `pnpm format` sau khi sửa, `pnpm format:check` trước khi đánh dấu task |

@@ -9,18 +9,18 @@ import { routing } from "./routing";
  * The user's saved language (profiles.locale) is added in 001 T016.
  */
 export default getRequestConfig(async ({ requestLocale }) => {
-  const fromUrl = await requestLocale;
-  let locale: string = routing.defaultLocale;
+    const fromUrl = await requestLocale;
+    let locale: string = routing.defaultLocale;
 
-  if (hasLocale(routing.locales, fromUrl)) {
-    locale = fromUrl;
-  } else {
-    const fromCookie = (await cookies()).get("NEXT_LOCALE")?.value;
-    if (hasLocale(routing.locales, fromCookie)) locale = fromCookie;
-  }
+    if (hasLocale(routing.locales, fromUrl)) {
+        locale = fromUrl;
+    } else {
+        const fromCookie = (await cookies()).get("NEXT_LOCALE")?.value;
+        if (hasLocale(routing.locales, fromCookie)) locale = fromCookie;
+    }
 
-  return {
-    locale,
-    messages: (await import(`../../messages/${locale}.json`)).default,
-  };
+    return {
+        locale,
+        messages: (await import(`../../messages/${locale}.json`)).default,
+    };
 });

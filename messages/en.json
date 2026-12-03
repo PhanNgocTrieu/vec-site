@@ -1,13 +1,13 @@
 {
-  "Public": {
-    "churchName": "Vision English Church",
-    "vision": "Becoming a family of disciples, making disciples, and sending missionaries.",
-    "switchLanguage": "Tiếng Việt",
-    "notFoundTitle": "Page not found",
-    "notFoundBody": "The page you are looking for does not exist."
-  },
-  "Admin": {
-    "loginTitle": "Sign in",
-    "dashboardTitle": "Dashboard"
-  }
+    "Public": {
+        "churchName": "Vision English Church",
+        "vision": "Becoming a family of disciples, making disciples, and sending missionaries.",
+        "switchLanguage": "Tiếng Việt",
+        "notFoundTitle": "Page not found",
+        "notFoundBody": "The page you are looking for does not exist."
+    },
+    "Admin": {
+        "loginTitle": "Sign in",
+        "dashboardTitle": "Dashboard"
+    }
 }
