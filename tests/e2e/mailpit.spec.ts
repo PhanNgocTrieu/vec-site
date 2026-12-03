@@ -3,8 +3,7 @@ import { fakeEmail } from "@fake-data/fixtures/emails";
 import { clearMailbox, waitForEmail } from "./helpers/mailpit";
 
 // Sends a sign-in email through Supabase local Auth and reads it back from Mailpit.
-// The default template has only a link; reading the 6-digit code is tested once
-// the bilingual templates with a code exist (001 T006, T018).
+// Reading the 6-digit code from the bilingual templates is covered in email-templates.spec.ts.
 // Sign-up is disabled, so the user is created first with the local secret key.
 const SUPABASE_URL = process.env.SUPABASE_URL ?? "http://127.0.0.1:54321";
 const SECRET_KEY = process.env.SUPABASE_SECRET_KEY;

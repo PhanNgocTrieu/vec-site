@@ -288,6 +288,11 @@ Làm thành task "spike" ở đầu `tasks.md`, trước khi xây phần phụ t
 
 ### Kết quả spike
 
+**Spike 2 (T006, 2026-12-04): đạt, giữ phương án chính.** Mẫu `supabase/templates/invite.html` và `magic_link.html` dùng `{{ if eq .Data.locale "vi" }}...{{ else }}...{{ end }}`; **tiêu đề email** cũng dùng được điều kiện này (khai báo trong `supabase/config.jsonc`). Test `tests/e2e/email-templates.spec.ts` xác nhận với locale `vi`, `en` và **chưa có locale** (nhận tiếng Anh, không lỗi): đúng tiêu đề, đúng nội dung, email mã đăng nhập có mã 6 số (`{{ .Token }}`) và mã đó đăng nhập được.
+
+- Mẫu email dùng inline style (màu, cỡ chữ) vì email không đọc được design token; đây là ngoại lệ của quy tắc "không viết mã màu trong component".
+- **Staging và production**: `config.jsonc` chỉ áp dụng cho local. Vì không dùng Supabase access token (mục 7), ở T029 và T031 cần **dán tay** tiêu đề và nội dung hai mẫu vào Supabase dashboard (Authentication → Email Templates). File trong `supabase/templates/` là bản gốc; sửa ở đây trước rồi dán lại.
+
 **Spike 3 (T005, 2026-12-04): đạt, giữ phương án chính.** Một `src/proxy.ts` xử lý cả hai khu vực:
 
 - Đường dẫn ngoài `/admin`: chỉ chạy middleware của next-intl (`localePrefix: 'as-needed'`, `localeDetection: false`). **Không gọi Supabase** ở trang công khai, nên trang không đặt cookie `sb-*` và vẫn được dựng tĩnh (`/en`, `/vi` là trang tĩnh khi build).

@@ -53,7 +53,7 @@ Kết quả của mỗi spike ghi vào mục 9 của `plan.md`. Nếu phải dù
   - Một `proxy.ts` xử lý: i18n cho trang công khai (`/` tiếng Anh, `/vi` tiếng Việt), làm mới phiên Supabase, chuyển `/admin/*` về `/admin/login` khi chưa đăng nhập.
   - **Hoàn thành khi**: `/` và `/vi` hiển thị đúng ngôn ngữ; `/fr` trả 404; `/admin` chuyển về login; test e2e cho các trường hợp này.
 
-- [ ] **T006: Spike email song ngữ**
+- [x] **T006: Spike email song ngữ**
   - Mẫu `invite` và `magic_link` trong `supabase/templates/`, dùng `{{ if eq .Data.locale "vi" }}`.
   - Mời thử 2 tài khoản (locale `en`, `vi`) ở local, xem email trong Mailpit.
   - Mẫu email phải có **mã 6 số** (`{{ .Token }}`): mẫu mặc định của Supabase chỉ có đường dẫn. Thêm vào `tests/e2e/mailpit.spec.ts` bước đọc mã bằng `extractOtp()`.
@@ -164,7 +164,7 @@ Kết quả của mỗi spike ghi vào mục 9 của `plan.md`. Nếu phải dù
   - **Hoàn thành khi**: chạy được với Supabase local; unit test cho phần kiểm tra tham số.
 
 - [ ] **T029: Staging**
-  - Supabase staging: tắt đăng ký, redirect URL, Google provider, SMTP Resend (chế độ thử nghiệm), mẫu email. Đẩy migration và seed bằng `--db-url`. Thêm `STAGING_DATABASE_URL` vào GitHub Secrets.
+  - Supabase staging: tắt đăng ký, redirect URL, Google provider, SMTP Resend (chế độ thử nghiệm), mẫu email (dán tay tiêu đề và nội dung từ `supabase/templates/`, xem plan mục 9). Đẩy migration và seed bằng `--db-url`. Thêm `STAGING_DATABASE_URL` vào GitHub Secrets.
   - **Hoàn thành khi**: staging có schema và dữ liệu giả; bạn nhận được email mã đăng nhập ở hộp thư của mình.
   - **Cần**: Supabase staging, Resend, Google Cloud.
 
