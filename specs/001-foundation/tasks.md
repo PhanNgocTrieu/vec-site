@@ -76,7 +76,7 @@ Kết quả của mỗi spike ghi vào mục 9 của `plan.md`. Nếu phải dù
   - Migration: `profiles`, `user_responsibilities`, `titles` (10 chức danh), `user_titles`; trigger `updated_at`; FK `on delete restrict` cho chức danh. Bật RLS (chưa có policy nào: mặc định chặn hết).
   - **Hoàn thành khi**: `pnpm db:reset` qua; pgTAP xác nhận cấu trúc và ràng buộc (locale, status, chức danh đang gán không xóa được).
 
-- [ ] **T010: Dữ liệu giả**
+- [x] **T010: Dữ liệu giả**
   - `fake-data/seed/01-users.sql`, `02-titles.sql`: tài khoản trong `auth.users` và `profiles`. Có ít nhất: 1 người cho mỗi chức vụ, 1 người cho mỗi nhiệm vụ, 1 Staff chưa có nhiệm vụ, 1 người bị vô hiệu hóa, 1 người có nhiều nhiệm vụ.
   - `fake-data/fixtures/users.ts`: danh sách UUID và email để test tham chiếu.
   - **Hoàn thành khi**: `pnpm db:reset` nạp đủ dữ liệu giả; README trong `fake-data/` mô tả từng tài khoản.

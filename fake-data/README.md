@@ -9,6 +9,7 @@
 - **UUID cố định** (viết sẵn trong file, không sinh ngẫu nhiên), để test tham chiếu được đúng bản ghi.
 - **Không bao giờ nạp vào production.** Seed chỉ chạy khi `pnpm db:reset` ở máy local và trên staging; `supabase db push` lên production không chạy seed.
 - Thêm file mới thì ghi một dòng mô tả vào bảng bên dưới.
+- **Ngoại lệ duy nhất**: test pgTAP kiểm tra ràng buộc dữ liệu (`supabase/tests/`) được tạo dòng tạm ngay trong file test, bên trong transaction bị `rollback` khi xong, với email `@vision-fake.test`. Lý do: lệnh `supabase test db` chỉ đọc được thư mục `supabase/tests/`. Mọi test khác (quyền, RLS, e2e) dùng tài khoản giả nạp từ `seed/`.
 
 ## Thư mục
 
@@ -23,4 +24,27 @@
 | File | Mô tả |
 |---|---|
 | `fixtures/emails.ts` | Hàm `fakeEmail()` tạo email giả đuôi `@vision-fake.test`; dùng cho mọi email trong test |
-| `seed/` (trống) | Tài khoản thử được thêm ở task T010 của `001-foundation` |
+| `fixtures/users.ts` | Danh sách tài khoản thử (UUID, email, chức vụ, nhiệm vụ, trạng thái, ngôn ngữ) cho Vitest và Playwright. **Phải khớp** với `seed/01-users.sql` |
+| `seed/01-users.sql` | 12 tài khoản thử trong Supabase Auth và `profiles`, kèm nhiệm vụ (bảng bên dưới) |
+| `seed/02-titles.sql` | Gán chức danh cho tài khoản thử. Cố ý không khớp chức vụ (ví dụ Staff có chức danh Chấp sự) để test chứng minh chức danh không cấp quyền |
+
+## Tài khoản thử
+
+Email đầy đủ: `<tên>@vision-fake.test`. UUID: `aaaaaaaa-0000-4000-8000-0000000000NN` với `NN` là số thứ tự.
+
+| # | Email | Chức vụ | Nhiệm vụ | Trạng thái | Ngôn ngữ | Chức danh | Dùng để thử |
+|---|---|---|---|---|---|---|---|
+| 01 | `pastoral` | Pastoral Team | | active | en | Senior Pastor | Quyền của Ban lãnh đạo |
+| 02 | `deacon` | Deacon | | active | vi | Deacon | Quyền của Chấp sự; giao diện tiếng Việt |
+| 03 | `leader` | Leader | | active | en | Small Group Leader | Quyền của Leader |
+| 04 | `staff` | Staff | (không có) | active | en | Deacon, Full-time Staff | Staff chưa có nhiệm vụ; chức danh không cấp quyền |
+| 05 | `treasurer` | Leader | Treasurer | active | vi | Ministry Leader | Thủ quỹ là một Leader (theo spec) |
+| 06 | `secretary` | Staff | Secretary | active | en | Associate Pastor | Quyền chỉ đến từ nhiệm vụ |
+| 07 | `media` | Staff | Media | active | en | | Quyền chỉ đến từ nhiệm vụ |
+| 08 | `counter` | Staff | Offering counter | active | vi | | Quyền chỉ đến từ nhiệm vụ |
+| 09 | `sysadmin` | Staff | System admin | active | en | | Quản trị hệ thống; người mời các tài khoản khác |
+| 10 | `multi` | Staff | Media, Offering counter | active | en | | Người có nhiều nhiệm vụ |
+| 11 | `disabled` | Deacon | | disabled | en | | Bị vô hiệu hóa (cả trong Supabase Auth): không đăng nhập được, không có quyền |
+| 12 | `invited` | Leader | | invited | en | | Đã mời, chưa đăng nhập lần nào: chưa có quyền |
+
+Các tài khoản `active` đăng nhập được ở máy bằng mã email: mã gửi về Mailpit (http://127.0.0.1:54324).

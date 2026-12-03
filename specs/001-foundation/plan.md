@@ -308,6 +308,7 @@ Ghi chú cho các task sau:
 | S1.3 | Spike dùng luồng implicit (token sau `#`) cho nhanh; ứng dụng dùng luồng PKCE mặc định của `@supabase/ssr` (`exchangeCodeForSession` ở callback) | T018 |
 | S1.4 | `skip_nonce_check: true` chỉ ở local (theo hướng dẫn của Supabase CLI). Client ID và secret ở `supabase/.env` (git bỏ qua; mẫu `supabase/.env.example`); staging và production nhập trong dashboard | T029, T031 |
 | S1.5 | Google Cloud: OAuth consent screen phải ở trạng thái "In production" (hoặc thêm test user) thì tài khoản khác mới đăng nhập được | T031 |
+| S1.6 | (Phát hiện ở T010) Supabase **vẫn gửi email mã** cho tài khoản bị ban; mã đó bị từ chối khi xác thực (lỗi "banned"), không tạo phiên. Không lộ thông tin vì trang đăng nhập luôn hiện cùng một thông báo; khi nhập mã, trang báo lỗi chung | T018 |
 
 : đạt, giữ phương án chính.** Một `src/proxy.ts` xử lý cả hai khu vực:
 
