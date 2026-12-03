@@ -72,7 +72,7 @@ Kết quả của mỗi spike ghi vào mục 9 của `plan.md`. Nếu phải dù
   - Hàm trigger dùng chung `public.set_updated_at()` được tạo ở đây (các bảng này đã cần); T009 dùng lại. Quyền bảng (GRANT) khớp với policy: `anon` không có quyền gì, `authenticated` chỉ `SELECT`.
   - **Hoàn thành khi**: pgTAP xác nhận đủ 4 chức vụ, 5 nhiệm vụ, 4 quyền và cách gán quyền đúng bảng trong plan.
 
-- [ ] **T009: Hồ sơ người dùng, chức danh, nhiệm vụ**
+- [x] **T009: Hồ sơ người dùng, chức danh, nhiệm vụ**
   - Migration: `profiles`, `user_responsibilities`, `titles` (10 chức danh), `user_titles`; trigger `updated_at`; FK `on delete restrict` cho chức danh. Bật RLS (chưa có policy nào: mặc định chặn hết).
   - **Hoàn thành khi**: `pnpm db:reset` qua; pgTAP xác nhận cấu trúc và ràng buộc (locale, status, chức danh đang gán không xóa được).
 
