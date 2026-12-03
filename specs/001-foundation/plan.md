@@ -40,7 +40,7 @@ Tài liệu này mô tả **cách làm**. Tên bảng, hàm, file viết bằng 
 │   ├── en.json                      # bản gốc
 │   └── vi.json
 ├── supabase/
-│   ├── config.toml                  # seed.sql_paths trỏ sang ../fake-data/seed/*.sql
+│   ├── config.jsonc                 # (CLI 3, trước là config.toml) seed.sql_paths trỏ sang ../fake-data/seed/*.sql
 │   ├── migrations/                  # mọi thay đổi schema
 │   ├── templates/                   # mẫu email song ngữ (invite, magic link/OTP)
 │   └── tests/                       # pgTAP: test RLS và quyền
@@ -255,7 +255,7 @@ Gắn `audit.log_change()` vào: `profiles`, `user_responsibilities`, `user_titl
 
 Publishable key của staging và production đặt trong biến môi trường của Vercel (Preview và Production). Secret key không bao giờ ghi vào tài liệu hay repo.
 
-- `supabase/config.toml`: `[db.seed] sql_paths = ["../fake-data/seed/*.sql"]`. Seed chạy khi `supabase db reset` (local; staging dùng `supabase db reset --db-url`); **không bao giờ** chạy trên production (`supabase db push` không chạy seed).
+- `supabase/config.jsonc` (Supabase CLI 3 dùng JSONC thay cho `config.toml`): `db.seed.sql_paths = ["../fake-data/seed/*.sql"]`. Seed chạy khi `supabase db reset` (local; staging dùng `supabase db reset --db-url`); **không bao giờ** chạy trên production (`supabase db push` không chạy seed).
 - **Không dùng Supabase access token** (token cá nhân có phạm vi quá rộng). CI kết nối thẳng bằng chuỗi kết nối database của từng môi trường, lưu trong GitHub Secrets: `STAGING_DATABASE_URL`, `PROD_DATABASE_URL`.
 - Tài khoản giả dùng tên miền dành riêng `@vision-fake.test` (đuôi `.test` không bao giờ tồn tại thật), UUID cố định để test tham chiếu. Có ít nhất: 1 người cho mỗi chức vụ, 1 người cho mỗi nhiệm vụ, 1 Staff chưa có nhiệm vụ, 1 người đã bị vô hiệu hóa, 1 người có nhiều nhiệm vụ.
 - `scripts/check-no-fake-data.ts`: chạy sau mỗi lần deploy production, truy vấn production và **báo lỗi** nếu có email `@vision-fake.test`.

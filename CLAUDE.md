@@ -90,5 +90,8 @@ Package manager: pnpm. More commands are added as `001-foundation` tasks land.
 - `pnpm typecheck`: generate Next route types, then `tsc --noEmit`
 - `pnpm format` / `pnpm format:check`: Prettier
 - `pnpm build`: production build
+- `pnpm db:start` / `pnpm db:stop`: Supabase local (needs Docker). Studio http://127.0.0.1:54323, Mailpit http://127.0.0.1:54324
+- `pnpm db:reset`: re-apply migrations and seed from `fake-data/seed/`
+- `pnpm db:test`: pgTAP tests in `supabase/tests/`
 
 Next.js 16 differs from older versions (for example `middleware.ts` is now `proxy.ts`). Read the guides in `node_modules/next/dist/docs/` before using a Next API you are unsure of (see `AGENTS.md`).

@@ -30,9 +30,9 @@
   - Script `pnpm lint`, `pnpm typecheck`, `pnpm format`.
   - **Hoàn thành khi**: `pnpm dev` chạy được; `pnpm lint` và `pnpm typecheck` qua.
 
-- [ ] **T002: Supabase local**
+- [x] **T002: Supabase local**
   - Thêm Supabase CLI làm dev dependency, `supabase init`.
-  - `config.toml`: tắt đăng ký công khai, OTP 6 số, hạn 10 phút, redirect URL local, `[db.seed] sql_paths = ["../fake-data/seed/*.sql"]`.
+  - `config.jsonc` (Supabase CLI 3 thay `config.toml` bằng `config.jsonc`): tắt đăng ký công khai, OTP 6 số, hạn 10 phút, redirect URL local, `[db.seed] sql_paths = ["../fake-data/seed/*.sql"]`.
   - Script `pnpm db:start`, `pnpm db:reset`, `pnpm db:test`.
   - **Hoàn thành khi**: `pnpm db:start` chạy; mở được Supabase Studio và Mailpit ở máy.
 

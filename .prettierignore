@@ -7,3 +7,5 @@ specs/
 spec-drv-dev/
 .claude/
 *.md
+supabase/config.jsonc
+supabase/.temp/
