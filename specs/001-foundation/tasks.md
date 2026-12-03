@@ -81,8 +81,9 @@ Kết quả của mỗi spike ghi vào mục 9 của `plan.md`. Nếu phải dù
   - `fake-data/fixtures/users.ts`: danh sách UUID và email để test tham chiếu.
   - **Hoàn thành khi**: `pnpm db:reset` nạp đủ dữ liệu giả; README trong `fake-data/` mô tả từng tài khoản.
 
-- [ ] **T011: Hàm quyền**
+- [x] **T011: Hàm quyền**
   - `my_permissions()`, `has_permission()`, `activate_current_user()` (plan 3.3).
+  - `activate_current_user()` trả về trạng thái của người dùng (`active`, `disabled` hoặc null khi chưa có hồ sơ) để callback ở T018 chặn tài khoản bị vô hiệu hóa. `anon` không gọi được cả ba hàm.
   - **Hoàn thành khi**: pgTAP, với từng tài khoản giả, `my_permissions()` trả đúng quyền; người bị vô hiệu hóa và người `invited` nhận về rỗng.
 
 - [ ] **T012: RLS**
