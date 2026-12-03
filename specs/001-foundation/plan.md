@@ -190,6 +190,12 @@ Bật RLS trên mọi bảng. `anon` không có quyền gì trên các bảng n�
 | `user_responsibilities`, `user_titles` | chính mình, hoặc `users.manage` | `users.manage` |
 | `audit.log` | `audit.view` | không ai; thêm trigger chặn UPDATE/DELETE kể cả với role sở hữu bảng (trừ superuser) |
 
+Chi tiết đã chốt khi làm T012:
+
+- `profiles` **không có DELETE** qua API (tài khoản chỉ bị vô hiệu hóa). Bước bù trừ khi mời lỗi (4.2) xóa auth user bằng service-role, hồ sơ bị xóa theo.
+- Trigger `guard_profile_update()`: qua API, **không ai** đổi được `id` và `email` (email lấy từ Supabase Auth); người không có `users.manage` sửa hồ sơ của mình chỉ đổi được `full_name`, `locale`. Code chạy bằng role khác (migration, hàm `security definer` như `activate_current_user`, service-role) không bị giới hạn.
+- Người bị vô hiệu hóa vẫn đọc được **hồ sơ của chính mình**, chức danh và các bảng tra cứu (không nhạy cảm), nhưng không có quyền nào (`my_permissions()` rỗng) nên không đọc hay sửa được dữ liệu của người khác.
+
 Gắn `audit.log_change()` vào: `profiles`, `user_responsibilities`, `user_titles`, `titles`.
 
 ## 4. Đăng nhập và phiên

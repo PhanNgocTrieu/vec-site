@@ -91,15 +91,15 @@ select is_empty(
     'user titles are removed with the user'
 );
 
--- No access through the API roles yet (policies come in T012)
+-- API roles: anon gets nothing; a signed-in user without a profile sees no profiles (policies: T012)
 set local role anon;
 select throws_ok('select * from public.profiles', '42501', null, 'anon cannot read profiles');
 reset role;
 
 set local role authenticated;
 set local request.jwt.claims = '{"sub": "22222222-2222-2222-2222-222222222222", "role": "authenticated"}';
-select throws_ok('select * from public.titles', '42501', null, 'signed-in user cannot read titles yet');
-select throws_ok('select * from public.profiles', '42501', null, 'signed-in user cannot read profiles yet');
+select is_empty('select * from public.profiles', 'signed-in user without a profile sees no profiles');
+select is_empty('select * from public.user_titles', 'signed-in user without a profile sees no title assignments');
 reset role;
 
 select * from finish();

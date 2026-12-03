@@ -86,7 +86,7 @@ Kết quả của mỗi spike ghi vào mục 9 của `plan.md`. Nếu phải dù
   - `activate_current_user()` trả về trạng thái của người dùng (`active`, `disabled` hoặc null khi chưa có hồ sơ) để callback ở T018 chặn tài khoản bị vô hiệu hóa. `anon` không gọi được cả ba hàm.
   - **Hoàn thành khi**: pgTAP, với từng tài khoản giả, `my_permissions()` trả đúng quyền; người bị vô hiệu hóa và người `invited` nhận về rỗng.
 
-- [ ] **T012: RLS**
+- [x] **T012: RLS**
   - Policy cho mọi bảng theo plan 3.4; trigger chặn người dùng tự sửa cột khác `locale`, `full_name` trên profile của mình.
   - **Hoàn thành khi**: pgTAP cho từng tài khoản giả: đọc/ghi đúng phần được phép, bị chặn phần còn lại; người dùng không tự đổi được chức vụ hay trạng thái của mình; `anon` không đọc được gì.
 
