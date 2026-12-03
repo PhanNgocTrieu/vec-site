@@ -36,7 +36,7 @@
   - Script `pnpm db:start`, `pnpm db:reset`, `pnpm db:test`.
   - **Hoàn thành khi**: `pnpm db:start` chạy; mở được Supabase Studio và Mailpit ở máy.
 
-- [ ] **T003: Thư mục `fake-data/`**
+- [x] **T003: Thư mục `fake-data/`**
   - Tạo `fake-data/{seed,fixtures,imports}/` và `fake-data/README.md` (quy tắc: mọi dữ liệu giả ở đây, email đuôi `@vision-fake.test`, UUID cố định).
   - **Hoàn thành khi**: `pnpm db:reset` chạy không lỗi với thư mục seed (đang rỗng).
 
