@@ -190,6 +190,13 @@ Bật RLS trên mọi bảng. `anon` không có quyền gì trên các bảng n�
 | `user_responsibilities`, `user_titles` | chính mình, hoặc `users.manage` | `users.manage` |
 | `audit.log` | `audit.view` | không ai; thêm trigger chặn UPDATE/DELETE kể cả với role sở hữu bảng (trừ superuser) |
 
+Chi tiết đã chốt khi làm T013 (nhật ký):
+
+- Gắn trigger: `audit.log_change()` cho bảng có cột `id`; bảng khóa kép truyền tên cột khóa làm tham số, ví dụ `audit.log_change('user_id', 'responsibility_code')`, và `record_id` là các giá trị nối bằng `:`.
+- Cập nhật không đổi gì thì không ghi. Thay đổi do hệ thống (migration, seed, service-role) có `actor_id` rỗng.
+- Chặn UPDATE, DELETE, TRUNCATE bằng trigger, có hiệu lực cả với chủ sở hữu bảng.
+- Schema `audit` **chưa mở qua API** (PostgREST chỉ mở `public`). Trang nhật ký (T025) đọc qua một view hoặc hàm trong `public` tôn trọng `audit.view`; chốt khi làm T025.
+
 Chi tiết đã chốt khi làm T012:
 
 - `profiles` **không có DELETE** qua API (tài khoản chỉ bị vô hiệu hóa). Bước bù trừ khi mời lỗi (4.2) xóa auth user bằng service-role, hồ sơ bị xóa theo.
@@ -197,6 +204,10 @@ Chi tiết đã chốt khi làm T012:
 - Người bị vô hiệu hóa vẫn đọc được **hồ sơ của chính mình**, chức danh và các bảng tra cứu (không nhạy cảm), nhưng không có quyền nào (`my_permissions()` rỗng) nên không đọc hay sửa được dữ liệu của người khác.
 
 Gắn `audit.log_change()` vào: `profiles`, `user_responsibilities`, `user_titles`, `titles`.
+
+### 3.5 Lưu ý cho các feature sau: nhật ký và dữ liệu nhạy cảm
+
+Nhật ký lưu **toàn bộ dữ liệu trước và sau**. Hiện ai có `audit.view` (Ban lãnh đạo, Chấp sự, Quản trị hệ thống) đọc được mọi dòng nhật ký. Khi `004-members` (ghi chú thăm viếng) và `006-finance` gắn nhật ký vào bảng của mình, điều này sẽ **mâu thuẫn với ma trận quyền**: ví dụ Quản trị hệ thống không được xem ghi chú thăm viếng và tài chính, nhưng sẽ thấy chúng trong nhật ký. Spec của 004 và 006 phải chốt cách xử lý (ví dụ quyền xem nhật ký theo từng nhóm bảng, hoặc không lưu nội dung nhạy cảm trong nhật ký) **trước khi** gắn trigger.
 
 ## 4. Đăng nhập và phiên
 

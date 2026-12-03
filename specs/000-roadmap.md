@@ -158,6 +158,7 @@ Các bước:
 1. **Tên miền** và ai đứng tên đăng ký. Không chặn Mốc A (web chạy trên `*.vercel.app`), nhưng **chặn việc mời người dùng thật** vì email hệ thống (Resend) cần tên miền đã xác minh. Trước đó, email chỉ gửi được đến người quản trị.
 2. **Danh sách quỹ chính thức** và **quy trình duyệt chi**: ai duyệt, có hạn mức không? (cần trước phase 4)
 3. **Mẫu thu sự đồng ý của tín hữu** (nội dung câu chữ). (cần trước khi import ở phase 2)
+4. **Nhật ký thao tác và dữ liệu nhạy cảm**: nhật ký lưu dữ liệu trước/sau, và ai có quyền xem nhật ký đọc được mọi dòng. Với ghi chú thăm viếng và tài chính, điều này mâu thuẫn ma trận quyền (ví dụ Quản trị hệ thống không được xem các dữ liệu đó). Chốt cách xử lý: quyền xem nhật ký theo nhóm dữ liệu, hay không lưu nội dung nhạy cảm trong nhật ký. Chi tiết: [001-foundation/plan.md](001-foundation/plan.md) mục 3.5. (cần trước spec `004-members`)
 
 ## 10. Rủi ro chính
 

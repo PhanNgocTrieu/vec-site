@@ -90,7 +90,7 @@ Kết quả của mỗi spike ghi vào mục 9 của `plan.md`. Nếu phải dù
   - Policy cho mọi bảng theo plan 3.4; trigger chặn người dùng tự sửa cột khác `locale`, `full_name` trên profile của mình.
   - **Hoàn thành khi**: pgTAP cho từng tài khoản giả: đọc/ghi đúng phần được phép, bị chặn phần còn lại; người dùng không tự đổi được chức vụ hay trạng thái của mình; `anon` không đọc được gì.
 
-- [ ] **T013: Nhật ký thao tác**
+- [x] **T013: Nhật ký thao tác**
   - Schema `audit`, bảng `audit.log`, hàm `audit.log_change()`, chặn UPDATE/DELETE; gắn trigger vào `profiles`, `user_responsibilities`, `user_titles`, `titles`. RLS: đọc cần `audit.view`.
   - **Hoàn thành khi**: pgTAP: thay đổi trên 4 bảng sinh đúng dòng nhật ký (người thực hiện, dữ liệu trước/sau); không sửa/xóa được nhật ký; chỉ người có `audit.view` đọc được.
 
