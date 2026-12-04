@@ -67,7 +67,8 @@ test.describe("as System admin", () => {
             locale: "Tiếng Việt",
             position: "Leader",
             responsibilities: ["Media"],
-            titles: ["Deacon"],
+            // Not Deacon: users.spec.ts checks the exact list of Deacons meanwhile.
+            titles: ["Full-time Staff"],
         });
         await expect(page.getByRole("status")).toHaveText(
             new RegExp(`Invitation sent to ${email}`),
@@ -81,7 +82,7 @@ test.describe("as System admin", () => {
         await expect(row).toContainText("Invited");
         await expect(row).toContainText("Leader");
         await expect(row).toContainText("Media");
-        await expect(row).toContainText("Deacon");
+        await expect(row).toContainText("Full-time Staff");
 
         // The email is in Vietnamese and greets them by name.
         const message = await waitForEmail(email, { since });

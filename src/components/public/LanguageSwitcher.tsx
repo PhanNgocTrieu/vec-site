@@ -1,13 +1,18 @@
 "use client";
 
+import NextLink from "next/link";
 import { useLocale, useTranslations } from "next-intl";
-import { Link, usePathname } from "@/i18n/navigation";
+import { getPathname, usePathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 
 /** Language names are written in their own language. */
 const NAMES = { en: "English", vi: "Tiếng Việt" } as const;
 
-/** Links to the same page in the other languages. */
+/**
+ * Links to the same page in the other languages. The address is the page's own address in
+ * that language ("/" for English, not "/en"). next-intl's Link would point to "/en" and rely
+ * on the proxy redirecting it, which a production build skips on client navigation.
+ */
 export function LanguageSwitcher() {
     const t = useTranslations("Public");
     const locale = useLocale();
@@ -21,16 +26,15 @@ export function LanguageSwitcher() {
             {routing.locales
                 .filter((l) => l !== locale)
                 .map((l) => (
-                    <Link
+                    <NextLink
                         key={l}
-                        href={pathname}
-                        locale={l}
+                        href={getPathname({ href: pathname, locale: l })}
                         lang={l}
                         hrefLang={l}
                         className="text-brand-navy font-medium underline-offset-4 hover:underline"
                     >
                         {NAMES[l]}
-                    </Link>
+                    </NextLink>
                 ))}
         </nav>
     );

@@ -20,6 +20,7 @@ test("switching to Vietnamese changes the whole admin and survives signing in ag
     const email = fakeEmail(`account-locale-${testInfo.project.name}`);
     const id = await createTestUser(email);
     await signInWithCode(page, email);
+    const firstCodeAt = Date.now();
     await expect(
         page.getByRole("heading", { name: "Dashboard" }),
     ).toBeVisible();
@@ -42,6 +43,9 @@ test("switching to Vietnamese changes the whole admin and survives signing in ag
     await page.getByRole("button", { name: "Đăng xuất" }).click();
     await expect(page).toHaveURL(/\/admin\/login$/);
     await context.clearCookies();
+    // Supabase sends at most one email a second to an address (otp max_frequency in
+    // supabase/config.jsonc); a production build gets here faster than that.
+    await new Promise((r) => setTimeout(r, firstCodeAt + 1_100 - Date.now()));
     const { code, message } = await requestCodeEmail(page, email);
     // The sign-in email now comes in Vietnamese too.
     expect(message.Subject).toBe("Mã đăng nhập Vision English Church");
