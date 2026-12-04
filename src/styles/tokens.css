@@ -1,0 +1,52 @@
+/*
+ * Design tokens: the ONLY place for colour values, fonts and radii.
+ * Components use Tailwind utilities (bg-primary, text-brand-gold-text...) or these variables,
+ * never raw colour values. Brand colours also live in src/styles/brand-colors.ts for places
+ * that cannot read CSS (generated icons); a unit test keeps the two in sync.
+ */
+
+:root {
+    /* Brand (logo option B, Multiplying Cross) */
+    --brand-navy: #1b2a4e;
+    --brand-gold: #e0a326;
+    /* Gold dark enough for text on white: 4.65:1 (WCAG AA needs 4.5:1). */
+    --brand-gold-text: #976d16;
+    --brand-on-dark: #ffffff;
+
+    /* Semantic colours (used by shadcn/ui components) */
+    --background: oklch(1 0 0);
+    --foreground: oklch(0.145 0 0);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.145 0 0);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.145 0 0);
+    --primary: var(--brand-navy);
+    --primary-foreground: var(--brand-on-dark);
+    --secondary: oklch(0.97 0 0);
+    --secondary-foreground: var(--brand-navy);
+    --muted: oklch(0.97 0 0);
+    --muted-foreground: oklch(0.5 0 0);
+    --accent: oklch(0.97 0 0);
+    --accent-foreground: var(--brand-navy);
+    --destructive: oklch(0.577 0.245 27.325);
+    --success: oklch(0.52 0.13 150);
+    --border: oklch(0.922 0 0);
+    --input: oklch(0.922 0 0);
+    --ring: var(--brand-navy);
+    --chart-1: var(--brand-navy);
+    --chart-2: var(--brand-gold);
+    --chart-3: oklch(0.6 0.1 250);
+    --chart-4: oklch(0.75 0.12 80);
+    --chart-5: oklch(0.45 0 0);
+    --sidebar: var(--brand-navy);
+    --sidebar-foreground: var(--brand-on-dark);
+    --sidebar-primary: var(--brand-gold);
+    --sidebar-primary-foreground: var(--brand-navy);
+    --sidebar-accent: oklch(1 0 0 / 10%);
+    --sidebar-accent-foreground: var(--brand-on-dark);
+    --sidebar-border: oklch(1 0 0 / 15%);
+    --sidebar-ring: var(--brand-gold);
+
+    /* Shape */
+    --radius: 0.625rem;
+}

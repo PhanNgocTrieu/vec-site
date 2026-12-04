@@ -101,7 +101,7 @@ Kết quả của mỗi spike ghi vào mục 9 của `plan.md`. Nếu phải dù
 
 ## D. Ứng dụng
 
-- [ ] **T015: Giao diện nền**
+- [x] **T015: Giao diện nền**
   - `src/styles/tokens.css` (navy, vàng, vàng đậm cho chữ đạt WCAG AA, màu trung tính, font có đủ dấu tiếng Việt); khởi tạo shadcn/ui.
   - `Logo.tsx` (nền sáng, nền tối, chỉ có hình); favicon rút gọn (`icon.svg`, `apple-icon.png`).
   - **Hoàn thành khi**: trang thử hiển thị logo, màu, chữ tiếng Việt đúng; không có mã màu viết cứng trong component.

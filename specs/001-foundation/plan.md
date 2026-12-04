@@ -260,6 +260,13 @@ Nhật ký lưu **toàn bộ dữ liệu trước và sau**. Hiện ai có `audi
   - Màu trung tính, màu báo lỗi/thành công, font (Inter hoặc font hệ thống có đủ dấu tiếng Việt), bo góc
 - `Logo.tsx`: dựng từ `brand/logo-b-multiplying-cross.svg`; có biến thể nền sáng/nền tối và bản chỉ có hình.
 - Favicon: bản rút gọn (chấm tâm vàng + 4 chấm navy), xuất `icon.svg` và `apple-icon.png`.
+- Đã làm ở T015:
+  - shadcn/ui style `radix-nova` (Radix UI). Hàm `cn` lấy từ gói `cn` (của shadcn, thay `clsx` + `tailwind-merge`).
+  - `src/styles/tokens.css` giữ **mọi** giá trị màu, bo góc; `src/app/globals.css` chỉ ánh xạ token sang Tailwind. Màu thương hiệu dùng qua `bg-brand-navy`, `text-brand-gold-text`... `--brand-gold-text: #976d16` (4,65:1 trên nền trắng).
+  - `src/styles/brand-colors.ts`: bản sao màu thương hiệu cho nơi không đọc được CSS (icon sinh ảnh); unit test giữ khớp với `tokens.css` và chặn mã màu viết thẳng ở nơi khác trong `src/`.
+  - Chưa làm chế độ tối (dark mode): bỏ phần `.dark` của shadcn; thêm lại khi có nhu cầu.
+  - Font Inter (bộ `latin` + `vietnamese`) qua `next/font`, gắn ở cả hai root layout.
+  - Favicon `src/app/icon.svg` (chấm tâm vàng + 4 chấm navy) và `src/app/apple-icon.tsx` (PNG 180×180 sinh lúc build). `proxy.ts` bỏ qua `/icon` và `/apple-icon`, nếu không chúng bị next-intl chuyển thành trang `/en/...` và trả 404.
 - Admin: sidebar thu gọn thành drawer trên điện thoại; header có tên người dùng, nút chuyển ngôn ngữ, đăng xuất. Hộp xác nhận cho thao tác vô hiệu hóa.
 
 ## 7. Dữ liệu giả và môi trường

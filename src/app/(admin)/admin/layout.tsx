@@ -1,5 +1,6 @@
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale } from "next-intl/server";
+import { inter } from "@/styles/fonts";
 import "../../globals.css";
 
 // Every admin page depends on the signed-in user (session, language, permissions),
@@ -9,8 +10,8 @@ export const instant = false;
 export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
     const locale = await getLocale();
     return (
-        <html lang={locale}>
-            <body>
+        <html lang={locale} className={inter.variable}>
+            <body className="min-h-dvh antialiased">
                 <NextIntlClientProvider>{children}</NextIntlClientProvider>
             </body>
         </html>

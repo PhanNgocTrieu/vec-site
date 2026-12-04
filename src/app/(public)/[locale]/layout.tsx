@@ -2,6 +2,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
+import { inter } from "@/styles/fonts";
 import "../../globals.css";
 
 export function generateStaticParams() {
@@ -17,8 +18,8 @@ export default async function PublicLayout({
     setRequestLocale(locale);
 
     return (
-        <html lang={locale}>
-            <body>
+        <html lang={locale} className={inter.variable}>
+            <body className="min-h-dvh antialiased">
                 <NextIntlClientProvider>{children}</NextIntlClientProvider>
             </body>
         </html>
