@@ -27,9 +27,25 @@ export default defineConfig({
         baseURL,
         trace: "on-first-retry",
     },
+    // *.exclusive.spec.ts change shared seeded accounts for a moment: they run alone,
+    // after every other test has finished.
     projects: [
-        { name: "desktop", use: { ...devices["Desktop Chrome"] } },
-        { name: "mobile", use: { ...devices["Pixel 7"] } },
+        {
+            name: "desktop",
+            use: { ...devices["Desktop Chrome"] },
+            testIgnore: /\.exclusive\.spec\.ts$/,
+        },
+        {
+            name: "mobile",
+            use: { ...devices["Pixel 7"] },
+            testIgnore: /\.exclusive\.spec\.ts$/,
+        },
+        {
+            name: "exclusive",
+            use: { ...devices["Desktop Chrome"] },
+            testMatch: /\.exclusive\.spec\.ts$/,
+            dependencies: ["desktop", "mobile"],
+        },
     ],
     webServer: {
         command: process.env.CI

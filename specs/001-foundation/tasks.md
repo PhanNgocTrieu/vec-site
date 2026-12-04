@@ -144,9 +144,10 @@ Kết quả của mỗi spike ghi vào mục 9 của `plan.md`. Nếu phải dù
   - **Hoàn thành khi**: e2e: mời → email trong Mailpit đúng ngôn ngữ → người được mời đăng nhập được, trạng thái chuyển `active`; mời trùng email bị báo lỗi; nhật ký ghi đúng người mời.
   - *Ghi chú (2026-12-04)*: **đổi so với plan ban đầu** (plan 4.2 và mục 9, S4.1): email mời dẫn tới trang đăng nhập thay vì đường dẫn kèm token, và email được đánh dấu xác nhận ngay khi mời, vì Supabase không gửi mã cho người chưa xác nhận khi đã tắt đăng ký, còn đường dẫn mời chỉ có hạn 10 phút. Trang `/admin/users/invite` (nút "Mời người dùng" ở danh sách); chức vụ không có giá trị mặc định; chỉ hiện chức danh chưa ẩn. Test: `tests/e2e/invite.spec.ts` (mời tiếng Việt → email → đăng nhập bằng mã → `active`; nhật ký ghi người mời cho hồ sơ và từng gán; trùng email kể cả khác chữ hoa; bù trừ khi lưu lỗi; bắt buộc chọn chức vụ; quyền), `tests/unit/invite-schema.test.ts`.
 
-- [ ] **T023: Sửa và vô hiệu hóa người dùng**
+- [x] **T023: Sửa và vô hiệu hóa người dùng**
   - Sửa chức danh, chức vụ, nhiệm vụ; vô hiệu hóa (có hộp xác nhận) và kích hoạt lại; thông báo dễ hiểu khi chạm luật "người quản lý cuối cùng".
   - **Hoàn thành khi**: e2e: đổi nhiệm vụ thì menu của người đó thay đổi ở lần tải trang tiếp theo; người bị vô hiệu hóa đang mở trang bị đăng xuất ở thao tác tiếp theo; không gỡ được người quản lý cuối cùng.
+  - Xong 2026-12-04. Thêm migration `update_user_access` (sửa trong một transaction, plan mục 9 S5.1) kèm pgTAP. Sửa `requireActiveUser()` cho server action (S5.2). Thêm project Playwright `exclusive` cho test luật người quản lý cuối cùng (S5.3).
 
 - [ ] **T024: Quản lý chức danh**
   - Danh sách, thêm, sửa tên Anh/Việt và viết tắt, sắp xếp, ẩn/hiện. Chức danh đang gán không có nút xóa. Cần `titles.manage`.

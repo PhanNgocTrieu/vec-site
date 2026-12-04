@@ -249,6 +249,14 @@ Nhật ký lưu **toàn bộ dữ liệu trước và sau**. Hiện ai có `audi
 
 **Vô hiệu hóa**: UPDATE `profiles.status = 'disabled'` (phiên người dùng, có nhật ký) → service-role ban tài khoản trong Supabase Auth để không làm mới token được. Vì `my_permissions()` trả về rỗng khi `status <> 'active'`, mọi truy vấn của người bị vô hiệu hóa bị chặn ngay lập tức. Layout admin cũng kiểm tra trạng thái ở mỗi lần tải trang và đăng xuất nếu cần.
 
+**Đã làm ở T023 (2026-12-04):**
+
+- Trang `/admin/users/[id]` (cần `users.manage`), mở từ tên người trong danh sách. Sửa họ tên, chức vụ, nhiệm vụ, chức danh; email và ngôn ngữ thuộc về người dùng nên không sửa ở đây. Chức danh đã ẩn chỉ hiện với người đang giữ (ghi "(đã ẩn)").
+- **Sửa người dùng** đi qua hàm `public.update_user_access()` (migration `update_user_access`): toàn bộ thay đổi nằm trong **một transaction**, nên luật người quản lý cuối cùng thấy việc bàn giao như một thay đổi, và không bao giờ lưu dở. Hàm là `security definer`, tự kiểm tra `users.manage` ở đầu (lý do: mục 9, S5.1). `auth.uid()` vẫn là người gọi, nên nhật ký ghi đúng người sửa. Không ghi lại dòng không đổi; không gán mới chức danh đã ẩn.
+- **Vô hiệu hóa** (có hộp xác nhận; khi tự vô hiệu hóa, hộp xác nhận nói rõ là tài khoản của chính mình) và **kích hoạt lại**: đổi `status` bằng phiên người dùng, rồi ban hoặc gỡ ban bằng secret key. Nếu bước ban lỗi thì đặt lại `status` cũ bằng secret key (người vừa tự vô hiệu hóa không còn quyền tự làm việc đó). Kích hoạt lại trả về `active`, hoặc `invited` nếu người đó chưa từng đăng nhập.
+- Lỗi `VEC01` hiện thông báo dễ hiểu: phải giao Ban lãnh đạo hoặc Quản trị hệ thống cho một người khác đang hoạt động trước.
+- `requireActiveUser()` trong **server action**: đăng xuất ngay rồi chuyển tới `/admin/login?error=...` (mục 9, S5.2).
+
 ### 4.3 Kiểm tra quyền ở server
 
 - `getCurrentUser()`: lấy user, profile, danh sách quyền (một lần gọi `my_permissions()`), cache bằng React `cache()` theo request.
@@ -377,6 +385,14 @@ Phát hiện thêm, đã áp dụng:
 |---|---|---|
 | S4.1 | Khi đã tắt đăng ký, Supabase **không gửi mã đăng nhập** cho người được mời mà chưa xác nhận email (`signup_disabled`). Đường dẫn trong email mời lại dùng chung hạn 10 phút với mã đăng nhập (`otp_expiry`), và Auth admin API không có PKCE nên đường dẫn `ConfirmationURL` trả token sau `#` (callback không đọc được). Bỏ lỡ 10 phút thì người được mời không vào được. Đã thử: đánh dấu email đã xác nhận ngay sau khi mời thì mã đăng nhập dùng được, nhưng token trong đường dẫn mời mất hiệu lực | Sau khi mời, server đánh dấu email đã xác nhận (secret key). Email mời (`supabase/templates/invite.html`) dẫn tới `/admin/login` kèm hướng dẫn nhập email để nhận mã, hoặc dùng Google; lời mời không hết hạn. Việc xác nhận email không mở thêm đường vào: đăng nhập vẫn cần mã gửi tới hộp thư đó hoặc Google với đúng email đó. Staging và production phải dán lại mẫu email mời mới (T029, T031) |
 | S4.2 | Nhật ký thao tác nằm ở schema `audit`, không mở qua API | Test e2e đọc bằng `supabase db query` (Supabase local; helper `tests/e2e/helpers/db.ts`, không bao giờ dùng `--remote`) |
+
+**Phát hiện ở T023 (2026-12-04)**
+
+| # | Phát hiện | Quyết định |
+|---|---|---|
+| S5.1 | Qua API, mỗi request là một transaction riêng. Sửa hồ sơ, nhiệm vụ và chức danh bằng nhiều request có thể lưu dở khi một bước lỗi, và luật người quản lý cuối cùng (kiểm tra cuối transaction) không thấy việc bàn giao trong cùng một lần lưu. Nếu dùng hàm `security invoker`, RLS kiểm tra lại quyền ở từng câu lệnh: người quản lý tự gỡ quyền của mình sẽ bị chặn giữa chừng | Hàm `public.update_user_access()` dạng `security definer`, kiểm tra `users.manage` một lần ở đầu, làm mọi thay đổi trong một transaction. Có pgTAP (`08-update-user-access.test.sql`). Đổi trạng thái (vô hiệu hóa, kích hoạt lại) vẫn dùng UPDATE bằng phiên người dùng, RLS áp dụng |
+| S5.2 | Server action gọi `requireActiveUser()` cho người vừa bị vô hiệu hóa thì chuyển tới route `/admin/auth/sign-out`, nhưng trình duyệt dừng ở URL đó, không theo chuyển hướng của route | Trong server action (nơi ghi được cookie), `requireActiveUser()` tự đăng xuất rồi chuyển tới `/admin/login?error=...`. Page và layout vẫn đi qua route đăng xuất |
+| S5.3 | Test luật người quản lý cuối cùng phải tạm vô hiệu hóa tài khoản Ban lãnh đạo giả, làm hỏng các test chạy song song. Ngoài ra, sau khi chuyển trang phía client, Next giữ trang trước (ẩn) trong DOM | File `*.exclusive.spec.ts` chạy trong project Playwright `exclusive`, sau khi project desktop và mobile xong. Test tìm phần tử trong đúng vùng của trang (ví dụ form) thay vì cả trang |
 
 ## 10. Phạm vi so với spec
 

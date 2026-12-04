@@ -1,6 +1,7 @@
 import { UserPlus } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
+import { StatusBadge } from "@/components/admin/StatusBadge";
 import { Button } from "@/components/ui/button";
 import { requirePermission } from "@/lib/auth/permissions";
 import { createClient } from "@/lib/supabase/server";
@@ -10,18 +11,11 @@ import {
     parseUserFilters,
     USER_STATUSES,
 } from "@/lib/users/filter";
-import { cn } from "@/lib/utils";
 
 // Admin pages render per request (see the admin layout).
 export const instant = false;
 
 type Named = { name_en: string; name_vi: string; sort_order: number };
-
-const STATUS_STYLES: Record<string, string> = {
-    invited: "bg-brand-gold/15 text-brand-gold-text",
-    active: "bg-success/10 text-success",
-    disabled: "bg-muted text-muted-foreground",
-};
 
 /** User list with filters by title, position, responsibility and status (users.manage). */
 export default async function UsersPage({
@@ -91,14 +85,19 @@ export default async function UsersPage({
             .join(", ") || "—";
 
     const statusBadge = (status: string) => (
-        <span
-            className={cn(
-                "rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap",
-                STATUS_STYLES[status],
-            )}
+        <StatusBadge
+            status={status}
+            label={t(`statuses.${status as (typeof USER_STATUSES)[number]}`)}
+        />
+    );
+    // The name opens the edit page.
+    const nameLink = (u: (typeof users)[number]) => (
+        <Link
+            href={`/admin/users/${u.id}`}
+            className="text-brand-navy underline-offset-4 hover:underline"
         >
-            {t(`statuses.${status as (typeof USER_STATUSES)[number]}`)}
-        </span>
+            {u.fullName}
+        </Link>
     );
     const titlesOf = (u: (typeof users)[number]) =>
         names(u.titleIds.map((id) => titleById.get(id)));
@@ -224,7 +223,7 @@ export default async function UsersPage({
                             >
                                 <div className="flex items-start justify-between gap-2">
                                     <p data-user-name className="font-medium">
-                                        {u.fullName}
+                                        {nameLink(u)}
                                     </p>
                                     {statusBadge(u.status)}
                                 </div>
@@ -285,7 +284,7 @@ export default async function UsersPage({
                                             scope="row"
                                             className="px-3 py-2 font-medium whitespace-nowrap"
                                         >
-                                            {u.fullName}
+                                            {nameLink(u)}
                                         </th>
                                         <td className="px-3 py-2">{u.email}</td>
                                         <td className="px-3 py-2">

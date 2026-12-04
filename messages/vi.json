@@ -131,5 +131,43 @@
             "duplicate": "Email này đã có tài khoản. Hãy tìm người đó trong danh sách người dùng.",
             "failed": "Không hoàn tất được lời mời. Chưa có gì được lưu. Hãy thử lại."
         }
+    },
+    "UserEdit": {
+        "backToUsers": "← Người dùng",
+        "you": "Đây là bạn",
+        "invitedAt": "Được mời",
+        "activatedAt": "Đăng nhập lần đầu",
+        "disabledAt": "Vô hiệu hóa",
+        "editHeading": "Quyền và chức danh",
+        "fullName": "Họ tên",
+        "position": "Chức vụ",
+        "positionHint": "Cùng với nhiệm vụ, quyết định người đó làm được gì. Đổi chức vụ không làm mất các nhiệm vụ đang giao.",
+        "responsibilities": "Nhiệm vụ",
+        "titles": "Chức danh",
+        "titlesHint": "Hiển thị cùng tên. Chức danh không cấp quyền nào.",
+        "save": "Lưu thay đổi",
+        "saving": "Đang lưu…",
+        "saved": "Đã lưu. Quyền mới có hiệu lực từ lần tải trang tiếp theo của người đó.",
+        "appliesNextLoad": "Thay đổi có hiệu lực từ lần tải trang tiếp theo của người đó.",
+        "statusHeading": "Tài khoản",
+        "disableHint": "Người bị vô hiệu hóa không đăng nhập được và bị đăng xuất ở thao tác tiếp theo. Tên của họ vẫn còn trong lịch sử.",
+        "enableHint": "Tài khoản này đang bị vô hiệu hóa. Kích hoạt lại thì người đó đăng nhập được với quyền như cũ.",
+        "disable": "Vô hiệu hóa tài khoản",
+        "enable": "Kích hoạt lại tài khoản",
+        "confirmTitle": "Vô hiệu hóa {name}?",
+        "confirmText": "Người này sẽ bị đăng xuất ở thao tác tiếp theo và không đăng nhập được cho đến khi tài khoản được kích hoạt lại. Không có gì bị xóa.",
+        "confirmSelf": "Đây là tài khoản của bạn. Bạn sẽ bị đăng xuất và không đăng nhập được cho đến khi một người quản lý người dùng khác kích hoạt lại.",
+        "confirmDisable": "Vô hiệu hóa",
+        "cancel": "Hủy",
+        "errors": {
+            "nameRequired": "Hãy nhập họ tên.",
+            "nameTooLong": "Họ tên quá dài (tối đa 120 ký tự).",
+            "positionRequired": "Hãy chọn chức vụ.",
+            "invalid": "Có trường chưa hợp lệ. Hãy kiểm tra lại form.",
+            "notFound": "Người dùng này không còn tồn tại.",
+            "lastManager": "Chưa lưu: sẽ không còn ai quản lý được người dùng. Hãy giao chức vụ Ban lãnh đạo hoặc nhiệm vụ Quản trị hệ thống cho một người khác đang hoạt động trước.",
+            "hiddenTitle": "Chức danh đã ẩn không gán mới được. Hãy tải lại trang rồi thử lại.",
+            "failed": "Không lưu được. Chưa có gì thay đổi. Hãy thử lại."
+        }
     }
 }

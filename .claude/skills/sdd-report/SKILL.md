@@ -27,10 +27,14 @@ Reader: the project owner (church System admin), who wants to know what changed 
 ## Việc đã xong
 | Task | Nội dung | Commit |
 |---|---|---|
+| TNNN | ... | [`abc1234`](https://github.com/PhanNgocTrieu/vec-site/commit/abc1234) |
 
 ## Thay đổi chi tiết
 ### TNNN: <tên task>
-- Thay đổi chính (bằng lời thường; tên file chỉ khi cần), kết quả kiểm thử, quyết định hoặc phát hiện quan trọng.
+- Thay đổi chính (bằng lời thường), kết quả kiểm thử, quyết định hoặc phát hiện quan trọng.
+- **File chính:**
+    - `đường/dẫn/file`: đã thêm hoặc sửa gì (một dòng).
+- **Commit:** [`abc1234`](https://github.com/PhanNgocTrieu/vec-site/commit/abc1234) (toàn bộ thay đổi)
 
 ## Kiểm thử cuối ngày
 Số test unit / pgTAP / e2e đã chạy và kết quả.
@@ -46,6 +50,8 @@ Chỉ khi có (tạo tài khoản dịch vụ, trả lời câu hỏi mở, duy�
 
 ## Rules
 
+- **File chính**: only the 3–6 files that carry the change (new pages, actions, migrations, key helpers, the main test files), each with one line on what changed in it. Skip generated or mechanical files (`database.types.ts`, lockfile, formatting-only edits, messages unless they are the point). Everything else is reached through the commit link.
+- Link every commit to GitHub: `https://github.com/PhanNgocTrieu/vec-site/commit/<hash>` (private repo, the owner can open it). Work not yet committed: `**Commit:** chưa commit`; add the link when the commit exists.
 - Facts only: every item traces to a commit, a task note or a test run. Mark uncommitted work as "chưa commit".
 - Never include secrets, keys, real emails or real personal data (fake `@vision-fake.test` accounts are fine).
 - Update the day's file if it exists instead of rewriting history of other days.

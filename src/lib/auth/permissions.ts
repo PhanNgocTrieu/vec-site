@@ -1,5 +1,7 @@
 import "server-only";
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { createClient } from "@/lib/supabase/server";
 import {
     getCurrentUser,
     type CurrentProfile,
@@ -52,9 +54,27 @@ export async function requireActiveUser(): Promise<ActiveUser> {
     const status = user.profile?.status;
     if (status !== "active" || !user.profile) {
         const reason = status === "disabled" ? "disabled" : "not_invited";
+        // A server action can end the session itself. A page cannot change cookies, so it
+        // goes through the sign-out route; a server action cannot use that route (the
+        // browser would stay on its URL without following its redirect).
+        if (await cookiesWritable()) {
+            const supabase = await createClient();
+            await supabase.auth.signOut({ scope: "local" });
+            redirect(`${LOGIN_PATH}?error=${reason}`);
+        }
         redirect(`${SIGN_OUT_PATH}?reason=${reason}`);
     }
     return { ...user, profile: user.profile };
+}
+
+/** True in a server action or route handler; false while rendering a page or layout. */
+async function cookiesWritable(): Promise<boolean> {
+    try {
+        (await cookies()).delete("vec-cookie-probe");
+        return true;
+    } catch {
+        return false;
+    }
 }
 
 /**

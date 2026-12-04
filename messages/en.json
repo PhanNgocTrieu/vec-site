@@ -131,5 +131,43 @@
             "duplicate": "This email already has an account. Find the person in the user list instead.",
             "failed": "The invitation could not be completed. Nothing was saved. Please try again."
         }
+    },
+    "UserEdit": {
+        "backToUsers": "← Users",
+        "you": "This is you",
+        "invitedAt": "Invited",
+        "activatedAt": "First sign-in",
+        "disabledAt": "Disabled",
+        "editHeading": "Access and titles",
+        "fullName": "Full name",
+        "position": "Position",
+        "positionHint": "Decides what they can do, together with responsibilities. Changing the position keeps the responsibilities.",
+        "responsibilities": "Responsibilities",
+        "titles": "Titles",
+        "titlesHint": "Shown with the name. Titles do not give any access.",
+        "save": "Save changes",
+        "saving": "Saving…",
+        "saved": "Saved. The new access applies from their next page load.",
+        "appliesNextLoad": "Changes apply from the person's next page load.",
+        "statusHeading": "Account",
+        "disableHint": "A disabled person cannot sign in, and is signed out at their next action. Their name stays in the history.",
+        "enableHint": "This account is disabled. Enabling it lets the person sign in again with the same access.",
+        "disable": "Disable account",
+        "enable": "Enable account",
+        "confirmTitle": "Disable {name}?",
+        "confirmText": "They will be signed out at their next action and cannot sign in until the account is enabled again. Nothing is deleted.",
+        "confirmSelf": "This is your own account. You will be signed out and cannot sign in until another user manager enables it again.",
+        "confirmDisable": "Disable",
+        "cancel": "Cancel",
+        "errors": {
+            "nameRequired": "Enter the name.",
+            "nameTooLong": "The name is too long (at most 120 characters).",
+            "positionRequired": "Choose a position.",
+            "invalid": "Some fields are not valid. Check the form and try again.",
+            "notFound": "This user no longer exists.",
+            "lastManager": "Not saved: nobody else would be able to manage users. First give another active person the Pastoral Team position or the System admin responsibility.",
+            "hiddenTitle": "A hidden title cannot be given to someone new. Reload the page and try again.",
+            "failed": "Could not save. Nothing was changed. Please try again."
+        }
     }
 }

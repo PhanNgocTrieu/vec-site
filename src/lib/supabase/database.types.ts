@@ -355,6 +355,16 @@ export type Database = {
                 Args: Record<PropertyKey, never>;
                 Returns: string[];
             };
+            update_user_access: {
+                Args: {
+                    new_full_name: string;
+                    new_position_code: string;
+                    new_responsibility_codes: string[];
+                    new_title_ids: string[];
+                    target_user_id: string;
+                };
+                Returns: undefined;
+            };
         };
         Enums: {
             [_ in never]: never;
