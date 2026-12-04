@@ -422,6 +422,7 @@ Phát hiện thêm, đã áp dụng:
 | S6.1 | Chạy e2e trên bản build (như CI) thì link chuyển sang tiếng Anh của next-intl trỏ `/en` và dừng ở đó: chuyển trang phía client không đi qua bước chuyển hướng `/en` → `/` của proxy | Nút chuyển ngôn ngữ dùng `getPathname()` (địa chỉ thật của trang: `/` cho tiếng Anh) với `next/link`. Test kiểm tra `href` |
 | S6.2 | Trang admin stream nội dung, nên khi `notFound()` chạy, bản build đã gửi mã 200 (kèm `noindex`), không phải 404 như chế độ dev (Next, hướng dẫn streaming, "The HTTP contract") | Chấp nhận: trang admin không công khai, người dùng vẫn thấy trang "không tìm thấy". Test kiểm tra nội dung trang thay vì mã HTTP. Trang công khai vẫn trả 404 |
 | S6.3 | Bản build chạy nhanh hơn dev: test xin mã đăng nhập lần hai trong vòng 1 giây sau lần đầu bị Supabase từ chối (`max_frequency` 1 giây cho mỗi địa chỉ) | Test chờ đủ 1 giây giữa hai lần xin mã. Thời gian chờ email mặc định tăng từ 15 lên 25 giây cho lần chạy song song đầy đủ |
+| S6.4 | Lần chạy đầu trên GitHub: `supabase db query --output-format json` in kết quả khác nhau tùy nơi chạy (trong một AI agent như Claude Code: object có `rows`; trên CI: mảng các dòng), nên helper `queryLocal` lỗi. Ngoài ra test mời người dùng gán tạm chức danh Deacon trong lúc test danh sách đếm đúng số Deacon | `queryLocal` đọc cả hai dạng, mỗi lần một câu lệnh. Test mời dùng chức danh Full-time Staff. Chạy thử như CI ở máy thì bỏ các biến môi trường của agent (`CLAUDECODE`, `AI_AGENT`...) |
 
 ## 10. Phạm vi so với spec
 
