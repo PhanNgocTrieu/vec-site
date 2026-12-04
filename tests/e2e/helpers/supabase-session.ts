@@ -2,29 +2,44 @@ import { createServerClient } from "@supabase/ssr";
 import type { BrowserContext } from "@playwright/test";
 
 /**
- * Creates (if needed) a confirmed user on Supabase local and puts a signed-in
- * session into the browser context, using the same cookie format as the app.
+ * Signs a user in on Supabase local and puts the session into the browser context,
+ * using the same cookie format as the app. Pass an email for a new throwaway user
+ * without a profile, or a seeded fake account ({ email, id }) from fake-data/fixtures.
  * Password sign-in is used only by tests; the app itself signs in by email code or Google.
  */
 export async function signInAs(
     context: BrowserContext,
-    email: string,
+    user: string | { email: string; id: string },
     baseURL: string,
 ) {
+    const email = typeof user === "string" ? user : user.email;
     const url = process.env.SUPABASE_URL!;
     const secretKey = process.env.SUPABASE_SECRET_KEY!;
     const publishableKey = process.env.SUPABASE_PUBLISHABLE_KEY!;
     const password = `test-only-${email}`;
 
-    await fetch(`${url}/auth/v1/admin/users`, {
-        method: "POST",
-        headers: {
-            apikey: secretKey,
-            Authorization: `Bearer ${secretKey}`,
-            "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ email, password, email_confirm: true }),
-    });
+    const headers = {
+        apikey: secretKey,
+        Authorization: `Bearer ${secretKey}`,
+        "Content-Type": "application/json",
+    };
+    if (typeof user === "string") {
+        // New throwaway user (no profile).
+        await fetch(`${url}/auth/v1/admin/users`, {
+            method: "POST",
+            headers,
+            body: JSON.stringify({ email, password, email_confirm: true }),
+        });
+    } else {
+        // Seeded fake account (fake-data/seed): give it a test-only password.
+        const res = await fetch(`${url}/auth/v1/admin/users/${user.id}`, {
+            method: "PUT",
+            headers,
+            body: JSON.stringify({ password }),
+        });
+        if (!res.ok)
+            throw new Error(`Could not prepare ${email}: ${res.status}`);
+    }
 
     const jar: { name: string; value: string }[] = [];
     const supabase = createServerClient(url, publishableKey, {

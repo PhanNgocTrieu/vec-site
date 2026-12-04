@@ -106,14 +106,14 @@ Kết quả của mỗi spike ghi vào mục 9 của `plan.md`. Nếu phải dù
   - `Logo.tsx` (nền sáng, nền tối, chỉ có hình); favicon rút gọn (`icon.svg`, `apple-icon.png`).
   - **Hoàn thành khi**: trang thử hiển thị logo, màu, chữ tiếng Việt đúng; không có mã màu viết cứng trong component.
 
-- [ ] **T016: i18n hoàn chỉnh**
+- [x] **T016: i18n hoàn chỉnh**
   - `messages/en.json`, `vi.json`; merge `vi` lên `en` để chuỗi thiếu hiển thị tiếng Anh.
   - Admin chọn ngôn ngữ theo `profiles.locale` → cookie → `en`; định dạng ngày giờ, số với múi giờ `Asia/Ho_Chi_Minh`.
   - `scripts/check-i18n.ts` (lỗi khi `vi` có key lạ, cảnh báo khi thiếu key).
   - **Hoàn thành khi**: unit test cho merge và check-i18n; xóa thử một key trong `vi.json` thì giao diện hiện tiếng Anh.
 
 - [ ] **T017: Supabase client và kiểm tra quyền ở server**
-  - `lib/supabase/{server,browser,admin}.ts` (`admin.ts` có `import "server-only"`); `getCurrentUser()` cache theo request; `requirePermission()`, `can()`.
+  - `lib/supabase/server.ts` đã có từ T016 (cần để đọc `profiles.locale`); T017 thêm `browser.ts`, `admin.ts`. `lib/supabase/{server,browser,admin}.ts` (`admin.ts` có `import "server-only"`); `getCurrentUser()` cache theo request; `requirePermission()`, `can()`.
   - **Hoàn thành khi**: unit test cho `requirePermission`/`can`; build báo lỗi nếu import `admin.ts` từ component phía client.
 
 - [ ] **T018: Đăng nhập và đăng xuất**

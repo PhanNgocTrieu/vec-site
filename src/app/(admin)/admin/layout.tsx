@@ -5,6 +5,7 @@ import "../../globals.css";
 
 // Every admin page depends on the signed-in user (session, language, permissions),
 // so admin routes render per request instead of from a prerendered shell.
+// Each admin page must also export `instant = false` (checked by tests/unit/admin-pages.test.ts).
 export const instant = false;
 
 export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
