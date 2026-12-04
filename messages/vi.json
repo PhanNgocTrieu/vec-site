@@ -23,7 +23,6 @@
         "forbiddenTitle": "Không có quyền truy cập",
         "forbiddenBody": "Chức vụ và nhiệm vụ của bạn không bao gồm trang này. Nếu cần, hãy liên hệ người quản trị của Hội thánh.",
         "backToDashboard": "Về trang tổng quan",
-        "comingSoon": "Trang này đang được xây dựng.",
         "nav": {
             "label": "Menu quản lý",
             "dashboard": "Tổng quan",
@@ -219,5 +218,41 @@
             "inUse": "Đang có người giữ chức danh này nên không xóa được. Hãy ẩn nó.",
             "failed": "Không lưu được. Hãy thử lại."
         }
+    },
+    "AuditLog": {
+        "title": "Nhật ký thao tác",
+        "intro": "Mọi thay đổi về người dùng, nhiệm vụ, chức danh của họ và danh sách chức danh, mới nhất ở trên. Không ai sửa hoặc xóa được nhật ký. Giờ theo giờ Việt Nam.",
+        "all": "Tất cả",
+        "apply": "Lọc",
+        "clear": "Bỏ lọc",
+        "filters": {
+            "actor": "Người thực hiện",
+            "action": "Hành động",
+            "table": "Dữ liệu",
+            "from": "Từ ngày",
+            "to": "Đến ngày"
+        },
+        "actions": {
+            "insert": "Thêm",
+            "update": "Sửa",
+            "delete": "Xóa"
+        },
+        "tables": {
+            "public_profiles": "Người dùng",
+            "public_user_responsibilities": "Nhiệm vụ",
+            "public_user_titles": "Chức danh của người dùng",
+            "public_titles": "Danh sách chức danh"
+        },
+        "system": "Hệ thống",
+        "deletedTitle": "(chức danh đã xóa)",
+        "details": "{count, plural, other {Xem # trường}}",
+        "field": "Trường",
+        "before": "Trước",
+        "after": "Sau",
+        "empty": "Chưa có gì trong nhật ký.",
+        "emptyFiltered": "Không có mục nào khớp bộ lọc.",
+        "paging": "Trang",
+        "newest": "← Mục mới nhất",
+        "older": "Mục cũ hơn →"
     }
 }

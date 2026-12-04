@@ -197,7 +197,9 @@ Chi tiết đã chốt khi làm T013 (nhật ký):
 - Gắn trigger: `audit.log_change()` cho bảng có cột `id`; bảng khóa kép truyền tên cột khóa làm tham số, ví dụ `audit.log_change('user_id', 'responsibility_code')`, và `record_id` là các giá trị nối bằng `:`.
 - Cập nhật không đổi gì thì không ghi. Thay đổi do hệ thống (migration, seed, service-role) có `actor_id` rỗng.
 - Chặn UPDATE, DELETE, TRUNCATE bằng trigger, có hiệu lực cả với chủ sở hữu bảng.
-- Schema `audit` **chưa mở qua API** (PostgREST chỉ mở `public`). Trang nhật ký (T025) đọc qua một view hoặc hàm trong `public` tôn trọng `audit.view`; chốt khi làm T025.
+- Schema `audit` **không mở qua API** (PostgREST chỉ mở `public`). Đã chốt ở T025: trang nhật ký đọc qua ba hàm `security definer` trong `public`. Mỗi hàm kiểm tra `audit.view` ngay ở đầu, và cả ba chỉ đọc:
+    - `audit_log_entries(actor, action_name, table_filter, date_from, date_to, before_id, page_size)`: mới nhất trước, phân trang theo id (keyset, tối đa 200 dòng một lần). Trả kèm tên người thực hiện và tên người mà dòng nói tới (hồ sơ, hoặc `user_id` của dòng gán).
+    - `audit_log_actors()`, `audit_log_tables()`: các lựa chọn cho bộ lọc.
 
 Chi tiết đã chốt khi làm T012:
 
@@ -264,6 +266,12 @@ Nhật ký lưu **toàn bộ dữ liệu trước và sau**. Hiện ai có `audi
 - Hàm `public.title_holder_counts()` (`security definer`, cần `titles.manage`) chỉ trả về **số** người giữ mỗi chức danh. Lý do: người có `titles.manage` mà không có `users.manage` không đọc được `user_titles` của người khác.
 - Hàm `public.move_title(id, -1|1)` (`security invoker`, RLS áp dụng) đổi chỗ trong một transaction. Hàm khóa các dòng trước khi đánh số lại 10, 20, 30... và chỉ ghi những dòng thật sự đổi, nên nhật ký chỉ có hai dòng cho mỗi lần đổi chỗ.
 - Chức danh đã ẩn: không có trong form mời; ở trang sửa người dùng chỉ hiện với người đang giữ, ghi "(đã ẩn)"; `update_user_access()` chặn gán mới (T023).
+
+**Trang nhật ký** (đã làm ở T025, 2026-12-04; cần `audit.view`):
+
+- `/admin/audit-log`: mỗi trang 50 mục, có liên kết "Mục cũ hơn" và "Mục mới nhất". Bộ lọc qua URL (form GET): người thực hiện, hành động, loại dữ liệu, từ ngày, đến ngày. Ngày tính theo giờ Việt Nam (+07:00, cả hai đầu đều tính trọn ngày); giá trị lạ trên URL bị bỏ qua.
+- Mỗi mục hiện thời điểm, người thực hiện (thay đổi do hệ thống thì ghi "Hệ thống"), hành động và đối tượng bằng lời (ví dụ "Nhiệm vụ: Fake Leader: Media"). Phần "Xem trường" mở bảng trước/sau: với thao tác sửa chỉ hiện trường đã đổi; bỏ `created_at`, `updated_at`.
+- Nhắc lại mục 3.5: ai có `audit.view` thấy toàn bộ dữ liệu trước/sau.
 
 ### 4.3 Kiểm tra quyền ở server
 

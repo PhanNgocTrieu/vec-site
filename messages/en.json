@@ -23,7 +23,6 @@
         "forbiddenTitle": "You do not have access to this page",
         "forbiddenBody": "Your position and responsibilities do not include this page. If you need it, ask the church administrator.",
         "backToDashboard": "Back to the dashboard",
-        "comingSoon": "This page is being built.",
         "nav": {
             "label": "Admin menu",
             "dashboard": "Dashboard",
@@ -219,5 +218,41 @@
             "inUse": "Someone holds this title, so it cannot be deleted. Hide it instead.",
             "failed": "Could not save. Please try again."
         }
+    },
+    "AuditLog": {
+        "title": "Audit log",
+        "intro": "Every change to users, their assignments and titles, newest first. Nobody can change or delete these entries. Times are in Vietnam time.",
+        "all": "All",
+        "apply": "Filter",
+        "clear": "Clear filters",
+        "filters": {
+            "actor": "Done by",
+            "action": "Action",
+            "table": "Data",
+            "from": "From",
+            "to": "To"
+        },
+        "actions": {
+            "insert": "Added",
+            "update": "Changed",
+            "delete": "Removed"
+        },
+        "tables": {
+            "public_profiles": "User",
+            "public_user_responsibilities": "Responsibility",
+            "public_user_titles": "Title of a user",
+            "public_titles": "Title list"
+        },
+        "system": "System",
+        "deletedTitle": "(deleted title)",
+        "details": "{count, plural, one {Show # field} other {Show # fields}}",
+        "field": "Field",
+        "before": "Before",
+        "after": "After",
+        "empty": "Nothing has been logged yet.",
+        "emptyFiltered": "No entries match these filters.",
+        "paging": "Pages",
+        "newest": "← Newest entries",
+        "older": "Older entries →"
     }
 }

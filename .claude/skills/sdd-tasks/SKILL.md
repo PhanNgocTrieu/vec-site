@@ -5,7 +5,7 @@ description: Break an approved plan into an ordered, testable task list (specs/N
 
 # Write the task list
 
-Process reference: `spec-drv-dev/README.md`. Template: `spec-drv-dev/templates/tasks-template.md`. Review checklist: `spec-drv-dev/checklists.md` (Tasks section).
+Process reference: `spec-drv-dev/vec-site/README.md`. Template: `spec-drv-dev/vec-site/templates/tasks-template.md`. Review checklist: `spec-drv-dev/vec-site/checklists.md` (Tasks section).
 
 ## Preconditions
 

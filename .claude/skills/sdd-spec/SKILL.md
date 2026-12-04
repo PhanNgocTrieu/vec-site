@@ -5,7 +5,7 @@ description: Start a new feature in spec-driven development by writing specs/NNN
 
 # Write a feature spec
 
-Process reference: `spec-drv-dev/README.md`. Template: `spec-drv-dev/templates/spec-template.md`. Review checklist: `spec-drv-dev/checklists.md` (Spec section).
+Process reference: `spec-drv-dev/vec-site/README.md`. Template: `spec-drv-dev/vec-site/templates/spec-template.md`. Review checklist: `spec-drv-dev/vec-site/checklists.md` (Spec section).
 
 ## Steps
 

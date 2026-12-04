@@ -5,7 +5,7 @@ description: Handle a change in requirements or approach in spec-driven developm
 
 # Apply a change top-down
 
-Process reference: `spec-drv-dev/README.md`, section "Quản lý thay đổi".
+Process reference: `spec-drv-dev/vec-site/README.md`, section "Quản lý thay đổi".
 
 ## Steps
 

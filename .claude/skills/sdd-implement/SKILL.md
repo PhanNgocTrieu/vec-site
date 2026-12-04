@@ -5,7 +5,7 @@ description: Implement the next unchecked task from the current feature's tasks.
 
 # Implement the next task
 
-Process reference: `spec-drv-dev/README.md`. Checklist: `spec-drv-dev/checklists.md` ("Trước khi đánh dấu một task là xong").
+Process reference: `spec-drv-dev/vec-site/README.md`. Checklist: `spec-drv-dev/vec-site/checklists.md` ("Trước khi đánh dấu một task là xong").
 
 ## Find the task
 

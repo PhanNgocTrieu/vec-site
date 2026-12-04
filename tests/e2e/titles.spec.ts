@@ -67,8 +67,8 @@ test("add, rename, reorder, hide and delete a title", async ({
 
     // Added last, held by nobody, with a generated code.
     await expect(row(page, name)).toContainText("Nobody holds it");
-    const [{ code }] = queryLocal<{ code: string }>(
-        `select code from public.titles where name_en = '${name}'`,
+    const [{ id, code }] = queryLocal<{ id: string; code: string }>(
+        `select id, code from public.titles where name_en = '${name}'`,
     );
     expect(code).toMatch(/^e_e_elder_(desktop|mobile)(_[a-z]+)?$/);
     // The first title cannot move further up.
@@ -126,18 +126,19 @@ test("add, rename, reorder, hide and delete a title", async ({
     await expect(row(page, renamed)).toHaveCount(1);
     await deleteTitle(page, renamed);
 
-    // Every step is in the audit log, by the System admin.
+    // Every step is in the audit log, by the System admin. (By id: codes are reused by
+    // later runs once the title is deleted.)
     const actions = queryLocal<{ action: string }>(
         `select action from audit.log
-         where table_name = 'public.titles' and actor_id = '${fakeUsers.sysadmin.id}'
-           and (new_data->>'code' = '${code}' or old_data->>'code' = '${code}')
+         where table_name = 'public.titles' and record_id = '${id}'
+           and actor_id = '${fakeUsers.sysadmin.id}'
          order by id`,
     ).map((r) => r.action);
+    // Rename, hide and show; the move on desktop may renumber this title too.
     expect(actions[0]).toBe("insert");
     expect(actions.at(-1)).toBe("delete");
-    expect(actions.filter((a) => a === "update").length).toBeGreaterThanOrEqual(
-        4,
-    );
+    expect(actions.slice(1, -1).every((a) => a === "update")).toBe(true);
+    expect(actions.length - 2).toBeGreaterThanOrEqual(3);
 });
 
 test("a hidden title stays with its holder but is not offered to others", async ({

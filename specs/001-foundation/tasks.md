@@ -154,9 +154,10 @@ Kết quả của mỗi spike ghi vào mục 9 của `plan.md`. Nếu phải dù
   - **Hoàn thành khi**: e2e cho thêm, sửa, ẩn; chức danh ẩn không xuất hiện khi gán mới nhưng vẫn hiển thị với người đang giữ.
   - Xong 2026-12-04. Thêm migration `manage_titles` (`title_holder_counts()`, `move_title()`) kèm pgTAP. Mã chức danh tạo từ tên tiếng Anh (plan mục 4.2).
 
-- [ ] **T025: Trang nhật ký thao tác**
+- [x] **T025: Trang nhật ký thao tác**
   - Danh sách có phân trang; lọc theo người thực hiện, loại hành động, bảng, khoảng thời gian; xem chi tiết trước/sau. Cần `audit.view`.
   - **Hoàn thành khi**: e2e: thao tác ở T022–T024 hiện trong nhật ký; bộ lọc đúng; người không có quyền không vào được.
+  - Xong 2026-12-04. Thêm migration `read_audit_log` (ba hàm chỉ đọc, kiểm tra `audit.view`) kèm pgTAP (plan mục 3.4).
 
 - [ ] **T026: Khung trang công khai**
   - Layout (header có logo và nút chuyển ngôn ngữ, footer), trang chủ tạm (tên Hội Thánh và câu tầm nhìn bằng cả hai ngôn ngữ), `<html lang>`, hreflang, tiêu đề theo ngôn ngữ, trang 404.

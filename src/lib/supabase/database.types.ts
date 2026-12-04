@@ -346,6 +346,42 @@ export type Database = {
                 Args: Record<PropertyKey, never>;
                 Returns: number;
             };
+            audit_log_actors: {
+                Args: Record<PropertyKey, never>;
+                Returns: {
+                    actor_id: string;
+                    actor_name: string;
+                }[];
+            };
+            audit_log_entries: {
+                Args: {
+                    action_name?: string;
+                    actor?: string;
+                    before_id?: number;
+                    date_from?: string;
+                    date_to?: string;
+                    page_size?: number;
+                    table_filter?: string;
+                };
+                Returns: {
+                    action: string;
+                    actor_id: string;
+                    actor_name: string;
+                    id: number;
+                    new_data: Json;
+                    occurred_at: string;
+                    old_data: Json;
+                    record_id: string;
+                    table_name: string;
+                    user_name: string;
+                }[];
+            };
+            audit_log_tables: {
+                Args: Record<PropertyKey, never>;
+                Returns: {
+                    table_name: string;
+                }[];
+            };
             has_permission: { Args: { permission: string }; Returns: boolean };
             holds_user_management: {
                 Args: { target_user_id: string };

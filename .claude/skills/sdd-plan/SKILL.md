@@ -5,7 +5,7 @@ description: Write the technical plan (specs/NNN-name/plan.md) for a feature who
 
 # Write a feature plan
 
-Process reference: `spec-drv-dev/README.md`. Template: `spec-drv-dev/templates/plan-template.md`. Review checklist: `spec-drv-dev/checklists.md` (Plan section).
+Process reference: `spec-drv-dev/vec-site/README.md`. Template: `spec-drv-dev/vec-site/templates/plan-template.md`. Review checklist: `spec-drv-dev/vec-site/checklists.md` (Plan section).
 
 ## Preconditions
 
