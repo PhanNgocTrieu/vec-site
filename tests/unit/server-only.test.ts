@@ -11,6 +11,7 @@ const serverOnlyModules = [
     "src/lib/supabase/server.ts",
     "src/lib/auth/session.ts",
     "src/lib/auth/permissions.ts",
+    "src/lib/auth/sign-in.ts",
 ];
 
 function sourceFiles(dir: string): string[] {

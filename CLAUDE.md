@@ -4,7 +4,7 @@ Public website (bilingual, English default) and internal management system for a
 
 Roadmap and decisions: `specs/000-roadmap.md` (Vietnamese). Read it before starting a feature.
 
-**Resuming work in a new session:** read `specs/000-roadmap.md`, then the lowest-numbered `specs/NNN-*/tasks.md` with unchecked tasks; continue at its first unchecked task (`/sdd-implement`). The process itself is documented in `spec-drv-dev/README.md`; skills `/sdd-spec`, `/sdd-plan`, `/sdd-tasks`, `/sdd-implement`, `/sdd-change` follow it.
+**Resuming work in a new session:** read `specs/000-roadmap.md`, then the lowest-numbered `specs/NNN-*/tasks.md` with unchecked tasks; continue at its first unchecked task (`/sdd-implement`). The process itself is documented in `spec-drv-dev/README.md`; skills `/sdd-spec`, `/sdd-plan`, `/sdd-tasks`, `/sdd-implement`, `/sdd-change` follow it. Daily work reports (Vietnamese): `reports/YYYY-MM-DD.md`, written with `/sdd-report` and updated after every finished task.
 
 ## Workflow: spec-driven development
 

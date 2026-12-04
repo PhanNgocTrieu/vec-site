@@ -117,11 +117,12 @@ Kết quả của mỗi spike ghi vào mục 9 của `plan.md`. Nếu phải dù
   - **Hoàn thành khi**: unit test cho `requirePermission`/`can`; build báo lỗi nếu import `admin.ts` từ component phía client.
   - *Ghi chú (2026-12-04)*: thêm `checkPermission()` + `deniedResponse()` cho route handler (401/403); kiểu DB sinh bằng `pnpm db:types` vào `src/lib/supabase/database.types.ts`; `i18n/request.ts` đọc ngôn ngữ qua `getCurrentUser()` (một lượt truy vấn mỗi request). Đã thử: client component import `admin.ts` → `next build` lỗi `'server-only' cannot be imported from a Client Component module`. Trang `/admin/forbidden` làm ở T019.
 
-- [ ] **T018: Đăng nhập và đăng xuất**
+- [x] **T018: Đăng nhập và đăng xuất**
   - `/admin/login`: nhập email → luôn hiện cùng một thông báo → nhập mã; nút Google; chuyển ngôn ngữ trên trang login.
   - `/admin/auth/callback`: đổi code lấy phiên, `activate_current_user()`, chặn tài khoản bị vô hiệu hóa.
   - Đăng xuất.
   - **Hoàn thành khi**: e2e: đăng nhập bằng mã (đọc từ Mailpit); email chưa mời hiện cùng thông báo và không tạo tài khoản; mã sai, hết hạn báo lỗi; tài khoản bị vô hiệu hóa không vào được; đăng xuất về trang login.
+  - *Ghi chú (2026-12-04)*: `tests/e2e/login.spec.ts` (9 test × 2 khổ màn hình). "Mã hết hạn" được kiểm bằng mã đã dùng hoặc đã bị mã mới thay thế: Supabase trả cùng một lỗi (`otp_expired`) cho mọi trường hợp này. Thêm test cho: đường dẫn trong email, tài khoản bị ban (mã bị từ chối như mã sai), tài khoản Auth không có hồ sơ, lỗi `signup_disabled` ở callback. Nút đăng xuất tạm đặt ở trang tổng quan; T019 chuyển vào header. Helper tạo tài khoản thử: `tests/e2e/helpers/test-users.ts`.
 
 - [ ] **T019: Khung admin**
   - Layout `(protected)`: kiểm tra phiên, trạng thái, `admin.access`; sidebar dựng theo quyền, thu gọn trên điện thoại; header (tên, chuyển ngôn ngữ, đăng xuất); trang tổng quan trống; `/admin/forbidden`; thông báo "chưa được giao nhiệm vụ" cho Staff không có nhiệm vụ.

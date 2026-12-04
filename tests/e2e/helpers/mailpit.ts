@@ -80,3 +80,21 @@ export function extractOtp(body: string): string {
     }
     return match[0];
 }
+
+/** Number of messages sent to `email` (after `clearMailbox`, only this test's). */
+export async function countEmails(email: string): Promise<number> {
+    const query = encodeURIComponent(`to:"${email}"`);
+    const { messages_count } = await mailpit<{ messages_count: number }>(
+        `/search?query=${query}&limit=1`,
+    );
+    return messages_count;
+}
+
+/** The sign-in link (Supabase verify URL) from an email's HTML. */
+export function extractSignInLink(html: string): string {
+    const match = html.match(/href="([^"]*\/auth\/v1\/verify[^"]*)"/);
+    if (!match) {
+        throw new Error("No sign-in link found in email");
+    }
+    return match[1].replaceAll("&amp;", "&");
+}

@@ -30,5 +30,6 @@ Process reference: `spec-drv-dev/README.md`. Checklist: `spec-drv-dev/checklists
 1. Run the relevant checks: `pnpm format` then `pnpm format:check` (style rules: skill `code-style`), `pnpm lint`, `pnpm typecheck`, and the tests for this task (unit, `pnpm db:test`, e2e). Before T001 is done, these scripts may not exist yet: run what exists.
 2. Tick the task `[x]` in `tasks.md` only if the criteria pass. If something fails, report it with the output; do not tick.
 3. Update any affected docs (plan, README, `CLAUDE.md` Commands section).
-4. Do not commit or push unless the user asks.
-5. Reply: what was done, how it was verified, anything the user must do, and the next task.
+4. Add the task to today's report `reports/YYYY-MM-DD.md` (skill `sdd-report`).
+5. Do not commit or push unless the user asks.
+6. Reply: what was done, how it was verified, anything the user must do, and the next task.

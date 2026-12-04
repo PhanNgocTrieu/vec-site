@@ -11,6 +11,29 @@
     },
     "Admin": {
         "loginTitle": "Đăng nhập",
-        "dashboardTitle": "Tổng quan"
+        "dashboardTitle": "Tổng quan",
+        "signOut": "Đăng xuất"
+    },
+    "Login": {
+        "intro": "Dành cho người đã được Hội thánh mời vào trang quản lý.",
+        "emailLabel": "Email",
+        "sendCode": "Gửi mã đăng nhập",
+        "codeSent": "Nếu {email} đã được mời, mã đăng nhập 6 số đang được gửi tới. Mã có hiệu lực trong 10 phút. Bạn cũng có thể đăng nhập bằng đường dẫn trong email đó.",
+        "codeLabel": "Mã đăng nhập",
+        "verify": "Đăng nhập",
+        "resend": "Gửi mã mới",
+        "otherEmail": "Dùng email khác",
+        "or": "hoặc",
+        "google": "Đăng nhập bằng Google",
+        "switchLanguage": "English",
+        "errors": {
+            "email_invalid": "Hãy nhập một địa chỉ email hợp lệ.",
+            "code_format": "Mã gồm 6 chữ số.",
+            "code_invalid": "Mã không đúng hoặc đã hết hạn. Hãy kiểm tra lại, hoặc gửi mã mới.",
+            "link_invalid": "Đường dẫn đăng nhập không hợp lệ hoặc đã hết hạn. Hãy nhập email để nhận mã mới.",
+            "not_invited": "Tài khoản này không đăng nhập được. Hãy nhờ người quản trị của Hội thánh gửi lời mời.",
+            "disabled": "Tài khoản này đã bị vô hiệu hóa. Hãy liên hệ người quản trị của Hội thánh.",
+            "google_failed": "Không mở được đăng nhập Google. Hãy thử lại, hoặc đăng nhập bằng email."
+        }
     }
 }

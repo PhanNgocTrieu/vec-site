@@ -11,6 +11,29 @@
     },
     "Admin": {
         "loginTitle": "Sign in",
-        "dashboardTitle": "Dashboard"
+        "dashboardTitle": "Dashboard",
+        "signOut": "Sign out"
+    },
+    "Login": {
+        "intro": "For people the church has invited to the admin area.",
+        "emailLabel": "Email",
+        "sendCode": "Send sign-in code",
+        "codeSent": "If {email} has been invited, a 6-digit sign-in code is on its way. It is valid for 10 minutes. You can also sign in with the link in that email.",
+        "codeLabel": "Sign-in code",
+        "verify": "Sign in",
+        "resend": "Send a new code",
+        "otherEmail": "Use a different email",
+        "or": "or",
+        "google": "Sign in with Google",
+        "switchLanguage": "Tiếng Việt",
+        "errors": {
+            "email_invalid": "Enter a valid email address.",
+            "code_format": "The code has 6 digits.",
+            "code_invalid": "This code is wrong or has expired. Check it, or send a new code.",
+            "link_invalid": "This sign-in link is invalid or has expired. Enter your email to get a new code.",
+            "not_invited": "This account cannot sign in. Ask the church administrator for an invitation.",
+            "disabled": "This account has been disabled. Contact the church administrator.",
+            "google_failed": "Google sign-in could not start. Try again, or sign in with your email."
+        }
     }
 }

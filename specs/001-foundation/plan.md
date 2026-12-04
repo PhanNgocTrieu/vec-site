@@ -230,6 +230,15 @@ Nhật ký lưu **toàn bộ dữ liệu trước và sau**. Hiện ai có `audi
 
 **Callback**: `exchangeCodeForSession` → gọi `activate_current_user()` → kiểm tra `status`; nếu `disabled` thì đăng xuất và báo lỗi → chuyển tới `/admin`.
 
+**Đã làm ở T018:**
+
+- `finishSignIn()` (`lib/auth/sign-in.ts`) dùng chung cho mã email và callback: `activate_current_user()`; trạng thái `disabled` → đăng xuất, báo "tài khoản đã bị vô hiệu hóa"; không có hồ sơ → đăng xuất, báo lỗi chung "chưa được mời"; đồng bộ `user_metadata.locale` từ `profiles.locale` (S1.2).
+- Trang login dùng một server action `login` với `intent` = `send` | `verify` | `change`. Lỗi của `signInWithOtp` (email chưa mời, gửi quá nhiều) không hiển thị; mọi lỗi của `verifyOtp` (sai, hết hạn, đã dùng, tài khoản bị ban) hiện cùng một thông báo.
+- Mã lỗi trên URL `/admin/login?error=`: `not_invited`, `link_invalid`, `disabled`, `google_failed` (danh sách cố định, giá trị lạ bị bỏ qua). Callback: `error_code=signup_disabled` → `not_invited`; `user_banned` → `disabled`; thiếu `code` hoặc đổi code lỗi → `link_invalid`.
+- Đường dẫn trong email dùng luồng PKCE: chỉ dùng được ở **cùng trình duyệt** đã yêu cầu mã (cookie code verifier). Mở ở trình duyệt khác → `link_invalid`, người dùng nhập mã thay thế.
+- Ngôn ngữ trên trang login: server action ghi cookie `NEXT_LOCALE`. Người đã đăng nhập (hồ sơ `active`) vào `/admin/login` được chuyển tới `/admin`.
+- Đăng xuất: `signOut({ scope: "local" })` (chỉ phiên của trình duyệt này) → `/admin/login`.
+
 **Mời người dùng** (server action, cần `users.manage`):
 1. Kiểm tra quyền bằng phiên người dùng.
 2. `auth.admin.inviteUserByEmail(email, { data: { locale, full_name }, redirectTo })` bằng service-role.
