@@ -169,5 +169,55 @@
             "hiddenTitle": "Chức danh đã ẩn không gán mới được. Hãy tải lại trang rồi thử lại.",
             "failed": "Không lưu được. Chưa có gì thay đổi. Hãy thử lại."
         }
+    },
+    "Titles": {
+        "title": "Chức danh",
+        "intro": "Chức danh hiển thị cùng tên người và không cấp quyền nào. Chức danh đang có người giữ thì không xóa được: hãy ẩn nó, người đang giữ vẫn giữ nguyên.",
+        "addButton": "Thêm chức danh",
+        "newTitle": "Thêm chức danh",
+        "editTitle": "Sửa {name}",
+        "backToTitles": "← Chức danh",
+        "noAccess": "Chức danh không cấp quyền; quyền đến từ chức vụ và nhiệm vụ.",
+        "renameHint": "Tên mới hiển thị ngay ở mọi nơi, kể cả với người đang giữ chức danh này.",
+        "fields": {
+            "nameEn": "Tên tiếng Anh",
+            "nameVi": "Tên tiếng Việt",
+            "abbreviationVi": "Viết tắt tiếng Việt (không bắt buộc)"
+        },
+        "abbreviationHint": "Ví dụ MSQN.",
+        "add": "Thêm chức danh",
+        "save": "Lưu thay đổi",
+        "saving": "Đang lưu…",
+        "done": {
+            "added": "Đã thêm chức danh vào cuối danh sách.",
+            "saved": "Đã lưu chức danh."
+        },
+        "empty": "Chưa có chức danh nào.",
+        "hidden": "Đã ẩn",
+        "holders": "{count, plural, =0 {Chưa ai giữ} other {# người đang giữ}}",
+        "moveUp": "Đưa {name} lên",
+        "moveDown": "Đưa {name} xuống",
+        "edit": "Sửa",
+        "editLabel": "Sửa {name}",
+        "hide": "Ẩn",
+        "hideLabel": "Ẩn {name}",
+        "show": "Hiện",
+        "showLabel": "Hiện {name}",
+        "delete": "Xóa",
+        "deleteLabel": "Xóa {name}",
+        "confirmDeleteTitle": "Xóa {name}?",
+        "confirmDeleteText": "Chưa ai giữ chức danh này. Không hoàn tác được; nhật ký thao tác vẫn lưu lại.",
+        "confirmDelete": "Xóa",
+        "cancel": "Hủy",
+        "errors": {
+            "nameEnRequired": "Hãy nhập tên tiếng Anh.",
+            "nameViRequired": "Hãy nhập tên tiếng Việt.",
+            "nameTooLong": "Tên quá dài (tối đa 80 ký tự).",
+            "abbreviationTooLong": "Viết tắt quá dài (tối đa 20 ký tự).",
+            "invalid": "Có trường chưa hợp lệ. Hãy kiểm tra lại form.",
+            "notFound": "Chức danh này không còn tồn tại. Hãy tải lại trang.",
+            "inUse": "Đang có người giữ chức danh này nên không xóa được. Hãy ẩn nó.",
+            "failed": "Không lưu được. Hãy thử lại."
+        }
     }
 }

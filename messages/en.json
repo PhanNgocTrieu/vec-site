@@ -169,5 +169,55 @@
             "hiddenTitle": "A hidden title cannot be given to someone new. Reload the page and try again.",
             "failed": "Could not save. Nothing was changed. Please try again."
         }
+    },
+    "Titles": {
+        "title": "Titles",
+        "intro": "Titles are shown with people's names. They do not give any access. A title someone holds cannot be deleted: hide it instead, and it stays with the people who hold it.",
+        "addButton": "Add a title",
+        "newTitle": "Add a title",
+        "editTitle": "Edit {name}",
+        "backToTitles": "← Titles",
+        "noAccess": "Titles do not give any access; positions and responsibilities do.",
+        "renameHint": "The new name shows everywhere straight away, also for the people who hold this title.",
+        "fields": {
+            "nameEn": "Name in English",
+            "nameVi": "Name in Vietnamese",
+            "abbreviationVi": "Vietnamese abbreviation (optional)"
+        },
+        "abbreviationHint": "For example MSQN.",
+        "add": "Add title",
+        "save": "Save changes",
+        "saving": "Saving…",
+        "done": {
+            "added": "Title added at the end of the list.",
+            "saved": "Title saved."
+        },
+        "empty": "No titles yet.",
+        "hidden": "Hidden",
+        "holders": "{count, plural, =0 {Nobody holds it} one {Held by # person} other {Held by # people}}",
+        "moveUp": "Move {name} up",
+        "moveDown": "Move {name} down",
+        "edit": "Edit",
+        "editLabel": "Edit {name}",
+        "hide": "Hide",
+        "hideLabel": "Hide {name}",
+        "show": "Show",
+        "showLabel": "Show {name}",
+        "delete": "Delete",
+        "deleteLabel": "Delete {name}",
+        "confirmDeleteTitle": "Delete {name}?",
+        "confirmDeleteText": "Nobody holds this title. Deleting it cannot be undone; the audit log keeps a record.",
+        "confirmDelete": "Delete",
+        "cancel": "Cancel",
+        "errors": {
+            "nameEnRequired": "Enter the English name.",
+            "nameViRequired": "Enter the Vietnamese name.",
+            "nameTooLong": "The name is too long (at most 80 characters).",
+            "abbreviationTooLong": "The abbreviation is too long (at most 20 characters).",
+            "invalid": "Some fields are not valid. Check the form and try again.",
+            "notFound": "This title no longer exists. Reload the page.",
+            "inUse": "Someone holds this title, so it cannot be deleted. Hide it instead.",
+            "failed": "Could not save. Please try again."
+        }
     }
 }

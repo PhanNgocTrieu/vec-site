@@ -149,9 +149,10 @@ Kết quả của mỗi spike ghi vào mục 9 của `plan.md`. Nếu phải dù
   - **Hoàn thành khi**: e2e: đổi nhiệm vụ thì menu của người đó thay đổi ở lần tải trang tiếp theo; người bị vô hiệu hóa đang mở trang bị đăng xuất ở thao tác tiếp theo; không gỡ được người quản lý cuối cùng.
   - Xong 2026-12-04. Thêm migration `update_user_access` (sửa trong một transaction, plan mục 9 S5.1) kèm pgTAP. Sửa `requireActiveUser()` cho server action (S5.2). Thêm project Playwright `exclusive` cho test luật người quản lý cuối cùng (S5.3).
 
-- [ ] **T024: Quản lý chức danh**
+- [x] **T024: Quản lý chức danh**
   - Danh sách, thêm, sửa tên Anh/Việt và viết tắt, sắp xếp, ẩn/hiện. Chức danh đang gán không có nút xóa. Cần `titles.manage`.
   - **Hoàn thành khi**: e2e cho thêm, sửa, ẩn; chức danh ẩn không xuất hiện khi gán mới nhưng vẫn hiển thị với người đang giữ.
+  - Xong 2026-12-04. Thêm migration `manage_titles` (`title_holder_counts()`, `move_title()`) kèm pgTAP. Mã chức danh tạo từ tên tiếng Anh (plan mục 4.2).
 
 - [ ] **T025: Trang nhật ký thao tác**
   - Danh sách có phân trang; lọc theo người thực hiện, loại hành động, bảng, khoảng thời gian; xem chi tiết trước/sau. Cần `audit.view`.

@@ -52,7 +52,7 @@ select results_eq(
 select is(
     (select count(*)::int from audit.log
      where record_id like 'aaaaaaaa-0000-4000-8000-000000000003%'
-       and actor_id = 'aaaaaaaa-0000-4000-8000-000000000009'),
+       and actor_id = 'aaaaaaaa-0000-4000-8000-000000000009' and occurred_at = now()),
     6, 'audit: 1 profile update, 2 responsibilities and 2 titles added, 1 title removed, all by the caller'
 );
 
@@ -65,7 +65,8 @@ select public.update_user_access(
 reset role;
 select is(
     (select count(*)::int from audit.log
-     where record_id like 'aaaaaaaa-0000-4000-8000-000000000003%' and actor_id is not null),
+     where record_id like 'aaaaaaaa-0000-4000-8000-000000000003%' and actor_id is not null
+       and occurred_at = now()),
     6, 'an unchanged edit writes no audit rows'
 );
 

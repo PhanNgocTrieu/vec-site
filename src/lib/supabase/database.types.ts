@@ -351,9 +351,20 @@ export type Database = {
                 Args: { target_user_id: string };
                 Returns: boolean;
             };
+            move_title: {
+                Args: { direction: number; target_title_id: string };
+                Returns: undefined;
+            };
             my_permissions: {
                 Args: Record<PropertyKey, never>;
                 Returns: string[];
+            };
+            title_holder_counts: {
+                Args: Record<PropertyKey, never>;
+                Returns: {
+                    holders: number;
+                    title_id: string;
+                }[];
             };
             update_user_access: {
                 Args: {

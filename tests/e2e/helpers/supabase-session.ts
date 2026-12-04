@@ -60,7 +60,11 @@ export async function signInAs(
     // Tests running in parallel may prepare the same seeded account at the same moment,
     // and a sign-in can then fail once: try first, set the password only when needed, retry.
     let { error } = await supabase.auth.signInWithPassword({ email, password });
-    for (let attempt = 0; error && attempt < 3; attempt++) {
+    for (let attempt = 0; error && attempt < 5; attempt++) {
+        // Spread the retries of parallel tests apart.
+        if (attempt > 0) {
+            await new Promise((r) => setTimeout(r, 200 + Math.random() * 400));
+        }
         await setPassword();
         ({ error } = await supabase.auth.signInWithPassword({
             email,

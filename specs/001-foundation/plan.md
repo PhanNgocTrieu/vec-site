@@ -257,6 +257,14 @@ Nhật ký lưu **toàn bộ dữ liệu trước và sau**. Hiện ai có `audi
 - Lỗi `VEC01` hiện thông báo dễ hiểu: phải giao Ban lãnh đạo hoặc Quản trị hệ thống cho một người khác đang hoạt động trước.
 - `requireActiveUser()` trong **server action**: đăng xuất ngay rồi chuyển tới `/admin/login?error=...` (mục 9, S5.2).
 
+**Quản lý chức danh** (đã làm ở T024, 2026-12-04; cần `titles.manage`):
+
+- `/admin/titles`: danh sách theo thứ tự hiển thị. Mỗi dòng có tên Anh, Việt, viết tắt và số người đang giữ, cùng các nút đưa lên, đưa xuống, sửa, ẩn hoặc hiện. Nút xóa (có hộp xác nhận) chỉ có khi chưa ai giữ; nếu vẫn xóa nhầm thì FK chặn và báo lỗi dễ hiểu. Thêm ở `/admin/titles/new`, sửa ở `/admin/titles/[id]`.
+- Chức danh mới đứng cuối danh sách. Mã (`code`) được tạo từ tên tiếng Anh: bỏ dấu; mã chỉ cho phép chữ thường và `_`, nên chữ số cũng bị bỏ; trùng thì thêm hậu tố chữ (`_b`, `_c`...). Mã không hiển thị và không đổi khi đổi tên.
+- Hàm `public.title_holder_counts()` (`security definer`, cần `titles.manage`) chỉ trả về **số** người giữ mỗi chức danh. Lý do: người có `titles.manage` mà không có `users.manage` không đọc được `user_titles` của người khác.
+- Hàm `public.move_title(id, -1|1)` (`security invoker`, RLS áp dụng) đổi chỗ trong một transaction. Hàm khóa các dòng trước khi đánh số lại 10, 20, 30... và chỉ ghi những dòng thật sự đổi, nên nhật ký chỉ có hai dòng cho mỗi lần đổi chỗ.
+- Chức danh đã ẩn: không có trong form mời; ở trang sửa người dùng chỉ hiện với người đang giữ, ghi "(đã ẩn)"; `update_user_access()` chặn gán mới (T023).
+
 ### 4.3 Kiểm tra quyền ở server
 
 - `getCurrentUser()`: lấy user, profile, danh sách quyền (một lần gọi `my_permissions()`), cache bằng React `cache()` theo request.
@@ -393,6 +401,7 @@ Phát hiện thêm, đã áp dụng:
 | S5.1 | Qua API, mỗi request là một transaction riêng. Sửa hồ sơ, nhiệm vụ và chức danh bằng nhiều request có thể lưu dở khi một bước lỗi, và luật người quản lý cuối cùng (kiểm tra cuối transaction) không thấy việc bàn giao trong cùng một lần lưu. Nếu dùng hàm `security invoker`, RLS kiểm tra lại quyền ở từng câu lệnh: người quản lý tự gỡ quyền của mình sẽ bị chặn giữa chừng | Hàm `public.update_user_access()` dạng `security definer`, kiểm tra `users.manage` một lần ở đầu, làm mọi thay đổi trong một transaction. Có pgTAP (`08-update-user-access.test.sql`). Đổi trạng thái (vô hiệu hóa, kích hoạt lại) vẫn dùng UPDATE bằng phiên người dùng, RLS áp dụng |
 | S5.2 | Server action gọi `requireActiveUser()` cho người vừa bị vô hiệu hóa thì chuyển tới route `/admin/auth/sign-out`, nhưng trình duyệt dừng ở URL đó, không theo chuyển hướng của route | Trong server action (nơi ghi được cookie), `requireActiveUser()` tự đăng xuất rồi chuyển tới `/admin/login?error=...`. Page và layout vẫn đi qua route đăng xuất |
 | S5.3 | Test luật người quản lý cuối cùng phải tạm vô hiệu hóa tài khoản Ban lãnh đạo giả, làm hỏng các test chạy song song. Ngoài ra, sau khi chuyển trang phía client, Next giữ trang trước (ẩn) trong DOM | File `*.exclusive.spec.ts` chạy trong project Playwright `exclusive`, sau khi project desktop và mobile xong. Test tìm phần tử trong đúng vùng của trang (ví dụ form) thay vì cả trang |
+| S5.4 | pgTAP đếm dòng nhật ký bị sai khi e2e đã chạy trước trên cùng database | Test chỉ đếm dòng trong transaction của chính nó (`occurred_at = now()`) |
 
 ## 10. Phạm vi so với spec
 
