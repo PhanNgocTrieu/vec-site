@@ -166,11 +166,11 @@ Kết quả của mỗi spike ghi vào mục 9 của `plan.md`. Nếu phải dù
 
 ## E. CI và deploy
 
-- [ ] **T027: GitHub và CI**
+- [x] **T027: GitHub và CI**
   - Tạo repo, push code (repo private lúc đầu, chuyển public 2026-12-05 để bật bảo vệ nhánh: plan mục 8). Workflow theo plan mục 8: lint → typecheck → check-i18n → Vitest → Supabase local + pgTAP → build → Playwright. Bật branch protection cho `main`.
   - **Hoàn thành khi**: một PR thử chạy CI qua; PR làm hỏng test thì không merge được.
   - **Cần**: GitHub.
-  - *Đang làm (2026-12-05)*: đã có `.github/workflows/ci.yml` (plan mục 8). Chạy thử ở máy đúng như CI (e2e trên bản build): lộ ra 3 khác biệt so với chế độ dev, đã sửa (plan mục 9, S6.1–S6.3). PR thử #1: CI qua sau khi sửa thêm S6.4. Repo chuyển public để bật bảo vệ nhánh (repo private cần GitHub Pro).
+  - Xong 2026-12-05. `.github/workflows/ci.yml` (plan mục 8); e2e chạy trên bản build, lộ ra và đã sửa 4 khác biệt (plan mục 9, S6.1–S6.4). Repo chuyển public để bật bảo vệ nhánh: `main` chỉ nhận PR đã qua job "Lint, test and build", áp dụng cả admin. PR #1 qua CI và đã merge; PR #2 (cố tình hỏng unit test) bị CI báo lỗi và GitHub chặn merge, đã đóng.
 
 - [ ] **T028: Script vận hành**
   - `pnpm bootstrap:admin <email> "<họ tên>"`: tạo tài khoản quản trị đầu tiên (chức vụ do người chạy chọn, nhiệm vụ `system_admin`). Email truyền vào lúc chạy, không lưu trong repo.
