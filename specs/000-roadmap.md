@@ -49,7 +49,7 @@
 - **Tên miền tạm**: deploy trên tên miền con `*.vercel.app` cho đến khi mua tên miền riêng.
 - **Nhận diện tạm**: chưa có logo và màu, nên phase 1 dùng bộ design token (màu, font) đặt ở một chỗ. Khi có logo và màu chính thức chỉ cần thay token, không phải sửa từng trang.
 - **Kiểm thử**: Vitest (logic), Playwright (luồng chính), test RLS bằng SQL.
-- **CI**: GitHub Actions chạy lint, typecheck, test cho mỗi PR.
+- **CI**: GitHub Actions chạy lint, typecheck, test cho mỗi PR. Repo GitHub **public** (từ 2026-12-05) để bật bảo vệ nhánh miễn phí: `main` chỉ nhận PR đã qua CI. Vì vậy repo tuyệt đối không chứa secret hay dữ liệu thật.
 
 ## 4. Mô hình dữ liệu (sơ bộ)
 

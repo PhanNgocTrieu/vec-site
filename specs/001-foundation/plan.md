@@ -351,7 +351,12 @@ Publishable key của staging và production đặt trong biến môi trường 
 
 **Workflow** (`.github/workflows/ci.yml`, T027): một job chạy trên mỗi PR vào `main` và mỗi lần push lên `main`. Thứ tự: format → lint → typecheck → check-i18n → Vitest → `supabase start` (đã áp migration và seed, nên không cần `db reset`; bỏ các dịch vụ test không dùng như Studio, Storage, Realtime) → pgTAP → `pnpm env:local` + build → Playwright chạy trên **bản build** (`next start`, retry 2 lần). Không dùng secret nào: CI chỉ chạy Supabase local với dữ liệu giả. Google provider nhận giá trị giữ chỗ (không phải thông tin thật) để Supabase local khởi động. Khi lỗi, kết quả Playwright được giữ 7 ngày.
 
-**Bảo vệ nhánh**: GitHub chỉ cho bật trên repo private khi tài khoản có GitHub Pro (API trả 403). Cách xử lý do người dùng chọn (xem tasks T027).
+**Bảo vệ nhánh**: GitHub chỉ cho bật trên repo private khi tài khoản có GitHub Pro (API trả 403). **Quyết định (2026-12-05, người dùng chọn): chuyển repo sang public** để bật bảo vệ nhánh miễn phí. Hệ quả:
+
+- Ai cũng đọc được code, spec, báo cáo và dữ liệu giả. Quy tắc cũ càng phải giữ chặt: không secret, không dữ liệu thật, không email thật trong repo (email System admin chỉ nhập lúc chạy `bootstrap:admin`). `reports/fake-data.md` vẫn bị git bỏ qua.
+- Email tác giả trong lịch sử commit là email cá nhân của người dùng; người dùng chấp nhận giữ nguyên.
+- `main` chỉ nhận thay đổi qua PR, và PR phải qua job CI "Lint, test and build". Workflow không dùng secret, nên PR từ fork chạy CI không lấy được gì.
+- Secret của staging và production chỉ ở Vercel, Supabase dashboard và GitHub Secrets (sau này), không bao giờ ở repo.
 
 **Deploy production** (merge vào `main`): job chạy `supabase db push --db-url $PROD_DATABASE_URL` lên production → Vercel deploy → `check-no-fake-data`.
 
