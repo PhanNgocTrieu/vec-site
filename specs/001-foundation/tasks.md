@@ -159,9 +159,10 @@ Kết quả của mỗi spike ghi vào mục 9 của `plan.md`. Nếu phải dù
   - **Hoàn thành khi**: e2e: thao tác ở T022–T024 hiện trong nhật ký; bộ lọc đúng; người không có quyền không vào được.
   - Xong 2026-12-04. Thêm migration `read_audit_log` (ba hàm chỉ đọc, kiểm tra `audit.view`) kèm pgTAP (plan mục 3.4).
 
-- [ ] **T026: Khung trang công khai**
+- [x] **T026: Khung trang công khai**
   - Layout (header có logo và nút chuyển ngôn ngữ, footer), trang chủ tạm (tên Hội Thánh và câu tầm nhìn bằng cả hai ngôn ngữ), `<html lang>`, hreflang, tiêu đề theo ngôn ngữ, trang 404.
   - **Hoàn thành khi**: e2e: chuyển ngôn ngữ giữ nguyên trang; thẻ `lang` và hreflang đúng.
+  - Xong 2026-12-05. Hreflang và canonical dùng `NEXT_PUBLIC_SITE_URL` (đặt cho từng môi trường ở T030). Plan mục 5.
 
 ## E. CI và deploy
 
@@ -181,7 +182,7 @@ Kết quả của mỗi spike ghi vào mục 9 của `plan.md`. Nếu phải dù
   - **Cần**: Supabase staging, Resend, Google Cloud.
 
 - [ ] **T030: Vercel**
-  - Nối repo; biến môi trường Preview (staging) và Production (production); xác nhận lại điều khoản gói Hobby.
+  - Nối repo; biến môi trường Preview (staging) và Production (production), gồm `NEXT_PUBLIC_SITE_URL` đúng địa chỉ của môi trường (dùng cho hreflang, canonical); xác nhận lại điều khoản gói Hobby.
   - **Hoàn thành khi**: mỗi PR có link preview chạy với staging; đăng nhập trên preview được.
   - **Cần**: Vercel.
 

@@ -11,7 +11,7 @@ test.describe("public locale routing", () => {
             "Vision English Church",
         );
         await expect(
-            page.getByText("Becoming a family of disciples"),
+            page.getByRole("main").getByText("Becoming a family of disciples"),
         ).toBeVisible();
     });
 
@@ -19,7 +19,9 @@ test.describe("public locale routing", () => {
         const response = await page.goto("/vi");
         expect(response?.status()).toBe(200);
         await expect(page.locator("html")).toHaveAttribute("lang", "vi");
-        await expect(page.getByText("Trở nên gia đình môn đồ")).toBeVisible();
+        await expect(
+            page.getByRole("main").getByText("Trở nên gia đình môn đồ"),
+        ).toBeVisible();
     });
 
     test("/en redirects to / (English has no prefix)", async ({ page }) => {

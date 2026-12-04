@@ -290,6 +290,11 @@ Nhật ký lưu **toàn bộ dữ liệu trước và sau**. Hiện ai có `audi
 ## 5. i18n
 
 - **Trang công khai**: next-intl routing, `locales: ['en','vi']`, `defaultLocale: 'en'`, `localePrefix: 'as-needed'` (tiếng Anh ở `/`, tiếng Việt ở `/vi`). Tắt tự nhận ngôn ngữ trình duyệt để URL luôn ổn định. Layout xuất `<html lang>` và `alternates.languages` (hreflang). Locale lạ → 404 (next-intl xử lý).
+- Đã làm ở T026 (2026-12-05):
+    - `i18n/navigation.ts` (`createNavigation`): `Link` và `usePathname` theo ngôn ngữ. Nút chuyển ngôn ngữ ở header (`components/public/LanguageSwitcher.tsx`) giữ nguyên trang, kể cả trang 404 (`/abc` ↔ `/vi/abc`); tên ngôn ngữ viết bằng chính ngôn ngữ đó, có `lang` và `hreflang`.
+    - Layout công khai: link bỏ qua tới nội dung, header (logo kèm tên, về trang chủ), `main#content`, footer (tên và câu tầm nhìn). Tiêu đề theo mẫu `%s | Vision English Church`; mô tả là câu tầm nhìn theo ngôn ngữ.
+    - `lib/site.ts`: `localeAlternates(path, locale)` cho canonical và hreflang (`en`, `vi`, `x-default` = tiếng Anh); địa chỉ tuyệt đối lấy từ `NEXT_PUBLIC_SITE_URL`, nên mỗi môi trường trên Vercel phải đặt biến này (T030). Mỗi trang công khai sau này gọi hàm này trong `generateMetadata`.
+    - Trang 404 nằm trong layout (có header, footer), có tiêu đề theo ngôn ngữ và link về trang chủ. `/en` và `/vi` vẫn là trang tĩnh.
 - **Admin**: next-intl không dùng routing. `i18n/request.ts` chọn ngôn ngữ theo thứ tự: `profiles.locale` → cookie `NEXT_LOCALE` (trang login) → `en`. Đổi ngôn ngữ (trang cá nhân hoặc nút ở header) cập nhật `profiles.locale`, cookie và `user_metadata.locale` qua `saveOwnProfile()` (`lib/auth/account.ts`).
 - **Messages**: `messages/en.json` là bản gốc; khi nạp `vi` thì merge sâu lên trên `en`, nên chuỗi thiếu tự hiển thị tiếng Anh. `scripts/check-i18n.ts` chạy trong CI: **lỗi** nếu `vi.json` có key không có trong `en.json`; **cảnh báo** nếu `vi.json` thiếu key.
 - **Định dạng**: dùng `useFormatter` của next-intl cho ngày giờ và số. Múi giờ cố định `Asia/Ho_Chi_Minh`.

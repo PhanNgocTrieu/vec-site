@@ -1,28 +1,35 @@
+import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
+import type { Locale } from "@/i18n/routing";
+import { localeAlternates } from "@/lib/site";
+
+export async function generateMetadata({
+    params,
+}: PageProps<"/[locale]">): Promise<Metadata> {
+    const { locale } = await params;
+    const t = await getTranslations({ locale, namespace: "Public" });
+    return {
+        // The home page shows the church name alone, without the template.
+        title: { absolute: t("churchName") },
+        alternates: localeAlternates("/", locale as Locale),
+    };
+}
 
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
     const { locale } = await params;
     setRequestLocale(locale);
     const t = await getTranslations("Public");
-    const otherHref = locale === "vi" ? "/" : "/vi";
 
-    // Temporary home page (001): shows the logo, brand colours and Vietnamese text.
-    // The real page comes with 001 T026 and 002-public-site.
+    // Temporary home page (001): the church name and vision in the page's language.
+    // The real home page comes with 002-public-site.
     return (
-        <main className="mx-auto flex max-w-2xl flex-col items-start gap-6 px-6 py-16">
+        <div className="mx-auto flex max-w-2xl flex-col items-start gap-6 px-6 py-16">
             <Logo size={72} />
             <h1 className="font-heading text-brand-navy text-3xl font-semibold">
                 {t("churchName")}
             </h1>
             <p className="text-lg">{t("vision")}</p>
-            <Link
-                href={otherHref}
-                className="text-brand-gold-text font-medium underline underline-offset-4"
-            >
-                {t("switchLanguage")}
-            </Link>
-        </main>
+        </div>
     );
 }
