@@ -102,5 +102,34 @@
             "active": "Active",
             "disabled": "Disabled"
         }
+    },
+    "Invite": {
+        "title": "Invite a user",
+        "intro": "The person receives an email to sign in. They appear in the list as Invited until they sign in for the first time.",
+        "backToUsers": "← Users",
+        "fullName": "Full name",
+        "email": "Email",
+        "language": "Language",
+        "languageHint": "For the invitation email and the admin area. They can change it later.",
+        "position": "Position",
+        "choosePosition": "Choose a position",
+        "positionHint": "Decides what they can do, together with responsibilities. Always chosen here, never taken from the titles.",
+        "responsibilities": "Responsibilities",
+        "titles": "Titles",
+        "titlesHint": "Shown with the name. Titles do not give any access.",
+        "submit": "Send invitation",
+        "sending": "Sending…",
+        "sent": "Invitation sent to {email}.",
+        "seeInvited": "See invited users",
+        "inviteButton": "Invite a user",
+        "errors": {
+            "nameRequired": "Enter the full name.",
+            "nameTooLong": "The name is too long (at most 120 characters).",
+            "emailInvalid": "Enter a valid email address.",
+            "positionRequired": "Choose a position.",
+            "invalid": "Some fields are not valid. Check the form and try again.",
+            "duplicate": "This email already has an account. Find the person in the user list instead.",
+            "failed": "The invitation could not be completed. Nothing was saved. Please try again."
+        }
     }
 }

@@ -102,5 +102,34 @@
             "active": "Đang hoạt động",
             "disabled": "Đã vô hiệu hóa"
         }
+    },
+    "Invite": {
+        "title": "Mời người dùng",
+        "intro": "Người được mời sẽ nhận email để đăng nhập. Họ hiện trong danh sách với trạng thái Đã mời cho đến lần đăng nhập đầu tiên.",
+        "backToUsers": "← Người dùng",
+        "fullName": "Họ tên",
+        "email": "Email",
+        "language": "Ngôn ngữ",
+        "languageHint": "Dùng cho email mời và trang quản lý. Người đó có thể đổi sau.",
+        "position": "Chức vụ",
+        "choosePosition": "Chọn chức vụ",
+        "positionHint": "Cùng với nhiệm vụ, quyết định người đó làm được gì. Luôn chọn ở đây, không suy ra từ chức danh.",
+        "responsibilities": "Nhiệm vụ",
+        "titles": "Chức danh",
+        "titlesHint": "Hiển thị cùng tên. Chức danh không cấp quyền nào.",
+        "submit": "Gửi lời mời",
+        "sending": "Đang gửi…",
+        "sent": "Đã gửi lời mời tới {email}.",
+        "seeInvited": "Xem người đã mời",
+        "inviteButton": "Mời người dùng",
+        "errors": {
+            "nameRequired": "Hãy nhập họ tên.",
+            "nameTooLong": "Họ tên quá dài (tối đa 120 ký tự).",
+            "emailInvalid": "Hãy nhập một địa chỉ email hợp lệ.",
+            "positionRequired": "Hãy chọn chức vụ.",
+            "invalid": "Có trường chưa hợp lệ. Hãy kiểm tra lại form.",
+            "duplicate": "Email này đã có tài khoản. Hãy tìm người đó trong danh sách người dùng.",
+            "failed": "Không hoàn tất được lời mời. Chưa có gì được lưu. Hãy thử lại."
+        }
     }
 }

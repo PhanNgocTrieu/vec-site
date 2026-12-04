@@ -139,9 +139,10 @@ Kết quả của mỗi spike ghi vào mục 9 của `plan.md`. Nếu phải dù
   - **Hoàn thành khi**: e2e: bộ lọc đúng; người không có `users.manage` không vào được.
   - *Ghi chú (2026-12-04)*: bộ lọc nằm trên URL (`?title=&position=&responsibility=&status=`, form GET, chạy được không cần JavaScript); giá trị lạ bị bỏ qua. Đọc toàn bộ danh sách bằng phiên người dùng (RLS) rồi lọc ở server bằng hàm thuần `lib/users/filter.ts` (dưới 300 người); sắp xếp theo tên theo ngôn ngữ đang dùng. Chức danh đã ẩn vẫn lọc được, có ghi "(đã ẩn)". Trên điện thoại hiện dạng thẻ thay cho bảng (bảng rộng làm mất cột Trạng thái). Test: `tests/e2e/users.spec.ts`, `tests/unit/user-filter.test.ts`.
 
-- [ ] **T022: Mời người dùng**
+- [x] **T022: Mời người dùng**
   - Form (zod): họ tên, email, ngôn ngữ, chức danh (nhiều), chức vụ (một, bắt buộc chọn tay), nhiệm vụ (nhiều). Server action theo plan 4.2, gồm bước bù trừ khi lỗi. Báo trùng email.
   - **Hoàn thành khi**: e2e: mời → email trong Mailpit đúng ngôn ngữ → người được mời đăng nhập được, trạng thái chuyển `active`; mời trùng email bị báo lỗi; nhật ký ghi đúng người mời.
+  - *Ghi chú (2026-12-04)*: **đổi so với plan ban đầu** (plan 4.2 và mục 9, S4.1): email mời dẫn tới trang đăng nhập thay vì đường dẫn kèm token, và email được đánh dấu xác nhận ngay khi mời, vì Supabase không gửi mã cho người chưa xác nhận khi đã tắt đăng ký, còn đường dẫn mời chỉ có hạn 10 phút. Trang `/admin/users/invite` (nút "Mời người dùng" ở danh sách); chức vụ không có giá trị mặc định; chỉ hiện chức danh chưa ẩn. Test: `tests/e2e/invite.spec.ts` (mời tiếng Việt → email → đăng nhập bằng mã → `active`; nhật ký ghi người mời cho hồ sơ và từng gán; trùng email kể cả khác chữ hoa; bù trừ khi lưu lỗi; bắt buộc chọn chức vụ; quyền), `tests/unit/invite-schema.test.ts`.
 
 - [ ] **T023: Sửa và vô hiệu hóa người dùng**
   - Sửa chức danh, chức vụ, nhiệm vụ; vô hiệu hóa (có hộp xác nhận) và kích hoạt lại; thông báo dễ hiểu khi chạm luật "người quản lý cuối cùng".
@@ -172,7 +173,7 @@ Kết quả của mỗi spike ghi vào mục 9 của `plan.md`. Nếu phải dù
   - **Hoàn thành khi**: chạy được với Supabase local; unit test cho phần kiểm tra tham số.
 
 - [ ] **T029: Staging**
-  - Supabase staging: tắt đăng ký, redirect URL, Google provider, SMTP Resend (chế độ thử nghiệm), mẫu email (dán tay tiêu đề và nội dung từ `supabase/templates/`, xem plan mục 9). Đẩy migration và seed bằng `--db-url`. Thêm `STAGING_DATABASE_URL` vào GitHub Secrets.
+  - Supabase staging: tắt đăng ký, redirect URL, Google provider, SMTP Resend (chế độ thử nghiệm), mẫu email (dán tay tiêu đề và nội dung từ `supabase/templates/`, xem plan mục 9; mẫu mời đã đổi ở T022). Site URL phải đúng địa chỉ của môi trường: email mời dẫn tới `{Site URL}/admin/login`. Đẩy migration và seed bằng `--db-url`. Thêm `STAGING_DATABASE_URL` vào GitHub Secrets.
   - **Hoàn thành khi**: staging có schema và dữ liệu giả; bạn nhận được email mã đăng nhập ở hộp thư của mình.
   - **Cần**: Supabase staging, Resend, Google Cloud.
 

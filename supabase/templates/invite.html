@@ -2,24 +2,25 @@
 <h2>Bạn được mời vào trang quản lý Vision English Church</h2>
 <p>Chào {{ .Data.full_name }},</p>
 <p>
-    Bạn đã được mời sử dụng trang quản lý của Vision English Church. Bấm vào
-    đường dẫn dưới đây để đăng nhập lần đầu:
+    Bạn đã được mời sử dụng trang quản lý của Vision English Church. Để đăng
+    nhập, mở trang dưới đây và nhập địa chỉ email này. Hệ thống sẽ gửi cho bạn
+    một mã đăng nhập 6 số. Nếu đây là địa chỉ Google, bạn cũng có thể bấm "Đăng
+    nhập bằng Google".
 </p>
-<p><a href="{{ .ConfirmationURL }}">Đăng nhập</a></p>
-<p>
-    Đường dẫn chỉ dùng được một lần. Nếu bạn không chờ lời mời này, hãy bỏ qua
-    email.
-</p>
+<p><a href="{{ .SiteURL }}/admin/login">{{ .SiteURL }}/admin/login</a></p>
+<p>Lời mời không hết hạn. Nếu bạn không chờ lời mời này, hãy bỏ qua email.</p>
 {{ else }}
 <h2>You are invited to the Vision English Church admin</h2>
 <p>Hello {{ .Data.full_name }},</p>
 <p>
-    You have been invited to use the Vision English Church admin area. Follow
-    the link below to sign in for the first time:
+    You have been invited to use the Vision English Church admin area. To sign
+    in, open the page below and enter this email address. We will send you a
+    6-digit sign-in code. If this is a Google address, you can also choose "Sign
+    in with Google".
 </p>
-<p><a href="{{ .ConfirmationURL }}">Sign in</a></p>
+<p><a href="{{ .SiteURL }}/admin/login">{{ .SiteURL }}/admin/login</a></p>
 <p>
-    The link can be used only once. If you were not expecting this invitation,
-    you can ignore this email.
+    The invitation does not expire. If you were not expecting it, you can ignore
+    this email.
 </p>
 {{ end }}

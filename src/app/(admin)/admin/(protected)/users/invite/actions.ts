@@ -1,0 +1,100 @@
+"use server";
+
+import { requirePermission } from "@/lib/auth/permissions";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { createClient } from "@/lib/supabase/server";
+import { inviteSchema, type InviteInput } from "@/lib/validation/invite";
+
+export type InviteResult =
+    | { ok: true; email: string }
+    | { ok: false; error: "invalid" | "duplicate" | "failed" };
+
+/**
+ * Invites a user (plan section 4.2):
+ * 1. the caller must hold users.manage;
+ * 2. the Auth user is created and emailed with the secret key (a session cannot do this),
+ *    and its email is marked confirmed: with sign-up disabled, Supabase sends sign-in codes
+ *    only to confirmed users, and an invitation link would expire with the 10-minute code
+ *    lifetime. The invitation email points to the login page instead (plan section 9, S4.1);
+ * 3. the profile and assignments are written with the caller's session, so RLS applies
+ *    and the audit log records who invited;
+ * 4. if step 3 fails, the Auth user is deleted again (its profile and assignments go with it).
+ */
+export async function inviteUser(input: InviteInput): Promise<InviteResult> {
+    const manager = await requirePermission("users.manage");
+    const parsed = inviteSchema.safeParse(input);
+    if (!parsed.success) return { ok: false, error: "invalid" };
+    const v = parsed.data;
+
+    const supabase = await createClient();
+    const { data: existing, error: lookupError } = await supabase
+        .from("profiles")
+        .select("id")
+        .eq("email", v.email)
+        .maybeSingle();
+    if (lookupError) throw lookupError;
+    if (existing) return { ok: false, error: "duplicate" };
+
+    const admin = createAdminClient();
+    const { data: invited, error: inviteError } =
+        await admin.auth.admin.inviteUserByEmail(v.email, {
+            // Read by the invitation email template (language, greeting).
+            data: { locale: v.locale, full_name: v.fullName },
+        });
+    if (inviteError || !invited.user) {
+        // An Auth account with this email but no profile.
+        if (inviteError?.code === "email_exists") {
+            return { ok: false, error: "duplicate" };
+        }
+        console.error("Invite failed:", inviteError?.code ?? "no user");
+        return { ok: false, error: "failed" };
+    }
+    const id = invited.user.id;
+
+    const saved = await (async () => {
+        const confirm = await admin.auth.admin.updateUserById(id, {
+            email_confirm: true,
+        });
+        if (confirm.error) return confirm.error;
+        const profile = await supabase.from("profiles").insert({
+            id,
+            email: v.email,
+            full_name: v.fullName,
+            locale: v.locale,
+            position_code: v.positionCode,
+            status: "invited",
+            invited_by: manager.id,
+        });
+        if (profile.error) return profile.error;
+        if (v.responsibilityCodes.length) {
+            const { error } = await supabase
+                .from("user_responsibilities")
+                .insert(
+                    v.responsibilityCodes.map((code) => ({
+                        user_id: id,
+                        responsibility_code: code,
+                    })),
+                );
+            if (error) return error;
+        }
+        if (v.titleIds.length) {
+            const { error } = await supabase.from("user_titles").insert(
+                v.titleIds.map((titleId) => ({
+                    user_id: id,
+                    title_id: titleId,
+                })),
+            );
+            if (error) return error;
+        }
+        return null;
+    })();
+
+    if (saved) {
+        // Compensate: no half-invited user is left behind.
+        await admin.auth.admin.deleteUser(id);
+        // Log the error code only: never personal data.
+        console.error("Invite rolled back:", saved.code);
+        return { ok: false, error: "failed" };
+    }
+    return { ok: true, email: v.email };
+}

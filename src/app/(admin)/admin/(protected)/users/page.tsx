@@ -1,3 +1,4 @@
+import { UserPlus } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -28,6 +29,7 @@ export default async function UsersPage({
 }: PageProps<"/admin/users">) {
     await requirePermission("users.manage");
     const t = await getTranslations("Users");
+    const tInvite = await getTranslations("Invite");
     const locale = await getLocale();
     const name = (row: Named) => (locale === "vi" ? row.name_vi : row.name_en);
     const bySortOrder = (a: Named, b: Named) => a.sort_order - b.sort_order;
@@ -131,13 +133,21 @@ export default async function UsersPage({
 
     return (
         <section className="flex flex-col gap-6">
-            <div className="flex flex-col gap-1">
-                <h1 className="font-heading text-brand-navy text-2xl font-semibold">
-                    {t("title")}
-                </h1>
-                <p className="text-muted-foreground text-sm" role="status">
-                    {t("count", { count: users.length })}
-                </p>
+            <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="flex flex-col gap-1">
+                    <h1 className="font-heading text-brand-navy text-2xl font-semibold">
+                        {t("title")}
+                    </h1>
+                    <p className="text-muted-foreground text-sm" role="status">
+                        {t("count", { count: users.length })}
+                    </p>
+                </div>
+                <Button asChild size="lg" className="h-10 px-4">
+                    <Link href="/admin/users/invite">
+                        <UserPlus aria-hidden />
+                        {tInvite("inviteButton")}
+                    </Link>
+                </Button>
             </div>
 
             {/* GET form: the filters live in the URL and work without JavaScript. */}

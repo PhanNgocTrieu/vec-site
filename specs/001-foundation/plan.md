@@ -242,9 +242,10 @@ Nhật ký lưu **toàn bộ dữ liệu trước và sau**. Hiện ai có `audi
 
 **Mời người dùng** (server action, cần `users.manage`):
 1. Kiểm tra quyền bằng phiên người dùng.
-2. `auth.admin.inviteUserByEmail(email, { data: { locale, full_name }, redirectTo })` bằng service-role.
+2. `auth.admin.inviteUserByEmail(email, { data: { locale, full_name } })` bằng service-role, rồi `auth.admin.updateUserById(id, { email_confirm: true })`. Email mời dẫn tới **trang đăng nhập**, không có đường dẫn kèm token (lý do: mục 9, S4.1).
 3. INSERT `profiles`, `user_responsibilities`, `user_titles` bằng **phiên người dùng** (để RLS áp dụng và nhật ký ghi đúng người).
-4. Nếu bước 3 lỗi: xóa auth user vừa tạo (bù trừ), báo lỗi.
+4. Nếu bước 2b hoặc 3 lỗi: xóa auth user vừa tạo (bù trừ; hồ sơ và gán nhiệm vụ đi theo), báo lỗi. Email đã gửi đi nhưng không còn tài khoản, nên người nhận không đăng nhập được.
+5. Trùng email (có hồ sơ, hoặc Auth báo `email_exists`): báo trùng, không tạo gì. Hồ sơ trạng thái `invited` chuyển `active` ở lần đăng nhập đầu (`finishSignIn()`).
 
 **Vô hiệu hóa**: UPDATE `profiles.status = 'disabled'` (phiên người dùng, có nhật ký) → service-role ban tài khoản trong Supabase Auth để không làm mới token được. Vì `my_permissions()` trả về rỗng khi `status <> 'active'`, mọi truy vấn của người bị vô hiệu hóa bị chặn ngay lập tức. Layout admin cũng kiểm tra trạng thái ở mỗi lần tải trang và đăng xuất nếu cần.
 
@@ -369,6 +370,13 @@ Phát hiện thêm, đã áp dụng:
 | S3.6 | (T016) Đọc `profiles.locale` cần truy vấn Supabase và kiểm tra hạn token (`Date.now()`). Với `cacheComponents`, `instant = false` ở layout chưa đủ: **từng trang admin** cũng phải `export const instant = false`, nếu không dev server báo "uncached data during prerendering" ở mỗi request (build vẫn qua). `request.ts` gọi `await connection()` trước khi đọc phiên | Mọi trang admin; unit test `tests/unit/admin-pages.test.ts` bắt buộc khai báo này |
 | S3.4 | Test e2e cần phiên đăng nhập thật | Helper `tests/e2e/helpers/supabase-session.ts` tạo user trên Supabase local bằng secret key local và đăng nhập bằng mật khẩu **chỉ trong test**, rồi đặt cookie đúng định dạng của `@supabase/ssr`. Ứng dụng vẫn chỉ đăng nhập bằng mã email và Google |
 | S3.5 | Biến môi trường cho local | `pnpm env:local` ghi `.env.local` từ `supabase status`; Playwright tự đọc `supabase status` và truyền URL, publishable key cho dev server |
+
+**Phát hiện ở T022 (2026-12-04)**
+
+| # | Phát hiện | Quyết định |
+|---|---|---|
+| S4.1 | Khi đã tắt đăng ký, Supabase **không gửi mã đăng nhập** cho người được mời mà chưa xác nhận email (`signup_disabled`). Đường dẫn trong email mời lại dùng chung hạn 10 phút với mã đăng nhập (`otp_expiry`), và Auth admin API không có PKCE nên đường dẫn `ConfirmationURL` trả token sau `#` (callback không đọc được). Bỏ lỡ 10 phút thì người được mời không vào được. Đã thử: đánh dấu email đã xác nhận ngay sau khi mời thì mã đăng nhập dùng được, nhưng token trong đường dẫn mời mất hiệu lực | Sau khi mời, server đánh dấu email đã xác nhận (secret key). Email mời (`supabase/templates/invite.html`) dẫn tới `/admin/login` kèm hướng dẫn nhập email để nhận mã, hoặc dùng Google; lời mời không hết hạn. Việc xác nhận email không mở thêm đường vào: đăng nhập vẫn cần mã gửi tới hộp thư đó hoặc Google với đúng email đó. Staging và production phải dán lại mẫu email mời mới (T029, T031) |
+| S4.2 | Nhật ký thao tác nằm ở schema `audit`, không mở qua API | Test e2e đọc bằng `supabase db query` (Supabase local; helper `tests/e2e/helpers/db.ts`, không bao giờ dùng `--remote`) |
 
 ## 10. Phạm vi so với spec
 
