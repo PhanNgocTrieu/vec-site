@@ -1,0 +1,83 @@
+# 001-foundation T027: every check on every PR and on main (plan section 8).
+# Runs only against Supabase local inside the runner, with the fake data from fake-data/.
+# Needs no secrets: staging and production are never touched here.
+name: CI
+
+on:
+    pull_request:
+        branches: [main]
+    push:
+        branches: [main]
+
+permissions:
+    contents: read
+
+concurrency:
+    group: ci-${{ github.ref }}
+    cancel-in-progress: true
+
+jobs:
+    check:
+        name: Lint, test and build
+        runs-on: ubuntu-latest
+        timeout-minutes: 45
+        env:
+            # Google sign-in is configured in supabase/config.jsonc but not tested automatically
+            # (plan section 8). Placeholders so Supabase local starts; they are not credentials.
+            SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID: ci-placeholder
+            SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET: ci-placeholder
+        steps:
+            - uses: actions/checkout@v5
+
+            - uses: pnpm/action-setup@v4
+
+            - uses: actions/setup-node@v5
+              with:
+                  node-version: 26
+                  cache: pnpm
+
+            - name: Install
+              run: pnpm install --frozen-lockfile
+
+            - name: Format
+              run: pnpm format:check
+
+            - name: Lint
+              run: pnpm lint
+
+            - name: Typecheck
+              run: pnpm typecheck
+
+            - name: Check translations
+              run: pnpm check:i18n
+
+            - name: Unit tests
+              run: pnpm test
+
+            # Starting applies every migration and the seed in fake-data/seed/. Services the
+            # tests do not use are left out to save time.
+            - name: Start Supabase local
+              run: pnpm exec supabase start -x studio,imgproxy,edge-runtime,logflare,vector,supavisor,realtime,storage-api </dev/null
+
+            - name: Database tests (pgTAP)
+              run: pnpm db:test </dev/null
+
+            # .env.local from Supabase local: the NEXT_PUBLIC_ values are built into the app.
+            - name: Build
+              run: |
+                  pnpm env:local
+                  pnpm build
+
+            - name: Install Playwright browser
+              run: pnpm exec playwright install --with-deps chromium
+
+            - name: End-to-end tests
+              run: pnpm test:e2e
+
+            - name: Keep test results
+              if: failure()
+              uses: actions/upload-artifact@v4
+              with:
+                  name: playwright-results
+                  path: test-results/
+                  retention-days: 7

@@ -74,8 +74,11 @@ test("switching language keeps the page, both ways", async ({ page }) => {
         page.getByRole("navigation", { name: "Ngôn ngữ" }),
     ).toBeVisible();
 
-    await page.getByRole("link", { name: "English", exact: true }).click();
-    await expect(page).toHaveURL(/\/$/);
+    // English lives at "/", not "/en" (a production build would not redirect it).
+    const english = page.getByRole("link", { name: "English", exact: true });
+    await expect(english).toHaveAttribute("href", "/");
+    await english.click();
+    await expect(page).toHaveURL(/^http:\/\/[^/]+\/$/);
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
 
     // Any page keeps its path: here a page that does not exist (yet).
@@ -86,7 +89,7 @@ test("switching language keeps the page, both ways", async ({ page }) => {
         page.getByRole("heading", { name: "Không tìm thấy trang" }),
     ).toBeVisible();
     await page.getByRole("link", { name: "English", exact: true }).click();
-    await expect(page).toHaveURL(/\/no-such-page$/);
+    await expect(page).toHaveURL(/^http:\/\/[^/]+\/no-such-page$/);
 });
 
 test("the 404 page has the site shell, a title in its language and a way home", async ({
