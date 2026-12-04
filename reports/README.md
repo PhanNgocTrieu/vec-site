@@ -2,5 +2,5 @@
 
 Mỗi ngày một file, mới nhất ở trên. Cách viết: skill `/sdd-report`.
 
-- [2026-12-04](2026-12-04.md): xong T004–T019 (khung kiểm thử, 3 spike, database và RLS, nhật ký, giao diện nền, i18n, kiểm tra quyền ở server, đăng nhập và đăng xuất, khung admin); thêm báo cáo hằng ngày.
+- [2026-12-04](2026-12-04.md): xong T004–T020 (khung kiểm thử, 3 spike, database và RLS, nhật ký, giao diện nền, i18n, kiểm tra quyền ở server, đăng nhập và đăng xuất, khung admin, trang cá nhân); thêm báo cáo hằng ngày.
 - [2026-12-03](2026-12-03.md): khởi tạo repo và Next.js, Supabase local, thư mục dữ liệu giả (T001–T003).

@@ -54,5 +54,24 @@
             "disabled": "This account has been disabled. Contact the church administrator.",
             "google_failed": "Google sign-in could not start. Try again, or sign in with your email."
         }
+    },
+    "Account": {
+        "title": "My account",
+        "fullName": "Full name",
+        "language": "Language",
+        "languageHint": "Used for the admin area and for emails we send you, on every device.",
+        "save": "Save",
+        "saved": "Saved.",
+        "email": "Email",
+        "position": "Position",
+        "responsibilities": "Responsibilities",
+        "titles": "Titles",
+        "none": "None",
+        "managedByAdmin": "Your email, position, responsibilities and titles are changed by the church administrator.",
+        "errors": {
+            "nameRequired": "Enter your name.",
+            "nameTooLong": "The name is too long (at most 120 characters).",
+            "failed": "Could not save. Please try again."
+        }
     }
 }

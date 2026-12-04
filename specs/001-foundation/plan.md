@@ -75,7 +75,7 @@ Tài liệu này mô tả **cách làm**. Tên bảng, hàm, file viết bằng 
 │   │   ├── auth/
 │   │   │   ├── session.ts           # getCurrentUser() (cache theo request)
 │   │   │   └── permissions.ts       # requirePermission(), can()
-│   │   └── validation/              # zod schemas dùng chung
+│   │   └── validation/              # zod schemas dùng chung (account.ts: form trang cá nhân)
 │   ├── styles/tokens.css            # design tokens
 │   └── proxy.ts                     # (tên mới của middleware.ts): refresh phiên, i18n public, chặn /admin khi chưa đăng nhập
 └── tests/
@@ -265,7 +265,7 @@ Nhật ký lưu **toàn bộ dữ liệu trước và sau**. Hiện ai có `audi
 ## 5. i18n
 
 - **Trang công khai**: next-intl routing, `locales: ['en','vi']`, `defaultLocale: 'en'`, `localePrefix: 'as-needed'` (tiếng Anh ở `/`, tiếng Việt ở `/vi`). Tắt tự nhận ngôn ngữ trình duyệt để URL luôn ổn định. Layout xuất `<html lang>` và `alternates.languages` (hreflang). Locale lạ → 404 (next-intl xử lý).
-- **Admin**: next-intl không dùng routing. `i18n/request.ts` chọn ngôn ngữ theo thứ tự: `profiles.locale` → cookie `NEXT_LOCALE` (trang login) → `en`. Đổi ngôn ngữ ở trang cá nhân cập nhật `profiles.locale` và cookie.
+- **Admin**: next-intl không dùng routing. `i18n/request.ts` chọn ngôn ngữ theo thứ tự: `profiles.locale` → cookie `NEXT_LOCALE` (trang login) → `en`. Đổi ngôn ngữ (trang cá nhân hoặc nút ở header) cập nhật `profiles.locale`, cookie và `user_metadata.locale` qua `saveOwnProfile()` (`lib/auth/account.ts`).
 - **Messages**: `messages/en.json` là bản gốc; khi nạp `vi` thì merge sâu lên trên `en`, nên chuỗi thiếu tự hiển thị tiếng Anh. `scripts/check-i18n.ts` chạy trong CI: **lỗi** nếu `vi.json` có key không có trong `en.json`; **cảnh báo** nếu `vi.json` thiếu key.
 - **Định dạng**: dùng `useFormatter` của next-intl cho ngày giờ và số. Múi giờ cố định `Asia/Ho_Chi_Minh`.
 - **Tên chức vụ, nhiệm vụ, chức danh**: lấy `name_en`/`name_vi` từ DB theo ngôn ngữ hiện tại.

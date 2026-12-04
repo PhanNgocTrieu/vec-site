@@ -129,9 +129,10 @@ Kết quả của mỗi spike ghi vào mục 9 của `plan.md`. Nếu phải dù
   - **Hoàn thành khi**: e2e: mỗi tài khoản giả thấy đúng menu; gõ URL không đủ quyền ra trang forbidden; Staff không có nhiệm vụ thấy thông báo; bố cục đúng ở khổ điện thoại.
   - *Ghi chú (2026-12-04)*: `requireActiveUser()` mới: chưa đăng nhập → login; hồ sơ bị vô hiệu hóa hoặc không có hồ sơ → `/admin/auth/sign-out?reason=…` (route handler đăng xuất rồi về login kèm lý do), áp dụng ở **mỗi lần tải trang và mỗi lần bấm menu**. `requirePermission()` gọi nó trước. `/admin/forbidden` nằm trong `(protected)` để có menu và nút đăng xuất. Trang users, titles, audit-log, account là trang tạm (kiểm tra quyền đã đúng, nội dung làm ở T020–T025). Menu khai báo ở `components/admin/nav-items.ts`. Nút chuyển ngôn ngữ ở header lưu `profiles.locale`, cookie và `user_metadata.locale` (T020 dùng lại). Test: `tests/e2e/admin-shell.spec.ts`, `tests/unit/nav-items.test.ts`. `signInAs()` thử đăng nhập trước, chỉ đặt lại mật khẩu thử khi cần (tránh lỗi khi hai test chạy song song cùng tài khoản giả).
 
-- [ ] **T020: Trang cá nhân**
+- [x] **T020: Trang cá nhân**
   - Sửa họ tên, chọn ngôn ngữ (lưu `profiles.locale` và cookie).
   - **Hoàn thành khi**: e2e: đổi sang tiếng Việt thì toàn bộ admin chuyển ngôn ngữ, đăng nhập lại vẫn giữ.
+  - *Ghi chú (2026-12-04)*: trang `/admin/account` cũng hiển thị (chỉ đọc) email, chức vụ, nhiệm vụ, chức danh theo ngôn ngữ đang dùng. Đổi ngôn ngữ lưu cả `user_metadata.locale` (S1.2): e2e xác nhận email mã đăng nhập sau đó đến bằng tiếng Việt. Form đầu tiên dùng react-hook-form + zod: schema dùng chung ở `lib/validation/account.ts`, server action kiểm tra lại. Giá trị mặc định có sẵn trong HTML từ server (không trống trước khi hydrate). Lưu hồ sơ của chính mình qua `saveOwnProfile()` (`lib/auth/account.ts`), dùng chung với nút đổi ngôn ngữ ở header. Test: `tests/e2e/account.spec.ts`, `tests/unit/account-schema.test.ts`; helper đăng nhập bằng mã chuyển sang `tests/e2e/helpers/login.ts`.
 
 - [ ] **T021: Danh sách người dùng**
   - Bảng người dùng: họ tên, email, chức danh, chức vụ, nhiệm vụ, trạng thái; lọc theo chức danh, chức vụ, nhiệm vụ, trạng thái. Cần `users.manage`.

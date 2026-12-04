@@ -1,9 +1,9 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import { fakeEmail } from "@fake-data/fixtures/emails";
+import { enterCode, requestCode, SAME_MESSAGE } from "./helpers/login";
 import {
     clearMailbox,
     countEmails,
-    extractOtp,
     extractSignInLink,
     waitForEmail,
 } from "./helpers/mailpit";
@@ -18,24 +18,6 @@ import {
 // 001 US1: sign in by emailed code or link, sign out (spec US1, plan section 4.2).
 // Each test uses its own throwaway account per project, so desktop and mobile run in parallel.
 test.skip(!process.env.SUPABASE_SECRET_KEY, "needs Supabase local");
-
-const SAME_MESSAGE = /has been invited, a 6-digit sign-in code is on its way/;
-
-/** Asks for a code on the login page and returns it from Mailpit. */
-async function requestCode(page: Page, email: string): Promise<string> {
-    await clearMailbox(email);
-    const since = new Date();
-    await page.goto("/admin/login");
-    await page.getByLabel("Email").fill(email);
-    await page.getByRole("button", { name: "Send sign-in code" }).click();
-    await expect(page.getByRole("status")).toHaveText(SAME_MESSAGE);
-    return extractOtp((await waitForEmail(email, { since })).Text);
-}
-
-async function enterCode(page: Page, code: string) {
-    await page.getByLabel("Sign-in code").fill(code);
-    await page.getByRole("button", { name: "Sign in", exact: true }).click();
-}
 
 test("an invited user signs in with the emailed code and becomes active", async ({
     page,

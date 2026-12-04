@@ -54,5 +54,24 @@
             "disabled": "Tài khoản này đã bị vô hiệu hóa. Hãy liên hệ người quản trị của Hội thánh.",
             "google_failed": "Không mở được đăng nhập Google. Hãy thử lại, hoặc đăng nhập bằng email."
         }
+    },
+    "Account": {
+        "title": "Tài khoản của tôi",
+        "fullName": "Họ tên",
+        "language": "Ngôn ngữ",
+        "languageHint": "Dùng cho trang quản lý và email gửi cho bạn, trên mọi thiết bị.",
+        "save": "Lưu",
+        "saved": "Đã lưu.",
+        "email": "Email",
+        "position": "Chức vụ",
+        "responsibilities": "Nhiệm vụ",
+        "titles": "Chức danh",
+        "none": "Không có",
+        "managedByAdmin": "Email, chức vụ, nhiệm vụ và chức danh do người quản trị của Hội thánh thay đổi.",
+        "errors": {
+            "nameRequired": "Hãy nhập họ tên.",
+            "nameTooLong": "Họ tên quá dài (tối đa 120 ký tự).",
+            "failed": "Không lưu được. Hãy thử lại."
+        }
     }
 }

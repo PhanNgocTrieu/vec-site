@@ -12,6 +12,7 @@ const serverOnlyModules = [
     "src/lib/auth/session.ts",
     "src/lib/auth/permissions.ts",
     "src/lib/auth/sign-in.ts",
+    "src/lib/auth/account.ts",
 ];
 
 function sourceFiles(dir: string): string[] {
