@@ -69,6 +69,7 @@ Tài liệu này mô tả **cách làm**. Tên bảng, hàm, file viết bằng 
 │   │   ├── supabase/
 │   │   │   ├── server.ts            # client theo phiên người dùng (cookies)
 │   │   │   ├── browser.ts
+│   │   │   ├── database.types.ts    # sinh bằng `pnpm db:types`
 │   │   │   └── admin.ts             # service-role, có `import "server-only"`
 │   │   ├── auth/
 │   │   │   ├── session.ts           # getCurrentUser() (cache theo request)
@@ -242,6 +243,13 @@ Nhật ký lưu **toàn bộ dữ liệu trước và sau**. Hiện ai có `audi
 - `getCurrentUser()`: lấy user, profile, danh sách quyền (một lần gọi `my_permissions()`), cache bằng React `cache()` theo request.
 - `requirePermission(code)`: dùng ở đầu mỗi page và server action; không đủ quyền thì `redirect('/admin/forbidden')` hoặc trả lỗi 403.
 - Menu admin dựng từ danh sách quyền: mỗi mục khai báo quyền cần có.
+- Đã làm ở T017:
+  - `getCurrentUser()` trả `null` khi chưa đăng nhập; `profile` là `null` nếu tài khoản Auth không có hồ sơ. `i18n/request.ts` dùng chung kết quả này để lấy ngôn ngữ admin.
+  - `can(user, code)` chỉ đúng khi hồ sơ `active` và có quyền (dù `my_permissions()` đã trả rỗng cho người không active).
+  - Chưa đăng nhập: `requirePermission()` chuyển về `/admin/login`; route handler dùng `checkPermission()` + `deniedResponse()` để trả 401/403 dạng JSON.
+  - Mã quyền là kiểu `Permission` trong `lib/auth/permissions.ts`; tính năng nào thêm quyền vào bảng `permissions` thì thêm mã vào kiểu này trong cùng PR.
+  - Kiểu TypeScript của DB sinh bằng `pnpm db:types` (Supabase local) vào `lib/supabase/database.types.ts`; chạy lại sau mỗi migration.
+  - Unit test `server-only.test.ts` giữ `import "server-only"` ở đầu `admin.ts`, `server.ts`, `lib/auth/*`, và cấm file `"use client"` import chúng.
 
 ## 5. i18n
 

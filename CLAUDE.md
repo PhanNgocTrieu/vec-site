@@ -94,8 +94,9 @@ Package manager: pnpm. More commands are added as `001-foundation` tasks land.
 - `pnpm db:start` / `pnpm db:stop`: Supabase local (needs Docker). Studio http://127.0.0.1:54323, Mailpit http://127.0.0.1:54324
 - `pnpm db:reset`: re-apply migrations and seed from `fake-data/seed/`
 - `pnpm db:test`: pgTAP tests in `supabase/tests/`
+- `pnpm db:types`: regenerate `src/lib/supabase/database.types.ts` from Supabase local; run after every migration
 - `pnpm test`: Vitest unit tests in `tests/unit/`
 - `pnpm check:i18n`: compare `messages/*.json` with `en.json` (error on keys missing from English, warning on untranslated keys)
 - `pnpm test:e2e`: Playwright in `tests/e2e/` (desktop and mobile). Starts `pnpm dev` itself; reads Supabase local keys from `supabase status`, so run `pnpm db:start` first. Emails are read from Mailpit via `tests/e2e/helpers/mailpit.ts`
 
-Cache Components is on: the admin layout **and every admin page** export `instant = false` (enforced by a unit test); public pages must stay static (no session reads, no Supabase calls in `proxy.ts` for public paths). Next.js 16 differs from older versions (for example `middleware.ts` is now `proxy.ts`). Read the guides in `node_modules/next/dist/docs/` before using a Next API you are unsure of (see `AGENTS.md`).
+Cache Components is on: the admin layout **and every admin page** export `instant = false` (enforced by a unit test); public pages must stay static (no session reads, no Supabase calls in `proxy.ts` for public paths). Server-side permission checks: `requirePermission()` / `checkPermission()` in `src/lib/auth/permissions.ts`; the secret-key client `src/lib/supabase/admin.ts` is server-only. Next.js 16 differs from older versions (for example `middleware.ts` is now `proxy.ts`). Read the guides in `node_modules/next/dist/docs/` before using a Next API you are unsure of (see `AGENTS.md`).

@@ -1,29 +1,15 @@
 import { hasLocale } from "next-intl";
 import { getRequestConfig } from "next-intl/server";
 import { cookies } from "next/headers";
-import { connection } from "next/server";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/auth/session";
 import { LOCALE_COOKIE, TIME_ZONE } from "./config";
 import { loadMessages } from "./messages";
 import { routing, type Locale } from "./routing";
 
 /** Admin language: the signed-in user's saved choice, then the login-page cookie, then English. */
 async function adminLocale(): Promise<Locale> {
-    // Per-request only: reading the session checks token expiry with Date.now(),
-    // which Cache Components refuses during prerendering.
-    await connection();
-    const supabase = await createClient();
-    const { data } = await supabase.auth.getClaims();
-    const userId = data?.claims?.sub;
-
-    if (userId) {
-        const { data: profile } = await supabase
-            .from("profiles")
-            .select("locale")
-            .eq("id", userId)
-            .maybeSingle();
-        if (hasLocale(routing.locales, profile?.locale)) return profile.locale;
-    }
+    const saved = (await getCurrentUser())?.profile?.locale;
+    if (hasLocale(routing.locales, saved)) return saved;
 
     const fromCookie = (await cookies()).get(LOCALE_COOKIE)?.value;
     if (hasLocale(routing.locales, fromCookie)) return fromCookie;

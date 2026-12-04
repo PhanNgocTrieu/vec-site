@@ -112,9 +112,10 @@ Kết quả của mỗi spike ghi vào mục 9 của `plan.md`. Nếu phải dù
   - `scripts/check-i18n.ts` (lỗi khi `vi` có key lạ, cảnh báo khi thiếu key).
   - **Hoàn thành khi**: unit test cho merge và check-i18n; xóa thử một key trong `vi.json` thì giao diện hiện tiếng Anh.
 
-- [ ] **T017: Supabase client và kiểm tra quyền ở server**
+- [x] **T017: Supabase client và kiểm tra quyền ở server**
   - `lib/supabase/server.ts` đã có từ T016 (cần để đọc `profiles.locale`); T017 thêm `browser.ts`, `admin.ts`. `lib/supabase/{server,browser,admin}.ts` (`admin.ts` có `import "server-only"`); `getCurrentUser()` cache theo request; `requirePermission()`, `can()`.
   - **Hoàn thành khi**: unit test cho `requirePermission`/`can`; build báo lỗi nếu import `admin.ts` từ component phía client.
+  - *Ghi chú (2026-12-04)*: thêm `checkPermission()` + `deniedResponse()` cho route handler (401/403); kiểu DB sinh bằng `pnpm db:types` vào `src/lib/supabase/database.types.ts`; `i18n/request.ts` đọc ngôn ngữ qua `getCurrentUser()` (một lượt truy vấn mỗi request). Đã thử: client component import `admin.ts` → `next build` lỗi `'server-only' cannot be imported from a Client Component module`. Trang `/admin/forbidden` làm ở T019.
 
 - [ ] **T018: Đăng nhập và đăng xuất**
   - `/admin/login`: nhập email → luôn hiện cùng một thông báo → nhập mã; nút Google; chuyển ngôn ngữ trên trang login.
