@@ -45,7 +45,7 @@ test("a user whose profile says en sees English despite a vi cookie", async ({
     ).toBeVisible();
 });
 
-test("signed in without a profile, the cookie decides", async ({
+test("signed in without a profile: signed out, and the login page follows the cookie", async ({
     page,
     context,
     baseURL,
@@ -60,7 +60,8 @@ test("signed in without a profile, the cookie decides", async ({
         { name: "NEXT_LOCALE", value: "vi", url: baseURL! },
     ]);
     await page.goto("/admin");
+    await expect(page).toHaveURL(/\/admin\/login\?error=not_invited$/);
     await expect(
-        page.getByRole("heading", { name: "Tổng quan" }),
+        page.getByRole("heading", { name: "Đăng nhập" }),
     ).toBeVisible();
 });

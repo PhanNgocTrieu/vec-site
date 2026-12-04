@@ -1,0 +1,33 @@
+import { describe, expect, it } from "vitest";
+import { NAV_ITEMS, visibleNavItems } from "@/components/admin/nav-items";
+
+describe("admin menu", () => {
+    it("shows only the dashboard and the account page without permissions", () => {
+        expect(visibleNavItems(() => false).map((i) => i.key)).toEqual([
+            "dashboard",
+            "account",
+        ]);
+    });
+
+    it("adds each entry when its permission is held", () => {
+        const held = new Set(["users.manage", "audit.view"]);
+        expect(visibleNavItems((p) => held.has(p)).map((i) => i.key)).toEqual([
+            "dashboard",
+            "users",
+            "auditLog",
+            "account",
+        ]);
+    });
+
+    it("shows everything with every permission, without the permission codes", () => {
+        const items = visibleNavItems(() => true);
+        expect(items).toHaveLength(NAV_ITEMS.length);
+        expect(items.every((i) => !("permission" in i))).toBe(true);
+    });
+
+    it("links only inside the admin area", () => {
+        for (const { href } of NAV_ITEMS) {
+            expect(href === "/admin" || href.startsWith("/admin/")).toBe(true);
+        }
+    });
+});

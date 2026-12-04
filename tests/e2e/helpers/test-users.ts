@@ -10,7 +10,7 @@ type TestUserOptions = {
     locale?: "en" | "vi";
     /** user_metadata.locale (email language), when it should differ from the profile. */
     metadataLocale?: "en" | "vi";
-    /** Also ban the account in Supabase Auth, as disabling does in the app (T024). */
+    /** Also ban the account in Supabase Auth, as disabling does in the app (T023). */
     banned?: boolean;
     /** Create the Auth user only, without a profile. */
     withoutProfile?: boolean;
@@ -123,4 +123,31 @@ export async function userMetadata(
     const res = await fetch(`${url}/auth/v1/admin/users/${id}`, { headers });
     return ((await res.json()) as { user_metadata: Record<string, unknown> })
         .user_metadata;
+}
+
+/** Changes a profile with the secret key, as an administrator would (bypasses RLS). */
+export async function updateProfile(
+    id: string,
+    patch: Record<string, unknown>,
+): Promise<void> {
+    const { url, headers } = env();
+    const res = await fetch(`${url}/rest/v1/profiles?id=eq.${id}`, {
+        method: "PATCH",
+        headers,
+        body: JSON.stringify(patch),
+    });
+    if (!res.ok) {
+        throw new Error(`Could not update profile ${id}: ${res.status}`);
+    }
+}
+
+/** Reads a profile's language with the secret key. */
+export async function profileLocale(id: string): Promise<string | undefined> {
+    const { url, headers } = env();
+    const res = await fetch(
+        `${url}/rest/v1/profiles?id=eq.${id}&select=locale`,
+        { headers },
+    );
+    const rows = (await res.json()) as { locale: string }[];
+    return rows[0]?.locale;
 }

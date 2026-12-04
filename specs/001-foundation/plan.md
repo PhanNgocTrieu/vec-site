@@ -53,17 +53,18 @@ Tài liệu này mô tả **cách làm**. Tên bảng, hàm, file viết bằng 
 │   │   └── (admin)/admin/
 │   │       ├── login/               # đăng nhập: email + mã, Google
 │   │       ├── auth/callback/       # đổi code lấy phiên (Google, magic link)
-│   │       ├── (protected)/         # layout kiểm tra phiên + trạng thái + quyền
-│   │       │   ├── page.tsx         # tổng quan (trống)
-│   │       │   ├── users/           # danh sách, mời, sửa, vô hiệu hóa
-│   │       │   ├── titles/          # quản lý danh sách chức danh
-│   │       │   ├── audit-log/
-│   │       │   └── account/         # ngôn ngữ, thông tin cá nhân
-│   │       └── forbidden/
+│   │       ├── auth/sign-out/       # đăng xuất tài khoản bị vô hiệu hóa/không có hồ sơ, về login kèm lý do
+│   │       └── (protected)/         # layout kiểm tra phiên + trạng thái, dựng menu theo quyền
+│   │           ├── page.tsx         # tổng quan (trống) hoặc "chưa được giao nhiệm vụ"
+│   │           ├── users/           # danh sách, mời, sửa, vô hiệu hóa
+│   │           ├── titles/          # quản lý danh sách chức danh
+│   │           ├── audit-log/
+│   │           ├── account/         # ngôn ngữ, thông tin cá nhân
+│   │           └── forbidden/       # trong khung admin (có menu, đăng xuất)
 │   ├── components/
 │   │   ├── ui/                      # shadcn/ui
 │   │   ├── brand/Logo.tsx
-│   │   └── admin/                   # sidebar, header, language switcher...
+│   │   └── admin/                   # nav-items.ts (menu theo quyền), AdminNav, MobileNav, AdminHeader
 │   ├── i18n/                        # cấu hình next-intl (routing public, request config admin)
 │   ├── lib/
 │   │   ├── supabase/
@@ -258,6 +259,7 @@ Nhật ký lưu **toàn bộ dữ liệu trước và sau**. Hiện ai có `audi
   - Chưa đăng nhập: `requirePermission()` chuyển về `/admin/login`; route handler dùng `checkPermission()` + `deniedResponse()` để trả 401/403 dạng JSON.
   - Mã quyền là kiểu `Permission` trong `lib/auth/permissions.ts`; tính năng nào thêm quyền vào bảng `permissions` thì thêm mã vào kiểu này trong cùng PR.
   - Kiểu TypeScript của DB sinh bằng `pnpm db:types` (Supabase local) vào `lib/supabase/database.types.ts`; chạy lại sau mỗi migration.
+  - Đã làm ở T019: `requireActiveUser()` cho layout `(protected)`, trang tổng quan và trang cá nhân (không cần quyền cụ thể). Hồ sơ không `active` → chuyển tới `/admin/auth/sign-out?reason=disabled|not_invited`: server component không ghi được cookie, nên route handler đăng xuất rồi về login kèm lý do. `requirePermission()` gọi `requireActiveUser()` trước, nên người bị vô hiệu hóa bị đăng xuất ở thao tác kế tiếp, không chỉ thấy trang forbidden. Menu: `components/admin/nav-items.ts`, mỗi mục khai báo quyền; Staff không có `admin.access` vẫn vào được khung, thấy menu Tổng quan và Tài khoản, trang tổng quan hiện thông báo "chưa được giao nhiệm vụ".
   - Unit test `server-only.test.ts` giữ `import "server-only"` ở đầu `admin.ts`, `server.ts`, `lib/auth/*`, và cấm file `"use client"` import chúng.
 
 ## 5. i18n

@@ -1,0 +1,207 @@
+import { expect, test } from "@playwright/test";
+import { fakeEmail } from "@fake-data/fixtures/emails";
+import { fakeUsers, type FakeUser } from "@fake-data/fixtures/users";
+import { signInAs } from "./helpers/supabase-session";
+import {
+    createTestUser,
+    deleteTestUser,
+    profileLocale,
+    updateProfile,
+    userMetadata,
+} from "./helpers/test-users";
+
+// 001 T019: admin shell. Menu by permission, forbidden page, Staff without a
+// responsibility, mobile drawer, header (name, language, sign-out), and accounts
+// disabled while signed in (spec US3, US5; plan sections 4.2, 4.3).
+test.skip(!process.env.SUPABASE_SECRET_KEY, "needs Supabase local");
+
+const DASHBOARD = "/admin";
+const USERS = "/admin/users";
+const TITLES = "/admin/titles";
+const AUDIT = "/admin/audit-log";
+const ACCOUNT = "/admin/account";
+
+const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
+    ["pastoral", [DASHBOARD, USERS, AUDIT, ACCOUNT]],
+    ["deacon", [DASHBOARD, AUDIT, ACCOUNT]],
+    ["leader", [DASHBOARD, ACCOUNT]],
+    ["staffNoResponsibility", [DASHBOARD, ACCOUNT]],
+    ["treasurer", [DASHBOARD, ACCOUNT]],
+    ["secretary", [DASHBOARD, ACCOUNT]],
+    ["media", [DASHBOARD, ACCOUNT]],
+    ["counter", [DASHBOARD, ACCOUNT]],
+    ["sysadmin", [DASHBOARD, USERS, TITLES, AUDIT, ACCOUNT]],
+    ["multi", [DASHBOARD, ACCOUNT]],
+];
+
+test("each fake account sees exactly its menu", async ({
+    browser,
+    baseURL,
+}, testInfo) => {
+    // Shared seeded accounts and the desktop sidebar: run once.
+    test.skip(testInfo.project.name !== "desktop", "runs once");
+    for (const [key, hrefs] of expectedMenus) {
+        const context = await browser.newContext();
+        await signInAs(context, fakeUsers[key] as FakeUser, baseURL!);
+        const page = await context.newPage();
+        await page.goto("/admin");
+        const links = page.locator("aside nav a");
+        await expect(links, key).toHaveCount(hrefs.length);
+        expect(
+            await links.evaluateAll((as) =>
+                as.map((a) => a.getAttribute("href")),
+            ),
+            key,
+        ).toEqual(hrefs);
+        await context.close();
+    }
+});
+
+test("typing a URL without the permission shows the forbidden page", async ({
+    page,
+    context,
+    baseURL,
+}) => {
+    await signInAs(context, fakeUsers.leader, baseURL!);
+    for (const path of [USERS, TITLES, AUDIT]) {
+        await page.goto(path);
+        await expect(page).toHaveURL(/\/admin\/forbidden$/);
+        await expect(
+            page.getByRole("heading", {
+                name: "You do not have access to this page",
+            }),
+        ).toBeVisible();
+    }
+});
+
+test("the forbidden page follows the user's language", async ({
+    page,
+    context,
+    baseURL,
+}) => {
+    await signInAs(context, fakeUsers.deacon, baseURL!);
+    await page.goto(TITLES);
+    await expect(
+        page.getByRole("heading", { name: "Không có quyền truy cập" }),
+    ).toBeVisible();
+    // Audit log is allowed for a Deacon.
+    await page.goto(AUDIT);
+    await expect(page).toHaveURL(/\/admin\/audit-log$/);
+});
+
+test("Staff without a responsibility is told to contact the administrator", async ({
+    page,
+    context,
+    baseURL,
+}) => {
+    await signInAs(context, fakeUsers.staffNoResponsibility, baseURL!);
+    await page.goto("/admin");
+    await expect(
+        page.getByText(
+            "Your account has not been given a responsibility yet. Please contact the administrator.",
+        ),
+    ).toBeVisible();
+    await page.goto(USERS);
+    await expect(page).toHaveURL(/\/admin\/forbidden$/);
+});
+
+test("the menu is a sidebar on desktop and a drawer on mobile", async ({
+    page,
+    context,
+    baseURL,
+}, testInfo) => {
+    await signInAs(context, fakeUsers.sysadmin, baseURL!);
+    await page.goto("/admin");
+    const openMenu = page.getByRole("button", { name: "Open menu" });
+
+    if (testInfo.project.name === "desktop") {
+        await expect(page.locator("aside")).toBeVisible();
+        await expect(openMenu).toBeHidden();
+        await page
+            .locator("aside")
+            .getByRole("link", { name: "Titles" })
+            .click();
+        await expect(page).toHaveURL(/\/admin\/titles$/);
+        return;
+    }
+
+    await expect(page.locator("aside")).toBeHidden();
+    await openMenu.click();
+    const drawer = page.getByRole("dialog");
+    await expect(drawer.getByRole("link")).toHaveCount(5);
+    await drawer.getByRole("link", { name: "My account" }).click();
+    await expect(page).toHaveURL(/\/admin\/account$/);
+    await expect(drawer).toBeHidden();
+    await expect(
+        page.getByRole("heading", { name: "My account" }),
+    ).toBeVisible();
+});
+
+test("the header shows the name, switches language and signs out", async ({
+    page,
+    context,
+    baseURL,
+}, testInfo) => {
+    const email = fakeEmail(`shell-header-${testInfo.project.name}`);
+    const id = await createTestUser(email);
+    await signInAs(context, { email, id }, baseURL!);
+
+    await page.goto("/admin");
+    await expect(page.getByRole("banner")).toContainText("Test Person");
+
+    await page.getByRole("button", { name: "Tiếng Việt" }).click();
+    await expect(
+        page.getByRole("heading", { name: "Tổng quan" }),
+    ).toBeVisible();
+    expect(await profileLocale(id)).toBe("vi");
+    expect((await userMetadata(id)).locale).toBe("vi");
+    await page.reload();
+    await expect(
+        page.getByRole("heading", { name: "Tổng quan" }),
+    ).toBeVisible();
+
+    await page.getByRole("button", { name: "English" }).click();
+    await expect(
+        page.getByRole("heading", { name: "Dashboard" }),
+    ).toBeVisible();
+    expect(await profileLocale(id)).toBe("en");
+
+    await page.getByRole("button", { name: "Sign out" }).click();
+    await expect(page).toHaveURL(/\/admin\/login$/);
+    await page.goto("/admin");
+    await expect(page).toHaveURL(/\/admin\/login$/);
+    await deleteTestUser(email);
+});
+
+test("an account disabled while signed in is signed out on its next step", async ({
+    page,
+    context,
+    baseURL,
+}, testInfo) => {
+    const email = fakeEmail(`shell-disabled-${testInfo.project.name}`);
+    const id = await createTestUser(email);
+    await signInAs(context, { email, id }, baseURL!);
+    await page.goto("/admin");
+    await expect(
+        page.getByRole("heading", { name: "Dashboard" }),
+    ).toBeVisible();
+
+    await updateProfile(id, {
+        status: "disabled",
+        disabled_at: new Date().toISOString(),
+    });
+    // Next step: a click in the menu (client-side navigation).
+    if (testInfo.project.name === "mobile") {
+        await page.getByRole("button", { name: "Open menu" }).click();
+    }
+    await page.getByRole("link", { name: "My account" }).click();
+    await expect(page).toHaveURL(/\/admin\/login\?error=disabled$/);
+    await expect(page.getByRole("main").getByRole("alert")).toHaveText(
+        "This account has been disabled. Contact the church administrator.",
+    );
+    // The session is gone, not just hidden.
+    await updateProfile(id, { status: "active", disabled_at: null });
+    await page.goto("/admin");
+    await expect(page).toHaveURL(/\/admin\/login$/);
+    await deleteTestUser(email);
+});

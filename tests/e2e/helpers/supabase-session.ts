@@ -23,14 +23,16 @@ export async function signInAs(
         Authorization: `Bearer ${secretKey}`,
         "Content-Type": "application/json",
     };
-    if (typeof user === "string") {
-        // New throwaway user (no profile).
-        await fetch(`${url}/auth/v1/admin/users`, {
-            method: "POST",
-            headers,
-            body: JSON.stringify({ email, password, email_confirm: true }),
-        });
-    } else {
+    const setPassword = async () => {
+        if (typeof user === "string") {
+            // New throwaway user (no profile).
+            await fetch(`${url}/auth/v1/admin/users`, {
+                method: "POST",
+                headers,
+                body: JSON.stringify({ email, password, email_confirm: true }),
+            });
+            return;
+        }
         // Seeded fake account (fake-data/seed): give it a test-only password.
         const res = await fetch(`${url}/auth/v1/admin/users/${user.id}`, {
             method: "PUT",
@@ -39,7 +41,7 @@ export async function signInAs(
         });
         if (!res.ok)
             throw new Error(`Could not prepare ${email}: ${res.status}`);
-    }
+    };
 
     const jar: { name: string; value: string }[] = [];
     const supabase = createServerClient(url, publishableKey, {
@@ -55,10 +57,16 @@ export async function signInAs(
         },
     });
 
-    const { error } = await supabase.auth.signInWithPassword({
-        email,
-        password,
-    });
+    // Tests running in parallel may prepare the same seeded account at the same moment,
+    // and a sign-in can then fail once: try first, set the password only when needed, retry.
+    let { error } = await supabase.auth.signInWithPassword({ email, password });
+    for (let attempt = 0; error && attempt < 3; attempt++) {
+        await setPassword();
+        ({ error } = await supabase.auth.signInWithPassword({
+            email,
+            password,
+        }));
+    }
     if (error) throw error;
 
     await context.addCookies(jar.map((c) => ({ ...c, url: baseURL })));

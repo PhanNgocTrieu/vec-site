@@ -124,9 +124,10 @@ Kết quả của mỗi spike ghi vào mục 9 của `plan.md`. Nếu phải dù
   - **Hoàn thành khi**: e2e: đăng nhập bằng mã (đọc từ Mailpit); email chưa mời hiện cùng thông báo và không tạo tài khoản; mã sai, hết hạn báo lỗi; tài khoản bị vô hiệu hóa không vào được; đăng xuất về trang login.
   - *Ghi chú (2026-12-04)*: `tests/e2e/login.spec.ts` (9 test × 2 khổ màn hình). "Mã hết hạn" được kiểm bằng mã đã dùng hoặc đã bị mã mới thay thế: Supabase trả cùng một lỗi (`otp_expired`) cho mọi trường hợp này. Thêm test cho: đường dẫn trong email, tài khoản bị ban (mã bị từ chối như mã sai), tài khoản Auth không có hồ sơ, lỗi `signup_disabled` ở callback. Nút đăng xuất tạm đặt ở trang tổng quan; T019 chuyển vào header. Helper tạo tài khoản thử: `tests/e2e/helpers/test-users.ts`.
 
-- [ ] **T019: Khung admin**
+- [x] **T019: Khung admin**
   - Layout `(protected)`: kiểm tra phiên, trạng thái, `admin.access`; sidebar dựng theo quyền, thu gọn trên điện thoại; header (tên, chuyển ngôn ngữ, đăng xuất); trang tổng quan trống; `/admin/forbidden`; thông báo "chưa được giao nhiệm vụ" cho Staff không có nhiệm vụ.
   - **Hoàn thành khi**: e2e: mỗi tài khoản giả thấy đúng menu; gõ URL không đủ quyền ra trang forbidden; Staff không có nhiệm vụ thấy thông báo; bố cục đúng ở khổ điện thoại.
+  - *Ghi chú (2026-12-04)*: `requireActiveUser()` mới: chưa đăng nhập → login; hồ sơ bị vô hiệu hóa hoặc không có hồ sơ → `/admin/auth/sign-out?reason=…` (route handler đăng xuất rồi về login kèm lý do), áp dụng ở **mỗi lần tải trang và mỗi lần bấm menu**. `requirePermission()` gọi nó trước. `/admin/forbidden` nằm trong `(protected)` để có menu và nút đăng xuất. Trang users, titles, audit-log, account là trang tạm (kiểm tra quyền đã đúng, nội dung làm ở T020–T025). Menu khai báo ở `components/admin/nav-items.ts`. Nút chuyển ngôn ngữ ở header lưu `profiles.locale`, cookie và `user_metadata.locale` (T020 dùng lại). Test: `tests/e2e/admin-shell.spec.ts`, `tests/unit/nav-items.test.ts`. `signInAs()` thử đăng nhập trước, chỉ đặt lại mật khẩu thử khi cần (tránh lỗi khi hai test chạy song song cùng tài khoản giả).
 
 - [ ] **T020: Trang cá nhân**
   - Sửa họ tên, chọn ngôn ngữ (lưu `profiles.locale` và cookie).

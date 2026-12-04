@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { fakeEmail } from "@fake-data/fixtures/emails";
+import { fakeUsers } from "@fake-data/fixtures/users";
 import { signInAs } from "./helpers/supabase-session";
 
 test.describe("public locale routing", () => {
@@ -90,13 +90,9 @@ test.describe("admin access", () => {
         page,
         context,
         baseURL,
-    }, testInfo) => {
+    }) => {
         test.skip(!process.env.SUPABASE_SECRET_KEY, "needs Supabase local");
-        await signInAs(
-            context,
-            fakeEmail(`proxy-${testInfo.project.name}`),
-            baseURL!,
-        );
+        await signInAs(context, fakeUsers.leader, baseURL!);
         await page.goto("/admin");
         await expect(page).toHaveURL(/\/admin$/);
         await expect(

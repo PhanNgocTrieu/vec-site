@@ -10,8 +10,13 @@ const redirect = vi.fn((url: string) => {
 });
 vi.mock("next/navigation", () => ({ redirect }));
 
-const { can, checkPermission, deniedResponse, requirePermission } =
-    await import("@/lib/auth/permissions");
+const {
+    can,
+    checkPermission,
+    deniedResponse,
+    requireActiveUser,
+    requirePermission,
+} = await import("@/lib/auth/permissions");
 
 function user(
     status: string,
@@ -119,18 +124,50 @@ describe("requirePermission", () => {
         expect(redirect).toHaveBeenCalledWith("/admin/forbidden");
     });
 
-    it("redirects a disabled user to the forbidden page", async () => {
+    it("signs a disabled user out", async () => {
         getCurrentUser.mockResolvedValue(user("disabled", ["admin.access"]));
         await expect(requirePermission("admin.access")).rejects.toThrow(
             "NEXT_REDIRECT",
         );
-        expect(redirect).toHaveBeenCalledWith("/admin/forbidden");
+        expect(redirect).toHaveBeenCalledWith(
+            "/admin/auth/sign-out?reason=disabled",
+        );
     });
 
     it("returns the user when allowed", async () => {
         const u = user("active", ["admin.access"]);
         getCurrentUser.mockResolvedValue(u);
-        await expect(requirePermission("admin.access")).resolves.toBe(u);
+        await expect(requirePermission("admin.access")).resolves.toEqual(u);
+        expect(redirect).not.toHaveBeenCalled();
+    });
+});
+
+describe("requireActiveUser", () => {
+    it("redirects to the login page when signed out", async () => {
+        getCurrentUser.mockResolvedValue(null);
+        await expect(requireActiveUser()).rejects.toThrow("NEXT_REDIRECT");
+        expect(redirect).toHaveBeenCalledWith("/admin/login");
+    });
+
+    it.each([
+        ["disabled", true, "disabled"],
+        ["invited", true, "not_invited"],
+        ["active", false, "not_invited"],
+    ])(
+        "signs out a %s user (profile: %s) with reason %s",
+        async (status, withProfile, reason) => {
+            getCurrentUser.mockResolvedValue(user(status, [], withProfile));
+            await expect(requireActiveUser()).rejects.toThrow("NEXT_REDIRECT");
+            expect(redirect).toHaveBeenCalledWith(
+                `/admin/auth/sign-out?reason=${reason}`,
+            );
+        },
+    );
+
+    it("returns an active user even without permissions (Staff, no responsibility)", async () => {
+        const u = user("active", []);
+        getCurrentUser.mockResolvedValue(u);
+        await expect(requireActiveUser()).resolves.toEqual(u);
         expect(redirect).not.toHaveBeenCalled();
     });
 });
