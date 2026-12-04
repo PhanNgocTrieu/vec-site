@@ -170,6 +170,7 @@ Kết quả của mỗi spike ghi vào mục 9 của `plan.md`. Nếu phải dù
   - Tạo repo private, push code. Workflow theo plan mục 8: lint → typecheck → check-i18n → Vitest → Supabase local + pgTAP → build → Playwright. Bật branch protection cho `main`.
   - **Hoàn thành khi**: một PR thử chạy CI qua; PR làm hỏng test thì không merge được.
   - **Cần**: GitHub.
+  - *Đang làm (2026-12-05)*: đã có `.github/workflows/ci.yml` (plan mục 8). Chạy thử ở máy đúng như CI (e2e trên bản build): lộ ra 3 khác biệt so với chế độ dev, đã sửa (plan mục 9, S6.1–S6.3). Còn lại: PR thử trên GitHub, và bảo vệ nhánh (repo private cần GitHub Pro).
 
 - [ ] **T028: Script vận hành**
   - `pnpm bootstrap:admin <email> "<họ tên>"`: tạo tài khoản quản trị đầu tiên (chức vụ do người chạy chọn, nhiệm vụ `system_admin`). Email truyền vào lúc chạy, không lưu trong repo.

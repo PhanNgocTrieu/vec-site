@@ -349,6 +349,10 @@ Publishable key của staging và production đặt trong biến môi trường 
 
 **GitHub Actions** (mỗi PR): cài đặt → lint → typecheck → check-i18n → Vitest → `supabase start` + `db reset` + `test db` → build → Playwright. Bật branch protection: PR phải qua CI mới merge vào `main`.
 
+**Workflow** (`.github/workflows/ci.yml`, T027): một job chạy trên mỗi PR vào `main` và mỗi lần push lên `main`. Thứ tự: format → lint → typecheck → check-i18n → Vitest → `supabase start` (đã áp migration và seed, nên không cần `db reset`; bỏ các dịch vụ test không dùng như Studio, Storage, Realtime) → pgTAP → `pnpm env:local` + build → Playwright chạy trên **bản build** (`next start`, retry 2 lần). Không dùng secret nào: CI chỉ chạy Supabase local với dữ liệu giả. Google provider nhận giá trị giữ chỗ (không phải thông tin thật) để Supabase local khởi động. Khi lỗi, kết quả Playwright được giữ 7 ngày.
+
+**Bảo vệ nhánh**: GitHub chỉ cho bật trên repo private khi tài khoản có GitHub Pro (API trả 403). Cách xử lý do người dùng chọn (xem tasks T027).
+
 **Deploy production** (merge vào `main`): job chạy `supabase db push --db-url $PROD_DATABASE_URL` lên production → Vercel deploy → `check-no-fake-data`.
 
 ## 9. Rủi ro và điểm cần kiểm chứng sớm
@@ -415,6 +419,9 @@ Phát hiện thêm, đã áp dụng:
 | S5.2 | Server action gọi `requireActiveUser()` cho người vừa bị vô hiệu hóa thì chuyển tới route `/admin/auth/sign-out`, nhưng trình duyệt dừng ở URL đó, không theo chuyển hướng của route | Trong server action (nơi ghi được cookie), `requireActiveUser()` tự đăng xuất rồi chuyển tới `/admin/login?error=...`. Page và layout vẫn đi qua route đăng xuất |
 | S5.3 | Test luật người quản lý cuối cùng phải tạm vô hiệu hóa tài khoản Ban lãnh đạo giả, làm hỏng các test chạy song song. Ngoài ra, sau khi chuyển trang phía client, Next giữ trang trước (ẩn) trong DOM | File `*.exclusive.spec.ts` chạy trong project Playwright `exclusive`, sau khi project desktop và mobile xong. Test tìm phần tử trong đúng vùng của trang (ví dụ form) thay vì cả trang |
 | S5.4 | pgTAP đếm dòng nhật ký bị sai khi e2e đã chạy trước trên cùng database | Test chỉ đếm dòng trong transaction của chính nó (`occurred_at = now()`) |
+| S6.1 | Chạy e2e trên bản build (như CI) thì link chuyển sang tiếng Anh của next-intl trỏ `/en` và dừng ở đó: chuyển trang phía client không đi qua bước chuyển hướng `/en` → `/` của proxy | Nút chuyển ngôn ngữ dùng `getPathname()` (địa chỉ thật của trang: `/` cho tiếng Anh) với `next/link`. Test kiểm tra `href` |
+| S6.2 | Trang admin stream nội dung, nên khi `notFound()` chạy, bản build đã gửi mã 200 (kèm `noindex`), không phải 404 như chế độ dev (Next, hướng dẫn streaming, "The HTTP contract") | Chấp nhận: trang admin không công khai, người dùng vẫn thấy trang "không tìm thấy". Test kiểm tra nội dung trang thay vì mã HTTP. Trang công khai vẫn trả 404 |
+| S6.3 | Bản build chạy nhanh hơn dev: test xin mã đăng nhập lần hai trong vòng 1 giây sau lần đầu bị Supabase từ chối (`max_frequency` 1 giây cho mỗi địa chỉ) | Test chờ đủ 1 giây giữa hai lần xin mã. Thời gian chờ email mặc định tăng từ 15 lên 25 giây cho lần chạy song song đầy đủ |
 
 ## 10. Phạm vi so với spec
 

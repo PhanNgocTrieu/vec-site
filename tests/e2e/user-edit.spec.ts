@@ -238,8 +238,14 @@ test("validation and unknown users", async ({ page, context, baseURL }) => {
     );
 
     for (const id of ["not-a-uuid", "aaaaaaaa-0000-4000-8000-0000000000ff"]) {
-        const res = await page.goto(`/admin/users/${id}`);
-        expect(res?.status()).toBe(404);
+        // The admin page streams, so a production build answers 200 with noindex, not
+        // 404 (Next streaming guide, "The HTTP contract"); the dev server answers 404.
+        await page.goto(`/admin/users/${id}`);
+        await expect(
+            page.getByRole("heading", {
+                name: "This page could not be found.",
+            }),
+        ).toBeVisible();
     }
 });
 

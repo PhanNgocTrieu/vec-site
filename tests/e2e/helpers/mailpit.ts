@@ -45,11 +45,12 @@ export async function clearMailbox(email: string): Promise<void> {
 
 /**
  * Waits for the newest email sent to `email` (optionally created after `since`)
- * and returns it in full.
+ * and returns it in full. Under a full parallel run (and on CI) an email can take over
+ * 15 seconds to arrive, hence the long default.
  */
 export async function waitForEmail(
     email: string,
-    { since, timeoutMs = 15_000 }: { since?: Date; timeoutMs?: number } = {},
+    { since, timeoutMs = 25_000 }: { since?: Date; timeoutMs?: number } = {},
 ): Promise<MailpitMessage> {
     const deadline = Date.now() + timeoutMs;
     const query = encodeURIComponent(`to:"${email}"`);
