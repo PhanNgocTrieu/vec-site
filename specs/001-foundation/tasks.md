@@ -134,9 +134,10 @@ Kết quả của mỗi spike ghi vào mục 9 của `plan.md`. Nếu phải dù
   - **Hoàn thành khi**: e2e: đổi sang tiếng Việt thì toàn bộ admin chuyển ngôn ngữ, đăng nhập lại vẫn giữ.
   - *Ghi chú (2026-12-04)*: trang `/admin/account` cũng hiển thị (chỉ đọc) email, chức vụ, nhiệm vụ, chức danh theo ngôn ngữ đang dùng. Đổi ngôn ngữ lưu cả `user_metadata.locale` (S1.2): e2e xác nhận email mã đăng nhập sau đó đến bằng tiếng Việt. Form đầu tiên dùng react-hook-form + zod: schema dùng chung ở `lib/validation/account.ts`, server action kiểm tra lại. Giá trị mặc định có sẵn trong HTML từ server (không trống trước khi hydrate). Lưu hồ sơ của chính mình qua `saveOwnProfile()` (`lib/auth/account.ts`), dùng chung với nút đổi ngôn ngữ ở header. Test: `tests/e2e/account.spec.ts`, `tests/unit/account-schema.test.ts`; helper đăng nhập bằng mã chuyển sang `tests/e2e/helpers/login.ts`.
 
-- [ ] **T021: Danh sách người dùng**
+- [x] **T021: Danh sách người dùng**
   - Bảng người dùng: họ tên, email, chức danh, chức vụ, nhiệm vụ, trạng thái; lọc theo chức danh, chức vụ, nhiệm vụ, trạng thái. Cần `users.manage`.
   - **Hoàn thành khi**: e2e: bộ lọc đúng; người không có `users.manage` không vào được.
+  - *Ghi chú (2026-12-04)*: bộ lọc nằm trên URL (`?title=&position=&responsibility=&status=`, form GET, chạy được không cần JavaScript); giá trị lạ bị bỏ qua. Đọc toàn bộ danh sách bằng phiên người dùng (RLS) rồi lọc ở server bằng hàm thuần `lib/users/filter.ts` (dưới 300 người); sắp xếp theo tên theo ngôn ngữ đang dùng. Chức danh đã ẩn vẫn lọc được, có ghi "(đã ẩn)". Trên điện thoại hiện dạng thẻ thay cho bảng (bảng rộng làm mất cột Trạng thái). Test: `tests/e2e/users.spec.ts`, `tests/unit/user-filter.test.ts`.
 
 - [ ] **T022: Mời người dùng**
   - Form (zod): họ tên, email, ngôn ngữ, chức danh (nhiều), chức vụ (một, bắt buộc chọn tay), nhiệm vụ (nhiều). Server action theo plan 4.2, gồm bước bù trừ khi lỗi. Báo trùng email.

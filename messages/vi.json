@@ -73,5 +73,34 @@
             "nameTooLong": "Họ tên quá dài (tối đa 120 ký tự).",
             "failed": "Không lưu được. Hãy thử lại."
         }
+    },
+    "Users": {
+        "title": "Người dùng",
+        "count": "{count, plural, =0 {Không có người dùng} other {# người dùng}}",
+        "all": "Tất cả",
+        "apply": "Lọc",
+        "clear": "Bỏ lọc",
+        "hiddenTitle": "{name} (đã ẩn)",
+        "empty": "Chưa có người dùng.",
+        "emptyFiltered": "Không có người dùng nào khớp bộ lọc.",
+        "filters": {
+            "title": "Chức danh",
+            "position": "Chức vụ",
+            "responsibility": "Nhiệm vụ",
+            "status": "Trạng thái"
+        },
+        "columns": {
+            "name": "Họ tên",
+            "email": "Email",
+            "titles": "Chức danh",
+            "position": "Chức vụ",
+            "responsibilities": "Nhiệm vụ",
+            "status": "Trạng thái"
+        },
+        "statuses": {
+            "invited": "Đã mời",
+            "active": "Đang hoạt động",
+            "disabled": "Đã vô hiệu hóa"
+        }
     }
 }

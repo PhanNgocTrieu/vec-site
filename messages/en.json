@@ -73,5 +73,34 @@
             "nameTooLong": "The name is too long (at most 120 characters).",
             "failed": "Could not save. Please try again."
         }
+    },
+    "Users": {
+        "title": "Users",
+        "count": "{count, plural, =0 {No users} one {# user} other {# users}}",
+        "all": "All",
+        "apply": "Filter",
+        "clear": "Clear filters",
+        "hiddenTitle": "{name} (hidden)",
+        "empty": "No users yet.",
+        "emptyFiltered": "No users match these filters.",
+        "filters": {
+            "title": "Title",
+            "position": "Position",
+            "responsibility": "Responsibility",
+            "status": "Status"
+        },
+        "columns": {
+            "name": "Name",
+            "email": "Email",
+            "titles": "Titles",
+            "position": "Position",
+            "responsibilities": "Responsibilities",
+            "status": "Status"
+        },
+        "statuses": {
+            "invited": "Invited",
+            "active": "Active",
+            "disabled": "Disabled"
+        }
     }
 }

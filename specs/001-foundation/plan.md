@@ -56,7 +56,7 @@ Tài liệu này mô tả **cách làm**. Tên bảng, hàm, file viết bằng 
 │   │       ├── auth/sign-out/       # đăng xuất tài khoản bị vô hiệu hóa/không có hồ sơ, về login kèm lý do
 │   │       └── (protected)/         # layout kiểm tra phiên + trạng thái, dựng menu theo quyền
 │   │           ├── page.tsx         # tổng quan (trống) hoặc "chưa được giao nhiệm vụ"
-│   │           ├── users/           # danh sách, mời, sửa, vô hiệu hóa
+│   │           ├── users/           # danh sách (lọc qua URL, lib/users/filter.ts), mời, sửa, vô hiệu hóa
 │   │           ├── titles/          # quản lý danh sách chức danh
 │   │           ├── audit-log/
 │   │           ├── account/         # ngôn ngữ, thông tin cá nhân
