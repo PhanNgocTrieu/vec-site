@@ -19,7 +19,9 @@
         "test:watch": "vitest",
         "test:e2e": "playwright test",
         "env:local": "node scripts/write-local-env.mts",
-        "check:i18n": "node scripts/check-i18n.mts"
+        "check:i18n": "node scripts/check-i18n.mts",
+        "bootstrap:admin": "node scripts/bootstrap-admin.mts",
+        "check:no-fake-data": "node scripts/check-no-fake-data.mts"
     },
     "dependencies": {
         "@hookform/resolvers": "^7.0.10",

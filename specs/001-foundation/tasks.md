@@ -172,10 +172,11 @@ Kết quả của mỗi spike ghi vào mục 9 của `plan.md`. Nếu phải dù
   - **Cần**: GitHub.
   - Xong 2026-12-05. `.github/workflows/ci.yml` (plan mục 8); e2e chạy trên bản build, lộ ra và đã sửa 4 khác biệt (plan mục 9, S6.1–S6.4). Repo chuyển public để bật bảo vệ nhánh: `main` chỉ nhận PR đã qua job "Lint, test and build", áp dụng cả admin. PR #1 qua CI và đã merge; PR #2 (cố tình hỏng unit test) bị CI báo lỗi và GitHub chặn merge, đã đóng.
 
-- [ ] **T028: Script vận hành**
+- [x] **T028: Script vận hành**
   - `pnpm bootstrap:admin <email> "<họ tên>"`: tạo tài khoản quản trị đầu tiên (chức vụ do người chạy chọn, nhiệm vụ `system_admin`). Email truyền vào lúc chạy, không lưu trong repo.
   - `scripts/check-no-fake-data.ts`: báo lỗi nếu database đích có email `@vision-fake.test`.
   - **Hoàn thành khi**: chạy được với Supabase local; unit test cho phần kiểm tra tham số.
+  - Xong 2026-12-05. Hai script là `.mts` như các script khác (`scripts/bootstrap-admin.mts`, `scripts/check-no-fake-data.mts`, phần dùng chung `scripts/ops.mts`). Bắt buộc `--position` (không có mặc định). Database đích và bước xác nhận: plan mục 3.2. Test: `tests/unit/ops-scripts.test.ts`, `tests/e2e/bootstrap-admin.spec.ts` (tạo xong đăng nhập được, vào được trang người dùng, chức danh, nhật ký).
 
 - [ ] **T029: Staging**
   - Supabase staging: tắt đăng ký, redirect URL, Google provider, SMTP Resend (chế độ thử nghiệm), mẫu email (dán tay tiêu đề và nội dung từ `supabase/templates/`, xem plan mục 9; mẫu mời đã đổi ở T022). Site URL phải đúng địa chỉ của môi trường: email mời dẫn tới `{Site URL}/admin/login`. Đẩy migration và seed bằng `--db-url`. Thêm `STAGING_DATABASE_URL` vào GitHub Secrets.
