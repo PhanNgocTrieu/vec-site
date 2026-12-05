@@ -96,6 +96,8 @@ Package manager: pnpm. More commands are added as `001-foundation` tasks land.
 - `pnpm db:test`: pgTAP tests in `supabase/tests/`
 - `pnpm db:types`: regenerate `src/lib/supabase/database.types.ts` from Supabase local; run after every migration
 - `pnpm test`: Vitest unit tests in `tests/unit/`
+- `pnpm bootstrap:admin <email> "<full name>" --position <code> [--locale en|vi] [--env-file <file>]`: create the first System admin. The email is typed at run time, never written in the repo. Target: `--env-file` (e.g. a git-ignored `.env.production.local`), else the environment, else `.env.local`; a hosted target asks you to type its host name first
+- `pnpm check:no-fake-data [--env-file <file>]`: fail if the target database has `@vision-fake.test` accounts (counts only). Fails on Supabase local by design
 - `pnpm check:i18n`: compare `messages/*.json` with `en.json` (error on keys missing from English, warning on untranslated keys)
 - `pnpm test:e2e`: Playwright in `tests/e2e/` (desktop and mobile; `*.exclusive.spec.ts` change shared seeded accounts and run alone afterwards, in project `exclusive`). Starts `pnpm dev` itself; reads Supabase local keys from `supabase status`, so run `pnpm db:start` first. Emails are read from Mailpit via `tests/e2e/helpers/mailpit.ts`
 

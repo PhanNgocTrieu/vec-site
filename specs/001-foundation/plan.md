@@ -46,7 +46,7 @@ Tài liệu này mô tả **cách làm**. Tên bảng, hàm, file viết bằng 
 │   └── tests/                       # pgTAP: test RLS và quyền
 ├── scripts/
 │   ├── check-i18n.ts                # mọi key trong vi.json phải có trong en.json và ngược lại (cảnh báo)
-│   └── check-no-fake-data.ts        # chặn dữ liệu giả ở production
+│   └── check-no-fake-data.mts       # chặn dữ liệu giả ở production
 ├── src/
 │   ├── app/
 │   │   ├── (public)/[locale]/       # layout.tsx (html lang), page.tsx (trang chủ tạm), not-found
@@ -166,7 +166,10 @@ Index: `(occurred_at desc)`, `(actor_id)`, `(table_name)`.
 
 Staff không có nhiệm vụ thì không có `admin.access`, nên thấy thông báo "chưa được giao nhiệm vụ" (US3). Quyền của các feature sau (ví dụ `members.view`, `pastoral_notes.create`) được thêm trong migration của feature đó.
 
-- **Tài khoản Quản trị đầu tiên**: không đưa vào migration. README hướng dẫn chạy script `pnpm bootstrap:admin <email> <full name>` (dùng service-role) một lần trên production.
+- **Tài khoản Quản trị đầu tiên**: không đưa vào migration. Chạy `pnpm bootstrap:admin <email> "<họ tên>" --position <chức vụ>` (dùng secret key) một lần trên mỗi môi trường. Email nhập lúc chạy, không lưu trong repo (repo public). Script (T028):
+  - Chọn database đích theo thứ tự: file `--env-file` (ví dụ `.env.production.local`, git bỏ qua), biến môi trường (CI), rồi `.env.local` (Supabase local). In ra host đích. Với project trên Supabase (không phải local), người chạy phải gõ lại host để xác nhận (hoặc `--yes`), và không nhận email `@vision-fake.test`.
+  - Chức vụ bắt buộc chọn, không có mặc định. Nhiệm vụ: `system_admin`.
+  - Tạo người dùng Auth đã xác nhận email (như khi mời, S4.1), không gửi email mời; người đó vào `/admin/login` nhận mã. Ghi hồ sơ `invited` và nhiệm vụ bằng secret key, nên nhật ký ghi người thực hiện để trống. Lỗi giữa chừng thì xóa người dùng vừa tạo. Email đã có tài khoản thì dừng, không đổi gì.
 
 ### 3.3 Hàm
 
@@ -331,7 +334,7 @@ Publishable key của staging và production đặt trong biến môi trường 
 - `supabase/config.jsonc` (Supabase CLI 3 dùng JSONC thay cho `config.toml`): `db.seed.sql_paths = ["../fake-data/seed/*.sql"]`. Seed chạy khi `supabase db reset` (local; staging dùng `supabase db reset --db-url`); **không bao giờ** chạy trên production (`supabase db push` không chạy seed).
 - **Không dùng Supabase access token** (token cá nhân có phạm vi quá rộng). CI kết nối thẳng bằng chuỗi kết nối database của từng môi trường, lưu trong GitHub Secrets: `STAGING_DATABASE_URL`, `PROD_DATABASE_URL`.
 - Tài khoản giả dùng tên miền dành riêng `@vision-fake.test` (đuôi `.test` không bao giờ tồn tại thật), UUID cố định để test tham chiếu. Có ít nhất: 1 người cho mỗi chức vụ, 1 người cho mỗi nhiệm vụ, 1 Staff chưa có nhiệm vụ, 1 người đã bị vô hiệu hóa, 1 người có nhiều nhiệm vụ.
-- `scripts/check-no-fake-data.ts`: chạy sau mỗi lần deploy production, truy vấn production và **báo lỗi** nếu có email `@vision-fake.test`.
+- `scripts/check-no-fake-data.mts` (`pnpm check:no-fake-data`): chạy sau mỗi lần deploy production, truy vấn production và **báo lỗi** nếu có email `@vision-fake.test`, ở cả `profiles` lẫn người dùng Auth. Chỉ in số lượng, không in địa chỉ. Chọn database đích như `bootstrap:admin`.
 - Biến môi trường (`.env.example` có trong repo, giá trị thật thì không): `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (khóa công khai, trước đây gọi là anon key), `SUPABASE_SECRET_KEY` (khóa bí mật, trước đây gọi là service-role key), `NEXT_PUBLIC_SITE_URL`, cấu hình SMTP và Google OAuth đặt trong Supabase dashboard.
 - **Google OAuth**: tạo project trên Google Cloud, màn hình đồng ý (External) chỉ dùng scope `email`, `profile`, chuyển sang trạng thái "In production" để không bị giới hạn người dùng thử.
 - **Vercel**: Preview dùng biến môi trường của staging, Production dùng của production. Cần xem lại điều khoản gói Hobby (chỉ dùng cá nhân, phi thương mại); nếu không phù hợp thì dùng Pro hoặc Cloudflare.
