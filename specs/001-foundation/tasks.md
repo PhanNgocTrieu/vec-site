@@ -190,10 +190,11 @@ Kết quả của mỗi spike ghi vào mục 9 của `plan.md`. Nếu phải dù
   - Xong 2026-12-06. Gói Hobby (roadmap mục 9). `NEXT_PUBLIC_SITE_URL` tự lấy theo bản deploy (`src/lib/site-url.ts`), không cần đặt trên Vercel. Biến Production đặt ở T031. Thử trên preview của PR #6: đăng nhập bằng mã email với staging được. Ghi chú cài đặt: plan mục 7.
   - **Cần**: Vercel.
 
-- [ ] **T031: Production**
+- [x] **T031: Production**
   - Cấu hình Auth production như staging (SMTP Resend chế độ thử nghiệm cho đến khi có tên miền). Workflow deploy: `supabase db push --db-url $PROD_DATABASE_URL` → Vercel → `check-no-fake-data`. Chạy `bootstrap:admin` với email của bạn.
   - Checklist kiểm tra tay: đăng nhập Google và mã email trên staging và production.
   - **Hoàn thành khi**: bạn đăng nhập được vào admin production; `check-no-fake-data` qua.
+  - Xong 2026-12-06. `.github/workflows/deploy.yml`: mỗi lần merge vào `main`, `supabase db push` lên production (không seed) rồi kiểm tra không có tài khoản giả; secret `PROD_DATABASE_URL` trong GitHub environment `production` (chỉ `main`). Lần chạy đầu: 9 migration, 0 dữ liệu giả. Vercel production build lỗi lần đầu vì `NEXT_PUBLIC_SITE_URL` thiếu `https://` (đã xóa biến; `site-url.ts` giờ tự thêm). System admin của người dùng tạo bằng `bootstrap:admin`, đăng nhập bằng mã email được, trạng thái `active`; `check-no-fake-data` lên production: OK. Ghi chú: Vercel deploy song song với job migrate (plan mục 8); trang admin chậm, để tối ưu sau (plan mục 9, S8.1).
   - **Cần**: Supabase production, Google Cloud.
 
 - [ ] **T032: Tài liệu**

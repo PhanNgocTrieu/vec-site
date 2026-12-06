@@ -82,6 +82,12 @@ export function parseBootstrapArgs(
         ["--yes"],
     );
     if (typeof flags === "string") return { ok: false, error: flags };
+    if (flags.rest.some((a) => /[\u201C\u201D\u2018\u2019]/.test(a))) {
+        return {
+            ok: false,
+            error: 'The name has curly quotes (\u201C \u201D), which the terminal does not treat as quotes. Type straight quotes: "Full Name".',
+        };
+    }
     if (flags.rest.length !== 2) {
         return { ok: false, error: "Give the email and the full name." };
     }

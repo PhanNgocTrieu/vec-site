@@ -90,6 +90,20 @@ describe("parseBootstrapArgs", () => {
     });
 });
 
+it("explains curly quotes around the name", () => {
+    const r = parseBootstrapArgs([
+        email,
+        "\u201CFake",
+        "Admin\u201D",
+        "--position",
+        "staff",
+    ]);
+    expect(r).toMatchObject({
+        ok: false,
+        error: expect.stringContaining("curly quotes"),
+    });
+});
+
 describe("parseCheckArgs", () => {
     it("takes only --env-file", () => {
         expect(parseCheckArgs([])).toEqual({ ok: true, envFile: undefined });
