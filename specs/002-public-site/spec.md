@@ -1,6 +1,6 @@
 # 002: Trang công khai (Public site)
 
-> Trạng thái: Bản nháp v0.1, chờ duyệt (2026-12-03)
+> Trạng thái: **Đã duyệt** v1.0 (2026-12-06)
 > Phase 1 trong [000-roadmap.md](../000-roadmap.md)
 
 ## Mục tiêu
@@ -123,7 +123,7 @@ Là Hội Thánh, tôi muốn trang web trông thống nhất, nhanh và dễ d�
 
 ## Trường hợp biên
 
-- **Thiếu bản dịch**: mọi nội dung của feature này phải có đủ hai ngôn ngữ. Kiểm tra bản dịch của `001-foundation` hiện chỉ **cảnh báo** khi thiếu chuỗi tiếng Việt; với nội dung trang công khai, feature này yêu cầu thiếu bản dịch là **lỗi chặn PR** (xem câu hỏi mở 5). Nếu vẫn lọt một chuỗi, hiển thị bản tiếng Anh (cơ chế của `001-foundation`).
+- **Thiếu bản dịch**: mọi nội dung của feature này phải có đủ hai ngôn ngữ. Kiểm tra bản dịch của `001-foundation` hiện chỉ **cảnh báo** khi thiếu chuỗi tiếng Việt; với nội dung trang công khai, thiếu bản dịch là **lỗi chặn PR** (đã chốt 2026-12-06). Nếu vẫn lọt một chuỗi, hiển thị bản tiếng Anh (cơ chế của `001-foundation`).
 - **Gửi form liên hệ thất bại** (dịch vụ email lỗi, mất mạng): báo lỗi rõ, **giữ nguyên nội dung đã nhập**, gợi ý liên hệ trực tiếp qua email hoặc điện thoại.
 - **Spam form liên hệ**: có bẫy chống bot và giới hạn số lần gửi từ cùng một nguồn trong một khoảng thời gian; vượt giới hạn thì báo "Bạn gửi quá nhiều lần, hãy thử lại sau". Không dùng dịch vụ captcha theo dõi người dùng.
 - **Bấm Gửi hai lần liên tiếp**: chỉ gửi một email.
@@ -149,11 +149,13 @@ Là Hội Thánh, tôi muốn trang web trông thống nhất, nhanh và dễ d�
 - 2026-12-03: Nội dung các trang nằm trong mã nguồn, developer sửa qua PR. Ban Media tự sửa từ `003-cms`. Thông tin tài khoản dâng hiến luôn đi qua PR.
 - 2026-12-03: Form liên hệ chỉ gửi email, không lưu trong hệ thống.
 - 2026-12-03: Trang Dâng hiến có mỗi quỹ một mã VietQR riêng, điền sẵn nội dung chuyển khoản.
+- 2026-12-06: Giữ VietQR mỗi quỹ. Trang chỉ hiển thị thông tin chuyển khoản, không thu tiền; dâng hiến trực tuyến qua cổng thanh toán vẫn ở backlog.
+- 2026-12-06: Thiếu bản dịch tiếng Việt cho nội dung trang công khai là lỗi chặn PR (admin vẫn chỉ cảnh báo).
+- 2026-12-06: Form liên hệ giữ ba chủ đề (Lần đầu đến thăm / Xin cầu nguyện / Câu hỏi khác); có thể bổ sung sau.
+- 2026-12-06: Hộp thư nhận liên hệ là biến môi trường; trước khi có tên miền là hộp thư của người quản trị. Hộp thư sau khi có tên miền: chưa quyết.
 
-## Câu hỏi mở
+## Việc cần trước khi ra mắt (không chặn plan)
 
-1. **Hộp thư nhận liên hệ** sau khi có tên miền: dùng địa chỉ chung của Hội Thánh mà Ban lãnh đạo cùng đọc? (Trước khi có tên miền, email chỉ tới được hộp thư của bạn.) Không chặn plan.
-2. **Danh sách quỹ dâng hiến công khai**: tên quỹ (Anh/Việt), mô tả, nội dung chuyển khoản của từng quỹ; tất cả vào **cùng một tài khoản** hay mỗi quỹ một tài khoản? Ngân hàng, số tài khoản, tên chủ tài khoản. Cần trước khi ra mắt (Mốc A), không chặn plan.
-3. **Nội dung thật** cho các trang, bằng cả hai ngôn ngữ: câu chuyện Hội Thánh, phần niềm tin cơ bản, giờ nhóm (các buổi, giờ, ngôn ngữ), địa chỉ, phần "Lần đầu đến", email, số điện thoại, mạng xã hội (Facebook, Zalo, YouTube...). Ai viết và ai duyệt bản tiếng Anh? Trong lúc chờ, trang hiển thị chữ giữ chỗ đánh dấu rõ `[Cần nội dung]`; không ra mắt khi còn chữ giữ chỗ. Cần trước Mốc A, không chặn plan.
-4. **Chủ đề form liên hệ** (Lần đầu đến thăm / Xin cầu nguyện / Câu hỏi khác) đã đủ chưa?
-5. **Thiếu bản dịch trang công khai là lỗi chặn PR** (khác với admin, nơi `001-foundation` chỉ cảnh báo)? Mình đề xuất có, vì nội dung công khai do dev viết một lần cho cả hai ngôn ngữ. Cần trước plan.
+1. **Hộp thư nhận liên hệ** sau khi có tên miền (chưa quyết; đổi bằng biến môi trường, không sửa code).
+2. **Danh sách quỹ dâng hiến công khai**: tên quỹ (Anh/Việt), mô tả, nội dung chuyển khoản của từng quỹ; cùng một tài khoản hay mỗi quỹ một tài khoản; ngân hàng, số tài khoản, tên chủ tài khoản.
+3. **Nội dung thật** cho các trang, bằng cả hai ngôn ngữ: câu chuyện Hội Thánh, niềm tin cơ bản, giờ nhóm, địa chỉ, phần "Lần đầu đến", email, số điện thoại, mạng xã hội. Ai viết và ai duyệt bản tiếng Anh. Trong lúc chờ, trang hiển thị chữ giữ chỗ `[Cần nội dung]`; không ra mắt khi còn chữ giữ chỗ.
