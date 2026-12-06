@@ -24,6 +24,7 @@
         "noResponsibilityBody": "Your account has not been given a responsibility yet. Please contact the administrator.",
         "forbiddenTitle": "You do not have access to this page",
         "forbiddenBody": "Your position and responsibilities do not include this page. If you need it, ask the church administrator.",
+        "loading": "Loading…",
         "backToDashboard": "Back to the dashboard",
         "nav": {
             "label": "Admin menu",

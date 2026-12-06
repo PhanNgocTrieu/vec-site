@@ -203,6 +203,14 @@ Kết quả của mỗi spike ghi vào mục 9 của `plan.md`. Nếu phải dù
   - **Hoàn thành khi**: làm theo README trên một bản clone mới chạy được dự án.
   - Xong 2026-12-06. `README.md` (tiếng Việt, cho người phát triển): cài đặt, chạy local, kiểm tra, môi trường và biến, quy trình PR và deploy, cập nhật staging, script vận hành, cấu hình Supabase trên cloud, checklist kiểm tra tay. Đã làm theo README trên bản clone mới từ GitHub: 142 unit, 237 pgTAP, 185 e2e, build đều qua. Phát hiện: Node 26 không kèm `corepack` (README hướng dẫn cài pnpm 12 bằng npm); tài khoản thật trong database local làm hỏng test đếm tài khoản giả (README ghi `pnpm db:reset`).
 
+- [ ] **T033: Tăng tốc trang admin** (bổ sung 2026-12-06, plan mục 9, S8.1)
+  - `vercel.json`: `"regions": ["sin1"]` để function chạy ở Singapore, cạnh Supabase.
+  - `loading.tsx` cho `(protected)`: khung chờ (skeleton) có nhãn i18n, để chuyển trang thấy phản hồi ngay.
+  - Đo trước và sau trên preview và production: `x-vercel-id` (phải có `sin1`), thời gian phản hồi.
+  - **Hoàn thành khi**: `x-vercel-id` trên production có `sin1`; thời gian tải trang admin giảm rõ (ghi số đo vào plan S8.1); CI qua; bạn thấy trang admin nhanh hơn.
+  - **Cần**: Vercel (merge vào `main` để production nhận region mới).
+  - Tiến độ 2026-12-06: đã thêm `vercel.json` (`sin1`, có unit test giữ giá trị này), `(protected)/loading.tsx` (khung chờ, nhãn `Admin.loading` Anh/Việt). Lint, typecheck, i18n, 147 unit, e2e trên bản build (185 qua) đều qua. Số đo trước, trên production: route chạy server `/admin/auth/callback` có `x-vercel-id` `hkg1::iad1::…`, khoảng 0,45 s cho một redirect không gọi Supabase. Còn lại: đo trên preview của PR rồi trên production sau khi merge.
+
 ---
 
 ## Đối chiếu user story
@@ -215,4 +223,4 @@ Kết quả của mỗi spike ghi vào mục 9 của `plan.md`. Nếu phải dù
 | US4 Nhật ký | T013, T025 |
 | US5 Admin song ngữ | T006, T015, T016, T019, T020 |
 | US6 Trang công khai song ngữ | T005, T016, T026 |
-| US7 Môi trường & deploy | T001–T004, T010, T027–T032 |
+| US7 Môi trường & deploy | T001–T004, T010, T027–T033 |

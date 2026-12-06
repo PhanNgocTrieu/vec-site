@@ -152,7 +152,7 @@ Các bước:
 | Hệ phái | Chưa có, đang sáp nhập | Không làm mẫu báo cáo riêng cho hệ phái |
 | Bài giảng | Chỉ văn bản ở giai đoạn này | Bỏ YouTube và audio khỏi phạm vi |
 | Vận hành | Ban Media | Admin đơn giản, có hướng dẫn sử dụng |
-| Hiệu năng admin (2026-12-06) | Trang `/admin` trên production tải chậm | **Backlog**: đo rồi tối ưu (region Vercel `sin1` gần Supabase Singapore, gộp truy vấn). Chi tiết: plan 001 mục 9, S8.1 |
+| Hiệu năng admin (2026-12-06) | Trang `/admin` trên production tải chậm | Đã đo: function Vercel chạy ở Mỹ (`iad1`), Supabase ở Singapore. Sửa ở 001 T033: region `sin1` và `loading.tsx`. Chi tiết: plan 001 mục 9, S8.1 |
 | Gói Vercel (2026-12-06) | Dùng **Hobby**: trang không bán hàng, không quảng cáo; dâng hiến chỉ là quản lý thông tin và báo cáo nội bộ (`006-finance`), trang công khai chỉ hiển thị thông tin dâng hiến (VietQR tĩnh) | **Backlog**: nếu sau này nhận dâng hiến trực tuyến qua trang (cổng thanh toán), xem lại điều khoản Hobby trước, có thể phải lên Vercel Pro hoặc chuyển Cloudflare |
 
 ### Còn mở

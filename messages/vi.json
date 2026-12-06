@@ -24,6 +24,7 @@
         "noResponsibilityBody": "Tài khoản chưa được giao nhiệm vụ, hãy liên hệ người quản trị.",
         "forbiddenTitle": "Không có quyền truy cập",
         "forbiddenBody": "Chức vụ và nhiệm vụ của bạn không bao gồm trang này. Nếu cần, hãy liên hệ người quản trị của Hội thánh.",
+        "loading": "Đang tải…",
         "backToDashboard": "Về trang tổng quan",
         "nav": {
             "label": "Menu quản lý",
