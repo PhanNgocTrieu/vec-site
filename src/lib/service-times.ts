@@ -24,3 +24,11 @@ export function sortServices(list: readonly ServiceTime[]): ServiceTime[] {
 export function telHref(phone: string): string {
     return `tel:${phone.replace(/[^\d+]/g, "")}`;
 }
+
+/**
+ * A Google Maps search link for the address (002 plan D12): a plain link, no embedded map,
+ * so no third-party cookies on our pages.
+ */
+export function mapsHref(address: string): string {
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
+}

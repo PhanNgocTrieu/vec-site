@@ -9,20 +9,35 @@ const id = z
     .string()
     .regex(/^[a-z][a-z0-9-]*$/, "lowercase id, e.g. sunday-english");
 
-export const serviceTimeSchema = z.object({
-    /** Its name is in messages: Visit.services.<id>. */
-    id,
-    /** 0 = Sunday ... 6 = Saturday. */
-    weekday: z.number().int().min(0).max(6),
-    /** Start time in Vietnam time, 24-hour "HH:mm". */
-    time: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "HH:mm"),
-    /** Language the service is held in. */
-    language: z.enum(["en", "vi", "bilingual"]),
-});
+export const serviceTimeSchema = z
+    .object({
+        /** Its name is in messages: Visit.services.<id>. */
+        id,
+        /** 0 = Sunday ... 6 = Saturday. */
+        weekday: z.number().int().min(0).max(6),
+        /** Start time in Vietnam time, 24-hour "HH:mm". */
+        time: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "HH:mm"),
+        /** End time, same form; optional. */
+        endTime: z
+            .string()
+            .regex(/^([01]\d|2[0-3]):[0-5]\d$/, "HH:mm")
+            .optional(),
+        /** Language the service is held in. */
+        language: z.enum(["en", "vi", "bilingual"]),
+    })
+    .refine(
+        (s) => !s.endTime || s.endTime > s.time,
+        "endTime must be after time",
+    );
 
 export const churchSchema = z.object({
     /** Street address, written once (a Vietnamese address reads the same in both languages). */
-    address: z.union([placeholder, z.string().trim().min(5).max(200)]),
+    address: z.union([placeholder, z.string().trim().min(2).max(200)]),
+    /**
+     * Whether the address is precise enough to find the place: only then the pages link to
+     * Google Maps, and `pnpm check:launch` passes.
+     */
+    addressComplete: z.boolean(),
     /** Regular services; empty until the real times are known (the pages show a placeholder). */
     serviceTimes: z
         .array(serviceTimeSchema)
@@ -45,9 +60,23 @@ export type ServiceTime = z.infer<typeof serviceTimeSchema>;
 export type Church = z.infer<typeof churchSchema>;
 
 export const church: Church = churchSchema.parse({
-    address: PLACEHOLDER_EN,
-    serviceTimes: [],
+    // TODO(content): the full street address (number, street, ward, district), then set
+    // addressComplete to true. Only the city for now (2026-12-06).
+    address: "Đà Nẵng",
+    addressComplete: false,
+    serviceTimes: [
+        // TODO(content): confirm the service name (messages: Visit.services.sunday-service).
+        {
+            id: "sunday-service",
+            weekday: 0,
+            time: "15:00",
+            endTime: "17:00",
+            language: "bilingual",
+        },
+    ],
+    // TODO(content): church email and phone.
     email: PLACEHOLDER_EN,
     phone: PLACEHOLDER_EN,
+    // TODO(content): official social media pages (Facebook, YouTube, Zalo...).
     social: [],
 });

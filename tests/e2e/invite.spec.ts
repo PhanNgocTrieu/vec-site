@@ -76,9 +76,11 @@ test.describe("as System admin", () => {
 
         // Listed as invited, with what was assigned.
         await page.getByRole("link", { name: "See invited users" }).click();
+        // Found by email: the desktop and mobile runs share the name and may overlap.
         const row = page.locator("[data-user]:visible").filter({
-            hasText: "Invited Person",
+            hasText: email,
         });
+        await expect(row).toContainText("Invited Person");
         await expect(row).toContainText("Invited");
         await expect(row).toContainText("Leader");
         await expect(row).toContainText("Media");

@@ -47,9 +47,10 @@
   - **Hoàn thành khi**: e2e desktop và điện thoại: menu mở, đóng, dùng được bằng bàn phím, đúng `aria-current`, hai ngôn ngữ; footer có link Chính sách trên mọi trang; trang vẫn tĩnh (build báo `/[locale]` là trang tĩnh).
   - Xong 2026-12-06. `PublicNav` (thanh và danh sách), `MobileNav` (Sheet, bên phải), `nav-links.ts`; footer ba cột; `src/lib/service-times.ts` (giờ nhóm theo giờ Việt Nam, dùng lại ở T004). Chữ giữ chỗ hiện theo ngôn ngữ trang (`placeholderFor`). Build: `/en`, `/vi` vẫn tĩnh. 200 unit, e2e bản build 192 qua.
 
-- [ ] **T004: Trang chủ và trang Giờ nhóm & địa điểm**
+- [x] **T004: Trang chủ và trang Giờ nhóm & địa điểm**
   - Component `ServiceTimes` (dạng đầy đủ và gọn), định dạng giờ theo ngôn ngữ, múi giờ `Asia/Ho_Chi_Minh`. Trang chủ thay trang tạm của 001 (US1). Trang `/visit`: giờ nhóm, địa chỉ, link Google Maps (D12), phần "Lần đầu đến" (US3). Metadata và `localeAlternates()` cho mỗi trang.
   - **Hoàn thành khi**: unit test định dạng giờ (`9:00 AM` / `9:00`) và link Maps; e2e: trang chủ và `/visit` hiện cùng giờ nhóm, các nút dẫn đúng trang, hai ngôn ngữ, chuyển ngôn ngữ giữ trang, không có thanh cuộn ngang ở 360px.
+  - Xong 2026-12-06. `ServiceTimes` (gọn và đầy đủ) dùng ở trang chủ, `/visit`, footer. Tên buổi nhóm ở `Visit.services.<id>` (unit test: mọi buổi trong `church.ts` có tên ở hai ngôn ngữ). Bỏ namespace `Seo` rỗng: mô tả trang chủ là câu khải tượng, mỗi trang có `description` riêng. Kèm sửa hai test chập chờn: `titles.spec.ts`, `invite.spec.ts` (tìm dòng theo email). 206 unit, e2e bản build 200 qua. Nội dung đầu tiên (bạn cung cấp 2026-12-06): buổi nhóm Chủ nhật 15:00–17:00 song ngữ (thêm `endTime`, hiển thị dạng khoảng giờ), địa chỉ tạm "Đà Nẵng" (`addressComplete: false`: không có link Maps, `check:launch` nhắc), đoạn "Lần đầu đến thăm". Chỗ còn thiếu ghi `TODO(content)` trong `church.ts`. Header: cạnh logo chỉ ghi "VEC" (tên đầy đủ vẫn cho trình đọc màn hình).
 
 - [ ] **T005: Trang Giới thiệu và Chính sách quyền riêng tư**
   - `/about` (câu chuyện, tầm nhìn, niềm tin cơ bản; không có danh sách hay ảnh người) (US2). `/privacy` (dữ liệu form liên hệ, mục đích, nơi nhận, thời gian giữ, cách yêu cầu xóa, bộ đếm chống spam HMAC IP giữ 24 giờ, không cookie theo dõi) (US6).

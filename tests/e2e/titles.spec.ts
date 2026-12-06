@@ -163,7 +163,10 @@ test("a hidden title stays with its holder but is not offered to others", async 
         page.getByRole("button", { name: `Delete ${name}` }),
     ).toHaveCount(0);
     await page.getByRole("button", { name: `Hide ${name}` }).click();
-    await expect(row(page, name)).toContainText("Hidden");
+    // Wait for the save: the name itself contains "Hidden", so check the button instead.
+    await expect(
+        page.getByRole("button", { name: `Show ${name}` }),
+    ).toBeVisible();
 
     // The holder keeps it, marked hidden, and can keep it when saved again.
     await page.goto(`/admin/users/${id}`);

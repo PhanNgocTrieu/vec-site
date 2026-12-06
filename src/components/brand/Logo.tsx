@@ -6,13 +6,15 @@ type LogoProps = {
     tone?: "light" | "dark";
     /** Show the church name next to the mark. */
     withName?: boolean;
+    /** With withName: show the short name (VEC); screen readers still read the full name. */
+    short?: boolean;
     /** Height of the mark, in CSS pixels. */
     size?: number;
     className?: string;
 };
 
 /** Logo option B, "Multiplying Cross": a cross of circles multiplying outward. */
-export function Logo({ tone = "light", withName = false, size = 40, className }: LogoProps) {
+export function Logo({ tone = "light", withName = false, short = false, size = 40, className }: LogoProps) {
     const t = useTranslations("Brand");
     const dots = tone === "dark" ? "var(--brand-on-dark)" : "var(--brand-navy)";
 
@@ -47,7 +49,14 @@ export function Logo({ tone = "light", withName = false, size = 40, className }:
                         tone === "dark" ? "text-brand-on-dark" : "text-brand-navy",
                     )}
                 >
-                    {t("name")}
+                    {short ? (
+                        <>
+                            <span aria-hidden="true">{t("shortName")}</span>
+                            <span className="sr-only">{t("name")}</span>
+                        </>
+                    ) : (
+                        t("name")
+                    )}
                 </span>
             )}
         </span>
