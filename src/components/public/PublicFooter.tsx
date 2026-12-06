@@ -56,6 +56,11 @@ export async function PublicFooter() {
                         )}
                     </p>
                     <p>
+                        {church.contactName && (
+                            <span className="text-foreground">
+                                {church.contactName}:{" "}
+                            </span>
+                        )}
                         {isPlaceholder(church.phone) ? (
                             placeholder
                         ) : (

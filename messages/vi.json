@@ -39,7 +39,9 @@
     },
     "About": {
         "title": "Giới thiệu",
+        "description": "Hội Thánh Vision English Church là ai: câu chuyện, khải tượng, sứ mạng, giá trị cốt lõi và niềm tin.",
         "verse": "Khải tượng của chúng tôi dựa trên Ha-ba-cúc 2:2–3: khải tượng được ghi chép rõ ràng, chờ đợi trong đức tin, và chắc chắn sẽ đến.",
+        "storyTitle": "Câu chuyện của chúng tôi",
         "story": "Hội Thánh Vision English Church được thành lập năm 2017. Câu lạc bộ tiếng Anh Vision Café, trung tâm ngoại ngữ, Vision House và mục vụ sinh viên đều chung một mục đích: đưa mọi người đến với Hội Thánh của Chúa.",
         "visionTitle": "Khải tượng",
         "vision": "Hội Thánh Vision là một gia đình của những môn đồ đào tạo môn đồ, sai phái giáo sĩ và mở mang Hội Thánh của Đấng Christ.",
@@ -86,6 +88,7 @@
             "yearTwo": "Chương trình hai năm dành cho nhân sự và lãnh đạo, mở cho những thành viên muốn học sâu hơn.",
             "topics": "Các chủ đề gồm: sự bảo đảm cứu rỗi trong Đấng Christ, tâm giao với Chúa, sống với Lời Chúa, thờ phượng, và lược khảo Cựu Ước, Tân Ước."
         },
+        "beliefsTitle": "Niềm tin cơ bản",
         "beliefs": "[Cần nội dung]"
     },
     "Visit": {
@@ -115,7 +118,26 @@
         "title": "Liên hệ"
     },
     "Privacy": {
-        "title": "Chính sách quyền riêng tư"
+        "title": "Chính sách quyền riêng tư",
+        "description": "Website Hội Thánh Vision English Church thu thông tin gì, để làm gì, gửi đi đâu, giữ bao lâu và cách yêu cầu xóa.",
+        "updated": "Cập nhật lần cuối: {date}",
+        "intro": "Trang này giải thích website thu những thông tin gì và chúng tôi làm gì với thông tin đó. Chúng tôi thu ít nhất có thể.",
+        "collectTitle": "Chúng tôi thu những gì",
+        "collect": "Chỉ những gì bạn nhập vào form liên hệ: họ tên, địa chỉ email, chủ đề, nội dung tin nhắn, và ngôn ngữ của trang bạn đã dùng. Bạn đọc được mọi trang của website mà không cần cung cấp thông tin cá nhân nào.",
+        "useTitle": "Để làm gì",
+        "use": "Chỉ để đọc và trả lời tin nhắn của bạn. Chúng tôi không bao giờ dùng thông tin này cho quảng cáo, không bán và không chia sẻ cho ai khác.",
+        "whereTitle": "Thông tin được gửi đi đâu",
+        "where": "Tin nhắn của bạn được gửi bằng email tới hộp thư của Hội Thánh, qua một dịch vụ gửi email (Resend). Tin nhắn không được lưu trong cơ sở dữ liệu hay nhật ký (log) của website. Lời xin cầu nguyện hay chuyện riêng bạn viết chỉ nằm trong hộp thư đó, do những người phụ trách trả lời tin nhắn đọc.",
+        "keepTitle": "Giữ trong bao lâu",
+        "keep": "Chúng tôi chỉ giữ tin nhắn trong hộp thư trong thời gian cần để trả lời và tiếp tục liên lạc với bạn. Khi bạn yêu cầu, chúng tôi xóa tin nhắn.",
+        "spamTitle": "Chống tin rác",
+        "spam": "Để hạn chế tin rác, website đếm số tin nhắn gửi đến từ cùng một kết nối. Website chỉ lưu một mã một chiều tạo từ địa chỉ IP của bạn, không bao giờ lưu chính địa chỉ đó, và xóa mã này sau 24 giờ.",
+        "cookiesTitle": "Cookie",
+        "cookies": "Trang công khai không dùng cookie quảng cáo hay theo dõi, không dùng công cụ thống kê truy cập, và không nhúng bản đồ hay video của công ty khác. Khu quản trị, chỉ dành cho người phục vụ trong Hội Thánh, dùng một cookie để giữ trạng thái đăng nhập.",
+        "rightsTitle": "Quyền của bạn",
+        "rights": "Bạn có thể hỏi chúng tôi đang giữ thông tin gì về bạn, và yêu cầu sửa hoặc xóa thông tin đó.",
+        "contactTitle": "Liên hệ",
+        "contact": "Để hỏi về chính sách này hoặc gửi yêu cầu, hãy viết cho chúng tôi:"
     },
     "Admin": {
         "loginTitle": "Đăng nhập",

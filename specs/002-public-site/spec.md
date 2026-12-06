@@ -1,6 +1,6 @@
 # 002: Trang công khai (Public site)
 
-> Trạng thái: **Đã duyệt** v1.1 (2026-12-06)
+> Trạng thái: **Đã duyệt** v1.2 (2026-12-07)
 > Phase 1 trong [000-roadmap.md](../000-roadmap.md)
 
 ## Mục tiêu
@@ -138,7 +138,7 @@ Là Hội Thánh, tôi muốn trang web trông thống nhất, nhanh và dễ d�
 
 - Bài viết, bài giảng, sự kiện, thư viện ảnh và màn hình cho Ban Media sửa nội dung trang: `003-cms`. Trang chủ ở feature này chưa có mục "bài giảng mới" hay "sự kiện sắp tới".
 - Đăng ký sự kiện công khai: `005-attendance-events`.
-- Trang giới thiệu mục sư, lãnh đạo có ảnh và tên: chưa làm (là dữ liệu cá nhân; nếu cần sẽ thêm ở `003-cms` khi có sự đồng ý của từng người).
+- Trang giới thiệu mục sư, lãnh đạo có ảnh và tên: chưa làm (là dữ liệu cá nhân; nếu cần sẽ thêm ở `003-cms` khi có sự đồng ý của từng người). Ngoại lệ duy nhất: tên người liên hệ cạnh số điện thoại (quyết định 2026-12-07).
 - Lưu tin nhắn liên hệ trong admin, trả lời tự động cho khách.
 - Thanh toán online qua cổng thanh toán; nối danh sách quỹ công khai với danh sách quỹ cấu hình của `006-finance`.
 - Công cụ thống kê truy cập (analytics). Đưa vào backlog; nếu làm thì chọn loại không dùng cookie.
@@ -153,6 +153,7 @@ Là Hội Thánh, tôi muốn trang web trông thống nhất, nhanh và dễ d�
 - 2026-12-06: Thiếu bản dịch tiếng Việt cho nội dung trang công khai là lỗi chặn PR (admin vẫn chỉ cảnh báo).
 - 2026-12-06: Form liên hệ giữ ba chủ đề (Lần đầu đến thăm / Xin cầu nguyện / Câu hỏi khác); có thể bổ sung sau.
 - 2026-12-06 (v1.1): Nội dung khải tượng, sứ mạng, giá trị cốt lõi, câu chuyện và đào tạo môn đồ lấy từ tài liệu định hướng phát triển (2022) của Hội Thánh; câu tuyên ngôn khải tượng chính thức thay câu tầm nhìn tạm của `001-foundation`. Không ghi tên người sáng lập, tên tổ chức truyền giáo đối tác hay Korean Church. Chi tiết giáo trình và các ghi chú nội bộ không đưa lên. Phần niềm tin cơ bản vẫn cần nội dung.
+- 2026-12-07 (v1.2): Số điện thoại liên hệ của Hội Thánh là số di động của một người phụ trách, hiển thị kèm tên người đó; chính người đó cung cấp và đồng ý công khai. Đổi người liên hệ chỉ qua PR.
 - 2026-12-06: Hộp thư nhận liên hệ là biến môi trường; trước khi có tên miền là hộp thư của người quản trị. Hộp thư sau khi có tên miền: chưa quyết.
 
 ## Việc cần trước khi ra mắt (không chặn plan)

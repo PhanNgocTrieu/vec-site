@@ -1,4 +1,7 @@
 import { expect, test } from "@playwright/test";
+import { church } from "../../src/content/church";
+import { isPlaceholder } from "../../src/content/placeholder";
+import { telHref } from "../../src/lib/service-times";
 
 // 002 T003: main menu (desktop bar, phone drawer), footer with church facts and the privacy
 // link, 404 page with the menu. Pages added in later tasks may still be 404 here.
@@ -112,6 +115,22 @@ test("footer: service times, contact and the privacy link, in both languages", a
     await expect(page.getByRole("contentinfo")).not.toContainText(
         "[Content needed]",
     );
+});
+
+test("footer: the phone number is a tel: link, with the contact person", async ({
+    page,
+}) => {
+    test.skip(isPlaceholder(church.phone), "no phone number yet");
+    await page.goto("/");
+    const footer = page.getByRole("contentinfo");
+    await expect(
+        footer.getByRole("link", { name: church.phone }),
+    ).toHaveAttribute("href", telHref(church.phone));
+    if (church.contactName) {
+        await expect(footer).toContainText(
+            `${church.contactName}: ${church.phone}`,
+        );
+    }
 });
 
 test("the 404 page keeps the menu", async ({ page, isMobile }) => {
