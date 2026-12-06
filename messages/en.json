@@ -4,12 +4,19 @@
     },
     "Public": {
         "churchName": "Vision English Church",
-        "vision": "Becoming a family of disciples, making disciples, and sending missionaries.",
+        "vision": "Vision Church is a family of Jesus' disciples who make disciples, send out missionaries, and plant the church of Christ.",
         "notFoundTitle": "Page not found",
         "notFoundBody": "The page you are looking for does not exist.",
         "languages": "Languages",
         "skipToContent": "Skip to content",
-        "backHome": "Go to the home page"
+        "backHome": "Go to the home page",
+        "footer": {
+            "services": "Service times",
+            "servicesSoon": "Service times are coming soon.",
+            "contact": "Contact",
+            "social": "Social media",
+            "privacy": "Privacy policy"
+        }
     },
     "PublicNav": {
         "label": "Main menu",
@@ -18,14 +25,63 @@
         "visit": "Visit",
         "give": "Give",
         "contact": "Contact",
-        "privacy": "Privacy"
+        "privacy": "Privacy",
+        "openMenu": "Open menu",
+        "closeMenu": "Close menu",
+        "menuDescription": "Pages of the church website."
     },
     "Home": {
         "title": "Welcome"
     },
     "About": {
         "title": "About us",
-        "story": "[Content needed]",
+        "verse": "Our vision rests on Habakkuk 2:2–3: a vision written down plainly, waited for in faith, and sure to come.",
+        "story": "Vision English Church began in 2017. Our English club (Vision Café), language center, Vision House and campus ministry all share one aim: to bring people into God's church.",
+        "visionTitle": "Our vision",
+        "vision": "Vision Church is a family of Jesus' disciples who make disciples, send out missionaries, and plant the church of Christ.",
+        "visionPoints": {
+            "family": {
+                "title": "A family",
+                "body": "We live as a family: with love, not a ranking of who matters more."
+            },
+            "disciples": {
+                "title": "Disciples",
+                "body": "We want every member to be a disciple of Jesus, not only a believer."
+            },
+            "makeDisciples": {
+                "title": "Who make disciples",
+                "body": "Every disciple helps someone else become a disciple."
+            },
+            "missionaries": {
+                "title": "Send out missionaries",
+                "body": "We send people out to share the Gospel with other nations."
+            },
+            "plantChurch": {
+                "title": "Plant the church of Christ",
+                "body": "We plant churches for Christ, not for a denomination or an organization."
+            }
+        },
+        "missionTitle": "Our mission",
+        "mission": "The mission of Vision English Church is to preach the Gospel actively, make disciples intentionally, train workers diligently, and send out missionaries boldly, to expand the kingdom of God.",
+        "valuesTitle": "Our core values",
+        "values": {
+            "scripture": "The supreme authority of Scripture",
+            "prayer": "Prayer first",
+            "kingdom": "A Kingdom mindset",
+            "unity": "Unity in diversity",
+            "faith": "Unshakable faith",
+            "generosity": "Generous giving",
+            "service": "Faithful service",
+            "community": "Community impact",
+            "learning": "Always learning and creating",
+            "cultures": "Many cultures and languages"
+        },
+        "discipleshipTitle": "How we grow",
+        "discipleship": {
+            "yearOne": "A one-year discipleship course that every member takes, with a focus on putting it into practice and passing it on.",
+            "yearTwo": "A two-year course for workers and leaders, open to other members who want to go deeper.",
+            "topics": "Topics include assurance of salvation in Christ, intimacy with God, living with the Word, worship, and an overview of the Old and New Testaments."
+        },
         "beliefs": "[Content needed]"
     },
     "Visit": {

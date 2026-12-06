@@ -4,6 +4,7 @@ import { funds, fundSchema, fundsSchema } from "@/content/giving";
 import { launchProblems } from "@/content/launch";
 import {
     isPlaceholder,
+    placeholderFor,
     PLACEHOLDER_EN,
     PLACEHOLDER_VI,
 } from "@/content/placeholder";
@@ -156,6 +157,11 @@ describe("launchProblems (check:launch)", () => {
             "src/content/church.ts: no service times",
             "src/content/giving.ts: no giving fund",
         ]);
+    });
+
+    it("gives the placeholder in the page's language", () => {
+        expect(placeholderFor("en")).toBe(PLACEHOLDER_EN);
+        expect(placeholderFor("vi")).toBe(PLACEHOLDER_VI);
     });
 
     it("recognises both placeholders", () => {

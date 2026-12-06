@@ -17,7 +17,7 @@ test("home page shows the logo in brand colours", async ({ page }) => {
 
 test("Vietnamese text renders in Inter with diacritics", async ({ page }) => {
     await page.goto("/vi");
-    const text = "Trở nên gia đình môn đồ";
+    const text = "Hội Thánh Vision là một gia đình";
     await expect(page.getByRole("main").getByText(text)).toBeVisible();
     await expect(page.locator("body")).toHaveCSS("font-family", /Inter/);
     await page.evaluate(() => document.fonts.ready);
