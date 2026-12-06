@@ -25,3 +25,24 @@ export function compareMessages(source: Messages, translation: Messages) {
         missing: [...sourceKeys].filter((k) => !translationKeys.has(k)).sort(),
     };
 }
+
+/**
+ * Namespaces of the public site (002 plan D2): a key missing from a translation there is an
+ * error, since public content is written once in both languages. Elsewhere (admin) it is a
+ * warning and English is shown.
+ */
+export const PUBLIC_NAMESPACES = [
+    "Public",
+    "PublicNav",
+    "Home",
+    "About",
+    "Visit",
+    "Give",
+    "Contact",
+    "Privacy",
+    "Seo",
+] as const;
+
+export function isPublicKey(key: string): boolean {
+    return (PUBLIC_NAMESPACES as readonly string[]).includes(key.split(".")[0]);
+}

@@ -11,6 +11,39 @@
         "skipToContent": "Skip to content",
         "backHome": "Go to the home page"
     },
+    "PublicNav": {
+        "label": "Main menu",
+        "home": "Home",
+        "about": "About",
+        "visit": "Visit",
+        "give": "Give",
+        "contact": "Contact",
+        "privacy": "Privacy"
+    },
+    "Home": {
+        "title": "Welcome"
+    },
+    "About": {
+        "title": "About us",
+        "story": "[Content needed]",
+        "beliefs": "[Content needed]"
+    },
+    "Visit": {
+        "title": "Visit us",
+        "firstVisit": "[Content needed]"
+    },
+    "Give": {
+        "title": "Give"
+    },
+    "Contact": {
+        "title": "Contact us"
+    },
+    "Privacy": {
+        "title": "Privacy policy"
+    },
+    "Seo": {
+        "homeDescription": "[Content needed]"
+    },
     "Admin": {
         "loginTitle": "Sign in",
         "dashboardTitle": "Dashboard",

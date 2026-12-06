@@ -1,7 +1,8 @@
 // Checks messages/*.json against messages/en.json. Usage: pnpm check:i18n
-// Fails on keys that exist only in a translation; warns on untranslated keys.
+// Fails on keys that exist only in a translation, and on untranslated keys of the public site
+// (002 plan D2); warns on other untranslated keys (admin: English is shown).
 import { readdirSync, readFileSync } from "node:fs";
-import { compareMessages } from "./i18n-keys.mts";
+import { compareMessages, isPublicKey } from "./i18n-keys.mts";
 
 const dir = "messages";
 const source = JSON.parse(readFileSync(`${dir}/en.json`, "utf8"));
@@ -18,9 +19,16 @@ for (const file of readdirSync(dir).filter(
         failed = true;
     }
     for (const key of missing) {
-        console.warn(
-            `WARN  ${file}: "${key}" is not translated (English is shown)`,
-        );
+        if (isPublicKey(key)) {
+            console.error(
+                `ERROR ${file}: "${key}" is not translated (public pages need both languages)`,
+            );
+            failed = true;
+        } else {
+            console.warn(
+                `WARN  ${file}: "${key}" is not translated (English is shown)`,
+            );
+        }
     }
     if (extra.length === 0 && missing.length === 0) {
         console.log(`OK    ${file}`);

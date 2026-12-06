@@ -2,7 +2,11 @@ import { createFormatter } from "next-intl";
 import { describe, expect, it } from "vitest";
 import { TIME_ZONE } from "@/i18n/config";
 import { loadMessages, mergeMessages } from "@/i18n/messages";
-import { compareMessages, flattenKeys } from "../../scripts/i18n-keys.mts";
+import {
+    compareMessages,
+    flattenKeys,
+    isPublicKey,
+} from "../../scripts/i18n-keys.mts";
 import en from "../../messages/en.json";
 import vi from "../../messages/vi.json";
 
@@ -107,5 +111,26 @@ describe("date and number formatting", () => {
                 style,
             ),
         ).toBe("₫1,250,000");
+    });
+});
+
+describe("isPublicKey (check-i18n, 002 plan D2)", () => {
+    it.each([
+        "Public.vision",
+        "PublicNav.home",
+        "Give.title",
+        "Seo.homeDescription",
+    ])("%s is public: missing from vi.json is an error", (key) =>
+        expect(isPublicKey(key)).toBe(true),
+    );
+
+    it.each(["Admin.signOut", "Login.intro", "Publicity.x"])(
+        "%s is not public: missing from vi.json is a warning",
+        (key) => expect(isPublicKey(key)).toBe(false),
+    );
+
+    it("vi.json translates every public key", () => {
+        const { missing } = compareMessages(en, vi);
+        expect(missing.filter(isPublicKey)).toEqual([]);
     });
 });
