@@ -5,7 +5,7 @@
 ## Quy tắc
 
 - **Không có dữ liệu thật**: không tên, email, số điện thoại, địa chỉ hay thông tin tín hữu thật, kể cả đã "che bớt".
-- **Email giả** luôn dùng đuôi `@vision-fake.test`. Đuôi `.test` được dành riêng, không bao giờ là tên miền thật, và `scripts/check-no-fake-data.ts` dựa vào nó để chặn dữ liệu giả lọt lên production.
+- **Email giả** luôn dùng đuôi `@vision-fake.test`. Đuôi `.test` được dành riêng, không bao giờ là tên miền thật. `scripts/check-no-fake-data.mts` (`pnpm check:no-fake-data`) và workflow deploy dựa vào đuôi này để chặn dữ liệu giả lọt lên production.
 - **UUID cố định** (viết sẵn trong file, không sinh ngẫu nhiên), để test tham chiếu được đúng bản ghi.
 - **Không bao giờ nạp vào production.** Seed chỉ chạy khi `pnpm db:reset` ở máy local và trên staging; `supabase db push` lên production không chạy seed.
 - Thêm file mới thì ghi một dòng mô tả vào bảng bên dưới.
