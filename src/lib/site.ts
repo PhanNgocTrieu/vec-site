@@ -4,7 +4,7 @@ import { routing, type Locale } from "@/i18n/routing";
 
 /**
  * The public address of this deployment, for absolute links in metadata (hreflang,
- * canonical). Set NEXT_PUBLIC_SITE_URL per environment (Vercel, T030).
+ * canonical). next.config.ts sets NEXT_PUBLIC_SITE_URL at build time (src/lib/site-url.ts).
  */
 export const SITE_URL = new URL(
     process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",

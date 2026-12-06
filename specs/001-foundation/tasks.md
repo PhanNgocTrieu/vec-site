@@ -184,9 +184,10 @@ Kết quả của mỗi spike ghi vào mục 9 của `plan.md`. Nếu phải dù
   - Xong 2026-12-05. Staging: 9 migration và dữ liệu giả (`supabase db reset --db-url`, lúc staging còn trống); mọi bảng bật RLS; tài khoản giả không có mật khẩu. Dashboard: tắt đăng ký, Google, SMTP Resend (`onboarding@resend.dev`), hai mẫu email, mã 6 số hạn 600 giây (mặc định trên cloud là 8 số: plan mục 9, S7.1), Site URL tạm `http://localhost:3000` (đổi ở T030). Tài khoản System admin của người dùng tạo bằng `bootstrap:admin`; nhận email mã đăng nhập tiếng Việt, đăng nhập qua app chạy ở máy nối với staging (S7.4), trạng thái chuyển `active`. `STAGING_DATABASE_URL` đã có trong GitHub Secrets.
   - **Cần**: Supabase staging, Resend, Google Cloud.
 
-- [ ] **T030: Vercel**
+- [x] **T030: Vercel**
   - Nối repo; biến môi trường Preview (staging) và Production (production), gồm `NEXT_PUBLIC_SITE_URL` đúng địa chỉ của môi trường (dùng cho hreflang, canonical); xác nhận lại điều khoản gói Hobby.
   - **Hoàn thành khi**: mỗi PR có link preview chạy với staging; đăng nhập trên preview được.
+  - Xong 2026-12-06. Gói Hobby (roadmap mục 9). `NEXT_PUBLIC_SITE_URL` tự lấy theo bản deploy (`src/lib/site-url.ts`), không cần đặt trên Vercel. Biến Production đặt ở T031. Thử trên preview của PR #6: đăng nhập bằng mã email với staging được. Ghi chú cài đặt: plan mục 7.
   - **Cần**: Vercel.
 
 - [ ] **T031: Production**
