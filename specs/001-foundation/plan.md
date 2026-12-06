@@ -366,7 +366,17 @@ Publishable key của staging và production đặt trong biến môi trường 
 - `main` chỉ nhận thay đổi qua PR, và PR phải qua job CI "Lint, test and build". Workflow không dùng secret, nên PR từ fork chạy CI không lấy được gì.
 - Secret của staging và production chỉ ở Vercel, Supabase dashboard và GitHub Secrets (sau này), không bao giờ ở repo.
 
-**Deploy production** (merge vào `main`): job chạy `supabase db push --db-url $PROD_DATABASE_URL` lên production → Vercel deploy → `check-no-fake-data`.
+**Deploy production** (merge vào `main`), `.github/workflows/deploy.yml` (T031): `supabase db push --db-url $PROD_DATABASE_URL` (chỉ migration, không bao giờ chạy seed) → kiểm tra không có tài khoản `@vision-fake.test` (cùng điều kiện với `check-no-fake-data`, chạy qua kết nối database nên CI không cần secret key). Secret duy nhất `PROD_DATABASE_URL` nằm trong GitHub environment `production`, chỉ nhánh `main` dùng được.
+
+- **Khác plan ban đầu**: Vercel tự deploy app từ cùng lần push, **song song** với job migrate, không chờ nó. Muốn xếp thứ tự thì phải cho CI deploy Vercel bằng token, mà token Vercel có phạm vi rộng (cùng lý do không dùng Supabase access token, mục 7). Vì vậy quy tắc: mỗi migration phải chạy được với cả code cũ lẫn code mới (thêm trước, bỏ sau: thêm cột, đổi code, rồi mới xóa cột ở lần sau).
+
+**Checklist kiểm tra tay** (sau khi đổi cấu hình Auth, và trước khi mời người dùng thật), trên staging (một bản preview) và production:
+
+1. Đăng nhập bằng mã email: mã 6 số, email đúng ngôn ngữ, người gửi đúng.
+2. Đường dẫn đăng nhập trong email mở được và vào thẳng admin.
+3. Đăng nhập Google bằng email đã được mời: vào được, cùng tài khoản với đăng nhập bằng mã.
+4. Đăng nhập Google bằng email chưa được mời: bị chặn, hiện thông báo chung.
+5. Đăng xuất về trang đăng nhập.
 
 ## 9. Rủi ro và điểm cần kiểm chứng sớm
 
