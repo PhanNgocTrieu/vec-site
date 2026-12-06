@@ -20,6 +20,7 @@
         "test:e2e": "playwright test",
         "env:local": "node scripts/write-local-env.mts",
         "check:i18n": "node scripts/check-i18n.mts",
+        "check:launch": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-launch.mts",
         "bootstrap:admin": "node scripts/bootstrap-admin.mts",
         "check:no-fake-data": "node scripts/check-no-fake-data.mts"
     },

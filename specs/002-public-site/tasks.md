@@ -23,12 +23,13 @@
 
 ## A. Nền nội dung và VietQR
 
-- [ ] **T001: Mô hình nội dung và kiểm tra bản dịch**
+- [x] **T001: Mô hình nội dung và kiểm tra bản dịch**
   - `src/content/church.ts` (địa chỉ, giờ nhóm, liên hệ, mạng xã hội) và `src/content/giving.ts` (danh sách quỹ, bắt đầu **rỗng**), mỗi file có schema zod (plan D1, 4.2: nội dung chuyển khoản in hoa không dấu, ≤ 25 ký tự). Giá trị chưa biết là chữ giữ chỗ.
   - Namespace messages mới `PublicNav`, `Home`, `About`, `Visit`, `Give`, `Contact`, `Privacy`, `Seo` trong `en.json` và `vi.json` (khung, chữ giữ chỗ).
   - `scripts/check-i18n.mts`: lỗi khi `vi.json` thiếu key thuộc namespace công khai; admin vẫn cảnh báo (D2).
   - `scripts/check-launch.mts` + `pnpm check:launch`: lỗi nếu còn chữ giữ chỗ hoặc danh sách quỹ rỗng (D3). CI chạy ở dạng chỉ cảnh báo.
   - **Hoàn thành khi**: unit test schema `church.ts`, `giving.ts`; unit test `check:i18n` (thiếu key công khai → lỗi, thiếu key admin → cảnh báo) và `check:launch` (chữ giữ chỗ, quỹ rỗng); CI có bước `check:launch` không làm đỏ job.
+  - Xong 2026-12-06. `src/content/placeholder.ts`, `church.ts`, `giving.ts` (rỗng), `launch.ts` (`launchProblems()`, dùng lại cho robots ở T010). Khung messages cho các namespace mới; chữ giữ chỗ chỉ ở những chỗ cần nội dung của Hội Thánh (câu chuyện, niềm tin, lần đầu đến, mô tả SEO). Hiện `check:launch` liệt kê 13 mục. 176 unit test qua.
 
 - [ ] **T002: Spike VietQR (S1)**
   - `src/lib/vietqr.ts`: `buildVietQr`, `parseVietQr`, CRC16-CCITT (plan 4.2). Thêm `qrcode` (dependency); `jsqr`, `pngjs` (devDependency), bản ổn định mới nhất.

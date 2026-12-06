@@ -11,6 +11,39 @@
         "skipToContent": "Bỏ qua, tới nội dung",
         "backHome": "Về trang chủ"
     },
+    "PublicNav": {
+        "label": "Menu chính",
+        "home": "Trang chủ",
+        "about": "Giới thiệu",
+        "visit": "Giờ nhóm",
+        "give": "Dâng hiến",
+        "contact": "Liên hệ",
+        "privacy": "Quyền riêng tư"
+    },
+    "Home": {
+        "title": "Chào mừng"
+    },
+    "About": {
+        "title": "Giới thiệu",
+        "story": "[Cần nội dung]",
+        "beliefs": "[Cần nội dung]"
+    },
+    "Visit": {
+        "title": "Giờ nhóm & địa điểm",
+        "firstVisit": "[Cần nội dung]"
+    },
+    "Give": {
+        "title": "Dâng hiến"
+    },
+    "Contact": {
+        "title": "Liên hệ"
+    },
+    "Privacy": {
+        "title": "Chính sách quyền riêng tư"
+    },
+    "Seo": {
+        "homeDescription": "[Cần nội dung]"
+    },
     "Admin": {
         "loginTitle": "Đăng nhập",
         "dashboardTitle": "Tổng quan",

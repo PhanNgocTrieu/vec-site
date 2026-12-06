@@ -51,6 +51,10 @@ jobs:
             - name: Check translations
               run: pnpm check:i18n
 
+            # 002 plan D3: placeholders are expected until launch, so this only warns.
+            - name: Launch readiness (warning only)
+              run: pnpm check:launch || echo "::warning::Public site not ready to launch yet (see pnpm check:launch)"
+
             - name: Unit tests
               run: pnpm test
 
