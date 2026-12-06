@@ -178,9 +178,10 @@ Kết quả của mỗi spike ghi vào mục 9 của `plan.md`. Nếu phải dù
   - **Hoàn thành khi**: chạy được với Supabase local; unit test cho phần kiểm tra tham số.
   - Xong 2026-12-05. Hai script là `.mts` như các script khác (`scripts/bootstrap-admin.mts`, `scripts/check-no-fake-data.mts`, phần dùng chung `scripts/ops.mts`). Bắt buộc `--position` (không có mặc định). Database đích và bước xác nhận: plan mục 3.2. Test: `tests/unit/ops-scripts.test.ts`, `tests/e2e/bootstrap-admin.spec.ts` (tạo xong đăng nhập được, vào được trang người dùng, chức danh, nhật ký).
 
-- [ ] **T029: Staging**
+- [x] **T029: Staging**
   - Supabase staging: tắt đăng ký, redirect URL, Google provider, SMTP Resend (chế độ thử nghiệm), mẫu email (dán tay tiêu đề và nội dung từ `supabase/templates/`, xem plan mục 9; mẫu mời đã đổi ở T022). Site URL phải đúng địa chỉ của môi trường: email mời dẫn tới `{Site URL}/admin/login`. Đẩy migration và seed bằng `--db-url`. Thêm `STAGING_DATABASE_URL` vào GitHub Secrets.
   - **Hoàn thành khi**: staging có schema và dữ liệu giả; bạn nhận được email mã đăng nhập ở hộp thư của mình.
+  - Xong 2026-12-05. Staging: 9 migration và dữ liệu giả (`supabase db reset --db-url`, lúc staging còn trống); mọi bảng bật RLS; tài khoản giả không có mật khẩu. Dashboard: tắt đăng ký, Google, SMTP Resend (`onboarding@resend.dev`), hai mẫu email, mã 6 số hạn 600 giây (mặc định trên cloud là 8 số: plan mục 9, S7.1), Site URL tạm `http://localhost:3000` (đổi ở T030). Tài khoản System admin của người dùng tạo bằng `bootstrap:admin`; nhận email mã đăng nhập tiếng Việt, đăng nhập qua app chạy ở máy nối với staging (S7.4), trạng thái chuyển `active`. `STAGING_DATABASE_URL` đã có trong GitHub Secrets.
   - **Cần**: Supabase staging, Resend, Google Cloud.
 
 - [ ] **T030: Vercel**
