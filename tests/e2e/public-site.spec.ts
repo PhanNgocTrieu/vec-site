@@ -13,7 +13,7 @@ test("English home: header, footer, title, description", async ({ page }) => {
     await expect(page).toHaveTitle("Vision English Church");
     await expect(page.locator('head meta[name="description"]')).toHaveAttribute(
         "content",
-        /^Becoming a family of disciples/,
+        /^Vision Church is a family of Jesus/,
     );
     const header = page.getByRole("banner");
     await expect(
@@ -26,7 +26,7 @@ test("English home: header, footer, title, description", async ({ page }) => {
         "Vision English Church",
     );
     await expect(page.getByRole("main")).toContainText(
-        "Becoming a family of disciples",
+        "Vision Church is a family of Jesus",
     );
 });
 
@@ -64,11 +64,11 @@ test("switching language keeps the page, both ways", async ({ page }) => {
     await expect(page).toHaveURL(/\/vi$/);
     await expect(page.locator("html")).toHaveAttribute("lang", "vi");
     await expect(page.getByRole("main")).toContainText(
-        "Trở nên gia đình môn đồ",
+        "Hội Thánh Vision là một gia đình",
     );
     await expect(page.locator('head meta[name="description"]')).toHaveAttribute(
         "content",
-        /^Trở nên gia đình môn đồ/,
+        /^Hội Thánh Vision là một gia đình/,
     );
     await expect(
         page.getByRole("navigation", { name: "Ngôn ngữ" }),

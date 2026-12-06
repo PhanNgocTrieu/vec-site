@@ -42,9 +42,10 @@
 
 ## B. Khung trang và các trang nội dung
 
-- [ ] **T003: Menu, footer, trang 404**
+- [x] **T003: Menu, footer, trang 404**
   - `PublicHeader` thêm `PublicNav` (desktop) và `MobileNav` (dùng `Sheet`), `aria-current="page"` (D10). `PublicFooter`: địa chỉ, giờ nhóm gọn, email, điện thoại, mạng xã hội, link Chính sách (từ `church.ts`). Trang 404 có menu.
   - **Hoàn thành khi**: e2e desktop và điện thoại: menu mở, đóng, dùng được bằng bàn phím, đúng `aria-current`, hai ngôn ngữ; footer có link Chính sách trên mọi trang; trang vẫn tĩnh (build báo `/[locale]` là trang tĩnh).
+  - Xong 2026-12-06. `PublicNav` (thanh và danh sách), `MobileNav` (Sheet, bên phải), `nav-links.ts`; footer ba cột; `src/lib/service-times.ts` (giờ nhóm theo giờ Việt Nam, dùng lại ở T004). Chữ giữ chỗ hiện theo ngôn ngữ trang (`placeholderFor`). Build: `/en`, `/vi` vẫn tĩnh. 200 unit, e2e bản build 192 qua.
 
 - [ ] **T004: Trang chủ và trang Giờ nhóm & địa điểm**
   - Component `ServiceTimes` (dạng đầy đủ và gọn), định dạng giờ theo ngôn ngữ, múi giờ `Asia/Ho_Chi_Minh`. Trang chủ thay trang tạm của 001 (US1). Trang `/visit`: giờ nhóm, địa chỉ, link Google Maps (D12), phần "Lần đầu đến" (US3). Metadata và `localeAlternates()` cho mỗi trang.

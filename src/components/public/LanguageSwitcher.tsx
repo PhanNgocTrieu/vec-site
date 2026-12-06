@@ -31,7 +31,7 @@ export function LanguageSwitcher() {
                         href={getPathname({ href: pathname, locale: l })}
                         lang={l}
                         hrefLang={l}
-                        className="text-brand-navy font-medium underline-offset-4 hover:underline"
+                        className="text-brand-navy font-medium whitespace-nowrap underline-offset-4 hover:underline"
                     >
                         {NAMES[l]}
                     </NextLink>

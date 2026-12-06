@@ -11,7 +11,9 @@ test.describe("public locale routing", () => {
             "Vision English Church",
         );
         await expect(
-            page.getByRole("main").getByText("Becoming a family of disciples"),
+            page
+                .getByRole("main")
+                .getByText("Vision Church is a family of Jesus"),
         ).toBeVisible();
     });
 
@@ -20,7 +22,9 @@ test.describe("public locale routing", () => {
         expect(response?.status()).toBe(200);
         await expect(page.locator("html")).toHaveAttribute("lang", "vi");
         await expect(
-            page.getByRole("main").getByText("Trở nên gia đình môn đồ"),
+            page
+                .getByRole("main")
+                .getByText("Hội Thánh Vision là một gia đình"),
         ).toBeVisible();
     });
 

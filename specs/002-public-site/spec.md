@@ -1,6 +1,6 @@
 # 002: Trang công khai (Public site)
 
-> Trạng thái: **Đã duyệt** v1.0 (2026-12-06)
+> Trạng thái: **Đã duyệt** v1.1 (2026-12-06)
 > Phase 1 trong [000-roadmap.md](../000-roadmap.md)
 
 ## Mục tiêu
@@ -55,7 +55,7 @@ Là người lần đầu biết đến Hội Thánh, tôi muốn trong vài gi�
 
 Là khách, tôi muốn biết Hội Thánh tin gì và hướng tới điều gì.
 
-- **Given** tôi mở trang Giới thiệu, **then** tôi thấy: câu chuyện ngắn về Hội Thánh, tầm nhìn (trở nên gia đình môn đồ, môn đồ hóa người khác, tích cực sai phái giáo sĩ) và phần niềm tin cơ bản.
+- **Given** tôi mở trang Giới thiệu, **then** tôi thấy: câu chuyện ngắn về Hội Thánh, khải tượng (tuyên ngôn và ý nghĩa từng phần), sứ mạng, mười giá trị cốt lõi, tóm tắt chương trình đào tạo môn đồ, và phần niềm tin cơ bản.
 - Trang không có danh sách hay ảnh của mục sư, lãnh đạo, tín hữu (xem Ngoài phạm vi).
 
 ### US3: Giờ nhóm & địa điểm (P1)
@@ -152,6 +152,7 @@ Là Hội Thánh, tôi muốn trang web trông thống nhất, nhanh và dễ d�
 - 2026-12-06: Giữ VietQR mỗi quỹ. Trang chỉ hiển thị thông tin chuyển khoản, không thu tiền; dâng hiến trực tuyến qua cổng thanh toán vẫn ở backlog.
 - 2026-12-06: Thiếu bản dịch tiếng Việt cho nội dung trang công khai là lỗi chặn PR (admin vẫn chỉ cảnh báo).
 - 2026-12-06: Form liên hệ giữ ba chủ đề (Lần đầu đến thăm / Xin cầu nguyện / Câu hỏi khác); có thể bổ sung sau.
+- 2026-12-06 (v1.1): Nội dung khải tượng, sứ mạng, giá trị cốt lõi, câu chuyện và đào tạo môn đồ lấy từ tài liệu định hướng phát triển (2022) của Hội Thánh; câu tuyên ngôn khải tượng chính thức thay câu tầm nhìn tạm của `001-foundation`. Không ghi tên người sáng lập, tên tổ chức truyền giáo đối tác hay Korean Church. Chi tiết giáo trình và các ghi chú nội bộ không đưa lên. Phần niềm tin cơ bản vẫn cần nội dung.
 - 2026-12-06: Hộp thư nhận liên hệ là biến môi trường; trước khi có tên miền là hộp thư của người quản trị. Hộp thư sau khi có tên miền: chưa quyết.
 
 ## Việc cần trước khi ra mắt (không chặn plan)

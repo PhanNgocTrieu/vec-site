@@ -4,12 +4,19 @@
     },
     "Public": {
         "churchName": "Vision English Church",
-        "vision": "Trở nên gia đình môn đồ, môn đồ hóa người khác, tích cực sai phái giáo sĩ.",
+        "vision": "Hội Thánh Vision là một gia đình của những môn đồ đào tạo môn đồ, sai phái giáo sĩ và mở mang Hội Thánh của Đấng Christ.",
         "notFoundTitle": "Không tìm thấy trang",
         "notFoundBody": "Trang bạn tìm không tồn tại.",
         "languages": "Ngôn ngữ",
         "skipToContent": "Bỏ qua, tới nội dung",
-        "backHome": "Về trang chủ"
+        "backHome": "Về trang chủ",
+        "footer": {
+            "services": "Giờ nhóm",
+            "servicesSoon": "Giờ nhóm sẽ sớm được cập nhật.",
+            "contact": "Liên hệ",
+            "social": "Mạng xã hội",
+            "privacy": "Chính sách quyền riêng tư"
+        }
     },
     "PublicNav": {
         "label": "Menu chính",
@@ -18,14 +25,63 @@
         "visit": "Giờ nhóm",
         "give": "Dâng hiến",
         "contact": "Liên hệ",
-        "privacy": "Quyền riêng tư"
+        "privacy": "Quyền riêng tư",
+        "openMenu": "Mở menu",
+        "closeMenu": "Đóng menu",
+        "menuDescription": "Các trang của website Hội Thánh."
     },
     "Home": {
         "title": "Chào mừng"
     },
     "About": {
         "title": "Giới thiệu",
-        "story": "[Cần nội dung]",
+        "verse": "Khải tượng của chúng tôi dựa trên Ha-ba-cúc 2:2–3: khải tượng được ghi chép rõ ràng, chờ đợi trong đức tin, và chắc chắn sẽ đến.",
+        "story": "Hội Thánh Vision English Church được thành lập năm 2017. Câu lạc bộ tiếng Anh Vision Café, trung tâm ngoại ngữ, Vision House và mục vụ sinh viên đều chung một mục đích: đưa mọi người đến với Hội Thánh của Chúa.",
+        "visionTitle": "Khải tượng",
+        "vision": "Hội Thánh Vision là một gia đình của những môn đồ đào tạo môn đồ, sai phái giáo sĩ và mở mang Hội Thánh của Đấng Christ.",
+        "visionPoints": {
+            "family": {
+                "title": "Một gia đình",
+                "body": "Chúng tôi sống với tinh thần của một gia đình: yêu thương, không nặng cấp bậc."
+            },
+            "disciples": {
+                "title": "Những môn đồ",
+                "body": "Chúng tôi mong mỗi thành viên là môn đồ của Chúa Giê-xu, không chỉ là tín đồ."
+            },
+            "makeDisciples": {
+                "title": "Đào tạo môn đồ",
+                "body": "Mỗi môn đồ giúp người khác trở thành môn đồ."
+            },
+            "missionaries": {
+                "title": "Sai phái giáo sĩ",
+                "body": "Chúng tôi sai phái người ra đi rao truyền Phúc Âm cho các dân tộc."
+            },
+            "plantChurch": {
+                "title": "Mở mang Hội Thánh của Đấng Christ",
+                "body": "Chúng tôi mở Hội Thánh cho Đấng Christ, không cho một hệ phái hay tổ chức nào."
+            }
+        },
+        "missionTitle": "Sứ mạng",
+        "mission": "Sứ mạng của Hội Thánh Vision là chủ động rao giảng Phúc Âm, chủ đích môn đồ hóa, tích cực huấn luyện nhân sự, và mạnh dạn sai phái giáo sĩ để mở mang vương quốc của Đức Chúa Trời.",
+        "valuesTitle": "Giá trị cốt lõi",
+        "values": {
+            "scripture": "Thẩm quyền tối thượng của Kinh Thánh",
+            "prayer": "Cầu nguyện là ưu tiên",
+            "kingdom": "Tầm nhìn về vương quốc",
+            "unity": "Hiệp một trong đa dạng",
+            "faith": "Đức tin không lay chuyển",
+            "generosity": "Rộng rãi ban cho",
+            "service": "Trung tín phục vụ",
+            "community": "Ảnh hưởng cộng đồng",
+            "learning": "Không ngừng học hỏi và sáng tạo",
+            "cultures": "Đa văn hóa và ngôn ngữ"
+        },
+        "discipleshipTitle": "Cách chúng tôi lớn lên",
+        "discipleship": {
+            "yearOne": "Chương trình đào tạo môn đồ một năm mà mọi thành viên đều tham gia, nhấn mạnh sự thực hành và truyền lại cho người khác.",
+            "yearTwo": "Chương trình hai năm dành cho nhân sự và lãnh đạo, mở cho những thành viên muốn học sâu hơn.",
+            "topics": "Các chủ đề gồm: sự bảo đảm cứu rỗi trong Đấng Christ, tâm giao với Chúa, sống với Lời Chúa, thờ phượng, và lược khảo Cựu Ước, Tân Ước."
+        },
         "beliefs": "[Cần nội dung]"
     },
     "Visit": {
