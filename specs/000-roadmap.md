@@ -1,6 +1,6 @@
 # Kế hoạch tổng thể: Website & Hệ thống quản lý Vision English Church
 
-> Trạng thái: Bản nháp v0.5 (2026-12-03): chức danh, chốt quyền hồ sơ tín hữu và ghi chú thăm viếng
+> Trạng thái: Bản nháp v0.6 (2026-12-07): đổi thứ tự sau 002 (admin trước: tín hữu và tổ chức, tài chính, nội dung và tài liệu); thêm sơ đồ tổ chức và thư viện tài liệu; chốt câu hỏi nhật ký và dữ liệu nhạy cảm
 > Quy trình: Spec-driven development (spec → plan → tasks → implement), thực hiện bởi 1 dev + AI agent (Claude Code)
 
 ## 1. Bối cảnh & mục tiêu
@@ -57,10 +57,10 @@
 |---|---|
 | Tài khoản | `profiles` (gồm chức vụ, ngôn ngữ ưa thích), `titles` và `user_titles` (chức danh), `user_responsibilities` (nhiệm vụ), `group_leaders` (phạm vi của Leader, từ phase 2) |
 | Tín hữu | `households` (gia đình), `members` (tín hữu, liên kết household), `member_milestones` (tin Chúa, báp-têm, kết hôn, chuyển đến/đi), `pastoral_notes` (ghi chú thăm viếng, quyền hạn chế) |
-| Ban ngành | `groups` (ban ngành, nhóm nhỏ), `group_members` |
+| Ban ngành, tổ chức | `groups` (ban ngành, nhóm nhỏ), `group_members`; các ban điều hành (Ban lãnh đạo, Ban chấp sự...) với vai trò và nhiệm kỳ của từng người, để hiển thị sơ đồ tổ chức |
 | Sinh hoạt | `services` (buổi nhóm), `events`, `event_registrations`, `attendance` |
 | Tài chính | `funds` (danh sách quỹ **cấu hình được**, ví dụ quỹ tự trị, quỹ truyền giáo, quỹ nhân sự...), `offering_counts` (biên bản kiểm đếm, 2 người xác nhận), `donations`, `transactions` (thu/chi), `expense_approvals` (khi đã chốt quy trình duyệt chi), `accounting_periods` (khóa sổ) |
-| Nội dung | `posts`, `sermons` (văn bản: tiêu đề, người giảng, ngày, câu Kinh Thánh, loạt bài, nội dung rich text), `pages`, `media` |
+| Nội dung, tài liệu | `posts`, `sermons` (văn bản: tiêu đề, người giảng, ngày, câu Kinh Thánh, loạt bài, nội dung rich text), `pages`, `media`; thư viện tài liệu (bài giảng, tài liệu học, sách), mỗi tài liệu công khai hoặc nội bộ |
 | Hệ thống | `audit_log` |
 
 Chi tiết từng bảng sẽ nằm trong `plan.md` của feature tương ứng, không chốt ở đây.
@@ -85,19 +85,21 @@ Mỗi giai đoạn gồm một hoặc nhiều feature, mỗi feature đi qua đ�
 | Phase | Feature (thư mục spec) | Nội dung chính | Ước tính |
 |---|---|---|---|
 | 0 | `001-foundation` | Repo, Next.js, Supabase, auth, vai trò và RLS cơ bản, layout admin, CI, audit log. **Xong 2026-12-06** (32/32 task): staging và production đang chạy | 1–2 tuần |
-| 1 | `002-public-site` | Trang chủ, giới thiệu (tầm nhìn), giờ nhóm, liên hệ, trang dâng hiến (VietQR tĩnh), SEO, song ngữ Anh/Việt, logo và design token | 1–2 tuần |
-| 1 | `003-cms` | Admin quản lý bài viết, **bài giảng dạng văn bản**, sự kiện, thư viện ảnh; trình soạn thảo đơn giản cho Ban Media; hướng dẫn sử dụng cho Ban Media | 2 tuần |
-| | **Mốc A: ra mắt trang công khai** (trên `*.vercel.app`, chuyển sang tên miền riêng khi có) | | |
-| 2 | `004-members` | Hồ sơ tín hữu, gia đình, cột mốc thuộc linh, ban ngành và nhóm nhỏ, tìm kiếm; **import Excel** có xem trước, báo lỗi từng dòng, phát hiện trùng, để bạn rà soát trước khi ghi | 2–3 tuần |
-| 3 | `005-attendance-events` | Điểm danh buổi nhóm (giao diện điện thoại), đăng ký sự kiện, thống kê tham dự | 2 tuần |
-| 4 | `006-finance` | Danh sách quỹ cấu hình được, biên bản kiểm đếm 2 người xác nhận, ghi nhận dâng hiến (nhập tay, import sao kê CSV), thu chi, duyệt chi (theo quy trình sẽ chốt), khóa sổ, báo cáo tháng/năm theo từng quỹ, xuất Excel/PDF | 3 tuần |
+| 1 | `002-public-site` | Trang chủ, giới thiệu (tầm nhìn), giờ nhóm, liên hệ, trang dâng hiến (VietQR tĩnh), SEO, song ngữ Anh/Việt, logo và design token. **Đang làm**: xong T001–T007, làm nốt T008–T013 | 1–2 tuần |
+| | **Mốc A: ra mắt trang công khai** (trên `*.vercel.app`, chuyển sang tên miền riêng khi có). Nội dung trang vẫn sửa qua PR cho đến `003-cms` | | |
+| 2 | `004-members` (A: tín hữu và tổ chức) | **Spec đã duyệt 2026-12-07.** Danh sách và hồ sơ tín hữu, gia đình, cột mốc thuộc linh, ghi chú thăm viếng; ban ngành và nhóm nhỏ; **sơ đồ tổ chức**: các ban điều hành (Ban lãnh đạo, Ban chấp sự...) và vai trò, nhiệm kỳ của từng người (chỉ quản lý và hiển thị, **không cấp quyền**); tìm kiếm; **import Excel** có xem trước, báo lỗi từng dòng, phát hiện trùng, để bạn rà soát trước khi ghi | 3 tuần |
+| 3 | `006-finance` (B: tài chính) | Danh sách quỹ cấu hình được, biên bản kiểm đếm 2 người xác nhận, ghi nhận dâng hiến (nhập tay, import sao kê CSV), thu chi, duyệt chi (theo quy trình sẽ chốt), khóa sổ, báo cáo thu/chi tháng/năm theo từng quỹ, xuất Excel/PDF | 3 tuần |
+| 4 | `003-cms` (C: nội dung và tài liệu) | Admin quản lý bài viết, **bài giảng dạng văn bản**, sự kiện, thư viện ảnh cho trang công khai; **thư viện tài liệu** (bài giảng, tài liệu học, sách), mỗi tài liệu đánh dấu **công khai** (hiện trên trang công khai) hoặc **nội bộ** (chỉ người có quyền trong admin); trình soạn thảo đơn giản và hướng dẫn sử dụng cho Ban Media | 2–3 tuần |
+| 5 | `005-attendance-events` | Điểm danh buổi nhóm (giao diện điện thoại), đăng ký sự kiện, thống kê tham dự | 2 tuần |
 | | **Mốc B: hệ thống quản lý nội bộ đầy đủ** | | |
-| 5 | `007-member-portal` | Tín hữu đăng nhập, xem/sửa hồ sơ gia đình, lịch sử dâng hiến, đăng ký sự kiện | 2 tuần |
-| 5 | `008-reports-polish` | Dashboard tổng quan, sinh nhật/kỷ niệm, thông báo email, hoàn thiện | 1–2 tuần |
+| 6 | `007-member-portal` | Tín hữu đăng nhập, xem/sửa hồ sơ gia đình, lịch sử dâng hiến, đăng ký sự kiện | 2 tuần |
+| 6 | `008-reports-polish` | Dashboard tổng quan, sinh nhật/kỷ niệm, thông báo email, hoàn thiện | 1–2 tuần |
+
+Số thư mục giữ nguyên như đã đặt; thứ tự làm theo cột Phase.
 
 Tổng: khoảng **4–5 tháng** làm bán thời gian. Mốc A có thể đạt sau khoảng 1 tháng.
 
-Thứ tự trên ưu tiên trang công khai trước vì rủi ro thấp, có kết quả sớm để Hội Thánh dùng ngay, và không đụng dữ liệu nhạy cảm khi nền tảng bảo mật chưa được kiểm chứng.
+Trang công khai làm trước vì rủi ro thấp và không đụng dữ liệu nhạy cảm khi nền tảng bảo mật chưa được kiểm chứng. **Đổi thứ tự 2026-12-07**: sau `002`, ưu tiên phần quản trị (tín hữu và tổ chức, rồi tài chính, rồi nội dung và tài liệu) vì Hội Thánh cần quản lý nội bộ trước; trang công khai chỉ cần các trang của `002`. Điểm danh và sự kiện (`005`) để sau ba feature đó.
 
 ## 7. Quy trình spec-driven cho mỗi feature
 
@@ -154,13 +156,16 @@ Các bước:
 | Vận hành | Ban Media | Admin đơn giản, có hướng dẫn sử dụng |
 | Hiệu năng admin (2026-12-06) | Trang `/admin` trên production tải chậm | Đã đo: function Vercel chạy ở Mỹ (`iad1`), Supabase ở Singapore. Sửa ở 001 T033: region `sin1` và `loading.tsx`. Chi tiết: plan 001 mục 9, S8.1 |
 | Gói Vercel (2026-12-06) | Dùng **Hobby**: trang không bán hàng, không quảng cáo; dâng hiến chỉ là quản lý thông tin và báo cáo nội bộ (`006-finance`), trang công khai chỉ hiển thị thông tin dâng hiến (VietQR tĩnh) | **Backlog**: nếu sau này nhận dâng hiến trực tuyến qua trang (cổng thanh toán), xem lại điều khoản Hobby trước, có thể phải lên Vercel Pro hoặc chuyển Cloudflare |
+| Thứ tự sau 002 (2026-12-07) | Làm nốt `002` (T008–T013), rồi `004-members` → `006-finance` → `003-cms` → `005-attendance-events` | Mốc A ngay sau `002`; Ban Media sửa nội dung qua PR cho đến `003` |
+| Sơ đồ tổ chức (2026-12-07) | "Hệ thống phân cấp, ban điều hành" là **sơ đồ tổ chức**: các ban và vai trò, nhiệm kỳ của từng người. Chỉ quản lý và hiển thị, **không cấp quyền** (quyền vẫn theo chức vụ và nhiệm vụ của `001`) | Thuộc `004-members` |
+| Thư viện tài liệu (2026-12-07) | Bài giảng, tài liệu học, sách; **từng tài liệu** chọn công khai hoặc nội bộ | Thuộc `003-cms` |
+| Nhật ký và dữ liệu nhạy cảm (2026-12-07) | **Ghi chú thăm viếng**: nhật ký chỉ ghi ai, khi nào, thao tác gì, trên dòng nào; **không lưu nội dung**. **Hồ sơ tín hữu và tài chính**: lưu đủ trước/sau, nhưng một dòng nhật ký chỉ hiện với người **có quyền xem loại dữ liệu đó** (ví dụ Quản trị hệ thống không thấy nhật ký tài chính) | `004` và `006` gắn nhật ký theo quy tắc này; plan 001 mục 3.5 |
 
 ### Còn mở
 
 1. **Tên miền** và ai đứng tên đăng ký. Không chặn Mốc A (web chạy trên `*.vercel.app`), nhưng **chặn việc mời người dùng thật** vì email hệ thống (Resend) cần tên miền đã xác minh. Trước đó, email chỉ gửi được đến người quản trị.
-2. **Danh sách quỹ chính thức** và **quy trình duyệt chi**: ai duyệt, có hạn mức không? (cần trước phase 4)
-3. **Mẫu thu sự đồng ý của tín hữu** (nội dung câu chữ). (cần trước khi import ở phase 2)
-4. **Nhật ký thao tác và dữ liệu nhạy cảm**: nhật ký lưu dữ liệu trước/sau, và ai có quyền xem nhật ký đọc được mọi dòng. Với ghi chú thăm viếng và tài chính, điều này mâu thuẫn ma trận quyền (ví dụ Quản trị hệ thống không được xem các dữ liệu đó). Chốt cách xử lý: quyền xem nhật ký theo nhóm dữ liệu, hay không lưu nội dung nhạy cảm trong nhật ký. Chi tiết: [001-foundation/plan.md](001-foundation/plan.md) mục 3.5. (cần trước spec `004-members`)
+2. **Danh sách quỹ chính thức** và **quy trình duyệt chi**: ai duyệt, có hạn mức không? Đã biết ba quỹ (tự trị, truyền giáo, nhân sự), mỗi quỹ một tài khoản (2026-12-07). (cần trước `006-finance`)
+3. **Mẫu thu sự đồng ý của tín hữu** (nội dung câu chữ). (cần trước khi import ở `004-members`)
 
 ## 10. Rủi ro chính
 

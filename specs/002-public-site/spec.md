@@ -7,7 +7,7 @@
 
 Cho người lạ, người mới và tín hữu một trang web song ngữ (Anh/Việt, mặc định tiếng Anh) để biết Vision English Church là ai, nhóm lúc nào ở đâu, liên hệ thế nào và dâng hiến ra sao. Đây là phần lớn của **Mốc A** (ra mắt trang công khai).
 
-Feature này **không** có màn hình quản lý: nội dung các trang nằm trong mã nguồn (file bản dịch), developer sửa qua PR. Ban Media bắt đầu tự sửa nội dung từ `003-cms`.
+Feature này **không** có màn hình quản lý: nội dung các trang nằm trong mã nguồn (file bản dịch), developer sửa qua PR. Ban Media bắt đầu tự sửa nội dung từ `003-cms` (làm sau `004` và `006`, theo roadmap v0.6).
 
 Feature này dựng trên những gì `001-foundation` đã làm, **không làm lại**: khung trang công khai song ngữ (`/` tiếng Anh, `/vi` tiếng Việt, nút chuyển ngôn ngữ giữ nguyên trang, `<html lang>`, hreflang, trang 404 song ngữ: US6, T026), design token màu navy và vàng, logo và favicon rút gọn (T015), cơ chế bản dịch có dự phòng tiếng Anh (T016), email qua Resend ở chế độ thử cho đến khi có tên miền. Feature 002 chỉ thêm **nội dung và các trang thật** lên khung đó.
 

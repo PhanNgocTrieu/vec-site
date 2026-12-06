@@ -216,6 +216,8 @@ Gắn `audit.log_change()` vào: `profiles`, `user_responsibilities`, `user_titl
 
 Nhật ký lưu **toàn bộ dữ liệu trước và sau**. Hiện ai có `audit.view` (Ban lãnh đạo, Chấp sự, Quản trị hệ thống) đọc được mọi dòng nhật ký. Khi `004-members` (ghi chú thăm viếng) và `006-finance` gắn nhật ký vào bảng của mình, điều này sẽ **mâu thuẫn với ma trận quyền**: ví dụ Quản trị hệ thống không được xem ghi chú thăm viếng và tài chính, nhưng sẽ thấy chúng trong nhật ký. Spec của 004 và 006 phải chốt cách xử lý (ví dụ quyền xem nhật ký theo từng nhóm bảng, hoặc không lưu nội dung nhạy cảm trong nhật ký) **trước khi** gắn trigger.
 
+**Đã chốt 2026-12-07** (roadmap mục 9): ghi chú thăm viếng không lưu nội dung trong nhật ký (chỉ ai, khi nào, thao tác, dòng nào); hồ sơ tín hữu và tài chính lưu đủ, nhưng dòng nhật ký chỉ hiện với người có quyền xem loại dữ liệu đó. `004` và `006` thực hiện khi gắn nhật ký vào bảng của mình.
+
 ## 4. Đăng nhập và phiên
 
 ### 4.1 Cấu hình Supabase Auth
