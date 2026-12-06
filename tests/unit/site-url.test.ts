@@ -13,6 +13,21 @@ describe("siteUrlFromEnv", () => {
         ).toBe("http://localhost:3200");
     });
 
+    it("adds https:// to a NEXT_PUBLIC_SITE_URL set without it, and keeps the origin only", () => {
+        expect(
+            siteUrlFromEnv({ NEXT_PUBLIC_SITE_URL: " vec-site.vercel.app " }),
+        ).toBe("https://vec-site.vercel.app");
+        expect(
+            siteUrlFromEnv({ NEXT_PUBLIC_SITE_URL: "https://example.org/" }),
+        ).toBe("https://example.org");
+    });
+
+    it("stops with a clear message when NEXT_PUBLIC_SITE_URL is not a URL", () => {
+        expect(() =>
+            siteUrlFromEnv({ NEXT_PUBLIC_SITE_URL: "not a url" }),
+        ).toThrow(/NEXT_PUBLIC_SITE_URL is not a URL/);
+    });
+
     it("uses the branch address on a preview, so it links to itself", () => {
         expect(
             siteUrlFromEnv({
