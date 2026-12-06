@@ -89,7 +89,7 @@ Không có dữ liệu khởi tạo. Không có quyền mới.
 3. Nếu nguồn đã có ≥ 5 dòng trong 1 giờ, hoặc toàn bảng ≥ 50 dòng trong 24 giờ: trả `limited`.
 4. Thêm dòng, trả `ok`.
 
-Làm trong một hàm để đếm và thêm trong cùng một giao dịch (khóa `pg_advisory_xact_lock` theo nguồn), tránh hai lượt gửi cùng lúc cùng lọt giới hạn. `public.contact_mark_sent(p_submission_id uuid)` đặt `sent = true` (chỉ `service_role`).
+Làm trong một hàm để đếm và thêm trong cùng một giao dịch (một khóa `pg_advisory_xact_lock` chung cho cả bảng, để giữ đúng cả giới hạn toàn trang; lượng gửi nhỏ nên không đáng kể), tránh hai lượt gửi cùng lúc cùng lọt giới hạn. `public.contact_mark_sent(p_submission_id uuid)` đặt `sent = true` (chỉ `service_role`).
 
 ### 3.4 RLS và nhật ký
 
