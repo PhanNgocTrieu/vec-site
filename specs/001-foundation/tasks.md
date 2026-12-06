@@ -197,10 +197,11 @@ Kết quả của mỗi spike ghi vào mục 9 của `plan.md`. Nếu phải dù
   - Xong 2026-12-06. `.github/workflows/deploy.yml`: mỗi lần merge vào `main`, `supabase db push` lên production (không seed) rồi kiểm tra không có tài khoản giả; secret `PROD_DATABASE_URL` trong GitHub environment `production` (chỉ `main`). Lần chạy đầu: 9 migration, 0 dữ liệu giả. Vercel production build lỗi lần đầu vì `NEXT_PUBLIC_SITE_URL` thiếu `https://` (đã xóa biến; `site-url.ts` giờ tự thêm). System admin của người dùng tạo bằng `bootstrap:admin`, đăng nhập bằng mã email được, trạng thái `active`; `check-no-fake-data` lên production: OK. Ghi chú: Vercel deploy song song với job migrate (plan mục 8); trang admin chậm, để tối ưu sau (plan mục 9, S8.1).
   - **Cần**: Supabase production, Google Cloud.
 
-- [ ] **T032: Tài liệu**
+- [x] **T032: Tài liệu**
   - README: cài đặt, chạy local, biến môi trường, quy trình deploy, cách chạy `bootstrap:admin`, checklist kiểm tra tay.
   - Điền mục "Commands" trong `CLAUDE.md`. Cập nhật trạng thái feature 001 trong roadmap.
   - **Hoàn thành khi**: làm theo README trên một bản clone mới chạy được dự án.
+  - Xong 2026-12-06. `README.md` (tiếng Việt, cho người phát triển): cài đặt, chạy local, kiểm tra, môi trường và biến, quy trình PR và deploy, cập nhật staging, script vận hành, cấu hình Supabase trên cloud, checklist kiểm tra tay. Đã làm theo README trên bản clone mới từ GitHub: 142 unit, 237 pgTAP, 185 e2e, build đều qua. Phát hiện: Node 26 không kèm `corepack` (README hướng dẫn cài pnpm 12 bằng npm); tài khoản thật trong database local làm hỏng test đếm tài khoản giả (README ghi `pnpm db:reset`).
 
 ---
 

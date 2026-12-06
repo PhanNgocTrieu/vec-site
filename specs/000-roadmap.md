@@ -84,7 +84,7 @@ Mỗi giai đoạn gồm một hoặc nhiều feature, mỗi feature đi qua đ�
 
 | Phase | Feature (thư mục spec) | Nội dung chính | Ước tính |
 |---|---|---|---|
-| 0 | `001-foundation` | Repo, Next.js, Supabase, auth, vai trò và RLS cơ bản, layout admin, CI, audit log | 1–2 tuần |
+| 0 | `001-foundation` | Repo, Next.js, Supabase, auth, vai trò và RLS cơ bản, layout admin, CI, audit log. **Xong 2026-12-06** (32/32 task): staging và production đang chạy | 1–2 tuần |
 | 1 | `002-public-site` | Trang chủ, giới thiệu (tầm nhìn), giờ nhóm, liên hệ, trang dâng hiến (VietQR tĩnh), SEO, song ngữ Anh/Việt, logo và design token | 1–2 tuần |
 | 1 | `003-cms` | Admin quản lý bài viết, **bài giảng dạng văn bản**, sự kiện, thư viện ảnh; trình soạn thảo đơn giản cho Ban Media; hướng dẫn sử dụng cho Ban Media | 2 tuần |
 | | **Mốc A: ra mắt trang công khai** (trên `*.vercel.app`, chuyển sang tên miền riêng khi có) | | |

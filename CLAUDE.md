@@ -83,7 +83,7 @@ Religious affiliation is sensitive personal data under Vietnamese law. Treat all
 
 ## Commands
 
-Package manager: pnpm. More commands are added as `001-foundation` tasks land.
+Package manager: pnpm 12 (version in `packageManager`; Node 26 ships without corepack). Setup, environments and deploy for people: `README.md`.
 
 - `pnpm env:local`: write `.env.local` from Supabase local (`--force` to overwrite). Run after `pnpm db:start`
 - `pnpm dev`: run the app at http://localhost:3000
