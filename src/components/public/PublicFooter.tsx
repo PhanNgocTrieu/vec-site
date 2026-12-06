@@ -1,8 +1,9 @@
-import { getFormatter, getLocale, getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { church } from "@/content/church";
 import { isPlaceholder, placeholderFor } from "@/content/placeholder";
 import { Link } from "@/i18n/navigation";
-import { serviceDate, sortServices, telHref } from "@/lib/service-times";
+import { telHref } from "@/lib/service-times";
+import { ServiceTimes } from "./ServiceTimes";
 
 const NETWORKS = {
     facebook: "Facebook",
@@ -14,8 +15,6 @@ const NETWORKS = {
 /** Church facts from src/content/church.ts (002 T003); a placeholder shows until they are set. */
 export async function PublicFooter() {
     const t = await getTranslations("Public");
-    const format = await getFormatter();
-    const services = sortServices(church.serviceTimes);
     const placeholder = placeholderFor(await getLocale());
     const text = (value: string) =>
         isPlaceholder(value) ? placeholder : value;
@@ -37,21 +36,7 @@ export async function PublicFooter() {
                     <h2 className="text-brand-navy font-medium">
                         {t("footer.services")}
                     </h2>
-                    {services.length === 0 ? (
-                        <p>{t("footer.servicesSoon")}</p>
-                    ) : (
-                        <ul>
-                            {services.map((s) => (
-                                <li key={s.id}>
-                                    {format.dateTime(serviceDate(s), {
-                                        weekday: "long",
-                                        hour: "numeric",
-                                        minute: "2-digit",
-                                    })}
-                                </li>
-                            ))}
-                        </ul>
-                    )}
+                    <ServiceTimes variant="compact" />
                 </div>
 
                 <div className="flex flex-col gap-1">

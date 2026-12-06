@@ -11,6 +11,7 @@ import {
 
 const realChurch = {
     address: "1 Example Street, District 1, Ho Chi Minh City",
+    addressComplete: true,
     serviceTimes: [
         { id: "sunday-english", weekday: 0, time: "09:30", language: "en" },
     ],
@@ -48,6 +49,22 @@ describe("church content", () => {
         const serviceTimes = [{ ...realChurch.serviceTimes[0], ...change }];
         expect(
             churchSchema.safeParse({ ...realChurch, serviceTimes }).success,
+        ).toBe(false);
+    });
+
+    it("accepts an end time after the start, and rejects one before it", () => {
+        const s = realChurch.serviceTimes[0];
+        expect(
+            churchSchema.safeParse({
+                ...realChurch,
+                serviceTimes: [{ ...s, time: "15:00", endTime: "17:00" }],
+            }).success,
+        ).toBe(true);
+        expect(
+            churchSchema.safeParse({
+                ...realChurch,
+                serviceTimes: [{ ...s, time: "15:00", endTime: "14:00" }],
+            }).success,
         ).toBe(false);
     });
 
@@ -162,6 +179,21 @@ describe("launchProblems (check:launch)", () => {
     it("gives the placeholder in the page's language", () => {
         expect(placeholderFor("en")).toBe(PLACEHOLDER_EN);
         expect(placeholderFor("vi")).toBe(PLACEHOLDER_VI);
+    });
+
+    it("lists an address that is not complete yet", () => {
+        expect(
+            launchProblems({
+                ...ready,
+                church: {
+                    ...ready.church,
+                    address: "Đà Nẵng",
+                    addressComplete: false,
+                },
+            }),
+        ).toEqual([
+            "src/content/church.ts: address is not complete (addressComplete is false)",
+        ]);
     });
 
     it("recognises both placeholders", () => {

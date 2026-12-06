@@ -16,9 +16,15 @@ test("English home: header, footer, title, description", async ({ page }) => {
         /^Vision Church is a family of Jesus/,
     );
     const header = page.getByRole("banner");
+    const homeLink = header.getByRole("link", {
+        name: "Vision English Church",
+    });
+    await expect(homeLink).toHaveAttribute("href", "/");
+    // Shows the short name; the full name is for screen readers only.
+    await expect(homeLink.getByText("VEC", { exact: true })).toBeVisible();
     await expect(
-        header.getByRole("link", { name: "Vision English Church" }),
-    ).toHaveAttribute("href", "/");
+        homeLink.getByText("Vision English Church", { exact: true }),
+    ).toHaveClass(/\bsr-only\b/);
     await expect(
         header.getByRole("navigation", { name: "Languages" }).getByRole("link"),
     ).toHaveText(["Tiếng Việt"]);

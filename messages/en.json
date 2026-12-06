@@ -1,6 +1,7 @@
 {
     "Brand": {
-        "name": "Vision English Church"
+        "name": "Vision English Church",
+        "shortName": "VEC"
     },
     "Public": {
         "churchName": "Vision English Church",
@@ -12,7 +13,6 @@
         "backHome": "Go to the home page",
         "footer": {
             "services": "Service times",
-            "servicesSoon": "Service times are coming soon.",
             "contact": "Contact",
             "social": "Social media",
             "privacy": "Privacy policy"
@@ -31,7 +31,11 @@
         "menuDescription": "Pages of the church website."
     },
     "Home": {
-        "title": "Welcome"
+        "ctaVisit": "Plan your visit",
+        "ctaContact": "Contact us",
+        "ctaGive": "Give",
+        "servicesTitle": "Join us",
+        "planVisit": "Service times and directions"
     },
     "About": {
         "title": "About us",
@@ -86,7 +90,23 @@
     },
     "Visit": {
         "title": "Visit us",
-        "firstVisit": "[Content needed]"
+        "description": "Service times, address and directions for Vision English Church, and what to expect on your first visit.",
+        "intro": "Everyone is welcome. Here is when and where we meet.",
+        "servicesTitle": "Service times",
+        "servicesSoon": "Service times are coming soon.",
+        "services": {
+            "sunday-service": "Sunday Service"
+        },
+        "serviceLanguage": {
+            "en": "In English",
+            "vi": "In Vietnamese",
+            "bilingual": "In English and Vietnamese"
+        },
+        "timeZoneNote": "Times are Vietnam time.",
+        "locationTitle": "Location",
+        "openMaps": "Open in Google Maps",
+        "firstVisitTitle": "Your first visit",
+        "firstVisit": "Please arrive about 10 minutes early. There is motorbike parking right at the church. The service lasts about 2 hours, with worship in English and preaching from God's Word. Feel free to dress casually. After the service, stay for tea and get to know us."
     },
     "Give": {
         "title": "Give"
@@ -96,9 +116,6 @@
     },
     "Privacy": {
         "title": "Privacy policy"
-    },
-    "Seo": {
-        "homeDescription": "[Content needed]"
     },
     "Admin": {
         "loginTitle": "Sign in",

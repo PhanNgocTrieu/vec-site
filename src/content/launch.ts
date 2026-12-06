@@ -34,6 +34,11 @@ export function launchProblems(input: {
             problems.push(`src/content/church.ts: ${field} has no content yet`);
         }
     }
+    if (!isPlaceholder(input.church.address) && !input.church.addressComplete) {
+        problems.push(
+            "src/content/church.ts: address is not complete (addressComplete is false)",
+        );
+    }
     if (input.church.serviceTimes.length === 0) {
         problems.push("src/content/church.ts: no service times");
     }

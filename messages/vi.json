@@ -1,6 +1,7 @@
 {
     "Brand": {
-        "name": "Vision English Church"
+        "name": "Vision English Church",
+        "shortName": "VEC"
     },
     "Public": {
         "churchName": "Vision English Church",
@@ -12,7 +13,6 @@
         "backHome": "Về trang chủ",
         "footer": {
             "services": "Giờ nhóm",
-            "servicesSoon": "Giờ nhóm sẽ sớm được cập nhật.",
             "contact": "Liên hệ",
             "social": "Mạng xã hội",
             "privacy": "Chính sách quyền riêng tư"
@@ -31,7 +31,11 @@
         "menuDescription": "Các trang của website Hội Thánh."
     },
     "Home": {
-        "title": "Chào mừng"
+        "ctaVisit": "Đến thăm",
+        "ctaContact": "Liên hệ",
+        "ctaGive": "Dâng hiến",
+        "servicesTitle": "Nhóm cùng chúng tôi",
+        "planVisit": "Giờ nhóm và đường đi"
     },
     "About": {
         "title": "Giới thiệu",
@@ -86,7 +90,23 @@
     },
     "Visit": {
         "title": "Giờ nhóm & địa điểm",
-        "firstVisit": "[Cần nội dung]"
+        "description": "Giờ nhóm, địa chỉ và đường đến Hội Thánh Vision English Church, và những điều cần biết khi đến lần đầu.",
+        "intro": "Mọi người đều được chào đón. Đây là thời gian và địa điểm nhóm họp.",
+        "servicesTitle": "Giờ nhóm",
+        "servicesSoon": "Giờ nhóm sẽ sớm được cập nhật.",
+        "services": {
+            "sunday-service": "Thờ phượng Chúa nhật"
+        },
+        "serviceLanguage": {
+            "en": "Bằng tiếng Anh",
+            "vi": "Bằng tiếng Việt",
+            "bilingual": "Song ngữ Anh và Việt"
+        },
+        "timeZoneNote": "Giờ theo giờ Việt Nam.",
+        "locationTitle": "Địa điểm",
+        "openMaps": "Mở trên Google Maps",
+        "firstVisitTitle": "Lần đầu đến thăm",
+        "firstVisit": "Hãy đến sớm khoảng 10 phút. Có chỗ gửi xe máy ngay tại nhà thờ. Buổi nhóm kéo dài khoảng 2 giờ, gồm thờ phượng bằng tiếng Anh và giảng Lời Chúa. Bạn có thể mặc thoải mái. Sau buổi nhóm, mời bạn ở lại uống trà và làm quen."
     },
     "Give": {
         "title": "Dâng hiến"
@@ -96,9 +116,6 @@
     },
     "Privacy": {
         "title": "Chính sách quyền riêng tư"
-    },
-    "Seo": {
-        "homeDescription": "[Cần nội dung]"
     },
     "Admin": {
         "loginTitle": "Đăng nhập",
