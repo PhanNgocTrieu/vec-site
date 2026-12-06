@@ -71,6 +71,9 @@ Danh sách đầy đủ các lệnh: mục "Commands" trong [`CLAUDE.md`](CLAUDE
 | `SUPABASE_SECRET_KEY` | `.env.local`; Vercel (đánh dấu Sensitive) | Chỉ dùng ở server. Không bao giờ đặt tên có tiền tố `NEXT_PUBLIC_` |
 | `NEXT_PUBLIC_SITE_URL` | `.env.local`. **Không đặt trên Vercel** | Trên Vercel, địa chỉ lấy theo bản deploy (`src/lib/site-url.ts`) |
 | `ENABLE_EXPERIMENTAL_COREPACK=1` | Vercel (Production và Preview) | Để Vercel dùng pnpm theo `packageManager` |
+| `RESEND_API_KEY` | Vercel (Sensitive). Không có ở local | Khóa Resend chỉ có quyền gửi, cho form liên hệ. Thiếu trên Vercel thì form báo lỗi |
+| `CONTACT_INBOX`, `CONTACT_FROM`, `CONTACT_RATE_SECRET` | `.env.local` (do `pnpm env:local` ghi, địa chỉ giả); Vercel | Hộp thư nhận liên hệ, địa chỉ gửi, chuỗi bí mật ngẫu nhiên cho bộ đếm chống spam. Chỉ ở server |
+| `MAILPIT_URL` | `.env.local` (do `pnpm env:local` ghi). **Không đặt trên Vercel** | Ở máy và CI, email liên hệ đi vào Mailpit |
 | `SUPABASE_AUTH_EXTERNAL_GOOGLE_*` | `supabase/.env` | Chỉ cho Supabase local |
 | `STAGING_DATABASE_URL` | GitHub: Repository secret; `.env.staging.local` | Chuỗi kết nối database staging |
 | `PROD_DATABASE_URL` | GitHub: environment `production` (chỉ nhánh `main`); `.env.production.local` | Chuỗi kết nối database production |

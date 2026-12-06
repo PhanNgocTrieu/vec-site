@@ -70,9 +70,10 @@
   - **Hoàn thành khi**: pgTAP `11-contact-rate-limit.test.sql`: RLS bật, `anon` và `authenticated` không đọc, ghi, gọi hàm được; `ok`, `duplicate`, `limited` (5/giờ mỗi nguồn, 50/ngày toàn trang); dòng cũ hơn 24 giờ bị xóa.
   - Xong 2026-12-07. Migration `20261207090000_contact_rate_limit.sql`; pgTAP 19 test (toàn bộ 256 qua). Khóa `pg_advisory_xact_lock` chung cho cả bảng thay vì theo nguồn (chặt hơn, giữ đúng cả giới hạn 50/ngày); plan 3.3 đã sửa theo.
 
-- [ ] **T008: Gửi email và nội dung email liên hệ**
+- [x] **T008: Gửi email và nội dung email liên hệ**
   - `src/lib/email.ts` (`sendEmail()`, server-only): Resend HTTP API khi có `RESEND_API_KEY`, Mailpit send API khi có `MAILPIT_URL` (D7). `src/lib/validation/contact.ts` (schema form). `src/lib/contact.ts`: HMAC nguồn, dựng email văn bản thuần (tiêu đề bỏ xuống dòng, ghi ngôn ngữ người gửi). `pnpm env:local` ghi `MAILPIT_URL`, `CONTACT_INBOX`, `CONTACT_FROM`, `CONTACT_RATE_SECRET` cho local; `.env.example` cập nhật; CI có các biến này.
   - **Hoàn thành khi**: unit test schema (thiếu trường, email sai, quá dài, chưa đồng ý), dựng email, chọn cách gửi theo biến; test `server-only` có `email.ts`, `contact.ts`; không có biến mới nào mang tiền tố `NEXT_PUBLIC_`.
+  - Xong 2026-12-07. `tests/unit/contact.test.ts` (16 test); Mailpit send API thử bằng địa chỉ giả. Mailpit không bao giờ dùng trên Vercel (`chooseTransport`). Địa chỉ giả ở `fake-data/fixtures/contact.ts`. 231 unit.
 
 - [ ] **T009: Trang Liên hệ và server action**
   - `/contact`: thông tin liên hệ và `ContactForm` (react-hook-form + zod, `useActionState`, lỗi theo trường qua `aria-describedby`, giữ nội dung khi lỗi). `contact/actions.ts` theo plan 4.1: bẫy, thời gian tối thiểu, `contact_attempt`, gửi, `contact_mark_sent`, log chỉ một dòng không có dữ liệu khách (US5).

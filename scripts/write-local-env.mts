@@ -1,5 +1,10 @@
 // Writes .env.local with the Supabase local values. Usage: pnpm env:local
+import { randomBytes } from "node:crypto";
 import { existsSync, writeFileSync } from "node:fs";
+import {
+    FAKE_CONTACT_FROM,
+    FAKE_CONTACT_INBOX,
+} from "../fake-data/fixtures/contact.ts";
 import { readSupabaseLocal } from "./supabase-local.mts";
 
 const local = readSupabaseLocal();
@@ -26,6 +31,11 @@ writeFileSync(
         `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=${local.publishableKey}`,
         "NEXT_PUBLIC_SITE_URL=http://localhost:3000",
         `SUPABASE_SECRET_KEY=${local.secretKey}`,
+        "# Contact form (002): emails go to Mailpit, the fake inbox of Supabase local.",
+        `MAILPIT_URL=${local.mailpitUrl}`,
+        `CONTACT_INBOX=${FAKE_CONTACT_INBOX}`,
+        `CONTACT_FROM="${FAKE_CONTACT_FROM}"`,
+        `CONTACT_RATE_SECRET=${randomBytes(32).toString("hex")}`,
         "",
     ].join("\n"),
 );
