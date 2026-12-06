@@ -91,7 +91,7 @@ describe("giving funds", () => {
         );
     });
 
-    it("rejects a bank BIN that is not 6 digits and a non-numeric account", () => {
+    it("rejects a bank BIN that is not 6 digits and an account with symbols", () => {
         expect(
             fundSchema.safeParse({ ...fund, bankBin: "97042" }).success,
         ).toBe(false);

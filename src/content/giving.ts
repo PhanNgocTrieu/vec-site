@@ -9,7 +9,8 @@ export const fundSchema = z.object({
     bankBin: z.string().regex(/^\d{6}$/),
     /** Bank name as people know it, e.g. "MB Bank". */
     bankName: z.string().trim().min(2).max(60),
-    accountNumber: z.string().regex(/^\d{6,19}$/),
+    /** Digits, or capitals and digits for a named account (MB lets people choose one). */
+    accountNumber: z.string().regex(/^[A-Z0-9]{6,19}$/),
     /** As the bank shows it: capitals without diacritics. */
     accountHolder: z.string().regex(/^[A-Z0-9 .,&()-]{2,70}$/),
     /** Pre-filled transfer note: capitals and digits without diacritics, so bank statements read it. */

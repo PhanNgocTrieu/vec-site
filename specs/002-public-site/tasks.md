@@ -31,13 +31,14 @@
   - **Hoàn thành khi**: unit test schema `church.ts`, `giving.ts`; unit test `check:i18n` (thiếu key công khai → lỗi, thiếu key admin → cảnh báo) và `check:launch` (chữ giữ chỗ, quỹ rỗng); CI có bước `check:launch` không làm đỏ job.
   - Xong 2026-12-06. `src/content/placeholder.ts`, `church.ts`, `giving.ts` (rỗng), `launch.ts` (`launchProblems()`, dùng lại cho robots ở T010). Khung messages cho các namespace mới; chữ giữ chỗ chỉ ở những chỗ cần nội dung của Hội Thánh (câu chuyện, niềm tin, lần đầu đến, mô tả SEO). Hiện `check:launch` liệt kê 13 mục. 176 unit test qua.
 
-- [ ] **T002: Spike VietQR (S1)**
+- [x] **T002: Spike VietQR (S1)**
   - `src/lib/vietqr.ts`: `buildVietQr`, `parseVietQr`, CRC16-CCITT (plan 4.2). Thêm `qrcode` (dependency); `jsqr`, `pngjs` (devDependency), bản ổn định mới nhất.
   - `fake-data/fixtures/giving.ts`: hai quỹ giả (số tài khoản giả rõ ràng).
   - `scripts/check-vietqr-reference.mts` (chỉ chạy ở máy, không chạy trong CI): giải mã `private/vietqr-reference.png`, dựng lại bằng `buildVietQr` từ BIN và số tài khoản đọc được, so hai chuỗi; chỉ in "khớp" hoặc trường nào khác, **không in số tài khoản**. Không có file thì báo và thoát.
   - Tạo một mã có nội dung chuyển khoản (ra thư mục `private/`) để bạn quét bằng app ngân hàng.
   - Ghi kết quả vào plan mục 8, S1 (kể cả khi phải chọn phương án dự phòng).
   - **Hoàn thành khi**: unit test CRC với chuỗi mẫu, dựng rồi đọc lại, PNG giải mã ra đúng chuỗi cho mọi quỹ giả; script so ảnh thật báo khớp; bạn quét mã có nội dung chuyển khoản, app điền đúng tài khoản và nội dung.
+  - Xong 2026-12-06. `src/lib/vietqr.ts`, `src/lib/vietqr-image.ts`, `pnpm check:vietqr-reference`. So với mã thật của MB: các trường tài khoản giống hệt; `62` khác theo dự kiến (MB thêm mã tham chiếu riêng). Tài khoản MB có thể là tài khoản đặt tên (chữ in hoa và số): schema quỹ nhận cả chữ. Bạn quét mã có nội dung `VEC TEST QR` bằng app ngân hàng: điền đúng. 15 unit test mới (191 tổng).
 
 ## B. Khung trang và các trang nội dung
 
