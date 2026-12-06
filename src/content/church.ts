@@ -46,7 +46,12 @@ export const churchSchema = z.object({
             "service ids must be unique",
         ),
     email: z.union([placeholder, z.email()]),
-    /** As dialled in Vietnam, e.g. "0901 234 567". */
+    /**
+     * The person who answers the phone, shown next to it. Only with that person's consent
+     * (002 spec, decision 2026-12-07).
+     */
+    contactName: z.string().trim().min(2).max(120).optional(),
+    /** As dialled in Vietnam, e.g. "0901 234 567", or with +84. */
     phone: z.union([placeholder, z.string().regex(/^\+?[0-9 ]{8,16}$/)]),
     social: z.array(
         z.object({
@@ -74,9 +79,11 @@ export const church: Church = churchSchema.parse({
             language: "bilingual",
         },
     ],
-    // TODO(content): church email and phone.
-    email: PLACEHOLDER_EN,
-    phone: PLACEHOLDER_EN,
+    // The church's shared inbox (2026-12-07).
+    email: "visionenglishservice@gmail.com",
+    // Given by the contact person themself, to be shown publicly (2026-12-07).
+    contactName: "Phan Ngọc Triều",
+    phone: "+84 974 210 249",
     // TODO(content): official social media pages (Facebook, YouTube, Zalo...).
     social: [],
 });

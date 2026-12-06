@@ -39,7 +39,9 @@
     },
     "About": {
         "title": "About us",
+        "description": "Who Vision English Church is: our story, vision, mission, core values and beliefs.",
         "verse": "Our vision rests on Habakkuk 2:2–3: a vision written down plainly, waited for in faith, and sure to come.",
+        "storyTitle": "Our story",
         "story": "Vision English Church began in 2017. Our English club (Vision Café), language center, Vision House and campus ministry all share one aim: to bring people into God's church.",
         "visionTitle": "Our vision",
         "vision": "Vision Church is a family of Jesus' disciples who make disciples, send out missionaries, and plant the church of Christ.",
@@ -86,6 +88,7 @@
             "yearTwo": "A two-year course for workers and leaders, open to other members who want to go deeper.",
             "topics": "Topics include assurance of salvation in Christ, intimacy with God, living with the Word, worship, and an overview of the Old and New Testaments."
         },
+        "beliefsTitle": "What we believe",
         "beliefs": "[Content needed]"
     },
     "Visit": {
@@ -115,7 +118,26 @@
         "title": "Contact us"
     },
     "Privacy": {
-        "title": "Privacy policy"
+        "title": "Privacy policy",
+        "description": "What information the Vision English Church website collects, why, where it goes, how long it is kept, and how to ask us to delete it.",
+        "updated": "Last updated: {date}",
+        "intro": "This page explains what information this website collects and what we do with it. We collect as little as we can.",
+        "collectTitle": "What we collect",
+        "collect": "Only what you type into the contact form: your name, your email address, the topic, your message, and the language of the page you used. You can read every page of this website without giving any personal information.",
+        "useTitle": "Why we use it",
+        "use": "Only to read and answer your message. We never use it for advertising, and we never sell it or share it with anyone else.",
+        "whereTitle": "Where it goes",
+        "where": "Your message is sent by email to the church's inbox, through an email delivery service (Resend). It is not saved in the website's database or in its logs. A prayer request or anything private you write stays only in that inbox, read by the people who answer messages.",
+        "keepTitle": "How long we keep it",
+        "keep": "We keep your message in our inbox only as long as we need it to answer you and follow up. If you ask, we delete it.",
+        "spamTitle": "Protection against spam",
+        "spam": "To limit spam, the website counts how many messages arrive from the same connection. It stores a one-way code made from your IP address, never the address itself, and deletes it after 24 hours.",
+        "cookiesTitle": "Cookies",
+        "cookies": "The public website uses no advertising or tracking cookies and no analytics, and it does not embed maps or videos from other companies. The admin area, used only by church volunteers, sets a cookie to keep them signed in.",
+        "rightsTitle": "Your choices",
+        "rights": "You can ask us what information we hold about you, and ask us to correct it or delete it.",
+        "contactTitle": "Contact",
+        "contact": "To ask a question about this policy or to make a request, write to us:"
     },
     "Admin": {
         "loginTitle": "Sign in",

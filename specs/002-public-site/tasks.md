@@ -52,9 +52,10 @@
   - **Hoàn thành khi**: unit test định dạng giờ (`9:00 AM` / `9:00`) và link Maps; e2e: trang chủ và `/visit` hiện cùng giờ nhóm, các nút dẫn đúng trang, hai ngôn ngữ, chuyển ngôn ngữ giữ trang, không có thanh cuộn ngang ở 360px.
   - Xong 2026-12-06. `ServiceTimes` (gọn và đầy đủ) dùng ở trang chủ, `/visit`, footer. Tên buổi nhóm ở `Visit.services.<id>` (unit test: mọi buổi trong `church.ts` có tên ở hai ngôn ngữ). Bỏ namespace `Seo` rỗng: mô tả trang chủ là câu khải tượng, mỗi trang có `description` riêng. Kèm sửa hai test chập chờn: `titles.spec.ts`, `invite.spec.ts` (tìm dòng theo email). 206 unit, e2e bản build 200 qua. Nội dung đầu tiên (bạn cung cấp 2026-12-06): buổi nhóm Chủ nhật 15:00–17:00 song ngữ (thêm `endTime`, hiển thị dạng khoảng giờ), địa chỉ tạm "Đà Nẵng" (`addressComplete: false`: không có link Maps, `check:launch` nhắc), đoạn "Lần đầu đến thăm". Chỗ còn thiếu ghi `TODO(content)` trong `church.ts`. Header: cạnh logo chỉ ghi "VEC" (tên đầy đủ vẫn cho trình đọc màn hình).
 
-- [ ] **T005: Trang Giới thiệu và Chính sách quyền riêng tư**
+- [x] **T005: Trang Giới thiệu và Chính sách quyền riêng tư**
   - `/about` (câu chuyện, tầm nhìn, niềm tin cơ bản; không có danh sách hay ảnh người) (US2). `/privacy` (dữ liệu form liên hệ, mục đích, nơi nhận, thời gian giữ, cách yêu cầu xóa, bộ đếm chống spam HMAC IP giữ 24 giờ, không cookie theo dõi) (US6).
   - **Hoàn thành khi**: e2e hai trang ở hai ngôn ngữ (tiêu đề, `<html lang>`, hreflang, nội dung chính có mặt).
+  - Xong 2026-12-06. Hai trang tĩnh; `tests/e2e/about-privacy.spec.ts` (tiêu đề, `lang`, hreflang, đủ các mục h2 theo thứ tự, mười giá trị cốt lõi, không ảnh, link footer, chuyển ngôn ngữ giữ trang). Niềm tin cơ bản và email liên hệ còn chữ giữ chỗ. Chính sách là bản nháp chờ duyệt câu chữ.
 
 - [ ] **T006: Trang Dâng hiến**
   - `/give`: `FundCard` (tên, mô tả, ảnh QR PNG data URI có `alt`, ngân hàng, số tài khoản, chủ tài khoản, nội dung chuyển khoản), `CopyButton` (vùng `aria-live` "Đã sao chép"), nút tải ảnh QR, lời nhắc chống lừa đảo. Danh sách rỗng: thông báo "sẽ sớm cập nhật", không có tài khoản nào (US4).
