@@ -5,12 +5,12 @@ import type { Fund } from "../../src/content/giving.ts";
 
 export const fakeFunds: Fund[] = [
     {
-        id: "general",
+        id: "self-support",
         bankBin: "970422",
         bankName: "MB Bank",
         accountNumber: "0000000001",
         accountHolder: "VISION FAKE CHURCH",
-        transferNote: "DANG HIEN",
+        transferNote: "QUY TU TRI",
     },
     {
         id: "missions",

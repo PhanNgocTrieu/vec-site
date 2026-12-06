@@ -112,7 +112,37 @@
         "firstVisit": "Please arrive about 10 minutes early. There is motorbike parking right at the church. The service lasts about 2 hours, with worship in English and preaching from God's Word. Feel free to dress casually. After the service, stay for tea and get to know us."
     },
     "Give": {
-        "title": "Give"
+        "title": "Give",
+        "description": "How to give to Vision English Church by bank transfer, with a VietQR code for each fund.",
+        "intro": "Thank you for giving to God's work through Vision English Church. You can give by bank transfer; this website does not take payments.",
+        "howTo": "Scan a code with your banking app: it fills in the account and the transfer note. Enter the amount yourself, and check the details against this page before you confirm.",
+        "empty": "Giving details are coming soon.",
+        "funds": {
+            "self-support": {
+                "name": "Self-Support Fund",
+                "description": "For building and growing the church."
+            },
+            "missions": {
+                "name": "Missions Fund",
+                "description": "For mission work and evangelism."
+            },
+            "staff": {
+                "name": "Staff Fund",
+                "description": "To support our pastors and staff."
+            }
+        },
+        "bank": "Bank",
+        "accountNumber": "Account number",
+        "accountHolder": "Account holder",
+        "transferNote": "Transfer note",
+        "copy": "Copy",
+        "copyLabel": "Copy {field}",
+        "copied": "Copied",
+        "copyFailed": "Could not copy. Please copy it by hand.",
+        "qrAlt": "VietQR code for {fund}. Scan it with your banking app.",
+        "downloadQr": "Download QR image",
+        "scamTitle": "Beware of scams",
+        "scam": "The church will never message you asking for a transfer to a different account. Only trust the details on this page."
     },
     "Contact": {
         "title": "Contact us"
