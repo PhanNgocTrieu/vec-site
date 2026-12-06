@@ -152,6 +152,7 @@ Các bước:
 | Hệ phái | Chưa có, đang sáp nhập | Không làm mẫu báo cáo riêng cho hệ phái |
 | Bài giảng | Chỉ văn bản ở giai đoạn này | Bỏ YouTube và audio khỏi phạm vi |
 | Vận hành | Ban Media | Admin đơn giản, có hướng dẫn sử dụng |
+| Gói Vercel (2026-12-06) | Dùng **Hobby**: trang không bán hàng, không quảng cáo; dâng hiến chỉ là quản lý thông tin và báo cáo nội bộ (`006-finance`), trang công khai chỉ hiển thị thông tin dâng hiến (VietQR tĩnh) | **Backlog**: nếu sau này nhận dâng hiến trực tuyến qua trang (cổng thanh toán), xem lại điều khoản Hobby trước, có thể phải lên Vercel Pro hoặc chuyển Cloudflare |
 
 ### Còn mở
 

@@ -337,7 +337,12 @@ Publishable key của staging và production đặt trong biến môi trường 
 - `scripts/check-no-fake-data.mts` (`pnpm check:no-fake-data`): chạy sau mỗi lần deploy production, truy vấn production và **báo lỗi** nếu có email `@vision-fake.test`, ở cả `profiles` lẫn người dùng Auth. Chỉ in số lượng, không in địa chỉ. Chọn database đích như `bootstrap:admin`.
 - Biến môi trường (`.env.example` có trong repo, giá trị thật thì không): `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (khóa công khai, trước đây gọi là anon key), `SUPABASE_SECRET_KEY` (khóa bí mật, trước đây gọi là service-role key), `NEXT_PUBLIC_SITE_URL`, cấu hình SMTP và Google OAuth đặt trong Supabase dashboard.
 - **Google OAuth**: tạo project trên Google Cloud, màn hình đồng ý (External) chỉ dùng scope `email`, `profile`, chuyển sang trạng thái "In production" để không bị giới hạn người dùng thử.
-- **Vercel**: Preview dùng biến môi trường của staging, Production dùng của production. Cần xem lại điều khoản gói Hobby (chỉ dùng cá nhân, phi thương mại); nếu không phù hợp thì dùng Pro hoặc Cloudflare.
+- **Vercel** (T030): project `vec-site`, nối GitHub; mỗi PR có một bản preview. Gói **Hobby** (quyết định 2026-12-06, roadmap mục 9).
+  - Biến môi trường: Preview dùng staging (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY` đánh dấu Sensitive); Production dùng production (đặt ở T031). `ENABLE_EXPERIMENTAL_COREPACK=1` cho cả hai để Vercel dùng pnpm theo `packageManager` (Vercel đoán pnpm 9/10 từ `lockfileVersion: '9.0'`).
+  - `NEXT_PUBLIC_SITE_URL` **không cần đặt** trên Vercel: `next.config.ts` lấy từ `src/lib/site-url.ts` (preview: `VERCEL_BRANCH_URL`, production: `VERCEL_PROJECT_PRODUCTION_URL`, tức tên miền riêng khi có). Đặt biến này thì nó được ưu tiên.
+  - Thiếu biến Supabase thì build hỏng (route `/admin/auth/sign-out` gọi Supabase khi Next phân tích route).
+  - Bản preview được bảo vệ bằng Vercel Authentication (mặc định): chỉ người đăng nhập Vercel của dự án mở được.
+  - Supabase staging, Redirect URLs: `https://vec-site-*-trieus-projects-e9bb4e96.vercel.app/**` (mọi địa chỉ preview). Site URL của staging (dùng trong email mời) không có địa chỉ preview cố định: khi thử luồng mời trên preview, đặt tạm Site URL là địa chỉ preview đó.
 
 ## 8. Kiểm thử và CI
 
