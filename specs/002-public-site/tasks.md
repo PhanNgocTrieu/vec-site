@@ -65,9 +65,10 @@
 
 ## C. Form liên hệ
 
-- [ ] **T007: Bảng chống spam `contact_rate_limit`**
+- [x] **T007: Bảng chống spam `contact_rate_limit`**
   - Migration: bảng, index, RLS bật không có policy, thu hồi quyền `anon`/`authenticated`; hàm `contact_attempt`, `contact_mark_sent` (plan 3.1, 3.3), chỉ `service_role` gọi được. `pnpm db:types`.
   - **Hoàn thành khi**: pgTAP `11-contact-rate-limit.test.sql`: RLS bật, `anon` và `authenticated` không đọc, ghi, gọi hàm được; `ok`, `duplicate`, `limited` (5/giờ mỗi nguồn, 50/ngày toàn trang); dòng cũ hơn 24 giờ bị xóa.
+  - Xong 2026-12-07. Migration `20261207090000_contact_rate_limit.sql`; pgTAP 19 test (toàn bộ 256 qua). Khóa `pg_advisory_xact_lock` chung cho cả bảng thay vì theo nguồn (chặt hơn, giữ đúng cả giới hạn 50/ngày); plan 3.3 đã sửa theo.
 
 - [ ] **T008: Gửi email và nội dung email liên hệ**
   - `src/lib/email.ts` (`sendEmail()`, server-only): Resend HTTP API khi có `RESEND_API_KEY`, Mailpit send API khi có `MAILPIT_URL` (D7). `src/lib/validation/contact.ts` (schema form). `src/lib/contact.ts`: HMAC nguồn, dựng email văn bản thuần (tiêu đề bỏ xuống dòng, ghi ngôn ngữ người gửi). `pnpm env:local` ghi `MAILPIT_URL`, `CONTACT_INBOX`, `CONTACT_FROM`, `CONTACT_RATE_SECRET` cho local; `.env.example` cập nhật; CI có các biến này.

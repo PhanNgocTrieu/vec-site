@@ -9,6 +9,31 @@ export type Json =
 export type Database = {
     public: {
         Tables: {
+            contact_rate_limit: {
+                Row: {
+                    created_at: string;
+                    id: number;
+                    sent: boolean;
+                    source_hash: string;
+                    submission_id: string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    created_at?: string;
+                    id?: never;
+                    sent?: boolean;
+                    source_hash: string;
+                    submission_id: string;
+                };
+                Update: {
+                    created_at?: string;
+                    id?: never;
+                    sent?: boolean;
+                    source_hash?: string;
+                    submission_id?: string;
+                };
+                Relationships: [];
+            };
             permissions: {
                 Row: {
                     code: string;
@@ -381,6 +406,14 @@ export type Database = {
                 Returns: {
                     table_name: string;
                 }[];
+            };
+            contact_attempt: {
+                Args: { p_source_hash: string; p_submission_id: string };
+                Returns: string;
+            };
+            contact_mark_sent: {
+                Args: { p_submission_id: string };
+                Returns: undefined;
             };
             has_permission: { Args: { permission: string }; Returns: boolean };
             holds_user_management: {
