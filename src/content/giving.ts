@@ -32,5 +32,14 @@ export const fundsSchema = z
 
 export type Fund = z.infer<typeof fundSchema>;
 
-/** Empty until the church's real accounts are confirmed: /give then says details are coming. */
-export const funds: Fund[] = fundsSchema.parse([]);
+/**
+ * Empty until the church's real accounts are confirmed: /give then says details are coming.
+ * Names and descriptions are already in messages (Give.funds.<id>), given 2026-12-07.
+ */
+export const funds: Fund[] = fundsSchema.parse([
+    // TODO(content): each fund has its own account (decided 2026-12-07); bank, account
+    // number and account holder of each still to come. Fill them in, then uncomment.
+    // { id: "self-support", bankBin: "", bankName: "", accountNumber: "", accountHolder: "", transferNote: "QUY TU TRI" },
+    // { id: "missions", bankBin: "", bankName: "", accountNumber: "", accountHolder: "", transferNote: "TRUYEN GIAO" },
+    // { id: "staff", bankBin: "", bankName: "", accountNumber: "", accountHolder: "", transferNote: "NHAN SU" },
+]);

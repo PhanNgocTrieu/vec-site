@@ -67,7 +67,11 @@ jobs:
               run: pnpm db:test </dev/null
 
             # .env.local from Supabase local: the NEXT_PUBLIC_ values are built into the app.
+            # E2E_FAKE_FUNDS=1: /give shows the fake funds (fake-data/fixtures/giving.ts) so e2e
+            # can test the cards; never on Vercel (002 plan S2).
             - name: Build
+              env:
+                  E2E_FAKE_FUNDS: "1"
               run: |
                   pnpm env:local
                   pnpm build
@@ -76,6 +80,8 @@ jobs:
               run: pnpm exec playwright install --with-deps chromium
 
             - name: End-to-end tests
+              env:
+                  E2E_FAKE_FUNDS: "1"
               run: pnpm test:e2e
 
             - name: Keep test results

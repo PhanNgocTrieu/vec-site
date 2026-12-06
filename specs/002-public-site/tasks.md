@@ -57,10 +57,11 @@
   - **Hoàn thành khi**: e2e hai trang ở hai ngôn ngữ (tiêu đề, `<html lang>`, hreflang, nội dung chính có mặt).
   - Xong 2026-12-06. Hai trang tĩnh; `tests/e2e/about-privacy.spec.ts` (tiêu đề, `lang`, hreflang, đủ các mục h2 theo thứ tự, mười giá trị cốt lõi, không ảnh, link footer, chuyển ngôn ngữ giữ trang). Niềm tin cơ bản và email liên hệ còn chữ giữ chỗ. Chính sách là bản nháp chờ duyệt câu chữ.
 
-- [ ] **T006: Trang Dâng hiến**
+- [x] **T006: Trang Dâng hiến**
   - `/give`: `FundCard` (tên, mô tả, ảnh QR PNG data URI có `alt`, ngân hàng, số tài khoản, chủ tài khoản, nội dung chuyển khoản), `CopyButton` (vùng `aria-live` "Đã sao chép"), nút tải ảnh QR, lời nhắc chống lừa đảo. Danh sách rỗng: thông báo "sẽ sớm cập nhật", không có tài khoản nào (US4).
   - Danh sách quỹ qua một hàm: quỹ giả chỉ khi `E2E_FAKE_FUNDS=1` và không có `VERCEL_ENV` (S2). Ghi kết quả S2 vào plan.
   - **Hoàn thành khi**: unit test: hàm chọn danh sách quỹ không bao giờ trả quỹ giả khi có `VERCEL_ENV`; mọi quỹ thật (nếu có) giải mã QR khớp chữ trên thẻ; e2e với quỹ giả: thẻ đủ thông tin, sao chép báo "Đã sao chép", hai ngôn ngữ; e2e bản build thường: trạng thái rỗng.
+  - Xong 2026-12-07. `selectFunds` (`src/content/give-funds.ts`); CI build và chạy e2e với `E2E_FAKE_FUNDS=1` (thẻ quỹ, QR giải ra khớp chữ, sao chép); trạng thái rỗng kiểm ở bản build thường (test tự bỏ qua khi có quỹ giả). Ảnh QR trong hàm `"use cache"`. Tên và mô tả ba quỹ thật (`self-support`, `missions`, `staff`) có trong messages; quỹ giả dùng hai mã đầu. Chờ thông tin ngân hàng. 215 unit.
 
 ## C. Form liên hệ
 

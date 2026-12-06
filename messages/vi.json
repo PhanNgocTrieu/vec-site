@@ -112,7 +112,37 @@
         "firstVisit": "Hãy đến sớm khoảng 10 phút. Có chỗ gửi xe máy ngay tại nhà thờ. Buổi nhóm kéo dài khoảng 2 giờ, gồm thờ phượng bằng tiếng Anh và giảng Lời Chúa. Bạn có thể mặc thoải mái. Sau buổi nhóm, mời bạn ở lại uống trà và làm quen."
     },
     "Give": {
-        "title": "Dâng hiến"
+        "title": "Dâng hiến",
+        "description": "Cách dâng hiến cho Hội Thánh Vision English Church bằng chuyển khoản, có mã VietQR cho từng quỹ.",
+        "intro": "Cảm ơn bạn đã dâng hiến cho công việc Chúa qua Hội Thánh Vision English Church. Bạn có thể dâng bằng chuyển khoản; website không nhận thanh toán.",
+        "howTo": "Quét mã bằng app ngân hàng: app sẽ điền sẵn tài khoản và nội dung chuyển khoản. Bạn tự nhập số tiền, và đối chiếu thông tin với trang này trước khi xác nhận.",
+        "empty": "Thông tin dâng hiến sẽ sớm được cập nhật.",
+        "funds": {
+            "self-support": {
+                "name": "Quỹ tự trị",
+                "description": "Dùng cho việc xây dựng và phát triển Hội Thánh."
+            },
+            "missions": {
+                "name": "Quỹ truyền giáo",
+                "description": "Dùng cho công tác truyền giáo và chứng đạo."
+            },
+            "staff": {
+                "name": "Quỹ nhân sự",
+                "description": "Dùng để chi trả cho Mục sư và nhân sự."
+            }
+        },
+        "bank": "Ngân hàng",
+        "accountNumber": "Số tài khoản",
+        "accountHolder": "Chủ tài khoản",
+        "transferNote": "Nội dung chuyển khoản",
+        "copy": "Sao chép",
+        "copyLabel": "Sao chép {field}",
+        "copied": "Đã sao chép",
+        "copyFailed": "Không sao chép được. Bạn hãy chép tay.",
+        "qrAlt": "Mã VietQR của quỹ {fund}. Quét bằng app ngân hàng.",
+        "downloadQr": "Tải ảnh QR",
+        "scamTitle": "Cảnh giác lừa đảo",
+        "scam": "Hội Thánh không bao giờ nhắn tin xin bạn chuyển khoản vào một tài khoản khác. Chỉ tin thông tin trên trang này."
     },
     "Contact": {
         "title": "Liên hệ"
