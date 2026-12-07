@@ -361,6 +361,52 @@ export type Database = {
                     },
                 ];
             };
+            pastoral_notes: {
+                Row: {
+                    author_id: string;
+                    body: string;
+                    created_at: string;
+                    id: string;
+                    person_id: string;
+                    updated_at: string;
+                    visited_on: string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    author_id?: string;
+                    body: string;
+                    created_at?: string;
+                    id?: string;
+                    person_id: string;
+                    updated_at?: string;
+                    visited_on?: string;
+                };
+                Update: {
+                    author_id?: string;
+                    body?: string;
+                    created_at?: string;
+                    id?: string;
+                    person_id?: string;
+                    updated_at?: string;
+                    visited_on?: string;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "pastoral_notes_author_id_fkey";
+                        columns: ["author_id"];
+                        isOneToOne: false;
+                        referencedRelation: "profiles";
+                        referencedColumns: ["id"];
+                    },
+                    {
+                        foreignKeyName: "pastoral_notes_person_id_fkey";
+                        columns: ["person_id"];
+                        isOneToOne: false;
+                        referencedRelation: "people";
+                        referencedColumns: ["id"];
+                    },
+                ];
+            };
             people: {
                 Row: {
                     activity: string;

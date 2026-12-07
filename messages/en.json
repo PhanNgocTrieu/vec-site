@@ -421,7 +421,7 @@
     },
     "AuditLog": {
         "title": "Audit log",
-        "intro": "Every change to users, their assignments and titles, newest first. Nobody can change or delete these entries. Times are in Vietnam time.",
+        "intro": "Every change to users, members and the church's organisation, newest first. You see only the entries about data you may view. Nobody can change or delete these entries. Times are in Vietnam time.",
         "all": "All",
         "apply": "Filter",
         "clear": "Clear filters",
@@ -441,7 +441,17 @@
             "public_profiles": "User",
             "public_user_responsibilities": "Responsibility",
             "public_user_titles": "Title of a user",
-            "public_titles": "Title list"
+            "public_titles": "Title list",
+            "public_people": "Person",
+            "public_households": "Household",
+            "public_milestones": "Milestone",
+            "public_milestone_types": "Milestone type",
+            "public_groups": "Group",
+            "public_group_members": "Group member",
+            "public_boards": "Board",
+            "public_board_roles": "Board role",
+            "public_board_terms": "Board term",
+            "public_pastoral_notes": "Pastoral note (text not logged)"
         },
         "system": "System",
         "deletedTitle": "(deleted title)",
