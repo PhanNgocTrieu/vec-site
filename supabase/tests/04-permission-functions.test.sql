@@ -6,19 +6,19 @@ select plan(29);
 -- pastoral
 set local role authenticated;
 set local request.jwt.claims = '{"sub": "aaaaaaaa-0000-4000-8000-000000000001", "role": "authenticated"}';
-select set_eq('select public.my_permissions()', array['admin.access', 'users.manage', 'audit.view']::text[], 'pastoral: permissions');
+select set_eq('select public.my_permissions()', array['admin.access', 'users.manage', 'audit.view', 'members.view', 'groups.view', 'org_chart.view', 'pastoral_notes.access']::text[], 'pastoral: permissions');
 reset role;
 
 -- deacon
 set local role authenticated;
 set local request.jwt.claims = '{"sub": "aaaaaaaa-0000-4000-8000-000000000002", "role": "authenticated"}';
-select set_eq('select public.my_permissions()', array['admin.access', 'audit.view']::text[], 'deacon: permissions');
+select set_eq('select public.my_permissions()', array['admin.access', 'audit.view', 'members.view', 'groups.view', 'org_chart.view', 'pastoral_notes.access']::text[], 'deacon: permissions');
 reset role;
 
 -- leader
 set local role authenticated;
 set local request.jwt.claims = '{"sub": "aaaaaaaa-0000-4000-8000-000000000003", "role": "authenticated"}';
-select set_eq('select public.my_permissions()', array['admin.access']::text[], 'leader: permissions');
+select set_eq('select public.my_permissions()', array['admin.access', 'members.view_led', 'org_chart.view', 'pastoral_notes.access']::text[], 'leader: permissions');
 reset role;
 
 -- staff (no responsibility; has Deacon title)
@@ -30,37 +30,37 @@ reset role;
 -- treasurer
 set local role authenticated;
 set local request.jwt.claims = '{"sub": "aaaaaaaa-0000-4000-8000-000000000005", "role": "authenticated"}';
-select set_eq('select public.my_permissions()', array['admin.access']::text[], 'treasurer: permissions');
+select set_eq('select public.my_permissions()', array['admin.access', 'members.view_led', 'org_chart.view', 'pastoral_notes.access', 'members.lookup']::text[], 'treasurer (Leader position): permissions');
 reset role;
 
 -- secretary
 set local role authenticated;
 set local request.jwt.claims = '{"sub": "aaaaaaaa-0000-4000-8000-000000000006", "role": "authenticated"}';
-select set_eq('select public.my_permissions()', array['admin.access']::text[], 'secretary: permissions');
+select set_eq('select public.my_permissions()', array['admin.access', 'members.view', 'members.manage', 'members.import', 'groups.manage', 'org_chart.view', 'org_chart.manage']::text[], 'secretary: permissions');
 reset role;
 
 -- media
 set local role authenticated;
 set local request.jwt.claims = '{"sub": "aaaaaaaa-0000-4000-8000-000000000007", "role": "authenticated"}';
-select set_eq('select public.my_permissions()', array['admin.access']::text[], 'media: permissions');
+select set_eq('select public.my_permissions()', array['admin.access', 'org_chart.view']::text[], 'media: permissions');
 reset role;
 
 -- counter
 set local role authenticated;
 set local request.jwt.claims = '{"sub": "aaaaaaaa-0000-4000-8000-000000000008", "role": "authenticated"}';
-select set_eq('select public.my_permissions()', array['admin.access']::text[], 'counter: permissions');
+select set_eq('select public.my_permissions()', array['admin.access', 'org_chart.view']::text[], 'counter: permissions');
 reset role;
 
 -- sysadmin
 set local role authenticated;
 set local request.jwt.claims = '{"sub": "aaaaaaaa-0000-4000-8000-000000000009", "role": "authenticated"}';
-select set_eq('select public.my_permissions()', array['admin.access', 'users.manage', 'titles.manage', 'audit.view']::text[], 'sysadmin: permissions');
+select set_eq('select public.my_permissions()', array['admin.access', 'users.manage', 'titles.manage', 'audit.view', 'members.view', 'members.manage', 'members.import', 'members.erase', 'groups.manage', 'org_chart.view', 'org_chart.manage']::text[], 'sysadmin: permissions');
 reset role;
 
 -- multi
 set local role authenticated;
 set local request.jwt.claims = '{"sub": "aaaaaaaa-0000-4000-8000-000000000010", "role": "authenticated"}';
-select set_eq('select public.my_permissions()', array['admin.access']::text[], 'multi: permissions');
+select set_eq('select public.my_permissions()', array['admin.access', 'org_chart.view']::text[], 'multi: permissions');
 reset role;
 
 -- disabled
@@ -121,7 +121,7 @@ reset role;
 set local role authenticated;
 set local request.jwt.claims = '{"sub": "aaaaaaaa-0000-4000-8000-000000000012", "role": "authenticated"}';
 select is(public.activate_current_user(), 'active', 'invited user is activated on first sign-in');
-select set_eq('select public.my_permissions()', array['admin.access']::text[], 'activated leader now has admin.access');
+select set_eq('select public.my_permissions()', array['admin.access', 'members.view_led', 'org_chart.view', 'pastoral_notes.access']::text[], 'activated leader now has the Leader permissions');
 reset role;
 select ok(
     (select activated_at is not null from public.profiles where id = 'aaaaaaaa-0000-4000-8000-000000000012'),

@@ -30,8 +30,11 @@ select set_eq(
 );
 select set_eq(
     'select code from public.permissions',
-    array['admin.access', 'users.manage', 'titles.manage', 'audit.view'],
-    '4 permissions'
+    array['admin.access', 'users.manage', 'titles.manage', 'audit.view',
+          'members.view', 'members.view_led', 'members.lookup', 'members.manage',
+          'members.import', 'members.erase', 'groups.view', 'groups.manage',
+          'org_chart.view', 'org_chart.manage', 'pastoral_notes.access'],
+    '15 permissions (001 and 004)'
 );
 select is(
     (select count(*)::int from public.positions where name_en = '' or name_vi = ''),
@@ -44,7 +47,13 @@ select set_eq(
     array[
         'pastoral_team:admin.access', 'pastoral_team:users.manage', 'pastoral_team:audit.view',
         'deacon:admin.access', 'deacon:audit.view',
-        'leader:admin.access'
+        'leader:admin.access',
+        -- 004
+        'pastoral_team:members.view', 'pastoral_team:groups.view',
+        'pastoral_team:org_chart.view', 'pastoral_team:pastoral_notes.access',
+        'deacon:members.view', 'deacon:groups.view',
+        'deacon:org_chart.view', 'deacon:pastoral_notes.access',
+        'leader:members.view_led', 'leader:org_chart.view', 'leader:pastoral_notes.access'
     ],
     'position permissions match the plan'
 );
@@ -58,7 +67,15 @@ select set_eq(
         'treasurer:admin.access', 'secretary:admin.access', 'media:admin.access',
         'offering_counter:admin.access',
         'system_admin:admin.access', 'system_admin:users.manage',
-        'system_admin:titles.manage', 'system_admin:audit.view'
+        'system_admin:titles.manage', 'system_admin:audit.view',
+        -- 004
+        'treasurer:members.lookup', 'treasurer:org_chart.view',
+        'secretary:members.view', 'secretary:members.manage', 'secretary:members.import',
+        'secretary:groups.manage', 'secretary:org_chart.view', 'secretary:org_chart.manage',
+        'media:org_chart.view', 'offering_counter:org_chart.view',
+        'system_admin:members.view', 'system_admin:members.manage', 'system_admin:members.import',
+        'system_admin:members.erase', 'system_admin:groups.manage',
+        'system_admin:org_chart.view', 'system_admin:org_chart.manage'
     ],
     'responsibility permissions match the plan'
 );
@@ -105,7 +122,7 @@ set local role authenticated;
 set local request.jwt.claims = '{"sub": "00000000-0000-0000-0000-000000000001", "role": "authenticated"}';
 
 select is((select count(*)::int from public.positions), 4, 'signed-in user reads positions');
-select is((select count(*)::int from public.responsibility_permissions), 8, 'signed-in user reads responsibility permissions');
+select is((select count(*)::int from public.responsibility_permissions), 25, 'signed-in user reads responsibility permissions');
 select throws_ok(
     $$insert into public.positions (code, name_en, name_vi, sort_order) values ('boss', 'Boss', 'Sếp', 99)$$,
     '42501',

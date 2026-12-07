@@ -34,6 +34,196 @@ export type Database = {
                 };
                 Relationships: [];
             };
+            households: {
+                Row: {
+                    address: string | null;
+                    archived_at: string | null;
+                    created_at: string;
+                    id: string;
+                    name: string;
+                    updated_at: string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    address?: string | null;
+                    archived_at?: string | null;
+                    created_at?: string;
+                    id?: string;
+                    name: string;
+                    updated_at?: string;
+                };
+                Update: {
+                    address?: string | null;
+                    archived_at?: string | null;
+                    created_at?: string;
+                    id?: string;
+                    name?: string;
+                    updated_at?: string;
+                };
+                Relationships: [];
+            };
+            milestone_types: {
+                Row: {
+                    archived_at: string | null;
+                    code: string;
+                    created_at: string;
+                    name_en: string;
+                    name_vi: string;
+                    sort_order: number;
+                    updated_at: string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    archived_at?: string | null;
+                    code: string;
+                    created_at?: string;
+                    name_en: string;
+                    name_vi: string;
+                    sort_order?: number;
+                    updated_at?: string;
+                };
+                Update: {
+                    archived_at?: string | null;
+                    code?: string;
+                    created_at?: string;
+                    name_en?: string;
+                    name_vi?: string;
+                    sort_order?: number;
+                    updated_at?: string;
+                };
+                Relationships: [];
+            };
+            milestones: {
+                Row: {
+                    created_at: string;
+                    id: string;
+                    note: string | null;
+                    occurred_on: string;
+                    person_id: string;
+                    precision: string;
+                    type_code: string;
+                    updated_at: string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    created_at?: string;
+                    id?: string;
+                    note?: string | null;
+                    occurred_on: string;
+                    person_id: string;
+                    precision?: string;
+                    type_code: string;
+                    updated_at?: string;
+                };
+                Update: {
+                    created_at?: string;
+                    id?: string;
+                    note?: string | null;
+                    occurred_on?: string;
+                    person_id?: string;
+                    precision?: string;
+                    type_code?: string;
+                    updated_at?: string;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "milestones_person_id_fkey";
+                        columns: ["person_id"];
+                        isOneToOne: false;
+                        referencedRelation: "people";
+                        referencedColumns: ["id"];
+                    },
+                    {
+                        foreignKeyName: "milestones_type_code_fkey";
+                        columns: ["type_code"];
+                        isOneToOne: false;
+                        referencedRelation: "milestone_types";
+                        referencedColumns: ["code"];
+                    },
+                ];
+            };
+            people: {
+                Row: {
+                    activity: string;
+                    address: string | null;
+                    birth_date: string | null;
+                    consent_on: string | null;
+                    created_at: string;
+                    email: string | null;
+                    faith: string;
+                    full_name: string;
+                    gender: string | null;
+                    household_id: string | null;
+                    household_relation: string | null;
+                    id: string;
+                    note: string | null;
+                    other_name: string | null;
+                    phone: string | null;
+                    profile_id: string | null;
+                    search_text: string;
+                    updated_at: string;
+                    version: number;
+                };
+                ComputedFields: never;
+                Insert: {
+                    activity?: string;
+                    address?: string | null;
+                    birth_date?: string | null;
+                    consent_on?: string | null;
+                    created_at?: string;
+                    email?: string | null;
+                    faith: string;
+                    full_name: string;
+                    gender?: string | null;
+                    household_id?: string | null;
+                    household_relation?: string | null;
+                    id?: string;
+                    note?: string | null;
+                    other_name?: string | null;
+                    phone?: string | null;
+                    profile_id?: string | null;
+                    search_text?: string;
+                    updated_at?: string;
+                    version?: number;
+                };
+                Update: {
+                    activity?: string;
+                    address?: string | null;
+                    birth_date?: string | null;
+                    consent_on?: string | null;
+                    created_at?: string;
+                    email?: string | null;
+                    faith?: string;
+                    full_name?: string;
+                    gender?: string | null;
+                    household_id?: string | null;
+                    household_relation?: string | null;
+                    id?: string;
+                    note?: string | null;
+                    other_name?: string | null;
+                    phone?: string | null;
+                    profile_id?: string | null;
+                    search_text?: string;
+                    updated_at?: string;
+                    version?: number;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "people_household_id_fkey";
+                        columns: ["household_id"];
+                        isOneToOne: false;
+                        referencedRelation: "households";
+                        referencedColumns: ["id"];
+                    },
+                    {
+                        foreignKeyName: "people_profile_id_fkey";
+                        columns: ["profile_id"];
+                        isOneToOne: true;
+                        referencedRelation: "profiles";
+                        referencedColumns: ["id"];
+                    },
+                ];
+            };
             permissions: {
                 Row: {
                     code: string;
@@ -407,6 +597,7 @@ export type Database = {
                     table_name: string;
                 }[];
             };
+            can_view_person: { Args: { person: string }; Returns: boolean };
             contact_attempt: {
                 Args: { p_source_hash: string; p_submission_id: string };
                 Returns: string;
@@ -420,6 +611,7 @@ export type Database = {
                 Args: { target_user_id: string };
                 Returns: boolean;
             };
+            immutable_unaccent: { Args: { value: string }; Returns: string };
             move_title: {
                 Args: { direction: number; target_title_id: string };
                 Returns: undefined;
@@ -428,6 +620,7 @@ export type Database = {
                 Args: Record<PropertyKey, never>;
                 Returns: string[];
             };
+            normalize_phone: { Args: { value: string }; Returns: string };
             title_holder_counts: {
                 Args: Record<PropertyKey, never>;
                 Returns: {

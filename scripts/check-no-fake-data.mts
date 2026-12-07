@@ -6,6 +6,7 @@ import { createClient } from "@supabase/supabase-js";
 import type { Database } from "../src/lib/supabase/database.types.ts";
 import {
     FAKE_EMAIL_DOMAIN,
+    FAKE_PERSON_IDS,
     isFakeEmail,
     parseCheckArgs,
     readFileOrNull,
@@ -37,6 +38,15 @@ const { count: profiles, error: profilesError } = await admin
     .ilike("email", `%@${FAKE_EMAIL_DOMAIN}`);
 if (profilesError) fail(`Could not read profiles: ${profilesError.code}`);
 
+// People records (004): a fake email, or an id from fake-data/seed/03-members.sql.
+const { count: people, error: peopleError } = await admin
+    .from("people")
+    .select("id", { count: "exact", head: true })
+    .or(
+        `email.ilike.%@${FAKE_EMAIL_DOMAIN},and(id.gte.${FAKE_PERSON_IDS.first},id.lte.${FAKE_PERSON_IDS.last})`,
+    );
+if (peopleError) fail(`Could not read people: ${peopleError.code}`);
+
 // Auth users too: an Auth account can exist without a profile.
 let authUsers = 0;
 for (let page = 1; ; page++) {
@@ -51,9 +61,9 @@ for (let page = 1; ; page++) {
     if (data.users.length < 1000) break;
 }
 
-if (profiles || authUsers) {
+if (profiles || authUsers || people) {
     fail(
-        `FAIL ${target.host}: fake accounts found (${profiles ?? 0} profiles, ${authUsers} Auth users). Fake data must never reach this database.`,
+        `FAIL ${target.host}: fake data found (${profiles ?? 0} profiles, ${authUsers} Auth users, ${people ?? 0} people). Fake data must never reach this database.`,
     );
 }
-console.log(`OK   ${target.host}: no fake accounts.`);
+console.log(`OK   ${target.host}: no fake accounts or people.`);

@@ -11,6 +11,11 @@ export const POSITIONS = [
     "staff",
 ] as const;
 export const FAKE_EMAIL_DOMAIN = "vision-fake.test";
+/** Ids of the fake people in fake-data/seed/03-members.sql: bbbbbbbb-0000-4000-8000-…. */
+export const FAKE_PERSON_IDS = {
+    first: "bbbbbbbb-0000-4000-8000-000000000000",
+    last: "bbbbbbbb-0000-4000-8000-ffffffffffff",
+} as const;
 export const DEFAULT_ENV_FILE = ".env.local";
 /** Same as the account and invite forms (src/lib/validation/account.ts; a unit test checks). */
 export const FULL_NAME_MAX = 120;

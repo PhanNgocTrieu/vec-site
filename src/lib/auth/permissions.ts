@@ -13,7 +13,22 @@ import {
  * here in the same PR as the migration that creates them.
  */
 export type Permission =
-    "admin.access" | "users.manage" | "titles.manage" | "audit.view";
+    | "admin.access"
+    | "users.manage"
+    | "titles.manage"
+    | "audit.view"
+    // 004-members
+    | "members.view"
+    | "members.view_led"
+    | "members.lookup"
+    | "members.manage"
+    | "members.import"
+    | "members.erase"
+    | "groups.view"
+    | "groups.manage"
+    | "org_chart.view"
+    | "org_chart.manage"
+    | "pastoral_notes.access";
 
 export const LOGIN_PATH = "/admin/login";
 export const FORBIDDEN_PATH = "/admin/forbidden";
