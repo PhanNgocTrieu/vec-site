@@ -1,6 +1,6 @@
 # 004: Tín hữu và tổ chức
 
-> Trạng thái: **Đã duyệt** v1.0 (2026-12-07); **v1.1 chờ duyệt** (2026-12-07): trả lời câu hỏi mở 1–3. Phần đổi: khái niệm Đồng ý, Ban ngành, Ban điều hành, Đức tin và Sinh hoạt (thay Trạng thái); US1, US2, US5, US6, US8, US9
+> Trạng thái: **Đã duyệt** v1.1 (2026-12-07). v1.1: trả lời câu hỏi mở (đồng ý, ban điều hành tự động theo Trưởng/Phó nhóm, năm ban ngành, đức tin và sinh hoạt thay trạng thái)
 > Phase 2 trong [000-roadmap.md](../000-roadmap.md) (feature A của phần quản trị, roadmap v0.6)
 
 ## Mục tiêu
@@ -110,7 +110,7 @@ Là Thư ký hoặc Quản trị hệ thống, tôi muốn ghi lại bộ máy �
 - **Given** nhiệm kỳ của một người kết thúc, **when** tôi nhập ngày kết thúc, **then** người đó không còn hiện ở sơ đồ hiện tại nhưng vẫn có trong **lịch sử nhiệm kỳ** của ban.
 - Một vai trò có thể có nhiều người cùng lúc (ví dụ nhiều Ủy viên).
 - Sơ đồ hiện họ tên, vai trò, ngày bắt đầu; **không** hiện liên lạc hay thông tin cá nhân khác.
-- **Thành viên tự động theo nhóm** (v1.1, chờ duyệt): một ban có thể đặt "gồm Trưởng các nhóm" và/hoặc "gồm Phó các nhóm", và "gồm mọi người của ban khác". Khi đó sơ đồ tự hiện những người này (kèm nhóm của họ, ví dụ "Trưởng Ban Thờ Phượng") theo vai trò hiện tại trong nhóm, không phải nhập lại; đổi Trưởng/Phó ở trang nhóm thì sơ đồ đổi theo. Lịch sử của phần tự động theo lịch sử vai trò trong nhóm.
+- **Thành viên tự động theo nhóm**: một ban có thể đặt "gồm Trưởng các nhóm" và/hoặc "gồm Phó các nhóm", và "gồm mọi người của ban khác". Khi đó sơ đồ tự hiện những người này (kèm nhóm của họ, ví dụ "Trưởng Ban Thờ Phượng") theo vai trò hiện tại trong nhóm, không phải nhập lại; đổi Trưởng/Phó ở trang nhóm thì sơ đồ đổi theo. Lịch sử của phần tự động theo lịch sử vai trò trong nhóm.
 - Khởi tạo: Ban lãnh đạo có vai trò Mục sư quản nhiệm và Chấp sự (gán tay) và gồm Trưởng các nhóm; Ban nhân sự mở rộng gồm mọi người của Ban lãnh đạo và Phó các nhóm. Một người xuất hiện nhiều lần (ví dụ vừa Chấp sự vừa Trưởng nhóm) thì hiện một lần với các vai trò.
 - Vị trí trong sơ đồ **không** cấp hay đổi quyền đăng nhập. Ví dụ: thêm một người vào Ban chấp sự không làm tài khoản của họ có chức vụ Deacon; việc đó vẫn làm ở trang Người dùng (`001`).
 - Sơ đồ hiển thị đúng ngôn ngữ người dùng đã chọn.
