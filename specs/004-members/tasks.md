@@ -45,10 +45,11 @@
   - **Hoàn thành khi**: pgTAP `13-groups.test.sql`: Leader chỉ thấy người (và gia đình, cột mốc) trong nhóm mình là Trưởng/Phó; sau `change_group_role(..., null)` thấy 0 người; Leader chưa gắn hồ sơ thấy 0 người (S5); đổi vai trò giữ lịch sử; ràng buộc nhóm lưu trữ; chỉ `groups.manage` ghi.
   - Xong 2026-12-07. Migration `20261207110000_groups.sql`: hai bảng, năm ban ngành, `my_person_id()`, `led_group_ids()`, `can_view_person()` đầy đủ, `change_group_role()` (từ chối ngày đổi trước ngày bắt đầu vai trò hiện tại), hai trigger lưu trữ; Leader thấy gia đình của người trong phạm vi; không ai DELETE nhóm hay dòng thành viên. Seed `04-groups.sql`: hai nhóm nhỏ (Trưởng: hồ sơ của `leader@` và `deacon@`), thành viên bốn ban ngành, một người đã rời nhóm. pgTAP `13-groups` 48 test; `12` sửa kỳ vọng của Leader (4 người); tổng 357. S5 ghi trong plan.
 
-- [ ] **T004: Sơ đồ tổ chức (database)**
+- [x] **T004: Sơ đồ tổ chức (database)**
   - Migration `org_chart`: `boards`, `board_roles`, `board_terms`; trigger chặn vòng `include_board_id`; `org_chart()`, `org_chart_history(board_id)` (plan D9). Khởi tạo Ban lãnh đạo (Mục sư quản nhiệm, Chấp sự; gồm Trưởng các nhóm) và Ban nhân sự mở rộng (gồm Ban lãnh đạo và Phó các nhóm). RLS, nhật ký.
   - Dữ liệu giả: nhiệm kỳ Mục sư quản nhiệm, Chấp sự (một người vừa Chấp sự vừa Trưởng nhóm).
   - **Hoàn thành khi**: pgTAP `14-org-chart.test.sql`: `org_chart()` có người gán tay và Trưởng/Phó tự động kèm tên nhóm, gộp người xuất hiện nhiều lần, bỏ nhiệm kỳ đã kết thúc (còn trong lịch sử); Media và Thủ quỹ gọi được `org_chart()` nhưng đọc 0 dòng ở bảng; vòng lặp ban bị chặn; chỉ `org_chart.manage` ghi.
+  - Xong 2026-12-07. Migration `20261207120000_org_chart.sql`: ba bảng, hai ban khởi tạo (vai trò Mục sư quản nhiệm, Chấp sự), trigger chặn vòng ban; `org_chart()` trả mỗi người một dòng mỗi ban kèm mảng vai trò (`role`, `group_lead`, `group_deputy`, tên nhóm Anh/Việt để màn hình ghép "Trưởng <nhóm>"); `org_chart_history(board_id)`. `org_chart()` trả thêm `board_id` và tên ban (người xem không đọc được bảng `boards`, cần id để mở lịch sử); ban chưa có ai thì người chỉ có quyền xem không thấy. Không ai DELETE ban, vai trò, nhiệm kỳ. Seed `05-org-chart.sql`: Mục sư quản nhiệm, hai Chấp sự (cũng là Trưởng nhóm), một nhiệm kỳ đã kết thúc. pgTAP `14-org-chart` 39 test (tổng 396).
 
 - [ ] **T005: Ghi chú thăm viếng và nhật ký theo quyền (database)**
   - Migration `pastoral_notes`: bảng, RLS (plan 3.4), trigger chặn đổi `person_id`/`author_id`, `audit.log_pastoral_note()`.
