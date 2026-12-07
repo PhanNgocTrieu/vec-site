@@ -1,0 +1,244 @@
+# 004: Tín hữu và tổ chức: Plan kỹ thuật
+
+> Trạng thái: **Đã duyệt** (2026-12-07)
+> Spec: [spec.md](spec.md) (đã duyệt v1.1)
+
+Tài liệu này mô tả **cách làm**. Tên bảng, hàm, file viết bằng tiếng Anh. Dùng lại nền của `001`: `has_permission()`, `audit.log_change()`, `requirePermission()`, i18n admin, dữ liệu giả trong `fake-data/`.
+
+## 1. Quyết định kỹ thuật chính
+
+| # | Quyết định | Lý do | Phương án đã loại |
+|---|---|---|---|
+| D1 | **Mọi đọc và ghi dữ liệu tín hữu đi qua phiên của người dùng**, RLS áp dụng. Server action và trang vẫn gọi `requirePermission()` trước (như `001` D7) | Phạm vi Leader, quyền xem/sửa và nhật ký (đúng người thực hiện) được kiểm ở database; server chỉ là lớp thứ hai | Dùng secret key rồi lọc ở server: một lỗi lọc là lộ dữ liệu |
+| D2 | **Phạm vi Leader** bằng một hàm `public.can_view_person(person_id)` (`security definer`, `stable`) dùng trong mọi policy liên quan đến người | Một chỗ định nghĩa "ai thấy ai"; hàm đọc bảng nhóm bằng quyền chủ sở hữu nên policy của `people` và `group_members` không gọi vòng lẫn nhau | Viết điều kiện join trong từng policy: lặp lại, dễ đệ quy RLS |
+| D3 | **Thủ quỹ tra tên qua hàm** `public.person_lookup(query)` trả về đúng `id`, họ tên, tên gia đình; Thủ quỹ không có quyền SELECT trên `people` | RLS chỉ lọc theo dòng, không lọc theo cột. Hàm cho phép giới hạn cột chắc chắn | View riêng cho Thủ quỹ: view bỏ qua RLS theo mặc định, khó kiểm soát; cấp SELECT rồi ẩn cột ở giao diện: lộ qua API |
+| D4 | **Đức tin, sinh hoạt, giới tính, quan hệ gia đình, vai trò trong nhóm, loại nhóm** là cột `text` có `check` (danh sách cố định, tên hiển thị ở messages). **Loại cột mốc** là bảng cấu hình được | Spec v1.1 chốt đức tin và sinh hoạt là danh sách cố định; loại cột mốc thì Thư ký quản lý | Bảng tra cứu cho mọi thứ: thêm màn hình không ai cần |
+| D5 | **Tìm không dấu** bằng extension `unaccent` và `pg_trgm`: cột `search_text` (chữ thường, bỏ dấu, gồm họ tên, tên khác, email, số điện thoại chỉ còn chữ số) do trigger cập nhật, index GIN trigram | "nguyen van" tìm được "Nguyễn Văn An"; nhanh với vài trăm đến vài nghìn người | Bỏ dấu ở app rồi lọc trong bộ nhớ: phải tải cả danh sách; full-text search của Postgres: không có cấu hình tiếng Việt |
+| D6 | **Danh sách người** đọc qua hàm `public.search_people(...)` `security invoker` (RLS áp dụng), trả về một trang kèm tên gia đình, các nhóm và tổng số dòng | Bộ lọc theo nhóm, khoảng ngày cột mốc và tìm không dấu cần join; một lần gọi cho mỗi trang | Nhiều truy vấn từ client rồi ghép: chậm, phân trang sai |
+| D7 | **Chống ghi đè** bằng cột `version` (trigger tăng mỗi lần sửa). Lưu = `update ... where id = $1 and version = $2`; không dòng nào khớp thì báo "hồ sơ đã thay đổi, tải lại" | Spec: hai người sửa cùng lúc không âm thầm ghi đè | So `updated_at`: kém tin cậy hơn một số nguyên |
+| D8 | **Vai trò trong nhóm và nhiệm kỳ trong ban có lịch sử**: mỗi dòng có `started_on`, `ended_on` (trống = đang giữ). Đổi vai trò = kết thúc dòng cũ, thêm dòng mới (một hàm làm cả hai trong một transaction) | Sơ đồ tổ chức cần lịch sử nhiệm kỳ, kể cả phần tự động theo Trưởng/Phó nhóm (US6); Leader mất phạm vi ngay khi dòng kết thúc | Chỉ lưu vai trò hiện tại: mất lịch sử |
+| D9 | **Ban tự động theo nhóm**: bảng `boards` có `include_group_leads`, `include_group_deputies`, `include_board_id`. Sơ đồ tính lúc đọc bằng hàm `public.org_chart()` (`security definer`, chỉ trả họ tên, vai trò, ngày bắt đầu) | Không nhập lại Trưởng/Phó; đổi ở trang nhóm thì sơ đồ đổi theo; người không có quyền xem tín hữu (Media, Thủ quỹ) vẫn xem được sơ đồ mà không đọc được bảng `people` | Sao chép Trưởng/Phó vào bảng nhiệm kỳ bằng trigger: hai nguồn sự thật |
+| D10 | **Nhật ký theo quyền**: bảng `audit.table_permissions (table_name, permission_code)`. `audit_log_entries()` chỉ trả dòng của bảng mà người xem có quyền tương ứng. Ghi chú thăm viếng dùng trigger riêng `audit.log_pastoral_note()` ghi `id`, `person_id`, `author_id`, ngày, **không có nội dung** | Thực hiện quyết định roadmap 2026-12-07 (plan 001 mục 3.5) | Quyền xem nhật ký riêng cho từng loại: thêm quyền mà không ai cần; không ghi nhật ký ghi chú: trái quy tắc nhật ký |
+| D11 | **Xóa theo yêu cầu** bằng hàm `public.erase_person(person_id, typed_name)` (`security definer`, quyền `members.erase`): xóa dữ liệu của người đó, xóa các dòng nhật ký nói về người đó, ghi một dòng `erase` không có dữ liệu cá nhân. Trigger chặn sửa nhật ký cho phép đúng trường hợp này qua một cờ trong transaction mà chỉ hàm này đặt | Spec US8: nhật ký chỉ còn "đã xóa hồ sơ theo yêu cầu". Mọi thứ trong một transaction: hoặc xóa hết, hoặc không xóa gì | Giữ nhật ký cũ: còn dữ liệu cá nhân sau khi xóa; tắt trigger chặn: mở lỗ hổng cho mọi người |
+| D12 | **Import Excel: đọc file trong trình duyệt** (thư viện đọc `.xlsx`, tải động chỉ ở trang import), kiểm tra từng dòng bằng chính schema zod của form, rồi gửi các dòng đã chọn (JSON) tới server action. Server kiểm tra lại và ghi tất cả trong **một** lời gọi hàm `public.import_people(rows jsonb)` (một transaction) | File không bao giờ rời máy người dùng, nên "không lưu file" luôn đúng; tránh giới hạn kích thước body của server action; tất cả hoặc không dòng nào | Tải file lên server rồi đọc: phải nâng giới hạn body, file đi qua Vercel |
+| D13 | **Xuất hồ sơ** là route handler `GET /admin/people/[id]/export` trả file JSON có cấu trúc rõ (hồ sơ, gia đình, nhóm, cột mốc, nhiệm kỳ; không có ghi chú thăm viếng), quyền `members.erase` | Dạng phổ biến cho yêu cầu dữ liệu cá nhân; đọc được và dễ chuyển | Excel: nhiều bảng lồng nhau khó trình bày; PDF: thêm thư viện |
+| D14 | **Gắn tài khoản với hồ sơ**: cột `people.profile_id` (unique, null được). Chỉ người có cả `members.manage` và `users.manage` gắn hoặc gỡ | Spec US2: một tài khoản tối đa một hồ sơ; phạm vi Leader dựa vào liên kết này | Bảng nối riêng: không cần cho quan hệ 1-1 |
+
+## 2. Cấu trúc thư mục
+
+```
+supabase/migrations/
+    2026xxxx_members_core.sql          # extension, people, households, milestone_types, milestones
+    2026xxxx_groups.sql                # groups, group_members, can_view_person()
+    2026xxxx_org_chart.sql             # boards, board_roles, board_terms, org_chart()
+    2026xxxx_pastoral_notes.sql
+    2026xxxx_members_audit.sql         # audit.table_permissions, audit_log_entries() mới, erase
+    2026xxxx_members_functions.sql     # search_people, person_lookup, duplicates, import_people
+supabase/tests/12-...sql → 18-...sql   # pgTAP theo từng migration
+src/app/(admin)/admin/(protected)/
+    people/page.tsx                    # danh sách, tìm, lọc
+    people/new/page.tsx
+    people/[id]/page.tsx               # hồ sơ: thông tin, gia đình, nhóm, cột mốc, ghi chú thăm viếng
+    people/[id]/edit/page.tsx
+    people/[id]/export/route.ts
+    people/import/page.tsx
+    households/page.tsx, households/[id]/page.tsx
+    groups/page.tsx, groups/new/page.tsx, groups/[id]/page.tsx
+    org-chart/page.tsx                 # mọi người dùng admin
+    org-chart/manage/page.tsx          # ban, vai trò, nhiệm kỳ
+    settings/milestone-types/page.tsx
+src/lib/members/                       # truy vấn, chuẩn hóa (bỏ dấu, số điện thoại), tìm trùng
+src/lib/validation/person.ts, household.ts, group.ts, board.ts, milestone.ts, pastoral-note.ts, import.ts
+src/components/admin/members/          # PersonForm, PeopleTable, MilestoneTimeline, ...
+src/components/admin/nav-items.ts      # thêm mục menu
+messages/en.json, vi.json              # namespace Members, Households, Groups, OrgChart, PastoralNotes, Import
+fake-data/seed/03-members.sql          # người, gia đình, nhóm, ban giả
+fake-data/imports/people-sample.xlsx   # file mẫu giả để thử import
+tests/unit/..., tests/e2e/...
+```
+
+Mỗi trang admin export `instant = false` và gọi `requirePermission()` (test `admin-pages.test.ts` đã kiểm).
+
+## 3. Database
+
+### 3.1 Bảng
+
+Mọi bảng có `created_at`, `updated_at` (trigger `set_updated_at`). Khóa chính `id uuid default gen_random_uuid()` trừ khi ghi khác.
+
+**`people`**
+
+| Cột | Kiểu | Ghi chú |
+|---|---|---|
+| `full_name` | text not null | 2–120 ký tự |
+| `other_name` | text | tên gọi khác hoặc tên tiếng Anh |
+| `gender` | text | `male`, `female`, hoặc trống |
+| `birth_date` | date | |
+| `phone` | text | lưu như người dùng nhập; so trùng bằng số đã chuẩn hóa |
+| `email` | citext | |
+| `address` | text | khi không lấy theo gia đình |
+| `faith` | text not null | `believer`, `non_believer` |
+| `activity` | text not null default `active` | `active`, `moved_away`, `deceased` |
+| `household_id` | uuid FK → `households` `on delete set null` | |
+| `household_relation` | text | `head`, `spouse`, `child`, `parent`, `other`; bắt buộc khi có `household_id` (check) |
+| `note` | text | ghi chú chung (không phải ghi chú thăm viếng) |
+| `consent_on` | date | trống = chưa xác nhận đồng ý |
+| `profile_id` | uuid unique FK → `profiles` | tài khoản admin gắn với hồ sơ |
+| `search_text` | text not null | trigger điền (D5) |
+| `version` | int not null default 1 | trigger tăng (D7) |
+
+Index: GIN trigram trên `search_text`; `(household_id)`; `(activity)`; `(lower(email))`; chuỗi số điện thoại chuẩn hóa.
+
+**`households`**: `name` text not null, `address` text, `archived_at` timestamptz. Trigger: khi người cuối cùng rời gia đình thì đặt `archived_at` (US3); thêm người vào gia đình đã lưu trữ thì bỏ `archived_at`.
+
+**`milestone_types`**: `code` text PK, `name_en`, `name_vi`, `sort_order`, `archived_at`. Khởi tạo: `believed`, `baptized`, `joined`, `married`, `moved_in`, `moved_out`, `died` (tên Anh/Việt).
+
+**`milestones`**: `person_id` FK → `people` `on delete cascade`, `type_code` FK → `milestone_types`, `occurred_on` date not null, `precision` text not null (`year`, `month`, `day`; ngày được làm tròn về đầu năm hoặc đầu tháng, check), `note` text. Index `(person_id, occurred_on)`, `(type_code, occurred_on)`.
+
+**`groups`**: `kind` text not null (`ministry`, `small_group`), `name_en`, `name_vi` (ít nhất một không trống), `description`, `archived_at`.
+
+**`group_members`**: `group_id` FK, `person_id` FK `on delete cascade`, `role` text not null (`lead`, `deputy`, `member`), `started_on` date not null default today, `ended_on` date (null = đang ở nhóm). Unique một-dòng-đang-hiệu-lực cho mỗi (nhóm, người): index unique `(group_id, person_id) where ended_on is null`. Check `ended_on >= started_on`. Trigger: không thêm thành viên vào nhóm đã lưu trữ; không lưu trữ nhóm còn thành viên đang hiệu lực (spec: không xóa nhóm còn thành viên; lưu trữ thì không nhận thêm).
+
+**`boards`**: `name_en`, `name_vi`, `sort_order`, `include_group_leads` bool, `include_group_deputies` bool, `include_board_id` uuid FK → `boards` (trigger chặn vòng lặp), `archived_at`.
+
+**`board_roles`**: `board_id` FK, `name_en`, `name_vi`, `sort_order`, `archived_at`.
+
+**`board_terms`**: `board_role_id` FK, `person_id` FK `on delete cascade`, `started_on` date not null, `ended_on` date. Một vai trò có nhiều người cùng lúc (không unique).
+
+**`pastoral_notes`**: `person_id` FK `on delete cascade`, `author_id` uuid not null FK → `profiles`, `visited_on` date not null, `body` text not null (≤ 5.000 ký tự). Không có DELETE qua API.
+
+**`audit.table_permissions`**: `table_name` text PK, `permission_code` FK → `permissions` (D10).
+
+### 3.2 Dữ liệu khởi tạo và quyền mới
+
+Trong migration (dữ liệu cấu hình thật, không phải dữ liệu giả):
+
+- Loại cột mốc (7 loại), năm ban ngành (Media Team / Ban Truyền Thông, Worship Team / Ban Thờ Phượng, Welcome Team / Ban Chào Mừng, Translation Team / Ban Thông Dịch, Treasury Team / Ban Thủ Quỹ).
+- Hai ban: **Ban lãnh đạo** (Leadership Board): vai trò Mục sư quản nhiệm, Chấp sự; `include_group_leads`. **Ban nhân sự mở rộng** (Extended Staff Board): `include_board_id` = Ban lãnh đạo, `include_group_deputies`. Tên tiếng Anh của hai ban là đề xuất, sửa được trong admin.
+
+Quyền mới:
+
+| Quyền | Gán cho |
+|---|---|
+| `members.view` (xem mọi người) | chức vụ `pastoral_team`, `deacon`; nhiệm vụ `secretary`, `system_admin` |
+| `members.view_led` (xem người trong nhóm mình phụ trách) | chức vụ `leader` |
+| `members.lookup` (tra họ tên và gia đình) | nhiệm vụ `treasurer` |
+| `members.manage` (thêm, sửa hồ sơ, gia đình, cột mốc, loại cột mốc) | nhiệm vụ `secretary`, `system_admin` |
+| `members.import` | nhiệm vụ `secretary`, `system_admin` |
+| `members.erase` (xuất và xóa theo yêu cầu) | nhiệm vụ `system_admin` |
+| `groups.view` | chức vụ `pastoral_team`, `deacon`; (Leader xem nhóm mình phụ trách qua `members.view_led`) |
+| `groups.manage` | nhiệm vụ `secretary`, `system_admin` |
+| `org_chart.view` | mọi chức vụ và mọi nhiệm vụ (Staff không nhiệm vụ vẫn không vào được admin) |
+| `org_chart.manage` | nhiệm vụ `secretary`, `system_admin` |
+| `pastoral_notes.access` (xem, thêm, sửa ghi chú của mình) | chức vụ `pastoral_team`, `deacon`, `leader` (Leader chỉ với người trong nhóm mình) |
+
+### 3.3 Hàm và trigger
+
+| Hàm | Mô tả |
+|---|---|
+| `public.immutable_unaccent(text)` | Bọc `unaccent` để dùng được trong index và trigger |
+| `public.normalize_phone(text)` | Chỉ giữ chữ số; `84…` đầu số → `0…` |
+| `people_search_text()` trigger | Điền `search_text` = bỏ dấu, chữ thường của họ tên, tên khác, email, số điện thoại chuẩn hóa |
+| `bump_version()` trigger | `version = old.version + 1` mỗi lần UPDATE trên `people` |
+| `public.my_person_id()` | Hồ sơ gắn với tài khoản đang đăng nhập (`people.profile_id = auth.uid()`) |
+| `public.led_group_ids()` | Các nhóm mà `my_person_id()` đang là `lead` hoặc `deputy` (`ended_on` trống, nhóm chưa lưu trữ) |
+| `public.can_view_person(uuid)` | `members.view`, hoặc (`members.view_led` và người đó đang ở một nhóm trong `led_group_ids()`). `security definer`, `stable` |
+| `public.search_people(query, faith, activity, group_id, gender, unconfirmed, baptized_from, baptized_to, joined_from, joined_to, include_inactive, page, page_size)` | `security invoker`; trả về trang người kèm tên gia đình, mảng nhóm, `total_count` |
+| `public.person_lookup(query, max)` | Cần `members.lookup` hoặc `members.view`; trả `id`, `full_name`, `household_name` (D3); Leader chỉ thấy người trong phạm vi |
+| `public.possible_duplicates(full_name, phone, email, exclude_id)` | Cần `members.manage`; so họ tên bỏ dấu, số điện thoại chuẩn hóa, email |
+| `public.change_group_role(group_id, person_id, role, on_date)` | Kết thúc dòng hiện tại, thêm dòng mới (D8); `role = null` là rời nhóm |
+| `public.org_chart()` / `public.org_chart_history(board_id)` | Cần `org_chart.view`; ban, vai trò (gán tay và tự động "Trưởng/Phó <tên nhóm>"), họ tên, ngày bắt đầu (và kết thúc cho lịch sử). Gộp một người xuất hiện nhiều lần trong một ban (D9) |
+| `public.import_people(rows jsonb)` | `security invoker`, cần `members.import`; kiểm tra lại từng dòng, thêm tất cả trong một transaction, trả số đã thêm |
+| `public.erase_person(person_id, typed_name)` | D11. Từ chối nếu `typed_name` không khớp họ tên hoặc hồ sơ đang gắn tài khoản |
+| `audit.log_pastoral_note()` trigger | D10: ghi nhật ký ghi chú thăm viếng không có `body` |
+| `audit.prevent_change()` (sửa) | Cho phép DELETE trên `audit.log` khi `current_setting('audit.erasing', true) = 'on'`, cờ chỉ `erase_person()` đặt (`set_config(..., true)`, hết hiệu lực cuối transaction). Role API không có quyền ghi `audit.log` nên không thể tự đặt cờ rồi xóa |
+| `public.audit_log_entries()` (thay thế) | Thêm điều kiện theo `audit.table_permissions`; cột "người được nói tới" lấy thêm họ tên từ `people` cho các bảng tín hữu |
+
+### 3.4 RLS và nhật ký
+
+Bật RLS trên mọi bảng mới; `anon` không có quyền gì.
+
+| Bảng | SELECT | INSERT / UPDATE / DELETE |
+|---|---|---|
+| `people` | `can_view_person(id)` | INSERT, UPDATE: `members.manage`. DELETE: không ai (chỉ `erase_person`). Gắn/gỡ `profile_id`: thêm điều kiện `users.manage` (trigger kiểm cột) |
+| `households` | `members.view`, hoặc Leader khi có thành viên trong phạm vi | `members.manage`; không DELETE (tự lưu trữ) |
+| `milestone_types` | người đăng nhập | `members.manage`; không DELETE (lưu trữ) |
+| `milestones` | `can_view_person(person_id)` | `members.manage` |
+| `groups` | `groups.view`, hoặc `id in led_group_ids()` | `groups.manage`; không DELETE (lưu trữ) |
+| `group_members` | `groups.view`, hoặc nhóm trong `led_group_ids()` | `groups.manage` (qua `change_group_role`) |
+| `boards`, `board_roles`, `board_terms` | không SELECT trực tiếp cho người chỉ có `org_chart.view`; đọc qua `org_chart()`. `org_chart.manage` đọc trực tiếp | `org_chart.manage` |
+| `pastoral_notes` | `pastoral_notes.access` và `can_view_person(person_id)` | INSERT: như SELECT và `author_id = auth.uid()`. UPDATE: như SELECT và `author_id = auth.uid()` (trigger chặn đổi `person_id`, `author_id`). DELETE: không ai |
+| `audit.table_permissions` | không ai qua API | chỉ migration |
+
+Nhật ký (`audit.log_change()`): `people`, `households`, `milestones`, `milestone_types`, `groups`, `group_members`, `boards`, `board_roles`, `board_terms`. `pastoral_notes`: `audit.log_pastoral_note()`.
+
+`audit.table_permissions`: `people`, `households`, `milestones`, `group_members`, `board_terms` → `members.view`; `pastoral_notes` → `pastoral_notes.access`. Các bảng còn lại không chứa dữ liệu cá nhân, ai có `audit.view` đều thấy.
+
+Hệ quả: Quản trị hệ thống (có `audit.view`, `members.view`) thấy nhật ký hồ sơ nhưng không thấy dòng nhật ký ghi chú thăm viếng nào (spec US7: không thấy kể cả số lượng). Leader và Thư ký không có `audit.view` nên không mở trang nhật ký (như `001`).
+
+## 4. Luồng xử lý chính
+
+Mọi server action: `requirePermission()` → parse zod (schema dùng chung với form) → gọi Supabase bằng phiên người dùng → trả `{ ok }` hoặc `{ ok: false, error, fieldErrors }`, giữ dữ liệu trên form (mẫu form của `001`).
+
+1. **Thêm người**: trước khi lưu gọi `possible_duplicates`. Có kết quả: form hiện danh sách người có thể trùng (mở hồ sơ hoặc "Vẫn tạo mới"); lần gửi thứ hai kèm `confirmDuplicate`. Ô "đã đồng ý cung cấp thông tin" đánh dấu sẵn → `consent_on = hôm nay`.
+2. **Sửa người**: gửi kèm `version`; không dòng nào cập nhật → lỗi `stale`, form báo "Hồ sơ vừa được người khác sửa. Tải lại để xem bản mới" và giữ nội dung đã nhập.
+3. **Đổi sinh hoạt sang Đã chuyển đi/Đã qua đời**: form gợi ý thêm cột mốc tương ứng (cùng ngày) và nhắc nếu người đó còn ở nhóm hoặc giữ vai trò trong ban (spec: chỉ nhắc, không tự gỡ).
+4. **Nhóm**: thêm/đổi vai trò/rời nhóm qua `change_group_role`. Trang nhóm cảnh báo khi nhóm không có Trưởng.
+5. **Sơ đồ tổ chức**: trang đọc `org_chart()`; trang quản lý (`org_chart.manage`) sửa ban, vai trò, nhiệm kỳ, các cờ tự động.
+6. **Import**: chọn file → đọc trong trình duyệt (D12) → kiểm tra cột bắt buộc và từng dòng (zod), giới hạn 2.000 dòng và 5 MB → gọi server action tìm trùng cho các dòng hợp lệ (gửi họ tên, số điện thoại, email) → bảng xem trước: hợp lệ, lỗi kèm lý do, có thể trùng (bỏ qua / vẫn tạo) → xác nhận → server action kiểm tra lại, gọi `import_people` → tổng kết. Ô "những người trong file đã đồng ý cung cấp thông tin" đánh dấu sẵn → `consent_on` là ngày import. Mẫu file tải ở trang import (tạo trong trình duyệt từ danh sách cột, không có dữ liệu). Tên cột khớp file Excel thật khi bạn gửi (câu hỏi mở của spec); trước đó dùng cột theo hồ sơ.
+7. **Xuất**: `GET /admin/people/[id]/export` → `checkPermission('members.erase')` → JSON, tên file `person-<id>.json`, `Cache-Control: no-store`.
+8. **Xóa theo yêu cầu**: hộp xác nhận gõ lại họ tên → server action gọi `erase_person` → về danh sách, thông báo đã xóa.
+9. **Ghi chú thăm viếng**: chỉ tải khi người xem có `pastoral_notes.access` (không có quyền thì phần ghi chú không hiện, không có số lượng). Sửa chỉ hiện với ghi chú của chính mình.
+
+## 5. Giao diện và i18n
+
+- Menu: Tín hữu (`members.view`, `members.view_led` hoặc `members.lookup`), Gia đình, Nhóm (`groups.view`, `groups.manage` hoặc Leader), Sơ đồ tổ chức (`org_chart.view`). Thủ quỹ: trang Tín hữu chỉ có ô tra tên và kết quả họ tên, gia đình.
+- Danh sách: bảng trên desktop, thẻ trên điện thoại; ô tìm có debounce, cập nhật URL (`?q=&faith=…&page=`) để chia sẻ và quay lại được.
+- Hồ sơ: các phần Thông tin, Gia đình, Nhóm, Cột mốc (dòng thời gian), Ghi chú thăm viếng (nếu có quyền). Ngày không đầy đủ hiển thị theo độ chính xác ("2015", "03/2015").
+- Nhãn đức tin, sinh hoạt, giới tính, quan hệ, vai trò nhóm, loại nhóm nằm trong messages (`Members.faith.believer`...). Tên nhóm, ban, vai trò, loại cột mốc có hai ngôn ngữ trong database; thiếu một bản thì hiện bản còn lại.
+- Thao tác không hoàn tác (xóa theo yêu cầu) có hộp xác nhận gõ lại họ tên; các trạng thái trống có hướng dẫn và nút thêm đầu tiên.
+- Namespace mới trong `messages/en.json`, `vi.json`: `Members`, `Households`, `Groups`, `OrgChart`, `PastoralNotes`, `MemberImport`, `MilestoneTypes`; `AuditLog` thêm tên các bảng mới và hành động `erase`.
+
+## 6. Dữ liệu giả
+
+- `fake-data/seed/03-members.sql`: khoảng 40 người giả (tên Việt có dấu và tên tiếng Anh, email `@vision-fake.test`, số điện thoại giả `0900 000 0xx`), 10 gia đình, năm ban ngành và hai nhóm nhỏ có Trưởng/Phó, nhiệm kỳ trong hai ban, vài cột mốc, vài ghi chú thăm viếng giả. Hồ sơ của `leader@vision-fake.test` là Trưởng một nhóm nhỏ (để test phạm vi Leader); `deacon@`, `secretary@` gắn hồ sơ.
+- `fake-data/imports/people-sample.xlsx` (và một file có lỗi): dữ liệu giả để thử import; e2e dùng.
+- `fake-data/fixtures/members.ts`: id cố định cho test.
+
+## 7. Kiểm thử
+
+| Loại | Nội dung |
+|---|---|
+| pgTAP | Mỗi bảng: RLS bật, `anon` không làm được gì. Ma trận quyền theo từng vai trò giả: Pastoral/Deacon/Secretary/System admin thấy mọi người; Leader chỉ thấy người trong nhóm mình phụ trách và mất phạm vi khi `ended_on` được đặt; Thủ quỹ không SELECT được `people` nhưng `person_lookup` trả đúng ba cột; Media chỉ đọc được `org_chart()`. Ghi chú thăm viếng: Secretary/System admin/Thủ quỹ/Leader nhóm khác đọc 0 dòng; chỉ tác giả sửa; không ai xóa. Chỉ `members.manage` ghi hồ sơ; gắn `profile_id` cần thêm `users.manage`. `version` tăng; `search_text` bỏ dấu (kể cả "đ"). Gia đình tự lưu trữ. Nhóm lưu trữ không nhận thành viên. Vòng lặp ban bị chặn. `org_chart()` gộp người xuất hiện nhiều lần. Nhật ký: dòng `people` chỉ trả cho người có `members.view`; dòng `pastoral_notes` không có nội dung và chỉ trả cho `pastoral_notes.access`. `erase_person`: xóa hết, nhật ký chỉ còn một dòng `erase`, từ chối khi gõ sai tên hoặc hồ sơ gắn tài khoản, người không có `members.erase` bị từ chối. `import_people`: một dòng sai thì không dòng nào được thêm |
+| Vitest | Schema zod (người, gia đình, nhóm, cột mốc, import từng dòng); chuẩn hóa số điện thoại, bỏ dấu; định dạng ngày theo độ chính xác; đọc file Excel mẫu ra đúng dòng và lỗi; mục menu theo quyền; mọi trang mới có `instant = false` (test có sẵn) |
+| Playwright | Thư ký: thêm người (cảnh báo trùng, vẫn tạo mới), sửa, đổi sinh hoạt (ẩn khỏi danh sách mặc định); tìm "nguyen van" ra "Nguyễn Văn …"; lọc. Hai tab sửa cùng hồ sơ: tab lưu sau nhận thông báo, nội dung còn nguyên. Gia đình, nhóm (đổi Trưởng → sơ đồ đổi theo), sơ đồ tổ chức ở hai ngôn ngữ. Leader: chỉ thấy người nhóm mình, mở hồ sơ người khác → không có quyền. Thủ quỹ: tra tên, không thấy liên lạc. Ghi chú thăm viếng: Deacon thêm và sửa; Secretary không thấy phần này. Import file mẫu: xem trước, lỗi từng dòng, xác nhận, tổng kết. System admin: xuất JSON, xóa theo yêu cầu (gõ sai tên bị chặn). Màn hình 360px cho danh sách và hồ sơ; quét axe các trang mới |
+| Kiểm tra tay | Import file Excel thật của Hội Thánh **trên production** khi bạn sẵn sàng (xem trước, không lưu file); đối chiếu vài hồ sơ |
+
+## 8. Rủi ro và điểm cần kiểm chứng sớm
+
+| # | Điểm chưa chắc | Cách kiểm chứng | Phương án dự phòng |
+|---|---|---|---|
+| S1 | `unaccent` bỏ dấu đúng mọi chữ tiếng Việt (kể cả `đ/Đ`, chữ tổ hợp khi gõ trên điện thoại) và dùng được trong index | pgTAP với danh sách chữ có dấu; thử chữ dạng tổ hợp (NFD) | Tự viết hàm thay ký tự (`translate`) cho bảng chữ tiếng Việt; chuẩn hóa NFC trước khi lưu |
+| S2 | RLS dùng `can_view_person()` không gây đệ quy và đủ nhanh cho trang danh sách | pgTAP và `explain analyze` với 2.000 người giả trên máy | Tính trước danh sách người trong phạm vi một lần mỗi truy vấn (CTE trong `search_people`) |
+| S3 | Xóa theo yêu cầu với nhật ký chỉ-thêm (cờ `audit.erasing`) mà không mở lỗ hổng | pgTAP: role `authenticated` tự gọi `set_config('audit.erasing','on')` rồi xóa nhật ký → vẫn bị từ chối | Không xóa dòng nhật ký mà ghi đè `old_data`/`new_data` bằng `null` qua cùng cơ chế |
+| S4 | Đọc `.xlsx` trong trình duyệt: thư viện còn được bảo trì, không có lỗ hổng đã biết, kích thước chấp nhận được khi tải động; đọc đúng ngày tháng và số điện thoại (số 0 đầu) | Spike với file mẫu giả có ngày, số điện thoại dạng số và dạng chữ | Chỉ nhận CSV (Excel "Save as CSV UTF-8"), đọc bằng hàm tự viết |
+| S5 | Leader scope khi một tài khoản Leader chưa gắn hồ sơ | pgTAP: thấy 0 người | (Đúng theo spec, không cần dự phòng) |
+
+## 9. Đối chiếu với spec
+
+| User story | Đáp ứng bởi |
+|---|---|
+| US1 Danh sách và tìm kiếm | D1, D2, D3, D5, D6; 3.3 `search_people`, `person_lookup`; mục 5; S1, S2 |
+| US2 Hồ sơ một người | 3.1 `people`; D7, D14; 4.1–4.3; `possible_duplicates` |
+| US3 Gia đình | 3.1 `households`; trigger lưu trữ |
+| US4 Cột mốc | 3.1 `milestone_types`, `milestones`; lọc trong `search_people` |
+| US5 Ban ngành và nhóm nhỏ | 3.1 `groups`, `group_members`; D8; `change_group_role`; `can_view_person` |
+| US6 Sơ đồ tổ chức | D9; 3.1 `boards`, `board_roles`, `board_terms`; `org_chart()` |
+| US7 Ghi chú thăm viếng | 3.1 `pastoral_notes`; D10; RLS mục 3.4 |
+| US8 Đồng ý, xuất, xóa | `consent_on`; D11, D13; `erase_person`; S3 |
+| US9 Import Excel | D12; `import_people`; 4.6; S4; `fake-data/imports/` |
+| Trường hợp biên: nhật ký, quyền qua API, song ngữ, ngày không đầy đủ | 3.4; 7 (pgTAP); 5 |
+
+## 10. Cần chuẩn bị (hỏi khi tới task)
+
+- **Tên cột file Excel thật** (chỉ tên cột): trước task import.
+- **Import dữ liệu thật**: sau khi feature lên production; bạn tự chạy import trên production và rà soát. Không cần dịch vụ mới.
