@@ -890,7 +890,12 @@ export type Database = {
                 Returns: boolean;
             };
             immutable_unaccent: { Args: { value: string }; Returns: string };
+            import_people: { Args: { rows: Json }; Returns: number };
             led_group_ids: {
+                Args: Record<PropertyKey, never>;
+                Returns: string[];
+            };
+            led_person_ids: {
                 Args: Record<PropertyKey, never>;
                 Returns: string[];
             };
@@ -940,6 +945,72 @@ export type Database = {
                     started_on: string;
                 }[];
             };
+            person_lookup: {
+                Args: { max_results?: number; query: string };
+                Returns: {
+                    full_name: string;
+                    household_name: string;
+                    id: string;
+                }[];
+            };
+            possible_duplicates: {
+                Args: {
+                    email?: string;
+                    exclude_id?: string;
+                    full_name: string;
+                    phone?: string;
+                };
+                Returns: {
+                    full_name: string;
+                    household_name: string;
+                    id: string;
+                    matches: string[];
+                }[];
+            };
+            possible_duplicates_many: {
+                Args: { candidates: Json; exclude_id?: string };
+                Returns: {
+                    candidate: number;
+                    full_name: string;
+                    household_name: string;
+                    id: string;
+                    matches: string[];
+                }[];
+            };
+            search_people: {
+                Args: {
+                    activity?: string;
+                    baptized_from?: string;
+                    baptized_to?: string;
+                    faith?: string;
+                    gender?: string;
+                    group_id?: string;
+                    include_inactive?: boolean;
+                    joined_from?: string;
+                    joined_to?: string;
+                    page?: number;
+                    page_size?: number;
+                    query?: string;
+                    unconfirmed?: boolean;
+                };
+                Returns: {
+                    activity: string;
+                    birth_date: string;
+                    consent_on: string;
+                    email: string;
+                    faith: string;
+                    full_name: string;
+                    gender: string;
+                    groups: Json;
+                    household_id: string;
+                    household_name: string;
+                    id: string;
+                    other_name: string;
+                    phone: string;
+                    total_count: number;
+                }[];
+            };
+            search_terms: { Args: { query: string }; Returns: string[] };
             title_holder_counts: {
                 Args: Record<PropertyKey, never>;
                 Returns: {
