@@ -43,6 +43,10 @@ export async function sendContact(input: ContactInput): Promise<ContactResult> {
     const { config } = settings;
 
     const forwardedFor = (await headers()).get("x-forwarded-for");
+    // TEMPORARY (002 plan S4, removed before merge): whether an address arrived, never the address.
+    console.info(
+        `contact: s4 ip=${clientIp(forwardedFor) ? "present" : "missing"}`,
+    );
     const admin = createAdminClient();
     const { data: attempt, error: attemptError } = await admin.rpc(
         "contact_attempt",
