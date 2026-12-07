@@ -1,6 +1,6 @@
 # Kế hoạch tổng thể: Website & Hệ thống quản lý Vision English Church
 
-> Trạng thái: Bản nháp v0.7 (2026-12-07): chốt câu hỏi mẫu thu đồng ý (không cần mẫu văn bản). v0.6: đổi thứ tự sau 002 (admin trước: tín hữu và tổ chức, tài chính, nội dung và tài liệu); thêm sơ đồ tổ chức và thư viện tài liệu; chốt câu hỏi nhật ký và dữ liệu nhạy cảm
+> Trạng thái: Bản nháp v0.7 (2026-12-07): chốt câu hỏi mẫu thu đồng ý (không cần mẫu văn bản); `002` xong. v0.6: đổi thứ tự sau 002 (admin trước: tín hữu và tổ chức, tài chính, nội dung và tài liệu); thêm sơ đồ tổ chức và thư viện tài liệu; chốt câu hỏi nhật ký và dữ liệu nhạy cảm
 > Quy trình: Spec-driven development (spec → plan → tasks → implement), thực hiện bởi 1 dev + AI agent (Claude Code)
 
 ## 1. Bối cảnh & mục tiêu
@@ -85,7 +85,7 @@ Mỗi giai đoạn gồm một hoặc nhiều feature, mỗi feature đi qua đ�
 | Phase | Feature (thư mục spec) | Nội dung chính | Ước tính |
 |---|---|---|---|
 | 0 | `001-foundation` | Repo, Next.js, Supabase, auth, vai trò và RLS cơ bản, layout admin, CI, audit log. **Xong 2026-12-06** (32/32 task): staging và production đang chạy | 1–2 tuần |
-| 1 | `002-public-site` | Trang chủ, giới thiệu (tầm nhìn), giờ nhóm, liên hệ, trang dâng hiến (VietQR tĩnh), SEO, song ngữ Anh/Việt, logo và design token. **Đang làm**: xong T001–T007, làm nốt T008–T013 | 1–2 tuần |
+| 1 | `002-public-site` | Trang chủ, giới thiệu (tầm nhìn), giờ nhóm, liên hệ, trang dâng hiến (VietQR tĩnh), SEO, song ngữ Anh/Việt, logo và design token. **Xong 2026-12-07** (T001–T013). Đang chạy trên `vec-site.vercel.app`, chặn Google cho tới khi đủ nội dung thật và thông tin quỹ (README mục 10) | 1–2 tuần |
 | | **Mốc A: ra mắt trang công khai** (trên `*.vercel.app`, chuyển sang tên miền riêng khi có). Nội dung trang vẫn sửa qua PR cho đến `003-cms` | | |
 | 2 | `004-members` (A: tín hữu và tổ chức) | **Spec đã duyệt 2026-12-07.** Danh sách và hồ sơ tín hữu, gia đình, cột mốc thuộc linh, ghi chú thăm viếng; ban ngành và nhóm nhỏ; **sơ đồ tổ chức**: các ban điều hành (Ban lãnh đạo, Ban chấp sự...) và vai trò, nhiệm kỳ của từng người (chỉ quản lý và hiển thị, **không cấp quyền**); tìm kiếm; **import Excel** có xem trước, báo lỗi từng dòng, phát hiện trùng, để bạn rà soát trước khi ghi | 3 tuần |
 | 3 | `006-finance` (B: tài chính) | Danh sách quỹ cấu hình được, biên bản kiểm đếm 2 người xác nhận, ghi nhận dâng hiến (nhập tay, import sao kê CSV), thu chi, duyệt chi (theo quy trình sẽ chốt), khóa sổ, báo cáo thu/chi tháng/năm theo từng quỹ, xuất Excel/PDF | 3 tuần |

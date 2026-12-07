@@ -102,9 +102,10 @@
   - **Cần**: Vercel, Resend, Supabase staging và production.
   - Xong 2026-12-07. Bạn đặt 4 biến trên Vercel (Production và Preview, Sensitive). Migration T007 đẩy lên staging; production đã có từ deploy của PR #19. Preview: email liên hệ tới hộp thư, trả lời đúng email khách (S5); đọc được IP (S4, kết quả trong plan). Production: `robots.txt` chặn, mọi trang và ảnh chia sẻ mở được. Facebook và Zalo hiện đúng ảnh, tiêu đề. Lighthouse điện thoại: 100/100/100, SEO 66 chỉ vì đang chặn lập chỉ mục (plan mục 8). **Hoãn**: lưu ảnh QR trên iPhone và Android, làm khi có thông tin ngân hàng thật (cùng lúc thêm quỹ, trước ra mắt).
 
-- [ ] **T013: Tài liệu**
+- [x] **T013: Tài liệu**
   - README: biến môi trường mới, cách thay nội dung và thêm quỹ (sửa `src/content/`, messages, chạy `check:launch`), checklist ra mắt. `CLAUDE.md` mục Commands: `check:launch`, script so QR. Roadmap: trạng thái 002.
   - **Hoàn thành khi**: README đủ để Ban Media hoặc developer khác đổi một giờ nhóm và thêm một quỹ qua PR; tài liệu khớp code.
+  - Xong 2026-12-07. README: mục 9 (sửa nội dung qua PR, kể cả sửa ngay trên GitHub; đổi giờ nhóm; thêm quỹ và quét thử QR bằng app ngân hàng; `check:launch`), mục 10 (checklist ra mắt, `robots.txt` tự mở), biến liên hệ trên Vercel và chế độ thử của Resend. `CLAUDE.md` đã có `check:launch` và `check:vietqr-reference` từ T001–T002. Roadmap: `002` xong. Kiểm tra lại với code: các trường `serviceTimes`, `fundSchema`, test tên buổi nhóm và tên quỹ ở hai ngôn ngữ, điều kiện mở `robots.txt`.
 
 ---
 
