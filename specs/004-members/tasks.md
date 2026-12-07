@@ -63,10 +63,11 @@
   - **Hoàn thành khi**: pgTAP `17-erase-person.test.sql`: xóa hồ sơ, cột mốc, thành viên nhóm, nhiệm kỳ, ghi chú; nhật ký về người đó chỉ còn một dòng `erase` không có dữ liệu cá nhân; gõ sai tên hoặc hồ sơ gắn tài khoản → từ chối, không xóa gì; người không có `members.erase` bị từ chối; role `authenticated` tự đặt `audit.erasing` rồi xóa nhật ký → vẫn bị từ chối (S3, ghi kết quả vào plan).
   - Xong 2026-12-07. Migration `20261207140000_erase_person.sql`: hành động `erase` trong `audit.log`; `audit.prevent_change()` cho DELETE chỉ khi có cờ và không chạy dưới role API; `erase_person()` so họ tên đã bỏ khoảng trắng thừa và chuẩn hóa Unicode (phân biệt dấu), từ chối hồ sơ gắn tài khoản (gỡ ở T015) hoặc không tồn tại. Gia đình của người bị xóa giữ nguyên (tự lưu trữ nếu hết người). Trang Nhật ký: hành động "Xóa theo yêu cầu", dòng hiện "(hồ sơ đã xóa theo yêu cầu…)". pgTAP `17` 24 test (tổng 461); S3 ghi trong plan.
 
-- [ ] **T007: Hàm tìm kiếm, tra tên, tìm trùng, import (database, S2)**
+- [x] **T007: Hàm tìm kiếm, tra tên, tìm trùng, import (database, S2)**
   - Migration `members_functions`: `search_people()` (invoker; bộ lọc plan 3.3; mặc định ẩn người không còn sinh hoạt), `person_lookup()`, `possible_duplicates()`, `import_people(rows jsonb)`.
   - S2: đo `search_people` với 2.000 người giả (script tạo dữ liệu tạm trong test, không vào seed) bằng `explain analyze`; ghi kết quả vào plan.
   - **Hoàn thành khi**: pgTAP `18-members-functions.test.sql`: "nguyen van" tìm được "Nguyễn Văn …", tìm theo một phần số điện thoại và email; mọi bộ lọc; Leader chỉ nhận người trong phạm vi; Thủ quỹ: `search_people` 0 dòng, `person_lookup` đúng ba cột; `possible_duplicates` khớp họ tên không dấu, số điện thoại (`+84`/`0`), email; `import_people` có một dòng sai → không thêm dòng nào; S2 ghi trong plan.
+  - Xong 2026-12-07. Migration `20261207150000_members_functions.sql`: `search_terms()`, `search_people()`, `person_lookup()` (người có `members.lookup` hoặc `members.view` tra mọi người, Leader trong phạm vi), `possible_duplicates()` và bản theo lô `possible_duplicates_many()` cho xem trước import, `import_people()` (lỗi ghi số dòng). S2 không đạt với `can_view_person()` từng dòng (277/768 ms) → chọn phương án dự phòng `led_person_ids()` trong bốn policy SELECT (12–14/5 ms). Tìm theo chuỗi con: "an" khớp cả "Văn". pgTAP `18` 49 test (tổng 510).
 
 ## B. Màn hình
 
