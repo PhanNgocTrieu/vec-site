@@ -43,19 +43,6 @@ export async function sendContact(input: ContactInput): Promise<ContactResult> {
     const { config } = settings;
 
     const forwardedFor = (await headers()).get("x-forwarded-for");
-    // TEMPORARY (002 plan S4, removed before merge): which header carries the visitor's
-    // address. Only keyed-hash prefixes (as stored in the table), never an address.
-    {
-        const h = await headers();
-        const tag = (v: string | null) =>
-            v
-                ? sourceHash(v.split(",")[0], config.rateSecret).slice(0, 6)
-                : "-";
-        const n = h.get("x-forwarded-for")?.split(",").length ?? 0;
-        console.info(
-            `contact: s4 xff=${tag(h.get("x-forwarded-for"))} n=${n} real=${tag(h.get("x-real-ip"))} vff=${tag(h.get("x-vercel-forwarded-for"))}`,
-        );
-    }
     const admin = createAdminClient();
     const { data: attempt, error: attemptError } = await admin.rpc(
         "contact_attempt",

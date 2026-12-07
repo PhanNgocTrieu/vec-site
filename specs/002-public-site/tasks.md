@@ -94,12 +94,13 @@
 
 ## E. Preview, production và tài liệu
 
-- [ ] **T012: Đưa lên preview và production**
+- [x] **T012: Đưa lên preview và production**
   - Đặt `RESEND_API_KEY`, `CONTACT_INBOX`, `CONTACT_FROM`, `CONTACT_RATE_SECRET` trên Vercel (Production và Preview). `supabase db push` migration T007 lên staging; production qua workflow deploy.
   - Trên preview: gửi liên hệ tới hộp thư của bạn (S5), kiểm tra đọc IP (S4, ghi kết quả vào plan). Trên production: `robots.txt` đang chặn (còn chữ giữ chỗ), các trang mở được.
   - Kiểm tra tay: lưu ảnh QR trên iPhone và Android (quỹ giả trên máy hoặc quỹ thật nếu đã có), chia sẻ link lên Facebook và Zalo, Lighthouse điện thoại trên production (Accessibility ≥ 95, SEO ≥ 95, Performance ≥ 90).
   - **Hoàn thành khi**: email liên hệ từ preview tới hộp thư của bạn; số Lighthouse ghi vào plan; các kiểm tra tay đạt.
   - **Cần**: Vercel, Resend, Supabase staging và production.
+  - Xong 2026-12-07. Bạn đặt 4 biến trên Vercel (Production và Preview, Sensitive). Migration T007 đẩy lên staging; production đã có từ deploy của PR #19. Preview: email liên hệ tới hộp thư, trả lời đúng email khách (S5); đọc được IP (S4, kết quả trong plan). Production: `robots.txt` chặn, mọi trang và ảnh chia sẻ mở được. Facebook và Zalo hiện đúng ảnh, tiêu đề. Lighthouse điện thoại: 100/100/100, SEO 66 chỉ vì đang chặn lập chỉ mục (plan mục 8). **Hoãn**: lưu ảnh QR trên iPhone và Android, làm khi có thông tin ngân hàng thật (cùng lúc thêm quỹ, trước ra mắt).
 
 - [ ] **T013: Tài liệu**
   - README: biến môi trường mới, cách thay nội dung và thêm quỹ (sửa `src/content/`, messages, chạy `check:launch`), checklist ra mắt. `CLAUDE.md` mục Commands: `check:launch`, script so QR. Roadmap: trạng thái 002.
