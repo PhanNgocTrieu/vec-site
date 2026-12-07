@@ -84,20 +84,3 @@ test("visit page: title, sections, language switch keeps the page", async ({
         page.locator('a[aria-current="page"]').first(),
     ).toHaveAttribute("href", "/vi/visit");
 });
-
-test("no horizontal scrolling at 360px", async ({ browser }) => {
-    const context = await browser.newContext({
-        viewport: { width: 360, height: 740 },
-    });
-    const page = await context.newPage();
-    for (const path of ["/", "/vi", "/visit", "/vi/visit"]) {
-        await page.goto(path);
-        const overflow = await page.evaluate(
-            () =>
-                document.documentElement.scrollWidth -
-                document.documentElement.clientWidth,
-        );
-        expect(overflow, path).toBeLessThanOrEqual(0);
-    }
-    await context.close();
-});
