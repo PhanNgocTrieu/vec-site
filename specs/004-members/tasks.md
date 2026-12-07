@@ -23,12 +23,13 @@
 
 ## A. Spike và database
 
-- [ ] **T001: Spike đọc Excel trong trình duyệt (S4)**
+- [x] **T001: Spike đọc Excel trong trình duyệt (S4)**
   - So sánh các thư viện đọc `.xlsx` (còn bảo trì, không có lỗ hổng đã biết qua `pnpm audit`, kích thước khi tải động), chọn một; bản ổn định mới nhất.
   - `fake-data/imports/people-sample.xlsx` và `people-with-errors.xlsx` (dữ liệu giả): ngày sinh dạng ngày và dạng chữ, số điện thoại dạng số (mất số 0 đầu) và dạng chữ, ô trống, dòng thừa.
   - `src/lib/members/read-sheet.ts`: đọc sheet đầu tiên ra mảng dòng theo tên cột (chưa kiểm tra nghiệp vụ).
   - Ghi kết quả vào plan mục 8, S4 (kể cả khi chọn phương án dự phòng CSV).
   - **Hoàn thành khi**: unit test đọc hai file mẫu ra đúng số dòng, ngày đúng, số điện thoại giữ số 0 đầu; kết quả S4 ghi trong plan.
+  - Xong 2026-12-07. Chọn `read-excel-file` (kết quả S4 trong plan). `src/lib/members/read-sheet.ts`: `readPeopleSheet` (dòng theo tên cột, số dòng Excel, bỏ dòng trống, NFC), `phoneFromCell`, `dateFromCell`. `fake-data/imports/make-samples.mts` tạo hai file mẫu giả bằng `write-excel-file` (devDependency; T017 có thể cần làm dependency để tạo file mẫu trong trình duyệt). 14 unit test mới (261 tổng).
 
 - [ ] **T002: Hồ sơ người, gia đình, cột mốc (database, S1)**
   - Migration `members_core`: extension `unaccent`, `pg_trgm`; `immutable_unaccent`, `normalize_phone`; bảng `people`, `households`, `milestone_types` (7 loại khởi tạo), `milestones` (plan 3.1); trigger `search_text`, `version`, lưu trữ gia đình khi hết người, trigger chặn đổi `profile_id` nếu thiếu `users.manage`.
