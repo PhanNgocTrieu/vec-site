@@ -54,6 +54,12 @@ describe("parseAuditFilters", () => {
         expect(parseAuditFilters({ before: "1.5" }, known)).toEqual({});
     });
 
+    it("accepts the erase action (004)", () => {
+        expect(parseAuditFilters({ action: "erase" }, known)).toEqual({
+            action: "erase",
+        });
+    });
+
     it("takes the first of repeated values", () => {
         expect(
             parseAuditFilters({ action: ["delete", "insert"] }, known),
