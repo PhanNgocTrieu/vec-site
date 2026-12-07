@@ -63,11 +63,13 @@ set local request.jwt.claims = '{"sub": "aaaaaaaa-0000-4000-8000-000000000009", 
 select is((select count(*)::int from public.people), 15, 'sysadmin: sees every person');
 reset role;
 
--- No access: leader without scope (until T003), treasurer (lookup only), media, disabled --
+-- Leader: only the people of their group (details in 13-groups.test.sql) -----------------
 set local role authenticated;
 set local request.jwt.claims = '{"sub": "aaaaaaaa-0000-4000-8000-000000000003", "role": "authenticated"}';
-select is((select count(*)::int from public.people), 0, 'leader: no group scope yet, sees nobody');
+select is((select count(*)::int from public.people), 4, 'leader: sees the 4 people of the group they lead');
 reset role;
+
+-- No access: treasurer (lookup only), media, disabled ----------------------------------------
 
 set local role authenticated;
 set local request.jwt.claims = '{"sub": "aaaaaaaa-0000-4000-8000-000000000005", "role": "authenticated"}';

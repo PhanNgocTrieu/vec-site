@@ -34,6 +34,89 @@ export type Database = {
                 };
                 Relationships: [];
             };
+            group_members: {
+                Row: {
+                    created_at: string;
+                    ended_on: string | null;
+                    group_id: string;
+                    id: string;
+                    person_id: string;
+                    role: string;
+                    started_on: string;
+                    updated_at: string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    created_at?: string;
+                    ended_on?: string | null;
+                    group_id: string;
+                    id?: string;
+                    person_id: string;
+                    role: string;
+                    started_on?: string;
+                    updated_at?: string;
+                };
+                Update: {
+                    created_at?: string;
+                    ended_on?: string | null;
+                    group_id?: string;
+                    id?: string;
+                    person_id?: string;
+                    role?: string;
+                    started_on?: string;
+                    updated_at?: string;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "group_members_group_id_fkey";
+                        columns: ["group_id"];
+                        isOneToOne: false;
+                        referencedRelation: "groups";
+                        referencedColumns: ["id"];
+                    },
+                    {
+                        foreignKeyName: "group_members_person_id_fkey";
+                        columns: ["person_id"];
+                        isOneToOne: false;
+                        referencedRelation: "people";
+                        referencedColumns: ["id"];
+                    },
+                ];
+            };
+            groups: {
+                Row: {
+                    archived_at: string | null;
+                    created_at: string;
+                    description: string | null;
+                    id: string;
+                    kind: string;
+                    name_en: string | null;
+                    name_vi: string | null;
+                    updated_at: string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    archived_at?: string | null;
+                    created_at?: string;
+                    description?: string | null;
+                    id?: string;
+                    kind: string;
+                    name_en?: string | null;
+                    name_vi?: string | null;
+                    updated_at?: string;
+                };
+                Update: {
+                    archived_at?: string | null;
+                    created_at?: string;
+                    description?: string | null;
+                    id?: string;
+                    kind?: string;
+                    name_en?: string | null;
+                    name_vi?: string | null;
+                    updated_at?: string;
+                };
+                Relationships: [];
+            };
             households: {
                 Row: {
                     address: string | null;
@@ -598,6 +681,15 @@ export type Database = {
                 }[];
             };
             can_view_person: { Args: { person: string }; Returns: boolean };
+            change_group_role: {
+                Args: {
+                    p_group_id: string;
+                    p_on?: string;
+                    p_person_id: string;
+                    p_role: string;
+                };
+                Returns: undefined;
+            };
             contact_attempt: {
                 Args: { p_source_hash: string; p_submission_id: string };
                 Returns: string;
@@ -612,6 +704,10 @@ export type Database = {
                 Returns: boolean;
             };
             immutable_unaccent: { Args: { value: string }; Returns: string };
+            led_group_ids: {
+                Args: Record<PropertyKey, never>;
+                Returns: string[];
+            };
             move_title: {
                 Args: { direction: number; target_title_id: string };
                 Returns: undefined;
@@ -620,6 +716,7 @@ export type Database = {
                 Args: Record<PropertyKey, never>;
                 Returns: string[];
             };
+            my_person_id: { Args: Record<PropertyKey, never>; Returns: string };
             normalize_phone: { Args: { value: string }; Returns: string };
             title_holder_counts: {
                 Args: Record<PropertyKey, never>;
