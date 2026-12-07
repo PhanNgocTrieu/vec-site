@@ -9,6 +9,142 @@ export type Json =
 export type Database = {
     public: {
         Tables: {
+            board_roles: {
+                Row: {
+                    archived_at: string | null;
+                    board_id: string;
+                    created_at: string;
+                    id: string;
+                    name_en: string | null;
+                    name_vi: string | null;
+                    sort_order: number;
+                    updated_at: string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    archived_at?: string | null;
+                    board_id: string;
+                    created_at?: string;
+                    id?: string;
+                    name_en?: string | null;
+                    name_vi?: string | null;
+                    sort_order?: number;
+                    updated_at?: string;
+                };
+                Update: {
+                    archived_at?: string | null;
+                    board_id?: string;
+                    created_at?: string;
+                    id?: string;
+                    name_en?: string | null;
+                    name_vi?: string | null;
+                    sort_order?: number;
+                    updated_at?: string;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "board_roles_board_id_fkey";
+                        columns: ["board_id"];
+                        isOneToOne: false;
+                        referencedRelation: "boards";
+                        referencedColumns: ["id"];
+                    },
+                ];
+            };
+            board_terms: {
+                Row: {
+                    board_role_id: string;
+                    created_at: string;
+                    ended_on: string | null;
+                    id: string;
+                    person_id: string;
+                    started_on: string;
+                    updated_at: string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    board_role_id: string;
+                    created_at?: string;
+                    ended_on?: string | null;
+                    id?: string;
+                    person_id: string;
+                    started_on?: string;
+                    updated_at?: string;
+                };
+                Update: {
+                    board_role_id?: string;
+                    created_at?: string;
+                    ended_on?: string | null;
+                    id?: string;
+                    person_id?: string;
+                    started_on?: string;
+                    updated_at?: string;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "board_terms_board_role_id_fkey";
+                        columns: ["board_role_id"];
+                        isOneToOne: false;
+                        referencedRelation: "board_roles";
+                        referencedColumns: ["id"];
+                    },
+                    {
+                        foreignKeyName: "board_terms_person_id_fkey";
+                        columns: ["person_id"];
+                        isOneToOne: false;
+                        referencedRelation: "people";
+                        referencedColumns: ["id"];
+                    },
+                ];
+            };
+            boards: {
+                Row: {
+                    archived_at: string | null;
+                    created_at: string;
+                    id: string;
+                    include_board_id: string | null;
+                    include_group_deputies: boolean;
+                    include_group_leads: boolean;
+                    name_en: string | null;
+                    name_vi: string | null;
+                    sort_order: number;
+                    updated_at: string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    archived_at?: string | null;
+                    created_at?: string;
+                    id?: string;
+                    include_board_id?: string | null;
+                    include_group_deputies?: boolean;
+                    include_group_leads?: boolean;
+                    name_en?: string | null;
+                    name_vi?: string | null;
+                    sort_order?: number;
+                    updated_at?: string;
+                };
+                Update: {
+                    archived_at?: string | null;
+                    created_at?: string;
+                    id?: string;
+                    include_board_id?: string | null;
+                    include_group_deputies?: boolean;
+                    include_group_leads?: boolean;
+                    name_en?: string | null;
+                    name_vi?: string | null;
+                    sort_order?: number;
+                    updated_at?: string;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "boards_include_board_id_fkey";
+                        columns: ["include_board_id"];
+                        isOneToOne: false;
+                        referencedRelation: "boards";
+                        referencedColumns: ["id"];
+                    },
+                ];
+            };
             contact_rate_limit: {
                 Row: {
                     created_at: string;
@@ -718,6 +854,42 @@ export type Database = {
             };
             my_person_id: { Args: Record<PropertyKey, never>; Returns: string };
             normalize_phone: { Args: { value: string }; Returns: string };
+            org_chart: {
+                Args: Record<PropertyKey, never>;
+                Returns: {
+                    board_id: string;
+                    board_name_en: string;
+                    board_name_vi: string;
+                    board_sort_order: number;
+                    full_name: string;
+                    roles: Json;
+                }[];
+            };
+            org_chart_entries: {
+                Args: { current_only: boolean };
+                Returns: {
+                    board_id: string;
+                    ended_on: string;
+                    full_name: string;
+                    kind: string;
+                    name_en: string;
+                    name_vi: string;
+                    person_id: string;
+                    sort_key: number;
+                    started_on: string;
+                }[];
+            };
+            org_chart_history: {
+                Args: { p_board_id: string };
+                Returns: {
+                    ended_on: string;
+                    full_name: string;
+                    kind: string;
+                    name_en: string;
+                    name_vi: string;
+                    started_on: string;
+                }[];
+            };
             title_holder_counts: {
                 Args: Record<PropertyKey, never>;
                 Returns: {
