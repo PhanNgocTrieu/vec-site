@@ -26,6 +26,7 @@ const ACTION_STYLES: Record<string, string> = {
     insert: "bg-success/10 text-success",
     update: "bg-brand-gold/15 text-brand-gold-text",
     delete: "bg-destructive/10 text-destructive",
+    erase: "bg-destructive/10 text-destructive",
 };
 
 /** The audit log, newest first, with filters and paging (audit.view). */
@@ -99,6 +100,8 @@ export default async function AuditLogPage({
     const subject = (entry: (typeof page)[number]) => {
         const data = ((entry.new_data ?? entry.old_data) as Data) ?? {};
         const person = (entry.user_name as string | null) ?? null;
+        // Erased on request: nothing about the person is left to show.
+        if (entry.action === "erase") return t("erasedPerson");
         switch (entry.table_name) {
             case "public.profiles":
                 return person ?? String(data.full_name ?? entry.record_id);

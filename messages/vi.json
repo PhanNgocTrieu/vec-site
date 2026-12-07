@@ -435,7 +435,8 @@
         "actions": {
             "insert": "Thêm",
             "update": "Sửa",
-            "delete": "Xóa"
+            "delete": "Xóa",
+            "erase": "Xóa theo yêu cầu"
         },
         "tables": {
             "public_profiles": "Người dùng",
@@ -455,6 +456,7 @@
         },
         "system": "Hệ thống",
         "deletedTitle": "(chức danh đã xóa)",
+        "erasedPerson": "(hồ sơ đã xóa theo yêu cầu; không giữ thông tin)",
         "details": "{count, plural, other {Xem # trường}}",
         "field": "Trường",
         "before": "Trước",

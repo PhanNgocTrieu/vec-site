@@ -435,7 +435,8 @@
         "actions": {
             "insert": "Added",
             "update": "Changed",
-            "delete": "Removed"
+            "delete": "Removed",
+            "erase": "Erased on request"
         },
         "tables": {
             "public_profiles": "User",
@@ -455,6 +456,7 @@
         },
         "system": "System",
         "deletedTitle": "(deleted title)",
+        "erasedPerson": "(record erased on request; no details are kept)",
         "details": "{count, plural, one {Show # field} other {Show # fields}}",
         "field": "Field",
         "before": "Before",

@@ -880,6 +880,10 @@ export type Database = {
                 Args: { p_submission_id: string };
                 Returns: undefined;
             };
+            erase_person: {
+                Args: { p_person_id: string; p_typed_name: string };
+                Returns: undefined;
+            };
             has_permission: { Args: { permission: string }; Returns: boolean };
             holds_user_management: {
                 Args: { target_user_id: string };

@@ -1,6 +1,7 @@
 import { TIME_ZONE } from "@/i18n/config";
 
-export const AUDIT_ACTIONS = ["insert", "update", "delete"] as const;
+// "erase": a person record erased on request (004 T006); the row carries no data.
+export const AUDIT_ACTIONS = ["insert", "update", "delete", "erase"] as const;
 export type AuditAction = (typeof AUDIT_ACTIONS)[number];
 
 export type AuditFilters = {
