@@ -145,7 +145,46 @@
         "scam": "Hội Thánh không bao giờ nhắn tin xin bạn chuyển khoản vào một tài khoản khác. Chỉ tin thông tin trên trang này."
     },
     "Contact": {
-        "title": "Liên hệ"
+        "title": "Liên hệ",
+        "description": "Email, số điện thoại và địa chỉ của Hội Thánh Vision English Church, và form gửi câu hỏi hoặc lời xin cầu nguyện.",
+        "intro": "Chúng tôi rất vui được nghe từ bạn. Hãy gửi tin nhắn, hoặc liên hệ trực tiếp.",
+        "infoTitle": "Liên hệ trực tiếp",
+        "emailLabel": "Email",
+        "phoneLabel": "Điện thoại",
+        "addressLabel": "Địa chỉ",
+        "socialLabel": "Mạng xã hội",
+        "formTitle": "Gửi tin nhắn",
+        "name": "Họ tên",
+        "email": "Email của bạn",
+        "emailHint": "Chúng tôi trả lời qua địa chỉ này.",
+        "topic": "Chủ đề",
+        "topicChoose": "Chọn chủ đề",
+        "topics": {
+            "first_visit": "Lần đầu đến thăm",
+            "prayer": "Xin cầu nguyện",
+            "other": "Câu hỏi khác"
+        },
+        "message": "Nội dung",
+        "consent": "Tôi đồng ý để Hội Thánh dùng thông tin tôi gửi để trả lời tôi, như trong <link>chính sách quyền riêng tư</link>.",
+        "website": "Để trống ô này",
+        "submit": "Gửi tin nhắn",
+        "sending": "Đang gửi…",
+        "sentTitle": "Cảm ơn bạn, tin nhắn đã được gửi.",
+        "sentBody": "Chúng tôi sẽ trả lời qua email của bạn sớm nhất có thể.",
+        "sendAnother": "Gửi tin nhắn khác",
+        "errors": {
+            "nameRequired": "Vui lòng nhập họ tên.",
+            "nameTooLong": "Họ tên quá dài.",
+            "emailRequired": "Vui lòng nhập email.",
+            "emailInvalid": "Vui lòng nhập đúng địa chỉ email.",
+            "topicRequired": "Vui lòng chọn chủ đề.",
+            "messageRequired": "Vui lòng nhập nội dung.",
+            "messageTooLong": "Nội dung quá dài (tối đa 5.000 ký tự).",
+            "consentRequired": "Vui lòng đồng ý với chính sách quyền riêng tư.",
+            "invalid": "Vui lòng kiểm tra lại form rồi gửi lại.",
+            "limited": "Bạn gửi quá nhiều lần, hãy thử lại sau.",
+            "failed": "Chưa gửi được tin nhắn. Bạn hãy thử lại, hoặc liên hệ trực tiếp qua email hay điện thoại."
+        }
     },
     "Privacy": {
         "title": "Chính sách quyền riêng tư",

@@ -1,6 +1,6 @@
 # 004: Tín hữu và tổ chức
 
-> Trạng thái: **Đã duyệt** v1.0 (2026-12-07)
+> Trạng thái: **Đã duyệt** v1.0 (2026-12-07); **v1.1 chờ duyệt** (2026-12-07): trả lời câu hỏi mở 1–3. Phần đổi: khái niệm Đồng ý, Ban ngành, Ban điều hành; US5, US6, US8, US9
 > Phase 2 trong [000-roadmap.md](../000-roadmap.md) (feature A của phần quản trị, roadmap v0.6)
 
 ## Mục tiêu
@@ -17,16 +17,16 @@ Dữ liệu này là **dữ liệu cá nhân nhạy cảm** (liên quan tôn gi�
 | Trạng thái | Membership status | Mức gắn bó của một người với Hội Thánh. Danh sách cấu hình được (tên Anh/Việt). Khởi tạo: Thân hữu (Visitor), Tín hữu (Believer), Tín hữu chính thức (Member), Đã chuyển đi (Moved away), Đã qua đời (Deceased). Hai trạng thái cuối là **không còn sinh hoạt** |
 | Gia đình | Household | Một nhóm người sống chung hoặc là một gia đình, có địa chỉ chung. Mỗi người thuộc **tối đa một** gia đình, với quan hệ trong gia đình: Chủ hộ, Vợ/Chồng, Con, Cha/Mẹ, Khác |
 | Cột mốc thuộc linh | Milestone | Sự kiện có ngày trong đời sống đức tin của một người: Tin Chúa, Báp-têm, Gia nhập Hội Thánh, Kết hôn, Chuyển đến, Chuyển đi, Qua đời |
-| Ban ngành | Ministry | Nhóm phục vụ theo công việc, ví dụ Ban Thờ Phượng, Ban Media, Ban Dịch Thuật, Ban Thủ Quỹ. Danh sách cấu hình được |
+| Ban ngành | Ministry | Nhóm phục vụ theo công việc. Khởi tạo: Ban Truyền Thông (Media Team), Ban Thờ Phượng (Worship Team), Ban Chào Mừng (Welcome Team), Ban Thông Dịch (Translation Team). Danh sách cấu hình được |
 | Nhóm nhỏ | Small group | Nhóm sinh hoạt, chăm sóc nhau theo nơi ở hoặc độ tuổi. Danh sách cấu hình được |
 | Nhóm | Group | Gọi chung ban ngành và nhóm nhỏ. Mỗi người có thể ở **nhiều** nhóm. Trong mỗi nhóm, một người là **Trưởng**, **Phó** hoặc **Thành viên** |
 | Nhóm phụ trách | Led groups | Các nhóm mà một người là Trưởng hoặc Phó. Quyết định phạm vi của chức vụ Leader (`001`) |
-| Ban điều hành | Board | Một ban trong bộ máy Hội Thánh, ví dụ Ban lãnh đạo, Ban chấp sự, Ban điều hành. Danh sách cấu hình được (tên Anh/Việt) |
-| Vai trò trong ban | Board role | Vị trí của một người trong một ban, ví dụ Trưởng ban, Thư ký, Ủy viên. Danh sách cấu hình được cho từng ban |
+| Ban điều hành | Board | Một ban trong bộ máy Hội Thánh. Khởi tạo: **Ban lãnh đạo** (Mục sư quản nhiệm, Chấp sự, Trưởng các ban ngành và nhóm nhỏ) và **Ban nhân sự mở rộng** (Ban lãnh đạo cùng Phó các ban ngành và nhóm nhỏ). Danh sách cấu hình được (tên Anh/Việt) |
+| Vai trò trong ban | Board role | Vị trí của một người trong một ban, ví dụ Mục sư quản nhiệm, Chấp sự. Danh sách cấu hình được cho từng ban |
 | Nhiệm kỳ | Term | Khoảng thời gian một người giữ một vai trò trong một ban: ngày bắt đầu, ngày kết thúc (để trống nếu đang giữ) |
 | Sơ đồ tổ chức | Org chart | Trang hiển thị các ban, vai trò và người đang giữ vai trò đó. **Chỉ để quản lý và hiển thị, không cấp quyền đăng nhập** (quyền vẫn theo chức vụ và nhiệm vụ của `001`) |
 | Ghi chú thăm viếng | Pastoral note | Ghi chú riêng tư về việc thăm viếng, chăm sóc một người. Quyền xem hạn chế; nhật ký không lưu nội dung |
-| Đồng ý | Consent | Việc một người đồng ý cho Hội Thánh lưu hồ sơ của mình, với ngày đồng ý. Hồ sơ import từ Excel ở trạng thái **chưa xác nhận đồng ý** |
+| Đồng ý | Consent | Hội Thánh chỉ ghi thông tin của người **đã đồng ý cung cấp** cho Hội Thánh. Mỗi hồ sơ có ngày đồng ý (hoặc "chưa xác nhận" khi người nhập chưa chắc). Không cần mẫu văn bản riêng: chỉ thu thông tin cơ bản, không có thông tin mật như CCCD |
 
 ## Quyền
 
@@ -94,7 +94,7 @@ Là Thư ký, tôi muốn ghi các cột mốc (tin Chúa, báp-têm, gia nhập
 
 Là Thư ký, tôi muốn quản lý các ban ngành và nhóm nhỏ, và ai ở nhóm nào với vai trò gì.
 
-- **Given** tôi tạo một nhóm với loại (ban ngành hoặc nhóm nhỏ), tên tiếng Anh và tiếng Việt, mô tả, **then** nhóm hiện trong danh sách nhóm. Khởi tạo bốn ban ngành: Ban Thờ Phượng (Worship), Ban Media, Ban Dịch Thuật (Translation), Ban Thủ Quỹ (Treasury); tên tiếng Anh là đề xuất.
+- **Given** tôi tạo một nhóm với loại (ban ngành hoặc nhóm nhỏ), tên tiếng Anh và tiếng Việt, mô tả, **then** nhóm hiện trong danh sách nhóm. Khởi tạo bốn ban ngành: Ban Truyền Thông (Media Team), Ban Thờ Phượng (Worship Team), Ban Chào Mừng (Welcome Team), Ban Thông Dịch (Translation Team).
 - **Given** tôi thêm người vào nhóm với vai trò Trưởng, Phó hoặc Thành viên, **then** trang nhóm hiện danh sách thành viên, và hồ sơ người hiện nhóm đó.
 - Một nhóm có thể có nhiều Phó; nên có một Trưởng (cảnh báo nếu nhóm không có Trưởng).
 - **Given** người là Trưởng hoặc Phó của một nhóm và hồ sơ đó gắn với tài khoản có chức vụ Leader, **then** từ lần tải trang tiếp theo họ thấy thành viên của nhóm đó. Khi họ không còn là Trưởng hoặc Phó, họ mất quyền này.
@@ -109,6 +109,8 @@ Là Thư ký hoặc Quản trị hệ thống, tôi muốn ghi lại bộ máy �
 - **Given** nhiệm kỳ của một người kết thúc, **when** tôi nhập ngày kết thúc, **then** người đó không còn hiện ở sơ đồ hiện tại nhưng vẫn có trong **lịch sử nhiệm kỳ** của ban.
 - Một vai trò có thể có nhiều người cùng lúc (ví dụ nhiều Ủy viên).
 - Sơ đồ hiện họ tên, vai trò, ngày bắt đầu; **không** hiện liên lạc hay thông tin cá nhân khác.
+- **Thành viên tự động theo nhóm** (v1.1, chờ duyệt): một ban có thể đặt "gồm Trưởng các nhóm" và/hoặc "gồm Phó các nhóm", và "gồm mọi người của ban khác". Khi đó sơ đồ tự hiện những người này (kèm nhóm của họ, ví dụ "Trưởng Ban Thờ Phượng") theo vai trò hiện tại trong nhóm, không phải nhập lại; đổi Trưởng/Phó ở trang nhóm thì sơ đồ đổi theo. Lịch sử của phần tự động theo lịch sử vai trò trong nhóm.
+- Khởi tạo: Ban lãnh đạo có vai trò Mục sư quản nhiệm và Chấp sự (gán tay) và gồm Trưởng các nhóm; Ban nhân sự mở rộng gồm mọi người của Ban lãnh đạo và Phó các nhóm. Một người xuất hiện nhiều lần (ví dụ vừa Chấp sự vừa Trưởng nhóm) thì hiện một lần với các vai trò.
 - Vị trí trong sơ đồ **không** cấp hay đổi quyền đăng nhập. Ví dụ: thêm một người vào Ban chấp sự không làm tài khoản của họ có chức vụ Deacon; việc đó vẫn làm ở trang Người dùng (`001`).
 - Sơ đồ hiển thị đúng ngôn ngữ người dùng đã chọn.
 
@@ -125,7 +127,7 @@ Là Ban lãnh đạo, Chấp sự hoặc Leader, tôi muốn ghi lại các lầ
 
 Là Quản trị hệ thống, tôi muốn đáp ứng quyền của chủ hồ sơ theo pháp luật về dữ liệu cá nhân.
 
-- Mỗi hồ sơ có ngày đồng ý hoặc "chưa xác nhận đồng ý". Danh sách lọc được những hồ sơ chưa xác nhận.
+- Mỗi hồ sơ có ngày đồng ý hoặc "chưa xác nhận đồng ý". Khi thêm tay, ô "Người này đã đồng ý cung cấp thông tin" được đánh dấu sẵn và ngày đồng ý là ngày nhập; bỏ đánh dấu thì hồ sơ là chưa xác nhận. Danh sách lọc được những hồ sơ chưa xác nhận.
 - **Given** chủ hồ sơ yêu cầu, **when** tôi bấm "Xuất hồ sơ", **then** tôi tải được một file chứa toàn bộ thông tin của người đó (trừ ghi chú thăm viếng).
 - **Given** chủ hồ sơ yêu cầu xóa, **when** tôi xác nhận bằng cách gõ lại họ tên, **then** hồ sơ, cột mốc, thành viên nhóm, vị trí trong sơ đồ và ghi chú thăm viếng của người đó bị xóa hẳn; nhật ký chỉ còn dòng "đã xóa hồ sơ theo yêu cầu" (không còn thông tin cá nhân). Thao tác này không hoàn tác được.
 
@@ -135,7 +137,7 @@ Là Thư ký hoặc Quản trị hệ thống, tôi muốn đưa danh sách đan
 
 - **Given** tôi tải lên một file Excel theo mẫu (tải được mẫu từ trang import), **then** hệ thống hiện **bản xem trước**: từng dòng, dòng hợp lệ, dòng lỗi kèm lý do (ví dụ "Ngày sinh không đúng định dạng"), dòng có thể trùng với người đã có.
 - Chưa có gì được ghi cho đến khi tôi bấm xác nhận. Tôi bỏ chọn được từng dòng, và chọn với dòng trùng: bỏ qua hoặc vẫn tạo mới.
-- **Given** tôi xác nhận, **then** các dòng đã chọn được thêm cùng lúc (hoặc không dòng nào nếu có lỗi giữa chừng), mỗi hồ sơ ở trạng thái **chưa xác nhận đồng ý**, và tôi thấy tổng kết: số đã thêm, đã bỏ qua.
+- **Given** tôi xác nhận, **then** các dòng đã chọn được thêm cùng lúc (hoặc không dòng nào nếu có lỗi giữa chừng), mỗi hồ sơ có ngày đồng ý là ngày import nếu tôi đã đánh dấu "Những người trong file đã đồng ý cung cấp thông tin cho Hội Thánh" (đánh dấu sẵn), nếu không thì **chưa xác nhận đồng ý**; tôi thấy tổng kết: số đã thêm, đã bỏ qua.
 - File tải lên không được lưu lại sau khi import xong.
 
 ## Trường hợp biên
@@ -170,14 +172,14 @@ Là Thư ký hoặc Quản trị hệ thống, tôi muốn đưa danh sách đan
 
 - 2026-12-07: Hồ sơ lưu thông tin cơ bản: họ tên, tên gọi khác/tên tiếng Anh, giới tính, ngày sinh, điện thoại, email, địa chỉ, gia đình, cột mốc (tin Chúa, báp-têm, gia nhập...), nhóm, ghi chú chung. Không lưu CCCD, nghề nghiệp, thu nhập.
 - 2026-12-07: Danh sách gồm cả thân hữu và tín hữu, phân biệt bằng trạng thái cấu hình được.
-- 2026-12-07: Có hai loại nhóm: ban ngành (khởi tạo Ban Thờ Phượng, Ban Media, Ban Dịch Thuật, Ban Thủ Quỹ) và nhóm nhỏ; danh sách cấu hình được trong admin. Dữ liệu liên kết với nhau: người ↔ gia đình ↔ nhóm ↔ ban điều hành ↔ tài khoản admin.
+- 2026-12-07: Có hai loại nhóm: ban ngành và nhóm nhỏ; danh sách cấu hình được trong admin. Dữ liệu liên kết với nhau: người ↔ gia đình ↔ nhóm ↔ ban điều hành ↔ tài khoản admin.
 - 2026-12-07: Sơ đồ tổ chức (các ban điều hành, vai trò, nhiệm kỳ) cấu hình trong admin; chỉ quản lý và hiển thị, không cấp quyền.
 - 2026-12-07: Spec được duyệt, gồm các diễn giải: Leader thấy thành viên nhóm mà hồ sơ gắn với tài khoản của họ là Trưởng/Phó; mọi người dùng admin xem được sơ đồ tổ chức; Thủ quỹ chỉ tra họ tên và gia đình; chỉ Quản trị hệ thống xuất và xóa hồ sơ theo yêu cầu.
+- 2026-12-07 (v1.1): Không cần mẫu văn bản thu đồng ý. Hội Thánh chỉ ghi thông tin người đã đồng ý cung cấp (thông tin cơ bản, không có CCCD); danh sách hiện có được coi là đã đồng ý khi import.
+- 2026-12-07 (v1.1): Ban điều hành khởi tạo: Ban lãnh đạo (Mục sư quản nhiệm, Chấp sự, Trưởng ban ngành và nhóm nhỏ); Ban nhân sự mở rộng (Ban lãnh đạo và Phó ban ngành, nhóm nhỏ).
+- 2026-12-07 (v1.1): Bốn ban ngành: Media Team (Ban Truyền Thông), Worship Team (Ban Thờ Phượng), Welcome Team (Ban Chào Mừng), Translation Team (Ban Thông Dịch). Tên tiếng Anh của trạng thái giữ như đề xuất.
 - 2026-12-07 (roadmap v0.6): Nhật ký: ghi chú thăm viếng không lưu nội dung; hồ sơ tín hữu lưu đủ trước/sau nhưng dòng nhật ký chỉ hiện với người có quyền xem tín hữu.
 
 ## Câu hỏi mở
 
-1. **Mẫu câu chữ thu sự đồng ý** của tín hữu (roadmap, câu hỏi mở 3). Cần trước khi import dữ liệu thật (US9), không chặn plan.
-2. **Danh sách ban điều hành và vai trò thật** (ví dụ Ban lãnh đạo: Trưởng ban, Thư ký, Ủy viên). Chỉ là dữ liệu nhập trong admin; không chặn plan.
-3. **Tên tiếng Anh** của bốn ban ngành và các trạng thái (đề xuất ở trên). Không chặn plan.
-4. **Các cột của file Excel hiện có** (chỉ tên cột, không gửi dữ liệu thật), để mẫu import khớp. Cần trước task import.
+1. **Các cột của file Excel hiện có** (chỉ tên cột, không gửi dữ liệu thật), để mẫu import khớp. Bạn gửi sau; cần trước task import.

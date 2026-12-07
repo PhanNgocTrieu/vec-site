@@ -30,15 +30,19 @@ export default defineConfig({
     // *.exclusive.spec.ts change shared seeded accounts for a moment: they run alone,
     // after every other test has finished.
     projects: [
+        // Once before the others: see tests/e2e/contact.setup.ts.
+        { name: "setup", testMatch: /\.setup\.ts$/ },
         {
             name: "desktop",
             use: { ...devices["Desktop Chrome"] },
             testIgnore: /\.exclusive\.spec\.ts$/,
+            dependencies: ["setup"],
         },
         {
             name: "mobile",
             use: { ...devices["Pixel 7"] },
             testIgnore: /\.exclusive\.spec\.ts$/,
+            dependencies: ["setup"],
         },
         {
             name: "exclusive",

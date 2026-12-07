@@ -145,7 +145,46 @@
         "scam": "The church will never message you asking for a transfer to a different account. Only trust the details on this page."
     },
     "Contact": {
-        "title": "Contact us"
+        "title": "Contact us",
+        "description": "Email, phone and address of Vision English Church, and a form to send us a question or a prayer request.",
+        "intro": "We would love to hear from you. Send us a message, or reach us directly.",
+        "infoTitle": "Reach us directly",
+        "emailLabel": "Email",
+        "phoneLabel": "Phone",
+        "addressLabel": "Address",
+        "socialLabel": "Social media",
+        "formTitle": "Send a message",
+        "name": "Your name",
+        "email": "Your email",
+        "emailHint": "We reply to this address.",
+        "topic": "Topic",
+        "topicChoose": "Choose a topic",
+        "topics": {
+            "first_visit": "Planning a first visit",
+            "prayer": "Prayer request",
+            "other": "Other question"
+        },
+        "message": "Message",
+        "consent": "I agree that the church uses what I send to answer me, as described in the <link>privacy policy</link>.",
+        "website": "Leave this field empty",
+        "submit": "Send message",
+        "sending": "Sending…",
+        "sentTitle": "Thank you, your message has been sent.",
+        "sentBody": "We will reply to your email as soon as we can.",
+        "sendAnother": "Send another message",
+        "errors": {
+            "nameRequired": "Please enter your name.",
+            "nameTooLong": "The name is too long.",
+            "emailRequired": "Please enter your email.",
+            "emailInvalid": "Please enter a valid email address.",
+            "topicRequired": "Please choose a topic.",
+            "messageRequired": "Please write a message.",
+            "messageTooLong": "The message is too long (at most 5,000 characters).",
+            "consentRequired": "Please agree to the privacy policy.",
+            "invalid": "Please check the form and try again.",
+            "limited": "You have sent too many messages. Please try again later.",
+            "failed": "Your message could not be sent. Please try again, or contact us directly by email or phone."
+        }
     },
     "Privacy": {
         "title": "Privacy policy",

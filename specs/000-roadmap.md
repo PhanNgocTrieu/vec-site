@@ -1,6 +1,6 @@
 # Kế hoạch tổng thể: Website & Hệ thống quản lý Vision English Church
 
-> Trạng thái: Bản nháp v0.6 (2026-12-07): đổi thứ tự sau 002 (admin trước: tín hữu và tổ chức, tài chính, nội dung và tài liệu); thêm sơ đồ tổ chức và thư viện tài liệu; chốt câu hỏi nhật ký và dữ liệu nhạy cảm
+> Trạng thái: Bản nháp v0.7 (2026-12-07): chốt câu hỏi mẫu thu đồng ý (không cần mẫu văn bản). v0.6: đổi thứ tự sau 002 (admin trước: tín hữu và tổ chức, tài chính, nội dung và tài liệu); thêm sơ đồ tổ chức và thư viện tài liệu; chốt câu hỏi nhật ký và dữ liệu nhạy cảm
 > Quy trình: Spec-driven development (spec → plan → tasks → implement), thực hiện bởi 1 dev + AI agent (Claude Code)
 
 ## 1. Bối cảnh & mục tiêu
@@ -70,7 +70,7 @@ Chi tiết từng bảng sẽ nằm trong `plan.md` của feature tương ứng,
 Theo pháp luật Việt Nam, thông tin về **tôn giáo là dữ liệu cá nhân nhạy cảm** (Nghị định 13/2023/NĐ-CP và Luật Bảo vệ dữ liệu cá nhân 2025). Cần kiểm tra lại các yêu cầu cụ thể với văn bản hiện hành, nhưng thiết kế tối thiểu gồm:
 
 - Việc lưu dữ liệu trên Supabase (Singapore) **đã được Ban chấp sự đồng ý** và có sự bảo hộ của VCM.
-- Thu **sự đồng ý** khi nhập hồ sơ tín hữu (ghi nhận ngày đồng ý), có quy trình xóa hoặc xuất dữ liệu khi được yêu cầu. Với dữ liệu import từ Excel, hồ sơ được đánh dấu "chưa xác nhận đồng ý" cho đến khi thu được.
+- Thu **sự đồng ý** khi nhập hồ sơ tín hữu (ghi nhận ngày đồng ý), có quy trình xóa hoặc xuất dữ liệu khi được yêu cầu. Hội Thánh chỉ ghi thông tin của người đã đồng ý cung cấp (thông tin cơ bản, không có CCCD), nên không cần mẫu văn bản riêng; danh sách hiện có được coi là đã đồng ý khi import (chốt 2026-12-07, spec 004 v1.1).
 - Chỉ thu thập dữ liệu thật sự cần. Không đưa danh sách tín hữu ra trang công khai.
 - RLS cho mọi bảng, `audit_log` cho thao tác trên dữ liệu tín hữu và tài chính.
 - Tài chính: **không xóa cứng** giao dịch (chỉ hủy kèm lý do), khóa sổ theo tháng, báo cáo đối chiếu được.
@@ -159,13 +159,13 @@ Các bước:
 | Thứ tự sau 002 (2026-12-07) | Làm nốt `002` (T008–T013), rồi `004-members` → `006-finance` → `003-cms` → `005-attendance-events` | Mốc A ngay sau `002`; Ban Media sửa nội dung qua PR cho đến `003` |
 | Sơ đồ tổ chức (2026-12-07) | "Hệ thống phân cấp, ban điều hành" là **sơ đồ tổ chức**: các ban và vai trò, nhiệm kỳ của từng người. Chỉ quản lý và hiển thị, **không cấp quyền** (quyền vẫn theo chức vụ và nhiệm vụ của `001`) | Thuộc `004-members` |
 | Thư viện tài liệu (2026-12-07) | Bài giảng, tài liệu học, sách; **từng tài liệu** chọn công khai hoặc nội bộ | Thuộc `003-cms` |
+| Thu đồng ý (2026-12-07) | Không cần mẫu văn bản: Hội Thánh chỉ ghi thông tin cơ bản của người đã đồng ý cung cấp; hồ sơ vẫn có ngày đồng ý | `004-members` US8, US9 |
 | Nhật ký và dữ liệu nhạy cảm (2026-12-07) | **Ghi chú thăm viếng**: nhật ký chỉ ghi ai, khi nào, thao tác gì, trên dòng nào; **không lưu nội dung**. **Hồ sơ tín hữu và tài chính**: lưu đủ trước/sau, nhưng một dòng nhật ký chỉ hiện với người **có quyền xem loại dữ liệu đó** (ví dụ Quản trị hệ thống không thấy nhật ký tài chính) | `004` và `006` gắn nhật ký theo quy tắc này; plan 001 mục 3.5 |
 
 ### Còn mở
 
 1. **Tên miền** và ai đứng tên đăng ký. Không chặn Mốc A (web chạy trên `*.vercel.app`), nhưng **chặn việc mời người dùng thật** vì email hệ thống (Resend) cần tên miền đã xác minh. Trước đó, email chỉ gửi được đến người quản trị.
 2. **Danh sách quỹ chính thức** và **quy trình duyệt chi**: ai duyệt, có hạn mức không? Đã biết ba quỹ (tự trị, truyền giáo, nhân sự), mỗi quỹ một tài khoản (2026-12-07). (cần trước `006-finance`)
-3. **Mẫu thu sự đồng ý của tín hữu** (nội dung câu chữ). (cần trước khi import ở `004-members`)
 
 ## 10. Rủi ro chính
 
