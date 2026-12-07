@@ -56,14 +56,14 @@ jobs:
               run: |
                   out=$(pnpm -s exec supabase db query --db-url "$PROD_DATABASE_URL" --read-only \
                       --output-format json \
-                      "select (select count(*) from public.profiles where email ilike '%@vision-fake.test') + (select count(*) from auth.users where email ilike '%@vision-fake.test') as fake" </dev/null)
+                      "select (select count(*) from public.profiles where email ilike '%@vision-fake.test') + (select count(*) from auth.users where email ilike '%@vision-fake.test') + (select count(*) from public.people where email ilike '%@vision-fake.test' or id::text like 'bbbbbbbb-0000-4000-8000-%') as fake" </dev/null)
                   fake=$(node -e '
                       const parsed = JSON.parse(process.argv[1]);
                       const rows = Array.isArray(parsed) ? parsed : parsed.rows;
                       console.log(Number(rows[0].fake));
                   ' "$out")
                   if [ "$fake" != "0" ]; then
-                      echo "::error::Production holds $fake fake accounts (@vision-fake.test)"
+                      echo "::error::Production holds $fake fake accounts or people (@vision-fake.test, fake-data ids)"
                       exit 1
                   fi
-                  echo "No fake accounts in production."
+                  echo "No fake accounts or people in production."

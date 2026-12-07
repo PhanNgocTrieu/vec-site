@@ -110,7 +110,7 @@ pnpm bootstrap:admin <email> "<Họ tên>" --position pastoral_team --locale vi 
 - Với project trên cloud, script in ra host đích và bắt gõ lại host đó để xác nhận.
 - Người được tạo vào `<địa chỉ trang>/admin/login`, nhận mã 6 số qua email. Khi Resend còn ở chế độ thử nghiệm (chưa có tên miền), email chỉ tới được hộp thư của chủ tài khoản Resend.
 
-**Kiểm tra không có dữ liệu giả**: `pnpm check:no-fake-data --env-file .env.production.local`. Chỉ in số lượng. Chạy với Supabase local hay staging thì luôn báo lỗi, vì ở đó có dữ liệu giả; như vậy là đúng.
+**Kiểm tra không có dữ liệu giả**: `pnpm check:no-fake-data --env-file .env.production.local`. Đếm tài khoản `@vision-fake.test` và hồ sơ người giả (email giả hoặc id của `fake-data/seed`); workflow deploy chạy cùng kiểm tra này sau mỗi lần đưa migration lên production. Chỉ in số lượng. Chạy với Supabase local hay staging thì luôn báo lỗi, vì ở đó có dữ liệu giả; như vậy là đúng.
 
 ## 7. Cấu hình Supabase trên cloud
 

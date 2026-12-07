@@ -127,7 +127,7 @@ Quyền mới:
 | `members.erase` (xuất và xóa theo yêu cầu) | nhiệm vụ `system_admin` |
 | `groups.view` | chức vụ `pastoral_team`, `deacon`; (Leader xem nhóm mình phụ trách qua `members.view_led`) |
 | `groups.manage` | nhiệm vụ `secretary`, `system_admin` |
-| `org_chart.view` | mọi chức vụ và mọi nhiệm vụ (Staff không nhiệm vụ vẫn không vào được admin) |
+| `org_chart.view` | chức vụ `pastoral_team`, `deacon`, `leader`; mọi nhiệm vụ. Staff không có quyền mặc định (quy tắc `001`), nên Staff xem sơ đồ qua nhiệm vụ của mình (đổi khi làm T002) |
 | `org_chart.manage` | nhiệm vụ `secretary`, `system_admin` |
 | `pastoral_notes.access` (xem, thêm, sửa ghi chú của mình) | chức vụ `pastoral_team`, `deacon`, `leader` (Leader chỉ với người trong nhóm mình) |
 
@@ -217,7 +217,7 @@ Mọi server action: `requirePermission()` → parse zod (schema dùng chung v�
 
 | # | Điểm chưa chắc | Cách kiểm chứng | Phương án dự phòng |
 |---|---|---|---|
-| S1 | `unaccent` bỏ dấu đúng mọi chữ tiếng Việt (kể cả `đ/Đ`, chữ tổ hợp khi gõ trên điện thoại) và dùng được trong index | pgTAP với danh sách chữ có dấu; thử chữ dạng tổ hợp (NFD) | Tự viết hàm thay ký tự (`translate`) cho bảng chữ tiếng Việt; chuẩn hóa NFC trước khi lưu |
+| S1 | `unaccent` bỏ dấu đúng mọi chữ tiếng Việt (kể cả `đ/Đ`, chữ tổ hợp khi gõ trên điện thoại) và dùng được trong index | pgTAP với danh sách chữ có dấu; thử chữ dạng tổ hợp (NFD). **Kết quả 2026-12-07**: `unaccent` (schema `extensions`) bỏ dấu đúng mọi nguyên âm tiếng Việt và `đ/Đ`; chữ dạng tổ hợp (NFD) cũng đúng sau khi `normalize(..., NFC)` trong `immutable_unaccent`. Index GIN trigram trên `search_text` tạo được. Không cần phương án dự phòng | Tự viết hàm thay ký tự (`translate`) cho bảng chữ tiếng Việt; chuẩn hóa NFC trước khi lưu |
 | S2 | RLS dùng `can_view_person()` không gây đệ quy và đủ nhanh cho trang danh sách | pgTAP và `explain analyze` với 2.000 người giả trên máy | Tính trước danh sách người trong phạm vi một lần mỗi truy vấn (CTE trong `search_people`) |
 | S3 | Xóa theo yêu cầu với nhật ký chỉ-thêm (cờ `audit.erasing`) mà không mở lỗ hổng | pgTAP: role `authenticated` tự gọi `set_config('audit.erasing','on')` rồi xóa nhật ký → vẫn bị từ chối | Không xóa dòng nhật ký mà ghi đè `old_data`/`new_data` bằng `null` qua cùng cơ chế |
 | S4 | Đọc `.xlsx` trong trình duyệt: thư viện còn được bảo trì, không có lỗ hổng đã biết, kích thước chấp nhận được khi tải động; đọc đúng ngày tháng và số điện thoại (số 0 đầu) | Spike với file mẫu giả có ngày, số điện thoại dạng số và dạng chữ. **Kết quả 2026-12-07**: chọn `read-excel-file` (MIT, bản mới nhất 9.3.x, vẫn được bảo trì). `xlsx` trên npm dừng ở 0.18.5 và có lỗ hổng đã biết; `exceljs` không ra bản mới từ 12/2024 và nặng hơn nhiều. Khi đóng gói cho trình duyệt (kèm code của mình) khoảng 66 KB, 19 KB sau nén, tải động chỉ ở trang import; `pnpm audit` không báo lỗ hổng. Đọc bằng `read-excel-file/universal` với `worker: false` (file ≤ 2.000 dòng, không cần thêm script worker) và `parseNumber` giữ số dạng chữ. Ngày ở ô kiểu ngày đọc đúng; ngày gõ dạng chữ (`DD/MM/YYYY`, `YYYY-MM-DD`) tự đọc; số điện thoại gõ dạng số mất số 0 đầu, `phoneFromCell` thêm lại cho số 9 chữ số; chữ tiếng Việt dạng tổ hợp được chuẩn hóa NFC. File mẫu giả tạo bằng `write-excel-file` (devDependency). Không cần phương án dự phòng | Chỉ nhận CSV (Excel "Save as CSV UTF-8"), đọc bằng hàm tự viết |

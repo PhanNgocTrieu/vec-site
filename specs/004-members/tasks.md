@@ -31,12 +31,13 @@
   - **Hoàn thành khi**: unit test đọc hai file mẫu ra đúng số dòng, ngày đúng, số điện thoại giữ số 0 đầu; kết quả S4 ghi trong plan.
   - Xong 2026-12-07. Chọn `read-excel-file` (kết quả S4 trong plan). `src/lib/members/read-sheet.ts`: `readPeopleSheet` (dòng theo tên cột, số dòng Excel, bỏ dòng trống, NFC), `phoneFromCell`, `dateFromCell`. `fake-data/imports/make-samples.mts` tạo hai file mẫu giả bằng `write-excel-file` (devDependency; T017 có thể cần làm dependency để tạo file mẫu trong trình duyệt). 14 unit test mới (261 tổng).
 
-- [ ] **T002: Hồ sơ người, gia đình, cột mốc (database, S1)**
+- [x] **T002: Hồ sơ người, gia đình, cột mốc (database, S1)**
   - Migration `members_core`: extension `unaccent`, `pg_trgm`; `immutable_unaccent`, `normalize_phone`; bảng `people`, `households`, `milestone_types` (7 loại khởi tạo), `milestones` (plan 3.1); trigger `search_text`, `version`, lưu trữ gia đình khi hết người, trigger chặn đổi `profile_id` nếu thiếu `users.manage`.
   - Quyền mới (plan 3.2) và gán cho chức vụ, nhiệm vụ. `can_view_person()` bản đầu: chỉ `members.view` (Leader thêm ở T003).
   - RLS và nhật ký cho bốn bảng (plan 3.4). `src/lib/auth/permissions.ts`: thêm quyền vào kiểu `Permission`.
   - Dữ liệu giả: `fake-data/seed/03-members.sql` (người có tên Việt có dấu, gia đình, cột mốc); hồ sơ gắn tài khoản `deacon@`, `secretary@`.
   - **Hoàn thành khi**: pgTAP `12-members-core.test.sql`: RLS bật, `anon` không làm gì được; Pastoral/Deacon/Secretary/System admin đọc được, Media và Thủ quỹ đọc 0 dòng; chỉ `members.manage` ghi; không ai DELETE `people`; `version` tăng; `search_text` bỏ dấu đúng cả chữ tổ hợp và "đ/Đ" (S1, ghi kết quả vào plan); gia đình tự lưu trữ; gắn `profile_id` cần `users.manage`; nhật ký ghi đủ.
+  - Xong 2026-12-07. Migration `20261207100000_members_core.sql`: 11 quyền của 004 (cả quyền dùng ở T003–T005), bốn bảng, trigger, RLS, nhật ký. Staff **không** nhận `org_chart.view` theo chức vụ (giữ quy tắc `001`: Staff không có quyền mặc định); plan 3.2 đã sửa. `check:no-fake-data` và bước kiểm trong workflow deploy đếm thêm hồ sơ người giả. pgTAP `12-members-core` 53 test; `01`, `04` cập nhật theo ma trận quyền mới (309 tổng). Seed `03-members.sql`: 15 người, 5 gia đình, 8 cột mốc; hồ sơ gắn tài khoản giả Deacon, Secretary, Leader. 261 unit; toàn bộ e2e trên bản build 263 qua.
 
 - [ ] **T003: Nhóm và phạm vi Leader (database, S5)**
   - Migration `groups`: bảng `groups` (năm ban ngành khởi tạo), `group_members` có lịch sử (plan D8); `my_person_id()`, `led_group_ids()`, `can_view_person()` đầy đủ (Leader); `change_group_role()`; trigger: nhóm lưu trữ không nhận thành viên, không lưu trữ nhóm còn thành viên. RLS, nhật ký.
