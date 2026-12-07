@@ -72,7 +72,7 @@ Danh sách đầy đủ các lệnh: mục "Commands" trong [`CLAUDE.md`](CLAUDE
 | `NEXT_PUBLIC_SITE_URL` | `.env.local`. **Không đặt trên Vercel** | Trên Vercel, địa chỉ lấy theo bản deploy (`src/lib/site-url.ts`) |
 | `ENABLE_EXPERIMENTAL_COREPACK=1` | Vercel (Production và Preview) | Để Vercel dùng pnpm theo `packageManager` |
 | `RESEND_API_KEY` | Vercel (Sensitive). Không có ở local | Khóa Resend chỉ có quyền gửi, cho form liên hệ. Thiếu trên Vercel thì form báo lỗi |
-| `CONTACT_INBOX`, `CONTACT_FROM`, `CONTACT_RATE_SECRET` | `.env.local` (do `pnpm env:local` ghi, địa chỉ giả); Vercel | Hộp thư nhận liên hệ, địa chỉ gửi, chuỗi bí mật ngẫu nhiên cho bộ đếm chống spam. Chỉ ở server |
+| `CONTACT_INBOX`, `CONTACT_FROM`, `CONTACT_RATE_SECRET` | `.env.local` (do `pnpm env:local` ghi, địa chỉ giả); Vercel (Production và Preview, Sensitive) | Hộp thư nhận liên hệ, địa chỉ gửi, chuỗi bí mật ngẫu nhiên cho bộ đếm chống spam (`openssl rand -hex 32`, mỗi môi trường một chuỗi). Chỉ ở server. Khi chưa có tên miền, Resend ở chế độ thử: `CONTACT_FROM` là `Vision English Church <onboarding@resend.dev>` và `CONTACT_INBOX` phải là email chủ tài khoản Resend. Có tên miền thì xác minh với Resend, đổi hai biến này rồi redeploy; không cần sửa code |
 | `MAILPIT_URL` | `.env.local` (do `pnpm env:local` ghi). **Không đặt trên Vercel** | Ở máy và CI, email liên hệ đi vào Mailpit |
 | `SUPABASE_AUTH_EXTERNAL_GOOGLE_*` | `supabase/.env` | Chỉ cho Supabase local |
 | `STAGING_DATABASE_URL` | GitHub: Repository secret; `.env.staging.local` | Chuỗi kết nối database staging |
@@ -135,3 +135,80 @@ Làm sau mỗi lần đổi cấu hình đăng nhập, và trước khi mời ng
 5. Đăng xuất về trang đăng nhập.
 
 Đăng nhập Google không có test tự động vì cần tài khoản Google thật.
+
+## 9. Sửa nội dung trang công khai
+
+Nội dung trang công khai nằm trong repo và được sửa **qua PR** (cho đến khi có màn hình quản lý nội dung ở `003-cms`). Có hai loại:
+
+| Loại | Ở đâu | Ví dụ |
+|---|---|---|
+| Chữ, theo ngôn ngữ | [`messages/en.json`](messages/en.json) và [`messages/vi.json`](messages/vi.json), mỗi trang một nhóm (`Home`, `About`, `Visit`, `Give`, `Contact`, `Privacy`) | Câu chuyện, niềm tin, phần "Lần đầu đến", tên buổi nhóm, tên và mô tả quỹ |
+| Thông tin có cấu trúc, viết một lần | [`src/content/church.ts`](src/content/church.ts), [`src/content/giving.ts`](src/content/giving.ts) | Giờ nhóm, địa chỉ, email, điện thoại, mạng xã hội, tài khoản dâng hiến |
+
+Chỉ ghi thông tin thật, công khai. Repo công khai: mọi thứ commit vào sẽ còn mãi trong lịch sử git.
+
+### Sửa trên GitHub, không cần cài gì
+
+Cần một tài khoản GitHub có quyền ghi trên repo (người quản trị repo mời vào: Settings → Collaborators).
+
+1. Mở file trên GitHub, bấm biểu tượng bút chì (Edit).
+2. Sửa, rồi bấm **Commit changes…** → chọn **Create a new branch** → **Propose changes** → **Create pull request**.
+3. Chờ CI "Lint, test and build" xanh. CI đỏ thì mở chi tiết: lỗi thường nói rõ dòng nào sai (thiếu bản dịch, giờ sai định dạng...).
+4. Xem bản preview (link trong PR, chỉ người có quyền Vercel của dự án mở được), rồi người có quyền merge PR. Sau khi merge, production tự cập nhật sau vài phút.
+
+### Đổi hoặc thêm một giờ nhóm
+
+Trong `src/content/church.ts`, mục `serviceTimes`:
+
+```ts
+{
+    id: "sunday-service",     // chữ thường, không dấu, nối bằng gạch ngang; không đổi id đang dùng
+    weekday: 0,               // 0 = Chủ nhật, 1 = Thứ hai ... 6 = Thứ bảy
+    time: "15:00",            // giờ Việt Nam, dạng 24 giờ HH:mm
+    endTime: "17:00",         // không bắt buộc; phải sau time
+    language: "bilingual",    // "en", "vi" hoặc "bilingual"
+},
+```
+
+- Đổi giờ: chỉ sửa `time`, `endTime`, `weekday` hoặc `language`.
+- Thêm buổi mới: thêm một khối như trên với `id` mới, **và** thêm tên buổi đó vào cả hai file messages, nhóm `Visit.services`, ví dụ `"friday-prayer": "Friday Prayer"` trong `en.json` và `"friday-prayer": "Cầu nguyện tối thứ Sáu"` trong `vi.json`. Thiếu tên ở một ngôn ngữ thì unit test báo lỗi.
+- Giờ nhóm tự hiện ở trang chủ, trang Giờ nhóm, footer và dữ liệu cho Google.
+
+### Thêm một quỹ dâng hiến
+
+1. Trong `src/content/giving.ts`, thêm vào danh sách `funds` (hoặc bỏ dấu `//` ở mẫu có sẵn rồi điền):
+
+   ```ts
+   {
+       id: "missions",                // trùng với tên trong messages (bước 2)
+       bankBin: "970422",             // mã BIN NAPAS 6 số của ngân hàng (ví dụ 970422 là MB)
+       bankName: "MB Bank",
+       accountNumber: "0123456789",   // chỉ số, hoặc chữ in hoa và số với tài khoản số đẹp
+       accountHolder: "HOI THANH ...",// đúng như ngân hàng hiện: in hoa, không dấu
+       transferNote: "TRUYEN GIAO",   // nội dung chuyển khoản điền sẵn: in hoa, không dấu, tối đa 25 ký tự
+   },
+   ```
+
+2. Tên và mô tả của quỹ ở nhóm `Give.funds.<id>` trong cả `en.json` và `vi.json`. Ba quỹ tự trị (`self-support`), truyền giáo (`missions`), nhân sự (`staff`) đã có sẵn.
+3. Trước khi merge, **kiểm tra mã QR bằng app ngân hàng thật**: mở trang Dâng hiến trên bản preview, quét mã (và thử lưu ảnh QR rồi quét từ ảnh) trên một iPhone và một Android. App phải điền đúng ngân hàng, số tài khoản, tên chủ tài khoản và nội dung chuyển khoản. Unit test đã kiểm mã QR giải ra đúng chữ trên thẻ, nhưng chỉ app ngân hàng xác nhận được tài khoản là thật.
+4. Mã QR được tạo lúc build, không cần tạo hay tải ảnh lên.
+
+Một tài khoản dùng cho nhiều quỹ thì mỗi quỹ phải có `transferNote` khác nhau (test chặn nếu trùng).
+
+### Xem còn thiếu gì
+
+`pnpm check:launch` liệt kê những chỗ còn chữ giữ chỗ `[Content needed]`/`[Cần nội dung]`, địa chỉ chưa đầy đủ (`addressComplete: false`) hay chưa có quỹ. CI chạy lệnh này ở dạng chỉ cảnh báo; danh sách cũng nằm trong log CI của mỗi PR.
+
+## 10. Checklist ra mắt trang công khai
+
+Trang đang chạy ở `https://vec-site.vercel.app` nhưng **chặn Google** (`robots.txt`) cho tới khi nội dung đủ. Việc mở chặn là tự động: một bản production mà `pnpm check:launch` qua thì `robots.txt` cho phép lập chỉ mục (khu `/admin` vẫn luôn bị chặn).
+
+1. `pnpm check:launch` báo "Ready to launch": đủ nội dung hai ngôn ngữ (niềm tin cơ bản...), địa chỉ đầy đủ và `addressComplete: true`, có ít nhất một quỹ thật. Bản tiếng Anh đã có người duyệt.
+2. Mỗi quỹ đã quét thử bằng app ngân hàng trên iPhone và Android (mục 9).
+3. Form liên hệ gửi tới hộp thư chung của Hội Thánh: khi có tên miền, xác minh tên miền với Resend, đổi `CONTACT_FROM` và `CONTACT_INBOX` trên Vercel, redeploy, gửi thử một tin trên production.
+4. Sau khi deploy: `https://<địa chỉ>/robots.txt` có `Allow: /`; `sitemap.xml` liệt kê đủ trang.
+5. Lighthouse chế độ điện thoại trên production: Accessibility ≥ 95, SEO ≥ 95, Performance ≥ 90.
+6. Chia sẻ link trang chủ (cả `/vi`) lên Facebook và Zalo: đúng ảnh và tiêu đề. Facebook còn hiện bản cũ thì dùng [Sharing Debugger](https://developers.facebook.com/tools/debug/) → Scrape Again.
+7. Đăng ký trang với Google Search Console và gửi `sitemap.xml`.
+8. Khi có tên miền riêng: gắn tên miền trên Vercel (địa chỉ trang tự theo, xem `src/lib/site-url.ts`), cập nhật Site URL và Redirect URLs của Supabase production (mục 7), rồi làm lại bước 4–7.
+
