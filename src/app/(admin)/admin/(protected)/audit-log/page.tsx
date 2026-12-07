@@ -40,13 +40,21 @@ export default async function AuditLogPage({
 
     // Reading the log goes through functions that check audit.view (plan section 3.4).
     const supabase = await createClient();
-    const [actors, tables, responsibilities, titles] = await Promise.all([
-        supabase.rpc("audit_log_actors"),
-        supabase.rpc("audit_log_tables"),
-        supabase.from("responsibilities").select("code, name_en, name_vi"),
-        supabase.from("titles").select("id, name_en, name_vi"),
-    ]);
-    for (const result of [actors, tables, responsibilities, titles]) {
+    const [actors, tables, responsibilities, titles, milestoneTypes] =
+        await Promise.all([
+            supabase.rpc("audit_log_actors"),
+            supabase.rpc("audit_log_tables"),
+            supabase.from("responsibilities").select("code, name_en, name_vi"),
+            supabase.from("titles").select("id, name_en, name_vi"),
+            supabase.from("milestone_types").select("code, name_en, name_vi"),
+        ]);
+    for (const result of [
+        actors,
+        tables,
+        responsibilities,
+        titles,
+        milestoneTypes,
+    ]) {
         if (result.error) throw result.error;
     }
     const filters = parseAuditFilters(await searchParams, {
@@ -71,6 +79,16 @@ export default async function AuditLogPage({
         responsibilities.data!.map((r) => [r.code, r]),
     );
     const titleById = new Map(titles.data!.map((ti) => [ti.id, ti]));
+    const milestoneTypeByCode = new Map(
+        milestoneTypes.data!.map((m) => [m.code, m]),
+    );
+    /** The name of a named row in the user's language, falling back to the other one. */
+    const rowName = (data: Record<string, unknown>) =>
+        String(
+            (locale === "vi"
+                ? (data.name_vi ?? data.name_en)
+                : (data.name_en ?? data.name_vi)) ?? "",
+        ) || null;
     const tableKey = (table: string) => table.replace(".", "_");
     const tableLabel = (table: string) =>
         t.has(`tables.${tableKey(table)}`)
@@ -97,10 +115,25 @@ export default async function AuditLogPage({
                 return person ? `${person}: ${what}` : what;
             }
             case "public.titles":
-                return String(
-                    (locale === "vi" ? data.name_vi : data.name_en) ??
-                        entry.record_id,
-                );
+            case "public.milestone_types":
+            case "public.groups":
+            case "public.boards":
+            case "public.board_roles":
+                return rowName(data) ?? entry.record_id;
+            case "public.people":
+                return person ?? String(data.full_name ?? entry.record_id);
+            case "public.households":
+                return String(data.name ?? entry.record_id);
+            case "public.milestones": {
+                const m = milestoneTypeByCode.get(String(data.type_code));
+                const what = m ? name(m) : String(data.type_code);
+                return person ? `${person}: ${what}` : what;
+            }
+            // Rows about a person (the note text is never logged).
+            case "public.group_members":
+            case "public.board_terms":
+            case "public.pastoral_notes":
+                return person ?? entry.record_id;
             default:
                 return entry.record_id;
         }

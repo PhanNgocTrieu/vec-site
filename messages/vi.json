@@ -421,7 +421,7 @@
     },
     "AuditLog": {
         "title": "Nhật ký thao tác",
-        "intro": "Mọi thay đổi về người dùng, nhiệm vụ, chức danh của họ và danh sách chức danh, mới nhất ở trên. Không ai sửa hoặc xóa được nhật ký. Giờ theo giờ Việt Nam.",
+        "intro": "Mọi thay đổi về người dùng, tín hữu và bộ máy Hội Thánh, mới nhất ở trên. Bạn chỉ thấy các dòng về dữ liệu bạn được xem. Không ai sửa hoặc xóa được nhật ký. Giờ theo giờ Việt Nam.",
         "all": "Tất cả",
         "apply": "Lọc",
         "clear": "Bỏ lọc",
@@ -441,7 +441,17 @@
             "public_profiles": "Người dùng",
             "public_user_responsibilities": "Nhiệm vụ",
             "public_user_titles": "Chức danh của người dùng",
-            "public_titles": "Danh sách chức danh"
+            "public_titles": "Danh sách chức danh",
+            "public_people": "Hồ sơ người",
+            "public_households": "Gia đình",
+            "public_milestones": "Cột mốc",
+            "public_milestone_types": "Loại cột mốc",
+            "public_groups": "Nhóm",
+            "public_group_members": "Thành viên nhóm",
+            "public_boards": "Ban điều hành",
+            "public_board_roles": "Vai trò trong ban",
+            "public_board_terms": "Nhiệm kỳ",
+            "public_pastoral_notes": "Ghi chú thăm viếng (không lưu nội dung)"
         },
         "system": "Hệ thống",
         "deletedTitle": "(chức danh đã xóa)",

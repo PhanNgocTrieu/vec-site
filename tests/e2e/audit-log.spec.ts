@@ -189,3 +189,34 @@ for (const key of ["leader", "treasurer", "media"] as const) {
         await expect(page.locator("[data-audit-entry]")).toHaveCount(0);
     });
 }
+
+// 004 T005: entries follow the reader's permissions. The seed logs people and pastoral notes.
+test("member entries are named; pastoral note entries only for carers", async ({
+    page,
+    context,
+    baseURL,
+}) => {
+    await signInAs(context, fakeUsers.sysadmin, baseURL!);
+    await page.goto("/admin/audit-log?table=public.people");
+    await expect(entry(page, "Person: Đặng Đức Đạt").first()).toBeVisible();
+    const tableFilter = page.getByLabel("Data");
+    await expect(
+        tableFilter.getByRole("option", { name: "Person", exact: true }),
+    ).toHaveCount(1);
+    await expect(
+        tableFilter.getByRole("option", { name: /Pastoral note/ }),
+    ).toHaveCount(0);
+
+    // A System admin asking for note entries by URL gets the unfiltered page, without them.
+    await page.goto("/admin/audit-log?table=public.pastoral_notes");
+    await expect(
+        entries(page).filter({ hasText: "Pastoral note" }),
+    ).toHaveCount(0);
+
+    await context.clearCookies();
+    await signInAs(context, fakeUsers.pastoral, baseURL!);
+    await page.goto("/admin/audit-log?table=public.pastoral_notes");
+    await expect(
+        entry(page, "Pastoral note (text not logged): Phạm Thị Hoa"),
+    ).toHaveCount(1);
+});
