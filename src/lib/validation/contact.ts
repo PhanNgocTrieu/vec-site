@@ -4,6 +4,8 @@ import { FULL_NAME_MAX } from "./account";
 export const CONTACT_TOPICS = ["first_visit", "prayer", "other"] as const;
 export type ContactTopic = (typeof CONTACT_TOPICS)[number];
 export const MESSAGE_MAX = 5000;
+/** Less than this between opening the form and sending it: a bot (plan 4.1). */
+export const MIN_FILL_MS = 3000;
 
 /**
  * The contact form (002 spec US5, plan 4.1), shared by the browser form and the server

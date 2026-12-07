@@ -75,9 +75,10 @@
   - **Hoàn thành khi**: unit test schema (thiếu trường, email sai, quá dài, chưa đồng ý), dựng email, chọn cách gửi theo biến; test `server-only` có `email.ts`, `contact.ts`; không có biến mới nào mang tiền tố `NEXT_PUBLIC_`.
   - Xong 2026-12-07. `tests/unit/contact.test.ts` (16 test); Mailpit send API thử bằng địa chỉ giả. Mailpit không bao giờ dùng trên Vercel (`chooseTransport`). Địa chỉ giả ở `fake-data/fixtures/contact.ts`. 231 unit.
 
-- [ ] **T009: Trang Liên hệ và server action**
+- [x] **T009: Trang Liên hệ và server action**
   - `/contact`: thông tin liên hệ và `ContactForm` (react-hook-form + zod, `useActionState`, lỗi theo trường qua `aria-describedby`, giữ nội dung khi lỗi). `contact/actions.ts` theo plan 4.1: bẫy, thời gian tối thiểu, `contact_attempt`, gửi, `contact_mark_sent`, log chỉ một dòng không có dữ liệu khách (US5).
   - **Hoàn thành khi**: e2e: lỗi theo trường bằng ngôn ngữ trang; gửi thành công → một email trong Mailpit đúng hộp thư nhận, `reply_to` là email khách, văn bản thuần, có ngôn ngữ người gửi; bấm hai lần chỉ một email; ô bẫy có chữ → báo thành công nhưng không có email; vượt giới hạn → thông báo "gửi quá nhiều lần"; dịch vụ email lỗi → báo lỗi, giữ nội dung.
+  - Xong 2026-12-07. e2e `contact.spec.ts` (11 test, Mailpit); "dịch vụ email lỗi" kiểm bằng unit test của server action (`contact-action.test.ts`) vì e2e không làm hỏng được Mailpit. Form dùng mẫu `handleSubmit` + `useTransition` như các form admin (không dùng `useActionState`). Project Playwright `setup` xóa bộ đếm chống spam trên Supabase local trước mỗi lần chạy.
 
 ## D. SEO và chất lượng
 
