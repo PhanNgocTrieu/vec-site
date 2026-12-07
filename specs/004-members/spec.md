@@ -1,6 +1,6 @@
 # 004: Tín hữu và tổ chức
 
-> Trạng thái: **Đã duyệt** v1.0 (2026-12-07); **v1.1 chờ duyệt** (2026-12-07): trả lời câu hỏi mở 1–3. Phần đổi: khái niệm Đồng ý, Ban ngành, Ban điều hành; US5, US6, US8, US9
+> Trạng thái: **Đã duyệt** v1.0 (2026-12-07); **v1.1 chờ duyệt** (2026-12-07): trả lời câu hỏi mở 1–3. Phần đổi: khái niệm Đồng ý, Ban ngành, Ban điều hành, Đức tin và Sinh hoạt (thay Trạng thái); US1, US2, US5, US6, US8, US9
 > Phase 2 trong [000-roadmap.md](../000-roadmap.md) (feature A của phần quản trị, roadmap v0.6)
 
 ## Mục tiêu
@@ -13,11 +13,12 @@ Dữ liệu này là **dữ liệu cá nhân nhạy cảm** (liên quan tôn gi�
 
 | Khái niệm | Tiếng Anh | Định nghĩa |
 |---|---|---|
-| Người | Person | Một người trong danh sách của Hội Thánh, ở bất kỳ trạng thái nào (thân hữu, tín hữu...). Khác với **người dùng** (tài khoản đăng nhập admin, `001`) |
-| Trạng thái | Membership status | Mức gắn bó của một người với Hội Thánh. Danh sách cấu hình được (tên Anh/Việt). Khởi tạo: Thân hữu (Visitor), Tín hữu (Believer), Tín hữu chính thức (Member), Đã chuyển đi (Moved away), Đã qua đời (Deceased). Hai trạng thái cuối là **không còn sinh hoạt** |
+| Người | Person | Một người trong danh sách của Hội Thánh, dù là tín hữu hay thân hữu, đang sinh hoạt hay không. Khác với **người dùng** (tài khoản đăng nhập admin, `001`) |
+| Đức tin | Faith | **Tín hữu** (Believer): đã tin Chúa; **Thân hữu** (Non-believer): chưa tin Chúa. Danh sách cố định. Đã báp-têm hay đã gia nhập Hội Thánh thì xem ở cột mốc, không phải một trạng thái riêng |
+| Sinh hoạt | Activity | **Đang sinh hoạt** (Active), **Đã chuyển đi** (Moved away), **Đã qua đời** (Deceased). Danh sách cố định. Hai mục sau là **không còn sinh hoạt** |
 | Gia đình | Household | Một nhóm người sống chung hoặc là một gia đình, có địa chỉ chung. Mỗi người thuộc **tối đa một** gia đình, với quan hệ trong gia đình: Chủ hộ, Vợ/Chồng, Con, Cha/Mẹ, Khác |
 | Cột mốc thuộc linh | Milestone | Sự kiện có ngày trong đời sống đức tin của một người: Tin Chúa, Báp-têm, Gia nhập Hội Thánh, Kết hôn, Chuyển đến, Chuyển đi, Qua đời |
-| Ban ngành | Ministry | Nhóm phục vụ theo công việc. Khởi tạo: Ban Truyền Thông (Media Team), Ban Thờ Phượng (Worship Team), Ban Chào Mừng (Welcome Team), Ban Thông Dịch (Translation Team). Danh sách cấu hình được |
+| Ban ngành | Ministry | Nhóm phục vụ theo công việc. Khởi tạo: Ban Truyền Thông (Media Team), Ban Thờ Phượng (Worship Team), Ban Chào Mừng (Welcome Team), Ban Thông Dịch (Translation Team), Ban Thủ Quỹ (Treasury Team). Danh sách cấu hình được |
 | Nhóm nhỏ | Small group | Nhóm sinh hoạt, chăm sóc nhau theo nơi ở hoặc độ tuổi. Danh sách cấu hình được |
 | Nhóm | Group | Gọi chung ban ngành và nhóm nhỏ. Mỗi người có thể ở **nhiều** nhóm. Trong mỗi nhóm, một người là **Trưởng**, **Phó** hoặc **Thành viên** |
 | Nhóm phụ trách | Led groups | Các nhóm mà một người là Trưởng hoặc Phó. Quyết định phạm vi của chức vụ Leader (`001`) |
@@ -39,7 +40,7 @@ Theo ma trận quyền của [001-foundation/spec.md](../001-foundation/spec.md#
 | Ban ngành, nhóm nhỏ và thành viên nhóm | Xem | Xem | Xem nhóm mình phụ trách | Không | Quản lý | Quản lý | Không |
 | Sơ đồ tổ chức (xem) | Xem | Xem | Xem | Xem | Xem | Xem | Xem |
 | Sơ đồ tổ chức (sửa ban, vai trò, nhiệm kỳ) | Không | Không | Không | Không | Quản lý | Quản lý | Không |
-| Danh sách trạng thái, loại cột mốc | Không | Không | Không | Không | Quản lý | Quản lý | Không |
+| Danh sách loại cột mốc | Không | Không | Không | Không | Quản lý | Quản lý | Không |
 | Import từ Excel | Không | Không | Không | Không | Có | Có | Không |
 | Xuất, xóa hồ sơ theo yêu cầu của chủ hồ sơ | Không | Không | Không | Không | Không | Có | Không |
 
@@ -56,9 +57,9 @@ Theo ma trận quyền của [001-foundation/spec.md](../001-foundation/spec.md#
 
 Là Thư ký, lãnh đạo hoặc Leader, tôi muốn xem danh sách người của Hội Thánh và tìm nhanh một người.
 
-- **Given** tôi có quyền xem tín hữu, **when** tôi mở trang Tín hữu, **then** tôi thấy danh sách: họ tên, trạng thái, gia đình, các nhóm, điện thoại; sắp xếp theo tên; phân trang.
+- **Given** tôi có quyền xem tín hữu, **when** tôi mở trang Tín hữu, **then** tôi thấy danh sách: họ tên, đức tin, gia đình, các nhóm, điện thoại; sắp xếp theo tên; phân trang.
 - **Given** tôi gõ một phần họ tên **có hoặc không có dấu** (ví dụ "nguyen van" tìm được "Nguyễn Văn An"), hoặc một phần số điện thoại, hoặc email, **then** danh sách chỉ còn người khớp.
-- Lọc được theo trạng thái, nhóm (ban ngành hoặc nhóm nhỏ), giới tính, và "chưa xác nhận đồng ý". Mặc định ẩn người **không còn sinh hoạt**; có lựa chọn hiện cả họ.
+- Lọc được theo đức tin, sinh hoạt, nhóm (ban ngành hoặc nhóm nhỏ), giới tính, và "chưa xác nhận đồng ý". Mặc định ẩn người **không còn sinh hoạt**; có lựa chọn hiện cả họ.
 - **Given** tôi là Leader, **then** danh sách chỉ có người thuộc nhóm tôi phụ trách, dù tôi gọi thẳng API.
 - **Given** tôi là Thủ quỹ, **when** tôi tra tên, **then** tôi chỉ thấy họ tên và gia đình, không thấy liên lạc, ngày sinh hay cột mốc.
 - **Given** tôi không có quyền nào ở trên, **when** tôi vào trang Tín hữu, **then** tôi thấy trang "Không có quyền truy cập".
@@ -67,11 +68,11 @@ Là Thư ký, lãnh đạo hoặc Leader, tôi muốn xem danh sách người c�
 
 Là Thư ký hoặc Quản trị hệ thống, tôi muốn thêm và cập nhật hồ sơ một người.
 
-- Hồ sơ gồm: họ tên, tên gọi khác hoặc tên tiếng Anh, giới tính, ngày sinh, điện thoại, email, địa chỉ (nếu không lấy theo gia đình), trạng thái, gia đình và quan hệ, các nhóm, cột mốc, ghi chú chung, ngày đồng ý (hoặc "chưa xác nhận").
-- Chỉ **họ tên** và **trạng thái** là bắt buộc. Email và điện thoại kiểm tra định dạng nếu có.
+- Hồ sơ gồm: họ tên, tên gọi khác hoặc tên tiếng Anh, giới tính, ngày sinh, điện thoại, email, địa chỉ (nếu không lấy theo gia đình), đức tin, sinh hoạt, gia đình và quan hệ, các nhóm, cột mốc, ghi chú chung, ngày đồng ý (hoặc "chưa xác nhận").
+- Chỉ **họ tên** và **đức tin** là bắt buộc (sinh hoạt mặc định là Đang sinh hoạt). Email và điện thoại kiểm tra định dạng nếu có.
 - **Given** tôi lưu hồ sơ, **then** hồ sơ hiện trong danh sách, và nhật ký ghi ai, khi nào, giá trị trước và sau.
 - **Given** tôi thêm một người có họ tên trùng, hoặc cùng số điện thoại hay email với người đã có, **then** hệ thống cảnh báo và hiện người có thể trùng; tôi chọn mở người đó hoặc vẫn tạo mới.
-- **Given** một người chuyển đi hoặc qua đời, **when** tôi đổi trạng thái (kèm cột mốc tương ứng), **then** họ không còn trong danh sách mặc định nhưng hồ sơ vẫn còn. Hồ sơ **không xóa** được từ màn hình này (xem US8).
+- **Given** một người chuyển đi hoặc qua đời, **when** tôi đổi mục sinh hoạt (kèm cột mốc tương ứng), **then** họ không còn trong danh sách mặc định nhưng hồ sơ vẫn còn. Hồ sơ **không xóa** được từ màn hình này (xem US8).
 - Người có quyền xem (không có quyền sửa) mở được hồ sơ nhưng không thấy nút sửa, và server từ chối nếu họ gửi thay đổi.
 - **Given** một người có tài khoản admin, **when** Quản trị hệ thống gắn tài khoản đó với hồ sơ người, **then** hồ sơ hiện "có tài khoản admin" và tài khoản hiện tên hồ sơ. Một tài khoản gắn với tối đa một hồ sơ.
 
@@ -94,7 +95,7 @@ Là Thư ký, tôi muốn ghi các cột mốc (tin Chúa, báp-têm, gia nhập
 
 Là Thư ký, tôi muốn quản lý các ban ngành và nhóm nhỏ, và ai ở nhóm nào với vai trò gì.
 
-- **Given** tôi tạo một nhóm với loại (ban ngành hoặc nhóm nhỏ), tên tiếng Anh và tiếng Việt, mô tả, **then** nhóm hiện trong danh sách nhóm. Khởi tạo bốn ban ngành: Ban Truyền Thông (Media Team), Ban Thờ Phượng (Worship Team), Ban Chào Mừng (Welcome Team), Ban Thông Dịch (Translation Team).
+- **Given** tôi tạo một nhóm với loại (ban ngành hoặc nhóm nhỏ), tên tiếng Anh và tiếng Việt, mô tả, **then** nhóm hiện trong danh sách nhóm. Khởi tạo năm ban ngành: Ban Truyền Thông (Media Team), Ban Thờ Phượng (Worship Team), Ban Chào Mừng (Welcome Team), Ban Thông Dịch (Translation Team), Ban Thủ Quỹ (Treasury Team). Là thành viên Ban Thủ Quỹ **không** cấp quyền tài chính; quyền đó vẫn là nhiệm vụ Treasurer ở trang Người dùng (`001`).
 - **Given** tôi thêm người vào nhóm với vai trò Trưởng, Phó hoặc Thành viên, **then** trang nhóm hiện danh sách thành viên, và hồ sơ người hiện nhóm đó.
 - Một nhóm có thể có nhiều Phó; nên có một Trưởng (cảnh báo nếu nhóm không có Trưởng).
 - **Given** người là Trưởng hoặc Phó của một nhóm và hồ sơ đó gắn với tài khoản có chức vụ Leader, **then** từ lần tải trang tiếp theo họ thấy thành viên của nhóm đó. Khi họ không còn là Trưởng hoặc Phó, họ mất quyền này.
@@ -147,12 +148,12 @@ Là Thư ký hoặc Quản trị hệ thống, tôi muốn đưa danh sách đan
 - **Hai người sửa cùng một hồ sơ cùng lúc**: người lưu sau được báo hồ sơ đã thay đổi và phải tải lại; không âm thầm ghi đè.
 - **Leader vừa bị gỡ khỏi vai trò Trưởng/Phó** đang mở hồ sơ một thành viên: thao tác tiếp theo bị từ chối.
 - **Người không còn sinh hoạt** vẫn ở trong nhóm hoặc giữ vai trò trong ban: hệ thống nhắc gỡ khỏi nhóm và kết thúc nhiệm kỳ, không tự làm.
-- **Lưu trữ một trạng thái, loại nhóm hay vai trò đang được dùng**: chỉ ẩn khỏi lựa chọn mới, không xóa; dữ liệu cũ giữ nguyên.
+- **Lưu trữ một loại cột mốc, nhóm hay vai trò đang được dùng**: chỉ ẩn khỏi lựa chọn mới, không xóa; dữ liệu cũ giữ nguyên.
 - **Ngày không đầy đủ** (chỉ biết năm báp-têm): cho phép nhập năm, hoặc tháng và năm.
 - **File import sai**: không phải Excel, quá lớn (trên 2.000 dòng hoặc 5 MB), thiếu cột bắt buộc, sai mẫu: báo lỗi rõ, không ghi gì.
 - **Mất mạng khi lưu**: báo lỗi, giữ nguyên dữ liệu đã nhập trên form.
 - **Xóa hồ sơ của người đang gắn tài khoản admin**: chặn, yêu cầu gỡ gắn tài khoản trước.
-- **Song ngữ**: giao diện theo ngôn ngữ người dùng chọn. Tên nhóm, ban, vai trò, trạng thái có hai ngôn ngữ; thiếu một bản thì hiện bản còn lại. Họ tên, địa chỉ, ghi chú không dịch.
+- **Song ngữ**: giao diện theo ngôn ngữ người dùng chọn. Tên nhóm, ban, vai trò, đức tin, sinh hoạt có hai ngôn ngữ; thiếu một bản thì hiện bản còn lại. Họ tên, địa chỉ, ghi chú không dịch.
 - **Nhật ký**: mọi thao tác thêm, sửa, lưu trữ, xóa trên hồ sơ, gia đình, cột mốc, nhóm, thành viên nhóm và sơ đồ tổ chức đều ghi vào nhật ký (ghi chú thăm viếng: không lưu nội dung).
 - **Quyền không đủ** khi gọi thẳng API: bị từ chối ở cơ sở dữ liệu và server, có test chứng minh.
 
@@ -171,13 +172,14 @@ Là Thư ký hoặc Quản trị hệ thống, tôi muốn đưa danh sách đan
 ## Quyết định đã chốt
 
 - 2026-12-07: Hồ sơ lưu thông tin cơ bản: họ tên, tên gọi khác/tên tiếng Anh, giới tính, ngày sinh, điện thoại, email, địa chỉ, gia đình, cột mốc (tin Chúa, báp-têm, gia nhập...), nhóm, ghi chú chung. Không lưu CCCD, nghề nghiệp, thu nhập.
-- 2026-12-07: Danh sách gồm cả thân hữu và tín hữu, phân biệt bằng trạng thái cấu hình được.
+- 2026-12-07: Danh sách gồm cả thân hữu và tín hữu.
+- 2026-12-07 (v1.1): Bỏ danh sách trạng thái cấu hình được. Thay bằng hai mục cố định: **đức tin** (Tín hữu/Believer, Thân hữu/Non-believer) và **sinh hoạt** (Đang sinh hoạt, Đã chuyển đi, Đã qua đời). "Tín hữu chính thức" xem qua cột mốc Báp-têm, Gia nhập.
 - 2026-12-07: Có hai loại nhóm: ban ngành và nhóm nhỏ; danh sách cấu hình được trong admin. Dữ liệu liên kết với nhau: người ↔ gia đình ↔ nhóm ↔ ban điều hành ↔ tài khoản admin.
 - 2026-12-07: Sơ đồ tổ chức (các ban điều hành, vai trò, nhiệm kỳ) cấu hình trong admin; chỉ quản lý và hiển thị, không cấp quyền.
 - 2026-12-07: Spec được duyệt, gồm các diễn giải: Leader thấy thành viên nhóm mà hồ sơ gắn với tài khoản của họ là Trưởng/Phó; mọi người dùng admin xem được sơ đồ tổ chức; Thủ quỹ chỉ tra họ tên và gia đình; chỉ Quản trị hệ thống xuất và xóa hồ sơ theo yêu cầu.
 - 2026-12-07 (v1.1): Không cần mẫu văn bản thu đồng ý. Hội Thánh chỉ ghi thông tin người đã đồng ý cung cấp (thông tin cơ bản, không có CCCD); danh sách hiện có được coi là đã đồng ý khi import.
 - 2026-12-07 (v1.1): Ban điều hành khởi tạo: Ban lãnh đạo (Mục sư quản nhiệm, Chấp sự, Trưởng ban ngành và nhóm nhỏ); Ban nhân sự mở rộng (Ban lãnh đạo và Phó ban ngành, nhóm nhỏ).
-- 2026-12-07 (v1.1): Bốn ban ngành: Media Team (Ban Truyền Thông), Worship Team (Ban Thờ Phượng), Welcome Team (Ban Chào Mừng), Translation Team (Ban Thông Dịch). Tên tiếng Anh của trạng thái giữ như đề xuất.
+- 2026-12-07 (v1.1): Năm ban ngành: Media Team (Ban Truyền Thông), Worship Team (Ban Thờ Phượng), Welcome Team (Ban Chào Mừng), Translation Team (Ban Thông Dịch), Ban Thủ Quỹ (tên tiếng Anh đề xuất: Treasury Team).
 - 2026-12-07 (roadmap v0.6): Nhật ký: ghi chú thăm viếng không lưu nội dung; hồ sơ tín hữu lưu đủ trước/sau nhưng dòng nhật ký chỉ hiện với người có quyền xem tín hữu.
 
 ## Câu hỏi mở

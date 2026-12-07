@@ -40,7 +40,10 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-    // Skip Next internals, API routes, generated icons (/icon, /apple-icon: no file
-    // extension in their URL) and files with an extension (images, robots.txt...).
-    matcher: ["/((?!api|_next|_vercel|apple-icon$|icon$|.*\\..*).*)"],
+    // Skip Next internals, API routes, generated images (/icon, /apple-icon,
+    // /<locale>/opengraph-image: no file extension in their URL) and files with an
+    // extension (images, robots.txt, sitemap.xml...).
+    matcher: [
+        "/((?!api|_next|_vercel|apple-icon$|icon$|[a-z]{2}/opengraph-image|.*\\..*).*)",
+    ],
 };

@@ -27,6 +27,12 @@ export async function generateMetadata({
             default: t("churchName"),
         },
         description: t("vision"),
+        // The image itself is opengraph-image.tsx next to this layout.
+        openGraph: {
+            type: "website",
+            siteName: t("churchName"),
+            locale: locale === "vi" ? "vi_VN" : "en_US",
+        },
     };
 }
 
