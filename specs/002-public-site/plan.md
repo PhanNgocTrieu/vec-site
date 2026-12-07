@@ -156,6 +156,8 @@ Biến môi trường mới (server-only, không có tiền tố `NEXT_PUBLIC_`)
 | S4 | Đọc IP trong server action trên Vercel (`x-forwarded-for`) | Log tạm (không in IP, chỉ in có/không) trên preview | Không có IP: dùng nguồn chung `unknown`, chỉ còn giới hạn toàn trang 50/ngày |
 | S5 | Gửi email từ Resend ở chế độ thử chỉ tới hộp thư chủ tài khoản | Gửi thử trên preview | Đã biết; ghi trong README, đổi `CONTACT_INBOX` khi có tên miền |
 
+**Lighthouse (điện thoại, production, 2026-12-07)**: `/`, `/vi/give`, `/contact`: Performance 100, Accessibility 100, Best Practices 100, SEO 66. SEO chỉ trượt một mục `is-crawlable` ("trang bị chặn lập chỉ mục"), đúng thiết kế D4 khi còn chữ giữ chỗ; khi `robots.txt` mở sau ngày ra mắt thì đo lại.
+
 ## 9. Đối chiếu với spec
 
 | User story | Đáp ứng bởi |
