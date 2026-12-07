@@ -87,9 +87,10 @@
   - **Hoàn thành khi**: unit test robots (chặn khi không phải production hoặc còn chữ giữ chỗ); e2e: `sitemap.xml` có mọi trang hai ngôn ngữ kèm hreflang, `robots.txt`, admin có `noindex`, mỗi trang có `og:image` mở được, JSON-LD đọc được và có giờ nhóm.
   - Xong 2026-12-07. `src/lib/seo.ts` (`allowIndexing`, `robotsFor`, `churchJsonLd`, `jsonLdScript`), `src/lib/public-pages.ts`, `src/app/robots.ts` (kiểm quỹ thật, không phải quỹ giả của e2e), `src/app/sitemap.ts`, `opengraph-image.tsx` (S3: ● sinh lúc build, font từ `@fontsource/inter`), `og:site_name`/`og:locale` ở layout công khai. robots khi cho phép vẫn chặn `/admin`. Tiêu đề và mô tả riêng từng trang đã có từ T004–T009. 10 unit test mới (247 tổng); `tests/e2e/seo.spec.ts` 5 test; toàn bộ e2e trên bản build 233 qua.
 
-- [ ] **T011: Kiểm tra truy cập và hiển thị**
+- [x] **T011: Kiểm tra truy cập và hiển thị**
   - Thêm `@axe-core/playwright`; e2e quét a11y mọi trang công khai hai ngôn ngữ (desktop và điện thoại); kiểm tra không có thanh cuộn ngang ở 360px trên mọi trang; sửa lỗi tìm thấy (US8).
   - **Hoàn thành khi**: e2e axe không có vi phạm mức serious/critical; e2e 360px qua cho mọi trang.
+  - Xong 2026-12-07. `tests/e2e/a11y.spec.ts`: axe (WCAG 2.1 A, AA) trên 6 trang × 2 ngôn ngữ và trang 404, ở desktop và điện thoại; thêm menu điện thoại đang mở và form Liên hệ đang báo lỗi. Không tìm thấy vi phạm nào (kể cả mức nhẹ), nên không phải sửa giao diện. Test 360px chuyển từ `home-visit.spec.ts` sang đây, áp cho mọi trang. Toàn bộ e2e trên bản build 263 qua.
 
 ## E. Preview, production và tài liệu
 
