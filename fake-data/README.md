@@ -17,7 +17,7 @@
 |---|---|---|
 | `seed/` | File SQL nạp dữ liệu giả, chạy theo thứ tự tên file (`01-...`, `02-...`) | `pnpm db:reset` (đường dẫn khai báo trong `supabase/config.jsonc`) |
 | `fixtures/` | Dữ liệu dùng chung cho Vitest và Playwright (TypeScript/JSON) | `tests/unit/`, `tests/e2e/` |
-| `imports/` | File Excel mẫu để thử chức năng import | Feature `004-members` |
+| `imports/` | File Excel mẫu (dữ liệu giả) để thử chức năng import: `people-sample.xlsx`, `people-with-errors.xlsx`. Tạo lại bằng `node fake-data/imports/make-samples.mts` | Feature `004-members` |
 
 ## Danh sách file
 
