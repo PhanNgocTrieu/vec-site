@@ -1,0 +1,131 @@
+# 004: Tín hữu và tổ chức: Tasks
+
+> Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md) (cả hai đã duyệt)
+> Cập nhật: 2026-12-07
+
+## Cách dùng
+
+- Làm theo thứ tự. Mỗi task là một PR nhỏ.
+- Chỉ đánh dấu `[x]` khi tiêu chí hoàn thành đạt và test liên quan chạy qua.
+- Phát hiện spec hoặc plan sai: dừng, sửa tài liệu trước.
+- **Cần** cho biết dịch vụ bên ngoài task phụ thuộc. Không ghi nghĩa là chỉ cần máy local (Docker đang chạy).
+- **Migration**: merge vào `main` thì workflow deploy tự đưa lên production. Mỗi task có migration, sau khi merge, đưa lên staging bằng tay (README mục 5). Migration chỉ thêm (expand), chạy được với code cũ.
+- Mỗi task có migration: `pnpm db:types` và thêm dữ liệu giả vào `fake-data/seed/03-members.sql` khi bảng mới cần cho test.
+
+## Chuẩn bị dịch vụ theo thời điểm
+
+| Khi bắt đầu | Bạn cần chuẩn bị |
+|---|---|
+| T017 | Tên các cột của file Excel danh sách thành viên hiện có (chỉ tên cột, không gửi dữ liệu) |
+| T018 | Sẵn sàng tự chạy import dữ liệu thật trên production và rà soát (không cần dịch vụ mới) |
+
+---
+
+## A. Spike và database
+
+- [ ] **T001: Spike đọc Excel trong trình duyệt (S4)**
+  - So sánh các thư viện đọc `.xlsx` (còn bảo trì, không có lỗ hổng đã biết qua `pnpm audit`, kích thước khi tải động), chọn một; bản ổn định mới nhất.
+  - `fake-data/imports/people-sample.xlsx` và `people-with-errors.xlsx` (dữ liệu giả): ngày sinh dạng ngày và dạng chữ, số điện thoại dạng số (mất số 0 đầu) và dạng chữ, ô trống, dòng thừa.
+  - `src/lib/members/read-sheet.ts`: đọc sheet đầu tiên ra mảng dòng theo tên cột (chưa kiểm tra nghiệp vụ).
+  - Ghi kết quả vào plan mục 8, S4 (kể cả khi chọn phương án dự phòng CSV).
+  - **Hoàn thành khi**: unit test đọc hai file mẫu ra đúng số dòng, ngày đúng, số điện thoại giữ số 0 đầu; kết quả S4 ghi trong plan.
+
+- [ ] **T002: Hồ sơ người, gia đình, cột mốc (database, S1)**
+  - Migration `members_core`: extension `unaccent`, `pg_trgm`; `immutable_unaccent`, `normalize_phone`; bảng `people`, `households`, `milestone_types` (7 loại khởi tạo), `milestones` (plan 3.1); trigger `search_text`, `version`, lưu trữ gia đình khi hết người, trigger chặn đổi `profile_id` nếu thiếu `users.manage`.
+  - Quyền mới (plan 3.2) và gán cho chức vụ, nhiệm vụ. `can_view_person()` bản đầu: chỉ `members.view` (Leader thêm ở T003).
+  - RLS và nhật ký cho bốn bảng (plan 3.4). `src/lib/auth/permissions.ts`: thêm quyền vào kiểu `Permission`.
+  - Dữ liệu giả: `fake-data/seed/03-members.sql` (người có tên Việt có dấu, gia đình, cột mốc); hồ sơ gắn tài khoản `deacon@`, `secretary@`.
+  - **Hoàn thành khi**: pgTAP `12-members-core.test.sql`: RLS bật, `anon` không làm gì được; Pastoral/Deacon/Secretary/System admin đọc được, Media và Thủ quỹ đọc 0 dòng; chỉ `members.manage` ghi; không ai DELETE `people`; `version` tăng; `search_text` bỏ dấu đúng cả chữ tổ hợp và "đ/Đ" (S1, ghi kết quả vào plan); gia đình tự lưu trữ; gắn `profile_id` cần `users.manage`; nhật ký ghi đủ.
+
+- [ ] **T003: Nhóm và phạm vi Leader (database, S5)**
+  - Migration `groups`: bảng `groups` (năm ban ngành khởi tạo), `group_members` có lịch sử (plan D8); `my_person_id()`, `led_group_ids()`, `can_view_person()` đầy đủ (Leader); `change_group_role()`; trigger: nhóm lưu trữ không nhận thành viên, không lưu trữ nhóm còn thành viên. RLS, nhật ký.
+  - Dữ liệu giả: hai nhóm nhỏ; hồ sơ của `leader@vision-fake.test` là Trưởng một nhóm nhỏ.
+  - **Hoàn thành khi**: pgTAP `13-groups.test.sql`: Leader chỉ thấy người (và gia đình, cột mốc) trong nhóm mình là Trưởng/Phó; sau `change_group_role(..., null)` thấy 0 người; Leader chưa gắn hồ sơ thấy 0 người (S5); đổi vai trò giữ lịch sử; ràng buộc nhóm lưu trữ; chỉ `groups.manage` ghi.
+
+- [ ] **T004: Sơ đồ tổ chức (database)**
+  - Migration `org_chart`: `boards`, `board_roles`, `board_terms`; trigger chặn vòng `include_board_id`; `org_chart()`, `org_chart_history(board_id)` (plan D9). Khởi tạo Ban lãnh đạo (Mục sư quản nhiệm, Chấp sự; gồm Trưởng các nhóm) và Ban nhân sự mở rộng (gồm Ban lãnh đạo và Phó các nhóm). RLS, nhật ký.
+  - Dữ liệu giả: nhiệm kỳ Mục sư quản nhiệm, Chấp sự (một người vừa Chấp sự vừa Trưởng nhóm).
+  - **Hoàn thành khi**: pgTAP `14-org-chart.test.sql`: `org_chart()` có người gán tay và Trưởng/Phó tự động kèm tên nhóm, gộp người xuất hiện nhiều lần, bỏ nhiệm kỳ đã kết thúc (còn trong lịch sử); Media và Thủ quỹ gọi được `org_chart()` nhưng đọc 0 dòng ở bảng; vòng lặp ban bị chặn; chỉ `org_chart.manage` ghi.
+
+- [ ] **T005: Ghi chú thăm viếng và nhật ký theo quyền (database)**
+  - Migration `pastoral_notes`: bảng, RLS (plan 3.4), trigger chặn đổi `person_id`/`author_id`, `audit.log_pastoral_note()`.
+  - Migration `members_audit`: `audit.table_permissions` (plan 3.4); thay `audit_log_entries()`, `audit_log_tables()` để lọc theo quyền; tên người được nói tới lấy cả từ `people`.
+  - Trang Nhật ký: tên Anh/Việt cho các bảng mới.
+  - **Hoàn thành khi**: pgTAP `15-pastoral-notes.test.sql`: Pastoral/Deacon thấy mọi ghi chú, Leader chỉ của người trong nhóm mình, Secretary/System admin/Thủ quỹ đọc 0 dòng; chỉ tác giả sửa; không ai xóa; nhật ký ghi chú không có nội dung. `16-members-audit.test.sql`: dòng nhật ký `people` chỉ trả cho người có `members.view`, dòng `pastoral_notes` chỉ cho `pastoral_notes.access`; System admin không thấy dòng ghi chú nào. Test nhật ký có sẵn (`10-read-audit-log`) vẫn qua.
+
+- [ ] **T006: Xóa hồ sơ theo yêu cầu (database, S3)**
+  - Migration: `erase_person(person_id, typed_name)` (plan D11); sửa `audit.prevent_change()` cho cờ `audit.erasing`; thêm hành động `erase` vào nhật ký.
+  - **Hoàn thành khi**: pgTAP `17-erase-person.test.sql`: xóa hồ sơ, cột mốc, thành viên nhóm, nhiệm kỳ, ghi chú; nhật ký về người đó chỉ còn một dòng `erase` không có dữ liệu cá nhân; gõ sai tên hoặc hồ sơ gắn tài khoản → từ chối, không xóa gì; người không có `members.erase` bị từ chối; role `authenticated` tự đặt `audit.erasing` rồi xóa nhật ký → vẫn bị từ chối (S3, ghi kết quả vào plan).
+
+- [ ] **T007: Hàm tìm kiếm, tra tên, tìm trùng, import (database, S2)**
+  - Migration `members_functions`: `search_people()` (invoker; bộ lọc plan 3.3; mặc định ẩn người không còn sinh hoạt), `person_lookup()`, `possible_duplicates()`, `import_people(rows jsonb)`.
+  - S2: đo `search_people` với 2.000 người giả (script tạo dữ liệu tạm trong test, không vào seed) bằng `explain analyze`; ghi kết quả vào plan.
+  - **Hoàn thành khi**: pgTAP `18-members-functions.test.sql`: "nguyen van" tìm được "Nguyễn Văn …", tìm theo một phần số điện thoại và email; mọi bộ lọc; Leader chỉ nhận người trong phạm vi; Thủ quỹ: `search_people` 0 dòng, `person_lookup` đúng ba cột; `possible_duplicates` khớp họ tên không dấu, số điện thoại (`+84`/`0`), email; `import_people` có một dòng sai → không thêm dòng nào; S2 ghi trong plan.
+
+## B. Màn hình
+
+- [ ] **T008: Menu và danh sách Tín hữu**
+  - Mục menu (plan 5) trong `nav-items.ts`. Trang `/admin/people`: tìm (debounce, URL), lọc, phân trang, bảng desktop và thẻ điện thoại, trạng thái trống. Thủ quỹ: chỉ ô tra tên với họ tên và gia đình. Không có quyền → trang "Không có quyền truy cập". Namespace `Members` (en, vi).
+  - **Hoàn thành khi**: unit test menu theo quyền; e2e: Secretary tìm "nguyen van" và lọc; Leader chỉ thấy người nhóm mình; Thủ quỹ không thấy điện thoại, email; Media bị từ chối; 360px không cuộn ngang; axe không có lỗi serious/critical.
+
+- [ ] **T009: Thêm và sửa hồ sơ**
+  - `/admin/people/new`, `/admin/people/[id]/edit`: `PersonForm` (react-hook-form + zod `src/lib/validation/person.ts`), cảnh báo trùng (mở người đó / vẫn tạo), ô đồng ý đánh dấu sẵn, `version` và thông báo hồ sơ đã thay đổi, đổi sinh hoạt gợi ý cột mốc và nhắc gỡ khỏi nhóm, ban (plan 4.1–4.3).
+  - **Hoàn thành khi**: unit test schema; e2e: thêm người (trùng → cảnh báo → vẫn tạo), sửa, đổi sang Đã chuyển đi → ẩn khỏi danh sách mặc định; hai tab sửa cùng hồ sơ → tab sau báo, giữ nội dung; Deacon (chỉ xem) không có nút sửa và server từ chối nếu gửi.
+
+- [ ] **T010: Trang hồ sơ, cột mốc, loại cột mốc**
+  - `/admin/people/[id]`: phần Thông tin, Gia đình, Nhóm, Cột mốc (dòng thời gian, ngày theo độ chính xác). Thêm, sửa, xóa cột mốc (`members.manage`). `/admin/settings/milestone-types`: thêm, sửa tên, lưu trữ.
+  - **Hoàn thành khi**: unit test định dạng ngày theo độ chính xác ("2015", "03/2015"); e2e: thêm cột mốc chỉ có năm, dòng thời gian đúng thứ tự; lọc "báp-têm trong khoảng" ở danh sách; loại cột mốc lưu trữ không còn trong lựa chọn mới nhưng cột mốc cũ vẫn hiện.
+
+- [ ] **T011: Gia đình**
+  - `/admin/households`, `/admin/households/[id]`: tạo gia đình, thêm người với quan hệ, chuyển người sang gia đình khác; hồ sơ hiện các thành viên còn lại; địa chỉ chung.
+  - **Hoàn thành khi**: e2e: tạo gia đình, thêm hai người, chuyển một người sang gia đình khác (rời gia đình cũ), gia đình hết người không còn trong danh sách.
+
+- [ ] **T012: Ban ngành và nhóm nhỏ**
+  - `/admin/groups`, `/admin/groups/new`, `/admin/groups/[id]`: lọc theo loại, số thành viên; thêm người với vai trò, đổi vai trò, rời nhóm (`change_group_role`); cảnh báo nhóm không có Trưởng; lưu trữ. Leader xem nhóm mình phụ trách.
+  - **Hoàn thành khi**: e2e: Secretary tạo nhóm nhỏ, thêm Trưởng và thành viên; nhóm không Trưởng có cảnh báo; Leader thấy thành viên nhóm mình, bỏ Trưởng → Leader không còn thấy (lần tải sau); nhóm lưu trữ không thêm được người.
+
+- [ ] **T013: Sơ đồ tổ chức**
+  - `/admin/org-chart` (mọi người dùng admin): các ban, vai trò, người, ngày bắt đầu; lịch sử nhiệm kỳ. `/admin/org-chart/manage` (`org_chart.manage`): ban, vai trò, nhiệm kỳ, các cờ tự động. Namespace `OrgChart`.
+  - **Hoàn thành khi**: e2e: Media xem sơ đồ ở hai ngôn ngữ, không có liên lạc; Secretary gán Chấp sự, kết thúc nhiệm kỳ → vào lịch sử; đổi Trưởng ở trang nhóm → sơ đồ đổi theo; Media vào trang quản lý → không có quyền.
+
+- [ ] **T014: Ghi chú thăm viếng**
+  - Phần Ghi chú trong hồ sơ (chỉ tải khi có `pastoral_notes.access`): thêm (ngày, nội dung), sửa ghi chú của mình, mới nhất ở trên, tên người viết. Namespace `PastoralNotes`.
+  - **Hoàn thành khi**: e2e: Deacon thêm và sửa ghi chú của mình, không sửa được ghi chú người khác; Secretary và System admin không thấy phần ghi chú (không có số lượng); Leader thấy ghi chú người trong nhóm mình; trang Nhật ký của System admin không có dòng ghi chú.
+
+- [ ] **T015: Gắn tài khoản admin với hồ sơ**
+  - Trong hồ sơ (cần `members.manage` và `users.manage`): chọn tài khoản chưa gắn, gỡ gắn. Hồ sơ hiện "có tài khoản admin"; trang Người dùng hiện tên hồ sơ.
+  - **Hoàn thành khi**: e2e: System admin gắn tài khoản Leader với một hồ sơ là Trưởng nhóm → Leader thấy thành viên nhóm đó; một tài khoản không gắn được hai hồ sơ; Secretary không thấy nút gắn.
+
+- [ ] **T016: Xuất và xóa hồ sơ theo yêu cầu**
+  - `GET /admin/people/[id]/export` (plan D13). Nút "Xuất hồ sơ" và "Xóa theo yêu cầu" (hộp xác nhận gõ lại họ tên) cho `members.erase`. Trang Nhật ký hiển thị hành động `erase`.
+  - **Hoàn thành khi**: e2e: System admin tải JSON (có hồ sơ, gia đình, nhóm, cột mốc; không có ghi chú thăm viếng); gõ sai tên → không xóa; gõ đúng → hồ sơ biến mất, nhật ký có dòng "đã xóa theo yêu cầu"; Secretary không có hai nút và route trả 403.
+
+- [ ] **T017: Import từ Excel**
+  - `/admin/people/import` (`members.import`): tải mẫu, đọc file trong trình duyệt (T001), kiểm tra cột và từng dòng (`src/lib/validation/import.ts`), tìm trùng, bảng xem trước (bỏ chọn dòng, bỏ qua / vẫn tạo dòng trùng), ô đồng ý đánh dấu sẵn, xác nhận, tổng kết (plan 4.6). Tên cột theo file Excel thật. Namespace `MemberImport`.
+  - **Hoàn thành khi**: unit test schema dòng import (lỗi kèm lý do bằng hai ngôn ngữ), giới hạn 2.000 dòng và 5 MB; e2e với file mẫu giả: xem trước có dòng lỗi và dòng trùng, xác nhận → đúng số đã thêm và bỏ qua, hồ sơ có ngày đồng ý; file sai định dạng → báo lỗi, không ghi gì.
+  - **Cần**: tên cột file Excel thật.
+
+## C. Production và tài liệu
+
+- [ ] **T018: Production và tài liệu**
+  - Kiểm tra trên preview (staging): luồng chính với tài khoản giả. Trên production: migration đã chạy, `check:no-fake-data` qua.
+  - README: các trang mới, quyền mới, quy trình import và xóa theo yêu cầu. `fake-data/README.md`: hồ sơ giả và tài khoản gắn hồ sơ. Roadmap: trạng thái `004`.
+  - Bạn import danh sách thật trên production và rà soát vài hồ sơ.
+  - **Hoàn thành khi**: các kiểm tra trên đạt; tài liệu khớp code.
+  - **Cần**: Supabase staging, production; file Excel thật (chỉ ở máy bạn).
+
+---
+
+## Đối chiếu user story
+
+| User story | Tasks |
+|---|---|
+| US1 Danh sách và tìm kiếm | T002, T003, T007, T008 |
+| US2 Hồ sơ một người | T002, T007, T009, T015 |
+| US3 Gia đình | T002, T011 |
+| US4 Cột mốc thuộc linh | T002, T007, T010 |
+| US5 Ban ngành và nhóm nhỏ | T003, T012 |
+| US6 Sơ đồ tổ chức | T004, T013 |
+| US7 Ghi chú thăm viếng | T005, T014 |
+| US8 Đồng ý, xuất, xóa | T002, T006, T009, T016 |
+| US9 Import Excel | T001, T007, T017, T018 |
