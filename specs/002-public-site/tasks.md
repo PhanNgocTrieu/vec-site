@@ -82,9 +82,10 @@
 
 ## D. SEO và chất lượng
 
-- [ ] **T010: Sitemap, robots, ảnh chia sẻ, dữ liệu có cấu trúc**
+- [x] **T010: Sitemap, robots, ảnh chia sẻ, dữ liệu có cấu trúc**
   - `src/app/sitemap.ts`, `src/app/robots.ts` (D4), `robots: noindex` cho admin, `opengraph-image.tsx` theo ngôn ngữ (S3, ghi kết quả vào plan), JSON-LD `Church` trên trang chủ, tiêu đề và mô tả riêng cho mỗi trang (US7).
   - **Hoàn thành khi**: unit test robots (chặn khi không phải production hoặc còn chữ giữ chỗ); e2e: `sitemap.xml` có mọi trang hai ngôn ngữ kèm hreflang, `robots.txt`, admin có `noindex`, mỗi trang có `og:image` mở được, JSON-LD đọc được và có giờ nhóm.
+  - Xong 2026-12-07. `src/lib/seo.ts` (`allowIndexing`, `robotsFor`, `churchJsonLd`, `jsonLdScript`), `src/lib/public-pages.ts`, `src/app/robots.ts` (kiểm quỹ thật, không phải quỹ giả của e2e), `src/app/sitemap.ts`, `opengraph-image.tsx` (S3: ● sinh lúc build, font từ `@fontsource/inter`), `og:site_name`/`og:locale` ở layout công khai. robots khi cho phép vẫn chặn `/admin`. Tiêu đề và mô tả riêng từng trang đã có từ T004–T009. 10 unit test mới (247 tổng); `tests/e2e/seo.spec.ts` 5 test; toàn bộ e2e trên bản build 233 qua.
 
 - [ ] **T011: Kiểm tra truy cập và hiển thị**
   - Thêm `@axe-core/playwright`; e2e quét a11y mọi trang công khai hai ngôn ngữ (desktop và điện thoại); kiểm tra không có thanh cuộn ngang ở 360px trên mọi trang; sửa lỗi tìm thấy (US8).

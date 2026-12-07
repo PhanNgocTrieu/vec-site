@@ -27,3 +27,8 @@ export function localeAlternates(
         },
     };
 }
+
+/** Absolute address of a public page in one language, for example https://…/vi/about. */
+export function publicPageUrl(href: string, locale: Locale): string {
+    return new URL(getPathname({ href, locale }), SITE_URL).toString();
+}

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale } from "next-intl/server";
 import { inter } from "@/styles/fonts";
@@ -7,6 +8,11 @@ import "../../globals.css";
 // so admin routes render per request instead of from a prerendered shell.
 // Each admin page must also export `instant = false` (checked by tests/unit/admin-pages.test.ts).
 export const instant = false;
+
+// Never in search results, whatever robots.txt says (002 plan D4).
+export const metadata: Metadata = {
+    robots: { index: false, follow: false },
+};
 
 export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
     const locale = await getLocale();
