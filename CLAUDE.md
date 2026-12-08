@@ -22,6 +22,12 @@ Rules:
 - If implementation reveals that the spec is wrong or incomplete, stop and raise it. Do not silently diverge.
 - New ideas outside the current feature go to the roadmap backlog, not into the current work.
 
+## Change discipline (agreed with the owner)
+
+- Change only what the current task needs. Never remove or rewrite features, files, tests or docs unrelated to it. If you think something else should change, ask first.
+- Any change to the agreed plan or approach (a different design, dropping a step, a new dependency or tool) needs the owner's approval before code. Raise it, do not decide alone.
+- No shortcuts or patches "just to make it work". Follow the architecture already in the repo end to end (same helpers, patterns, layers); if the right fix is bigger than the task, stop and say so instead of working around it.
+
 ## Stack
 
 - Next.js (App Router), TypeScript (strict), Tailwind CSS, shadcn/ui
@@ -101,6 +107,7 @@ Package manager: pnpm 12 (version in `packageManager`; Node 26 ships without cor
 - `pnpm check:i18n`: compare `messages/*.json` with `en.json` (error on keys missing from English and on untranslated public-site keys, warning on other untranslated keys)
 - `pnpm check:vietqr-reference [image]`: on your machine only, compare our VietQR builder with a real bank-app QR kept in git-ignored `private/` (prints no account number); writes `private/vietqr-test-with-note.png` to scan
 - `pnpm check:launch`: list what still stops the public site from launching (placeholders `[Content needed]`/`[Cần nội dung]`, no service times, no giving fund). CI only warns; must pass before launch. Church facts live in `src/content/` (real public info only)
+- `pnpm check:ui <path>... [--as <fake user>] [--mobile] [--full] [--screenshot]`: text report of pages (status, redirect, horizontal scroll, cut-off text, axe, console errors, accessibility tree). Use it instead of reading screenshots (skill `ui-check`). Needs `pnpm db:start`
 - `pnpm test:e2e`: Playwright in `tests/e2e/` (desktop and mobile; `*.exclusive.spec.ts` change shared seeded accounts and run alone afterwards, in project `exclusive`). Starts `pnpm dev` itself; reads Supabase local keys from `supabase status`, so run `pnpm db:start` first. Emails are read from Mailpit via `tests/e2e/helpers/mailpit.ts`
 
 `main` is protected: changes reach it only through a PR whose CI job "Lint, test and build" passed (admins included, no force-push). Work on a branch, push it, open a PR, merge after CI. The repo is **public**: never commit secrets, real data or real emails.

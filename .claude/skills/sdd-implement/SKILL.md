@@ -22,7 +22,9 @@ Process reference: `spec-drv-dev/vec-site/README.md`. Checklist: `spec-drv-dev/v
 ## While coding
 
 - Follow `CLAUDE.md`: RLS on every table, server-side permission checks, no secrets client-side, fake data only in `fake-data/`, all UI strings through i18n in both `en.json` and `vi.json`, design tokens instead of raw colors, money as integer VND.
+- Follow "Change discipline" in `CLAUDE.md`: touch only what this task needs, ask before removing anything unrelated or changing the agreed approach, no shortcuts around the existing architecture.
 - Write the tests named in the completion criteria.
+- Check UI as text with `pnpm check:ui` (skill `ui-check`), not by reading screenshots.
 - For a spike: record the result and decision in section 9 of the plan, including when the fallback is chosen.
 
 ## Finish
