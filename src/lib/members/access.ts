@@ -7,6 +7,12 @@ export const PEOPLE_PAGE_PERMISSIONS = [
     "members.lookup",
 ] as const satisfies readonly Permission[];
 
+/** Households and profiles: everyone, or a Leader's people (RLS decides). Not the lookup. */
+export const HOUSEHOLD_PAGE_PERMISSIONS = [
+    "members.view",
+    "members.view_led",
+] as const satisfies readonly Permission[];
+
 /**
  * What the people page shows: the full list (everyone, or a Leader's groups; RLS decides
  * who is in it), the name lookup only (Treasurer: names and households, no contact

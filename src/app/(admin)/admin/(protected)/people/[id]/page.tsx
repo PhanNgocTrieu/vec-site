@@ -5,8 +5,10 @@ import { notFound } from "next/navigation";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { can, requireAnyPermission } from "@/lib/auth/permissions";
+import { HOUSEHOLD_PAGE_PERMISSIONS } from "@/lib/members/access";
 import type { Precision } from "@/lib/members/milestone-date";
 import { createClient } from "@/lib/supabase/server";
+import { RELATIONS, type Relation } from "@/lib/validation/household";
 import { MilestoneTimeline } from "./MilestoneTimeline";
 
 // Admin pages render per request (see the admin layout).
@@ -16,9 +18,6 @@ export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations("Members");
     return { title: t("profileTitle") };
 }
-
-/** Who may open a profile: everyone (members.view) or a Leader's groups (RLS decides). */
-const PROFILE_PERMISSIONS = ["members.view", "members.view_led"] as const;
 
 type Named = { name_en: string | null; name_vi: string | null };
 
@@ -30,7 +29,7 @@ type Named = { name_en: string | null; name_vi: string | null };
 export default async function PersonPage({
     params,
 }: PageProps<"/admin/people/[id]">) {
-    const user = await requireAnyPermission(PROFILE_PERMISSIONS);
+    const user = await requireAnyPermission(HOUSEHOLD_PAGE_PERMISSIONS);
     const canManage = can(user, "members.manage");
     const { id } = await params;
     if (!z.uuid().safeParse(id).success) notFound();
@@ -48,7 +47,7 @@ export default async function PersonPage({
         supabase
             .from("people")
             .select(
-                "id, full_name, other_name, gender, birth_date, phone, email, address, faith, activity, note, consent_on, household_relation, households (id, name, address)",
+                "id, full_name, other_name, gender, birth_date, phone, email, address, faith, activity, note, consent_on, household_relation, households (id, name, address, people (id, full_name, household_relation))",
             )
             .eq("id", id)
             .maybeSingle(),
@@ -79,6 +78,15 @@ export default async function PersonPage({
     if (types.error) throw types.error;
     const p = person.data;
     const household = p.households;
+    // The other people of the household (RLS: a Leader sees only those in scope).
+    const rank = (r: string | null) => RELATIONS.indexOf(r as Relation);
+    const others = (household?.people ?? [])
+        .filter((o) => o.id !== p.id)
+        .sort(
+            (a, b) =>
+                rank(a.household_relation) - rank(b.household_relation) ||
+                a.full_name.localeCompare(b.full_name, locale),
+        );
 
     const date = (value: string) =>
         // Noon UTC: the same calendar day in Vietnam whatever the server's zone.
@@ -161,16 +169,45 @@ export default async function PersonPage({
                 <h2 id="household" className="text-lg font-semibold">
                     {t("sections.household")}
                 </h2>
-                <p className="text-sm">
-                    {household
-                        ? t("householdWithRelation", {
-                              household: household.name,
-                              relation: t(
-                                  `relation.${p.household_relation as "head" | "spouse" | "child" | "parent" | "other"}`,
-                              ),
-                          })
-                        : t("noHousehold")}
-                </p>
+                {household ? (
+                    <div className="flex flex-col gap-2 text-sm">
+                        <p>
+                            <Link
+                                href={`/admin/households/${household.id}`}
+                                className="text-brand-gold-text font-medium underline underline-offset-4"
+                            >
+                                {household.name}
+                            </Link>
+                            {" · "}
+                            {t(`relation.${p.household_relation as Relation}`)}
+                        </p>
+                        {others.length > 0 && (
+                            <ul
+                                aria-label={t("householdOthers")}
+                                className="flex flex-col gap-1"
+                            >
+                                {others.map((o) => (
+                                    <li key={o.id}>
+                                        <Link
+                                            href={`/admin/people/${o.id}`}
+                                            className="underline-offset-4 hover:underline"
+                                        >
+                                            {o.full_name}
+                                        </Link>
+                                        <span className="text-muted-foreground">
+                                            {" · "}
+                                            {t(
+                                                `relation.${o.household_relation as Relation}`,
+                                            )}
+                                        </span>
+                                    </li>
+                                ))}
+                            </ul>
+                        )}
+                    </div>
+                ) : (
+                    <p className="text-sm">{t("noHousehold")}</p>
+                )}
             </section>
 
             <section aria-labelledby="groups" className="flex flex-col gap-3">

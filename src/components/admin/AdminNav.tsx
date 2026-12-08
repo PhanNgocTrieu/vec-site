@@ -3,6 +3,7 @@
 import {
     Contact,
     Flag,
+    House,
     LayoutDashboard,
     ScrollText,
     Tags,
@@ -19,6 +20,7 @@ import type { NavItem, NavKey } from "./nav-items";
 const ICONS: Record<NavKey, LucideIcon> = {
     dashboard: LayoutDashboard,
     people: Contact,
+    households: House,
     users: Users,
     titles: Tags,
     milestoneTypes: Flag,

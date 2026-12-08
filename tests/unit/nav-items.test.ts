@@ -20,16 +20,16 @@ describe("admin menu", () => {
     });
 
     it("shows Members to anyone with one of the people permissions (004)", () => {
-        for (const permission of [
-            "members.view",
-            "members.view_led",
-            "members.lookup",
-        ]) {
+        for (const permission of ["members.view", "members.view_led"]) {
             expect(
                 visibleNavItems((p) => p === permission).map((i) => i.key),
                 permission,
-            ).toEqual(["dashboard", "people", "account"]);
+            ).toEqual(["dashboard", "people", "households", "account"]);
         }
+        // The Treasurer's name lookup: no households.
+        expect(
+            visibleNavItems((p) => p === "members.lookup").map((i) => i.key),
+        ).toEqual(["dashboard", "people", "account"]);
         expect(
             visibleNavItems((p) => p === "org_chart.view").map((i) => i.key),
         ).toEqual(["dashboard", "account"]);
