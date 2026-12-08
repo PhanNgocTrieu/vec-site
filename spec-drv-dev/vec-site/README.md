@@ -2,7 +2,7 @@
 
 Tài liệu này mô tả cách **dự án vec-site** được xây dựng: **viết đặc tả trước, code sau**. Áp dụng cho mọi feature, dù người thực hiện là developer hay AI agent (Claude Code).
 
-> Đây là phần **áp dụng** SDD vào dự án này (đường dẫn, công cụ, quy ước cụ thể). Kiến thức chung về SDD, không phụ thuộc dự án, nằm ở [`../knowledge/`](../knowledge/README.md).
+> Đây là phần **áp dụng** SDD vào dự án này (đường dẫn, công cụ, quy ước cụ thể). Kiến thức chung về SDD, không phụ thuộc dự án, được giữ ở một kho riêng ngoài repo này.
 
 ## 1. Ý tưởng chính
 
@@ -44,7 +44,6 @@ Tài liệu này mô tả cách **dự án vec-site** được xây dựng: **vi
 CLAUDE.md                      ← "hiến pháp": nguyên tắc chung, stack, quy ước, bảo mật (tiếng Anh, cho AI agent)
 spec-drv-dev/                  ← tài liệu về SDD
   README.md                    ← mục lục
-  knowledge/                   ← kiến thức SDD chung (để học, không phụ thuộc dự án)
   vec-site/                    ← quy trình áp dụng cho dự án này (thư mục này)
     README.md                  ← quy trình
     checklists.md              ← checklist duyệt từng bước
