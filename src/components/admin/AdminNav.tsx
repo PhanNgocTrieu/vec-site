@@ -2,6 +2,7 @@
 
 import {
     Contact,
+    Flag,
     LayoutDashboard,
     ScrollText,
     Tags,
@@ -20,6 +21,7 @@ const ICONS: Record<NavKey, LucideIcon> = {
     people: Contact,
     users: Users,
     titles: Tags,
+    milestoneTypes: Flag,
     auditLog: ScrollText,
     account: UserRound,
 };

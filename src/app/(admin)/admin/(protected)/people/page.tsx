@@ -300,7 +300,13 @@ async function PeopleList({
                                 className="rounded-lg border p-3 text-sm"
                             >
                                 <p className="font-medium">
-                                    <span data-person-name>{p.full_name}</span>
+                                    <Link
+                                        href={`/admin/people/${p.id}`}
+                                        data-person-name
+                                        className="underline-offset-4 hover:underline"
+                                    >
+                                        {p.full_name}
+                                    </Link>
                                     {p.other_name && (
                                         <span className="text-muted-foreground font-normal">
                                             {" "}
@@ -381,9 +387,13 @@ async function PeopleList({
                                             scope="row"
                                             className="px-3 py-2 font-medium"
                                         >
-                                            <span data-person-name>
+                                            <Link
+                                                href={`/admin/people/${p.id}`}
+                                                data-person-name
+                                                className="underline-offset-4 hover:underline"
+                                            >
                                                 {p.full_name}
-                                            </span>
+                                            </Link>
                                             {p.other_name && (
                                                 <span className="text-muted-foreground font-normal">
                                                     {" "}

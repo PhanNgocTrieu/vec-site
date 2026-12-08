@@ -230,7 +230,8 @@
             "users": "Users",
             "titles": "Titles",
             "auditLog": "Audit log",
-            "account": "My account"
+            "account": "My account",
+            "milestoneTypes": "Milestone types"
         }
     },
     "Login": {
@@ -598,6 +599,92 @@
                 "died": "Passed away"
             },
             "stillIn": "Still listed in: {list}. Remove them on the group or org chart page if needed."
+        },
+        "profileTitle": "Profile",
+        "sections": {
+            "info": "Details",
+            "household": "Household",
+            "groups": "Groups",
+            "milestones": "Milestones"
+        },
+        "consent": "Consent",
+        "consentOn": "Confirmed on {date}",
+        "householdWithRelation": "{household} ({relation})",
+        "relation": {
+            "head": "Head",
+            "spouse": "Spouse",
+            "child": "Child",
+            "parent": "Parent",
+            "other": "Other"
+        },
+        "noGroups": "Not in any group."
+    },
+    "Milestones": {
+        "empty": "No milestones yet.",
+        "add": "Add milestone",
+        "edit": "Edit",
+        "editLabel": "Edit milestone {name}",
+        "delete": "Delete",
+        "deleteLabel": "Delete milestone {name}",
+        "deleteTitle": "Delete this milestone?",
+        "deleteBody": "“{milestone}” will be removed from the profile. The audit log keeps a record.",
+        "deleteConfirm": "Delete milestone",
+        "cancel": "Cancel",
+        "save": "Save milestone",
+        "saving": "Saving…",
+        "choose": "Choose…",
+        "unknown": "Not known",
+        "archivedType": "{name} (archived)",
+        "addForm": "Add milestone",
+        "editForm": "Edit milestone",
+        "dateHint": "Only the year is required. Leave month or day as “Not known” if you are not sure.",
+        "fields": {
+            "type": "Milestone",
+            "date": "Date",
+            "year": "Year",
+            "month": "Month",
+            "day": "Day",
+            "note": "Note"
+        },
+        "errors": {
+            "typeRequired": "Choose a milestone.",
+            "yearRequired": "Enter the year.",
+            "dateInvalid": "This date does not exist. Check the year, month and day.",
+            "dateFuture": "The date cannot be in the future.",
+            "tooLong": "This is too long.",
+            "invalid": "Some details are not valid. Check and try again.",
+            "archivedType": "This milestone type is archived. Choose another.",
+            "notFound": "This milestone no longer exists.",
+            "failed": "Something went wrong. Please try again."
+        }
+    },
+    "MilestoneTypes": {
+        "title": "Milestone types",
+        "intro": "The kinds of milestones offered on profiles. Archive a type you no longer use: it is not offered for new milestones, but milestones that have it keep it.",
+        "addHeading": "Add a type",
+        "add": "Add type",
+        "save": "Save",
+        "cancel": "Cancel",
+        "rename": "Rename",
+        "renameLabel": "Rename {name}",
+        "archive": "Archive",
+        "archiveLabel": "Archive {name}",
+        "restore": "Use again",
+        "restoreLabel": "Use {name} again",
+        "archived": "archived",
+        "addForm": "Add a milestone type",
+        "renameForm": "Rename milestone type",
+        "fields": {
+            "nameEn": "Name in English",
+            "nameVi": "Name in Vietnamese"
+        },
+        "errors": {
+            "nameEnRequired": "Enter the English name.",
+            "nameViRequired": "Enter the Vietnamese name.",
+            "tooLong": "This is too long.",
+            "invalid": "These names are not valid.",
+            "notFound": "This type no longer exists.",
+            "failed": "Something went wrong. Please try again."
         }
     }
 }

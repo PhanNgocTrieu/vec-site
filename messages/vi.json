@@ -230,7 +230,8 @@
             "users": "Người dùng",
             "titles": "Chức danh",
             "auditLog": "Nhật ký thao tác",
-            "account": "Tài khoản của tôi"
+            "account": "Tài khoản của tôi",
+            "milestoneTypes": "Loại cột mốc"
         }
     },
     "Login": {
@@ -598,6 +599,92 @@
                 "died": "Qua đời"
             },
             "stillIn": "Vẫn còn trong: {list}. Gỡ ở trang nhóm hoặc sơ đồ tổ chức nếu cần."
+        },
+        "profileTitle": "Hồ sơ",
+        "sections": {
+            "info": "Thông tin",
+            "household": "Gia đình",
+            "groups": "Nhóm",
+            "milestones": "Cột mốc"
+        },
+        "consent": "Đồng ý",
+        "consentOn": "Đã xác nhận ngày {date}",
+        "householdWithRelation": "{household} ({relation})",
+        "relation": {
+            "head": "Chủ hộ",
+            "spouse": "Vợ/Chồng",
+            "child": "Con",
+            "parent": "Cha/Mẹ",
+            "other": "Khác"
+        },
+        "noGroups": "Chưa ở nhóm nào."
+    },
+    "Milestones": {
+        "empty": "Chưa có cột mốc.",
+        "add": "Thêm cột mốc",
+        "edit": "Sửa",
+        "editLabel": "Sửa cột mốc {name}",
+        "delete": "Xóa",
+        "deleteLabel": "Xóa cột mốc {name}",
+        "deleteTitle": "Xóa cột mốc này?",
+        "deleteBody": "“{milestone}” sẽ bị gỡ khỏi hồ sơ. Nhật ký vẫn lưu lại.",
+        "deleteConfirm": "Xóa cột mốc",
+        "cancel": "Hủy",
+        "save": "Lưu cột mốc",
+        "saving": "Đang lưu…",
+        "choose": "Chọn…",
+        "unknown": "Không rõ",
+        "archivedType": "{name} (đã lưu trữ)",
+        "addForm": "Thêm cột mốc",
+        "editForm": "Sửa cột mốc",
+        "dateHint": "Chỉ bắt buộc năm. Để tháng hoặc ngày là “Không rõ” nếu không chắc.",
+        "fields": {
+            "type": "Cột mốc",
+            "date": "Ngày",
+            "year": "Năm",
+            "month": "Tháng",
+            "day": "Ngày",
+            "note": "Ghi chú"
+        },
+        "errors": {
+            "typeRequired": "Chọn cột mốc.",
+            "yearRequired": "Nhập năm.",
+            "dateInvalid": "Ngày này không có thật. Kiểm tra lại năm, tháng, ngày.",
+            "dateFuture": "Ngày không được ở tương lai.",
+            "tooLong": "Nội dung quá dài.",
+            "invalid": "Có thông tin chưa hợp lệ. Kiểm tra rồi thử lại.",
+            "archivedType": "Loại cột mốc này đã lưu trữ. Chọn loại khác.",
+            "notFound": "Cột mốc này không còn.",
+            "failed": "Có lỗi xảy ra. Vui lòng thử lại."
+        }
+    },
+    "MilestoneTypes": {
+        "title": "Loại cột mốc",
+        "intro": "Các loại cột mốc dùng trong hồ sơ. Lưu trữ loại không còn dùng: loại đó không còn trong lựa chọn khi thêm cột mốc mới, nhưng các cột mốc cũ vẫn giữ.",
+        "addHeading": "Thêm loại",
+        "add": "Thêm loại",
+        "save": "Lưu",
+        "cancel": "Hủy",
+        "rename": "Đổi tên",
+        "renameLabel": "Đổi tên {name}",
+        "archive": "Lưu trữ",
+        "archiveLabel": "Lưu trữ {name}",
+        "restore": "Dùng lại",
+        "restoreLabel": "Dùng lại {name}",
+        "archived": "đã lưu trữ",
+        "addForm": "Thêm loại cột mốc",
+        "renameForm": "Đổi tên loại cột mốc",
+        "fields": {
+            "nameEn": "Tên tiếng Anh",
+            "nameVi": "Tên tiếng Việt"
+        },
+        "errors": {
+            "nameEnRequired": "Nhập tên tiếng Anh.",
+            "nameViRequired": "Nhập tên tiếng Việt.",
+            "tooLong": "Nội dung quá dài.",
+            "invalid": "Tên chưa hợp lệ.",
+            "notFound": "Loại này không còn.",
+            "failed": "Có lỗi xảy ra. Vui lòng thử lại."
         }
     }
 }
