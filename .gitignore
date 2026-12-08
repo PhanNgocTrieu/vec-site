@@ -53,3 +53,7 @@ next-env.d.ts
 # real reference files kept on this machine only (for example a real bank QR used to check
 # the VietQR builder, 002 S1); never committed: the repo is public
 /private/
+
+# bug screenshots: local only (bugs/README.md)
+/bugs/*
+!/bugs/README.md
