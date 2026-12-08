@@ -227,6 +227,7 @@
             "label": "Menu quản lý",
             "dashboard": "Tổng quan",
             "people": "Tín hữu",
+            "households": "Gia đình",
             "users": "Người dùng",
             "titles": "Chức danh",
             "auditLog": "Nhật ký thao tác",
@@ -609,7 +610,6 @@
         },
         "consent": "Đồng ý",
         "consentOn": "Đã xác nhận ngày {date}",
-        "householdWithRelation": "{household} ({relation})",
         "relation": {
             "head": "Chủ hộ",
             "spouse": "Vợ/Chồng",
@@ -617,7 +617,8 @@
             "parent": "Cha/Mẹ",
             "other": "Khác"
         },
-        "noGroups": "Chưa ở nhóm nào."
+        "noGroups": "Chưa ở nhóm nào.",
+        "householdOthers": "Những người khác trong gia đình"
     },
     "Milestones": {
         "empty": "Chưa có cột mốc.",
@@ -684,6 +685,55 @@
             "tooLong": "Nội dung quá dài.",
             "invalid": "Tên chưa hợp lệ.",
             "notFound": "Loại này không còn.",
+            "failed": "Có lỗi xảy ra. Vui lòng thử lại."
+        }
+    },
+    "Households": {
+        "title": "Gia đình",
+        "detailTitle": "Gia đình",
+        "count": "{count, plural, =0 {Chưa có gia đình} other {# gia đình}}",
+        "addButton": "Thêm gia đình",
+        "addTitle": "Thêm gia đình",
+        "addIntro": "Tạo gia đình trước, rồi thêm người vào.",
+        "backToList": "← Về danh sách gia đình",
+        "empty": "Chưa có gia đình nào.",
+        "fields": {
+            "name": "Tên gia đình",
+            "address": "Địa chỉ chung"
+        },
+        "nameHint": "Ví dụ: Gia đình anh An.",
+        "addressHint": "Dùng cho những người trong gia đình không có địa chỉ riêng.",
+        "create": "Tạo gia đình",
+        "save": "Lưu",
+        "saved": "Đã lưu.",
+        "editForm": "Thông tin gia đình",
+        "details": "Thông tin",
+        "members": "Thành viên",
+        "noMembers": "Gia đình này không còn ai. Thêm người để dùng lại.",
+        "archivedNotice": "Gia đình này không còn ai nên đã được lưu trữ và không hiện trong danh sách. Thêm người vào thì gia đình hiện lại.",
+        "addMember": "Thêm người",
+        "findPerson": "Tìm người theo tên",
+        "find": "Tìm",
+        "noneFound": "Không tìm thấy ai có tên này.",
+        "results": "Kết quả tìm",
+        "choose": "Chọn",
+        "chooseLabel": "Chọn {name}",
+        "willMove": "(đang ở {household}: sẽ rời gia đình đó)",
+        "relation": "Quan hệ",
+        "addToHousehold": "Thêm vào gia đình",
+        "relationOf": "Quan hệ của {name}",
+        "remove": "Gỡ",
+        "removeLabel": "Gỡ {name} khỏi gia đình",
+        "removeTitle": "Gỡ khỏi gia đình?",
+        "removeBody": "{name} sẽ không còn trong {household}. Hồ sơ vẫn giữ nguyên.",
+        "removeConfirm": "Gỡ",
+        "cancel": "Hủy",
+        "errors": {
+            "nameRequired": "Nhập tên gia đình.",
+            "tooLong": "Nội dung quá dài.",
+            "invalid": "Có thông tin chưa hợp lệ. Kiểm tra rồi thử lại.",
+            "notFound": "Gia đình hoặc người này không còn.",
+            "alreadyHere": "Người này đã ở trong gia đình này.",
             "failed": "Có lỗi xảy ra. Vui lòng thử lại."
         }
     }

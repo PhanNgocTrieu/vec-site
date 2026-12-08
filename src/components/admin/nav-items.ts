@@ -1,9 +1,13 @@
 import type { Permission } from "@/lib/auth/permissions";
-import { PEOPLE_PAGE_PERMISSIONS } from "@/lib/members/access";
+import {
+    HOUSEHOLD_PAGE_PERMISSIONS,
+    PEOPLE_PAGE_PERMISSIONS,
+} from "@/lib/members/access";
 
 export type NavKey =
     | "dashboard"
     | "people"
+    | "households"
     | "users"
     | "titles"
     | "milestoneTypes"
@@ -26,6 +30,11 @@ export const NAV_ITEMS: readonly (NavItem & {
         key: "people",
         href: "/admin/people",
         permission: PEOPLE_PAGE_PERMISSIONS,
+    },
+    {
+        key: "households",
+        href: "/admin/households",
+        permission: HOUSEHOLD_PAGE_PERMISSIONS,
     },
     { key: "users", href: "/admin/users", permission: "users.manage" },
     { key: "titles", href: "/admin/titles", permission: "titles.manage" },

@@ -87,9 +87,10 @@
   - **Hoàn thành khi**: unit test định dạng ngày theo độ chính xác ("2015", "03/2015"); e2e: thêm cột mốc chỉ có năm, dòng thời gian đúng thứ tự; lọc "báp-têm trong khoảng" ở danh sách; loại cột mốc lưu trữ không còn trong lựa chọn mới nhưng cột mốc cũ vẫn hiện.
   - Xong 2026-12-08. Ngày cột mốc nhập bằng năm (bắt buộc), tháng và ngày (không bắt buộc); độ chính xác suy ra từ đó, hiển thị "2015", "03/2015", "17/03/2015" ở cả hai ngôn ngữ. Trang hồ sơ mở cho `members.view` và `members.view_led` (RLS: người ngoài nhóm của Leader là "không tìm thấy"); Thủ quỹ vẫn chỉ tra tên. Mục menu **Loại cột mốc** (`members.manage`). Hàm tạo mã từ tên tiếng Anh chuyển sang `src/lib/code.ts`, dùng chung cho chức danh và loại cột mốc. Tên trong danh sách và liên kết trong cảnh báo trùng giờ mở trang hồ sơ. Ghi chú thăm viếng trên hồ sơ làm ở T014. 296 unit; e2e qua (thêm `people-profile.exclusive.spec.ts`).
 
-- [ ] **T011: Gia đình**
+- [x] **T011: Gia đình**
   - `/admin/households`, `/admin/households/[id]`: tạo gia đình, thêm người với quan hệ, chuyển người sang gia đình khác; hồ sơ hiện các thành viên còn lại; địa chỉ chung.
   - **Hoàn thành khi**: e2e: tạo gia đình, thêm hai người, chuyển một người sang gia đình khác (rời gia đình cũ), gia đình hết người không còn trong danh sách.
+  - Xong 2026-12-08. Mục menu **Gia đình** cho `members.view` và `members.view_led` (Leader thấy gia đình của người trong nhóm mình; Thủ quỹ chỉ tra tên thì không có mục này, nhưng tài khoản giả Thủ quỹ cũng là Leader nên có). Thêm người vào gia đình bằng ô tìm tên (`person_lookup`); người đang ở gia đình khác được báo trước là sẽ rời gia đình đó. Đổi quan hệ, gỡ khỏi gia đình (xác nhận). Gia đình đã lưu trữ vẫn mở được bằng địa chỉ, thêm người thì hiện lại. Hồ sơ hiện tên gia đình, quan hệ và những người còn lại. 301 unit; e2e qua (thêm `households.exclusive.spec.ts`).
 
 - [ ] **T012: Ban ngành và nhóm nhỏ**
   - `/admin/groups`, `/admin/groups/new`, `/admin/groups/[id]`: lọc theo loại, số thành viên; thêm người với vai trò, đổi vai trò, rời nhóm (`change_group_role`); cảnh báo nhóm không có Trưởng; lưu trữ. Leader xem nhóm mình phụ trách.

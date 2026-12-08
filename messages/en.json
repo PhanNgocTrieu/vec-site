@@ -227,6 +227,7 @@
             "label": "Admin menu",
             "dashboard": "Dashboard",
             "people": "Members",
+            "households": "Households",
             "users": "Users",
             "titles": "Titles",
             "auditLog": "Audit log",
@@ -609,7 +610,6 @@
         },
         "consent": "Consent",
         "consentOn": "Confirmed on {date}",
-        "householdWithRelation": "{household} ({relation})",
         "relation": {
             "head": "Head",
             "spouse": "Spouse",
@@ -617,7 +617,8 @@
             "parent": "Parent",
             "other": "Other"
         },
-        "noGroups": "Not in any group."
+        "noGroups": "Not in any group.",
+        "householdOthers": "Others in the household"
     },
     "Milestones": {
         "empty": "No milestones yet.",
@@ -684,6 +685,55 @@
             "tooLong": "This is too long.",
             "invalid": "These names are not valid.",
             "notFound": "This type no longer exists.",
+            "failed": "Something went wrong. Please try again."
+        }
+    },
+    "Households": {
+        "title": "Households",
+        "detailTitle": "Household",
+        "count": "{count, plural, =0 {No households} one {# household} other {# households}}",
+        "addButton": "Add household",
+        "addTitle": "Add a household",
+        "addIntro": "Create the household first, then add its people.",
+        "backToList": "← Back to households",
+        "empty": "No households yet.",
+        "fields": {
+            "name": "Household name",
+            "address": "Shared address"
+        },
+        "nameHint": "For example: The Nguyen family.",
+        "addressHint": "Used for everyone in the household who has no address of their own.",
+        "create": "Create household",
+        "save": "Save",
+        "saved": "Saved.",
+        "editForm": "Household details",
+        "details": "Details",
+        "members": "People",
+        "noMembers": "No one is in this household. Add someone to use it again.",
+        "archivedNotice": "Nobody is in this household any more, so it is archived and hidden from the list. Adding someone brings it back.",
+        "addMember": "Add a person",
+        "findPerson": "Find a person by name",
+        "find": "Find",
+        "noneFound": "No one found with this name.",
+        "results": "People found",
+        "choose": "Choose",
+        "chooseLabel": "Choose {name}",
+        "willMove": "(now in {household}: they will leave it)",
+        "relation": "Relation",
+        "addToHousehold": "Add to household",
+        "relationOf": "Relation of {name}",
+        "remove": "Remove",
+        "removeLabel": "Remove {name} from the household",
+        "removeTitle": "Remove from household?",
+        "removeBody": "{name} will no longer be in {household}. Their profile stays.",
+        "removeConfirm": "Remove",
+        "cancel": "Cancel",
+        "errors": {
+            "nameRequired": "Enter the household name.",
+            "tooLong": "This is too long.",
+            "invalid": "Some details are not valid. Check and try again.",
+            "notFound": "This household or person no longer exists.",
+            "alreadyHere": "This person is already in this household.",
             "failed": "Something went wrong. Please try again."
         }
     }
