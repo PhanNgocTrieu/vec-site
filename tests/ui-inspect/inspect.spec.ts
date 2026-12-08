@@ -2,6 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { test, type Page } from "@playwright/test";
 import { appendFileSync, mkdirSync } from "node:fs";
 import { fakeUsers } from "@fake-data/fixtures/users";
+import en from "../../messages/en.json";
 import { signInAs } from "../e2e/helpers/supabase-session";
 
 // Text report of pages for a quick UI check without reading screenshots (cheap for an
@@ -13,6 +14,20 @@ const maxLines = Number(process.env.UI_MAX_LINES ?? 80);
 const screenshot = process.env.UI_SCREENSHOT === "1";
 
 const out = (line = "") => appendFileSync(report, `${line}\n`);
+
+// next-intl shows a missing message as its key ("Admin.nav.groups"). Any text on the
+// page shaped like a key of one of our namespaces is a missing translation.
+const NAMESPACES = Object.keys(en);
+const KEY_PATTERN = new RegExp(
+    `\\b(?:${NAMESPACES.join("|")})(?:\\.[A-Za-z0-9_]+)+\\b`,
+    "g",
+);
+
+/** Untranslated message keys in the whole page (menu, header, dialogs included). */
+async function rawMessageKeys(page: Page) {
+    const text = await page.locator("body").innerText();
+    return [...new Set(text.match(KEY_PATTERN) ?? [])].slice(0, 10);
+}
 
 /** Elements wider than the viewport, and text cut off by its box. */
 async function layoutProblems(page: Page) {
@@ -105,6 +120,7 @@ test("inspect", async ({ page, context, baseURL }, info) => {
         );
 
         const layout = await layoutProblems(page);
+        const keys = await rawMessageKeys(page);
         const axe = await new AxeBuilder({ page })
             .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
             .analyze();
@@ -117,6 +133,7 @@ test("inspect", async ({ page, context, baseURL }, info) => {
             issues.push(
                 `horizontal scroll ${layout.overflowPx}px; too wide: ${layout.wide.join(" | ")}`,
             );
+        if (keys.length) issues.push(`untranslated: ${keys.join(", ")}`);
         if (layout.clipped.length)
             issues.push(`text cut off: ${layout.clipped.join(" | ")}`);
         for (const v of serious)

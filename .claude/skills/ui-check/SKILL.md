@@ -12,7 +12,7 @@ Reading a screenshot costs many tokens and still misses things (labels, roles, k
 Needs `pnpm db:start`. Starts or reuses `pnpm dev`, signs in as a fake account, and prints for each path:
 
 - HTTP status, where the page ended up (redirect to `/admin/forbidden`, login), tab title;
-- problems: horizontal scroll (and the widest elements), cut-off text, axe serious/critical violations, console errors, 4xx/5xx responses;
+- problems: untranslated message keys anywhere on the page (menu and header included, e.g. `Admin.nav.groups`), horizontal scroll (and the widest elements), cut-off text, axe serious/critical violations, console errors, 4xx/5xx responses;
 - the page's accessibility tree (headings, labels, buttons, list items, text), first 80 lines.
 
 ```bash
@@ -21,6 +21,8 @@ pnpm check:ui /admin/people --as leader --mobile                  # Pixel 7, 412
 pnpm check:ui /vi/give                                            # public page, signed out
 pnpm check:ui /admin/people --as treasurer --full                 # whole tree
 ```
+
+Check both languages: the language comes from the account's profile. English: `sysadmin`, `secretary`, `leader`, `pastoral`. Vietnamese: `deacon`, `treasurer`, `counter`.
 
 `--as` takes a key of `fakeUsers` (`fake-data/fixtures/users.ts`): pastoral, deacon, leader, staffNoResponsibility, treasurer, secretary, media, counter, sysadmin, multi, ... Exit code 1 when a problem is found. Check several paths in one run (one browser, one sign-in). Code: `scripts/check-ui.mts`, `tests/ui-inspect/inspect.spec.ts`, `playwright.inspect.config.ts`.
 
