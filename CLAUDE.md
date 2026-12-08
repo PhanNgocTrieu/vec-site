@@ -26,6 +26,7 @@ Rules:
 
 - Change only what the current task needs. Never remove or rewrite features, files, tests or docs unrelated to it. If you think something else should change, ask first.
 - Any change to the agreed plan or approach (a different design, dropping a step, a new dependency or tool) needs the owner's approval before code. Raise it, do not decide alone.
+- Check for errors after every code change, before saying it works: `pnpm check:ui` on every page the change adds or touches **and** on a page that shares its layout or menu, in **both languages** (an English account such as `sysadmin` and a Vietnamese one such as `deacon`). Any problem it reports (untranslated key, console error, axe serious/critical, horizontal scroll, cut-off text, 4xx/5xx) is a bug to fix or raise, never to ignore. Then the task's tests and the full e2e run.
 - No shortcuts or patches "just to make it work". Follow the architecture already in the repo end to end (same helpers, patterns, layers); if the right fix is bigger than the task, stop and say so instead of working around it.
 
 ## Stack
@@ -113,7 +114,7 @@ Package manager: pnpm 12 (version in `packageManager`; Node 26 ships without cor
 - `pnpm check:ui <path>... [--as <fake user>] [--mobile] [--full] [--screenshot]`: text report of pages (status, redirect, horizontal scroll, cut-off text, axe, console errors, accessibility tree). Use it instead of reading screenshots (skill `ui-check`). Needs `pnpm db:start`
 - `pnpm test:e2e`: Playwright in `tests/e2e/` (desktop and mobile; `*.exclusive.spec.ts` change shared seeded accounts and run alone afterwards, in project `exclusive`). Starts `pnpm dev` itself; reads Supabase local keys from `supabase status`, so run `pnpm db:start` first. Emails are read from Mailpit via `tests/e2e/helpers/mailpit.ts`
 
-`main` is protected: changes reach it only through a PR whose CI job "Lint, test and build" passed (admins included, no force-push). Work on a branch, push it, open a PR, merge after CI. The repo is **public**: never commit secrets, real data or real emails.
+`main` is protected: changes reach it only through a PR whose CI job "Lint, test and build" passed (admins included, no force-push). Work on a branch, push it, open a PR, merge after CI. After a merge, move the local `main` in one step (`git fetch && git switch -C main origin/main`), never `git checkout main` then `git pull`: a stale `main` passes through the working tree and the owner's running `pnpm dev` serves that half-updated state (missing messages for new menu entries). The repo is **public**: never commit secrets, real data or real emails.
 
 CI (`.github/workflows/ci.yml`) runs every check above on each PR and runs e2e against a **production build**, which behaves differently from `pnpm dev` (see plan 001 section 9, S6). To reproduce it locally: `pnpm build && CI=1 E2E_PORT=3100 pnpm test:e2e`.
 
