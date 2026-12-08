@@ -35,6 +35,12 @@ describe("admin menu", () => {
         ).toEqual(["dashboard", "account"]);
     });
 
+    it("shows milestone types to member managers (004 T010)", () => {
+        expect(
+            visibleNavItems((p) => p === "members.manage").map((i) => i.key),
+        ).toEqual(["dashboard", "milestoneTypes", "account"]);
+    });
+
     it("shows everything with every permission, without the permission codes", () => {
         const items = visibleNavItems(() => true);
         expect(items).toHaveLength(NAV_ITEMS.length);

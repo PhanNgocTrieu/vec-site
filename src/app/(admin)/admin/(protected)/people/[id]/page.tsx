@@ -1,0 +1,228 @@
+import type { Metadata } from "next";
+import { getFormatter, getLocale, getTranslations } from "next-intl/server";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { z } from "zod";
+import { Button } from "@/components/ui/button";
+import { can, requireAnyPermission } from "@/lib/auth/permissions";
+import type { Precision } from "@/lib/members/milestone-date";
+import { createClient } from "@/lib/supabase/server";
+import { MilestoneTimeline } from "./MilestoneTimeline";
+
+// Admin pages render per request (see the admin layout).
+export const instant = false;
+
+export async function generateMetadata(): Promise<Metadata> {
+    const t = await getTranslations("Members");
+    return { title: t("profileTitle") };
+}
+
+/** Who may open a profile: everyone (members.view) or a Leader's groups (RLS decides). */
+const PROFILE_PERMISSIONS = ["members.view", "members.view_led"] as const;
+
+type Named = { name_en: string | null; name_vi: string | null };
+
+/**
+ * A person's profile (004 US2, US4): details, household, groups and the milestone
+ * timeline. Edit links and milestone changes for members.manage only. Pastoral notes
+ * come with T014.
+ */
+export default async function PersonPage({
+    params,
+}: PageProps<"/admin/people/[id]">) {
+    const user = await requireAnyPermission(PROFILE_PERMISSIONS);
+    const canManage = can(user, "members.manage");
+    const { id } = await params;
+    if (!z.uuid().safeParse(id).success) notFound();
+    const t = await getTranslations("Members");
+    const locale = await getLocale();
+    const format = await getFormatter();
+    const name = (row: Named | null) =>
+        (locale === "vi"
+            ? (row?.name_vi ?? row?.name_en)
+            : (row?.name_en ?? row?.name_vi)) ?? "";
+
+    const supabase = await createClient();
+    const [person, groups, milestones, types] = await Promise.all([
+        // RLS: someone outside a Leader's groups is simply not found.
+        supabase
+            .from("people")
+            .select(
+                "id, full_name, other_name, gender, birth_date, phone, email, address, faith, activity, note, consent_on, household_relation, households (id, name, address)",
+            )
+            .eq("id", id)
+            .maybeSingle(),
+        supabase
+            .from("group_members")
+            .select("role, started_on, groups (id, kind, name_en, name_vi)")
+            .eq("person_id", id)
+            .is("ended_on", null),
+        supabase
+            .from("milestones")
+            .select(
+                "id, type_code, occurred_on, precision, note, milestone_types (name_en, name_vi, archived_at)",
+            )
+            .eq("person_id", id)
+            .order("occurred_on")
+            .order("created_at"),
+        supabase
+            .from("milestone_types")
+            .select("code, name_en, name_vi")
+            .is("archived_at", null)
+            .order("sort_order")
+            .order("name_en"),
+    ]);
+    if (person.error) throw person.error;
+    if (!person.data) notFound();
+    if (groups.error) throw groups.error;
+    if (milestones.error) throw milestones.error;
+    if (types.error) throw types.error;
+    const p = person.data;
+    const household = p.households;
+
+    const date = (value: string) =>
+        // Noon UTC: the same calendar day in Vietnam whatever the server's zone.
+        format.dateTime(new Date(`${value}T12:00:00Z`), {
+            dateStyle: "medium",
+        });
+    const info: [string, React.ReactNode][] = [
+        [t("fields.otherName"), p.other_name],
+        [
+            t("fields.faith"),
+            t(`faith.${p.faith as "believer" | "non_believer"}`),
+        ],
+        [
+            t("fields.activity"),
+            t(`activity.${p.activity as "active" | "moved_away" | "deceased"}`),
+        ],
+        [
+            t("fields.gender"),
+            p.gender ? t(`gender.${p.gender as "male" | "female"}`) : null,
+        ],
+        [t("fields.birthDate"), p.birth_date && date(p.birth_date)],
+        [t("fields.phone"), p.phone],
+        [t("fields.email"), p.email],
+        [t("fields.address"), p.address ?? household?.address],
+        [t("fields.note"), p.note],
+        [
+            t("consent"),
+            p.consent_on
+                ? t("consentOn", { date: date(p.consent_on) })
+                : t("unconfirmed"),
+        ],
+    ];
+
+    return (
+        <section className="flex flex-col gap-8">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="flex flex-col gap-1">
+                    <Link
+                        href="/admin/people"
+                        className="text-brand-gold-text text-sm font-medium underline underline-offset-4"
+                    >
+                        {t("backToList")}
+                    </Link>
+                    <h1 className="font-heading text-brand-navy text-2xl font-semibold">
+                        {p.full_name}
+                    </h1>
+                </div>
+                {canManage && (
+                    <Button asChild size="lg" className="h-10 px-4">
+                        <Link
+                            href={`/admin/people/${p.id}/edit`}
+                            aria-label={t("editPerson", { name: p.full_name })}
+                        >
+                            {t("edit")}
+                        </Link>
+                    </Button>
+                )}
+            </div>
+
+            <section aria-labelledby="info" className="flex flex-col gap-3">
+                <h2 id="info" className="text-lg font-semibold">
+                    {t("sections.info")}
+                </h2>
+                <dl className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-[auto_1fr]">
+                    {info.map(([label, value]) => (
+                        <div key={label} className="contents">
+                            <dt className="text-muted-foreground">{label}</dt>
+                            <dd className="break-words whitespace-pre-line">
+                                {value || "—"}
+                            </dd>
+                        </div>
+                    ))}
+                </dl>
+            </section>
+
+            <section
+                aria-labelledby="household"
+                className="flex flex-col gap-3"
+            >
+                <h2 id="household" className="text-lg font-semibold">
+                    {t("sections.household")}
+                </h2>
+                <p className="text-sm">
+                    {household
+                        ? t("householdWithRelation", {
+                              household: household.name,
+                              relation: t(
+                                  `relation.${p.household_relation as "head" | "spouse" | "child" | "parent" | "other"}`,
+                              ),
+                          })
+                        : t("noHousehold")}
+                </p>
+            </section>
+
+            <section aria-labelledby="groups" className="flex flex-col gap-3">
+                <h2 id="groups" className="text-lg font-semibold">
+                    {t("sections.groups")}
+                </h2>
+                {groups.data.length === 0 ? (
+                    <p className="text-muted-foreground text-sm">
+                        {t("noGroups")}
+                    </p>
+                ) : (
+                    <ul className="flex flex-col gap-1 text-sm">
+                        {groups.data.map((g) => (
+                            <li key={g.groups?.id}>
+                                {name(g.groups)}
+                                <span className="text-muted-foreground">
+                                    {" · "}
+                                    {t(
+                                        `groupRoles.${g.role as "lead" | "deputy" | "member"}`,
+                                    )}
+                                </span>
+                            </li>
+                        ))}
+                    </ul>
+                )}
+            </section>
+
+            <section
+                aria-labelledby="milestones"
+                className="flex flex-col gap-3"
+            >
+                <h2 id="milestones" className="text-lg font-semibold">
+                    {t("sections.milestones")}
+                </h2>
+                <MilestoneTimeline
+                    personId={p.id}
+                    canManage={canManage}
+                    types={types.data.map((ty) => ({
+                        code: ty.code,
+                        name: name(ty),
+                    }))}
+                    milestones={milestones.data.map((m) => ({
+                        id: m.id,
+                        typeCode: m.type_code,
+                        typeName: name(m.milestone_types),
+                        typeArchived: m.milestone_types?.archived_at != null,
+                        occurredOn: m.occurred_on,
+                        precision: m.precision as Precision,
+                        note: m.note,
+                    }))}
+                />
+            </section>
+        </section>
+    );
+}

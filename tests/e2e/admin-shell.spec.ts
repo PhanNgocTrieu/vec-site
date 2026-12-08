@@ -19,6 +19,7 @@ const DASHBOARD = "/admin";
 const PEOPLE = "/admin/people";
 const USERS = "/admin/users";
 const TITLES = "/admin/titles";
+const MILESTONE_TYPES = "/admin/settings/milestone-types";
 const AUDIT = "/admin/audit-log";
 const ACCOUNT = "/admin/account";
 
@@ -28,10 +29,13 @@ const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
     ["leader", [DASHBOARD, PEOPLE, ACCOUNT]],
     ["staffNoResponsibility", [DASHBOARD, ACCOUNT]],
     ["treasurer", [DASHBOARD, PEOPLE, ACCOUNT]],
-    ["secretary", [DASHBOARD, PEOPLE, ACCOUNT]],
+    ["secretary", [DASHBOARD, PEOPLE, MILESTONE_TYPES, ACCOUNT]],
     ["media", [DASHBOARD, ACCOUNT]],
     ["counter", [DASHBOARD, ACCOUNT]],
-    ["sysadmin", [DASHBOARD, PEOPLE, USERS, TITLES, AUDIT, ACCOUNT]],
+    [
+        "sysadmin",
+        [DASHBOARD, PEOPLE, USERS, TITLES, MILESTONE_TYPES, AUDIT, ACCOUNT],
+    ],
     ["multi", [DASHBOARD, ACCOUNT]],
 ];
 
@@ -129,7 +133,7 @@ test("the menu is a sidebar on desktop and a drawer on mobile", async ({
     await expect(page.locator("aside")).toBeHidden();
     await openMenu.click();
     const drawer = page.getByRole("dialog");
-    await expect(drawer.getByRole("link")).toHaveCount(6);
+    await expect(drawer.getByRole("link")).toHaveCount(7);
     await drawer.getByRole("link", { name: "My account" }).click();
     await expect(page).toHaveURL(/\/admin\/account$/);
     await expect(drawer).toBeHidden();

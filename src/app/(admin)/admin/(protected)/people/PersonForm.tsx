@@ -194,7 +194,7 @@ export function PersonForm({
                         {result.duplicates.map((d) => (
                             <li key={d.id} data-duplicate>
                                 <Link
-                                    href={`/admin/people/${d.id}/edit`}
+                                    href={`/admin/people/${d.id}`}
                                     className="text-brand-gold-text font-medium underline underline-offset-4"
                                 >
                                     {d.fullName}
