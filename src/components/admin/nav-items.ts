@@ -10,6 +10,7 @@ export type NavKey =
     | "people"
     | "households"
     | "groups"
+    | "orgChart"
     | "users"
     | "titles"
     | "milestoneTypes"
@@ -43,6 +44,7 @@ export const NAV_ITEMS: readonly (NavItem & {
         href: "/admin/groups",
         permission: GROUP_PAGE_PERMISSIONS,
     },
+    { key: "orgChart", href: "/admin/org-chart", permission: "org_chart.view" },
     { key: "users", href: "/admin/users", permission: "users.manage" },
     { key: "titles", href: "/admin/titles", permission: "titles.manage" },
     {

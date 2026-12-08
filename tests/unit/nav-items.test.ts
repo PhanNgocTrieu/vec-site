@@ -34,9 +34,6 @@ describe("admin menu", () => {
         expect(
             visibleNavItems((p) => p === "members.lookup").map((i) => i.key),
         ).toEqual(["dashboard", "people", "account"]);
-        expect(
-            visibleNavItems((p) => p === "org_chart.view").map((i) => i.key),
-        ).toEqual(["dashboard", "account"]);
     });
 
     it("shows Groups to group viewers and managers (004 T012)", () => {
@@ -46,6 +43,15 @@ describe("admin menu", () => {
                 permission,
             ).toEqual(["dashboard", "groups", "account"]);
         }
+    });
+
+    it("shows the org chart to org chart viewers (004 T013)", () => {
+        expect(
+            visibleNavItems((p) => p === "org_chart.view").map((i) => i.key),
+        ).toEqual(["dashboard", "orgChart", "account"]);
+        expect(
+            visibleNavItems((p) => p === "org_chart.manage").map((i) => i.key),
+        ).toEqual(["dashboard", "account"]);
     });
 
     it("shows milestone types to member managers (004 T010)", () => {

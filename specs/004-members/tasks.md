@@ -97,9 +97,10 @@
   - **Hoàn thành khi**: e2e: Secretary tạo nhóm nhỏ, thêm Trưởng và thành viên; nhóm không Trưởng có cảnh báo; Leader thấy thành viên nhóm mình, bỏ Trưởng → Leader không còn thấy (lần tải sau); nhóm lưu trữ không thêm được người.
   - Xong 2026-12-08. Mục menu **Nhóm** cho `groups.view`, `groups.manage` và `members.view_led`. Lọc theo loại và "Đã lưu trữ" bằng địa chỉ trang. Thêm người bằng ô tìm tên dùng chung với trang Gia đình (`PersonPicker`, `src/lib/members/lookup.ts`; trang Gia đình chuyển sang dùng chung). Đổi vai trò và rời nhóm qua `change_group_role` với ngày hôm nay theo giờ Việt Nam (không dùng `current_date` của database, vốn theo UTC). Nhóm còn người thì nút lưu trữ bị khóa. Trang nhóm có "Thành viên trước đây" (Leader không thấy người đã rời nhóm mình, theo RLS). Hồ sơ: tên nhóm mở trang nhóm. 308 unit; e2e 281 qua (thêm `groups.exclusive.spec.ts`).
 
-- [ ] **T013: Sơ đồ tổ chức**
+- [x] **T013: Sơ đồ tổ chức** (theo spec v1.1; phần thêm của v1.2: đường báo cáo, ảnh trên điện thoại, làm ở T022)
   - `/admin/org-chart` (mọi người dùng admin): các ban, vai trò, người, ngày bắt đầu; lịch sử nhiệm kỳ. `/admin/org-chart/manage` (`org_chart.manage`): ban, vai trò, nhiệm kỳ, các cờ tự động. Namespace `OrgChart`.
   - **Hoàn thành khi**: e2e: Media xem sơ đồ ở hai ngôn ngữ, không có liên lạc; Secretary gán Chấp sự, kết thúc nhiệm kỳ → vào lịch sử; đổi Trưởng ở trang nhóm → sơ đồ đổi theo; Media vào trang quản lý → không có quyền.
+  - Xong 2026-12-08. Mục menu **Sơ đồ tổ chức** cho `org_chart.view` (mọi người dùng admin trừ Staff không có nhiệm vụ). Trang xem đọc `org_chart()` và `org_chart_history()`: họ tên, vai trò, ngày bắt đầu, không liên lạc, không link hồ sơ. Trang quản lý: thêm/sửa ban (tên, thứ tự, các cờ tự động, "gồm mọi người của ban khác"; vòng lặp bị database chặn), thêm/sửa vai trò, giao vai trò với ngày bắt đầu, kết thúc nhiệm kỳ với ngày chọn (xác nhận), lưu trữ ban hoặc vai trò (vai trò còn người giữ thì không lưu trữ được, kiểm tra cả ở server). Ban chưa có ai hiện thời không hiện trên trang xem, vì `org_chart()` chỉ trả dòng có người. 312 unit; e2e 283 qua (thêm `org-chart.exclusive.spec.ts`).
 
 - [ ] **T014: Ghi chú thăm viếng**
   - Phần Ghi chú trong hồ sơ (chỉ tải khi có `pastoral_notes.access`): thêm (ngày, nội dung), sửa ghi chú của mình, mới nhất ở trên, tên người viết. Namespace `PastoralNotes`.
@@ -117,6 +118,18 @@
   - `/admin/people/import` (`members.import`): tải mẫu, đọc file trong trình duyệt (T001), kiểm tra cột và từng dòng (`src/lib/validation/import.ts`), tìm trùng, bảng xem trước (bỏ chọn dòng, bỏ qua / vẫn tạo dòng trùng), ô đồng ý đánh dấu sẵn, xác nhận, tổng kết (plan 4.6). Tên cột theo file Excel thật. Namespace `MemberImport`.
   - **Hoàn thành khi**: unit test schema dòng import (lỗi kèm lý do bằng hai ngôn ngữ), giới hạn 2.000 dòng và 5 MB; e2e với file mẫu giả: xem trước có dòng lỗi và dòng trùng, xác nhận → đúng số đã thêm và bỏ qua, hồ sơ có ngày đồng ý; file sai định dạng → báo lỗi, không ghi gì.
   - **Cần**: tên cột file Excel thật.
+
+## D. Thay đổi theo spec v1.2 (2026-12-08, chờ duyệt spec rồi plan)
+
+Chi tiết từng task (đường dẫn, test, tiêu chí hoàn thành) viết sau khi plan v1.2 được duyệt. Dự kiến:
+
+- [ ] **T019: Mô hình vai trò mới (database)**: chức vụ Head Unit, Core Team Leader, Core Team (Deacon hiện có thành Core Team), Trưởng/Phó nhóm (thay Leader), đổi tên Staff; quyền mới; pgTAP.
+- [ ] **T020: Đường báo cáo trong sơ đồ (database)**: nhóm → người, người → người; phạm vi sửa nhóm của Core Team theo đường báo cáo; pgTAP.
+- [ ] **T021: Thu hẹp quyền Trưởng/Phó nhóm** ở các màn hình đã làm (T008–T012): không còn vào Tín hữu, Gia đình, Nhóm, Sơ đồ; Core Team sửa nhóm báo cáo cho mình.
+- [ ] **T022: Sơ đồ tổ chức v1.2**: vẽ các tầng và đường báo cáo; ảnh sơ đồ trên điện thoại; trang quản lý thêm "báo cáo cho"; khởi tạo Head Unit, Core Team, Ban điều hành nhóm thay hai ban cũ (dựa trên T013 đã xong).
+- [ ] **T023: Nhóm của tôi** (US10).
+- [ ] **T024: Yêu cầu sửa hồ sơ và duyệt** (US11).
+- [ ] **T025: Bình luận nhóm** (US12), sau khi xác nhận diễn giải.
 
 ## C. Production và tài liệu
 
@@ -138,7 +151,10 @@
 | US3 Gia đình | T002, T011 |
 | US4 Cột mốc thuộc linh | T002, T007, T010 |
 | US5 Ban ngành và nhóm nhỏ | T003, T012 |
-| US6 Sơ đồ tổ chức | T004, T013 |
+| US6 Sơ đồ tổ chức | T004, T013, T020, T022 |
+| US10 Nhóm của tôi (v1.2) | T019, T021, T023 |
+| US11 Yêu cầu sửa hồ sơ (v1.2) | T024 |
+| US12 Bình luận (v1.2) | T025 |
 | US7 Ghi chú thăm viếng | T005, T014 |
 | US8 Đồng ý, xuất, xóa | T002, T006, T009, T016 |
 | US9 Import Excel | T001, T007, T017, T018 |

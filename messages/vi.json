@@ -229,6 +229,7 @@
             "people": "Tín hữu",
             "households": "Gia đình",
             "groups": "Nhóm",
+            "orgChart": "Sơ đồ tổ chức",
             "users": "Người dùng",
             "titles": "Chức danh",
             "auditLog": "Nhật ký thao tác",
@@ -807,6 +808,90 @@
             "notFound": "Nhóm hoặc người này không còn.",
             "archived": "Nhóm này đã lưu trữ, không nhận thêm thành viên.",
             "hasMembers": "Gỡ hết thành viên trước khi lưu trữ nhóm.",
+            "failed": "Có lỗi xảy ra. Vui lòng thử lại."
+        }
+    },
+    "OrgChart": {
+        "title": "Sơ đồ tổ chức",
+        "intro": "Ai đang giữ vai trò gì trong bộ máy Hội Thánh, từ khi nào. Trưởng và Phó các nhóm lấy theo trang Nhóm.",
+        "manageButton": "Sửa sơ đồ",
+        "empty": "Sơ đồ tổ chức chưa có ai.",
+        "groupLead": "Trưởng {group}",
+        "groupDeputy": "Phó {group}",
+        "roleSince": "{role} (từ {date})",
+        "since": "từ {date}",
+        "period": "{from} – {to}",
+        "history": "Lịch sử nhiệm kỳ",
+        "historyOf": "Lịch sử nhiệm kỳ của {board}",
+        "manageTitle": "Sửa sơ đồ tổ chức",
+        "manageIntro": "Các ban, vai trò trong ban và người giữ vai trò. Vị trí trong sơ đồ không bao giờ đổi quyền đăng nhập của ai: việc đó làm ở trang Người dùng.",
+        "backToChart": "← Về sơ đồ tổ chức",
+        "archivedBoard": "Đã lưu trữ: không hiện trong sơ đồ.",
+        "archivedRole": "đã lưu trữ",
+        "autoIntro": "Tự động hiện thêm:",
+        "auto": {
+            "leads": "Trưởng các nhóm",
+            "deputies": "Phó các nhóm",
+            "board": "mọi người của {board}"
+        },
+        "noHolders": "Chưa có ai giữ vai trò này.",
+        "addHolder": "Giao vai trò {role} cho một người",
+        "startDate": "Ngày bắt đầu",
+        "giveRole": "Giao vai trò",
+        "endDateOf": "Ngày kết thúc nhiệm kỳ của {name}",
+        "endTerm": "Kết thúc nhiệm kỳ",
+        "endTermLabel": "Kết thúc nhiệm kỳ của {name}",
+        "endTermTitle": "Kết thúc nhiệm kỳ?",
+        "endTermBody": "{name} sẽ không còn hiện là {role} trong sơ đồ. Nhiệm kỳ vẫn lưu trong lịch sử.",
+        "endTermConfirm": "Kết thúc",
+        "cancel": "Hủy",
+        "editRoleSummary": "Sửa vai trò {role}",
+        "editRole": "Sửa vai trò",
+        "addRole": "Thêm vai trò",
+        "createRole": "Thêm vai trò",
+        "roleAdded": "Đã thêm vai trò.",
+        "editBoardSummary": "Sửa ban {board}",
+        "editBoard": "Sửa ban",
+        "addBoard": "Thêm ban",
+        "createBoard": "Thêm ban",
+        "boardAdded": "Đã thêm ban.",
+        "save": "Lưu",
+        "saved": "Đã lưu.",
+        "fields": {
+            "nameVi": "Tên tiếng Việt",
+            "nameEn": "Tên tiếng Anh",
+            "sortOrder": "Thứ tự hiển thị (nhỏ hơn hiện trước)",
+            "automatic": "Thành viên tự động",
+            "includeGroupLeads": "Gồm Trưởng các nhóm",
+            "includeGroupDeputies": "Gồm Phó các nhóm",
+            "includeBoardId": "Gồm mọi người của ban khác"
+        },
+        "noBoard": "Không gồm ban nào",
+        "nameHint": "Cần ít nhất một tên; thiếu tên ngôn ngữ nào thì hiện tên còn lại.",
+        "archive": {
+            "board": "Lưu trữ ban",
+            "role": "Lưu trữ vai trò"
+        },
+        "restore": {
+            "board": "Hiện lại ban",
+            "role": "Dùng lại vai trò"
+        },
+        "archiveHint": {
+            "board": "Ban lưu trữ không hiện trong sơ đồ; dữ liệu vẫn giữ.",
+            "role": "Vai trò lưu trữ không hiện trong sơ đồ; lịch sử vẫn giữ."
+        },
+        "archiveNeedsNoHolders": "Kết thúc nhiệm kỳ của mọi người trước: vai trò còn người giữ thì không lưu trữ được.",
+        "restoreHint": "Sẽ hiện lại trong sơ đồ.",
+        "errors": {
+            "nameRequired": "Nhập ít nhất một tên.",
+            "tooLong": "Nội dung quá dài.",
+            "sortOrder": "Nhập số nguyên từ 0 đến 9999.",
+            "invalid": "Có thông tin chưa hợp lệ. Kiểm tra rồi thử lại.",
+            "notFound": "Ban, vai trò hoặc người này không còn.",
+            "cycle": "Một ban không thể gồm chính nó, trực tiếp hay qua ban khác.",
+            "alreadyHolds": "Người này đang giữ vai trò này rồi.",
+            "endBeforeStart": "Ngày kết thúc không được trước ngày bắt đầu.",
+            "hasHolders": "Kết thúc nhiệm kỳ của mọi người trước khi lưu trữ vai trò.",
             "failed": "Có lỗi xảy ra. Vui lòng thử lại."
         }
     }

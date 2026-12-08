@@ -1,6 +1,7 @@
 # 004: Tín hữu và tổ chức: Plan kỹ thuật
 
 > Trạng thái: **Đã duyệt** (2026-12-07)
+> **2026-12-08: spec v1.2 chờ duyệt** (mô hình vai trò mới, đường báo cáo, Nhóm của tôi, duyệt sửa hồ sơ). D9 ("sơ đồ không cấp quyền"), mục quyền và RLS của Leader sẽ được viết lại trong plan v1.2 sau khi spec được duyệt. Phần plan hiện tại vẫn đúng cho T001–T012.
 > Spec: [spec.md](spec.md) (đã duyệt v1.1)
 
 Tài liệu này mô tả **cách làm**. Tên bảng, hàm, file viết bằng tiếng Anh. Dùng lại nền của `001`: `has_permission()`, `audit.log_change()`, `requirePermission()`, i18n admin, dữ liệu giả trong `fake-data/`.

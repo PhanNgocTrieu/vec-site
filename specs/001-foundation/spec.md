@@ -1,6 +1,6 @@
 # 001: Nền tảng (Foundation)
 
-> Trạng thái: **Đã duyệt** v0.3 (2026-12-03)
+> Trạng thái: **Đã duyệt** v0.3 (2026-12-03). v0.4 (2026-12-08): **mô hình vai trò mới**, mục "Thay đổi 2026-12-08" bên dưới, **chờ duyệt**; phần còn lại giữ nguyên
 > Phase 0 trong [000-roadmap.md](../000-roadmap.md)
 
 ## Mục tiêu
@@ -40,6 +40,22 @@ Danh sách là **dữ liệu cấu hình** (thêm, sửa, ẩn được, có tê
 
 Chức danh Trưởng/Phó nhóm và Trưởng/Phó ban sẽ gắn với nhóm hoặc ban cụ thể khi có feature `004-members`.
 
+### Thay đổi 2026-12-08: mô hình vai trò theo bộ máy Hội Thánh (chờ duyệt)
+
+Thay các chức vụ ở bảng "Chức vụ" bên dưới (bảng cũ giữ lại để đối chiếu cho đến khi làm xong). Các **nhiệm vụ** (Thủ quỹ, Thư ký, Media, Người kiểm đếm, Quản trị hệ thống) giữ nguyên.
+
+| Chức vụ mới | Thay cho | Là ai | Công việc trong hệ thống |
+|---|---|---|---|
+| **Head Unit** | Pastoral Team | Mục sư quản nhiệm. Không phải Quản trị hệ thống (không cần hiểu công nghệ) | Xem và giám sát hầu hết thông tin Hội Thánh: tín hữu, nhóm, sơ đồ, sinh hoạt, tài chính, nhật ký. Sửa thông tin quản trị: hồ sơ, nhóm, sơ đồ tổ chức; **duyệt yêu cầu sửa hồ sơ**. **Không** sửa cấu hình hệ thống (chức danh, các danh sách cấu hình chung, database). Thông tin mật về vận hành website (nếu sau này có) bị ẩn |
+| **Core Team Leader** | (mới) | Người đứng đầu Core Team, báo cáo cho Head Unit | Xem mọi thông tin quản trị. Cập nhật và giám sát mọi hoạt động: hồ sơ, mọi nhóm (kể cả nhóm nhỏ), sơ đồ tổ chức; **duyệt yêu cầu sửa hồ sơ**. Nhận báo cáo của các Core Team |
+| **Core Team** | Deacon | Thành viên Core Team, báo cáo cho Core Team Leader. Chức vụ Deacon hiện có được xem là Core Team (hiển thị "Deacon / Core Team") | Xem mọi thông tin quản trị. **Chỉ sửa các nhóm báo cáo cho mình** trong sơ đồ tổ chức (ví dụ một người phụ trách Worship, Welcome, Thủ Quỹ; người khác phụ trách Media, Translation). Không sửa nhóm nhỏ. Với Ban Thủ Quỹ: nhận báo cáo, **bình luận**, đối chiếu chéo thu chi, **không sửa** sổ sách |
+| **Trưởng/Phó nhóm** (Ban điều hành nhóm, Staff Team) | Leader | Trưởng và Phó của các ban ngành và nhóm nhỏ. Mỗi nhóm thường có 1 Trưởng và 2 Phó (có thể nhiều hơn) | Đăng nhập nhưng **chỉ có trang "Nhóm của tôi"**, không vào khu quản trị. **Trưởng**: xem danh sách nhóm mình, thêm và bớt thành viên, **gửi yêu cầu sửa thông tin thành viên** (chờ một người trong Head Unit, Core Team Leader hoặc Quản trị hệ thống duyệt). **Phó**: xem và **bình luận**, không sửa |
+| **Nhân sự** (đổi tên tiếng Anh, đề xuất "Personnel") | Staff | Nhân sự trọn thời gian, tình nguyện viên phục vụ | Như cũ: không có quyền mặc định, làm theo nhiệm vụ được giao. Đổi tên để không trùng với "Staff Team" |
+
+**Hội chúng** (Assembly): tín hữu và thân hữu đã đồng ý sinh hoạt cùng Hội Thánh. Không vào admin; xem trang công khai (cổng tín hữu ở phase 6).
+
+**Phạm vi theo sơ đồ tổ chức**: phạm vi sửa của Core Team và phạm vi của Trưởng/Phó nhóm lấy từ dữ liệu của `004-members` (đường báo cáo của nhóm, vai trò trong nhóm). Đây là chỗ duy nhất vị trí trong sơ đồ quyết định quyền; chức danh vẫn chỉ để hiển thị.
+
 ### Chức vụ
 
 | Chức vụ | Tiếng Anh | Là ai | Công việc trong hệ thống |
@@ -62,6 +78,8 @@ Chức danh Trưởng/Phó nhóm và Trưởng/Phó ban sẽ gắn với nhóm h
 Vai trò **Tín hữu (Member)** cho cổng tín hữu để dành cho phase 5.
 
 ### Ma trận quyền dự kiến
+
+> Bảng dưới là bản v0.3. Theo mô hình 2026-12-08 (chờ duyệt): cột Pastoral Team → Head Unit (thêm quyền sửa hồ sơ, nhóm, sơ đồ; không quản lý chức danh); cột Deacon → Core Team (sửa nhóm báo cáo cho mình); thêm cột Core Team Leader (như Head Unit trong phần tín hữu, nhóm, sơ đồ); cột Leader → Trưởng/Phó nhóm (chỉ "Nhóm của tôi"). Bảng chi tiết sẽ chốt trong spec `004-members` v1.2 và cập nhật ở đây khi được duyệt. Câu hỏi còn mở: Head Unit có còn quản lý người dùng (mời, phân quyền) không, hay việc đó chỉ còn ở Quản trị hệ thống.
 
 Dùng để định hướng. Mỗi feature sau sẽ chốt chi tiết quyền trong spec của mình.
 

@@ -229,6 +229,7 @@
             "people": "Members",
             "households": "Households",
             "groups": "Groups",
+            "orgChart": "Org chart",
             "users": "Users",
             "titles": "Titles",
             "auditLog": "Audit log",
@@ -807,6 +808,90 @@
             "notFound": "This group or person no longer exists.",
             "archived": "This group is archived and takes no new members.",
             "hasMembers": "Remove everyone before archiving this group.",
+            "failed": "Something went wrong. Please try again."
+        }
+    },
+    "OrgChart": {
+        "title": "Org chart",
+        "intro": "Who holds which role in the church's leadership, and since when. Group leads and deputies follow the Groups page.",
+        "manageButton": "Edit org chart",
+        "empty": "The org chart is empty.",
+        "groupLead": "Lead, {group}",
+        "groupDeputy": "Deputy, {group}",
+        "roleSince": "{role} (since {date})",
+        "since": "since {date}",
+        "period": "{from} – {to}",
+        "history": "Term history",
+        "historyOf": "Term history of {board}",
+        "manageTitle": "Edit org chart",
+        "manageIntro": "Boards, their roles and who holds them. A place in the org chart never changes anyone's sign-in permissions: that is done on the Users page.",
+        "backToChart": "← Back to the org chart",
+        "archivedBoard": "Archived: not shown in the org chart.",
+        "archivedRole": "archived",
+        "autoIntro": "Also shows automatically:",
+        "auto": {
+            "leads": "the lead of every group",
+            "deputies": "the deputy of every group",
+            "board": "everyone in {board}"
+        },
+        "noHolders": "Nobody holds this role.",
+        "addHolder": "Give the role {role} to a person",
+        "startDate": "Start date",
+        "giveRole": "Give role",
+        "endDateOf": "End date of {name}'s term",
+        "endTerm": "End term",
+        "endTermLabel": "End term of {name}",
+        "endTermTitle": "End this term?",
+        "endTermBody": "{name} will no longer show as {role} in the org chart. The term stays in the history.",
+        "endTermConfirm": "End term",
+        "cancel": "Cancel",
+        "editRoleSummary": "Edit role {role}",
+        "editRole": "Edit role",
+        "addRole": "Add a role",
+        "createRole": "Add role",
+        "roleAdded": "Role added.",
+        "editBoardSummary": "Edit board {board}",
+        "editBoard": "Edit board",
+        "addBoard": "Add a board",
+        "createBoard": "Add board",
+        "boardAdded": "Board added.",
+        "save": "Save",
+        "saved": "Saved.",
+        "fields": {
+            "nameVi": "Name in Vietnamese",
+            "nameEn": "Name in English",
+            "sortOrder": "Display order (smaller comes first)",
+            "automatic": "Automatic members",
+            "includeGroupLeads": "Include the lead of every group",
+            "includeGroupDeputies": "Include the deputy of every group",
+            "includeBoardId": "Include everyone in another board"
+        },
+        "noBoard": "No other board",
+        "nameHint": "At least one name is needed; the other language shows it when one is missing.",
+        "archive": {
+            "board": "Archive board",
+            "role": "Archive role"
+        },
+        "restore": {
+            "board": "Show board again",
+            "role": "Use role again"
+        },
+        "archiveHint": {
+            "board": "An archived board leaves the org chart; its records stay.",
+            "role": "An archived role leaves the org chart; its history stays."
+        },
+        "archiveNeedsNoHolders": "End everyone's term first: a role someone holds cannot be archived.",
+        "restoreHint": "It will show in the org chart again.",
+        "errors": {
+            "nameRequired": "Enter at least one name.",
+            "tooLong": "This is too long.",
+            "sortOrder": "Enter a whole number from 0 to 9999.",
+            "invalid": "Some details are not valid. Check and try again.",
+            "notFound": "This board, role or person no longer exists.",
+            "cycle": "A board cannot include itself, directly or through other boards.",
+            "alreadyHolds": "This person already holds this role.",
+            "endBeforeStart": "The end date cannot be before the start date.",
+            "hasHolders": "End everyone's term before archiving this role.",
             "failed": "Something went wrong. Please try again."
         }
     }
