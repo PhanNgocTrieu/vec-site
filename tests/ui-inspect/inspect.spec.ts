@@ -50,8 +50,14 @@ async function layoutProblems(page: Page) {
             if (style.display === "none" || style.visibility === "hidden")
                 continue;
             const box = el.getBoundingClientRect();
-            // Skip empty boxes and screen-reader-only text (1px, clipped on purpose).
+            // Skip empty boxes and screen-reader-only text (1px or clipped away on
+            // purpose, e.g. a skip link whose padding makes its box bigger).
             if (box.width <= 1 || box.height <= 1) continue;
+            if (
+                style.clip === "rect(0px, 0px, 0px, 0px)" ||
+                style.clipPath === "inset(50%)"
+            )
+                continue;
             // Only the outermost culprit: skip children of an element already listed.
             if (
                 box.right > vw + 1 &&

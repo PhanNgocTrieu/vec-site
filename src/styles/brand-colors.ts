@@ -5,6 +5,6 @@
 export const brandColors = {
     navy: "#1b2a4e",
     gold: "#e0a326",
-    goldText: "#976d16",
+    goldText: "#8a6314",
     onDark: "#ffffff",
 } as const;
