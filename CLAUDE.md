@@ -45,6 +45,8 @@ Rules:
 - `src/app/(portal)/portal/`: member portal (phase 5).
 - `supabase/migrations/`: all schema changes as migrations. Never change the schema by hand in the dashboard.
 - `fake-data/`: the **only** place for fake data (seed SQL, test accounts, test fixtures, sample Excel files for import). Do not put fake data anywhere else. Fake data must never be loaded into production.
+- `docs/church/`: church documents that are already public (vision, mission...), kept as sources for site content. Never confidential material.
+- `private/` (git-ignored, local only): confidential reference files that must never be committed.
 - `brand/`: logo and brand assets. Chosen logo: `logo-b-multiplying-cross.svg` (navy #1B2A4E, gold #E0A326).
 - Never put real member data in the repo.
 
