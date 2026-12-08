@@ -76,12 +76,14 @@
   - **Hoàn thành khi**: unit test menu theo quyền; e2e: Secretary tìm "nguyen van" và lọc; Leader chỉ thấy người nhóm mình; Thủ quỹ không thấy điện thoại, email; Media bị từ chối; 360px không cuộn ngang; axe không có lỗi serious/critical.
   - Xong 2026-12-08. `requireAnyPermission()`; mục menu nhận danh sách quyền (một trong các quyền là đủ). Thủ quỹ đồng thời là Leader cũng thấy trang tra tên (plan 5); thành viên nhóm xem ở trang Nhóm (T012). Thêm tiêu đề tab cho khu admin (trước đây không có, axe báo `document-title`). Tên chưa có liên kết (trang hồ sơ ở T010). 275 unit; e2e 274 qua.
 
-- [ ] **T009: Thêm và sửa hồ sơ**
+- [x] **T009: Thêm và sửa hồ sơ**
   - `/admin/people/new`, `/admin/people/[id]/edit`: `PersonForm` (react-hook-form + zod `src/lib/validation/person.ts`), cảnh báo trùng (mở người đó / vẫn tạo), ô đồng ý đánh dấu sẵn, `version` và thông báo hồ sơ đã thay đổi, đổi sinh hoạt gợi ý cột mốc và nhắc gỡ khỏi nhóm, ban (plan 4.1–4.3).
   - **Hoàn thành khi**: unit test schema; e2e: thêm người (trùng → cảnh báo → vẫn tạo), sửa, đổi sang Đã chuyển đi → ẩn khỏi danh sách mặc định; hai tab sửa cùng hồ sơ → tab sau báo, giữ nội dung; Deacon (chỉ xem) không có nút sửa và server từ chối nếu gửi.
+  - Xong 2026-12-08. `PersonForm` và server action nằm cạnh route (`people/PersonForm.tsx`, `people/actions.ts`) theo mẫu trang Chức danh, thay vì `src/components/admin/members/` của plan mục 2. Cột mốc kèm khi chuyển đi/qua đời được thêm sau khi lưu hồ sơ (không cùng transaction): nếu lỗi, form báo "đã lưu hồ sơ nhưng chưa thêm được cột mốc". Danh sách có nút Thêm người và liên kết Sửa cho người có `members.manage`. Liên kết "mở người đó" trong cảnh báo trùng tạm trỏ tới trang sửa; T010 đổi sang trang hồ sơ. E2e thêm/sửa đặt trong `people-edit.exclusive.spec.ts` (tạo người làm lệch số đếm của `people.spec.ts` khi chạy song song). 284 unit; e2e 275 qua.
 
 - [ ] **T010: Trang hồ sơ, cột mốc, loại cột mốc**
   - `/admin/people/[id]`: phần Thông tin, Gia đình, Nhóm, Cột mốc (dòng thời gian, ngày theo độ chính xác). Thêm, sửa, xóa cột mốc (`members.manage`). `/admin/settings/milestone-types`: thêm, sửa tên, lưu trữ.
+  - Từ T009: đổi liên kết trong cảnh báo trùng (`PersonForm`) và tên trong danh sách sang trang hồ sơ `/admin/people/[id]`.
   - **Hoàn thành khi**: unit test định dạng ngày theo độ chính xác ("2015", "03/2015"); e2e: thêm cột mốc chỉ có năm, dòng thời gian đúng thứ tự; lọc "báp-têm trong khoảng" ở danh sách; loại cột mốc lưu trữ không còn trong lựa chọn mới nhưng cột mốc cũ vẫn hiện.
 
 - [ ] **T011: Gia đình**

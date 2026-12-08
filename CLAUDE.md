@@ -47,6 +47,7 @@ Rules:
 - `fake-data/`: the **only** place for fake data (seed SQL, test accounts, test fixtures, sample Excel files for import). Do not put fake data anywhere else. Fake data must never be loaded into production.
 - `docs/church/`: church documents that are already public (vision, mission...), kept as sources for site content. Never confidential material.
 - `private/` (git-ignored, local only): confidential reference files that must never be committed.
+- `bugs/` (git-ignored except its README): screenshots the owner drops in when reporting a bug; delete them once fixed.
 - `brand/`: logo and brand assets. Chosen logo: `logo-b-multiplying-cross.svg` (navy #1B2A4E, gold #E0A326).
 - Never put real member data in the repo.
 

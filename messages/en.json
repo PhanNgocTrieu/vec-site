@@ -514,7 +514,8 @@
             "phone": "Phone",
             "email": "Email",
             "household": "Household",
-            "groups": "Groups"
+            "groups": "Groups",
+            "actions": "Actions"
         },
         "empty": "No one is in this list yet.",
         "emptyFiltered": "No one matches these filters.",
@@ -528,6 +529,75 @@
         "lookupButton": "Find",
         "lookupEmpty": "No one found with this name.",
         "lookupResults": "People found",
-        "noHousehold": "No household"
+        "noHousehold": "No household",
+        "addButton": "Add person",
+        "addTitle": "Add a person",
+        "editTitle": "Edit person",
+        "editHeading": "Edit {name}",
+        "backToList": "← Back to members",
+        "requiredHint": "Fields marked * are required.",
+        "edit": "Edit",
+        "editPerson": "Edit {name}",
+        "choose": "Choose…",
+        "notGiven": "Not given",
+        "add": "Add person",
+        "save": "Save changes",
+        "saving": "Saving…",
+        "reload": "Reload to see the latest version",
+        "boardRole": "{role}, {board}",
+        "done": {
+            "added": "Person added.",
+            "saved": "Changes saved."
+        },
+        "fields": {
+            "fullName": "Full name",
+            "otherName": "Other name",
+            "faith": "Faith",
+            "activity": "Status",
+            "gender": "Gender",
+            "birthDate": "Date of birth",
+            "phone": "Phone",
+            "email": "Email",
+            "address": "Address",
+            "note": "Note",
+            "consent": "This person agreed to give their details to the church.",
+            "milestoneOn": "Date"
+        },
+        "hints": {
+            "otherName": "A nickname or English name, if they use one.",
+            "note": "A general note. Pastoral visits go in pastoral notes, not here."
+        },
+        "errors": {
+            "fullNameRequired": "Enter the full name (at least 2 characters).",
+            "tooLong": "This is too long.",
+            "birthDateInvalid": "Enter a real date of birth, not in the future.",
+            "phoneInvalid": "Enter a phone number with at least 8 digits.",
+            "emailInvalid": "Enter a valid email address.",
+            "faithRequired": "Choose believer or non-believer.",
+            "milestoneDateInvalid": "Enter a date that is not in the future.",
+            "invalid": "Some details are not valid. Check the form and try again.",
+            "notFound": "This person no longer exists.",
+            "stale": "Someone else changed this profile after you opened it. Your changes are not saved and are still in the form.",
+            "milestoneFailed": "The profile was saved, but the milestone could not be added. Add it from the profile later.",
+            "failed": "Something went wrong. Please try again."
+        },
+        "duplicates": {
+            "title": "This person may already be in the list:",
+            "hint": "Open them to check, or create a new profile anyway.",
+            "createAnyway": "Create anyway",
+            "match": {
+                "name": "same name",
+                "phone": "same phone",
+                "email": "same email"
+            }
+        },
+        "leaving": {
+            "addMilestone": "Also add the milestone “{milestone}”",
+            "milestone": {
+                "moved_out": "Moved away",
+                "died": "Passed away"
+            },
+            "stillIn": "Still listed in: {list}. Remove them on the group or org chart page if needed."
+        }
     }
 }
