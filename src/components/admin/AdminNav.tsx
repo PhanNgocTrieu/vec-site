@@ -8,6 +8,7 @@ import {
     ScrollText,
     Tags,
     UserRound,
+    UsersRound,
     Users,
     type LucideIcon,
 } from "lucide-react";
@@ -21,6 +22,7 @@ const ICONS: Record<NavKey, LucideIcon> = {
     dashboard: LayoutDashboard,
     people: Contact,
     households: House,
+    groups: UsersRound,
     users: Users,
     titles: Tags,
     milestoneTypes: Flag,

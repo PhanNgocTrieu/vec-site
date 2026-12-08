@@ -15,9 +15,10 @@ import {
     AlertDialogTitle,
     AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import { PersonPicker } from "@/components/admin/people/PersonPicker";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import type { PersonChoice } from "@/lib/members/lookup";
 import { RELATIONS, type Relation } from "@/lib/validation/household";
 import {
     addToHousehold,
@@ -25,7 +26,6 @@ import {
     removeFromHousehold,
     setRelation,
     type HouseholdActionResult,
-    type PersonChoice,
 } from "../actions";
 
 export type Member = { id: string; fullName: string; relation: Relation };
@@ -182,161 +182,88 @@ function MemberControls({
 /** Find a person by name, choose a relation, add. Someone in another household moves. */
 function AddMember({ householdId }: { householdId: string }) {
     const t = useTranslations("Households");
+    return (
+        <PersonPicker heading={t("addMember")} find={findPeople}>
+            {(chosen, done) => (
+                <AddChosen
+                    householdId={householdId}
+                    chosen={chosen}
+                    done={done}
+                />
+            )}
+        </PersonPicker>
+    );
+}
+
+function AddChosen({
+    householdId,
+    chosen,
+    done,
+}: {
+    householdId: string;
+    chosen: PersonChoice;
+    done: () => void;
+}) {
+    const t = useTranslations("Households");
     const tm = useTranslations("Members");
     const router = useRouter();
-    const [query, setQuery] = useState("");
-    const [results, setResults] = useState<PersonChoice[] | null>(null);
-    const [chosen, setChosen] = useState<PersonChoice | null>(null);
     const [relation, setRelationValue] = useState<Relation>("other");
     const [result, setResult] = useState<HouseholdActionResult | null>(null);
     const [pending, startTransition] = useTransition();
 
-    const search = (e: React.FormEvent) => {
-        e.preventDefault();
-        setChosen(null);
-        setResult(null);
-        startTransition(async () => setResults(await findPeople(query)));
-    };
-    const add = () => {
-        if (!chosen) return;
+    const add = () =>
         startTransition(async () => {
             const res = await addToHousehold(householdId, chosen.id, relation);
             setResult(res);
             if (res.ok) {
-                setChosen(null);
-                setResults(null);
-                setQuery("");
+                done();
                 router.refresh();
             }
         });
-    };
 
     return (
-        <section
-            aria-labelledby="add-member"
-            className="flex flex-col gap-3 rounded-lg border p-3"
-        >
-            <h3 id="add-member" className="font-semibold">
-                {t("addMember")}
-            </h3>
-            <form
-                onSubmit={search}
-                role="search"
-                className="flex flex-wrap items-end gap-2"
-            >
-                <div className="flex flex-1 flex-col gap-1.5">
-                    <Label htmlFor="member-search">{t("findPerson")}</Label>
-                    <Input
-                        id="member-search"
-                        value={query}
-                        onChange={(e) => setQuery(e.target.value)}
-                        placeholder={tm("lookupPlaceholder")}
-                        autoComplete="off"
-                        className="h-10"
-                    />
+        <>
+            <p>
+                <span className="font-medium">{chosen.fullName}</span>
+                {chosen.householdName && (
+                    <span className="text-muted-foreground">
+                        {" "}
+                        {t("willMove", { household: chosen.householdName })}
+                    </span>
+                )}
+            </p>
+            <div className="flex flex-wrap items-end gap-2">
+                <div className="flex flex-col gap-1.5">
+                    <Label htmlFor="member-relation">{t("relation")}</Label>
+                    <select
+                        id="member-relation"
+                        className={FIELD}
+                        value={relation}
+                        onChange={(e) =>
+                            setRelationValue(e.target.value as Relation)
+                        }
+                    >
+                        {RELATIONS.map((r) => (
+                            <option key={r} value={r}>
+                                {tm(`relation.${r}`)}
+                            </option>
+                        ))}
+                    </select>
                 </div>
                 <Button
-                    type="submit"
-                    variant="outline"
+                    type="button"
                     className="h-10 px-4"
-                    disabled={pending || !query.trim()}
+                    disabled={pending}
+                    onClick={add}
                 >
-                    {t("find")}
+                    {t("addToHousehold")}
                 </Button>
-            </form>
-
-            {results && results.length === 0 && (
-                <p className="text-muted-foreground text-sm">
-                    {t("noneFound")}
-                </p>
-            )}
-            {results && results.length > 0 && !chosen && (
-                <ul aria-label={t("results")} className="flex flex-col gap-1">
-                    {results.map((p) => (
-                        <li
-                            key={p.id}
-                            className="flex flex-wrap items-center justify-between gap-2 text-sm"
-                        >
-                            <span>
-                                {p.fullName}
-                                <span className="text-muted-foreground">
-                                    {" · "}
-                                    {p.householdName ?? tm("noHousehold")}
-                                </span>
-                            </span>
-                            <Button
-                                type="button"
-                                variant="outline"
-                                size="sm"
-                                aria-label={t("chooseLabel", {
-                                    name: p.fullName,
-                                })}
-                                onClick={() => setChosen(p)}
-                            >
-                                {t("choose")}
-                            </Button>
-                        </li>
-                    ))}
-                </ul>
-            )}
-
-            {chosen && (
-                <div className="flex flex-col gap-3 text-sm">
-                    <p>
-                        <span className="font-medium">{chosen.fullName}</span>
-                        {chosen.householdName && (
-                            <span className="text-muted-foreground">
-                                {" "}
-                                {t("willMove", {
-                                    household: chosen.householdName,
-                                })}
-                            </span>
-                        )}
-                    </p>
-                    <div className="flex flex-wrap items-end gap-2">
-                        <div className="flex flex-col gap-1.5">
-                            <Label htmlFor="member-relation">
-                                {t("relation")}
-                            </Label>
-                            <select
-                                id="member-relation"
-                                className={FIELD}
-                                value={relation}
-                                onChange={(e) =>
-                                    setRelationValue(e.target.value as Relation)
-                                }
-                            >
-                                {RELATIONS.map((r) => (
-                                    <option key={r} value={r}>
-                                        {tm(`relation.${r}`)}
-                                    </option>
-                                ))}
-                            </select>
-                        </div>
-                        <Button
-                            type="button"
-                            className="h-10 px-4"
-                            disabled={pending}
-                            onClick={add}
-                        >
-                            {t("addToHousehold")}
-                        </Button>
-                        <Button
-                            type="button"
-                            variant="outline"
-                            className="h-10 px-4"
-                            onClick={() => setChosen(null)}
-                        >
-                            {t("cancel")}
-                        </Button>
-                    </div>
-                </div>
-            )}
+            </div>
             {result && !result.ok && (
                 <p role="alert" className="text-destructive text-sm">
                     {t(`errors.${result.error}`)}
                 </p>
             )}
-        </section>
+        </>
     );
 }

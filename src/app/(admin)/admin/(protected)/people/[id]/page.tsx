@@ -222,7 +222,12 @@ export default async function PersonPage({
                     <ul className="flex flex-col gap-1 text-sm">
                         {groups.data.map((g) => (
                             <li key={g.groups?.id}>
-                                {name(g.groups)}
+                                <Link
+                                    href={`/admin/groups/${g.groups?.id}`}
+                                    className="underline-offset-4 hover:underline"
+                                >
+                                    {name(g.groups)}
+                                </Link>
                                 <span className="text-muted-foreground">
                                     {" · "}
                                     {t(

@@ -1,0 +1,182 @@
+import type { Metadata } from "next";
+import { getFormatter, getLocale, getTranslations } from "next-intl/server";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { z } from "zod";
+import { can, requireAnyPermission } from "@/lib/auth/permissions";
+import { GROUP_PAGE_PERMISSIONS } from "@/lib/members/access";
+import { createClient } from "@/lib/supabase/server";
+import {
+    GROUP_ROLES,
+    type GroupKind,
+    type GroupRole,
+} from "@/lib/validation/group";
+import { GroupForm } from "../GroupForm";
+import { GroupArchive, GroupMembers } from "./GroupMembers";
+
+// Admin pages render per request (see the admin layout).
+export const instant = false;
+
+export async function generateMetadata(): Promise<Metadata> {
+    const t = await getTranslations("Groups");
+    return { title: t("detailTitle") };
+}
+
+/**
+ * One group (004 US5): its current members by role, a warning without a lead, past
+ * members. With groups.manage: add people, change roles, take people out, edit, archive.
+ * A Leader sees only the groups they lead (RLS: others are not found).
+ */
+export default async function GroupPage({
+    params,
+}: PageProps<"/admin/groups/[id]">) {
+    const user = await requireAnyPermission(GROUP_PAGE_PERMISSIONS);
+    const canManage = can(user, "groups.manage");
+    const { id } = await params;
+    if (!z.uuid().safeParse(id).success) notFound();
+    const t = await getTranslations("Groups");
+    const tm = await getTranslations("Members");
+    const locale = await getLocale();
+    const format = await getFormatter();
+
+    const supabase = await createClient();
+    const { data: group, error } = await supabase
+        .from("groups")
+        .select(
+            "id, kind, name_en, name_vi, description, archived_at, group_members (person_id, role, started_on, ended_on, people (full_name))",
+        )
+        .eq("id", id)
+        .maybeSingle();
+    if (error) throw error;
+    if (!group) notFound();
+    const name =
+        (locale === "vi"
+            ? (group.name_vi ?? group.name_en)
+            : (group.name_en ?? group.name_vi)) ?? "";
+    const rank = (r: string) => GROUP_ROLES.indexOf(r as GroupRole);
+    const byName = (a: string, b: string) => a.localeCompare(b, locale);
+    const current = group.group_members
+        .filter((m) => m.ended_on === null)
+        .map((m) => ({
+            personId: m.person_id,
+            fullName: m.people?.full_name ?? "",
+            role: m.role as GroupRole,
+            startedOn: m.started_on,
+        }))
+        .sort(
+            (a, b) =>
+                rank(a.role) - rank(b.role) || byName(a.fullName, b.fullName),
+        );
+    const past = group.group_members
+        // A Leader cannot see people who left their groups (RLS): they are left out.
+        .filter((m) => m.ended_on !== null && m.people)
+        .sort((a, b) => b.ended_on!.localeCompare(a.ended_on!));
+    const hasLead = current.some((m) => m.role === "lead");
+    const date = (value: string) =>
+        // Noon UTC: the same calendar day in Vietnam whatever the server's zone.
+        format.dateTime(new Date(`${value}T12:00:00Z`), {
+            dateStyle: "medium",
+        });
+
+    return (
+        <section className="flex flex-col gap-8">
+            <div className="flex flex-col gap-1">
+                <Link
+                    href="/admin/groups"
+                    className="text-brand-gold-text text-sm font-medium underline underline-offset-4"
+                >
+                    {t("backToList")}
+                </Link>
+                <h1 className="font-heading text-brand-navy text-2xl font-semibold">
+                    {name}
+                </h1>
+                <p className="text-muted-foreground text-sm">
+                    {t(`kind.${group.kind as GroupKind}`)}
+                </p>
+                {group.description && (
+                    <p className="max-w-prose text-sm whitespace-pre-line">
+                        {group.description}
+                    </p>
+                )}
+                {group.archived_at && (
+                    <p className="bg-muted rounded-lg p-3 text-sm">
+                        {t("archivedNotice")}
+                    </p>
+                )}
+                {!group.archived_at && !hasLead && (
+                    <p
+                        role="note"
+                        className="text-destructive bg-destructive/10 rounded-lg p-3 text-sm"
+                    >
+                        {t("noLeadWarning")}
+                    </p>
+                )}
+            </div>
+
+            <section aria-labelledby="members" className="flex flex-col gap-3">
+                <h2 id="members" className="text-lg font-semibold">
+                    {t("members")}
+                </h2>
+                <GroupMembers
+                    groupId={group.id}
+                    groupName={name}
+                    members={current}
+                    canManage={canManage}
+                    archived={group.archived_at !== null}
+                />
+            </section>
+
+            {past.length > 0 && (
+                <section
+                    aria-labelledby="history"
+                    className="flex flex-col gap-3"
+                >
+                    <h2 id="history" className="text-lg font-semibold">
+                        {t("history")}
+                    </h2>
+                    <ul className="flex flex-col gap-1 text-sm">
+                        {past.map((m, i) => (
+                            <li key={`${m.person_id}-${i}`}>
+                                {m.people?.full_name}
+                                <span className="text-muted-foreground">
+                                    {" · "}
+                                    {tm(`groupRoles.${m.role as GroupRole}`)}
+                                    {" · "}
+                                    {t("period", {
+                                        from: date(m.started_on),
+                                        to: date(m.ended_on!),
+                                    })}
+                                </span>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+            )}
+
+            {canManage && (
+                <section
+                    aria-labelledby="details"
+                    className="flex flex-col gap-3"
+                >
+                    <h2 id="details" className="text-lg font-semibold">
+                        {t("details")}
+                    </h2>
+                    <GroupForm
+                        groupId={group.id}
+                        defaults={{
+                            kind: group.kind as GroupKind,
+                            nameEn: group.name_en ?? "",
+                            nameVi: group.name_vi ?? "",
+                            description: group.description ?? "",
+                        }}
+                    />
+                    <GroupArchive
+                        groupId={group.id}
+                        archived={group.archived_at !== null}
+                        hasMembers={current.length > 0}
+                    />
+                </section>
+            )}
+        </section>
+    );
+}

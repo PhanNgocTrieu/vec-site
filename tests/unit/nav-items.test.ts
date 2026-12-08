@@ -24,7 +24,11 @@ describe("admin menu", () => {
             expect(
                 visibleNavItems((p) => p === permission).map((i) => i.key),
                 permission,
-            ).toEqual(["dashboard", "people", "households", "account"]);
+            ).toEqual(
+                permission === "members.view_led"
+                    ? ["dashboard", "people", "households", "groups", "account"]
+                    : ["dashboard", "people", "households", "account"],
+            );
         }
         // The Treasurer's name lookup: no households.
         expect(
@@ -33,6 +37,15 @@ describe("admin menu", () => {
         expect(
             visibleNavItems((p) => p === "org_chart.view").map((i) => i.key),
         ).toEqual(["dashboard", "account"]);
+    });
+
+    it("shows Groups to group viewers and managers (004 T012)", () => {
+        for (const permission of ["groups.view", "groups.manage"]) {
+            expect(
+                visibleNavItems((p) => p === permission).map((i) => i.key),
+                permission,
+            ).toEqual(["dashboard", "groups", "account"]);
+        }
     });
 
     it("shows milestone types to member managers (004 T010)", () => {
