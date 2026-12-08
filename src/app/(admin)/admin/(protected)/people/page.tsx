@@ -44,16 +44,21 @@ export default async function PeoplePage({
     const mode = peoplePageMode((p) => can(user, p));
     const params = await searchParams;
     return mode === "list" ? (
-        <PeopleList params={params} />
+        <PeopleList params={params} canManage={can(user, "members.manage")} />
     ) : (
         <PeopleLookup params={params} />
     );
 }
 
+const DONE = ["added", "saved"] as const;
+
 async function PeopleList({
     params,
+    canManage,
 }: {
     params: Record<string, string | string[] | undefined>;
+    /** members.manage: add and edit links (Secretary, System admin). */
+    canManage: boolean;
 }) {
     const t = await getTranslations("Members");
     const locale = await getLocale();
@@ -85,6 +90,17 @@ async function PeopleList({
     const pages = pageCount(total);
     const page = filters.page ?? 1;
     const filtered = hasPeopleFilters(filters);
+    const done = DONE.find((d) => d === params.done);
+    const editLink = (p: (typeof people)[number]) =>
+        canManage && (
+            <Link
+                href={`/admin/people/${p.id}/edit`}
+                aria-label={t("editPerson", { name: p.full_name })}
+                className="text-brand-gold-text text-sm font-medium underline underline-offset-4"
+            >
+                {t("edit")}
+            </Link>
+        );
 
     const groupsOf = (groups: unknown) =>
         (groups as GroupRef[])
@@ -150,14 +166,30 @@ async function PeopleList({
 
     return (
         <section className="flex flex-col gap-6">
-            <div className="flex flex-col gap-1">
-                <h1 className="font-heading text-brand-navy text-2xl font-semibold">
-                    {t("title")}
-                </h1>
-                <p className="text-muted-foreground text-sm" role="status">
-                    {t("count", { count: total })}
-                </p>
+            <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="flex flex-col gap-1">
+                    <h1 className="font-heading text-brand-navy text-2xl font-semibold">
+                        {t("title")}
+                    </h1>
+                    <p className="text-muted-foreground text-sm" role="status">
+                        {t("count", { count: total })}
+                    </p>
+                </div>
+                {canManage && (
+                    <Button asChild size="lg" className="h-10 px-4">
+                        <Link href="/admin/people/new">{t("addButton")}</Link>
+                    </Button>
+                )}
             </div>
+
+            {done && (
+                <p
+                    aria-live="polite"
+                    className="bg-success/10 text-success rounded-lg p-3 text-sm"
+                >
+                    {t(`done.${done}`)}
+                </p>
+            )}
 
             {/* GET form: the filters live in the URL and work without JavaScript. */}
             <form action="/admin/people" className="flex flex-col gap-3">
@@ -301,6 +333,9 @@ async function PeopleList({
                                     </dt>
                                     <dd>{groupsOf(p.groups)}</dd>
                                 </dl>
+                                {canManage && (
+                                    <p className="mt-2">{editLink(p)}</p>
+                                )}
                             </li>
                         ))}
                     </ul>
@@ -326,6 +361,13 @@ async function PeopleList({
                                             {t(`columns.${col}`)}
                                         </th>
                                     ))}
+                                    {canManage && (
+                                        <th scope="col" className="px-3 py-2">
+                                            <span className="sr-only">
+                                                {t("columns.actions")}
+                                            </span>
+                                        </th>
+                                    )}
                                 </tr>
                             </thead>
                             <tbody>
@@ -366,6 +408,11 @@ async function PeopleList({
                                         <td className="px-3 py-2">
                                             {groupsOf(p.groups)}
                                         </td>
+                                        {canManage && (
+                                            <td className="px-3 py-2 whitespace-nowrap">
+                                                {editLink(p)}
+                                            </td>
+                                        )}
                                     </tr>
                                 ))}
                             </tbody>

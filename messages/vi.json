@@ -514,7 +514,8 @@
             "phone": "Điện thoại",
             "email": "Email",
             "household": "Gia đình",
-            "groups": "Nhóm"
+            "groups": "Nhóm",
+            "actions": "Thao tác"
         },
         "empty": "Danh sách chưa có ai.",
         "emptyFiltered": "Không có ai khớp bộ lọc.",
@@ -528,6 +529,75 @@
         "lookupButton": "Tra",
         "lookupEmpty": "Không tìm thấy ai với tên này.",
         "lookupResults": "Kết quả",
-        "noHousehold": "Chưa có gia đình"
+        "noHousehold": "Chưa có gia đình",
+        "addButton": "Thêm người",
+        "addTitle": "Thêm người",
+        "editTitle": "Sửa hồ sơ",
+        "editHeading": "Sửa hồ sơ {name}",
+        "backToList": "← Về danh sách tín hữu",
+        "requiredHint": "Ô có dấu * là bắt buộc.",
+        "edit": "Sửa",
+        "editPerson": "Sửa hồ sơ {name}",
+        "choose": "Chọn…",
+        "notGiven": "Không ghi",
+        "add": "Thêm người",
+        "save": "Lưu thay đổi",
+        "saving": "Đang lưu…",
+        "reload": "Tải lại để xem bản mới nhất",
+        "boardRole": "{role}, {board}",
+        "done": {
+            "added": "Đã thêm người.",
+            "saved": "Đã lưu thay đổi."
+        },
+        "fields": {
+            "fullName": "Họ tên",
+            "otherName": "Tên gọi khác",
+            "faith": "Đức tin",
+            "activity": "Sinh hoạt",
+            "gender": "Giới tính",
+            "birthDate": "Ngày sinh",
+            "phone": "Điện thoại",
+            "email": "Email",
+            "address": "Địa chỉ",
+            "note": "Ghi chú",
+            "consent": "Người này đã đồng ý cung cấp thông tin cho Hội Thánh.",
+            "milestoneOn": "Ngày"
+        },
+        "hints": {
+            "otherName": "Tên thường gọi hoặc tên tiếng Anh, nếu có.",
+            "note": "Ghi chú chung. Việc thăm viếng ghi ở ghi chú thăm viếng, không ghi ở đây."
+        },
+        "errors": {
+            "fullNameRequired": "Nhập họ tên (ít nhất 2 ký tự).",
+            "tooLong": "Nội dung quá dài.",
+            "birthDateInvalid": "Nhập ngày sinh có thật, không ở tương lai.",
+            "phoneInvalid": "Nhập số điện thoại có ít nhất 8 chữ số.",
+            "emailInvalid": "Nhập email hợp lệ.",
+            "faithRequired": "Chọn Tín hữu hoặc Thân hữu.",
+            "milestoneDateInvalid": "Nhập ngày không ở tương lai.",
+            "invalid": "Có thông tin chưa hợp lệ. Kiểm tra lại rồi thử lần nữa.",
+            "notFound": "Hồ sơ này không còn.",
+            "stale": "Người khác vừa sửa hồ sơ này sau khi bạn mở. Thay đổi của bạn chưa được lưu và vẫn còn trong form.",
+            "milestoneFailed": "Đã lưu hồ sơ nhưng chưa thêm được cột mốc. Hãy thêm sau ở trang hồ sơ.",
+            "failed": "Có lỗi xảy ra. Vui lòng thử lại."
+        },
+        "duplicates": {
+            "title": "Người này có thể đã có trong danh sách:",
+            "hint": "Mở hồ sơ đó để kiểm tra, hoặc vẫn tạo hồ sơ mới.",
+            "createAnyway": "Vẫn tạo mới",
+            "match": {
+                "name": "trùng họ tên",
+                "phone": "trùng điện thoại",
+                "email": "trùng email"
+            }
+        },
+        "leaving": {
+            "addMilestone": "Thêm cột mốc “{milestone}”",
+            "milestone": {
+                "moved_out": "Chuyển đi",
+                "died": "Qua đời"
+            },
+            "stillIn": "Vẫn còn trong: {list}. Gỡ ở trang nhóm hoặc sơ đồ tổ chức nếu cần."
+        }
     }
 }

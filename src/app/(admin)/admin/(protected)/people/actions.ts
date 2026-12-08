@@ -1,0 +1,166 @@
+"use server";
+
+import { z } from "zod";
+import { requirePermission } from "@/lib/auth/permissions";
+import { createClient } from "@/lib/supabase/server";
+import {
+    MILESTONE_FOR_ACTIVITY,
+    personColumns,
+    personSchema,
+    todayIso,
+    type PersonInput,
+    type PersonValues,
+} from "@/lib/validation/person";
+
+export type Duplicate = {
+    id: string;
+    fullName: string;
+    householdName: string | null;
+    matches: string[];
+};
+
+export type PersonActionError =
+    "invalid" | "notFound" | "stale" | "milestoneFailed" | "failed";
+export type PersonActionResult =
+    | { ok: true; id: string }
+    | { ok: false; error: PersonActionError }
+    | { ok: false; error: "duplicates"; duplicates: Duplicate[] };
+
+const isUuid = (id: string) => z.uuid().safeParse(id).success;
+
+/** Maps a database error to what the form shows; logs only the error code. */
+function failure(
+    code: string | undefined,
+    context: string,
+): PersonActionResult {
+    switch (code) {
+        case "23514":
+        case "22023":
+        case "22007":
+        case "22008":
+            return { ok: false, error: "invalid" };
+        default:
+            console.error(`${context} failed:`, code ?? "unknown");
+            return { ok: false, error: "failed" };
+    }
+}
+
+type Client = Awaited<ReturnType<typeof createClient>>;
+
+/**
+ * Adds the milestone that goes with a new inactive activity (plan 4.3), when the form
+ * asked for it. The person is already saved: a failure is reported, not rolled back.
+ */
+async function addActivityMilestone(
+    supabase: Client,
+    personId: string,
+    v: PersonValues,
+): Promise<boolean> {
+    if (v.activity === "active" || !v.addMilestone) return true;
+    const { error } = await supabase.from("milestones").insert({
+        person_id: personId,
+        type_code: MILESTONE_FOR_ACTIVITY[v.activity],
+        occurred_on: v.milestoneOn,
+        precision: "day",
+    });
+    if (error) console.error("Add milestone failed:", error.code);
+    return !error;
+}
+
+/**
+ * Adds a person (members.manage). Unless the user already chose "create anyway", a
+ * possible duplicate (same name without accents, phone or email) is returned instead.
+ */
+export async function createPerson(
+    input: PersonInput,
+    { confirmDuplicate = false }: { confirmDuplicate?: boolean } = {},
+): Promise<PersonActionResult> {
+    await requirePermission("members.manage");
+    const parsed = personSchema.safeParse(input);
+    if (!parsed.success) return { ok: false, error: "invalid" };
+    const v = parsed.data;
+
+    const supabase = await createClient();
+    if (!confirmDuplicate) {
+        const { data, error } = await supabase.rpc("possible_duplicates", {
+            full_name: v.fullName,
+            phone: v.phone || undefined,
+            email: v.email || undefined,
+        });
+        if (error) return failure(error.code, "Find duplicates");
+        if (data.length) {
+            return {
+                ok: false,
+                error: "duplicates",
+                duplicates: data.map((d) => ({
+                    id: d.id,
+                    fullName: d.full_name,
+                    householdName: d.household_name,
+                    matches: d.matches,
+                })),
+            };
+        }
+    }
+
+    const { data, error } = await supabase
+        .from("people")
+        .insert({
+            ...personColumns(v),
+            consent_on: v.consent ? todayIso() : null,
+        })
+        .select("id")
+        .single();
+    if (error) return failure(error.code, "Add person");
+
+    if (!(await addActivityMilestone(supabase, data.id, v)))
+        return { ok: false, error: "milestoneFailed" };
+    return { ok: true, id: data.id };
+}
+
+/**
+ * Saves a person (members.manage) if nobody changed them since the form was opened
+ * (`version`, plan D7). Otherwise "stale": the form keeps what was typed.
+ */
+export async function updatePerson(
+    id: string,
+    version: number,
+    input: PersonInput,
+): Promise<PersonActionResult> {
+    await requirePermission("members.manage");
+    if (!isUuid(id) || !Number.isInteger(version))
+        return { ok: false, error: "notFound" };
+    const parsed = personSchema.safeParse(input);
+    if (!parsed.success) return { ok: false, error: "invalid" };
+    const v = parsed.data;
+
+    const supabase = await createClient();
+    const { data: current, error: readError } = await supabase
+        .from("people")
+        .select("activity, consent_on, version")
+        .eq("id", id)
+        .maybeSingle();
+    if (readError) return failure(readError.code, "Read person");
+    if (!current) return { ok: false, error: "notFound" };
+    if (current.version !== version) return { ok: false, error: "stale" };
+
+    const { data, error } = await supabase
+        .from("people")
+        .update({
+            ...personColumns(v),
+            // Keep the date consent was first recorded; untick clears it.
+            consent_on: v.consent ? (current.consent_on ?? todayIso()) : null,
+        })
+        .eq("id", id)
+        .eq("version", version)
+        .select("id");
+    if (error) return failure(error.code, "Update person");
+    // Someone saved between the read and this update.
+    if (!data.length) return { ok: false, error: "stale" };
+
+    if (
+        v.activity !== current.activity &&
+        !(await addActivityMilestone(supabase, id, v))
+    )
+        return { ok: false, error: "milestoneFailed" };
+    return { ok: true, id };
+}
