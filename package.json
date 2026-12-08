@@ -23,7 +23,8 @@
         "check:launch": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-launch.mts",
         "bootstrap:admin": "node scripts/bootstrap-admin.mts",
         "check:no-fake-data": "node scripts/check-no-fake-data.mts",
-        "check:vietqr-reference": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-vietqr-reference.mts"
+        "check:vietqr-reference": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-vietqr-reference.mts",
+        "check:ui": "node scripts/check-ui.mts"
     },
     "dependencies": {
         "@fontsource/inter": "^5.3.0",

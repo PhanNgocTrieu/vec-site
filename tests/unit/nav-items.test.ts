@@ -19,6 +19,22 @@ describe("admin menu", () => {
         ]);
     });
 
+    it("shows Members to anyone with one of the people permissions (004)", () => {
+        for (const permission of [
+            "members.view",
+            "members.view_led",
+            "members.lookup",
+        ]) {
+            expect(
+                visibleNavItems((p) => p === permission).map((i) => i.key),
+                permission,
+            ).toEqual(["dashboard", "people", "account"]);
+        }
+        expect(
+            visibleNavItems((p) => p === "org_chart.view").map((i) => i.key),
+        ).toEqual(["dashboard", "account"]);
+    });
+
     it("shows everything with every permission, without the permission codes", () => {
         const items = visibleNavItems(() => true);
         expect(items).toHaveLength(NAV_ITEMS.length);

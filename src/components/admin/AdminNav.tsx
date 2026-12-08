@@ -1,6 +1,7 @@
 "use client";
 
 import {
+    Contact,
     LayoutDashboard,
     ScrollText,
     Tags,
@@ -16,6 +17,7 @@ import type { NavItem, NavKey } from "./nav-items";
 
 const ICONS: Record<NavKey, LucideIcon> = {
     dashboard: LayoutDashboard,
+    people: Contact,
     users: Users,
     titles: Tags,
     auditLog: ScrollText,

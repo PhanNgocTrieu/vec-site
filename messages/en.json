@@ -226,6 +226,7 @@
         "nav": {
             "label": "Admin menu",
             "dashboard": "Dashboard",
+            "people": "Members",
             "users": "Users",
             "titles": "Titles",
             "auditLog": "Audit log",
@@ -466,5 +467,67 @@
         "paging": "Pages",
         "newest": "← Newest entries",
         "older": "Older entries →"
+    },
+    "Members": {
+        "title": "Members",
+        "count": "{count, plural, =0 {No one} one {# person} other {# people}}",
+        "search": "Search",
+        "searchPlaceholder": "Name, phone or email (accents optional)",
+        "moreFilters": "More filters",
+        "all": "All",
+        "apply": "Filter",
+        "clear": "Clear filters",
+        "activityAll": "Everyone",
+        "filters": {
+            "faith": "Faith",
+            "activity": "Status",
+            "gender": "Gender",
+            "group": "Group",
+            "baptizedFrom": "Baptized from",
+            "baptizedTo": "Baptized until",
+            "joinedFrom": "Joined from",
+            "joinedTo": "Joined until",
+            "unconfirmed": "Only people whose consent is not confirmed"
+        },
+        "faith": {
+            "believer": "Believer",
+            "non_believer": "Non-believer"
+        },
+        "activity": {
+            "active": "Active",
+            "moved_away": "Moved away",
+            "deceased": "Deceased"
+        },
+        "gender": {
+            "male": "Male",
+            "female": "Female"
+        },
+        "groupRoles": {
+            "lead": "Lead",
+            "deputy": "Deputy",
+            "member": "Member"
+        },
+        "groupWithRole": "{group} ({role})",
+        "unconfirmed": "Consent not confirmed",
+        "columns": {
+            "name": "Name",
+            "phone": "Phone",
+            "email": "Email",
+            "household": "Household",
+            "groups": "Groups"
+        },
+        "empty": "No one is in this list yet.",
+        "emptyFiltered": "No one matches these filters.",
+        "paging": "Pages",
+        "previous": "← Previous",
+        "next": "Next →",
+        "pageOf": "Page {page} of {pages}",
+        "lookupTitle": "Find a person",
+        "lookupIntro": "Look up a giver by name. Only names and households are shown.",
+        "lookupPlaceholder": "Name (accents optional)",
+        "lookupButton": "Find",
+        "lookupEmpty": "No one found with this name.",
+        "lookupResults": "People found",
+        "noHousehold": "No household"
     }
 }

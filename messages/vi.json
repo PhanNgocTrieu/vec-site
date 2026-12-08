@@ -226,6 +226,7 @@
         "nav": {
             "label": "Menu quản lý",
             "dashboard": "Tổng quan",
+            "people": "Tín hữu",
             "users": "Người dùng",
             "titles": "Chức danh",
             "auditLog": "Nhật ký thao tác",
@@ -466,5 +467,67 @@
         "paging": "Trang",
         "newest": "← Mục mới nhất",
         "older": "Mục cũ hơn →"
+    },
+    "Members": {
+        "title": "Tín hữu",
+        "count": "{count, plural, =0 {Không có ai} other {# người}}",
+        "search": "Tìm",
+        "searchPlaceholder": "Họ tên, số điện thoại hoặc email (gõ không dấu cũng được)",
+        "moreFilters": "Lọc thêm",
+        "all": "Tất cả",
+        "apply": "Lọc",
+        "clear": "Bỏ lọc",
+        "activityAll": "Mọi người",
+        "filters": {
+            "faith": "Đức tin",
+            "activity": "Sinh hoạt",
+            "gender": "Giới tính",
+            "group": "Nhóm",
+            "baptizedFrom": "Báp-têm từ ngày",
+            "baptizedTo": "Báp-têm đến ngày",
+            "joinedFrom": "Gia nhập từ ngày",
+            "joinedTo": "Gia nhập đến ngày",
+            "unconfirmed": "Chỉ người chưa xác nhận đồng ý"
+        },
+        "faith": {
+            "believer": "Tín hữu",
+            "non_believer": "Thân hữu"
+        },
+        "activity": {
+            "active": "Đang sinh hoạt",
+            "moved_away": "Đã chuyển đi",
+            "deceased": "Đã qua đời"
+        },
+        "gender": {
+            "male": "Nam",
+            "female": "Nữ"
+        },
+        "groupRoles": {
+            "lead": "Trưởng",
+            "deputy": "Phó",
+            "member": "Thành viên"
+        },
+        "groupWithRole": "{group} ({role})",
+        "unconfirmed": "Chưa xác nhận đồng ý",
+        "columns": {
+            "name": "Họ tên",
+            "phone": "Điện thoại",
+            "email": "Email",
+            "household": "Gia đình",
+            "groups": "Nhóm"
+        },
+        "empty": "Danh sách chưa có ai.",
+        "emptyFiltered": "Không có ai khớp bộ lọc.",
+        "paging": "Trang",
+        "previous": "← Trước",
+        "next": "Sau →",
+        "pageOf": "Trang {page}/{pages}",
+        "lookupTitle": "Tra tên",
+        "lookupIntro": "Tra tên người dâng. Chỉ hiện họ tên và gia đình.",
+        "lookupPlaceholder": "Họ tên (gõ không dấu cũng được)",
+        "lookupButton": "Tra",
+        "lookupEmpty": "Không tìm thấy ai với tên này.",
+        "lookupResults": "Kết quả",
+        "noHousehold": "Chưa có gia đình"
     }
 }

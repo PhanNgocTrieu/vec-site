@@ -16,21 +16,22 @@ import {
 test.skip(!process.env.SUPABASE_SECRET_KEY, "needs Supabase local");
 
 const DASHBOARD = "/admin";
+const PEOPLE = "/admin/people";
 const USERS = "/admin/users";
 const TITLES = "/admin/titles";
 const AUDIT = "/admin/audit-log";
 const ACCOUNT = "/admin/account";
 
 const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
-    ["pastoral", [DASHBOARD, USERS, AUDIT, ACCOUNT]],
-    ["deacon", [DASHBOARD, AUDIT, ACCOUNT]],
-    ["leader", [DASHBOARD, ACCOUNT]],
+    ["pastoral", [DASHBOARD, PEOPLE, USERS, AUDIT, ACCOUNT]],
+    ["deacon", [DASHBOARD, PEOPLE, AUDIT, ACCOUNT]],
+    ["leader", [DASHBOARD, PEOPLE, ACCOUNT]],
     ["staffNoResponsibility", [DASHBOARD, ACCOUNT]],
-    ["treasurer", [DASHBOARD, ACCOUNT]],
-    ["secretary", [DASHBOARD, ACCOUNT]],
+    ["treasurer", [DASHBOARD, PEOPLE, ACCOUNT]],
+    ["secretary", [DASHBOARD, PEOPLE, ACCOUNT]],
     ["media", [DASHBOARD, ACCOUNT]],
     ["counter", [DASHBOARD, ACCOUNT]],
-    ["sysadmin", [DASHBOARD, USERS, TITLES, AUDIT, ACCOUNT]],
+    ["sysadmin", [DASHBOARD, PEOPLE, USERS, TITLES, AUDIT, ACCOUNT]],
     ["multi", [DASHBOARD, ACCOUNT]],
 ];
 
@@ -128,7 +129,7 @@ test("the menu is a sidebar on desktop and a drawer on mobile", async ({
     await expect(page.locator("aside")).toBeHidden();
     await openMenu.click();
     const drawer = page.getByRole("dialog");
-    await expect(drawer.getByRole("link")).toHaveCount(5);
+    await expect(drawer.getByRole("link")).toHaveCount(6);
     await drawer.getByRole("link", { name: "My account" }).click();
     await expect(page).toHaveURL(/\/admin\/account$/);
     await expect(drawer).toBeHidden();

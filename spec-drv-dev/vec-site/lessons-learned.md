@@ -1,6 +1,6 @@
 # Bài học rút ra
 
-Ghi lại những điều học được khi áp dụng SDD vào dự án này, để lần sau làm tốt hơn. Mỗi bài học: điều đã xảy ra hoặc nhận ra, và cách làm từ nay. Kiến thức chung tương ứng nằm ở [`../knowledge/`](../knowledge/README.md).
+Ghi lại những điều học được khi áp dụng SDD vào dự án này, để lần sau làm tốt hơn. Mỗi bài học: điều đã xảy ra hoặc nhận ra, và cách làm từ nay.
 
 ## 001-foundation
 
