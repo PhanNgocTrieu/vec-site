@@ -9,8 +9,9 @@
     /* Brand (logo option B, Multiplying Cross) */
     --brand-navy: #1b2a4e;
     --brand-gold: #e0a326;
-    /* Gold dark enough for text on white: 4.65:1 (WCAG AA needs 4.5:1). */
-    --brand-gold-text: #976d16;
+    /* Gold dark enough for text (WCAG AA needs 4.5:1): 5.42:1 on white, 4.83:1 on the
+       light gold tint of badges (bg-brand-gold/15). */
+    --brand-gold-text: #8a6314;
     --brand-on-dark: #ffffff;
 
     /* Semantic colours (used by shadcn/ui components) */
@@ -28,7 +29,9 @@
     --muted-foreground: oklch(0.5 0 0);
     --accent: oklch(0.97 0 0);
     --accent-foreground: var(--brand-navy);
-    --destructive: oklch(0.577 0.245 27.325);
+    /* Red dark enough for text: 5.79:1 on white, 4.83:1 on its light tint
+       (bg-destructive/10, used by error boxes and the destructive button). */
+    --destructive: oklch(0.53 0.225 27.325);
     --success: oklch(0.52 0.13 150);
     --border: oklch(0.922 0 0);
     --input: oklch(0.922 0 0);

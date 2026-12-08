@@ -316,7 +316,7 @@ Nhật ký lưu **toàn bộ dữ liệu trước và sau**. Hiện ai có `audi
 - Favicon: bản rút gọn (chấm tâm vàng + 4 chấm navy), xuất `icon.svg` và `apple-icon.png`.
 - Đã làm ở T015:
   - shadcn/ui style `radix-nova` (Radix UI). Hàm `cn` lấy từ gói `cn` (của shadcn, thay `clsx` + `tailwind-merge`).
-  - `src/styles/tokens.css` giữ **mọi** giá trị màu, bo góc; `src/app/globals.css` chỉ ánh xạ token sang Tailwind. Màu thương hiệu dùng qua `bg-brand-navy`, `text-brand-gold-text`... `--brand-gold-text: #976d16` (4,65:1 trên nền trắng).
+  - `src/styles/tokens.css` giữ **mọi** giá trị màu, bo góc; `src/app/globals.css` chỉ ánh xạ token sang Tailwind. Màu thương hiệu dùng qua `bg-brand-navy`, `text-brand-gold-text`... `--brand-gold-text: #8a6314` (5,42:1 trên nền trắng, 4,83:1 trên nền vàng nhạt của nhãn; đổi từ `#976d16` ngày 2026-12-08 vì nhãn không đạt AA).
   - `src/styles/brand-colors.ts`: bản sao màu thương hiệu cho nơi không đọc được CSS (icon sinh ảnh); unit test giữ khớp với `tokens.css` và chặn mã màu viết thẳng ở nơi khác trong `src/`.
   - Chưa làm chế độ tối (dark mode): bỏ phần `.dark` của shadcn; thêm lại khi có nhu cầu.
   - Font Inter (bộ `latin` + `vietnamese`) qua `next/font`, gắn ở cả hai root layout.
