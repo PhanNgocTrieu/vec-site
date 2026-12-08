@@ -13,6 +13,13 @@ export const HOUSEHOLD_PAGE_PERMISSIONS = [
     "members.view_led",
 ] as const satisfies readonly Permission[];
 
+/** Groups: everyone with groups.view or groups.manage; a Leader the groups they lead. */
+export const GROUP_PAGE_PERMISSIONS = [
+    "groups.view",
+    "groups.manage",
+    "members.view_led",
+] as const satisfies readonly Permission[];
+
 /**
  * What the people page shows: the full list (everyone, or a Leader's groups; RLS decides
  * who is in it), the name lookup only (Treasurer: names and households, no contact

@@ -2,6 +2,7 @@
 
 import { z } from "zod";
 import { requirePermission } from "@/lib/auth/permissions";
+import { lookupPeople, type PersonChoice } from "@/lib/members/lookup";
 import { createClient } from "@/lib/supabase/server";
 import {
     householdSchema,
@@ -14,12 +15,6 @@ export type HouseholdActionError =
     "invalid" | "notFound" | "alreadyHere" | "failed";
 export type HouseholdActionResult =
     { ok: true; id: string } | { ok: false; error: HouseholdActionError };
-
-export type PersonChoice = {
-    id: string;
-    fullName: string;
-    householdName: string | null;
-};
 
 const isUuid = (id: string) => z.uuid().safeParse(id).success;
 
@@ -81,22 +76,7 @@ export async function updateHousehold(
 /** People matching a name, with their current household, to add to one. */
 export async function findPeople(query: string): Promise<PersonChoice[]> {
     await requirePermission("members.manage");
-    const q = query.trim().slice(0, 100);
-    if (!q) return [];
-    const supabase = await createClient();
-    const { data, error } = await supabase.rpc("person_lookup", {
-        query: q,
-        max_results: 10,
-    });
-    if (error) {
-        console.error("Find people failed:", error.code);
-        return [];
-    }
-    return data.map((p) => ({
-        id: p.id,
-        fullName: p.full_name,
-        householdName: p.household_name,
-    }));
+    return lookupPeople(await createClient(), query);
 }
 
 /**

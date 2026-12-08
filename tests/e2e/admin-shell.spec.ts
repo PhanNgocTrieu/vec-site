@@ -21,17 +21,24 @@ const USERS = "/admin/users";
 const TITLES = "/admin/titles";
 const MILESTONE_TYPES = "/admin/settings/milestone-types";
 const HOUSEHOLDS = "/admin/households";
+const GROUPS = "/admin/groups";
 const AUDIT = "/admin/audit-log";
 const ACCOUNT = "/admin/account";
 
 const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
-    ["pastoral", [DASHBOARD, PEOPLE, HOUSEHOLDS, USERS, AUDIT, ACCOUNT]],
-    ["deacon", [DASHBOARD, PEOPLE, HOUSEHOLDS, AUDIT, ACCOUNT]],
-    ["leader", [DASHBOARD, PEOPLE, HOUSEHOLDS, ACCOUNT]],
+    [
+        "pastoral",
+        [DASHBOARD, PEOPLE, HOUSEHOLDS, GROUPS, USERS, AUDIT, ACCOUNT],
+    ],
+    ["deacon", [DASHBOARD, PEOPLE, HOUSEHOLDS, GROUPS, AUDIT, ACCOUNT]],
+    ["leader", [DASHBOARD, PEOPLE, HOUSEHOLDS, GROUPS, ACCOUNT]],
     ["staffNoResponsibility", [DASHBOARD, ACCOUNT]],
     // The fake Treasurer is also a Leader: households of their group's people.
-    ["treasurer", [DASHBOARD, PEOPLE, HOUSEHOLDS, ACCOUNT]],
-    ["secretary", [DASHBOARD, PEOPLE, HOUSEHOLDS, MILESTONE_TYPES, ACCOUNT]],
+    ["treasurer", [DASHBOARD, PEOPLE, HOUSEHOLDS, GROUPS, ACCOUNT]],
+    [
+        "secretary",
+        [DASHBOARD, PEOPLE, HOUSEHOLDS, GROUPS, MILESTONE_TYPES, ACCOUNT],
+    ],
     ["media", [DASHBOARD, ACCOUNT]],
     ["counter", [DASHBOARD, ACCOUNT]],
     [
@@ -40,6 +47,7 @@ const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
             DASHBOARD,
             PEOPLE,
             HOUSEHOLDS,
+            GROUPS,
             USERS,
             TITLES,
             MILESTONE_TYPES,
@@ -144,7 +152,7 @@ test("the menu is a sidebar on desktop and a drawer on mobile", async ({
     await expect(page.locator("aside")).toBeHidden();
     await openMenu.click();
     const drawer = page.getByRole("dialog");
-    await expect(drawer.getByRole("link")).toHaveCount(8);
+    await expect(drawer.getByRole("link")).toHaveCount(9);
     await drawer.getByRole("link", { name: "My account" }).click();
     await expect(page).toHaveURL(/\/admin\/account$/);
     await expect(drawer).toBeHidden();

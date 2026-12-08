@@ -92,9 +92,10 @@
   - **Hoàn thành khi**: e2e: tạo gia đình, thêm hai người, chuyển một người sang gia đình khác (rời gia đình cũ), gia đình hết người không còn trong danh sách.
   - Xong 2026-12-08. Mục menu **Gia đình** cho `members.view` và `members.view_led` (Leader thấy gia đình của người trong nhóm mình; Thủ quỹ chỉ tra tên thì không có mục này, nhưng tài khoản giả Thủ quỹ cũng là Leader nên có). Thêm người vào gia đình bằng ô tìm tên (`person_lookup`); người đang ở gia đình khác được báo trước là sẽ rời gia đình đó. Đổi quan hệ, gỡ khỏi gia đình (xác nhận). Gia đình đã lưu trữ vẫn mở được bằng địa chỉ, thêm người thì hiện lại. Hồ sơ hiện tên gia đình, quan hệ và những người còn lại. 301 unit; e2e qua (thêm `households.exclusive.spec.ts`).
 
-- [ ] **T012: Ban ngành và nhóm nhỏ**
+- [x] **T012: Ban ngành và nhóm nhỏ**
   - `/admin/groups`, `/admin/groups/new`, `/admin/groups/[id]`: lọc theo loại, số thành viên; thêm người với vai trò, đổi vai trò, rời nhóm (`change_group_role`); cảnh báo nhóm không có Trưởng; lưu trữ. Leader xem nhóm mình phụ trách.
   - **Hoàn thành khi**: e2e: Secretary tạo nhóm nhỏ, thêm Trưởng và thành viên; nhóm không Trưởng có cảnh báo; Leader thấy thành viên nhóm mình, bỏ Trưởng → Leader không còn thấy (lần tải sau); nhóm lưu trữ không thêm được người.
+  - Xong 2026-12-08. Mục menu **Nhóm** cho `groups.view`, `groups.manage` và `members.view_led`. Lọc theo loại và "Đã lưu trữ" bằng địa chỉ trang. Thêm người bằng ô tìm tên dùng chung với trang Gia đình (`PersonPicker`, `src/lib/members/lookup.ts`; trang Gia đình chuyển sang dùng chung). Đổi vai trò và rời nhóm qua `change_group_role` với ngày hôm nay theo giờ Việt Nam (không dùng `current_date` của database, vốn theo UTC). Nhóm còn người thì nút lưu trữ bị khóa. Trang nhóm có "Thành viên trước đây" (Leader không thấy người đã rời nhóm mình, theo RLS). Hồ sơ: tên nhóm mở trang nhóm. 308 unit; e2e 281 qua (thêm `groups.exclusive.spec.ts`).
 
 - [ ] **T013: Sơ đồ tổ chức**
   - `/admin/org-chart` (mọi người dùng admin): các ban, vai trò, người, ngày bắt đầu; lịch sử nhiệm kỳ. `/admin/org-chart/manage` (`org_chart.manage`): ban, vai trò, nhiệm kỳ, các cờ tự động. Namespace `OrgChart`.
