@@ -71,9 +71,10 @@
 
 ## B. Màn hình
 
-- [ ] **T008: Menu và danh sách Tín hữu**
+- [x] **T008: Menu và danh sách Tín hữu**
   - Mục menu (plan 5) trong `nav-items.ts`. Trang `/admin/people`: tìm (debounce, URL), lọc, phân trang, bảng desktop và thẻ điện thoại, trạng thái trống. Thủ quỹ: chỉ ô tra tên với họ tên và gia đình. Không có quyền → trang "Không có quyền truy cập". Namespace `Members` (en, vi).
   - **Hoàn thành khi**: unit test menu theo quyền; e2e: Secretary tìm "nguyen van" và lọc; Leader chỉ thấy người nhóm mình; Thủ quỹ không thấy điện thoại, email; Media bị từ chối; 360px không cuộn ngang; axe không có lỗi serious/critical.
+  - Xong 2026-12-08. `requireAnyPermission()`; mục menu nhận danh sách quyền (một trong các quyền là đủ). Thủ quỹ đồng thời là Leader cũng thấy trang tra tên (plan 5); thành viên nhóm xem ở trang Nhóm (T012). Thêm tiêu đề tab cho khu admin (trước đây không có, axe báo `document-title`). Tên chưa có liên kết (trang hồ sơ ở T010). 275 unit; e2e 274 qua.
 
 - [ ] **T009: Thêm và sửa hồ sơ**
   - `/admin/people/new`, `/admin/people/[id]/edit`: `PersonForm` (react-hook-form + zod `src/lib/validation/person.ts`), cảnh báo trùng (mở người đó / vẫn tạo), ô đồng ý đánh dấu sẵn, `version` và thông báo hồ sơ đã thay đổi, đổi sinh hoạt gợi ý cột mốc và nhắc gỡ khỏi nhóm, ban (plan 4.1–4.3).

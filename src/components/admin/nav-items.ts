@@ -1,16 +1,26 @@
 import type { Permission } from "@/lib/auth/permissions";
+import { PEOPLE_PAGE_PERMISSIONS } from "@/lib/members/access";
 
-export type NavKey = "dashboard" | "users" | "titles" | "auditLog" | "account";
+export type NavKey =
+    "dashboard" | "people" | "users" | "titles" | "auditLog" | "account";
 
 export type NavItem = { key: NavKey; href: string };
 
 /**
- * Admin menu. Each entry names the permission it needs (none: every active user).
+ * Admin menu. Each entry names the permission it needs, or a list of which any one is
+ * enough (none: every active user).
  * Hiding an entry is only for convenience: each page checks the permission itself.
  * Later features add their entries here.
  */
-export const NAV_ITEMS: readonly (NavItem & { permission?: Permission })[] = [
+export const NAV_ITEMS: readonly (NavItem & {
+    permission?: Permission | readonly Permission[];
+})[] = [
     { key: "dashboard", href: "/admin" },
+    {
+        key: "people",
+        href: "/admin/people",
+        permission: PEOPLE_PAGE_PERMISSIONS,
+    },
     { key: "users", href: "/admin/users", permission: "users.manage" },
     { key: "titles", href: "/admin/titles", permission: "titles.manage" },
     { key: "auditLog", href: "/admin/audit-log", permission: "audit.view" },
@@ -21,7 +31,11 @@ export const NAV_ITEMS: readonly (NavItem & { permission?: Permission })[] = [
 export function visibleNavItems(
     has: (permission: Permission) => boolean,
 ): NavItem[] {
-    return NAV_ITEMS.filter((i) => !i.permission || has(i.permission)).map(
-        ({ key, href }) => ({ key, href }),
-    );
+    return NAV_ITEMS.filter(
+        (i) =>
+            !i.permission ||
+            (typeof i.permission === "string"
+                ? has(i.permission)
+                : i.permission.some(has)),
+    ).map(({ key, href }) => ({ key, href }));
 }

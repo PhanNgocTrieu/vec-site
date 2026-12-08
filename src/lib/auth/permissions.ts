@@ -105,6 +105,15 @@ export async function requirePermission(
     return user;
 }
 
+/** Like requirePermission(), for pages open to any one of several permissions. */
+export async function requireAnyPermission(
+    permissions: readonly Permission[],
+): Promise<ActiveUser> {
+    const user = await requireActiveUser();
+    if (!permissions.some((p) => can(user, p))) redirect(FORBIDDEN_PATH);
+    return user;
+}
+
 /** JSON error for a failed checkPermission() in a route handler. */
 export function deniedResponse(status: 401 | 403): Response {
     return Response.json(

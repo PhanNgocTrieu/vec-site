@@ -10,7 +10,12 @@ import "../../globals.css";
 export const instant = false;
 
 // Never in search results, whatever robots.txt says (002 plan D4).
+// Each page may set its own title, shown before the site name.
 export const metadata: Metadata = {
+    title: {
+        default: "Admin · Vision English Church",
+        template: "%s · Vision English Church",
+    },
     robots: { index: false, follow: false },
 };
 
