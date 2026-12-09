@@ -143,14 +143,19 @@ test("a Leader sees their group's members, and loses them when no longer Lead", 
         const secretary = await secretaryContext.newPage();
         await signInAs(secretaryContext, fakeUsers.secretary, baseURL!);
         await secretary.goto(`/admin/groups/${HAI_CHAU}`);
-        await secretary
-            .getByLabel("Role of Lê Hoàng Long")
-            .selectOption("member");
+        // A choice made before the page has loaded its JavaScript is not saved: try
+        // again until the warning shows that it was.
+        await expect(async () => {
+            await secretary
+                .getByLabel("Role of Lê Hoàng Long")
+                .selectOption("member");
+            await expect(secretary.getByRole("note")).toHaveText(
+                "This group has no lead. Choose someone as Lead below.",
+                { timeout: 2_000 },
+            );
+        }).toPass();
         await expect(secretary.getByLabel("Role of Lê Hoàng Long")).toHaveValue(
             "member",
-        );
-        await expect(secretary.getByRole("note")).toHaveText(
-            "This group has no lead. Choose someone as Lead below.",
         );
 
         // The Leader's next page load: the group is gone.

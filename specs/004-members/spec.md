@@ -1,6 +1,6 @@
 # 004: Tín hữu và tổ chức
 
-> Trạng thái: **Đã duyệt** v1.1 (2026-12-07); **v1.2 (2026-12-08) chờ duyệt**: mô hình vai trò mới (Head Unit, Core Team Leader, Core Team, Trưởng/Phó nhóm), sơ đồ tổ chức có đường báo cáo và cấp phạm vi sửa cho Core Team, trang "Nhóm của tôi", duyệt yêu cầu sửa hồ sơ, ảnh sơ đồ trên điện thoại. Các phần đổi ở v1.2 có ghi "(v1.2)". v1.1: trả lời câu hỏi mở (đồng ý, ban điều hành tự động theo Trưởng/Phó nhóm, năm ban ngành, đức tin và sinh hoạt thay trạng thái)
+> Trạng thái: **Đã duyệt** v1.1 (2026-12-07); **v1.2 (2026-12-08) đã duyệt**: mô hình vai trò mới (Head Unit, Core Team Leader, Core Team, Trưởng/Phó nhóm), sơ đồ tổ chức có đường báo cáo và cấp phạm vi sửa cho Core Team, trang "Nhóm của tôi", duyệt yêu cầu sửa hồ sơ, ảnh sơ đồ trên điện thoại. Các phần đổi ở v1.2 có ghi "(v1.2)". v1.1: trả lời câu hỏi mở (đồng ý, ban điều hành tự động theo Trưởng/Phó nhóm, năm ban ngành, đức tin và sinh hoạt thay trạng thái)
 > Phase 2 trong [000-roadmap.md](../000-roadmap.md) (feature A của phần quản trị, roadmap v0.6)
 
 ## Mục tiêu
@@ -37,7 +37,7 @@ Dữ liệu này là **dữ liệu cá nhân nhạy cảm** (liên quan tôn gi�
 
 Theo ma trận quyền của [001-foundation/spec.md](../001-foundation/spec.md#mô-hình-phân-quyền), chi tiết hóa:
 
-> v1.2 (2026-12-08, chờ duyệt): bảng theo mô hình vai trò mới của `001` v0.4. Bảng v1.1 thay bằng bảng này.
+> v1.2 (2026-12-08): bảng theo mô hình vai trò mới của `001` v0.4. Bảng v1.1 thay bằng bảng này.
 
 | Khu vực | Head Unit | Core Team Leader | Core Team (gồm Deacon) | Trưởng nhóm | Phó nhóm | Treasurer | Secretary | System admin | Media, Counter, Nhân sự |
 |---|---|---|---|---|---|---|---|---|---|
@@ -118,7 +118,7 @@ Là Thư ký, tôi muốn quản lý các ban ngành và nhóm nhỏ, và ai ở
 
 Là Head Unit, Core Team Leader, Thư ký hoặc Quản trị hệ thống, tôi muốn ghi lại bộ máy Hội Thánh và ai báo cáo cho ai; là người dùng khu quản trị, tôi muốn xem bộ máy đó.
 
-- Sơ đồ có các tầng, từ trên xuống: **Head Unit** (Mục sư quản nhiệm) → **Core Team** (Core Team Leader và các Core Team) → **Ban ngành** và **Nhóm nhỏ** (mỗi nhóm hiện Trưởng và Phó, tức Ban điều hành nhóm) → **Hội chúng** (dải dưới cùng, kèm số người đang sinh hoạt; chờ xác nhận, mục Câu hỏi mở).
+- Sơ đồ có các tầng, từ trên xuống: **Head Unit** (Mục sư quản nhiệm) → **Core Team** (Core Team Leader và các Core Team) → **Ban ngành** và **Nhóm nhỏ** (mỗi nhóm hiện Trưởng và Phó, tức Ban điều hành nhóm) → **Hội chúng** (dải dưới cùng, kèm **số người đang sinh hoạt**, chỉ con số).
 - **Given** tôi tạo ban, vai trò, gán người với ngày bắt đầu, **then** sơ đồ hiện người đó ở đúng ban. Kết thúc nhiệm kỳ (ngày kết thúc) → không còn ở sơ đồ hiện tại, vẫn có trong **lịch sử nhiệm kỳ**. Một vai trò có thể có nhiều người cùng lúc.
 - **Given** tôi đặt cho một người trong Ban quản trị "báo cáo cho" một người khác (ví dụ Core Team → Core Team Leader → Head Unit), **then** sơ đồ vẽ đường nối giữa hai người.
 - **Given** tôi đặt cho một ban ngành hoặc nhóm nhỏ "báo cáo cho" một người trong Core Team, **then** sơ đồ vẽ đường từ nhóm tới người đó, và người đó (nếu tài khoản có chức vụ Core Team) **sửa được nhóm đó** từ lần tải trang tiếp theo (US5). Nhóm nhỏ có thể cùng báo cáo cho một người (ví dụ cả khối nhóm nhỏ báo cáo cho Core Team Leader). Đổi đường báo cáo thì phạm vi đổi theo.
@@ -170,9 +170,9 @@ Là Trưởng nhóm, tôi muốn cập nhật thông tin thành viên nhóm mìn
 - Trưởng nhóm thấy trạng thái các yêu cầu mình gửi (chờ, đã duyệt, bị từ chối).
 - Hồ sơ đã bị sửa sau khi yêu cầu được gửi: người duyệt được báo và thấy giá trị hiện tại trước khi duyệt.
 
-### US12: Bình luận (P2, v1.2, chờ xác nhận)
+### US12: Bình luận (P2, v1.2)
 
-Diễn giải ghi chú của chủ dự án: Phó nhóm và Core Team (với Ban Thủ Quỹ) "có quyền comment".
+Phó nhóm và Core Team (với Ban Thủ Quỹ) "có quyền comment" (ghi chú của chủ dự án).
 
 - Mỗi nhóm có một luồng **bình luận**: Trưởng, Phó nhóm đó, Core Team phụ trách nhóm, Head Unit, Core Team Leader viết và đọc được. Ai viết thì sửa được bình luận của mình; không xóa, có nhật ký.
 - Bình luận trên báo cáo tài chính (Core Team phụ trách Ban Thủ Quỹ) thuộc `006-finance`.
@@ -220,13 +220,9 @@ Diễn giải ghi chú của chủ dự án: Phó nhóm và Core Team (với Ban
 - 2026-12-07 (v1.1): Năm ban ngành: Media Team (Ban Truyền Thông), Worship Team (Ban Thờ Phượng), Welcome Team (Ban Chào Mừng), Translation Team (Ban Thông Dịch), Ban Thủ Quỹ (tên tiếng Anh đề xuất: Treasury Team).
 - 2026-12-07 (roadmap v0.6): Nhật ký: ghi chú thăm viếng không lưu nội dung; hồ sơ tín hữu lưu đủ trước/sau nhưng dòng nhật ký chỉ hiện với người có quyền xem tín hữu.
 
-- 2026-12-08 (v1.2, chờ duyệt): mô hình vai trò Head Unit / Core Team Leader / Core Team (Deacon hiện có là Core Team) / Trưởng, Phó nhóm (Ban điều hành nhóm) / Hội chúng; đường báo cáo trong sơ đồ quyết định phạm vi sửa của Core Team (không gồm nhóm nhỏ); Trưởng nhóm chỉ có "Nhóm của tôi", sửa hồ sơ qua yêu cầu một người duyệt; Phó nhóm xem và bình luận; Core Team phụ trách Ban Thủ Quỹ chỉ bình luận và đối chiếu; sơ đồ trên điện thoại là ảnh, tự cập nhật.
+- 2026-12-08 (v1.2, đã duyệt "theo đề xuất"): quản lý người dùng chỉ ở Quản trị hệ thống; dải Hội chúng kèm số người đang sinh hoạt; chức vụ Staff cũ đổi tên tiếng Anh thành Personnel; bình luận theo US12; mô hình vai trò Head Unit / Core Team Leader / Core Team (Deacon hiện có là Core Team) / Trưởng, Phó nhóm (Ban điều hành nhóm) / Hội chúng; đường báo cáo trong sơ đồ quyết định phạm vi sửa của Core Team (không gồm nhóm nhỏ); Trưởng nhóm chỉ có "Nhóm của tôi", sửa hồ sơ qua yêu cầu một người duyệt; Phó nhóm xem và bình luận; Core Team phụ trách Ban Thủ Quỹ chỉ bình luận và đối chiếu; sơ đồ trên điện thoại là ảnh, tự cập nhật.
 
 ## Câu hỏi mở
 
 1. **Các cột của file Excel hiện có** (chỉ tên cột, không gửi dữ liệu thật), để mẫu import khớp. Bạn gửi sau; cần trước task import.
-2. (v1.2) **Bình luận** (US12): diễn giải ở trên có đúng ý bạn không?
-3. (v1.2) **Ghi chú thăm viếng** cho Trưởng/Phó nhóm: quyết định sau.
-4. (v1.2) **Head Unit có quản lý người dùng** (mời, gán chức vụ) không, hay chỉ Quản trị hệ thống? Đề xuất: chỉ Quản trị hệ thống, vì đây là vận hành website.
-5. (v1.2) **Dải Hội chúng** trên sơ đồ kèm số người đang sinh hoạt (chỉ con số)? Đề xuất: có.
-6. (v1.2) **Tên tiếng Anh mới cho chức vụ Staff cũ**: đề xuất "Personnel" (tiếng Việt giữ "Nhân sự").
+2. (v1.2) **Ghi chú thăm viếng** cho Trưởng/Phó nhóm: chủ dự án quyết định sau. Tạm giữ như v1.1 (người trong nhóm mình); quyết trước T014.

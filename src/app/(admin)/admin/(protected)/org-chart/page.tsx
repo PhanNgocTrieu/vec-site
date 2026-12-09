@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
+import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { can, requirePermission } from "@/lib/auth/permissions";
+import { orgChartSvg } from "@/lib/org-chart/graph";
 import { createClient } from "@/lib/supabase/server";
 
 // Admin pages render per request (see the admin layout).
@@ -17,9 +19,11 @@ type Named = { name_en: string | null; name_vi: string | null };
 type Entry = Named & { kind: string; started_on: string };
 
 /**
- * The org chart (004 US6) for everyone with org_chart.view: boards, who holds which
- * role (manual terms, plus group leads and deputies when a board includes them) and
- * since when, then each board's term history. Read through org_chart() and
+ * The org chart (004 US6) for everyone with org_chart.view. On top, the drawn chart
+ * (spec v1.2: tiers and reporting lines; inline on wide screens, an image to open full
+ * size on phones). Below, the same as text: boards, who holds which role (manual terms,
+ * plus group leads and deputies when a board includes them) and since when, and each
+ * board's term history. Read through org_chart_graph(), org_chart() and
  * org_chart_history(): names and roles only, never contact details.
  */
 export default async function OrgChartPage() {
@@ -43,6 +47,7 @@ export default async function OrgChartPage() {
               ? t("groupDeputy", { group: name(e) })
               : name(e);
 
+    const chart = await orgChartSvg();
     const supabase = await createClient();
     const { data, error } = await supabase.rpc("org_chart");
     if (error) throw error;
@@ -99,6 +104,36 @@ export default async function OrgChartPage() {
                     </Button>
                 )}
             </div>
+
+            <figure className="flex flex-col gap-2">
+                {/* Wide screens: the chart in the page, scaled to fit. Built by
+                    renderOrgChartSvg(), every text from the database escaped. */}
+                <div
+                    data-chart
+                    className="hidden rounded-lg border md:block [&>svg]:h-auto [&>svg]:w-full"
+                    dangerouslySetInnerHTML={{ __html: chart.svg }}
+                />
+                {/* Phones: an image; open it full size to zoom. */}
+                <a
+                    href="/admin/org-chart/chart.svg"
+                    target="_blank"
+                    className="block rounded-lg border md:hidden"
+                >
+                    <Image
+                        src="/admin/org-chart/chart.svg"
+                        alt={t("chart.imageAlt")}
+                        width={Math.round(chart.layout.width)}
+                        height={Math.round(chart.layout.height)}
+                        unoptimized
+                        loading="eager"
+                        className="h-auto w-full"
+                    />
+                </a>
+                <figcaption className="text-muted-foreground text-sm">
+                    <span className="md:hidden">{t("chart.tapToOpen")} </span>
+                    {t("chart.textBelow")}
+                </figcaption>
+            </figure>
 
             {boards.size === 0 ? (
                 <p className="text-muted-foreground rounded-lg border border-dashed p-6 text-center">

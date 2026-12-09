@@ -38,6 +38,8 @@ import {
     findPeople,
     setBoardArchived,
     setBoardRoleArchived,
+    setGroupReportsTo,
+    setTermReportsTo,
     updateBoard,
     updateBoardRole,
     type OrgChartActionResult,
@@ -522,5 +524,80 @@ function AddChosen({
             </div>
             <ErrorBox result={result} />
         </>
+    );
+}
+
+/**
+ * Who a board member or a group reports to (spec v1.2 US6): the lines of the drawn chart.
+ * Read at save time: a choice made before the page finished loading still counts.
+ */
+export function ReportsTo({
+    kind,
+    id,
+    name,
+    current,
+    choices,
+}: {
+    kind: "term" | "group";
+    id: string;
+    name: string;
+    current: string | null;
+    choices: { id: string; name: string }[];
+}) {
+    const t = useTranslations("OrgChart");
+    const router = useRouter();
+    const selectId = useId();
+    const select = useRef<HTMLSelectElement>(null);
+    const [pending, startTransition] = useTransition();
+    const [result, setResult] = useState<OrgChartActionResult | null>(null);
+
+    return (
+        <div className="flex flex-wrap items-center gap-2">
+            <Label htmlFor={selectId} className="text-muted-foreground">
+                {t("reportsTo")}
+            </Label>
+            <select
+                id={selectId}
+                ref={select}
+                aria-label={t("reportsToOf", { name })}
+                defaultValue={current ?? ""}
+                className={FIELD}
+            >
+                <option value="">{t("reportsToNobody")}</option>
+                {choices.map((c) => (
+                    <option key={c.id} value={c.id}>
+                        {c.name}
+                    </option>
+                ))}
+            </select>
+            <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                disabled={pending}
+                aria-label={t("saveReportsToOf", { name })}
+                onClick={() =>
+                    startTransition(async () => {
+                        const value = select.current?.value || null;
+                        const res =
+                            kind === "term"
+                                ? await setTermReportsTo(id, value)
+                                : await setGroupReportsTo(id, value);
+                        setResult(res);
+                        if (res.ok) router.refresh();
+                    })
+                }
+            >
+                {t("save")}
+            </Button>
+            <p role="status" className="text-muted-foreground text-sm">
+                {result?.ok ? t("saved") : ""}
+            </p>
+            {result && !result.ok && (
+                <p role="alert" className="text-destructive w-full text-sm">
+                    {t(`errors.${result.error}`)}
+                </p>
+            )}
+        </div>
     );
 }

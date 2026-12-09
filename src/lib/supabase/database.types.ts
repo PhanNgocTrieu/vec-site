@@ -58,6 +58,7 @@ export type Database = {
                     ended_on: string | null;
                     id: string;
                     person_id: string;
+                    reports_to_person_id: string | null;
                     started_on: string;
                     updated_at: string;
                 };
@@ -68,6 +69,7 @@ export type Database = {
                     ended_on?: string | null;
                     id?: string;
                     person_id: string;
+                    reports_to_person_id?: string | null;
                     started_on?: string;
                     updated_at?: string;
                 };
@@ -77,6 +79,7 @@ export type Database = {
                     ended_on?: string | null;
                     id?: string;
                     person_id?: string;
+                    reports_to_person_id?: string | null;
                     started_on?: string;
                     updated_at?: string;
                 };
@@ -91,6 +94,13 @@ export type Database = {
                     {
                         foreignKeyName: "board_terms_person_id_fkey";
                         columns: ["person_id"];
+                        isOneToOne: false;
+                        referencedRelation: "people";
+                        referencedColumns: ["id"];
+                    },
+                    {
+                        foreignKeyName: "board_terms_reports_to_person_id_fkey";
+                        columns: ["reports_to_person_id"];
                         isOneToOne: false;
                         referencedRelation: "people";
                         referencedColumns: ["id"];
@@ -228,6 +238,7 @@ export type Database = {
                     kind: string;
                     name_en: string | null;
                     name_vi: string | null;
+                    reports_to_person_id: string | null;
                     updated_at: string;
                 };
                 ComputedFields: never;
@@ -239,6 +250,7 @@ export type Database = {
                     kind: string;
                     name_en?: string | null;
                     name_vi?: string | null;
+                    reports_to_person_id?: string | null;
                     updated_at?: string;
                 };
                 Update: {
@@ -249,9 +261,18 @@ export type Database = {
                     kind?: string;
                     name_en?: string | null;
                     name_vi?: string | null;
+                    reports_to_person_id?: string | null;
                     updated_at?: string;
                 };
-                Relationships: [];
+                Relationships: [
+                    {
+                        foreignKeyName: "groups_reports_to_person_id_fkey";
+                        columns: ["reports_to_person_id"];
+                        isOneToOne: false;
+                        referencedRelation: "people";
+                        referencedColumns: ["id"];
+                    },
+                ];
             };
             households: {
                 Row: {
@@ -933,6 +954,10 @@ export type Database = {
                     sort_key: number;
                     started_on: string;
                 }[];
+            };
+            org_chart_graph: {
+                Args: Record<PropertyKey, never>;
+                Returns: Json;
             };
             org_chart_history: {
                 Args: { p_board_id: string };

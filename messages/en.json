@@ -892,7 +892,27 @@
             "alreadyHolds": "This person already holds this role.",
             "endBeforeStart": "The end date cannot be before the start date.",
             "hasHolders": "End everyone's term before archiving this role.",
-            "failed": "Something went wrong. Please try again."
-        }
+            "failed": "Something went wrong. Please try again.",
+            "selfReport": "Nobody can report to themselves.",
+            "forbidden": "You do not have permission to do this."
+        },
+        "chart": {
+            "ministries": "Ministries",
+            "smallGroups": "Small groups",
+            "leads": "Lead: {names}",
+            "deputies": "Deputy: {names}",
+            "noLead": "No lead yet",
+            "assembly": "The Assembly · {count, plural, one {# active person} other {# active people}}",
+            "description": "The church's leadership from the top: Head Unit, Core Team, then the ministries and small groups with their leads and deputies, then the assembly. Arrows show who reports to whom.",
+            "imageAlt": "Org chart of the church (the same information is listed below)",
+            "tapToOpen": "Tap the chart to open it full size and zoom.",
+            "textBelow": "The same information is listed below as text, with the term history."
+        },
+        "reportsTo": "Reports to",
+        "reportsToOf": "Reports to, {name}",
+        "reportsToNobody": "Nobody",
+        "saveReportsToOf": "Save who {name} reports to",
+        "groupLines": "Reporting lines of ministries and small groups",
+        "groupLinesIntro": "Who each group reports to: the arrows in the chart. Later this also decides which groups a Core Team member may edit."
     }
 }

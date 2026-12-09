@@ -892,7 +892,27 @@
             "alreadyHolds": "Người này đang giữ vai trò này rồi.",
             "endBeforeStart": "Ngày kết thúc không được trước ngày bắt đầu.",
             "hasHolders": "Kết thúc nhiệm kỳ của mọi người trước khi lưu trữ vai trò.",
-            "failed": "Có lỗi xảy ra. Vui lòng thử lại."
-        }
+            "failed": "Có lỗi xảy ra. Vui lòng thử lại.",
+            "selfReport": "Không ai được báo cáo cho chính mình.",
+            "forbidden": "Bạn không có quyền làm việc này."
+        },
+        "chart": {
+            "ministries": "Ban ngành",
+            "smallGroups": "Nhóm nhỏ",
+            "leads": "Trưởng: {names}",
+            "deputies": "Phó: {names}",
+            "noLead": "Chưa có Trưởng",
+            "assembly": "Hội chúng · {count} người đang sinh hoạt",
+            "description": "Bộ máy Hội Thánh từ trên xuống: Head Unit, Core Team, rồi các ban ngành và nhóm nhỏ với Trưởng và Phó, rồi hội chúng. Mũi tên chỉ ai báo cáo cho ai.",
+            "imageAlt": "Sơ đồ tổ chức Hội Thánh (cùng thông tin có ở danh sách bên dưới)",
+            "tapToOpen": "Bấm vào sơ đồ để mở lớn và phóng to.",
+            "textBelow": "Cùng thông tin được liệt kê bên dưới, kèm lịch sử nhiệm kỳ."
+        },
+        "reportsTo": "Báo cáo cho",
+        "reportsToOf": "Báo cáo cho, {name}",
+        "reportsToNobody": "Không ai",
+        "saveReportsToOf": "Lưu người mà {name} báo cáo cho",
+        "groupLines": "Đường báo cáo của ban ngành và nhóm nhỏ",
+        "groupLinesIntro": "Mỗi nhóm báo cáo cho ai: các mũi tên trên sơ đồ. Về sau, việc này cũng quyết định thành viên Core Team được sửa những nhóm nào."
     }
 }

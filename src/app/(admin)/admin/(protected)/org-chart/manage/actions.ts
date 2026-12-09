@@ -1,7 +1,7 @@
 "use server";
 
 import { z } from "zod";
-import { requirePermission } from "@/lib/auth/permissions";
+import { can, requirePermission } from "@/lib/auth/permissions";
 import { lookupPeople, type PersonChoice } from "@/lib/members/lookup";
 import { createClient } from "@/lib/supabase/server";
 import {
@@ -19,6 +19,8 @@ export type OrgChartActionError =
     | "alreadyHolds"
     | "endBeforeStart"
     | "hasHolders"
+    | "selfReport"
+    | "forbidden"
     | "failed";
 export type OrgChartActionResult =
     { ok: true; id: string } | { ok: false; error: OrgChartActionError };
@@ -239,5 +241,58 @@ export async function endTerm(
     if (error) return failure(error.code, "End term");
     return data.length
         ? { ok: true, id: termId }
+        : { ok: false, error: "notFound" };
+}
+
+/**
+ * Sets who a holder reports to in the org chart (spec v1.2 US6), or nobody (null). The
+ * database refuses reporting to oneself (23514).
+ */
+export async function setTermReportsTo(
+    termId: string,
+    personId: string | null,
+): Promise<OrgChartActionResult> {
+    await requirePermission("org_chart.manage");
+    if (!isUuid(termId) || (personId !== null && !isUuid(personId)))
+        return { ok: false, error: "notFound" };
+
+    const supabase = await createClient();
+    const { data, error } = await supabase
+        .from("board_terms")
+        .update({ reports_to_person_id: personId })
+        .eq("id", termId)
+        .select("id");
+    if (error?.code === "23514") return { ok: false, error: "selfReport" };
+    if (error?.code === "23503") return { ok: false, error: "notFound" };
+    if (error) return failure(error.code, "Set reporting line");
+    return data.length
+        ? { ok: true, id: termId }
+        : { ok: false, error: "notFound" };
+}
+
+/**
+ * Sets who a ministry or small group reports to (spec v1.2 US6), or nobody (null). Later
+ * this also sets which groups a Core Team member may edit (plan D17). Changing a group
+ * also needs groups.manage (checked here and by RLS on groups).
+ */
+export async function setGroupReportsTo(
+    groupId: string,
+    personId: string | null,
+): Promise<OrgChartActionResult> {
+    const user = await requirePermission("org_chart.manage");
+    if (!can(user, "groups.manage")) return { ok: false, error: "forbidden" };
+    if (!isUuid(groupId) || (personId !== null && !isUuid(personId)))
+        return { ok: false, error: "notFound" };
+
+    const supabase = await createClient();
+    const { data, error } = await supabase
+        .from("groups")
+        .update({ reports_to_person_id: personId })
+        .eq("id", groupId)
+        .select("id");
+    if (error?.code === "23503") return { ok: false, error: "notFound" };
+    if (error) return failure(error.code, "Set group reporting line");
+    return data.length
+        ? { ok: true, id: groupId }
         : { ok: false, error: "notFound" };
 }

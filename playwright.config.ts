@@ -49,6 +49,8 @@ export default defineConfig({
             use: { ...devices["Desktop Chrome"] },
             testMatch: /\.exclusive\.spec\.ts$/,
             dependencies: ["desktop", "mobile"],
+            // One at a time: several of them change the same seeded rows (group leads).
+            workers: 1,
         },
     ],
     webServer: {
