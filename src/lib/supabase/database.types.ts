@@ -180,6 +180,49 @@ export type Database = {
                 };
                 Relationships: [];
             };
+            group_comments: {
+                Row: {
+                    author_id: string;
+                    body: string;
+                    created_at: string;
+                    group_id: string;
+                    id: string;
+                    updated_at: string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    author_id?: string;
+                    body: string;
+                    created_at?: string;
+                    group_id: string;
+                    id?: string;
+                    updated_at?: string;
+                };
+                Update: {
+                    author_id?: string;
+                    body?: string;
+                    created_at?: string;
+                    group_id?: string;
+                    id?: string;
+                    updated_at?: string;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "group_comments_author_id_fkey";
+                        columns: ["author_id"];
+                        isOneToOne: false;
+                        referencedRelation: "profiles";
+                        referencedColumns: ["id"];
+                    },
+                    {
+                        foreignKeyName: "group_comments_group_id_fkey";
+                        columns: ["group_id"];
+                        isOneToOne: false;
+                        referencedRelation: "groups";
+                        referencedColumns: ["id"];
+                    },
+                ];
+            };
             group_members: {
                 Row: {
                     created_at: string;
@@ -945,6 +988,10 @@ export type Database = {
                     table_name: string;
                 }[];
             };
+            can_comment_group: {
+                Args: { p_group_id: string };
+                Returns: boolean;
+            };
             can_view_person: { Args: { person: string }; Returns: boolean };
             change_group_role: {
                 Args: {
@@ -966,6 +1013,17 @@ export type Database = {
             erase_person: {
                 Args: { p_person_id: string; p_typed_name: string };
                 Returns: undefined;
+            };
+            group_comment_thread: {
+                Args: { p_group_id: string };
+                Returns: {
+                    author_name: string;
+                    body: string;
+                    created_at: string;
+                    id: string;
+                    mine: boolean;
+                    updated_at: string;
+                }[];
             };
             group_roster: {
                 Args: { p_group_id?: string };

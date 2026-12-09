@@ -1005,5 +1005,29 @@
             "forbidden": "Bạn không có quyền duyệt yêu cầu sửa hồ sơ.",
             "failed": "Có lỗi xảy ra. Vui lòng thử lại."
         }
+    },
+    "GroupComments": {
+        "title": "Bình luận",
+        "intro": "Chỉ Trưởng, Phó nhóm, người Core Team mà nhóm báo cáo, Head Unit và Core Team Leader thấy. Bạn sửa được bình luận của mình; bình luận không bị xóa.",
+        "empty": "Chưa có bình luận nào.",
+        "closed": "Nhóm đã lưu trữ: bình luận được giữ lại nhưng không thêm mới được.",
+        "write": "Viết bình luận",
+        "post": "Gửi bình luận",
+        "you": "(bạn)",
+        "formerUser": "Một người dùng cũ",
+        "edited": "đã sửa",
+        "edit": "Sửa",
+        "editLabel": "Sửa bình luận của bạn lúc {when}",
+        "editField": "Bình luận của bạn",
+        "save": "Lưu",
+        "cancel": "Hủy",
+        "errors": {
+            "empty": "Hãy viết nội dung trước.",
+            "tooLong": "Bình luận dài tối đa 2.000 ký tự.",
+            "invalid": "Hãy viết nội dung trước.",
+            "forbidden": "Bạn không còn bình luận được ở nhóm này, hoặc không sửa được bình luận này.",
+            "notFound": "Nhóm này không còn.",
+            "failed": "Có lỗi xảy ra. Vui lòng thử lại."
+        }
     }
 }
