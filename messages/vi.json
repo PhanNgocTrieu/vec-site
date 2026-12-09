@@ -369,7 +369,7 @@
             "positionRequired": "Hãy chọn chức vụ.",
             "invalid": "Có trường chưa hợp lệ. Hãy kiểm tra lại form.",
             "notFound": "Người dùng này không còn tồn tại.",
-            "lastManager": "Chưa lưu: sẽ không còn ai quản lý được người dùng. Hãy giao chức vụ Ban lãnh đạo hoặc nhiệm vụ Quản trị hệ thống cho một người khác đang hoạt động trước.",
+            "lastManager": "Chưa lưu: sẽ không còn ai quản lý được người dùng. Hãy giao nhiệm vụ Quản trị hệ thống cho một người khác đang hoạt động trước.",
             "hiddenTitle": "Chức danh đã ẩn không gán mới được. Hãy tải lại trang rồi thử lại.",
             "failed": "Không lưu được. Chưa có gì thay đổi. Hãy thử lại."
         }

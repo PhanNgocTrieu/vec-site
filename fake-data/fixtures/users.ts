@@ -1,7 +1,8 @@
 // FAKE DATA ONLY. Mirrors fake-data/seed/01-users.sql: keep both in sync.
 import { fakeEmail } from "./emails";
 
-export type Position = "pastoral_team" | "deacon" | "leader" | "staff";
+export type Position =
+    "pastoral_team" | "core_team_leader" | "deacon" | "leader" | "staff";
 export type Responsibility =
     "treasurer" | "secretary" | "media" | "offering_counter" | "system_admin";
 
@@ -88,5 +89,12 @@ export const fakeUsers = {
         "leader",
         [],
         "invited",
+    ),
+    // 004 T019: linked to Võ Văn Dũng, the Core Team Leader in the fake org chart.
+    coreLeader: user(
+        13,
+        "coreleader",
+        "Fake Core Team Leader",
+        "core_team_leader",
     ),
 } satisfies Record<string, FakeUser>;

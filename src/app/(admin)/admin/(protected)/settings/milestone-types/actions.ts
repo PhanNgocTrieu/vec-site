@@ -23,11 +23,11 @@ function failure(
     return { ok: false, error: "failed" };
 }
 
-/** Adds a milestone type at the end of the list (members.manage). */
+/** Adds a milestone type at the end of the list (milestone_types.manage, plan D23). */
 export async function createMilestoneType(
     input: MilestoneTypeInput,
 ): Promise<MilestoneTypeActionResult> {
-    await requirePermission("members.manage");
+    await requirePermission("milestone_types.manage");
     const parsed = milestoneTypeSchema.safeParse(input);
     if (!parsed.success) return { ok: false, error: "invalid" };
 
@@ -56,7 +56,7 @@ export async function renameMilestoneType(
     code: string,
     input: MilestoneTypeInput,
 ): Promise<MilestoneTypeActionResult> {
-    await requirePermission("members.manage");
+    await requirePermission("milestone_types.manage");
     if (!CODE.test(code)) return { ok: false, error: "notFound" };
     const parsed = milestoneTypeSchema.safeParse(input);
     if (!parsed.success) return { ok: false, error: "invalid" };
@@ -79,7 +79,7 @@ export async function setMilestoneTypeArchived(
     code: string,
     archived: boolean,
 ): Promise<MilestoneTypeActionResult> {
-    await requirePermission("members.manage");
+    await requirePermission("milestone_types.manage");
     if (!CODE.test(code)) return { ok: false, error: "notFound" };
 
     const supabase = await createClient();

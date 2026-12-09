@@ -1,6 +1,6 @@
 -- 001-foundation T023: public.update_user_access() edits name, position, responsibilities and
 -- titles in one transaction, for users.manage only, and keeps the last-manager rule.
--- Seed: pastoral …01 and sysadmin …09 manage users; leader …03 holds Small Group Leader;
+-- Seed: sysadmin …09 manages users (the only manager since 004 T019); leader …03 holds Small Group Leader;
 -- deacon …02 has audit.view but not users.manage.
 begin;
 select plan(17);
@@ -107,20 +107,19 @@ select throws_ok(
 );
 reset role;
 
--- Last manager: the System admin hands over in one call, then cannot remove the last right
+-- Last manager: the System admin cannot remove the last right
 set constraints ensure_user_manager_remains immediate;
-update public.profiles set status = 'disabled' where id = 'aaaaaaaa-0000-4000-8000-000000000001';
 set local role authenticated;
 select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000009');
 select throws_ok(
     $$select public.update_user_access('aaaaaaaa-0000-4000-8000-000000000009', 'Fake System Admin', 'staff', '{}', '{}')$$,
     'VEC01', null, 'the last manager cannot remove their own System admin'
 );
-select lives_ok(
+select throws_ok(
     $$select public.update_user_access('aaaaaaaa-0000-4000-8000-000000000009', 'Fake System Admin', 'pastoral_team', '{}', '{}')$$,
-    'removing System admin while gaining Pastoral Team in the same call is allowed'
+    'VEC01', null, 'gaining Head Unit does not replace System admin: the Head Unit no longer manages users (004 T019)'
 );
-select is(public.has_permission('users.manage'), true, 'the caller still manages users');
+select is(public.has_permission('users.manage'), true, 'nothing was saved: the caller still manages users');
 reset role;
 
 select * from finish();

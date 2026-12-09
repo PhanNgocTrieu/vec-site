@@ -28,7 +28,13 @@ export type Permission =
     | "groups.manage"
     | "org_chart.view"
     | "org_chart.manage"
-    | "pastoral_notes.access";
+    | "pastoral_notes.access"
+    // 004-members v1.2 (T019)
+    | "groups.manage_reporting"
+    | "my_groups.access"
+    | "member_changes.review"
+    | "groups.comment_all"
+    | "milestone_types.manage";
 
 export const LOGIN_PATH = "/admin/login";
 export const FORBIDDEN_PATH = "/admin/forbidden";

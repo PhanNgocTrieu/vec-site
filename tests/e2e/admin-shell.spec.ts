@@ -27,24 +27,21 @@ const AUDIT = "/admin/audit-log";
 const ACCOUNT = "/admin/account";
 
 const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
+    // Head Unit and Core Team Leader (004 T019): no Users page, no shared configuration.
     [
         "pastoral",
-        [
-            DASHBOARD,
-            PEOPLE,
-            HOUSEHOLDS,
-            GROUPS,
-            ORG_CHART,
-            USERS,
-            AUDIT,
-            ACCOUNT,
-        ],
+        [DASHBOARD, PEOPLE, HOUSEHOLDS, GROUPS, ORG_CHART, AUDIT, ACCOUNT],
+    ],
+    [
+        "coreLeader",
+        [DASHBOARD, PEOPLE, HOUSEHOLDS, GROUPS, ORG_CHART, AUDIT, ACCOUNT],
     ],
     [
         "deacon",
         [DASHBOARD, PEOPLE, HOUSEHOLDS, GROUPS, ORG_CHART, AUDIT, ACCOUNT],
     ],
-    ["leader", [DASHBOARD, PEOPLE, HOUSEHOLDS, GROUPS, ORG_CHART, ACCOUNT]],
+    // Group leads and deputies lose the org chart (004 T019); T021 narrows this further.
+    ["leader", [DASHBOARD, PEOPLE, HOUSEHOLDS, GROUPS, ACCOUNT]],
     ["staffNoResponsibility", [DASHBOARD, ACCOUNT]],
     // The fake Treasurer is also a Leader: households of their group's people.
     ["treasurer", [DASHBOARD, PEOPLE, HOUSEHOLDS, GROUPS, ORG_CHART, ACCOUNT]],

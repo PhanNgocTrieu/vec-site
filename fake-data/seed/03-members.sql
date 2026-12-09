@@ -18,7 +18,7 @@ insert into public.people (
     id, full_name, other_name, gender, birth_date, phone, email,
     faith, activity, household_id, household_relation, consent_on, profile_id
 ) values
-    -- Linked to fake admin accounts (01-users.sql): deacon, secretary, leader.
+    -- Linked to fake admin accounts (01-users.sql): deacon, secretary, leader (and Dũng below).
     ('bbbbbbbb-0000-4000-8000-000000000001', 'Nguyễn Văn An', 'Andy', 'male', '1985-05-17', '0900 000 001', 'an.nguyen@vision-fake.test',
         'believer', 'active', 'cccccccc-0000-4000-8000-000000000001', 'head', '2026-01-10', 'aaaaaaaa-0000-4000-8000-000000000002'),
     ('bbbbbbbb-0000-4000-8000-000000000002', 'Trần Thị Bích', null, 'female', '1990-12-01', '0900 000 002', 'bich.tran@vision-fake.test',
@@ -30,9 +30,9 @@ insert into public.people (
         'believer', 'active', 'cccccccc-0000-4000-8000-000000000001', 'spouse', '2026-01-10', null),
     ('bbbbbbbb-0000-4000-8000-000000000005', 'Nguyễn Minh Khang', null, 'male', '2012-06-01', null, null,
         'believer', 'active', 'cccccccc-0000-4000-8000-000000000001', 'child', '2026-01-10', null),
-    -- Family of Bích.
+    -- Family of Bích. Dũng is linked to the fake Core Team Leader account (004 T019).
     ('bbbbbbbb-0000-4000-8000-000000000006', 'Võ Văn Dũng', null, 'male', '1988-02-14', '+84 900 000 006', null,
-        'non_believer', 'active', 'cccccccc-0000-4000-8000-000000000002', 'spouse', null, null),
+        'non_believer', 'active', 'cccccccc-0000-4000-8000-000000000002', 'spouse', null, 'aaaaaaaa-0000-4000-8000-000000000013'),
     -- Smith family (foreigners).
     ('bbbbbbbb-0000-4000-8000-000000000007', 'John Smith', null, 'male', '1980-07-04', null, 'john.smith@vision-fake.test',
         'believer', 'active', 'cccccccc-0000-4000-8000-000000000003', 'head', '2026-02-01', null),

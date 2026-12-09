@@ -1,7 +1,7 @@
 -- 001-foundation T012: RLS on profiles, user_responsibilities, user_titles, titles.
 -- Every fake account (fake-data/seed) is checked: what it may read and write, and what is blocked.
 begin;
-select plan(60);
+select plan(65);
 
 set local role anon;
 select throws_ok('select * from public.profiles', '42501', null, 'anon cannot read profiles');
@@ -75,7 +75,7 @@ set local role authenticated;
 set local request.jwt.claims = '{"sub": "aaaaaaaa-0000-4000-8000-000000000004", "role": "authenticated"}';
 select is((select count(*)::int from public.user_titles), 2, 'staff reads own two titles');
 select is((select count(*)::int from public.titles), 10, 'staff reads all titles');
-select is((select count(*)::int from public.positions), 4, 'staff reads positions');
+select is((select count(*)::int from public.positions), 5, 'staff reads positions');
 select lives_ok($$update public.profiles set full_name = 'Renamed Staff', locale = 'vi' where id = 'aaaaaaaa-0000-4000-8000-000000000004'$$, 'staff changes own name and language');
 select throws_ok($$update public.profiles set position_code = 'pastoral_team' where id = 'aaaaaaaa-0000-4000-8000-000000000004'$$, '42501', null, 'staff cannot promote self');
 select throws_ok($$update public.profiles set status = 'disabled' where id = 'aaaaaaaa-0000-4000-8000-000000000004'$$, '42501', null, 'staff cannot change own status');
@@ -102,18 +102,30 @@ set local request.jwt.claims = '{"sub": "aaaaaaaa-0000-4000-8000-000000000011", 
 select throws_ok($$update public.profiles set status = 'active' where id = 'aaaaaaaa-0000-4000-8000-000000000011'$$, '42501', null, 'disabled user cannot re-enable self');
 reset role;
 
+-- The Head Unit (pastoral) no longer manages users (004 T019, spec 001 v0.4).
 set local role authenticated;
 set local request.jwt.claims = '{"sub": "aaaaaaaa-0000-4000-8000-000000000001", "role": "authenticated"}';
-select is((select count(*)::int from public.profiles), 12, 'pastoral reads all profiles');
-select is((select count(*)::int from public.user_responsibilities), 7, 'pastoral reads all responsibilities');
-select lives_ok($$update public.profiles set position_code = 'deacon' where id = 'aaaaaaaa-0000-4000-8000-000000000003'$$, 'pastoral changes another user''s position');
-select lives_ok($$insert into public.user_responsibilities (user_id, responsibility_code) values ('aaaaaaaa-0000-4000-8000-000000000004', 'media')$$, 'pastoral assigns a responsibility');
-select lives_ok($$delete from public.user_responsibilities where user_id = 'aaaaaaaa-0000-4000-8000-000000000004' and responsibility_code = 'media'$$, 'pastoral removes a responsibility');
-select lives_ok($$insert into public.user_titles (user_id, title_id) select 'aaaaaaaa-0000-4000-8000-000000000007', id from public.titles where code = 'evangelist'$$, 'pastoral assigns a title');
-select lives_ok($$update public.profiles set status = 'disabled', disabled_at = now() where id = 'aaaaaaaa-0000-4000-8000-000000000008'$$, 'pastoral disables a user');
-select lives_ok($$update public.profiles set full_name = 'Pastoral Renamed', position_code = 'pastoral_team' where id = 'aaaaaaaa-0000-4000-8000-000000000001'$$, 'a user manager may edit own profile fully');
-select throws_ok($$update public.profiles set email = 'new@vision-fake.test' where id = 'aaaaaaaa-0000-4000-8000-000000000003'$$, '42501', null, 'not even a user manager changes email through the API');
+select results_eq('select id from public.profiles', $$values ('aaaaaaaa-0000-4000-8000-000000000001'::uuid)$$, 'pastoral (Head Unit) reads only own profile');
+select is_empty($$select 1 from public.user_responsibilities where user_id <> 'aaaaaaaa-0000-4000-8000-000000000001'$$, 'pastoral (Head Unit) reads only own responsibilities');
+select throws_ok($$insert into public.user_responsibilities (user_id, responsibility_code) values ('aaaaaaaa-0000-4000-8000-000000000004', 'media')$$, '42501', null, 'pastoral (Head Unit) cannot assign a responsibility');
+select throws_ok($$insert into public.user_titles (user_id, title_id) select 'aaaaaaaa-0000-4000-8000-000000000007', id from public.titles where code = 'evangelist'$$, '42501', null, 'pastoral (Head Unit) cannot assign a title');
 select throws_ok($$insert into public.titles (code, name_en, name_vi) values ('boss', 'Boss', 'Sếp')$$, '42501', null, 'pastoral cannot add titles (no titles.manage)');
+update public.profiles set position_code = 'deacon' where id = 'aaaaaaaa-0000-4000-8000-000000000003';
+reset role;
+select is((select position_code from public.profiles where id = 'aaaaaaaa-0000-4000-8000-000000000003'), 'leader', 'pastoral (Head Unit) cannot change another user''s position');
+
+-- A user manager: the System admin responsibility.
+set local role authenticated;
+set local request.jwt.claims = '{"sub": "aaaaaaaa-0000-4000-8000-000000000009", "role": "authenticated"}';
+select is((select count(*)::int from public.profiles), 13, 'sysadmin reads all profiles');
+select is((select count(*)::int from public.user_responsibilities), 7, 'sysadmin reads all responsibilities');
+select lives_ok($$update public.profiles set position_code = 'deacon' where id = 'aaaaaaaa-0000-4000-8000-000000000003'$$, 'sysadmin changes another user''s position');
+select lives_ok($$insert into public.user_responsibilities (user_id, responsibility_code) values ('aaaaaaaa-0000-4000-8000-000000000004', 'media')$$, 'sysadmin assigns a responsibility');
+select lives_ok($$delete from public.user_responsibilities where user_id = 'aaaaaaaa-0000-4000-8000-000000000004' and responsibility_code = 'media'$$, 'sysadmin removes a responsibility');
+select lives_ok($$insert into public.user_titles (user_id, title_id) select 'aaaaaaaa-0000-4000-8000-000000000007', id from public.titles where code = 'evangelist'$$, 'sysadmin assigns a title');
+select lives_ok($$update public.profiles set status = 'disabled', disabled_at = now() where id = 'aaaaaaaa-0000-4000-8000-000000000008'$$, 'sysadmin disables a user');
+select lives_ok($$update public.profiles set full_name = 'Sysadmin Renamed', position_code = 'pastoral_team' where id = 'aaaaaaaa-0000-4000-8000-000000000009'$$, 'a user manager may edit own profile fully');
+select throws_ok($$update public.profiles set email = 'new@vision-fake.test' where id = 'aaaaaaaa-0000-4000-8000-000000000003'$$, '42501', null, 'not even a user manager changes email through the API');
 select throws_ok($$delete from public.profiles where id = 'aaaaaaaa-0000-4000-8000-000000000012'$$, '42501', null, 'profiles cannot be deleted through the API');
 reset role;
 select is((select position_code from public.profiles where id = 'aaaaaaaa-0000-4000-8000-000000000003'), 'deacon', 'position change was saved');
@@ -125,7 +137,7 @@ select lives_ok($$insert into public.titles (code, name_en, name_vi, sort_order)
 select lives_ok($$update public.titles set name_vi = 'Trưởng lão (thử)', is_hidden = true where code = 'elder'$$, 'sysadmin renames and hides a title');
 select lives_ok($$delete from public.titles where code = 'elder'$$, 'sysadmin deletes an unassigned title');
 select throws_ok($$delete from public.titles where code = 'senior_pastor'$$, '23503', null, 'sysadmin cannot delete an assigned title');
-select is((select count(*)::int from public.profiles), 12, 'sysadmin reads all profiles');
+select is((select count(*)::int from public.profiles), 13, 'sysadmin reads all profiles, the new Core Team Leader included');
 reset role;
 
 select * from finish();

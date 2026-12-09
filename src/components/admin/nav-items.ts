@@ -50,7 +50,7 @@ export const NAV_ITEMS: readonly (NavItem & {
     {
         key: "milestoneTypes",
         href: "/admin/settings/milestone-types",
-        permission: "members.manage",
+        permission: "milestone_types.manage",
     },
     { key: "auditLog", href: "/admin/audit-log", permission: "audit.view" },
     { key: "account", href: "/admin/account" },

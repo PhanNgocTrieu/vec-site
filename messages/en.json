@@ -369,7 +369,7 @@
             "positionRequired": "Choose a position.",
             "invalid": "Some fields are not valid. Check the form and try again.",
             "notFound": "This user no longer exists.",
-            "lastManager": "Not saved: nobody else would be able to manage users. First give another active person the Pastoral Team position or the System admin responsibility.",
+            "lastManager": "Not saved: nobody else would be able to manage users. First give another active person the System admin responsibility.",
             "hiddenTitle": "A hidden title cannot be given to someone new. Reload the page and try again.",
             "failed": "Could not save. Nothing was changed. Please try again."
         }

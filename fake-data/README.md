@@ -25,7 +25,7 @@
 |---|---|
 | `fixtures/emails.ts` | Hàm `fakeEmail()` tạo email giả đuôi `@vision-fake.test`; dùng cho mọi email trong test |
 | `fixtures/users.ts` | Danh sách tài khoản thử (UUID, email, chức vụ, nhiệm vụ, trạng thái, ngôn ngữ) cho Vitest và Playwright. **Phải khớp** với `seed/01-users.sql` |
-| `seed/01-users.sql` | 12 tài khoản thử trong Supabase Auth và `profiles`, kèm nhiệm vụ (bảng bên dưới) |
+| `seed/01-users.sql` | 13 tài khoản thử trong Supabase Auth và `profiles`, kèm nhiệm vụ (bảng bên dưới) |
 | `seed/02-titles.sql` | Gán chức danh cho tài khoản thử. Cố ý không khớp chức vụ (ví dụ Staff có chức danh Chấp sự) để test chứng minh chức danh không cấp quyền |
 
 ## Tài khoản thử
@@ -34,9 +34,9 @@ Email đầy đủ: `<tên>@vision-fake.test`. UUID: `aaaaaaaa-0000-4000-8000-00
 
 | # | Email | Chức vụ | Nhiệm vụ | Trạng thái | Ngôn ngữ | Chức danh | Dùng để thử |
 |---|---|---|---|---|---|---|---|
-| 01 | `pastoral` | Pastoral Team | | active | en | Senior Pastor | Quyền của Ban lãnh đạo |
-| 02 | `deacon` | Deacon | | active | vi | Deacon | Quyền của Chấp sự; giao diện tiếng Việt |
-| 03 | `leader` | Leader | | active | en | Small Group Leader | Quyền của Leader |
+| 01 | `pastoral` | Head Unit (mã `pastoral_team`) | | active | en | Senior Pastor | Quyền của Head Unit (từ 004 T019: không quản lý người dùng) |
+| 02 | `deacon` | Deacon / Core Team | | active | vi | Deacon | Quyền của Core Team (sửa ban ngành báo cáo cho mình: Media, Translation); giao diện tiếng Việt. Gắn với hồ sơ giả Nguyễn Văn An |
+| 03 | `leader` | Trưởng/Phó nhóm (mã `leader`) | | active | en | Small Group Leader | Quyền của Trưởng nhóm (Trưởng nhóm Hải Châu). Gắn với hồ sơ giả Lê Hoàng Long |
 | 04 | `staff` | Staff | (không có) | active | en | Deacon, Full-time Staff | Staff chưa có nhiệm vụ; chức danh không cấp quyền |
 | 05 | `treasurer` | Leader | Treasurer | active | vi | Ministry Leader | Thủ quỹ là một Leader (theo spec) |
 | 06 | `secretary` | Staff | Secretary | active | en | Associate Pastor | Quyền chỉ đến từ nhiệm vụ |
@@ -46,5 +46,6 @@ Email đầy đủ: `<tên>@vision-fake.test`. UUID: `aaaaaaaa-0000-4000-8000-00
 | 10 | `multi` | Staff | Media, Offering counter | active | en | | Người có nhiều nhiệm vụ |
 | 11 | `disabled` | Deacon | | disabled | en | | Bị vô hiệu hóa (cả trong Supabase Auth): không đăng nhập được, không có quyền |
 | 12 | `invited` | Leader | | invited | en | | Đã mời, chưa đăng nhập lần nào: chưa có quyền |
+| 13 | `coreleader` | Core Team Leader | | active | en | | Core Team Leader (004 v1.2): sửa hồ sơ, mọi nhóm, sơ đồ; duyệt yêu cầu sửa hồ sơ. Gắn với hồ sơ giả Võ Văn Dũng |
 
 Các tài khoản `active` đăng nhập được ở máy bằng mã email: mã gửi về Mailpit (http://127.0.0.1:54324).
