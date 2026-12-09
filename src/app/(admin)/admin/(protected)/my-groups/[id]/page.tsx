@@ -4,6 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { z } from "zod";
 import { requirePermission } from "@/lib/auth/permissions";
+import { GroupComments } from "@/components/admin/groups/GroupComments";
+import { groupComments } from "@/lib/members/group-comments";
 import { createClient } from "@/lib/supabase/server";
 import {
     GROUP_ROLES,
@@ -23,7 +25,8 @@ export async function generateMetadata(): Promise<Metadata> {
 /**
  * One of my groups (004 US10, plan D19): members with role, phone and email (RLS: the
  * people of the groups this person leads or deputizes). The lead adds and removes plain
- * members; a deputy views. Not my group (any more) → not found.
+ * members; a deputy views. Both read and write the group's comments (US12). Not my group
+ * (any more) → not found.
  */
 export default async function MyGroupPage({
     params,
@@ -56,6 +59,7 @@ export default async function MyGroupPage({
         .maybeSingle();
     if (error) throw error;
     if (!group) notFound();
+    const comments = await groupComments(supabase, id);
     const name =
         (locale === "vi"
             ? (group.name_vi ?? group.name_en)
@@ -118,6 +122,13 @@ export default async function MyGroupPage({
                     isLead={myRole === "lead"}
                 />
             </section>
+            {comments && (
+                <GroupComments
+                    groupId={group.id}
+                    comments={comments}
+                    closed={false}
+                />
+            )}
         </section>
     );
 }

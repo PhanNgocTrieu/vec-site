@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { z } from "zod";
 import { can, requireAnyPermission } from "@/lib/auth/permissions";
 import { GROUP_PAGE_PERMISSIONS } from "@/lib/members/access";
+import { groupComments } from "@/lib/members/group-comments";
 import { canEditGroup } from "@/lib/members/group-scope";
 import { createClient } from "@/lib/supabase/server";
 import {
@@ -12,6 +13,7 @@ import {
     type GroupKind,
     type GroupRole,
 } from "@/lib/validation/group";
+import { GroupComments } from "@/components/admin/groups/GroupComments";
 import { GroupForm } from "../GroupForm";
 import { GroupArchive, GroupMembers } from "./GroupMembers";
 
@@ -27,7 +29,8 @@ export async function generateMetadata(): Promise<Metadata> {
  * One group (004 US5): its current members by role, a warning without a lead, past
  * members. Whoever may edit it (plan D17: groups.manage, or Core Team for the ministries
  * reporting to them) adds people, changes roles, takes people out, edits and archives;
- * only groups.manage changes its kind. Group leads view it read-only (plan D24).
+ * only groups.manage changes its kind. Group leads view it read-only (plan D24). Its
+ * commenters (D21) see the comment thread.
  */
 export default async function GroupPage({
     params,
@@ -56,6 +59,7 @@ export default async function GroupPage({
         { p_group_id: id },
     );
     if (rosterError) throw rosterError;
+    const comments = await groupComments(supabase, id);
     const name =
         (locale === "vi"
             ? (group.name_vi ?? group.name_en)
@@ -158,6 +162,14 @@ export default async function GroupPage({
                         ))}
                     </ul>
                 </section>
+            )}
+
+            {comments && (
+                <GroupComments
+                    groupId={group.id}
+                    comments={comments}
+                    closed={group.archived_at !== null}
+                />
             )}
 
             {canManage && (

@@ -1005,5 +1005,29 @@
             "forbidden": "You cannot review change requests.",
             "failed": "Something went wrong. Please try again."
         }
+    },
+    "GroupComments": {
+        "title": "Comments",
+        "intro": "Seen only by the group's lead and deputy, the Core Team member it reports to, the Head Unit and the Core Team Leader. You can edit what you wrote; comments are not deleted.",
+        "empty": "No comments yet.",
+        "closed": "This group is archived: its comments are kept, but no new ones can be added.",
+        "write": "Write a comment",
+        "post": "Post comment",
+        "you": "(you)",
+        "formerUser": "A former user",
+        "edited": "edited",
+        "edit": "Edit",
+        "editLabel": "Edit your comment from {when}",
+        "editField": "Your comment",
+        "save": "Save",
+        "cancel": "Cancel",
+        "errors": {
+            "empty": "Write something first.",
+            "tooLong": "A comment can be at most 2,000 characters.",
+            "invalid": "Write something first.",
+            "forbidden": "You can no longer comment on this group, or edit this comment.",
+            "notFound": "This group no longer exists.",
+            "failed": "Something went wrong. Please try again."
+        }
     }
 }
