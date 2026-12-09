@@ -56,8 +56,8 @@ test("a new responsibility changes the person's menu at their next page load", a
     ).toBeVisible();
     await expect(page.getByLabel("Position")).toHaveValue("leader");
     await page.getByLabel("Full name").fill("Test Person Edited");
-    // Staff, not Deacon: users.spec.ts checks the exact list of Deacons.
-    await page.getByLabel("Position").selectOption({ label: "Staff" });
+    // Personnel (code staff), not Deacon: users.spec.ts checks the exact list of Deacons.
+    await page.getByLabel("Position").selectOption({ label: "Personnel" });
     await page.getByLabel("System admin").check();
     await page.getByLabel("Evangelist").check();
     await page.getByRole("button", { name: "Save changes" }).click();
@@ -178,7 +178,7 @@ test("an invited account that is enabled again goes back to Invited", async ({
 }, testInfo) => {
     const email = fakeEmail(`edit-invited-${testInfo.project.name}`);
     const id = await createTestUser(email, { status: "invited" });
-    await signInAs(context, fakeUsers.pastoral, baseURL!);
+    await signInAs(context, fakeUsers.sysadmin, baseURL!);
     await page.goto(`/admin/users/${id}`);
     await page.getByRole("button", { name: "Disable account" }).click();
     await page
@@ -227,7 +227,7 @@ test("the list opens the edit page, which shows the current assignments", async 
 });
 
 test("validation and unknown users", async ({ page, context, baseURL }) => {
-    await signInAs(context, fakeUsers.pastoral, baseURL!);
+    await signInAs(context, fakeUsers.sysadmin, baseURL!);
     await page.goto(`/admin/users/${fakeUsers.leader.id}`);
     await page.getByLabel("Full name").fill("   ");
     await page.getByRole("button", { name: "Save changes" }).click();

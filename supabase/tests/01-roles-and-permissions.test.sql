@@ -1,4 +1,5 @@
 -- 001-foundation T008: lookup tables for positions, responsibilities and permissions.
+-- Matrix as of 004 T019 (spec 001 v0.4, plan 004 section 11.2).
 begin;
 select plan(25);
 
@@ -20,8 +21,8 @@ select ok(
 -- Initial data matches plan 3.2
 select set_eq(
     'select code from public.positions',
-    array['pastoral_team', 'deacon', 'leader', 'staff'],
-    '4 positions'
+    array['pastoral_team', 'core_team_leader', 'deacon', 'leader', 'staff'],
+    '5 positions'
 );
 select set_eq(
     'select code from public.responsibilities',
@@ -33,8 +34,10 @@ select set_eq(
     array['admin.access', 'users.manage', 'titles.manage', 'audit.view',
           'members.view', 'members.view_led', 'members.lookup', 'members.manage',
           'members.import', 'members.erase', 'groups.view', 'groups.manage',
-          'org_chart.view', 'org_chart.manage', 'pastoral_notes.access'],
-    '15 permissions (001 and 004)'
+          'org_chart.view', 'org_chart.manage', 'pastoral_notes.access',
+          'groups.manage_reporting', 'my_groups.access', 'member_changes.review',
+          'groups.comment_all', 'milestone_types.manage'],
+    '20 permissions (001 and 004)'
 );
 select is(
     (select count(*)::int from public.positions where name_en = '' or name_vi = ''),
@@ -45,7 +48,8 @@ select is(
 select set_eq(
     'select position_code || '':'' || permission_code from public.position_permissions',
     array[
-        'pastoral_team:admin.access', 'pastoral_team:users.manage', 'pastoral_team:audit.view',
+        -- Head Unit: no users.manage since 004 T019.
+        'pastoral_team:admin.access', 'pastoral_team:audit.view',
         'deacon:admin.access', 'deacon:audit.view',
         'leader:admin.access',
         -- 004
@@ -53,7 +57,19 @@ select set_eq(
         'pastoral_team:org_chart.view', 'pastoral_team:pastoral_notes.access',
         'deacon:members.view', 'deacon:groups.view',
         'deacon:org_chart.view', 'deacon:pastoral_notes.access',
-        'leader:members.view_led', 'leader:org_chart.view', 'leader:pastoral_notes.access'
+        'leader:members.view_led', 'leader:pastoral_notes.access',
+        -- 004 T019 (plan 11.2)
+        'pastoral_team:members.manage', 'pastoral_team:groups.manage',
+        'pastoral_team:org_chart.manage', 'pastoral_team:member_changes.review',
+        'pastoral_team:groups.comment_all',
+        'core_team_leader:admin.access', 'core_team_leader:audit.view',
+        'core_team_leader:members.view', 'core_team_leader:groups.view',
+        'core_team_leader:org_chart.view', 'core_team_leader:pastoral_notes.access',
+        'core_team_leader:members.manage', 'core_team_leader:groups.manage',
+        'core_team_leader:org_chart.manage', 'core_team_leader:member_changes.review',
+        'core_team_leader:groups.comment_all',
+        'deacon:groups.manage_reporting',
+        'leader:my_groups.access'
     ],
     'position permissions match the plan'
 );
@@ -75,7 +91,10 @@ select set_eq(
         'media:org_chart.view', 'offering_counter:org_chart.view',
         'system_admin:members.view', 'system_admin:members.manage', 'system_admin:members.import',
         'system_admin:members.erase', 'system_admin:groups.manage',
-        'system_admin:org_chart.view', 'system_admin:org_chart.manage'
+        'system_admin:org_chart.view', 'system_admin:org_chart.manage',
+        -- 004 T019
+        'system_admin:member_changes.review', 'system_admin:milestone_types.manage',
+        'secretary:milestone_types.manage'
     ],
     'responsibility permissions match the plan'
 );
@@ -121,8 +140,8 @@ reset role;
 set local role authenticated;
 set local request.jwt.claims = '{"sub": "00000000-0000-0000-0000-000000000001", "role": "authenticated"}';
 
-select is((select count(*)::int from public.positions), 4, 'signed-in user reads positions');
-select is((select count(*)::int from public.responsibility_permissions), 25, 'signed-in user reads responsibility permissions');
+select is((select count(*)::int from public.positions), 5, 'signed-in user reads positions');
+select is((select count(*)::int from public.responsibility_permissions), 28, 'signed-in user reads responsibility permissions');
 select throws_ok(
     $$insert into public.positions (code, name_en, name_vi, sort_order) values ('boss', 'Boss', 'Sếp', 99)$$,
     '42501',

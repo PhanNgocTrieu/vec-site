@@ -59,8 +59,8 @@ select throws_ok(
       values ('dddddddd-0000-4000-8000-000000000001', 'bbbbbbbb-0000-4000-8000-000000000015', 'member')$$,
     '42501', null, 'leader cannot add members directly');
 select throws_ok(
-    $$select public.change_group_role('dddddddd-0000-4000-8000-000000000001', 'bbbbbbbb-0000-4000-8000-000000000015', 'member')$$,
-    '42501', null, 'leader cannot change group roles');
+    $$select public.change_group_role('dddddddd-0000-4000-8000-000000000001', 'bbbbbbbb-0000-4000-8000-000000000015', 'deputy')$$,
+    '42501', null, 'leader cannot appoint a deputy (adding plain members: 20-role-model)');
 update public.groups set description = 'leader was here' where id = 'dddddddd-0000-4000-8000-000000000001';
 reset role;
 select is(

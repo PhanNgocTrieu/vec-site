@@ -12,9 +12,9 @@ export async function generateMetadata(): Promise<Metadata> {
     return { title: t("title") };
 }
 
-/** Milestone types: add, rename, archive (members.manage, 004 plan 3.1). */
+/** Milestone types: add, rename, archive (milestone_types.manage: shared configuration, 004 plan D23). */
 export default async function MilestoneTypesPage() {
-    await requirePermission("members.manage");
+    await requirePermission("milestone_types.manage");
     const t = await getTranslations("MilestoneTypes");
 
     const supabase = await createClient();

@@ -9,14 +9,14 @@ select ok((select relrowsecurity from pg_class where oid = 'audit.log'::regclass
 create temporary table mark on commit drop as select coalesce(max(id), 0) as id from audit.log;
 grant select on mark to authenticated;
 
--- A user manager changes a position
+-- A user manager (System admin; the Head Unit no longer manages users, 004 T019) changes a position
 set local role authenticated;
-set local request.jwt.claims = '{"sub": "aaaaaaaa-0000-4000-8000-000000000001", "role": "authenticated"}';
+set local request.jwt.claims = '{"sub": "aaaaaaaa-0000-4000-8000-000000000009", "role": "authenticated"}';
 update public.profiles set position_code = 'leader' where id = 'aaaaaaaa-0000-4000-8000-000000000008';
 reset role;
 select is(
     (select row(actor_id, action, table_name, record_id)::text from audit.log order by id desc limit 1),
-    row('aaaaaaaa-0000-4000-8000-000000000001'::uuid, 'update', 'public.profiles', 'aaaaaaaa-0000-4000-8000-000000000008')::text,
+    row('aaaaaaaa-0000-4000-8000-000000000009'::uuid, 'update', 'public.profiles', 'aaaaaaaa-0000-4000-8000-000000000008')::text,
     'profile update logged with actor, action, table and record'
 );
 select is(
@@ -27,7 +27,7 @@ select is(
 
 -- Assigning and removing responsibilities and titles
 set local role authenticated;
-set local request.jwt.claims = '{"sub": "aaaaaaaa-0000-4000-8000-000000000001", "role": "authenticated"}';
+set local request.jwt.claims = '{"sub": "aaaaaaaa-0000-4000-8000-000000000009", "role": "authenticated"}';
 insert into public.user_responsibilities (user_id, responsibility_code) values ('aaaaaaaa-0000-4000-8000-000000000004', 'media');
 reset role;
 select is(
@@ -36,7 +36,7 @@ select is(
     'responsibility assignment logged with composite key'
 );
 set local role authenticated;
-set local request.jwt.claims = '{"sub": "aaaaaaaa-0000-4000-8000-000000000001", "role": "authenticated"}';
+set local request.jwt.claims = '{"sub": "aaaaaaaa-0000-4000-8000-000000000009", "role": "authenticated"}';
 delete from public.user_titles where user_id = 'aaaaaaaa-0000-4000-8000-000000000003';
 reset role;
 select is(

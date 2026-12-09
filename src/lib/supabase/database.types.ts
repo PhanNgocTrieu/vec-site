@@ -920,10 +920,15 @@ export type Database = {
                 Args: Record<PropertyKey, never>;
                 Returns: string[];
             };
+            managed_group_ids: {
+                Args: Record<PropertyKey, never>;
+                Returns: string[];
+            };
             move_title: {
                 Args: { direction: number; target_title_id: string };
                 Returns: undefined;
             };
+            my_group_role: { Args: { p_group_id: string }; Returns: string };
             my_permissions: {
                 Args: Record<PropertyKey, never>;
                 Returns: string[];

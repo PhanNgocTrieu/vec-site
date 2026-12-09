@@ -33,7 +33,9 @@ test("changes from inviting, editing and the title list show in the log", async 
     await page.goto("/admin/users/invite");
     await page.getByLabel("Full name").fill(invited);
     await page.getByLabel("Email").fill(inviteEmail);
-    await page.getByLabel("Position").selectOption({ label: "Leader" });
+    await page.getByLabel("Position").selectOption({
+        label: "Group lead / deputy",
+    });
     await page.getByLabel("Media").check();
     await page.getByRole("button", { name: "Send invitation" }).click();
     await expect(page.getByRole("status")).toContainText(inviteEmail);

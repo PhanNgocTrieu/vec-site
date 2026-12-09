@@ -25,7 +25,9 @@ insert into fake_users (id, email, full_name, position_code, status, locale) val
     ('aaaaaaaa-0000-4000-8000-000000000009', 'sysadmin@vision-fake.test', 'Fake System Admin', 'staff', 'active', 'en'),
     ('aaaaaaaa-0000-4000-8000-000000000010', 'multi@vision-fake.test', 'Fake Media And Counter', 'staff', 'active', 'en'),
     ('aaaaaaaa-0000-4000-8000-000000000011', 'disabled@vision-fake.test', 'Fake Disabled Deacon', 'deacon', 'disabled', 'en'),
-    ('aaaaaaaa-0000-4000-8000-000000000012', 'invited@vision-fake.test', 'Fake Invited Leader', 'leader', 'invited', 'en');
+    ('aaaaaaaa-0000-4000-8000-000000000012', 'invited@vision-fake.test', 'Fake Invited Leader', 'leader', 'invited', 'en'),
+    -- 004 T019 (spec 004 v1.2): linked to Võ Văn Dũng, the Core Team Leader in 05-org-chart.sql.
+    ('aaaaaaaa-0000-4000-8000-000000000013', 'coreleader@vision-fake.test', 'Fake Core Team Leader', 'core_team_leader', 'active', 'en');
 
 -- Supabase Auth users (email sign-in by code works for active accounts in Mailpit).
 insert into auth.users (

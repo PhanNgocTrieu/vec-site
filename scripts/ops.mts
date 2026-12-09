@@ -6,6 +6,7 @@ import { z } from "zod";
 
 export const POSITIONS = [
     "pastoral_team",
+    "core_team_leader",
     "deacon",
     "leader",
     "staff",

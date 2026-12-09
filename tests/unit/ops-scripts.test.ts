@@ -74,7 +74,7 @@ describe("parseBootstrapArgs", () => {
         ],
         [
             [email, "Fake Admin", "--position", "pastor"],
-            "The position must be one of: pastoral_team, deacon, leader, staff.",
+            "The position must be one of: pastoral_team, core_team_leader, deacon, leader, staff.",
         ],
         [
             [email, "Fake Admin", "--position", "staff", "--locale", "fr"],

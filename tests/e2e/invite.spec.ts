@@ -65,7 +65,7 @@ test.describe("as System admin", () => {
             fullName: "Invited Person",
             email: email.toUpperCase(),
             locale: "Tiếng Việt",
-            position: "Leader",
+            position: "Group lead / deputy",
             responsibilities: ["Media"],
             // Not Deacon: users.spec.ts checks the exact list of Deacons meanwhile.
             titles: ["Full-time Staff"],
@@ -82,7 +82,7 @@ test.describe("as System admin", () => {
         });
         await expect(row).toContainText("Invited Person");
         await expect(row).toContainText("Invited");
-        await expect(row).toContainText("Leader");
+        await expect(row).toContainText("Group lead / deputy");
         await expect(row).toContainText("Media");
         await expect(row).toContainText("Full-time Staff");
 
@@ -138,7 +138,7 @@ test.describe("as System admin", () => {
         await fillInvite(page, {
             fullName: "Code Person",
             email,
-            position: "Staff",
+            position: "Personnel",
         });
         await expect(page.getByRole("status")).toContainText("Invitation sent");
 
@@ -164,7 +164,7 @@ test.describe("as System admin", () => {
         await fillInvite(page, {
             fullName: "Someone Else",
             email: email.replace("leader", "LEADER"),
-            position: "Staff",
+            position: "Personnel",
         });
         await expect(page.getByRole("main").getByRole("alert")).toHaveText(
             "This email already has an account. Find the person in the user list instead.",
@@ -202,7 +202,7 @@ test.describe("as System admin", () => {
         await page.goto("/admin/users/invite");
         await page.getByLabel("Full name").fill("Rollback Person");
         await page.getByLabel("Email").fill(email);
-        await page.getByLabel("Position").selectOption({ label: "Staff" });
+        await page.getByLabel("Position").selectOption({ label: "Personnel" });
         await page.getByRole("checkbox", { name }).check();
         await fetch(`${rest}?code=eq.${code}`, { method: "DELETE", headers });
         await page.getByRole("button", { name: "Send invitation" }).click();
@@ -247,15 +247,15 @@ test("people without users.manage cannot open the invite page", async ({
     await expect(page).toHaveURL(/\/admin\/forbidden$/);
 });
 
-test("Pastoral Team sees the invite button on the user list", async ({
+// 004 T019 (spec 001 v0.4): only the System admin manages users, not the Head Unit.
+test("the Head Unit cannot open the user list or invite", async ({
     page,
     context,
     baseURL,
 }) => {
     await signInAs(context, fakeUsers.pastoral, baseURL!);
     await page.goto("/admin/users");
-    await page.getByRole("link", { name: "Invite a user" }).click();
-    await expect(
-        page.getByRole("heading", { name: "Invite a user" }),
-    ).toBeVisible();
+    await expect(page).toHaveURL(/\/admin\/forbidden$/);
+    await page.goto("/admin/users/invite");
+    await expect(page).toHaveURL(/\/admin\/forbidden$/);
 });

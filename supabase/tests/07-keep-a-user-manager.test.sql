@@ -1,16 +1,20 @@
 -- 001-foundation T014: the last active user manager cannot be removed or disabled.
--- Seed managers: pastoral (…01, by position) and sysadmin (…09, by System admin responsibility).
+-- Since 004 T019 only the System admin responsibility manages users: the seed has one manager,
+-- sysadmin (…09). The test gives multi (…10) System admin too, so there are two.
 -- The check is deferred to commit; tests force it with SET CONSTRAINTS ... IMMEDIATE.
 begin;
-select plan(13);
+select plan(14);
 
-select is(public.active_user_manager_count(), 2::bigint, 'two active user managers in the seed');
+select is(public.active_user_manager_count(), 1::bigint, 'one active user manager in the seed (System admin)');
+insert into public.user_responsibilities (user_id, responsibility_code)
+    values ('aaaaaaaa-0000-4000-8000-000000000010', 'system_admin');
+select is(public.active_user_manager_count(), 2::bigint, 'a second System admin makes two');
 
 -- While another manager remains, a manager can be disabled
 set constraints ensure_user_manager_remains immediate;
 select lives_ok(
     $$update public.profiles set status = 'disabled', disabled_at = now()
-      where id = 'aaaaaaaa-0000-4000-8000-000000000001'$$,
+      where id = 'aaaaaaaa-0000-4000-8000-000000000010'$$,
     'disabling one manager is allowed while another remains'
 );
 select is(public.active_user_manager_count(), 1::bigint, 'one manager left');

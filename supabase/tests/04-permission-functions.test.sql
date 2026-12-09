@@ -1,24 +1,31 @@
 -- 001-foundation T011: my_permissions(), has_permission(), activate_current_user().
 -- Uses the fake accounts from fake-data/seed (see fake-data/README.md).
+-- The per-account matrix follows 004 T019 (spec 001 v0.4, plan 004 section 11.2).
 begin;
-select plan(29);
+select plan(31);
 
 -- pastoral
 set local role authenticated;
 set local request.jwt.claims = '{"sub": "aaaaaaaa-0000-4000-8000-000000000001", "role": "authenticated"}';
-select set_eq('select public.my_permissions()', array['admin.access', 'users.manage', 'audit.view', 'members.view', 'groups.view', 'org_chart.view', 'pastoral_notes.access']::text[], 'pastoral: permissions');
+select set_eq('select public.my_permissions()', array['admin.access', 'audit.view', 'members.view', 'groups.view', 'org_chart.view', 'pastoral_notes.access', 'members.manage', 'groups.manage', 'org_chart.manage', 'member_changes.review', 'groups.comment_all']::text[], 'pastoral (Head Unit): permissions, no users.manage');
+reset role;
+
+-- Core Team Leader
+set local role authenticated;
+set local request.jwt.claims = '{"sub": "aaaaaaaa-0000-4000-8000-000000000013", "role": "authenticated"}';
+select set_eq('select public.my_permissions()', array['admin.access', 'audit.view', 'members.view', 'groups.view', 'org_chart.view', 'pastoral_notes.access', 'members.manage', 'groups.manage', 'org_chart.manage', 'member_changes.review', 'groups.comment_all']::text[], 'core team leader: permissions');
 reset role;
 
 -- deacon
 set local role authenticated;
 set local request.jwt.claims = '{"sub": "aaaaaaaa-0000-4000-8000-000000000002", "role": "authenticated"}';
-select set_eq('select public.my_permissions()', array['admin.access', 'audit.view', 'members.view', 'groups.view', 'org_chart.view', 'pastoral_notes.access']::text[], 'deacon: permissions');
+select set_eq('select public.my_permissions()', array['admin.access', 'audit.view', 'members.view', 'groups.view', 'org_chart.view', 'pastoral_notes.access', 'groups.manage_reporting']::text[], 'deacon (Core Team): permissions');
 reset role;
 
 -- leader
 set local role authenticated;
 set local request.jwt.claims = '{"sub": "aaaaaaaa-0000-4000-8000-000000000003", "role": "authenticated"}';
-select set_eq('select public.my_permissions()', array['admin.access', 'members.view_led', 'org_chart.view', 'pastoral_notes.access']::text[], 'leader: permissions');
+select set_eq('select public.my_permissions()', array['admin.access', 'members.view_led', 'pastoral_notes.access', 'my_groups.access']::text[], 'leader (group lead / deputy): permissions, no org chart');
 reset role;
 
 -- staff (no responsibility; has Deacon title)
@@ -30,13 +37,13 @@ reset role;
 -- treasurer
 set local role authenticated;
 set local request.jwt.claims = '{"sub": "aaaaaaaa-0000-4000-8000-000000000005", "role": "authenticated"}';
-select set_eq('select public.my_permissions()', array['admin.access', 'members.view_led', 'org_chart.view', 'pastoral_notes.access', 'members.lookup']::text[], 'treasurer (Leader position): permissions');
+select set_eq('select public.my_permissions()', array['admin.access', 'members.view_led', 'pastoral_notes.access', 'my_groups.access', 'members.lookup', 'org_chart.view']::text[], 'treasurer (Leader position): permissions, org chart through Treasurer');
 reset role;
 
 -- secretary
 set local role authenticated;
 set local request.jwt.claims = '{"sub": "aaaaaaaa-0000-4000-8000-000000000006", "role": "authenticated"}';
-select set_eq('select public.my_permissions()', array['admin.access', 'members.view', 'members.manage', 'members.import', 'groups.manage', 'org_chart.view', 'org_chart.manage']::text[], 'secretary: permissions');
+select set_eq('select public.my_permissions()', array['admin.access', 'members.view', 'members.manage', 'members.import', 'groups.manage', 'org_chart.view', 'org_chart.manage', 'milestone_types.manage']::text[], 'secretary: permissions');
 reset role;
 
 -- media
@@ -54,7 +61,7 @@ reset role;
 -- sysadmin
 set local role authenticated;
 set local request.jwt.claims = '{"sub": "aaaaaaaa-0000-4000-8000-000000000009", "role": "authenticated"}';
-select set_eq('select public.my_permissions()', array['admin.access', 'users.manage', 'titles.manage', 'audit.view', 'members.view', 'members.manage', 'members.import', 'members.erase', 'groups.manage', 'org_chart.view', 'org_chart.manage']::text[], 'sysadmin: permissions');
+select set_eq('select public.my_permissions()', array['admin.access', 'users.manage', 'titles.manage', 'audit.view', 'members.view', 'members.manage', 'members.import', 'members.erase', 'groups.manage', 'org_chart.view', 'org_chart.manage', 'member_changes.review', 'milestone_types.manage']::text[], 'sysadmin: permissions');
 reset role;
 
 -- multi
@@ -78,8 +85,9 @@ reset role;
 -- has_permission
 set local role authenticated;
 set local request.jwt.claims = '{"sub": "aaaaaaaa-0000-4000-8000-000000000001", "role": "authenticated"}';
-select ok(public.has_permission('users.manage'), 'pastoral has users.manage');
+select ok(not public.has_permission('users.manage'), 'pastoral (Head Unit) does not manage users');
 select ok(not public.has_permission('titles.manage'), 'pastoral does not have titles.manage');
+select ok(not public.has_permission('milestone_types.manage'), 'pastoral (Head Unit) does not edit shared configuration');
 select ok(not public.has_permission('no.such'), 'unknown permission is false');
 reset role;
 set local role authenticated;
@@ -114,14 +122,14 @@ reset role;
 update public.profiles set position_code = 'pastoral_team' where id = 'aaaaaaaa-0000-4000-8000-000000000003';
 set local role authenticated;
 set local request.jwt.claims = '{"sub": "aaaaaaaa-0000-4000-8000-000000000003", "role": "authenticated"}';
-select ok(public.has_permission('users.manage'), 'leader promoted to Pastoral Team gains users.manage');
+select ok(public.has_permission('members.manage'), 'leader promoted to Head Unit gains members.manage');
 reset role;
 
 -- activate_current_user
 set local role authenticated;
 set local request.jwt.claims = '{"sub": "aaaaaaaa-0000-4000-8000-000000000012", "role": "authenticated"}';
 select is(public.activate_current_user(), 'active', 'invited user is activated on first sign-in');
-select set_eq('select public.my_permissions()', array['admin.access', 'members.view_led', 'org_chart.view', 'pastoral_notes.access']::text[], 'activated leader now has the Leader permissions');
+select set_eq('select public.my_permissions()', array['admin.access', 'members.view_led', 'pastoral_notes.access', 'my_groups.access']::text[], 'activated leader now has the Leader permissions');
 reset role;
 select ok(
     (select activated_at is not null from public.profiles where id = 'aaaaaaaa-0000-4000-8000-000000000012'),

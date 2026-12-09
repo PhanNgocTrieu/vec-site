@@ -100,13 +100,14 @@ test.describe("as System admin", () => {
     });
 });
 
-test("Pastoral Team can open the list", async ({ page, context, baseURL }) => {
-    await signInAs(context, fakeUsers.pastoral, baseURL!);
-    await page.goto("/admin/users");
-    await expect(page.getByRole("heading", { name: "Users" })).toBeVisible();
-});
-
-for (const key of ["deacon", "treasurer", "secretary", "media"] as const) {
+// Since 004 T019 only the System admin manages users: the Head Unit (pastoral) is refused too.
+for (const key of [
+    "pastoral",
+    "deacon",
+    "treasurer",
+    "secretary",
+    "media",
+] as const) {
     test(`${key} cannot open the list`, async ({ page, context, baseURL }) => {
         await signInAs(context, fakeUsers[key], baseURL!);
         await page.goto("/admin/users");
