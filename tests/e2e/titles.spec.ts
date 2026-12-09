@@ -205,7 +205,7 @@ test("form errors are clear", async ({ page }) => {
         await page.goto(`/admin/titles/${id}`);
         await expect(
             page.getByRole("heading", {
-                name: "This page could not be found.",
+                name: "Page not found",
             }),
         ).toBeVisible();
     }

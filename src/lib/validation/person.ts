@@ -31,48 +31,55 @@ export const MILESTONE_FOR_ACTIVITY = {
 } as const;
 
 /**
+ * Basic details (004 US2), shared by the person form and member change requests (US11,
+ * plan D20). Error messages are keys under `Members.errors` in messages/*.json.
+ */
+export const basicPersonFields = {
+    fullName: z
+        .string()
+        .trim()
+        .min(2, "fullNameRequired")
+        .max(FULL_NAME_MAX, "tooLong"),
+    otherName: z.string().trim().max(OTHER_NAME_MAX, "tooLong"),
+    gender: z.enum(["", ...GENDERS]),
+    birthDate: z
+        .string()
+        .trim()
+        .refine(
+            (v) =>
+                v === "" ||
+                (isRealDate(v) && v >= MIN_BIRTH_DATE && v <= todayIso()),
+            "birthDateInvalid",
+        ),
+    phone: z
+        .string()
+        .trim()
+        .max(PHONE_MAX, "tooLong")
+        .refine(
+            (v) =>
+                v === "" ||
+                (/^\+?[\d\s.()-]+$/.test(v) &&
+                    v.replace(/\D/g, "").length >= 8),
+            "phoneInvalid",
+        ),
+    email: z
+        .string()
+        .trim()
+        .max(EMAIL_MAX, "tooLong")
+        .refine(
+            (v) => v === "" || z.email().safeParse(v).success,
+            "emailInvalid",
+        ),
+    address: z.string().trim().max(ADDRESS_MAX, "tooLong"),
+};
+
+/**
  * The person form (add and edit, 004 US2), shared by the browser form and the server
- * action. Only the full name and faith are required. Error messages are keys under
- * `Members.errors` in messages/*.json.
+ * action. Only the full name and faith are required.
  */
 export const personSchema = z
     .object({
-        fullName: z
-            .string()
-            .trim()
-            .min(2, "fullNameRequired")
-            .max(FULL_NAME_MAX, "tooLong"),
-        otherName: z.string().trim().max(OTHER_NAME_MAX, "tooLong"),
-        gender: z.enum(["", ...GENDERS]),
-        birthDate: z
-            .string()
-            .trim()
-            .refine(
-                (v) =>
-                    v === "" ||
-                    (isRealDate(v) && v >= MIN_BIRTH_DATE && v <= todayIso()),
-                "birthDateInvalid",
-            ),
-        phone: z
-            .string()
-            .trim()
-            .max(PHONE_MAX, "tooLong")
-            .refine(
-                (v) =>
-                    v === "" ||
-                    (/^\+?[\d\s.()-]+$/.test(v) &&
-                        v.replace(/\D/g, "").length >= 8),
-                "phoneInvalid",
-            ),
-        email: z
-            .string()
-            .trim()
-            .max(EMAIL_MAX, "tooLong")
-            .refine(
-                (v) => v === "" || z.email().safeParse(v).success,
-                "emailInvalid",
-            ),
-        address: z.string().trim().max(ADDRESS_MAX, "tooLong"),
+        ...basicPersonFields,
         // "" until chosen, so the form asks instead of guessing.
         faith: z.enum(["", ...FAITHS]).refine((v) => v !== "", "faithRequired"),
         activity: z.enum(ACTIVITIES),

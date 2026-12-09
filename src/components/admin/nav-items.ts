@@ -9,6 +9,7 @@ export type NavKey =
     | "dashboard"
     | "myGroups"
     | "people"
+    | "memberChanges"
     | "households"
     | "groups"
     | "orgChart"
@@ -18,7 +19,8 @@ export type NavKey =
     | "auditLog"
     | "account";
 
-export type NavItem = { key: NavKey; href: string };
+/** `count`: a number shown next to the entry (requests waiting for this user). */
+export type NavItem = { key: NavKey; href: string; count?: number };
 
 /**
  * Admin menu. Each entry names the permission it needs, or a list of which any one is
@@ -40,6 +42,12 @@ export const NAV_ITEMS: readonly (NavItem & {
         key: "people",
         href: "/admin/people",
         permission: PEOPLE_PAGE_PERMISSIONS,
+    },
+    // Member change requests waiting for approval (004 US11, plan D20).
+    {
+        key: "memberChanges",
+        href: "/admin/member-changes",
+        permission: "member_changes.review",
     },
     {
         key: "households",

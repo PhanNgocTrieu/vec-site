@@ -9,7 +9,8 @@ create function pg_temp.act_as(id text) returns void language sql as $$
     select set_config('request.jwt.claims', json_build_object('sub', id, 'role', 'authenticated')::text, true);
 $$;
 
-select is((select count(*)::int from audit.table_permissions), 6, 'six tables need an extra permission');
+-- T024 adds public.member_change_requests (contact details in the changes).
+select is((select count(*)::int from audit.table_permissions), 7, 'seven tables need an extra permission');
 
 -- Changes: the Secretary edits a person and a group (no personal data), the Leader adds a note.
 set local role authenticated;

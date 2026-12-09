@@ -243,7 +243,7 @@ test("validation and unknown users", async ({ page, context, baseURL }) => {
         await page.goto(`/admin/users/${id}`);
         await expect(
             page.getByRole("heading", {
-                name: "This page could not be found.",
+                name: "Page not found",
             }),
         ).toBeVisible();
     }

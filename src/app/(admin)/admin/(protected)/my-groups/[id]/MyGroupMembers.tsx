@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { PersonPicker } from "@/components/admin/people/PersonPicker";
@@ -15,7 +16,7 @@ import {
     AlertDialogTitle,
     AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import type { PersonChoice } from "@/lib/members/lookup";
 import type { GroupRole } from "@/lib/validation/group";
 import {
@@ -35,7 +36,8 @@ export type MyGroupMember = {
 
 /**
  * Members with their contact details. The lead removes plain members (not leads or
- * deputies) and adds people as members (plan D19); a deputy only views.
+ * deputies), adds people as members (plan D19) and suggests changes to anyone's details
+ * (US11, sent for approval); a deputy only views.
  */
 export function MyGroupMembers({
     groupId,
@@ -105,12 +107,28 @@ export function MyGroupMembers({
                                     </p>
                                 )}
                             </div>
-                            {isLead && m.role === "member" && (
-                                <RemoveMember
-                                    groupId={groupId}
-                                    groupName={groupName}
-                                    member={m}
-                                />
+                            {isLead && (
+                                <div className="flex flex-wrap items-start gap-2">
+                                    <Link
+                                        href={`/admin/my-groups/${groupId}/members/${m.personId}`}
+                                        aria-label={t("suggestChangeLabel", {
+                                            name: m.fullName,
+                                        })}
+                                        className={buttonVariants({
+                                            variant: "outline",
+                                            size: "sm",
+                                        })}
+                                    >
+                                        {t("suggestChange")}
+                                    </Link>
+                                    {m.role === "member" && (
+                                        <RemoveMember
+                                            groupId={groupId}
+                                            groupName={groupName}
+                                            member={m}
+                                        />
+                                    )}
+                                </div>
                             )}
                         </li>
                     ))}

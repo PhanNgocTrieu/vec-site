@@ -221,6 +221,8 @@
         "noResponsibilityBody": "Your account has not been given a responsibility yet. Please contact the administrator.",
         "forbiddenTitle": "You do not have access to this page",
         "forbiddenBody": "Your position and responsibilities do not include this page. If you need it, ask the church administrator.",
+        "notFoundTitle": "Page not found",
+        "notFoundBody": "This page does not exist, or it was removed. Check the address, or go back to the dashboard.",
         "loading": "Loading…",
         "backToDashboard": "Back to the dashboard",
         "nav": {
@@ -228,6 +230,7 @@
             "dashboard": "Dashboard",
             "myGroups": "My groups",
             "people": "Members",
+            "memberChanges": "Change requests",
             "households": "Households",
             "groups": "Groups",
             "orgChart": "Org chart",
@@ -235,7 +238,8 @@
             "titles": "Titles",
             "auditLog": "Audit log",
             "account": "My account",
-            "milestoneTypes": "Milestone types"
+            "milestoneTypes": "Milestone types",
+            "waiting": "{count} waiting"
         }
     },
     "Login": {
@@ -941,10 +945,64 @@
         "removeBody": "{name} will leave {group} from today. The group keeps a record.",
         "removeConfirm": "Remove",
         "cancel": "Cancel",
+        "suggestChange": "Suggest changes",
+        "suggestChangeLabel": "Suggest changes to {name}",
+        "changeTitle": "Suggest changes for {name}",
+        "changeIntro": "The church list changes only after the Head Unit, the Core Team Leader or the System admin approves. You can follow your requests on My groups.",
+        "backToGroup": "← Back to {group}",
+        "pendingForPerson": "{count, plural, one {You already sent a request for this person that is waiting for approval.} other {You already sent # requests for this person that are waiting for approval.}}",
+        "send": "Send for approval",
+        "sent": "Sent for approval. The record changes once it is approved.",
+        "myRequests": "Change requests you sent",
+        "sentOn": "Sent on {date}",
+        "changedFields": "Changes: {list}",
+        "reason": "Reason: {reason}",
+        "requestStatus": {
+            "pending": "Waiting for approval",
+            "approved": "Approved",
+            "rejected": "Rejected"
+        },
         "errors": {
             "notFound": "This group or person no longer exists.",
             "forbidden": "You can no longer change this group. You may no longer be its lead.",
             "alreadyIn": "This person is already in the group.",
+            "failed": "Something went wrong. Please try again.",
+            "noChanges": "Nothing has changed. Edit a field before sending.",
+            "invalid": "A value does not fit. Check the fields and try again."
+        }
+    },
+    "MemberChanges": {
+        "title": "Change requests",
+        "intro": "Group leads ask for changes to their members' details. A record changes only when one of you approves; one approval is enough.",
+        "empty": "No requests are waiting.",
+        "sentBy": "Sent by {name} on {date}",
+        "formerUser": "a former user",
+        "field": "Field",
+        "old": "When sent",
+        "new": "Requested",
+        "current": "Now",
+        "emptyValue": "(empty)",
+        "stale": "This record was changed after the request was sent. Check the current values before approving.",
+        "approve": "Approve",
+        "approveLabel": "Approve the changes for {name}",
+        "approveTitle": "Approve these changes?",
+        "approveBody": "The record of {name} changes at once. The audit log keeps who asked and who approved.",
+        "reject": "Reject",
+        "rejectLabel": "Reject the changes for {name}",
+        "rejectTitle": "Reject these changes?",
+        "rejectBody": "The record of {name} stays as it is. The group lead sees your reason.",
+        "reasonLabel": "Reason",
+        "cancel": "Cancel",
+        "done": {
+            "approved": "Approved. The record is updated.",
+            "rejected": "Rejected. The record is unchanged."
+        },
+        "errors": {
+            "notFound": "This request no longer exists. Reload the page.",
+            "alreadyReviewed": "Someone already reviewed this request. Reload the page.",
+            "reasonRequired": "Enter a reason.",
+            "invalid": "A requested value no longer fits the record. Reject it and ask the lead to send it again.",
+            "forbidden": "You cannot review change requests.",
             "failed": "Something went wrong. Please try again."
         }
     }

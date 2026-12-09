@@ -69,6 +69,17 @@ describe("admin menu", () => {
         ).toEqual(["dashboard", "myGroups", "account"]);
     });
 
+    it("shows change requests to reviewers only (004 T024)", () => {
+        expect(
+            visibleNavItems((p) => p === "member_changes.review").map(
+                (i) => i.key,
+            ),
+        ).toEqual(["dashboard", "memberChanges", "account"]);
+        expect(
+            visibleNavItems((p) => p === "members.manage").map((i) => i.key),
+        ).not.toContain("memberChanges");
+    });
+
     it("shows everything with every permission, without the permission codes", () => {
         const items = visibleNavItems(() => true);
         expect(items).toHaveLength(NAV_ITEMS.length);

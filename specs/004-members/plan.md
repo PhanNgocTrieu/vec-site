@@ -288,6 +288,7 @@ Nhiệm vụ Thư ký, Thủ quỹ, Media, Người kiểm đếm giữ như cũ
 - Hàm: `managed_group_ids()`, `my_group_role(group_id)`, `org_chart_graph()`, `review_member_change(...)`; sửa `change_group_role` (D17, D19) và RLS của `groups`, `group_members`.
     - (Làm ở T019) `change_group_role` thành `security definer`, tự kiểm quyền theo D17 và D19, để Trưởng nhóm thêm và bớt thành viên mà không có quyền ghi trực tiếp vào `group_members`; RLS ghi của `groups`, `group_members` theo `managed_group_ids()`. Trigger `guard_group_scope`: chỉ người có `groups.manage` mới đổi loại nhóm hay đường báo cáo, để Core Team không tự kéo thêm ban về mình.
 - Bảng mới `member_change_requests`, `group_comments`: RLS, nhật ký (`group_comments` không nội dung), pgTAP trong cùng migration.
+    - (Làm ở T024) Gửi yêu cầu qua hàm `request_member_change(person, values)` (`security definer`): tự đọc giá trị cũ và `version` từ hồ sơ, bỏ trường không đổi, kiểm giá trị theo ràng buộc của `people`; bảng không có quyền ghi trực tiếp. Đọc qua `pending_member_changes()` (người duyệt: tên người gửi, giá trị hiện tại; người duyệt không đọc được `profiles` của người khác), `my_member_change_requests()` (Trưởng nhóm: tên người cả khi người đó đã rời nhóm), `pending_member_change_count()` (số ở menu). `erase_person` xóa cả nhật ký của các yêu cầu.
 
 ### 11.4 Màn hình
 

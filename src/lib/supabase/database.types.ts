@@ -302,6 +302,68 @@ export type Database = {
                 };
                 Relationships: [];
             };
+            member_change_requests: {
+                Row: {
+                    base_version: number;
+                    changes: NonNullable<Json>;
+                    created_at: string;
+                    id: string;
+                    person_id: string;
+                    reason: string | null;
+                    requested_by: string | null;
+                    reviewed_at: string | null;
+                    reviewed_by: string | null;
+                    status: string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    base_version: number;
+                    changes: NonNullable<Json>;
+                    created_at?: string;
+                    id?: string;
+                    person_id: string;
+                    reason?: string | null;
+                    requested_by?: string | null;
+                    reviewed_at?: string | null;
+                    reviewed_by?: string | null;
+                    status?: string;
+                };
+                Update: {
+                    base_version?: number;
+                    changes?: NonNullable<Json>;
+                    created_at?: string;
+                    id?: string;
+                    person_id?: string;
+                    reason?: string | null;
+                    requested_by?: string | null;
+                    reviewed_at?: string | null;
+                    reviewed_by?: string | null;
+                    status?: string;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "member_change_requests_person_id_fkey";
+                        columns: ["person_id"];
+                        isOneToOne: false;
+                        referencedRelation: "people";
+                        referencedColumns: ["id"];
+                    },
+                    {
+                        foreignKeyName: "member_change_requests_requested_by_fkey";
+                        columns: ["requested_by"];
+                        isOneToOne: false;
+                        referencedRelation: "profiles";
+                        referencedColumns: ["id"];
+                    },
+                    {
+                        foreignKeyName: "member_change_requests_reviewed_by_fkey";
+                        columns: ["reviewed_by"];
+                        isOneToOne: false;
+                        referencedRelation: "profiles";
+                        referencedColumns: ["id"];
+                    },
+                ];
+            };
             milestone_types: {
                 Row: {
                     archived_at: string | null;
@@ -940,6 +1002,19 @@ export type Database = {
                 Returns: undefined;
             };
             my_group_role: { Args: { p_group_id: string }; Returns: string };
+            my_member_change_requests: {
+                Args: Record<PropertyKey, never>;
+                Returns: {
+                    changes: Json;
+                    created_at: string;
+                    id: string;
+                    person_id: string;
+                    person_name: string;
+                    reason: string;
+                    reviewed_at: string;
+                    status: string;
+                }[];
+            };
             my_permissions: {
                 Args: Record<PropertyKey, never>;
                 Returns: string[];
@@ -986,6 +1061,24 @@ export type Database = {
                     started_on: string;
                 }[];
             };
+            pending_member_change_count: {
+                Args: Record<PropertyKey, never>;
+                Returns: number;
+            };
+            pending_member_changes: {
+                Args: Record<PropertyKey, never>;
+                Returns: {
+                    base_version: number;
+                    changes: Json;
+                    created_at: string;
+                    current_values: Json;
+                    current_version: number;
+                    id: string;
+                    person_id: string;
+                    person_name: string;
+                    requested_by_name: string;
+                }[];
+            };
             person_lookup: {
                 Args: { max_results?: number; query: string };
                 Returns: {
@@ -1017,6 +1110,18 @@ export type Database = {
                     id: string;
                     matches: string[];
                 }[];
+            };
+            request_member_change: {
+                Args: { p_person_id: string; p_values: Json };
+                Returns: string;
+            };
+            review_member_change: {
+                Args: {
+                    p_approve: boolean;
+                    p_reason?: string;
+                    p_request_id: string;
+                };
+                Returns: undefined;
             };
             search_people: {
                 Args: {

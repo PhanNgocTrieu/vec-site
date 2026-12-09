@@ -27,9 +27,11 @@ export async function generateMetadata(): Promise<Metadata> {
  */
 export default async function MyGroupPage({
     params,
+    searchParams,
 }: PageProps<"/admin/my-groups/[id]">) {
     await requirePermission("my_groups.access");
     const { id } = await params;
+    const { done } = await searchParams;
     if (!z.uuid().safeParse(id).success) notFound();
     const t = await getTranslations("MyGroups");
     const tg = await getTranslations("Groups");
@@ -91,6 +93,14 @@ export default async function MyGroupPage({
                     {" · "}
                     {t("yourRole", { role: tm(`groupRoles.${myRole}`) })}
                 </p>
+                {done === "sent" && myRole === "lead" && (
+                    <p
+                        role="status"
+                        className="bg-muted rounded-lg p-3 text-sm"
+                    >
+                        {t("sent")}
+                    </p>
+                )}
                 {myRole === "deputy" && (
                     <p className="bg-muted rounded-lg p-3 text-sm">
                         {t("deputyNote")}
