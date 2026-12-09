@@ -54,10 +54,16 @@ describe("admin menu", () => {
         ).toEqual(["dashboard", "account"]);
     });
 
-    it("shows milestone types to member managers (004 T010)", () => {
+    it("shows milestone types to configuration managers only (004 T019)", () => {
+        expect(
+            visibleNavItems((p) => p === "milestone_types.manage").map(
+                (i) => i.key,
+            ),
+        ).toEqual(["dashboard", "milestoneTypes", "account"]);
+        // Head Unit and Core Team Leader edit members but not the milestone list.
         expect(
             visibleNavItems((p) => p === "members.manage").map((i) => i.key),
-        ).toEqual(["dashboard", "milestoneTypes", "account"]);
+        ).toEqual(["dashboard", "account"]);
     });
 
     it("shows everything with every permission, without the permission codes", () => {
