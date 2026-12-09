@@ -18,6 +18,7 @@ test.skip(!process.env.SUPABASE_SECRET_KEY, "needs Supabase local");
 const DASHBOARD = "/admin";
 const MY_GROUPS = "/admin/my-groups";
 const PEOPLE = "/admin/people";
+const MEMBER_CHANGES = "/admin/member-changes";
 const USERS = "/admin/users";
 const TITLES = "/admin/titles";
 const MILESTONE_TYPES = "/admin/settings/milestone-types";
@@ -28,14 +29,33 @@ const AUDIT = "/admin/audit-log";
 const ACCOUNT = "/admin/account";
 
 const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
-    // Head Unit and Core Team Leader (004 T019): no Users page, no shared configuration.
+    // Head Unit and Core Team Leader (004 T019): no Users page, no shared configuration;
+    // they review change requests (T024).
     [
         "pastoral",
-        [DASHBOARD, PEOPLE, HOUSEHOLDS, GROUPS, ORG_CHART, AUDIT, ACCOUNT],
+        [
+            DASHBOARD,
+            PEOPLE,
+            MEMBER_CHANGES,
+            HOUSEHOLDS,
+            GROUPS,
+            ORG_CHART,
+            AUDIT,
+            ACCOUNT,
+        ],
     ],
     [
         "coreLeader",
-        [DASHBOARD, PEOPLE, HOUSEHOLDS, GROUPS, ORG_CHART, AUDIT, ACCOUNT],
+        [
+            DASHBOARD,
+            PEOPLE,
+            MEMBER_CHANGES,
+            HOUSEHOLDS,
+            GROUPS,
+            ORG_CHART,
+            AUDIT,
+            ACCOUNT,
+        ],
     ],
     [
         "deacon",
@@ -66,6 +86,7 @@ const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
         [
             DASHBOARD,
             PEOPLE,
+            MEMBER_CHANGES,
             HOUSEHOLDS,
             GROUPS,
             ORG_CHART,
@@ -118,6 +139,7 @@ test("typing a URL without the permission shows the forbidden page", async ({
         `${PEOPLE}/bbbbbbbb-0000-4000-8000-000000000003`,
         HOUSEHOLDS,
         ORG_CHART,
+        MEMBER_CHANGES,
     ]) {
         await page.goto(path);
         await expect(page).toHaveURL(/\/admin\/forbidden$/);
@@ -127,6 +149,47 @@ test("typing a URL without the permission shows the forbidden page", async ({
             }),
         ).toBeVisible();
     }
+});
+
+// 004 T027: unknown admin addresses and missing records show the admin 404 inside the
+// shell, in the user's language, with `html lang` (the Next default page had neither).
+for (const [key, lang, title] of [
+    ["sysadmin", "en", "Page not found"],
+    ["deacon", "vi", "Không tìm thấy trang"],
+] as const) {
+    test(`the admin 404 page is in the shell and in ${lang}`, async ({
+        page,
+        context,
+        baseURL,
+    }) => {
+        await signInAs(context, fakeUsers[key], baseURL!);
+        for (const path of [
+            "/admin/no-such-page",
+            "/admin/people/no/such/page",
+            `${PEOPLE}/aaaaaaaa-0000-4000-8000-0000000000ff`,
+        ]) {
+            await page.goto(path);
+            await expect(
+                page.getByRole("heading", { level: 1, name: title }),
+                path,
+            ).toBeVisible();
+            await expect(page.locator("html")).toHaveAttribute("lang", lang);
+            await expect(page).toHaveTitle(title);
+            await expect(
+                page.locator(`aside nav a[href="${DASHBOARD}"]`),
+            ).toHaveCount(1);
+            await expect(
+                page.locator(`main a[href="${DASHBOARD}"]`),
+            ).toBeVisible();
+        }
+    });
+}
+
+test("a signed-out visitor to an unknown admin address goes to the login page", async ({
+    page,
+}) => {
+    await page.goto("/admin/no-such-page");
+    await expect(page).toHaveURL(/\/admin\/login$/);
 });
 
 test("the Head Unit edits people but opens neither Users nor milestone types (004 T021)", async ({
@@ -199,7 +262,8 @@ test("the menu is a sidebar on desktop and a drawer on mobile", async ({
     await expect(page.locator("aside")).toBeHidden();
     await openMenu.click();
     const drawer = page.getByRole("dialog");
-    await expect(drawer.getByRole("link")).toHaveCount(10);
+    // Ten menu entries and, since 004 T024, Change requests.
+    await expect(drawer.getByRole("link")).toHaveCount(11);
     await drawer.getByRole("link", { name: "My account" }).click();
     await expect(page).toHaveURL(/\/admin\/account$/);
     await expect(drawer).toBeHidden();

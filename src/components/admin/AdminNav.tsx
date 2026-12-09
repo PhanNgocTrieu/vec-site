@@ -1,6 +1,7 @@
 "use client";
 
 import {
+    ClipboardCheck,
     Contact,
     Flag,
     HeartHandshake,
@@ -24,6 +25,7 @@ const ICONS: Record<NavKey, LucideIcon> = {
     dashboard: LayoutDashboard,
     myGroups: HeartHandshake,
     people: Contact,
+    memberChanges: ClipboardCheck,
     households: House,
     groups: UsersRound,
     orgChart: Network,
@@ -48,7 +50,7 @@ export function AdminNav({
     return (
         <nav aria-label={t("label")}>
             <ul className="flex flex-col gap-1">
-                {items.map(({ key, href }) => {
+                {items.map(({ key, href, count }) => {
                     const Icon = ICONS[key];
                     const current =
                         href === "/admin"
@@ -69,6 +71,14 @@ export function AdminNav({
                             >
                                 <Icon className="size-4" aria-hidden />
                                 {t(key)}
+                                {count ? (
+                                    <span className="bg-brand-gold text-brand-navy ml-auto rounded-full px-2 text-xs font-semibold">
+                                        <span aria-hidden>{count}</span>
+                                        <span className="sr-only">
+                                            {t("waiting", { count })}
+                                        </span>
+                                    </span>
+                                ) : null}
                             </Link>
                         </li>
                     );

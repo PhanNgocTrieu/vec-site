@@ -158,7 +158,7 @@ test("no longer lead: the group is gone on the next load; others cannot open the
         await page.goto(`/admin/my-groups/${HAI_CHAU}`);
         await expect(
             page.getByRole("heading", {
-                name: "This page could not be found.",
+                name: "Page not found",
             }),
         ).toBeVisible();
 

@@ -221,6 +221,8 @@
         "noResponsibilityBody": "Tài khoản chưa được giao nhiệm vụ, hãy liên hệ người quản trị.",
         "forbiddenTitle": "Không có quyền truy cập",
         "forbiddenBody": "Chức vụ và nhiệm vụ của bạn không bao gồm trang này. Nếu cần, hãy liên hệ người quản trị của Hội thánh.",
+        "notFoundTitle": "Không tìm thấy trang",
+        "notFoundBody": "Trang này không tồn tại hoặc đã bị xóa. Hãy kiểm tra lại địa chỉ hoặc về trang tổng quan.",
         "loading": "Đang tải…",
         "backToDashboard": "Về trang tổng quan",
         "nav": {
@@ -228,6 +230,7 @@
             "dashboard": "Tổng quan",
             "myGroups": "Nhóm của tôi",
             "people": "Tín hữu",
+            "memberChanges": "Yêu cầu sửa hồ sơ",
             "households": "Gia đình",
             "groups": "Nhóm",
             "orgChart": "Sơ đồ tổ chức",
@@ -235,7 +238,8 @@
             "titles": "Chức danh",
             "auditLog": "Nhật ký thao tác",
             "account": "Tài khoản của tôi",
-            "milestoneTypes": "Loại cột mốc"
+            "milestoneTypes": "Loại cột mốc",
+            "waiting": "{count} đang chờ"
         }
     },
     "Login": {
@@ -941,10 +945,64 @@
         "removeBody": "{name} sẽ rời {group} từ hôm nay. Nhóm vẫn giữ lại lịch sử.",
         "removeConfirm": "Gỡ",
         "cancel": "Hủy",
+        "suggestChange": "Đề nghị sửa",
+        "suggestChangeLabel": "Đề nghị sửa thông tin của {name}",
+        "changeTitle": "Đề nghị sửa thông tin của {name}",
+        "changeIntro": "Danh sách Hội Thánh chỉ đổi sau khi Head Unit, Core Team Leader hoặc Quản trị hệ thống duyệt. Bạn theo dõi các yêu cầu của mình ở trang Nhóm của tôi.",
+        "backToGroup": "← Về {group}",
+        "pendingForPerson": "{count, plural, other {Bạn đã gửi # yêu cầu cho người này, đang chờ duyệt.}}",
+        "send": "Gửi để duyệt",
+        "sent": "Đã gửi để duyệt. Hồ sơ sẽ đổi khi được duyệt.",
+        "myRequests": "Yêu cầu sửa hồ sơ bạn đã gửi",
+        "sentOn": "Gửi ngày {date}",
+        "changedFields": "Thay đổi: {list}",
+        "reason": "Lý do: {reason}",
+        "requestStatus": {
+            "pending": "Chờ duyệt",
+            "approved": "Đã duyệt",
+            "rejected": "Bị từ chối"
+        },
         "errors": {
             "notFound": "Nhóm hoặc người này không còn.",
             "forbidden": "Bạn không còn đổi được nhóm này. Có thể bạn không còn là Trưởng nhóm.",
             "alreadyIn": "Người này đã ở trong nhóm.",
+            "failed": "Có lỗi xảy ra. Vui lòng thử lại.",
+            "noChanges": "Chưa có gì thay đổi. Hãy sửa ít nhất một ô trước khi gửi.",
+            "invalid": "Có giá trị không hợp lệ. Hãy kiểm tra lại các ô."
+        }
+    },
+    "MemberChanges": {
+        "title": "Yêu cầu sửa hồ sơ",
+        "intro": "Trưởng nhóm đề nghị sửa thông tin thành viên nhóm mình. Hồ sơ chỉ đổi khi một người trong các bạn duyệt; một người duyệt là đủ.",
+        "empty": "Không có yêu cầu nào đang chờ.",
+        "sentBy": "{name} gửi ngày {date}",
+        "formerUser": "một người dùng cũ",
+        "field": "Thông tin",
+        "old": "Lúc gửi",
+        "new": "Đề nghị",
+        "current": "Hiện tại",
+        "emptyValue": "(trống)",
+        "stale": "Hồ sơ đã được sửa sau khi yêu cầu được gửi. Hãy xem giá trị hiện tại trước khi duyệt.",
+        "approve": "Duyệt",
+        "approveLabel": "Duyệt thay đổi cho {name}",
+        "approveTitle": "Duyệt các thay đổi này?",
+        "approveBody": "Hồ sơ của {name} sẽ đổi ngay. Nhật ký ghi người gửi và người duyệt.",
+        "reject": "Từ chối",
+        "rejectLabel": "Từ chối thay đổi cho {name}",
+        "rejectTitle": "Từ chối các thay đổi này?",
+        "rejectBody": "Hồ sơ của {name} giữ nguyên. Trưởng nhóm sẽ thấy lý do của bạn.",
+        "reasonLabel": "Lý do",
+        "cancel": "Hủy",
+        "done": {
+            "approved": "Đã duyệt. Hồ sơ đã được cập nhật.",
+            "rejected": "Đã từ chối. Hồ sơ giữ nguyên."
+        },
+        "errors": {
+            "notFound": "Yêu cầu này không còn. Hãy tải lại trang.",
+            "alreadyReviewed": "Yêu cầu này đã được người khác xử lý. Hãy tải lại trang.",
+            "reasonRequired": "Hãy nhập lý do.",
+            "invalid": "Một giá trị được đề nghị không còn hợp lệ. Hãy từ chối và nhờ Trưởng nhóm gửi lại.",
+            "forbidden": "Bạn không có quyền duyệt yêu cầu sửa hồ sơ.",
             "failed": "Có lỗi xảy ra. Vui lòng thử lại."
         }
     }

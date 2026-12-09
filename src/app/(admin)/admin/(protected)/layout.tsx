@@ -3,6 +3,7 @@ import { AdminHeader } from "@/components/admin/AdminHeader";
 import { AdminNav } from "@/components/admin/AdminNav";
 import { visibleNavItems } from "@/components/admin/nav-items";
 import { can, requireActiveUser } from "@/lib/auth/permissions";
+import { createClient } from "@/lib/supabase/server";
 
 // Admin pages render per request (see the admin layout).
 export const instant = false;
@@ -10,13 +11,24 @@ export const instant = false;
 /**
  * Shell of every signed-in admin page: checks the session and the account status on each
  * load (a disabled account is signed out here), and builds the menu from the user's
- * permissions. Pages still check their own permission.
+ * permissions, with the number of member change requests waiting for reviewers (004
+ * US11). Pages still check their own permission.
  */
 export default async function ProtectedLayout({
     children,
 }: LayoutProps<"/admin">) {
     const user = await requireActiveUser();
     const items = visibleNavItems((p) => can(user, p));
+    if (can(user, "member_changes.review")) {
+        const supabase = await createClient();
+        const { data, error } = await supabase.rpc(
+            "pending_member_change_count",
+        );
+        // The badge is a convenience: the menu still works without it.
+        if (error) console.error("Pending change count failed:", error.code);
+        const item = items.find((i) => i.key === "memberChanges");
+        if (item && data) item.count = data;
+    }
 
     return (
         <div className="min-h-dvh md:grid md:grid-cols-[16rem_1fr]">
