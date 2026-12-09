@@ -1,0 +1,177 @@
+import { expect, test } from "@playwright/test";
+import { fakeUsers } from "@fake-data/fixtures/users";
+import { queryLocal } from "./helpers/db";
+import { signInAs } from "./helpers/supabase-session";
+
+// 004 T023: My groups (spec US10, plan D18, D19). Exclusive: it changes the Hai Chau
+// group and links the fake Treasurer account to a person record. Everything is put back.
+test.skip(!process.env.SUPABASE_SECRET_KEY, "needs Supabase local");
+
+// Seed: the fake Leader is Lê Hoàng Long (…03), lead of Hai Chau; Hoàng Gia Huy (…11) is
+// its deputy; Mary Smith (…08) is in Son Tra, not Hai Chau.
+const HAI_CHAU = "dddddddd-0000-4000-8000-000000000001";
+const LONG = "bbbbbbbb-0000-4000-8000-000000000003";
+const HUY = "bbbbbbbb-0000-4000-8000-000000000011";
+const MARY = "bbbbbbbb-0000-4000-8000-000000000008";
+
+test("the lead sees contact details, adds and removes a member, but not leads or deputies", async ({
+    page,
+    context,
+    baseURL,
+}) => {
+    const [{ now }] = queryLocal<{ now: string }>("select now()::text as now");
+    try {
+        await signInAs(context, fakeUsers.leader, baseURL!);
+        await page.goto("/admin");
+        await page
+            .getByRole("navigation", { name: "Admin menu" })
+            .first()
+            .getByRole("link", { name: "My groups" })
+            .click();
+        await expect(page).toHaveURL(/\/admin\/my-groups$/);
+        const item = page.locator("[data-my-group]");
+        await expect(item).toHaveCount(1);
+        await expect(item).toContainText("Your role: Lead");
+        await item.getByRole("link", { name: "Hai Chau group (fake)" }).click();
+
+        const members = page.getByRole("region", {
+            name: "Members",
+            exact: true,
+        });
+        await expect(members.locator("[data-member]")).toHaveCount(4);
+        await expect(
+            members.getByRole("link", { name: "Phone: 0900 000 004" }),
+        ).toHaveAttribute("href", "tel:0900000004");
+        await expect(
+            members.getByRole("link", {
+                name: "Email: john.smith@vision-fake.test",
+            }),
+        ).toBeVisible();
+        // Plain members only: no remove button for the lead or the deputy.
+        await expect(
+            members.getByRole("button", { name: /^Remove / }),
+        ).toHaveCount(2);
+        await expect(
+            members.getByRole("button", {
+                name: "Remove Hoàng Gia Huy from the group",
+            }),
+        ).toHaveCount(0);
+        await expect(page.getByRole("combobox")).toHaveCount(0);
+
+        // Someone from another group, found in the church list.
+        const add = page.getByRole("region", { name: "Add a person" });
+        await expect(async () => {
+            await add.getByLabel("Find a person by name").fill("mary smith");
+            await add.getByRole("button", { name: "Find" }).click();
+            await add
+                .getByRole("button", { name: "Choose Mary Smith" })
+                .click({ timeout: 2_000 });
+        }).toPass();
+        await add.getByRole("button", { name: "Add to group" }).click();
+        await expect(members.locator("[data-member]")).toHaveCount(5);
+        await expect(members).toContainText("Mary Smith · Member");
+
+        await members
+            .getByRole("button", { name: "Remove Mary Smith from the group" })
+            .click();
+        await page
+            .getByRole("alertdialog")
+            .getByRole("button", { name: "Remove" })
+            .click();
+        await expect(members.locator("[data-member]")).toHaveCount(4);
+        await expect(members).not.toContainText("Mary Smith");
+        // History is kept: she joined and left today.
+        expect(
+            queryLocal<{ n: number }>(
+                `select count(*)::int as n from public.group_members where group_id = '${HAI_CHAU}' and person_id = '${MARY}' and ended_on is not null`,
+            )[0].n,
+        ).toBe(1);
+    } finally {
+        queryLocal(
+            `delete from public.group_members where group_id = '${HAI_CHAU}' and person_id = '${MARY}' and created_at >= '${now}' returning id`,
+        );
+    }
+});
+
+test("a deputy views their group without changing it", async ({
+    page,
+    context,
+    baseURL,
+}) => {
+    // The fake Treasurer has the group lead / deputy position and no person record: link
+    // it to the deputy for this test (its language is Vietnamese).
+    queryLocal(
+        `update public.people set profile_id = '${fakeUsers.treasurer.id}' where id = '${HUY}' returning id`,
+    );
+    try {
+        await signInAs(context, fakeUsers.treasurer, baseURL!);
+        await page.goto("/admin/my-groups");
+        await expect(page.locator("[data-my-group]")).toContainText(
+            "Vai trò của bạn: Phó",
+        );
+        await page.goto(`/admin/my-groups/${HAI_CHAU}`);
+        await expect(
+            page.getByText(
+                "Là Phó nhóm, bạn xem được nhóm. Việc thêm, bớt người do Trưởng nhóm làm.",
+            ),
+        ).toBeVisible();
+        const members = page.getByRole("region", {
+            name: "Thành viên",
+            exact: true,
+        });
+        await expect(members.locator("[data-member]")).toHaveCount(4);
+        await expect(members).toContainText("0900 000 004");
+        await expect(page.getByRole("button", { name: /^Gỡ / })).toHaveCount(0);
+        await expect(
+            page.getByRole("region", { name: "Thêm người" }),
+        ).toHaveCount(0);
+    } finally {
+        queryLocal(
+            `update public.people set profile_id = null where id = '${HUY}' returning id`,
+        );
+    }
+});
+
+test("no longer lead: the group is gone on the next load; others cannot open the page", async ({
+    browser,
+    baseURL,
+}) => {
+    const leader = await browser.newContext();
+    const deacon = await browser.newContext();
+    try {
+        const page = await leader.newPage();
+        await signInAs(leader, fakeUsers.leader, baseURL!);
+        await page.goto(`/admin/my-groups/${HAI_CHAU}`);
+        await expect(
+            page.getByRole("heading", { name: "Hai Chau group (fake)" }),
+        ).toBeVisible();
+
+        queryLocal(
+            `update public.group_members set ended_on = current_date where group_id = '${HAI_CHAU}' and person_id = '${LONG}' and role = 'lead' and ended_on is null returning id`,
+        );
+        await page.goto("/admin/my-groups");
+        await expect(
+            page.getByText(
+                "You are not the lead or deputy of any group right now.",
+            ),
+        ).toBeVisible();
+        await page.goto(`/admin/my-groups/${HAI_CHAU}`);
+        await expect(
+            page.getByRole("heading", {
+                name: "This page could not be found.",
+            }),
+        ).toBeVisible();
+
+        // Core Team has no My groups (not a group lead position).
+        const other = await deacon.newPage();
+        await signInAs(deacon, fakeUsers.deacon, baseURL!);
+        await other.goto("/admin/my-groups");
+        await expect(other).toHaveURL(/\/admin\/forbidden$/);
+    } finally {
+        queryLocal(
+            `update public.group_members set ended_on = null where group_id = '${HAI_CHAU}' and person_id = '${LONG}' and role = 'lead' returning id`,
+        );
+        await leader.close();
+        await deacon.close();
+    }
+});

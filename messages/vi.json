@@ -226,6 +226,7 @@
         "nav": {
             "label": "Menu quản lý",
             "dashboard": "Tổng quan",
+            "myGroups": "Nhóm của tôi",
             "people": "Tín hữu",
             "households": "Gia đình",
             "groups": "Nhóm",
@@ -528,7 +529,7 @@
         "next": "Sau →",
         "pageOf": "Trang {page}/{pages}",
         "lookupTitle": "Tra tên",
-        "lookupIntro": "Tra tên người dâng. Chỉ hiện họ tên và gia đình.",
+        "lookupIntro": "Tra tên trong danh sách Hội Thánh. Chỉ hiện họ tên và gia đình.",
         "lookupPlaceholder": "Họ tên (gõ không dấu cũng được)",
         "lookupButton": "Tra",
         "lookupEmpty": "Không tìm thấy ai với tên này.",
@@ -915,5 +916,36 @@
         "saveReportsToOf": "Lưu người mà {name} báo cáo cho",
         "groupLines": "Đường báo cáo của ban ngành và nhóm nhỏ",
         "groupLinesIntro": "Mỗi nhóm báo cáo cho ai: các mũi tên trên sơ đồ. Về sau, việc này cũng quyết định thành viên Core Team được sửa những nhóm nào."
+    },
+    "MyGroups": {
+        "title": "Nhóm của tôi",
+        "intro": "Các nhóm bạn làm Trưởng hoặc Phó. Chỉ bạn và người quản trị của Hội Thánh thấy trang này.",
+        "empty": "Hiện bạn không là Trưởng hay Phó của nhóm nào.",
+        "notLinked": "Tài khoản của bạn chưa gắn với một người trong danh sách Hội Thánh nên chưa hiện được nhóm nào. Nhờ Thư ký gắn giúp.",
+        "yourRole": "Vai trò của bạn: {role}",
+        "memberCount": "{count, plural, =0 {Chưa có thành viên} other {# thành viên}}",
+        "backToList": "← Về Nhóm của tôi",
+        "members": "Thành viên",
+        "noMembers": "Nhóm chưa có ai.",
+        "phone": "Điện thoại",
+        "email": "Email",
+        "noContact": "Chưa có điện thoại hay email",
+        "deputyNote": "Là Phó nhóm, bạn xem được nhóm. Việc thêm, bớt người do Trưởng nhóm làm.",
+        "addMember": "Thêm người",
+        "addHint": "Tìm theo tên trong danh sách Hội Thánh. Người mới vào nhóm với vai trò thành viên; Thư ký hoặc Core Team đổi ai làm Trưởng, Phó.",
+        "addToGroup": "Thêm vào nhóm",
+        "alreadyIn": "(đã ở trong nhóm)",
+        "remove": "Gỡ",
+        "removeLabel": "Gỡ {name} khỏi nhóm",
+        "removeTitle": "Gỡ khỏi nhóm?",
+        "removeBody": "{name} sẽ rời {group} từ hôm nay. Nhóm vẫn giữ lại lịch sử.",
+        "removeConfirm": "Gỡ",
+        "cancel": "Hủy",
+        "errors": {
+            "notFound": "Nhóm hoặc người này không còn.",
+            "forbidden": "Bạn không còn đổi được nhóm này. Có thể bạn không còn là Trưởng nhóm.",
+            "alreadyIn": "Người này đã ở trong nhóm.",
+            "failed": "Có lỗi xảy ra. Vui lòng thử lại."
+        }
     }
 }

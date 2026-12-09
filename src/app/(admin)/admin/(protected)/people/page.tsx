@@ -35,7 +35,7 @@ const FIELD =
 
 /**
  * People (004 US1). The list for members.view; the name lookup only for members.lookup
- * (Treasurer). Group leads use "My groups" instead (plan D18).
+ * (Treasurer, group leads and deputies: plan D24).
  */
 export default async function PeoplePage({
     searchParams,
@@ -484,7 +484,10 @@ function PageLink({
     );
 }
 
-/** Treasurer (members.lookup): find a giver by name; name and household only. */
+/**
+ * Name lookup (members.lookup): the Treasurer finds a giver, a group lead finds someone in
+ * the church list (plan D24). Name and household only.
+ */
 async function PeopleLookup({
     params,
 }: {

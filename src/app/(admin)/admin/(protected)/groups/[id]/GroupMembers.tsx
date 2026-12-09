@@ -37,18 +37,24 @@ export type GroupMember = {
 const FIELD =
     "border-input focus-visible:ring-ring/50 h-10 rounded-lg border bg-transparent px-2.5 text-sm outline-none focus-visible:ring-3";
 
-/** Current members; with groups.manage, change roles, take people out, add people. */
+/**
+ * Current members; whoever may edit the group changes roles, takes people out, adds
+ * people. Names link to profiles only for those who may open them (members.view; group
+ * leads see names and roles only, plan D24).
+ */
 export function GroupMembers({
     groupId,
     groupName,
     members,
     canManage,
+    linkProfiles,
     archived,
 }: {
     groupId: string;
     groupName: string;
     members: GroupMember[];
     canManage: boolean;
+    linkProfiles: boolean;
     archived: boolean;
 }) {
     const t = useTranslations("Groups");
@@ -69,13 +75,22 @@ export function GroupMembers({
                             className="flex flex-wrap items-center justify-between gap-2 p-3 text-sm"
                         >
                             <span>
-                                <Link
-                                    href={`/admin/people/${m.personId}`}
-                                    data-member-name
-                                    className="font-medium underline-offset-4 hover:underline"
-                                >
-                                    {m.fullName}
-                                </Link>
+                                {linkProfiles ? (
+                                    <Link
+                                        href={`/admin/people/${m.personId}`}
+                                        data-member-name
+                                        className="font-medium underline-offset-4 hover:underline"
+                                    >
+                                        {m.fullName}
+                                    </Link>
+                                ) : (
+                                    <span
+                                        data-member-name
+                                        className="font-medium"
+                                    >
+                                        {m.fullName}
+                                    </span>
+                                )}
                                 {!canManage && (
                                     <span className="text-muted-foreground">
                                         {" · "}

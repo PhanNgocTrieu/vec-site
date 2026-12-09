@@ -69,7 +69,9 @@ select set_eq(
         'core_team_leader:org_chart.manage', 'core_team_leader:member_changes.review',
         'core_team_leader:groups.comment_all',
         'deacon:groups.manage_reporting',
-        'leader:my_groups.access'
+        'leader:my_groups.access',
+        -- 004 T026 (plan D24): name lookup and read-only groups
+        'leader:members.lookup', 'leader:groups.view'
     ],
     'position permissions match the plan'
 );

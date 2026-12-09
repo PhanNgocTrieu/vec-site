@@ -143,9 +143,15 @@ Thứ tự theo ưu tiên của chủ dự án: sơ đồ hình trước (T020, 
   - **Hoàn thành khi**: e2e: Fake Leader mở thẳng các trang trên → không có quyền; menu từng tài khoản giả đúng bảng spec v1.2; Fake Deacon sửa được ban báo cáo cho mình, chỉ xem nhóm nhỏ; Head Unit sửa được hồ sơ nhưng không vào trang loại cột mốc và Người dùng.
   - Xong 2026-12-09. `src/lib/members/access.ts`: bỏ `members.view_led` khỏi quyền mở trang Tín hữu, Gia đình, Nhóm (còn là phạm vi RLS cho T023); thêm `GROUP_EDIT_PERMISSIONS`. `src/lib/members/group-scope.ts`: `managedGroupIds()`, `canEditGroup()` đọc `managed_group_ids()` của database, nên màn hình và RLS cùng một định nghĩa. Trang nhóm: phần sửa (thành viên, thông tin, lưu trữ) theo `canEditGroup()`; ô "Loại" chỉ hiện với `groups.manage` (Core Team không đổi loại, trigger `guard_group_scope` cũng chặn). Server action sửa nhóm kiểm phạm vi trước, rồi RLS kiểm lại; lỗi mới "forbidden" ("Bạn không còn sửa được nhóm này...") khi nhóm không còn báo cáo cho mình. Tên chức vụ mới ở trang Người dùng đến từ database (T019), không cần sửa màn hình. Test: menu Trưởng nhóm chỉ còn Tổng quan, Tài khoản (Nhóm của tôi ở T023); Thủ quỹ giả (cũng là Trưởng nhóm) còn Tra tên, Sơ đồ; e2e "Trưởng nhóm thấy thành viên nhóm, mất khi không còn là Trưởng" của T012 thay bằng e2e Core Team (sửa Ban Truyền Thông, chỉ xem Ban Thờ Phượng và nhóm nhỏ); phần "bị gỡ thì mất nhóm" sẽ kiểm lại ở T023 trên trang Nhóm của tôi. Unit 324; pgTAP 584; e2e 288 qua.
 
-- [ ] **T023: Nhóm của tôi** (US10)
+- [x] **T026: Trưởng/Phó nhóm tra tên và xem nhóm** (spec v1.3, D24; làm trước T023 vì Nhóm của tôi dùng ô tra tên này)
+  - Migration: chức vụ `leader` thêm `members.lookup`, `groups.view`; hàm `group_roster(group_id)`. Trang nhóm đọc thành viên qua `group_roster()`, tên liên kết hồ sơ chỉ khi có `members.view`. Menu Trưởng/Phó: Tổng quan, Tín hữu (tra tên), Nhóm, Tài khoản. `pnpm db:types`. Sửa test của T021 theo (menu, trang bị chặn).
+  - **Hoàn thành khi**: pgTAP: Fake Leader tra được người ngoài nhóm mình (chỉ họ tên, gia đình), vẫn không đọc được liên lạc hay hồ sơ người ngoài nhóm; `group_roster()` trả họ tên, vai trò của nhóm khác, từ chối người không có `groups.view`/`groups.manage`. E2e: Fake Leader tra tên thấy người ngoài nhóm, không có số điện thoại; mở trang Nhóm và một nhóm khác thấy thành viên, vai trò, không có nút sửa, tên không phải liên kết; trang Gia đình, hồ sơ, Sơ đồ vẫn bị chặn. `check:ui` cả hai ngôn ngữ.
+  - Xong 2026-12-10. Migration `20261209110000_lead_lookup.sql`: `leader` thêm `members.lookup`, `groups.view`; hàm `group_roster(group_id)` (null = mọi nhóm; họ tên, vai trò, ngày; không liên lạc). Trang Nhóm và trang một nhóm đọc thành viên, Trưởng nhóm qua `group_roster()` (trước đây nhúng `people` qua RLS, Trưởng nhóm sẽ thấy tên trống); tên chỉ là liên kết hồ sơ khi có `members.view`. Menu và quyền mở trang không cần sửa code: `members.lookup`, `groups.view` đã mở trang Tín hữu (tra tên) và Nhóm. Câu giới thiệu tra tên đổi từ "người dâng" sang chung ("Tra tên trong danh sách Hội Thánh"). pgTAP: file mới `21-lead-lookup` (14 kiểm tra); sửa 01, 04 (ma trận), 13, 18 (Trưởng nhóm thấy mọi nhóm, tra tên toàn Hội Thánh, danh sách vẫn chỉ phạm vi mình). E2e: `lead-view.spec.ts` mới; `people.spec` (Trưởng nhóm tra tên); `admin-shell` (menu, trang bị chặn). pgTAP 598; unit 324; e2e 290 qua.
+
+- [x] **T023: Nhóm của tôi** (US10)
   - `/admin/my-groups`, `/admin/my-groups/[id]` (D18, D19).
   - **Hoàn thành khi**: e2e: Trưởng thấy nhóm mình, thêm và bớt thành viên; Phó chỉ xem; không ai thấy nhóm khác; bị gỡ khỏi vai trò → lần tải sau không còn nhóm đó.
+  - Xong 2026-12-10. `/admin/my-groups`: các nhóm chưa lưu trữ mà hồ sơ gắn với tài khoản đang là Trưởng hoặc Phó (đọc mỗi lần tải, nên bị gỡ là mất ngay); tài khoản chưa gắn hồ sơ thấy hướng dẫn nhờ Thư ký gắn. `/admin/my-groups/[id]`: `my_group_role()` khác lead/deputy → không tìm thấy; thành viên kèm điện thoại (`tel:`), email (`mailto:`) qua RLS phạm vi nhóm mình. Trưởng: gỡ thành viên thường (có hộp xác nhận; không có nút gỡ ở Trưởng, Phó), thêm người tìm trong danh sách Hội Thánh (tra tên T026) với vai trò thành viên; người đã ở trong nhóm thì không thêm lại (giữ vai trò). Server action kiểm `my_groups.access` và `my_group_role() = lead`, database kiểm lại trong `change_group_role`. Phó: chỉ xem, có dòng giải thích. Menu: Nhóm của tôi ngay sau Tổng quan. Không có tài khoản giả là Phó: e2e tạm gắn tài khoản Thủ quỹ giả (chức vụ Trưởng/Phó, tiếng Việt) vào hồ sơ Phó nhóm Hải Châu rồi trả lại. Unit 328; e2e `my-groups.exclusive.spec.ts` 3 test, toàn bộ 293 qua; pgTAP 598 (không đổi database).
 
 - [ ] **T024: Yêu cầu sửa hồ sơ và duyệt** (US11)
   - Bảng `member_change_requests`, `review_member_change()` (D20); form gửi trong Nhóm của tôi; trang `/admin/member-changes`; số chờ duyệt ở menu.
@@ -174,9 +180,9 @@ Thứ tự theo ưu tiên của chủ dự án: sơ đồ hình trước (T020, 
 | US2 Hồ sơ một người | T002, T007, T009, T015 |
 | US3 Gia đình | T002, T011 |
 | US4 Cột mốc thuộc linh | T002, T007, T010 |
-| US5 Ban ngành và nhóm nhỏ | T003, T012 |
+| US5 Ban ngành và nhóm nhỏ | T003, T012, T026 |
 | US6 Sơ đồ tổ chức | T004, T013, T020, T022 |
-| US10 Nhóm của tôi (v1.2) | T019, T021, T023 |
+| US10 Nhóm của tôi (v1.2, v1.3) | T019, T021, T026, T023 |
 | US11 Yêu cầu sửa hồ sơ (v1.2) | T024 |
 | US12 Bình luận (v1.2) | T025 |
 | US7 Ghi chú thăm viếng | T005, T014 |

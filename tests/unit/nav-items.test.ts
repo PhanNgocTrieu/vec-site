@@ -63,6 +63,12 @@ describe("admin menu", () => {
         ).toEqual(["dashboard", "account"]);
     });
 
+    it("shows My groups to group leads and deputies (004 T023)", () => {
+        expect(
+            visibleNavItems((p) => p === "my_groups.access").map((i) => i.key),
+        ).toEqual(["dashboard", "myGroups", "account"]);
+    });
+
     it("shows everything with every permission, without the permission codes", () => {
         const items = visibleNavItems(() => true);
         expect(items).toHaveLength(NAV_ITEMS.length);

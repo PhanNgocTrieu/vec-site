@@ -1,0 +1,264 @@
+"use client";
+
+import { useTranslations } from "next-intl";
+import { useRouter } from "next/navigation";
+import { useState, useTransition } from "react";
+import { PersonPicker } from "@/components/admin/people/PersonPicker";
+import {
+    AlertDialog,
+    AlertDialogAction,
+    AlertDialogCancel,
+    AlertDialogContent,
+    AlertDialogDescription,
+    AlertDialogFooter,
+    AlertDialogHeader,
+    AlertDialogTitle,
+    AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
+import { Button } from "@/components/ui/button";
+import type { PersonChoice } from "@/lib/members/lookup";
+import type { GroupRole } from "@/lib/validation/group";
+import {
+    addToMyGroup,
+    findPeopleForMyGroup,
+    removeFromMyGroup,
+    type MyGroupActionResult,
+} from "../actions";
+
+export type MyGroupMember = {
+    personId: string;
+    fullName: string;
+    role: GroupRole;
+    phone: string | null;
+    email: string | null;
+};
+
+/**
+ * Members with their contact details. The lead removes plain members (not leads or
+ * deputies) and adds people as members (plan D19); a deputy only views.
+ */
+export function MyGroupMembers({
+    groupId,
+    groupName,
+    members,
+    isLead,
+}: {
+    groupId: string;
+    groupName: string;
+    members: MyGroupMember[];
+    isLead: boolean;
+}) {
+    const t = useTranslations("MyGroups");
+    const tm = useTranslations("Members");
+
+    return (
+        <div className="flex flex-col gap-4">
+            {members.length === 0 ? (
+                <p className="text-muted-foreground text-sm">
+                    {t("noMembers")}
+                </p>
+            ) : (
+                <ul className="flex flex-col divide-y rounded-lg border">
+                    {members.map((m) => (
+                        <li
+                            key={m.personId}
+                            data-member
+                            className="flex flex-wrap items-center justify-between gap-2 p-3 text-sm"
+                        >
+                            <div className="flex min-w-0 flex-col gap-0.5">
+                                <p>
+                                    <span
+                                        data-member-name
+                                        className="font-medium"
+                                    >
+                                        {m.fullName}
+                                    </span>
+                                    <span className="text-muted-foreground">
+                                        {" · "}
+                                        {tm(`groupRoles.${m.role}`)}
+                                    </span>
+                                </p>
+                                {m.phone || m.email ? (
+                                    <p className="flex flex-wrap gap-x-4 gap-y-1 break-all">
+                                        {m.phone && (
+                                            <a
+                                                href={`tel:${m.phone.replace(/\s+/g, "")}`}
+                                                aria-label={`${t("phone")}: ${m.phone}`}
+                                                className="underline underline-offset-4"
+                                            >
+                                                {m.phone}
+                                            </a>
+                                        )}
+                                        {m.email && (
+                                            <a
+                                                href={`mailto:${m.email}`}
+                                                aria-label={`${t("email")}: ${m.email}`}
+                                                className="underline underline-offset-4"
+                                            >
+                                                {m.email}
+                                            </a>
+                                        )}
+                                    </p>
+                                ) : (
+                                    <p className="text-muted-foreground">
+                                        {t("noContact")}
+                                    </p>
+                                )}
+                            </div>
+                            {isLead && m.role === "member" && (
+                                <RemoveMember
+                                    groupId={groupId}
+                                    groupName={groupName}
+                                    member={m}
+                                />
+                            )}
+                        </li>
+                    ))}
+                </ul>
+            )}
+            {isLead && (
+                <div className="flex flex-col gap-2">
+                    <p className="text-muted-foreground text-sm">
+                        {t("addHint")}
+                    </p>
+                    <PersonPicker
+                        heading={t("addMember")}
+                        find={findPeopleForMyGroup}
+                    >
+                        {(chosen, done) => (
+                            <AddChosen
+                                groupId={groupId}
+                                chosen={chosen}
+                                done={done}
+                                alreadyIn={members.some(
+                                    (m) => m.personId === chosen.id,
+                                )}
+                            />
+                        )}
+                    </PersonPicker>
+                </div>
+            )}
+        </div>
+    );
+}
+
+function RemoveMember({
+    groupId,
+    groupName,
+    member,
+}: {
+    groupId: string;
+    groupName: string;
+    member: MyGroupMember;
+}) {
+    const t = useTranslations("MyGroups");
+    const router = useRouter();
+    const [pending, startTransition] = useTransition();
+    const [result, setResult] = useState<MyGroupActionResult | null>(null);
+
+    const remove = () =>
+        startTransition(async () => {
+            const res = await removeFromMyGroup(groupId, member.personId);
+            setResult(res);
+            router.refresh();
+        });
+
+    return (
+        <div className="flex flex-col items-end gap-1">
+            <AlertDialog>
+                <AlertDialogTrigger asChild>
+                    <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        disabled={pending}
+                        aria-label={t("removeLabel", { name: member.fullName })}
+                    >
+                        {t("remove")}
+                    </Button>
+                </AlertDialogTrigger>
+                <AlertDialogContent>
+                    <AlertDialogHeader>
+                        <AlertDialogTitle>{t("removeTitle")}</AlertDialogTitle>
+                        <AlertDialogDescription>
+                            {t("removeBody", {
+                                name: member.fullName,
+                                group: groupName,
+                            })}
+                        </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                        <AlertDialogCancel>{t("cancel")}</AlertDialogCancel>
+                        <AlertDialogAction
+                            variant="destructive"
+                            onClick={remove}
+                        >
+                            {t("removeConfirm")}
+                        </AlertDialogAction>
+                    </AlertDialogFooter>
+                </AlertDialogContent>
+            </AlertDialog>
+            {result && !result.ok && (
+                <p role="alert" className="text-destructive text-sm">
+                    {t(`errors.${result.error}`)}
+                </p>
+            )}
+        </div>
+    );
+}
+
+function AddChosen({
+    groupId,
+    chosen,
+    done,
+    alreadyIn,
+}: {
+    groupId: string;
+    chosen: PersonChoice;
+    done: () => void;
+    alreadyIn: boolean;
+}) {
+    const t = useTranslations("MyGroups");
+    const router = useRouter();
+    const [result, setResult] = useState<MyGroupActionResult | null>(null);
+    const [pending, startTransition] = useTransition();
+
+    const add = () =>
+        startTransition(async () => {
+            const res = await addToMyGroup(groupId, chosen.id);
+            setResult(res);
+            if (res.ok) {
+                done();
+                router.refresh();
+            }
+        });
+
+    return (
+        <>
+            <p>
+                <span className="font-medium">{chosen.fullName}</span>
+                {alreadyIn && (
+                    <span className="text-muted-foreground">
+                        {" "}
+                        {t("alreadyIn")}
+                    </span>
+                )}
+            </p>
+            <div>
+                <Button
+                    type="button"
+                    className="h-10 px-4"
+                    disabled={pending || alreadyIn}
+                    onClick={add}
+                >
+                    {t("addToGroup")}
+                </Button>
+            </div>
+            {result && !result.ok && (
+                <p role="alert" className="text-destructive text-sm">
+                    {t(`errors.${result.error}`)}
+                </p>
+            )}
+        </>
+    );
+}

@@ -7,6 +7,7 @@ import {
 
 export type NavKey =
     | "dashboard"
+    | "myGroups"
     | "people"
     | "households"
     | "groups"
@@ -29,6 +30,12 @@ export const NAV_ITEMS: readonly (NavItem & {
     permission?: Permission | readonly Permission[];
 })[] = [
     { key: "dashboard", href: "/admin" },
+    // Groups the user leads or deputizes (004 US10, plan D18).
+    {
+        key: "myGroups",
+        href: "/admin/my-groups",
+        permission: "my_groups.access",
+    },
     {
         key: "people",
         href: "/admin/people",

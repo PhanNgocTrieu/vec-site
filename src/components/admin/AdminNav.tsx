@@ -3,6 +3,7 @@
 import {
     Contact,
     Flag,
+    HeartHandshake,
     House,
     Network,
     LayoutDashboard,
@@ -21,6 +22,7 @@ import type { NavItem, NavKey } from "./nav-items";
 
 const ICONS: Record<NavKey, LucideIcon> = {
     dashboard: LayoutDashboard,
+    myGroups: HeartHandshake,
     people: Contact,
     households: House,
     groups: UsersRound,

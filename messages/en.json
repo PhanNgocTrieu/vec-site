@@ -226,6 +226,7 @@
         "nav": {
             "label": "Admin menu",
             "dashboard": "Dashboard",
+            "myGroups": "My groups",
             "people": "Members",
             "households": "Households",
             "groups": "Groups",
@@ -528,7 +529,7 @@
         "next": "Next →",
         "pageOf": "Page {page} of {pages}",
         "lookupTitle": "Find a person",
-        "lookupIntro": "Look up a giver by name. Only names and households are shown.",
+        "lookupIntro": "Look up a person in the church list by name. Only names and households are shown.",
         "lookupPlaceholder": "Name (accents optional)",
         "lookupButton": "Find",
         "lookupEmpty": "No one found with this name.",
@@ -915,5 +916,36 @@
         "saveReportsToOf": "Save who {name} reports to",
         "groupLines": "Reporting lines of ministries and small groups",
         "groupLinesIntro": "Who each group reports to: the arrows in the chart. Later this also decides which groups a Core Team member may edit."
+    },
+    "MyGroups": {
+        "title": "My groups",
+        "intro": "The groups you lead or help lead. Only you and the church's administrators see this page.",
+        "empty": "You are not the lead or deputy of any group right now.",
+        "notLinked": "Your account is not linked to a person in the church list yet, so no group can be shown. Ask the Secretary to link it.",
+        "yourRole": "Your role: {role}",
+        "memberCount": "{count, plural, =0 {No members} one {# member} other {# members}}",
+        "backToList": "← Back to my groups",
+        "members": "Members",
+        "noMembers": "No one is in this group yet.",
+        "phone": "Phone",
+        "email": "Email",
+        "noContact": "No phone or email",
+        "deputyNote": "As a deputy you can see the group. Adding and removing people is done by the group lead.",
+        "addMember": "Add a person",
+        "addHint": "Search the church list by name. New people join as members; the Secretary or Core Team changes who is lead or deputy.",
+        "addToGroup": "Add to group",
+        "alreadyIn": "(already in this group)",
+        "remove": "Remove",
+        "removeLabel": "Remove {name} from the group",
+        "removeTitle": "Remove from group?",
+        "removeBody": "{name} will leave {group} from today. The group keeps a record.",
+        "removeConfirm": "Remove",
+        "cancel": "Cancel",
+        "errors": {
+            "notFound": "This group or person no longer exists.",
+            "forbidden": "You can no longer change this group. You may no longer be its lead.",
+            "alreadyIn": "This person is already in the group.",
+            "failed": "Something went wrong. Please try again."
+        }
     }
 }
