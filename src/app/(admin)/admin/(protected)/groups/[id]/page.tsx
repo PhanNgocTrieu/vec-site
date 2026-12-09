@@ -27,7 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
  * One group (004 US5): its current members by role, a warning without a lead, past
  * members. Whoever may edit it (plan D17: groups.manage, or Core Team for the ministries
  * reporting to them) adds people, changes roles, takes people out, edits and archives;
- * only groups.manage changes its kind.
+ * only groups.manage changes its kind. Group leads view it read-only (plan D24).
  */
 export default async function GroupPage({
     params,
@@ -44,24 +44,29 @@ export default async function GroupPage({
     const canManage = await canEditGroup(supabase, id);
     const { data: group, error } = await supabase
         .from("groups")
-        .select(
-            "id, kind, name_en, name_vi, description, archived_at, group_members (person_id, role, started_on, ended_on, people (full_name))",
-        )
+        .select("id, kind, name_en, name_vi, description, archived_at")
         .eq("id", id)
         .maybeSingle();
     if (error) throw error;
     if (!group) notFound();
+    // Names and roles through group_roster(): group leads may not read other groups'
+    // people records (plan D24).
+    const { data: roster, error: rosterError } = await supabase.rpc(
+        "group_roster",
+        { p_group_id: id },
+    );
+    if (rosterError) throw rosterError;
     const name =
         (locale === "vi"
             ? (group.name_vi ?? group.name_en)
             : (group.name_en ?? group.name_vi)) ?? "";
     const rank = (r: string) => GROUP_ROLES.indexOf(r as GroupRole);
     const byName = (a: string, b: string) => a.localeCompare(b, locale);
-    const current = group.group_members
+    const current = roster
         .filter((m) => m.ended_on === null)
         .map((m) => ({
             personId: m.person_id,
-            fullName: m.people?.full_name ?? "",
+            fullName: m.full_name,
             role: m.role as GroupRole,
             startedOn: m.started_on,
         }))
@@ -69,9 +74,8 @@ export default async function GroupPage({
             (a, b) =>
                 rank(a.role) - rank(b.role) || byName(a.fullName, b.fullName),
         );
-    const past = group.group_members
-        // Someone this user cannot read (RLS) is left out.
-        .filter((m) => m.ended_on !== null && m.people)
+    const past = roster
+        .filter((m) => m.ended_on !== null)
         .sort((a, b) => b.ended_on!.localeCompare(a.ended_on!));
     const hasLead = current.some((m) => m.role === "lead");
     const date = (value: string) =>
@@ -124,6 +128,7 @@ export default async function GroupPage({
                     groupName={name}
                     members={current}
                     canManage={canManage}
+                    linkProfiles={can(user, "members.view")}
                     archived={group.archived_at !== null}
                 />
             </section>
@@ -139,7 +144,7 @@ export default async function GroupPage({
                     <ul className="flex flex-col gap-1 text-sm">
                         {past.map((m, i) => (
                             <li key={`${m.person_id}-${i}`}>
-                                {m.people?.full_name}
+                                {m.full_name}
                                 <span className="text-muted-foreground">
                                     {" · "}
                                     {tm(`groupRoles.${m.role as GroupRole}`)}

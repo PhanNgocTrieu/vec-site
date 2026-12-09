@@ -60,14 +60,27 @@ test("the Secretary searches without accents and filters", async ({
     await expect(page).toHaveURL(/\/admin\/people$/);
 });
 
-test("a group lead does not open the people list (004 T021: My groups instead)", async ({
+test("a group lead looks up names across the church, without contact details (004 T026)", async ({
     page,
     context,
     baseURL,
 }) => {
     await signInAs(context, fakeUsers.leader, baseURL!);
     await page.goto("/admin/people");
-    await expect(page).toHaveURL(/\/admin\/forbidden$/);
+    await expect(
+        page.getByRole("heading", { name: "Find a person" }),
+    ).toBeVisible();
+    // Nobody named Nguyễn is in the fake Leader's group.
+    await page.getByLabel("Search").fill("nguyen");
+    await page.getByRole("button", { name: "Find" }).click();
+    await expect(names(page)).toHaveText([
+        "Nguyễn Minh Khang",
+        "Nguyễn Văn An",
+        "Nguyễn Văn Bình",
+    ]);
+    await expect(page.getByRole("main")).not.toContainText("0900");
+    await expect(page.getByRole("main")).not.toContainText("@vision-fake.test");
+    await expect(page.getByRole("main").getByRole("link")).toHaveCount(0);
 });
 
 test("the Treasurer looks up names without contact details", async ({

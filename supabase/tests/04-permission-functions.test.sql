@@ -25,7 +25,7 @@ reset role;
 -- leader
 set local role authenticated;
 set local request.jwt.claims = '{"sub": "aaaaaaaa-0000-4000-8000-000000000003", "role": "authenticated"}';
-select set_eq('select public.my_permissions()', array['admin.access', 'members.view_led', 'pastoral_notes.access', 'my_groups.access']::text[], 'leader (group lead / deputy): permissions, no org chart');
+select set_eq('select public.my_permissions()', array['admin.access', 'members.view_led', 'pastoral_notes.access', 'my_groups.access', 'members.lookup', 'groups.view']::text[], 'leader (group lead / deputy): permissions, no org chart');
 reset role;
 
 -- staff (no responsibility; has Deacon title)
@@ -37,7 +37,7 @@ reset role;
 -- treasurer
 set local role authenticated;
 set local request.jwt.claims = '{"sub": "aaaaaaaa-0000-4000-8000-000000000005", "role": "authenticated"}';
-select set_eq('select public.my_permissions()', array['admin.access', 'members.view_led', 'pastoral_notes.access', 'my_groups.access', 'members.lookup', 'org_chart.view']::text[], 'treasurer (Leader position): permissions, org chart through Treasurer');
+select set_eq('select public.my_permissions()', array['admin.access', 'members.view_led', 'pastoral_notes.access', 'my_groups.access', 'members.lookup', 'groups.view', 'org_chart.view']::text[], 'treasurer (Leader position): permissions, org chart through Treasurer');
 reset role;
 
 -- secretary
@@ -129,7 +129,7 @@ reset role;
 set local role authenticated;
 set local request.jwt.claims = '{"sub": "aaaaaaaa-0000-4000-8000-000000000012", "role": "authenticated"}';
 select is(public.activate_current_user(), 'active', 'invited user is activated on first sign-in');
-select set_eq('select public.my_permissions()', array['admin.access', 'members.view_led', 'pastoral_notes.access', 'my_groups.access']::text[], 'activated leader now has the Leader permissions');
+select set_eq('select public.my_permissions()', array['admin.access', 'members.view_led', 'pastoral_notes.access', 'my_groups.access', 'members.lookup', 'groups.view']::text[], 'activated leader now has the Leader permissions');
 reset role;
 select ok(
     (select activated_at is not null from public.profiles where id = 'aaaaaaaa-0000-4000-8000-000000000012'),

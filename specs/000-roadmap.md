@@ -1,6 +1,6 @@
 # Kế hoạch tổng thể: Website & Hệ thống quản lý Vision English Church
 
-> Trạng thái: Bản nháp v0.8 (2026-12-08): **mô hình vai trò mới** (Head Unit, Core Team Leader, Core Team, Ban điều hành nhóm, Hội chúng); sơ đồ tổ chức có đường báo cáo và **cấp phạm vi sửa**; Trưởng/Phó nhóm chỉ có "Nhóm của tôi"; sửa hồ sơ từ Trưởng nhóm phải duyệt. **Đã duyệt 2026-12-08.** v0.7 (2026-12-07): chốt câu hỏi mẫu thu đồng ý (không cần mẫu văn bản); `002` xong. v0.6: đổi thứ tự sau 002 (admin trước: tín hữu và tổ chức, tài chính, nội dung và tài liệu); thêm sơ đồ tổ chức và thư viện tài liệu; chốt câu hỏi nhật ký và dữ liệu nhạy cảm
+> Trạng thái: v0.9 (2026-12-09, **đã duyệt 2026-12-09**): Trưởng/Phó nhóm tra tên toàn Hội Thánh (họ tên, gia đình) và xem các nhóm khác (chỉ xem), theo trả lời của chủ dự án. Bản nháp v0.8 (2026-12-08): **mô hình vai trò mới** (Head Unit, Core Team Leader, Core Team, Ban điều hành nhóm, Hội chúng); sơ đồ tổ chức có đường báo cáo và **cấp phạm vi sửa**; Trưởng/Phó nhóm chỉ có "Nhóm của tôi"; sửa hồ sơ từ Trưởng nhóm phải duyệt. **Đã duyệt 2026-12-08.** v0.7 (2026-12-07): chốt câu hỏi mẫu thu đồng ý (không cần mẫu văn bản); `002` xong. v0.6: đổi thứ tự sau 002 (admin trước: tín hữu và tổ chức, tài chính, nội dung và tài liệu); thêm sơ đồ tổ chức và thư viện tài liệu; chốt câu hỏi nhật ký và dữ liệu nhạy cảm
 > Quy trình: Spec-driven development (spec → plan → tasks → implement), thực hiện bởi 1 dev + AI agent (Claude Code)
 
 ## 1. Bối cảnh & mục tiêu
@@ -22,7 +22,7 @@
   - **Chức danh** (chỉ để hiển thị, không cấp quyền): MSQN, MSNC, MS Phụ tá, Truyền đạo, Chấp sự, Nhân sự trọn thời gian, Trưởng/Phó nhóm, Trưởng/Phó ban ngành.
   - **Chức vụ** (một người một chức vụ, được duyệt và gán theo từng người, không suy ra từ chức danh). Từ v0.8 (2026-12-08, đã duyệt), theo bộ máy Hội Thánh:
     - **Ban quản trị Hội Thánh**: **Head Unit** (Mục sư quản nhiệm; thay Pastoral Team), **Core Team Leader**, **Core Team** (chức vụ Deacon hiện có được xem là Core Team, hiển thị "Deacon / Core Team").
-    - **Ban điều hành nhóm** (Staff Team): Trưởng và Phó các ban ngành và nhóm nhỏ (thay Leader). Đăng nhập nhưng chỉ có trang **"Nhóm của tôi"**, không vào khu quản trị.
+    - **Ban điều hành nhóm** (Staff Team): Trưởng và Phó các ban ngành và nhóm nhỏ (thay Leader). Có trang **"Nhóm của tôi"** để chăm sóc nhóm mình; (v0.9) được tra tên toàn Hội Thánh (họ tên và gia đình, không liên lạc) và xem các nhóm khác gồm những ai (chỉ xem, không thao tác); không vào các trang quản trị khác.
     - Chức vụ **Staff** cũ (nhân sự, tình nguyện viên làm theo nhiệm vụ) đổi tên tiếng Anh thành **Personnel** (tiếng Việt vẫn "Nhân sự") để khỏi trùng với Staff Team.
     - **Hội chúng** (Assembly): tín hữu và thân hữu; không vào admin, xem trang công khai (cổng tín hữu ở phase 6).
   - **Nhiệm vụ** (nhiều, giao thêm): Treasurer, Secretary, Media, Offering counter, System admin. Ví dụ: Thủ quỹ là một Leader được giao nhiệm vụ Treasurer.

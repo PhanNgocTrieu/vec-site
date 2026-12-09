@@ -49,11 +49,9 @@ select set_eq(
     array['cccccccc-0000-4000-8000-000000000001', 'cccccccc-0000-4000-8000-000000000003']::uuid[],
     'leader: sees the households of people in scope');
 select is((select count(*)::int from public.milestones), 2, 'leader: sees the milestones of people in scope');
-select set_eq(
-    'select id from public.groups',
-    array['dddddddd-0000-4000-8000-000000000001'::uuid],
-    'leader: sees their own group only');
-select is((select count(*)::int from public.group_members), 5, 'leader: sees the group''s members and history');
+-- Since 004 T026 (plan D24) group leads view every group read-only (groups.view).
+select is((select count(*)::int from public.groups), 7, 'leader: sees every group (read-only, T026)');
+select is((select count(*)::int from public.group_members), 13, 'leader: sees every group''s members and history');
 select throws_ok(
     $$insert into public.group_members (group_id, person_id, role)
       values ('dddddddd-0000-4000-8000-000000000001', 'bbbbbbbb-0000-4000-8000-000000000015', 'member')$$,
@@ -73,7 +71,7 @@ set local request.jwt.claims = '{"sub": "aaaaaaaa-0000-4000-8000-000000000005", 
 select ok(public.has_permission('members.view_led'), 'treasurer account has members.view_led (Leader)');
 select is(public.my_person_id(), null, 'no linked person record');
 select is((select count(*)::int from public.people), 0, 'S5: a Leader with no person record sees nobody');
-select is((select count(*)::int from public.groups), 0, 'S5: and no groups');
+select is((select count(*)::int from public.groups), 7, 'S5: but still views every group (groups.view, T026)');
 reset role;
 
 -- A deputy has the same scope: link the treasurer account to the deputy's record --------
@@ -139,7 +137,7 @@ reset role;
 set local role authenticated;
 set local request.jwt.claims = '{"sub": "aaaaaaaa-0000-4000-8000-000000000003", "role": "authenticated"}';
 select is((select count(*)::int from public.people), 0, 'leader: after leaving the group, sees nobody');
-select is((select count(*)::int from public.groups), 0, 'leader: and no groups');
+select is((select count(*)::int from public.groups), 7, 'leader: still views every group read-only (T026)');
 reset role;
 
 -- Archived groups --------------------------------------------------------------------------

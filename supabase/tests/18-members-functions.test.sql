@@ -67,19 +67,20 @@ select is(
     '[{"id": "dddddddd-0000-4000-8000-000000000002", "name_en": "Son Tra group (fake)", "name_vi": "Nhóm Sơn Trà (giả)", "role": "lead"}]'::jsonb,
     'current groups with role');
 
--- Leader: only their scope; only the groups they may see ------------------------------------
+-- Leader: the list holds their scope; lookup and groups cover the church (T026) ----------
 select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000003');
 select is((select total_count::int from public.search_people() limit 1), 4, 'leader: only the people of their group');
 select is(
     (select jsonb_array_length(groups) from public.search_people(query => 'hoang gia huy')),
-    1, 'leader: other groups of a member (Media Team) are not shown');
+    2, 'leader: a member''s other groups are shown too (groups.view, T026)');
 select is(
     (select household_name from public.search_people(query => 'pham thi hoa')),
     'Gia đình anh An (giả)', 'leader: households of people in scope');
+-- Since 004 T026 (plan D24) the name lookup covers the whole church (members.lookup).
 select set_eq(
-    $$select full_name from public.person_lookup('pham')$$,
-    array['Phạm Thị Hoa'], 'leader: name lookup within scope');
-select is((select count(*)::int from public.person_lookup('nguyen')), 0, 'leader: nobody outside scope');
+    $$select full_name from public.person_lookup('nguyen')$$,
+    array['Nguyễn Văn An', 'Nguyễn Minh Khang', 'Nguyễn Văn Bình'], 'leader: name lookup across the church (T026)');
+select is((select count(*)::int from public.search_people(query => 'nguyen')), 0, 'leader: the list still holds only their scope');
 
 -- Treasurer: no list, name lookup only ------------------------------------------------------
 select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000005');

@@ -16,6 +16,7 @@ import {
 test.skip(!process.env.SUPABASE_SECRET_KEY, "needs Supabase local");
 
 const DASHBOARD = "/admin";
+const MY_GROUPS = "/admin/my-groups";
 const PEOPLE = "/admin/people";
 const USERS = "/admin/users";
 const TITLES = "/admin/titles";
@@ -40,12 +41,12 @@ const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
         "deacon",
         [DASHBOARD, PEOPLE, HOUSEHOLDS, GROUPS, ORG_CHART, AUDIT, ACCOUNT],
     ],
-    // Group leads and deputies: no member pages or org chart (004 T021, plan D18); "My
-    // groups" comes in T023.
-    ["leader", [DASHBOARD, ACCOUNT]],
+    // Group leads and deputies: My groups (004 T023), the name lookup and groups read-only
+    // (T026, plan D24), no other member pages or org chart (T021, D18).
+    ["leader", [DASHBOARD, MY_GROUPS, PEOPLE, GROUPS, ACCOUNT]],
     ["staffNoResponsibility", [DASHBOARD, ACCOUNT]],
-    // The fake Treasurer is also a group lead: the name lookup and the org chart only.
-    ["treasurer", [DASHBOARD, PEOPLE, ORG_CHART, ACCOUNT]],
+    // The fake Treasurer is also a group lead: the name lookup, groups and the org chart.
+    ["treasurer", [DASHBOARD, MY_GROUPS, PEOPLE, GROUPS, ORG_CHART, ACCOUNT]],
     [
         "secretary",
         [
@@ -107,17 +108,15 @@ test("typing a URL without the permission shows the forbidden page", async ({
     baseURL,
 }) => {
     await signInAs(context, fakeUsers.leader, baseURL!);
-    // Group leads open none of the member pages, not even their own group's (004 T021):
-    // seed Lê Hoàng Long and the Hai Chau group, which the fake Leader leads.
+    // Group leads open no profile, not even their own (004 T021; seed Lê Hoàng Long, the
+    // fake Leader), no households and no org chart. People and Groups: lookup and
+    // read-only view (T026).
     for (const path of [
         USERS,
         TITLES,
         AUDIT,
-        PEOPLE,
         `${PEOPLE}/bbbbbbbb-0000-4000-8000-000000000003`,
         HOUSEHOLDS,
-        GROUPS,
-        `${GROUPS}/dddddddd-0000-4000-8000-000000000001`,
         ORG_CHART,
     ]) {
         await page.goto(path);

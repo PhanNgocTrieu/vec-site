@@ -905,6 +905,17 @@ export type Database = {
                 Args: { p_person_id: string; p_typed_name: string };
                 Returns: undefined;
             };
+            group_roster: {
+                Args: { p_group_id?: string };
+                Returns: {
+                    ended_on: string;
+                    full_name: string;
+                    group_id: string;
+                    person_id: string;
+                    role: string;
+                    started_on: string;
+                }[];
+            };
             has_permission: { Args: { permission: string }; Returns: boolean };
             holds_user_management: {
                 Args: { target_user_id: string };

@@ -20,9 +20,8 @@ type Named = { name_en: string | null; name_vi: string | null };
 
 /**
  * Ministries and small groups (004 US5): filter by kind, member count, lead names, a
- * warning when a group has no lead, which groups this user may edit (plan D17). Everyone
- * with groups.view or groups.manage sees every group. Archived groups on request
- * (?archived=1).
+ * warning when a group has no lead. Everyone with groups.view or groups.manage sees every
+ * group (group leads read-only, plan D24). Archived groups on request (?archived=1).
  */
 export default async function GroupsPage({
     searchParams,
@@ -43,24 +42,32 @@ export default async function GroupsPage({
     const supabase = await createClient();
     let query = supabase
         .from("groups")
-        .select(
-            "id, kind, name_en, name_vi, archived_at, group_members (role, ended_on, people (full_name))",
-        )
-        .is("group_members.ended_on", null);
+        .select("id, kind, name_en, name_vi, archived_at");
     if (kind) query = query.eq("kind", kind);
     query = showArchived
         ? query.not("archived_at", "is", null)
         : query.is("archived_at", null);
-    const { data, error } = await query;
+    const [{ data, error }, roster] = await Promise.all([
+        query,
+        // Names and roles through group_roster(): group leads may not read other groups'
+        // people records (plan D24).
+        supabase.rpc("group_roster"),
+    ]);
     if (error) throw error;
+    if (roster.error) throw roster.error;
+    const current = roster.data.filter((m) => m.ended_on === null);
     const groups = data
-        .map((g) => ({
-            ...g,
-            leads: g.group_members
-                .filter((m) => m.role === "lead")
-                .map((m) => m.people?.full_name ?? "")
-                .sort((a, b) => a.localeCompare(b, locale)),
-        }))
+        .map((g) => {
+            const members = current.filter((m) => m.group_id === g.id);
+            return {
+                ...g,
+                memberCount: members.length,
+                leads: members
+                    .filter((m) => m.role === "lead")
+                    .map((m) => m.full_name)
+                    .sort((a, b) => a.localeCompare(b, locale)),
+            };
+        })
         .sort((a, b) =>
             a.kind === b.kind
                 ? name(a).localeCompare(name(b), locale)
@@ -148,7 +155,7 @@ export default async function GroupsPage({
                                     {t(`kind.${g.kind as GroupKind}`)}
                                     {" · "}
                                     {t("memberCount", {
-                                        count: g.group_members.length,
+                                        count: g.memberCount,
                                     })}
                                 </span>
                             </div>

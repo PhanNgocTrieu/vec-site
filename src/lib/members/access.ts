@@ -1,9 +1,9 @@
 import type { Permission } from "@/lib/auth/permissions";
 
 /**
- * Any one of these opens the people page (plan section 5). Group leads and deputies
- * (members.view_led) no longer open it: they use "My groups" (plan D18); members.view_led
- * is only their RLS scope.
+ * Any one of these opens the people page (plan section 5). members.view_led does not
+ * (plan D18): it is only the RLS scope of group leads, who get the lookup through
+ * members.lookup (plan D24).
  */
 export const PEOPLE_PAGE_PERMISSIONS = [
     "members.view",
@@ -15,7 +15,7 @@ export const HOUSEHOLD_PAGE_PERMISSIONS = [
     "members.view",
 ] as const satisfies readonly Permission[];
 
-/** Groups: everyone with groups.view or groups.manage (not group leads: plan D18). */
+/** Groups: everyone with groups.view (group leads too, read-only: plan D24) or groups.manage. */
 export const GROUP_PAGE_PERMISSIONS = [
     "groups.view",
     "groups.manage",
