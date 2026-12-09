@@ -40,11 +40,12 @@ const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
         "deacon",
         [DASHBOARD, PEOPLE, HOUSEHOLDS, GROUPS, ORG_CHART, AUDIT, ACCOUNT],
     ],
-    // Group leads and deputies lose the org chart (004 T019); T021 narrows this further.
-    ["leader", [DASHBOARD, PEOPLE, HOUSEHOLDS, GROUPS, ACCOUNT]],
+    // Group leads and deputies: no member pages or org chart (004 T021, plan D18); "My
+    // groups" comes in T023.
+    ["leader", [DASHBOARD, ACCOUNT]],
     ["staffNoResponsibility", [DASHBOARD, ACCOUNT]],
-    // The fake Treasurer is also a Leader: households of their group's people.
-    ["treasurer", [DASHBOARD, PEOPLE, HOUSEHOLDS, GROUPS, ORG_CHART, ACCOUNT]],
+    // The fake Treasurer is also a group lead: the name lookup and the org chart only.
+    ["treasurer", [DASHBOARD, PEOPLE, ORG_CHART, ACCOUNT]],
     [
         "secretary",
         [
@@ -106,7 +107,19 @@ test("typing a URL without the permission shows the forbidden page", async ({
     baseURL,
 }) => {
     await signInAs(context, fakeUsers.leader, baseURL!);
-    for (const path of [USERS, TITLES, AUDIT]) {
+    // Group leads open none of the member pages, not even their own group's (004 T021):
+    // seed Lê Hoàng Long and the Hai Chau group, which the fake Leader leads.
+    for (const path of [
+        USERS,
+        TITLES,
+        AUDIT,
+        PEOPLE,
+        `${PEOPLE}/bbbbbbbb-0000-4000-8000-000000000003`,
+        HOUSEHOLDS,
+        GROUPS,
+        `${GROUPS}/dddddddd-0000-4000-8000-000000000001`,
+        ORG_CHART,
+    ]) {
         await page.goto(path);
         await expect(page).toHaveURL(/\/admin\/forbidden$/);
         await expect(
@@ -114,6 +127,22 @@ test("typing a URL without the permission shows the forbidden page", async ({
                 name: "You do not have access to this page",
             }),
         ).toBeVisible();
+    }
+});
+
+test("the Head Unit edits people but opens neither Users nor milestone types (004 T021)", async ({
+    page,
+    context,
+    baseURL,
+}) => {
+    await signInAs(context, fakeUsers.pastoral, baseURL!);
+    await page.goto(`${PEOPLE}/bbbbbbbb-0000-4000-8000-000000000003`);
+    await expect(
+        page.getByRole("link", { name: "Edit Lê Hoàng Long" }),
+    ).toBeVisible();
+    for (const path of [USERS, MILESTONE_TYPES]) {
+        await page.goto(path);
+        await expect(page).toHaveURL(/\/admin\/forbidden$/);
     }
 });
 

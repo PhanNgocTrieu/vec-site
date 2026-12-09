@@ -20,8 +20,9 @@ type Named = { name_en: string | null; name_vi: string | null };
 
 /**
  * Ministries and small groups (004 US5): filter by kind, member count, lead names, a
- * warning when a group has no lead. RLS: everyone with groups.view or groups.manage, a
- * Leader only the groups they lead. Archived groups on request (?archived=1).
+ * warning when a group has no lead, which groups this user may edit (plan D17). Everyone
+ * with groups.view or groups.manage sees every group. Archived groups on request
+ * (?archived=1).
  */
 export default async function GroupsPage({
     searchParams,

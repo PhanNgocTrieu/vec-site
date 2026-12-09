@@ -806,6 +806,7 @@
             "tooLong": "This is too long.",
             "invalid": "Some details are not valid. Check and try again.",
             "notFound": "This group or person no longer exists.",
+            "forbidden": "You can no longer edit this group. It may no longer report to you.",
             "archived": "This group is archived and takes no new members.",
             "hasMembers": "Remove everyone before archiving this group.",
             "failed": "Something went wrong. Please try again."

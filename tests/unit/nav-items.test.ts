@@ -20,16 +20,13 @@ describe("admin menu", () => {
     });
 
     it("shows Members to anyone with one of the people permissions (004)", () => {
-        for (const permission of ["members.view", "members.view_led"]) {
-            expect(
-                visibleNavItems((p) => p === permission).map((i) => i.key),
-                permission,
-            ).toEqual(
-                permission === "members.view_led"
-                    ? ["dashboard", "people", "households", "groups", "account"]
-                    : ["dashboard", "people", "households", "account"],
-            );
-        }
+        expect(
+            visibleNavItems((p) => p === "members.view").map((i) => i.key),
+        ).toEqual(["dashboard", "people", "households", "account"]);
+        // Group leads and deputies use "My groups" instead (004 T021, plan D18).
+        expect(
+            visibleNavItems((p) => p === "members.view_led").map((i) => i.key),
+        ).toEqual(["dashboard", "account"]);
         // The Treasurer's name lookup: no households.
         expect(
             visibleNavItems((p) => p === "members.lookup").map((i) => i.key),

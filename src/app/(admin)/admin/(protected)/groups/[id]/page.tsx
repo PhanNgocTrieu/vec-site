@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { z } from "zod";
 import { can, requireAnyPermission } from "@/lib/auth/permissions";
 import { GROUP_PAGE_PERMISSIONS } from "@/lib/members/access";
+import { canEditGroup } from "@/lib/members/group-scope";
 import { createClient } from "@/lib/supabase/server";
 import {
     GROUP_ROLES,
@@ -24,14 +25,14 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /**
  * One group (004 US5): its current members by role, a warning without a lead, past
- * members. With groups.manage: add people, change roles, take people out, edit, archive.
- * A Leader sees only the groups they lead (RLS: others are not found).
+ * members. Whoever may edit it (plan D17: groups.manage, or Core Team for the ministries
+ * reporting to them) adds people, changes roles, takes people out, edits and archives;
+ * only groups.manage changes its kind.
  */
 export default async function GroupPage({
     params,
 }: PageProps<"/admin/groups/[id]">) {
     const user = await requireAnyPermission(GROUP_PAGE_PERMISSIONS);
-    const canManage = can(user, "groups.manage");
     const { id } = await params;
     if (!z.uuid().safeParse(id).success) notFound();
     const t = await getTranslations("Groups");
@@ -40,6 +41,7 @@ export default async function GroupPage({
     const format = await getFormatter();
 
     const supabase = await createClient();
+    const canManage = await canEditGroup(supabase, id);
     const { data: group, error } = await supabase
         .from("groups")
         .select(
@@ -68,7 +70,7 @@ export default async function GroupPage({
                 rank(a.role) - rank(b.role) || byName(a.fullName, b.fullName),
         );
     const past = group.group_members
-        // A Leader cannot see people who left their groups (RLS): they are left out.
+        // Someone this user cannot read (RLS) is left out.
         .filter((m) => m.ended_on !== null && m.people)
         .sort((a, b) => b.ended_on!.localeCompare(a.ended_on!));
     const hasLead = current.some((m) => m.role === "lead");
@@ -163,6 +165,7 @@ export default async function GroupPage({
                     </h2>
                     <GroupForm
                         groupId={group.id}
+                        canChangeKind={can(user, "groups.manage")}
                         defaults={{
                             kind: group.kind as GroupKind,
                             nameEn: group.name_en ?? "",
