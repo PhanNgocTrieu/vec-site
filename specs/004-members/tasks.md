@@ -97,9 +97,10 @@
   - **Hoàn thành khi**: e2e: Secretary tạo nhóm nhỏ, thêm Trưởng và thành viên; nhóm không Trưởng có cảnh báo; Leader thấy thành viên nhóm mình, bỏ Trưởng → Leader không còn thấy (lần tải sau); nhóm lưu trữ không thêm được người.
   - Xong 2026-12-08. Mục menu **Nhóm** cho `groups.view`, `groups.manage` và `members.view_led`. Lọc theo loại và "Đã lưu trữ" bằng địa chỉ trang. Thêm người bằng ô tìm tên dùng chung với trang Gia đình (`PersonPicker`, `src/lib/members/lookup.ts`; trang Gia đình chuyển sang dùng chung). Đổi vai trò và rời nhóm qua `change_group_role` với ngày hôm nay theo giờ Việt Nam (không dùng `current_date` của database, vốn theo UTC). Nhóm còn người thì nút lưu trữ bị khóa. Trang nhóm có "Thành viên trước đây" (Leader không thấy người đã rời nhóm mình, theo RLS). Hồ sơ: tên nhóm mở trang nhóm. 308 unit; e2e 281 qua (thêm `groups.exclusive.spec.ts`).
 
-- [ ] **T013: Sơ đồ tổ chức**
+- [x] **T013: Sơ đồ tổ chức** (theo spec v1.1; phần thêm của v1.2: đường báo cáo, ảnh trên điện thoại, làm ở T022)
   - `/admin/org-chart` (mọi người dùng admin): các ban, vai trò, người, ngày bắt đầu; lịch sử nhiệm kỳ. `/admin/org-chart/manage` (`org_chart.manage`): ban, vai trò, nhiệm kỳ, các cờ tự động. Namespace `OrgChart`.
   - **Hoàn thành khi**: e2e: Media xem sơ đồ ở hai ngôn ngữ, không có liên lạc; Secretary gán Chấp sự, kết thúc nhiệm kỳ → vào lịch sử; đổi Trưởng ở trang nhóm → sơ đồ đổi theo; Media vào trang quản lý → không có quyền.
+  - Xong 2026-12-08. Mục menu **Sơ đồ tổ chức** cho `org_chart.view` (mọi người dùng admin trừ Staff không có nhiệm vụ). Trang xem đọc `org_chart()` và `org_chart_history()`: họ tên, vai trò, ngày bắt đầu, không liên lạc, không link hồ sơ. Trang quản lý: thêm/sửa ban (tên, thứ tự, các cờ tự động, "gồm mọi người của ban khác"; vòng lặp bị database chặn), thêm/sửa vai trò, giao vai trò với ngày bắt đầu, kết thúc nhiệm kỳ với ngày chọn (xác nhận), lưu trữ ban hoặc vai trò (vai trò còn người giữ thì không lưu trữ được, kiểm tra cả ở server). Ban chưa có ai hiện thời không hiện trên trang xem, vì `org_chart()` chỉ trả dòng có người. 312 unit; e2e 283 qua (thêm `org-chart.exclusive.spec.ts`).
 
 - [ ] **T014: Ghi chú thăm viếng**
   - Phần Ghi chú trong hồ sơ (chỉ tải khi có `pastoral_notes.access`): thêm (ngày, nội dung), sửa ghi chú của mình, mới nhất ở trên, tên người viết. Namespace `PastoralNotes`.
@@ -117,6 +118,40 @@
   - `/admin/people/import` (`members.import`): tải mẫu, đọc file trong trình duyệt (T001), kiểm tra cột và từng dòng (`src/lib/validation/import.ts`), tìm trùng, bảng xem trước (bỏ chọn dòng, bỏ qua / vẫn tạo dòng trùng), ô đồng ý đánh dấu sẵn, xác nhận, tổng kết (plan 4.6). Tên cột theo file Excel thật. Namespace `MemberImport`.
   - **Hoàn thành khi**: unit test schema dòng import (lỗi kèm lý do bằng hai ngôn ngữ), giới hạn 2.000 dòng và 5 MB; e2e với file mẫu giả: xem trước có dòng lỗi và dòng trùng, xác nhận → đúng số đã thêm và bỏ qua, hồ sơ có ngày đồng ý; file sai định dạng → báo lỗi, không ghi gì.
   - **Cần**: tên cột file Excel thật.
+
+## D. Thay đổi theo spec v1.2 (2026-12-08; spec và plan mục 11 đã duyệt)
+
+Thứ tự theo ưu tiên của chủ dự án: sơ đồ hình trước (T020, T022), rồi quyền (T019, T021), rồi các trang mới.
+
+- [x] **T020: Đường báo cáo và dữ liệu sơ đồ (database)**
+  - Migration: `groups.reports_to_person_id`, `board_terms.reports_to_person_id` (D16, chặn tự báo cáo cho mình); đổi bộ ban khởi tạo thành Head Unit, Core Team (thêm vai trò Core Team Leader, chuyển vai trò Chấp sự sang), Staff Team (plan 11.3); hàm `org_chart_graph()` (D22). Dữ liệu giả: đường báo cáo cho các nhóm và Core Team. `pnpm db:types`.
+  - **Hoàn thành khi**: pgTAP: `org_chart_graph()` trả đúng tầng, người, Trưởng/Phó trong từng nhóm, đường báo cáo, số người đang sinh hoạt, không có liên lạc; Media gọi được, `anon` không; người không có `org_chart.view` bị từ chối; không tự báo cáo cho mình; migration chạy được trên dữ liệu đã có nhiệm kỳ.
+  - Xong 2026-12-08. Migration `20261208100000_org_chart_reporting.sql`. Dữ liệu giả: Võ Văn Dũng là Core Team Leader (báo cáo cho Mục sư quản nhiệm), hai Chấp sự báo cáo cho Dũng; Media, Translation báo cáo cho Nguyễn Văn An (tài khoản deacon@), Worship, Welcome, Thủ Quỹ cho Trần Thị Bích, nhóm nhỏ cho Dũng. Phát hiện: `board_terms` có hai khóa ngoại tới `people`, nên truy vấn nhúng `people` phải ghi rõ `people!board_terms_person_id_fkey` (trang quản lý sơ đồ). Test 14 và 17 sửa theo tên ban, vai trò mới; e2e T013 theo bộ ban mới. pgTAP 19 file qua; e2e 283 qua.
+
+- [x] **T022: Sơ đồ hình**
+  - `src/lib/org-chart/layout.ts` (bố cục, D22); SVG trong trang `/admin/org-chart`; route `/admin/org-chart/chart.svg`; trên điện thoại hiện ảnh, bấm để mở lớn. Trang quản lý: "báo cáo cho" ở mỗi nhiệm kỳ; mục Đường báo cáo của các nhóm. Danh sách theo ban giữ ở dưới.
+  - **Hoàn thành khi**: unit: bố cục (tầng, đường nối, không chồng khung, tên dài, dữ liệu trống). E2e: Media thấy sơ đồ hình với Head Unit, Core Team, các ban ngành và nhóm nhỏ kèm Trưởng/Phó, dải Hội chúng có số người, ở hai ngôn ngữ; Thư ký đổi đường báo cáo của một nhóm → sơ đồ vẽ lại theo; đổi Trưởng ở trang nhóm → khung nhóm đổi theo; trên điện thoại có ảnh mở lớn được; `chart.svg` từ chối người không có quyền. `check:ui` cả hai ngôn ngữ, máy tính và điện thoại.
+  - Xong 2026-12-09. `src/lib/org-chart/layout.ts` (bố cục thuần, không DOM), `svg.ts` (dựng SVG, màu từ `brandColors` vì ảnh đứng riêng không đọc được biến CSS; mọi chữ từ database được escape; mỗi đường nối có `data-from`, `data-to` để test biết nhóm báo cáo cho ai), `graph.ts` (đọc `org_chart_graph()`, theo ngôn ngữ người dùng). Trang xem: máy tính nhúng SVG, điện thoại hiện `<img>` trỏ `chart.svg`, bấm mở lớn; danh sách theo ban giữ ở dưới. Route `chart.svg`: `org_chart.view`, `Cache-Control: private, no-store`, CSP chặn mọi tài nguyên. Trang quản lý: ô "Báo cáo cho" ở mỗi nhiệm kỳ (không có chính người đó trong danh sách) và mục "Đường báo cáo của ban ngành và nhóm nhỏ" (cần thêm `groups.manage`, kiểm cả ở server). Người được chọn: người đang giữ vai trò trong ban chưa lưu trữ. 324 unit (12 cho bố cục và SVG); pgTAP 531; e2e `org-chart.exclusive.spec.ts` 3 qua (thêm: ẩn danh 401, Staff không nhiệm vụ 403).
+
+- [ ] **T019: Mô hình vai trò mới (database)**
+  - Migration theo plan 11.2: tên chức vụ mới, chức vụ `core_team_leader`, quyền mới (`groups.manage_reporting`, `my_groups.access`, `member_changes.review`, `groups.comment_all`, `milestone_types.manage`), bỏ `users.manage` của Head Unit, bỏ `org_chart.view` của Trưởng/Phó; `managed_group_ids()`, `my_group_role()`; sửa `change_group_role` và RLS nhóm (D17, D19). Dữ liệu giả: tài khoản Core Team Leader. Cập nhật test `001` bị ảnh hưởng.
+  - **Hoàn thành khi**: pgTAP ma trận quyền mới cho từng tài khoản giả; Core Team sửa được ban ngành báo cáo cho mình, không sửa ban khác hay nhóm nhỏ; Trưởng thêm/bớt thành viên nhưng không đổi Trưởng/Phó; Phó không sửa; Head Unit không mời được người dùng.
+
+- [ ] **T021: Thu hẹp màn hình theo quyền mới**
+  - Trang Tín hữu, Gia đình, Nhóm, Sơ đồ không còn mở cho Trưởng/Phó nhóm (D18); trang Nhóm: nút sửa theo `managed_group_ids()`; trang Người dùng hiện tên chức vụ mới; loại cột mốc theo `milestone_types.manage`.
+  - **Hoàn thành khi**: e2e: Fake Leader mở thẳng các trang trên → không có quyền; menu từng tài khoản giả đúng bảng spec v1.2; Fake Deacon sửa được ban báo cáo cho mình, chỉ xem nhóm nhỏ; Head Unit sửa được hồ sơ nhưng không vào trang loại cột mốc và Người dùng.
+
+- [ ] **T023: Nhóm của tôi** (US10)
+  - `/admin/my-groups`, `/admin/my-groups/[id]` (D18, D19).
+  - **Hoàn thành khi**: e2e: Trưởng thấy nhóm mình, thêm và bớt thành viên; Phó chỉ xem; không ai thấy nhóm khác; bị gỡ khỏi vai trò → lần tải sau không còn nhóm đó.
+
+- [ ] **T024: Yêu cầu sửa hồ sơ và duyệt** (US11)
+  - Bảng `member_change_requests`, `review_member_change()` (D20); form gửi trong Nhóm của tôi; trang `/admin/member-changes`; số chờ duyệt ở menu.
+  - **Hoàn thành khi**: pgTAP và e2e: Trưởng gửi → hồ sơ chưa đổi; Core Team Leader duyệt → hồ sơ đổi, nhật ký có người gửi và người duyệt; từ chối kèm lý do → hồ sơ giữ nguyên; hồ sơ đã đổi sau khi gửi → người duyệt thấy cảnh báo và giá trị hiện tại; Phó và Core Team không duyệt được.
+
+- [ ] **T025: Bình luận nhóm** (US12)
+  - Bảng `group_comments` (D21); khung bình luận ở trang nhóm và Nhóm của tôi.
+  - **Hoàn thành khi**: pgTAP và e2e: Phó bình luận được nhóm mình; Core Team bình luận ở ban báo cáo cho mình; người khác không thấy; sửa được của mình; nhật ký không có nội dung.
 
 ## C. Production và tài liệu
 
@@ -138,7 +173,10 @@
 | US3 Gia đình | T002, T011 |
 | US4 Cột mốc thuộc linh | T002, T007, T010 |
 | US5 Ban ngành và nhóm nhỏ | T003, T012 |
-| US6 Sơ đồ tổ chức | T004, T013 |
+| US6 Sơ đồ tổ chức | T004, T013, T020, T022 |
+| US10 Nhóm của tôi (v1.2) | T019, T021, T023 |
+| US11 Yêu cầu sửa hồ sơ (v1.2) | T024 |
+| US12 Bình luận (v1.2) | T025 |
 | US7 Ghi chú thăm viếng | T005, T014 |
 | US8 Đồng ý, xuất, xóa | T002, T006, T009, T016 |
 | US9 Import Excel | T001, T007, T017, T018 |

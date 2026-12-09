@@ -1,6 +1,6 @@
 # Kế hoạch tổng thể: Website & Hệ thống quản lý Vision English Church
 
-> Trạng thái: Bản nháp v0.7 (2026-12-07): chốt câu hỏi mẫu thu đồng ý (không cần mẫu văn bản); `002` xong. v0.6: đổi thứ tự sau 002 (admin trước: tín hữu và tổ chức, tài chính, nội dung và tài liệu); thêm sơ đồ tổ chức và thư viện tài liệu; chốt câu hỏi nhật ký và dữ liệu nhạy cảm
+> Trạng thái: Bản nháp v0.8 (2026-12-08): **mô hình vai trò mới** (Head Unit, Core Team Leader, Core Team, Ban điều hành nhóm, Hội chúng); sơ đồ tổ chức có đường báo cáo và **cấp phạm vi sửa**; Trưởng/Phó nhóm chỉ có "Nhóm của tôi"; sửa hồ sơ từ Trưởng nhóm phải duyệt. **Đã duyệt 2026-12-08.** v0.7 (2026-12-07): chốt câu hỏi mẫu thu đồng ý (không cần mẫu văn bản); `002` xong. v0.6: đổi thứ tự sau 002 (admin trước: tín hữu và tổ chức, tài chính, nội dung và tài liệu); thêm sơ đồ tổ chức và thư viện tài liệu; chốt câu hỏi nhật ký và dữ liệu nhạy cảm
 > Quy trình: Spec-driven development (spec → plan → tasks → implement), thực hiện bởi 1 dev + AI agent (Claude Code)
 
 ## 1. Bối cảnh & mục tiêu
@@ -20,11 +20,15 @@
 - **Khách**: xem trang công khai, gửi form liên hệ, đăng ký sự kiện công khai.
 - **Người được phân quyền** (lãnh đạo, nhân sự): chỉ họ mới vào được trang quản lý. Quyền ghép từ:
   - **Chức danh** (chỉ để hiển thị, không cấp quyền): MSQN, MSNC, MS Phụ tá, Truyền đạo, Chấp sự, Nhân sự trọn thời gian, Trưởng/Phó nhóm, Trưởng/Phó ban ngành.
-  - **Chức vụ** (một người một chức vụ, được duyệt và gán theo từng người, không suy ra từ chức danh): Ban lãnh đạo (Pastoral Team), Deacon, Leader, Staff.
+  - **Chức vụ** (một người một chức vụ, được duyệt và gán theo từng người, không suy ra từ chức danh). Từ v0.8 (2026-12-08, đã duyệt), theo bộ máy Hội Thánh:
+    - **Ban quản trị Hội Thánh**: **Head Unit** (Mục sư quản nhiệm; thay Pastoral Team), **Core Team Leader**, **Core Team** (chức vụ Deacon hiện có được xem là Core Team, hiển thị "Deacon / Core Team").
+    - **Ban điều hành nhóm** (Staff Team): Trưởng và Phó các ban ngành và nhóm nhỏ (thay Leader). Đăng nhập nhưng chỉ có trang **"Nhóm của tôi"**, không vào khu quản trị.
+    - Chức vụ **Staff** cũ (nhân sự, tình nguyện viên làm theo nhiệm vụ) đổi tên tiếng Anh thành **Personnel** (tiếng Việt vẫn "Nhân sự") để khỏi trùng với Staff Team.
+    - **Hội chúng** (Assembly): tín hữu và thân hữu; không vào admin, xem trang công khai (cổng tín hữu ở phase 6).
   - **Nhiệm vụ** (nhiều, giao thêm): Treasurer, Secretary, Media, Offering counter, System admin. Ví dụ: Thủ quỹ là một Leader được giao nhiệm vụ Treasurer.
 - **Tín hữu** (phase 5): xem và sửa hồ sơ gia đình mình, đăng ký sự kiện, xem lịch sử dâng hiến của mình.
 
-Định nghĩa công việc của từng chức vụ, nhiệm vụ và ma trận quyền nằm ở [001-foundation/spec.md](001-foundation/spec.md#mô-hình-phân-quyền). Nguyên tắc: **tối thiểu cần thiết**, ví dụ Thủ quỹ không xem ghi chú thăm viếng, Media không xem dữ liệu tín hữu, Leader chỉ thấy nhóm mình phụ trách.
+Định nghĩa công việc của từng chức vụ, nhiệm vụ và ma trận quyền nằm ở [001-foundation/spec.md](001-foundation/spec.md#mô-hình-phân-quyền). Nguyên tắc: **tối thiểu cần thiết**, ví dụ Thủ quỹ không xem ghi chú thăm viếng, Media không xem dữ liệu tín hữu, Trưởng/Phó nhóm chỉ thấy nhóm mình phụ trách.
 
 ## 3. Kiến trúc kỹ thuật
 
@@ -87,7 +91,7 @@ Mỗi giai đoạn gồm một hoặc nhiều feature, mỗi feature đi qua đ�
 | 0 | `001-foundation` | Repo, Next.js, Supabase, auth, vai trò và RLS cơ bản, layout admin, CI, audit log. **Xong 2026-12-06** (32/32 task): staging và production đang chạy | 1–2 tuần |
 | 1 | `002-public-site` | Trang chủ, giới thiệu (tầm nhìn), giờ nhóm, liên hệ, trang dâng hiến (VietQR tĩnh), SEO, song ngữ Anh/Việt, logo và design token. **Xong 2026-12-07** (T001–T013). Đang chạy trên `vec-site.vercel.app`, chặn Google cho tới khi đủ nội dung thật và thông tin quỹ (README mục 10) | 1–2 tuần |
 | | **Mốc A: ra mắt trang công khai** (trên `*.vercel.app`, chuyển sang tên miền riêng khi có). Nội dung trang vẫn sửa qua PR cho đến `003-cms` | | |
-| 2 | `004-members` (A: tín hữu và tổ chức) | **Spec đã duyệt v1.1 2026-12-07; plan đã duyệt.** Danh sách và hồ sơ tín hữu, gia đình, cột mốc thuộc linh, ghi chú thăm viếng; ban ngành và nhóm nhỏ; **sơ đồ tổ chức**: các ban điều hành (Ban lãnh đạo, Ban chấp sự...) và vai trò, nhiệm kỳ của từng người (chỉ quản lý và hiển thị, **không cấp quyền**); tìm kiếm; **import Excel** có xem trước, báo lỗi từng dòng, phát hiện trùng, để bạn rà soát trước khi ghi | 3 tuần |
+| 2 | `004-members` (A: tín hữu và tổ chức) | **Spec đã duyệt v1.1 2026-12-07; plan đã duyệt.** Danh sách và hồ sơ tín hữu, gia đình, cột mốc thuộc linh, ghi chú thăm viếng; ban ngành và nhóm nhỏ; **sơ đồ tổ chức**: Head Unit, Core Team, Ban điều hành nhóm, các nhóm và Hội chúng, với **đường báo cáo** (nhóm → người Core Team phụ trách → người trên); đường báo cáo quyết định **phạm vi sửa** của Core Team; trên điện thoại hiện ảnh sơ đồ; **duyệt yêu cầu sửa hồ sơ** từ Trưởng nhóm (v0.8); tìm kiếm; **import Excel** có xem trước, báo lỗi từng dòng, phát hiện trùng, để bạn rà soát trước khi ghi | 3 tuần |
 | 3 | `006-finance` (B: tài chính) | Danh sách quỹ cấu hình được, biên bản kiểm đếm 2 người xác nhận, ghi nhận dâng hiến (nhập tay, import sao kê CSV), thu chi, duyệt chi (theo quy trình sẽ chốt), khóa sổ, báo cáo thu/chi tháng/năm theo từng quỹ, xuất Excel/PDF | 3 tuần |
 | 4 | `003-cms` (C: nội dung và tài liệu) | Admin quản lý bài viết, **bài giảng dạng văn bản**, sự kiện, thư viện ảnh cho trang công khai; **thư viện tài liệu** (bài giảng, tài liệu học, sách), mỗi tài liệu đánh dấu **công khai** (hiện trên trang công khai) hoặc **nội bộ** (chỉ người có quyền trong admin); trình soạn thảo đơn giản và hướng dẫn sử dụng cho Ban Media | 2–3 tuần |
 | 5 | `005-attendance-events` | Điểm danh buổi nhóm (giao diện điện thoại), đăng ký sự kiện, thống kê tham dự | 2 tuần |
@@ -142,7 +146,7 @@ Các bước:
 | Tầm nhìn | Trở nên gia đình môn đồ, môn đồ hóa người khác, tích cực sai phái giáo sĩ | Dùng cho trang giới thiệu và làm ý tưởng logo |
 | Logo, màu | **Phương án B (Multiplying Cross)**, navy #1B2A4E và vàng #E0A326 | `brand/logo-b-multiplying-cross.svg`; cần làm thêm bản favicon rút gọn |
 | Ngôn ngữ | Song ngữ, mặc định tiếng Anh, cho cả trang công khai **và admin** | i18n toàn hệ thống; mỗi người dùng admin tự chọn ngôn ngữ |
-| Phân quyền | Chức danh (hiển thị) tách khỏi quyền; chức vụ Pastoral Team, Deacon, Leader, Staff; nhiệm vụ giao thêm (Treasurer thuộc Leader). Hồ sơ tín hữu chỉ System admin và Secretary sửa; ghi chú thăm viếng: Pastoral Team, Deacon, Leader (nhóm mình) | Chi tiết ở spec 001 |
+| Phân quyền | **Thay bằng dòng "Mô hình vai trò (2026-12-08)"** cho phần chức vụ. Chức danh (hiển thị) tách khỏi quyền; chức vụ Pastoral Team, Deacon, Leader, Staff; nhiệm vụ giao thêm (Treasurer thuộc Leader). Hồ sơ tín hữu chỉ System admin và Secretary sửa; ghi chú thăm viếng: Pastoral Team, Deacon, Leader (nhóm mình) | Chi tiết ở spec 001 |
 | Đăng nhập | Email (OTP, đường dẫn) và Google | Chỉ email đã được mời |
 | Xác thực hai lớp | Chưa cần | Backlog |
 | Người kiểm đếm | Nhiệm vụ dùng chung, giao cho nhiều người; mỗi người tài khoản riêng | Người nhập và người xác nhận phải khác nhau |
@@ -157,7 +161,12 @@ Các bước:
 | Hiệu năng admin (2026-12-06) | Trang `/admin` trên production tải chậm | Đã đo: function Vercel chạy ở Mỹ (`iad1`), Supabase ở Singapore. Sửa ở 001 T033: region `sin1` và `loading.tsx`. Chi tiết: plan 001 mục 9, S8.1 |
 | Gói Vercel (2026-12-06) | Dùng **Hobby**: trang không bán hàng, không quảng cáo; dâng hiến chỉ là quản lý thông tin và báo cáo nội bộ (`006-finance`), trang công khai chỉ hiển thị thông tin dâng hiến (VietQR tĩnh) | **Backlog**: nếu sau này nhận dâng hiến trực tuyến qua trang (cổng thanh toán), xem lại điều khoản Hobby trước, có thể phải lên Vercel Pro hoặc chuyển Cloudflare |
 | Thứ tự sau 002 (2026-12-07) | Làm nốt `002` (T008–T013), rồi `004-members` → `006-finance` → `003-cms` → `005-attendance-events` | Mốc A ngay sau `002`; Ban Media sửa nội dung qua PR cho đến `003` |
-| Sơ đồ tổ chức (2026-12-07) | "Hệ thống phân cấp, ban điều hành" là **sơ đồ tổ chức**: các ban và vai trò, nhiệm kỳ của từng người. Chỉ quản lý và hiển thị, **không cấp quyền** (quyền vẫn theo chức vụ và nhiệm vụ của `001`) | Thuộc `004-members` |
+| Sơ đồ tổ chức (2026-12-07) | "Hệ thống phân cấp, ban điều hành" là **sơ đồ tổ chức**: các ban và vai trò, nhiệm kỳ của từng người. ~~Chỉ quản lý và hiển thị, không cấp quyền~~ (thay ở dòng 2026-12-08) | Thuộc `004-members` |
+| Mô hình vai trò (2026-12-08, đã duyệt) | Head Unit (Mục sư quản nhiệm, không phải System admin): xem và quản trị hầu hết thông tin Hội Thánh, trừ cấu hình hệ thống (chức danh, danh sách cấu hình, database). Core Team Leader: cập nhật và giám sát mọi hoạt động, nhận báo cáo của các Core Team. Core Team: xem mọi thông tin quản trị, **chỉ sửa các nhóm báo cáo cho mình** trong sơ đồ (không sửa nhóm nhỏ). Deacon hiện có = Core Team. Trưởng nhóm: quản lý thành viên nhóm mình, sửa thông tin thành viên qua **yêu cầu chờ duyệt** (một người duyệt là đủ: Core Team Leader, Head Unit hoặc System admin). Phó nhóm: xem và bình luận, không sửa. Core Team phụ trách Ban Thủ Quỹ: nhận báo cáo, bình luận, đối chiếu thu chi, **không sửa** sổ sách (vẫn là việc của nhiệm vụ Thủ quỹ). Các nhiệm vụ Thư ký, Thủ quỹ, Media, Kiểm đếm, Quản trị hệ thống giữ nguyên | `001` spec v0.4 (chức vụ, ma trận quyền), `004` spec v1.2 (sơ đồ, Nhóm của tôi, duyệt sửa hồ sơ); sửa lại phần đã làm ở `004` T008–T013 |
+| Bình luận (2026-12-08) | Mỗi nhóm có một luồng bình luận (Trưởng, Phó, Core Team phụ trách, Head Unit, Core Team Leader); bình luận trên báo cáo tài chính thuộc `006-finance` | `004` US12 |
+| Sơ đồ trên điện thoại (2026-12-08) | Hiện **ảnh sơ đồ**, bấm để phóng to; ảnh tạo từ dữ liệu mỗi lần xem nên luôn cập nhật sau khi đổi vai trò | `004` US6 |
+| Quản trị tài nguyên (2026-12-08) | Tài liệu cuộc họp, bài giảng... (thêm sau khi cần) | Gộp vào thư viện tài liệu của `003-cms`; thêm loại **tài liệu cuộc họp** |
+| CRM sau này (2026-12-08) | Thiết kế sẵn cho CRM: **hồ sơ người là trung tâm**; tập tin trong Supabase Storage gắn với người, nhóm hoặc tài liệu, có phân quyền; mọi thay đổi có nhật ký | Nguyên tắc cho mọi feature; CRM là feature riêng trong backlog |
 | Thư viện tài liệu (2026-12-07) | Bài giảng, tài liệu học, sách; **từng tài liệu** chọn công khai hoặc nội bộ | Thuộc `003-cms` |
 | Thu đồng ý (2026-12-07) | Không cần mẫu văn bản: Hội Thánh chỉ ghi thông tin cơ bản của người đã đồng ý cung cấp; hồ sơ vẫn có ngày đồng ý | `004-members` US8, US9 |
 | Nhật ký và dữ liệu nhạy cảm (2026-12-07) | **Ghi chú thăm viếng**: nhật ký chỉ ghi ai, khi nào, thao tác gì, trên dòng nào; **không lưu nội dung**. **Hồ sơ tín hữu và tài chính**: lưu đủ trước/sau, nhưng một dòng nhật ký chỉ hiện với người **có quyền xem loại dữ liệu đó** (ví dụ Quản trị hệ thống không thấy nhật ký tài chính) | `004` và `006` gắn nhật ký theo quy tắc này; plan 001 mục 3.5 |
@@ -166,6 +175,7 @@ Các bước:
 
 1. **Tên miền** và ai đứng tên đăng ký. Không chặn Mốc A (web chạy trên `*.vercel.app`), nhưng **chặn việc mời người dùng thật** vì email hệ thống (Resend) cần tên miền đã xác minh. Trước đó, email chỉ gửi được đến người quản trị.
 2. **Danh sách quỹ chính thức** và **quy trình duyệt chi**: ai duyệt, có hạn mức không? Đã biết ba quỹ (tự trị, truyền giáo, nhân sự), mỗi quỹ một tài khoản (2026-12-07). (cần trước `006-finance`)
+3. **Ghi chú thăm viếng cho Trưởng/Phó nhóm** (2026-12-08): chủ dự án quyết định sau. Tạm giữ như spec 004 hiện tại (người trong nhóm mình).
 
 ## 10. Rủi ro chính
 

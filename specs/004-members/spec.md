@@ -1,11 +1,11 @@
 # 004: Tín hữu và tổ chức
 
-> Trạng thái: **Đã duyệt** v1.1 (2026-12-07). v1.1: trả lời câu hỏi mở (đồng ý, ban điều hành tự động theo Trưởng/Phó nhóm, năm ban ngành, đức tin và sinh hoạt thay trạng thái)
+> Trạng thái: **Đã duyệt** v1.1 (2026-12-07); **v1.2 (2026-12-08) đã duyệt**: mô hình vai trò mới (Head Unit, Core Team Leader, Core Team, Trưởng/Phó nhóm), sơ đồ tổ chức có đường báo cáo và cấp phạm vi sửa cho Core Team, trang "Nhóm của tôi", duyệt yêu cầu sửa hồ sơ, ảnh sơ đồ trên điện thoại. Các phần đổi ở v1.2 có ghi "(v1.2)". v1.1: trả lời câu hỏi mở (đồng ý, ban điều hành tự động theo Trưởng/Phó nhóm, năm ban ngành, đức tin và sinh hoạt thay trạng thái)
 > Phase 2 trong [000-roadmap.md](../000-roadmap.md) (feature A của phần quản trị, roadmap v0.6)
 
 ## Mục tiêu
 
-Thay sổ sách và file Excel bằng một nơi duy nhất để quản lý **ai thuộc Hội Thánh**: hồ sơ tín hữu và thân hữu, gia đình, các cột mốc thuộc linh, ban ngành, nhóm nhỏ, và **sơ đồ tổ chức** (các ban điều hành, ai giữ vai trò gì, nhiệm kỳ nào). Thư ký và Quản trị hệ thống nhập và sửa; lãnh đạo xem theo đúng phạm vi của mình; Leader chăm sóc được nhóm mình phụ trách. Đây cũng là nền cho tài chính (`006`, tra tên người dâng) và điểm danh (`005`).
+Thay sổ sách và file Excel bằng một nơi duy nhất để quản lý **ai thuộc Hội Thánh**: hồ sơ tín hữu và thân hữu, gia đình, các cột mốc thuộc linh, ban ngành, nhóm nhỏ, và **sơ đồ tổ chức** (các ban điều hành, ai giữ vai trò gì, nhiệm kỳ nào). Thư ký và Quản trị hệ thống nhập và sửa; lãnh đạo xem theo đúng phạm vi của mình; Trưởng/Phó nhóm chăm sóc được nhóm mình phụ trách (v1.2: qua "Nhóm của tôi"). Đây cũng là nền cho tài chính (`006`, tra tên người dâng) và điểm danh (`005`).
 
 Dữ liệu này là **dữ liệu cá nhân nhạy cảm** (liên quan tôn giáo). Feature chỉ thu thông tin thật sự cần, ghi nhận sự đồng ý, và không bao giờ đưa ra trang công khai.
 
@@ -21,11 +21,15 @@ Dữ liệu này là **dữ liệu cá nhân nhạy cảm** (liên quan tôn gi�
 | Ban ngành | Ministry | Nhóm phục vụ theo công việc. Khởi tạo: Ban Truyền Thông (Media Team), Ban Thờ Phượng (Worship Team), Ban Chào Mừng (Welcome Team), Ban Thông Dịch (Translation Team), Ban Thủ Quỹ (Treasury Team). Danh sách cấu hình được |
 | Nhóm nhỏ | Small group | Nhóm sinh hoạt, chăm sóc nhau theo nơi ở hoặc độ tuổi. Danh sách cấu hình được |
 | Nhóm | Group | Gọi chung ban ngành và nhóm nhỏ. Mỗi người có thể ở **nhiều** nhóm. Trong mỗi nhóm, một người là **Trưởng**, **Phó** hoặc **Thành viên** |
-| Nhóm phụ trách | Led groups | Các nhóm mà một người là Trưởng hoặc Phó. Quyết định phạm vi của chức vụ Leader (`001`) |
-| Ban điều hành | Board | Một ban trong bộ máy Hội Thánh. Khởi tạo: **Ban lãnh đạo** (Mục sư quản nhiệm, Chấp sự, Trưởng các ban ngành và nhóm nhỏ) và **Ban nhân sự mở rộng** (Ban lãnh đạo cùng Phó các ban ngành và nhóm nhỏ). Danh sách cấu hình được (tên Anh/Việt) |
+| Nhóm phụ trách | Led groups | Các nhóm mà một người là Trưởng hoặc Phó. Quyết định phạm vi của chức vụ Trưởng/Phó nhóm (`001` v0.4; trước là Leader) |
+| Ban điều hành nhóm (v1.2) | Staff Team | Tất cả Trưởng và Phó của các ban ngành và nhóm nhỏ. Mỗi nhóm thường có 1 Trưởng và 2 Phó (có thể nhiều hơn tùy bầu cử) |
+| Hội chúng (v1.2) | Assembly | Tín hữu và thân hữu đã đồng ý sinh hoạt cùng Hội Thánh: mọi người trong danh sách đang sinh hoạt. Có thể tham gia nhóm nhỏ hoặc ban ngành |
+| Đường báo cáo (v1.2) | Reporting line | Ai báo cáo cho ai trong sơ đồ: một **nhóm** báo cáo cho một người giữ vai trò trong Ban quản trị (ví dụ Worship Team → một người Core Team); một **người trong Ban quản trị** báo cáo cho người khác (Core Team → Core Team Leader → Head Unit). Đường báo cáo của nhóm quyết định **phạm vi sửa** của Core Team |
+| Yêu cầu sửa hồ sơ (v1.2) | Change request | Trưởng nhóm đề nghị sửa thông tin một thành viên nhóm mình. Chỉ áp dụng vào hồ sơ chung khi **một** người trong Head Unit, Core Team Leader hoặc Quản trị hệ thống duyệt |
+| Ban điều hành | Board | Một ban trong bộ máy Hội Thánh. Khởi tạo (v1.2): **Head Unit** (vai trò Mục sư quản nhiệm), **Core Team** (vai trò Core Team Leader và Core Team), **Ban điều hành nhóm** (tự gồm Trưởng và Phó các nhóm). Thay cho Ban lãnh đạo và Ban nhân sự mở rộng của v1.1. Danh sách cấu hình được (tên Anh/Việt) |
 | Vai trò trong ban | Board role | Vị trí của một người trong một ban, ví dụ Mục sư quản nhiệm, Chấp sự. Danh sách cấu hình được cho từng ban |
 | Nhiệm kỳ | Term | Khoảng thời gian một người giữ một vai trò trong một ban: ngày bắt đầu, ngày kết thúc (để trống nếu đang giữ) |
-| Sơ đồ tổ chức | Org chart | Trang hiển thị các ban, vai trò và người đang giữ vai trò đó. **Chỉ để quản lý và hiển thị, không cấp quyền đăng nhập** (quyền vẫn theo chức vụ và nhiệm vụ của `001`) |
+| Sơ đồ tổ chức | Org chart | Trang hiển thị bộ máy: Head Unit, Core Team, Ban điều hành nhóm, các ban ngành và nhóm nhỏ, Hội chúng, cùng các đường báo cáo. (v1.2) Loại quyền vẫn theo chức vụ và nhiệm vụ của `001`; sơ đồ chỉ quyết định **phạm vi**: Core Team sửa được những nhóm báo cáo cho mình |
 | Ghi chú thăm viếng | Pastoral note | Ghi chú riêng tư về việc thăm viếng, chăm sóc một người. Quyền xem hạn chế; nhật ký không lưu nội dung |
 | Đồng ý | Consent | Hội Thánh chỉ ghi thông tin của người **đã đồng ý cung cấp** cho Hội Thánh. Mỗi hồ sơ có ngày đồng ý (hoặc "chưa xác nhận" khi người nhập chưa chắc). Không cần mẫu văn bản riêng: chỉ thu thông tin cơ bản, không có thông tin mật như CCCD |
 
@@ -33,34 +37,40 @@ Dữ liệu này là **dữ liệu cá nhân nhạy cảm** (liên quan tôn gi�
 
 Theo ma trận quyền của [001-foundation/spec.md](../001-foundation/spec.md#mô-hình-phân-quyền), chi tiết hóa:
 
-| Khu vực | Pastoral Team | Deacon | Leader | Treasurer | Secretary | System admin | Media, Counter, Staff |
-|---|---|---|---|---|---|---|---|
-| Danh sách và hồ sơ người, gia đình, cột mốc | Xem | Xem | Xem **người trong nhóm mình phụ trách** | Tra tên (chỉ họ tên và gia đình) | Quản lý | Quản lý | Không |
-| Ghi chú thăm viếng | Xem, thêm | Xem, thêm | Xem, thêm (người trong nhóm mình) | Không | **Không** | **Không** | Không |
-| Ban ngành, nhóm nhỏ và thành viên nhóm | Xem | Xem | Xem nhóm mình phụ trách | Không | Quản lý | Quản lý | Không |
-| Sơ đồ tổ chức (xem) | Xem | Xem | Xem | Xem | Xem | Xem | Xem |
-| Sơ đồ tổ chức (sửa ban, vai trò, nhiệm kỳ) | Không | Không | Không | Không | Quản lý | Quản lý | Không |
-| Danh sách loại cột mốc | Không | Không | Không | Không | Quản lý | Quản lý | Không |
-| Import từ Excel | Không | Không | Không | Không | Có | Có | Không |
-| Xuất, xóa hồ sơ theo yêu cầu của chủ hồ sơ | Không | Không | Không | Không | Không | Có | Không |
+> v1.2 (2026-12-08): bảng theo mô hình vai trò mới của `001` v0.4. Bảng v1.1 thay bằng bảng này.
 
-- "Quản lý" = thêm, sửa, lưu trữ. Hồ sơ tín hữu chỉ System admin và Secretary sửa (đã chốt ở `001`).
+| Khu vực | Head Unit | Core Team Leader | Core Team (gồm Deacon) | Trưởng nhóm | Phó nhóm | Treasurer | Secretary | System admin | Media, Counter, Nhân sự |
+|---|---|---|---|---|---|---|---|---|---|
+| Khu quản trị (Tín hữu, Gia đình, Nhóm, Sơ đồ, Nhật ký) | Có | Có | Có | **Không** | **Không** | Tra tên | Có | Có | Không (trừ Sơ đồ) |
+| Danh sách và hồ sơ người, gia đình, cột mốc | Xem, sửa | Xem, sửa | Xem | Qua "Nhóm của tôi": xem thành viên nhóm mình; sửa = **gửi yêu cầu** | Xem thành viên nhóm mình | Tra tên (họ tên và gia đình) | Quản lý | Quản lý | Không |
+| Duyệt yêu cầu sửa hồ sơ | Duyệt | Duyệt | Không | Gửi | Không | Không | Không | Duyệt | Không |
+| Ban ngành, nhóm nhỏ và thành viên nhóm | Quản lý | Quản lý (mọi nhóm) | Xem mọi nhóm; **quản lý nhóm báo cáo cho mình** (trừ nhóm nhỏ) | Thêm, bớt thành viên nhóm mình | Xem, bình luận nhóm mình | Không | Quản lý | Quản lý | Không |
+| Ghi chú thăm viếng | Xem, thêm | Xem, thêm | Xem, thêm | **Chờ quyết định** (v1.1: người trong nhóm mình) | **Chờ quyết định** | Không | Không | Không | Không |
+| Sơ đồ tổ chức (xem) | Xem | Xem | Xem | Không | Không | Xem | Xem | Xem | Xem |
+| Sơ đồ tổ chức (sửa ban, vai trò, nhiệm kỳ, đường báo cáo) | Quản lý | Quản lý | Không | Không | Không | Không | Quản lý | Quản lý | Không |
+| Danh sách loại cột mốc (cấu hình) | Không | Không | Không | Không | Không | Không | Quản lý | Quản lý | Không |
+| Import từ Excel | Không | Không | Không | Không | Không | Không | Có | Có | Không |
+| Xuất, xóa hồ sơ theo yêu cầu của chủ hồ sơ | Không | Không | Không | Không | Không | Không | Không | Có | Không |
+
+- "Quản lý" = thêm, sửa, lưu trữ. (v1.2) Hồ sơ tín hữu do Secretary, System admin, Head Unit và Core Team Leader sửa; Trưởng nhóm chỉ gửi yêu cầu.
 - Ghi chú thăm viếng: ai viết thì người đó sửa được ghi chú của mình; **không ai xóa** được.
-- Leader: phạm vi là các nhóm mà **hồ sơ người** gắn với tài khoản của họ đang là Trưởng hoặc Phó. Tài khoản chưa gắn hồ sơ thì Leader không thấy ai.
-- Sơ đồ tổ chức chỉ chứa họ tên và vai trò, nên mọi người dùng admin đang hoạt động đều xem được.
-- **Quyền mới** (gán theo bảng trên): xem tín hữu, quản lý tín hữu, tra tên tín hữu, xem và thêm ghi chú thăm viếng, xem nhóm, quản lý nhóm, xem sơ đồ tổ chức, quản lý sơ đồ tổ chức, import tín hữu, xuất và xóa hồ sơ theo yêu cầu.
+- Trưởng/Phó nhóm: phạm vi là các nhóm mà **hồ sơ người** gắn với tài khoản của họ đang là Trưởng hoặc Phó. Tài khoản chưa gắn hồ sơ thì không thấy nhóm nào.
+- (v1.2) Core Team: phạm vi sửa là các nhóm có **đường báo cáo** tới người (hồ sơ gắn với tài khoản của họ) trong sơ đồ. Loại quyền vẫn từ chức vụ: có trong sơ đồ mà tài khoản không có chức vụ Core Team thì không sửa được gì.
+- (v1.2) Core Team phụ trách Ban Thủ Quỹ: nhận báo cáo, bình luận, đối chiếu thu chi; **không sửa** sổ sách (việc của nhiệm vụ Treasurer, `006-finance`).
+- Sơ đồ tổ chức chỉ chứa họ tên, vai trò và đường báo cáo, nên mọi người dùng vào được khu quản trị đều xem được.
+- **Quyền mới** (gán theo bảng trên): xem tín hữu, quản lý tín hữu, tra tên tín hữu, xem và thêm ghi chú thăm viếng, xem nhóm, quản lý nhóm, xem sơ đồ tổ chức, quản lý sơ đồ tổ chức, import tín hữu, xuất và xóa hồ sơ theo yêu cầu; (v1.2) quản lý nhóm theo phạm vi báo cáo, quản lý nhóm mình (Trưởng nhóm), gửi và duyệt yêu cầu sửa hồ sơ, bình luận nhóm.
 - Mọi quyền kiểm tra ở cơ sở dữ liệu và server, không chỉ ẩn trên giao diện (như `001`).
 
 ## User stories & tiêu chí chấp nhận
 
 ### US1: Danh sách và tìm kiếm (P1)
 
-Là Thư ký, lãnh đạo hoặc Leader, tôi muốn xem danh sách người của Hội Thánh và tìm nhanh một người.
+Là Thư ký hoặc người trong Ban quản trị (Head Unit, Core Team), tôi muốn xem danh sách người của Hội Thánh và tìm nhanh một người.
 
 - **Given** tôi có quyền xem tín hữu, **when** tôi mở trang Tín hữu, **then** tôi thấy danh sách: họ tên, đức tin, gia đình, các nhóm, điện thoại; sắp xếp theo tên; phân trang.
 - **Given** tôi gõ một phần họ tên **có hoặc không có dấu** (ví dụ "nguyen van" tìm được "Nguyễn Văn An"), hoặc một phần số điện thoại, hoặc email, **then** danh sách chỉ còn người khớp.
 - Lọc được theo đức tin, sinh hoạt, nhóm (ban ngành hoặc nhóm nhỏ), giới tính, và "chưa xác nhận đồng ý". Mặc định ẩn người **không còn sinh hoạt**; có lựa chọn hiện cả họ.
-- **Given** tôi là Leader, **then** danh sách chỉ có người thuộc nhóm tôi phụ trách, dù tôi gọi thẳng API.
+- (v1.2) **Given** tôi là Trưởng hoặc Phó nhóm, **then** tôi không vào được trang Tín hữu (chỉ có "Nhóm của tôi", US10), dù gọi thẳng API.
 - **Given** tôi là Thủ quỹ, **when** tôi tra tên, **then** tôi chỉ thấy họ tên và gia đình, không thấy liên lạc, ngày sinh hay cột mốc.
 - **Given** tôi không có quyền nào ở trên, **when** tôi vào trang Tín hữu, **then** tôi thấy trang "Không có quyền truy cập".
 
@@ -98,30 +108,32 @@ Là Thư ký, tôi muốn quản lý các ban ngành và nhóm nhỏ, và ai ở
 - **Given** tôi tạo một nhóm với loại (ban ngành hoặc nhóm nhỏ), tên tiếng Anh và tiếng Việt, mô tả, **then** nhóm hiện trong danh sách nhóm. Khởi tạo năm ban ngành: Ban Truyền Thông (Media Team), Ban Thờ Phượng (Worship Team), Ban Chào Mừng (Welcome Team), Ban Thông Dịch (Translation Team), Ban Thủ Quỹ (Treasury Team). Là thành viên Ban Thủ Quỹ **không** cấp quyền tài chính; quyền đó vẫn là nhiệm vụ Treasurer ở trang Người dùng (`001`).
 - **Given** tôi thêm người vào nhóm với vai trò Trưởng, Phó hoặc Thành viên, **then** trang nhóm hiện danh sách thành viên, và hồ sơ người hiện nhóm đó.
 - Một nhóm có thể có nhiều Phó; nên có một Trưởng (cảnh báo nếu nhóm không có Trưởng).
-- **Given** người là Trưởng hoặc Phó của một nhóm và hồ sơ đó gắn với tài khoản có chức vụ Leader, **then** từ lần tải trang tiếp theo họ thấy thành viên của nhóm đó. Khi họ không còn là Trưởng hoặc Phó, họ mất quyền này.
+- **Given** người là Trưởng hoặc Phó của một nhóm và hồ sơ đó gắn với tài khoản có chức vụ Trưởng/Phó nhóm, **then** từ lần tải trang tiếp theo họ thấy thành viên của nhóm đó trong "Nhóm của tôi" (US10). Khi họ không còn là Trưởng hoặc Phó, họ mất quyền này.
+- (v1.2) **Given** tôi là Core Team và một ban ngành báo cáo cho tôi trong sơ đồ, **then** tôi thêm, bớt, đổi vai trò thành viên và sửa thông tin của ban đó được. Với ban không báo cáo cho tôi và mọi nhóm nhỏ, tôi chỉ xem; gọi thẳng API cũng bị từ chối.
+- (v1.2) Head Unit và Core Team Leader quản lý được mọi nhóm, như Thư ký.
 - Nhóm không còn hoạt động thì **lưu trữ**: không nhận thêm thành viên, vẫn xem được lịch sử. Không xóa nhóm còn thành viên.
 - Lọc danh sách nhóm theo loại; xem số thành viên của từng nhóm.
 
-### US6: Sơ đồ tổ chức (P1)
+### US6: Sơ đồ tổ chức (P1, v1.2)
 
-Là Thư ký hoặc Quản trị hệ thống, tôi muốn ghi lại bộ máy điều hành Hội Thánh; là bất kỳ người dùng admin nào, tôi muốn biết ai đang giữ vai trò gì.
+Là Head Unit, Core Team Leader, Thư ký hoặc Quản trị hệ thống, tôi muốn ghi lại bộ máy Hội Thánh và ai báo cáo cho ai; là người dùng khu quản trị, tôi muốn xem bộ máy đó.
 
-- **Given** tôi tạo một ban (tên Anh/Việt, thứ tự hiển thị) và các vai trò trong ban (tên Anh/Việt, thứ tự), **when** tôi gán một người vào một vai trò với ngày bắt đầu, **then** trang Sơ đồ tổ chức hiện ban đó với người đang giữ từng vai trò.
-- **Given** nhiệm kỳ của một người kết thúc, **when** tôi nhập ngày kết thúc, **then** người đó không còn hiện ở sơ đồ hiện tại nhưng vẫn có trong **lịch sử nhiệm kỳ** của ban.
-- Một vai trò có thể có nhiều người cùng lúc (ví dụ nhiều Ủy viên).
-- Sơ đồ hiện họ tên, vai trò, ngày bắt đầu; **không** hiện liên lạc hay thông tin cá nhân khác.
-- **Thành viên tự động theo nhóm**: một ban có thể đặt "gồm Trưởng các nhóm" và/hoặc "gồm Phó các nhóm", và "gồm mọi người của ban khác". Khi đó sơ đồ tự hiện những người này (kèm nhóm của họ, ví dụ "Trưởng Ban Thờ Phượng") theo vai trò hiện tại trong nhóm, không phải nhập lại; đổi Trưởng/Phó ở trang nhóm thì sơ đồ đổi theo. Lịch sử của phần tự động theo lịch sử vai trò trong nhóm.
-- Khởi tạo: Ban lãnh đạo có vai trò Mục sư quản nhiệm và Chấp sự (gán tay) và gồm Trưởng các nhóm; Ban nhân sự mở rộng gồm mọi người của Ban lãnh đạo và Phó các nhóm. Một người xuất hiện nhiều lần (ví dụ vừa Chấp sự vừa Trưởng nhóm) thì hiện một lần với các vai trò.
-- Vị trí trong sơ đồ **không** cấp hay đổi quyền đăng nhập. Ví dụ: thêm một người vào Ban chấp sự không làm tài khoản của họ có chức vụ Deacon; việc đó vẫn làm ở trang Người dùng (`001`).
+- Sơ đồ có các tầng, từ trên xuống: **Head Unit** (Mục sư quản nhiệm) → **Core Team** (Core Team Leader và các Core Team) → **Ban ngành** và **Nhóm nhỏ** (mỗi nhóm hiện Trưởng và Phó, tức Ban điều hành nhóm) → **Hội chúng** (dải dưới cùng, kèm **số người đang sinh hoạt**, chỉ con số).
+- **Given** tôi tạo ban, vai trò, gán người với ngày bắt đầu, **then** sơ đồ hiện người đó ở đúng ban. Kết thúc nhiệm kỳ (ngày kết thúc) → không còn ở sơ đồ hiện tại, vẫn có trong **lịch sử nhiệm kỳ**. Một vai trò có thể có nhiều người cùng lúc.
+- **Given** tôi đặt cho một người trong Ban quản trị "báo cáo cho" một người khác (ví dụ Core Team → Core Team Leader → Head Unit), **then** sơ đồ vẽ đường nối giữa hai người.
+- **Given** tôi đặt cho một ban ngành hoặc nhóm nhỏ "báo cáo cho" một người trong Core Team, **then** sơ đồ vẽ đường từ nhóm tới người đó, và người đó (nếu tài khoản có chức vụ Core Team) **sửa được nhóm đó** từ lần tải trang tiếp theo (US5). Nhóm nhỏ có thể cùng báo cáo cho một người (ví dụ cả khối nhóm nhỏ báo cáo cho Core Team Leader). Đổi đường báo cáo thì phạm vi đổi theo.
+- Trưởng/Phó trong khung nhóm lấy theo trang Nhóm: đổi Trưởng/Phó ở trang nhóm thì sơ đồ đổi theo, không nhập lại.
+- Sơ đồ hiện họ tên, vai trò, nhóm, ngày bắt đầu; **không** hiện liên lạc hay thông tin cá nhân khác.
+- **Trên điện thoại**: hiện **ảnh sơ đồ**, bấm để xem lớn và phóng to. Ảnh được tạo từ dữ liệu hiện tại mỗi lần xem, nên sau khi đổi vai trò, đường báo cáo hay Trưởng/Phó, sơ đồ tự cập nhật, không cần ai "vẽ lại".
 - Sơ đồ hiển thị đúng ngôn ngữ người dùng đã chọn.
 
 ### US7: Ghi chú thăm viếng (P2)
 
-Là Ban lãnh đạo, Chấp sự hoặc Leader, tôi muốn ghi lại các lần thăm viếng, chăm sóc để cùng theo dõi tình trạng của người được chăm sóc.
+Là Head Unit, Core Team (gồm Chấp sự) hoặc Trưởng/Phó nhóm (v1.2: phần Trưởng/Phó chờ quyết định), tôi muốn ghi lại các lần thăm viếng, chăm sóc để cùng theo dõi tình trạng của người được chăm sóc.
 
 - **Given** tôi có quyền với người đó, **when** tôi thêm ghi chú (ngày, nội dung), **then** ghi chú hiện trong hồ sơ, mới nhất ở trên, kèm tên người viết.
 - Tôi sửa được ghi chú do tôi viết; không ai xóa được ghi chú.
-- **Given** tôi là Thư ký, Quản trị hệ thống, Thủ quỹ hoặc Leader của nhóm khác, **then** tôi không thấy ghi chú (kể cả số lượng), dù gọi thẳng API.
+- **Given** tôi là Thư ký, Quản trị hệ thống, Thủ quỹ hoặc Trưởng/Phó của nhóm khác, **then** tôi không thấy ghi chú (kể cả số lượng), dù gọi thẳng API.
 - Nhật ký thao tác ghi: ai, khi nào, thêm hay sửa, ghi chú nào, của người nào; **không lưu nội dung** ghi chú.
 
 ### US8: Đồng ý, xuất và xóa hồ sơ theo yêu cầu (P2)
@@ -141,12 +153,38 @@ Là Thư ký hoặc Quản trị hệ thống, tôi muốn đưa danh sách đan
 - **Given** tôi xác nhận, **then** các dòng đã chọn được thêm cùng lúc (hoặc không dòng nào nếu có lỗi giữa chừng), mỗi hồ sơ có ngày đồng ý là ngày import nếu tôi đã đánh dấu "Những người trong file đã đồng ý cung cấp thông tin cho Hội Thánh" (đánh dấu sẵn), nếu không thì **chưa xác nhận đồng ý**; tôi thấy tổng kết: số đã thêm, đã bỏ qua.
 - File tải lên không được lưu lại sau khi import xong.
 
+### US10: Nhóm của tôi (P1, v1.2)
+
+Là Trưởng hoặc Phó nhóm, tôi muốn quản lý nhóm mình mà không cần vào khu quản trị.
+
+- **Given** tôi là Trưởng hoặc Phó của một hay nhiều nhóm, **when** tôi đăng nhập, **then** tôi chỉ thấy trang **"Nhóm của tôi"**: các nhóm mình, danh sách thành viên (họ tên, vai trò trong nhóm, điện thoại, email). Menu không có Tín hữu, Gia đình, Sơ đồ, Nhật ký; mở thẳng các trang đó → "Không có quyền truy cập".
+- **Given** tôi là **Trưởng**, **then** tôi thêm thành viên (tìm theo tên trong danh sách chung) và bớt thành viên khỏi nhóm mình. Đổi ai làm Trưởng/Phó vẫn do Thư ký, Head Unit, Core Team Leader hoặc Core Team phụ trách nhóm làm.
+- **Given** tôi là **Phó**, **then** tôi xem được nhóm mình và **bình luận** (US12), không thêm, bớt hay sửa.
+
+### US11: Yêu cầu sửa hồ sơ (P1, v1.2)
+
+Là Trưởng nhóm, tôi muốn cập nhật thông tin thành viên nhóm mình; vì hồ sơ là danh sách chung của Hội Thánh, thay đổi cần được duyệt.
+
+- **Given** tôi là Trưởng nhóm, **when** tôi sửa thông tin cơ bản của một thành viên nhóm mình (điện thoại, email, địa chỉ...) và gửi, **then** hồ sơ chung **chưa đổi**; một yêu cầu "chờ duyệt" được tạo, ghi rõ trường nào đổi từ gì sang gì.
+- **Given** tôi là Head Unit, Core Team Leader hoặc Quản trị hệ thống, **then** tôi thấy danh sách yêu cầu chờ duyệt; **một** người duyệt là đủ. Duyệt → hồ sơ đổi theo (có nhật ký, ghi cả người gửi và người duyệt). Từ chối → hồ sơ giữ nguyên, kèm lý do.
+- Trưởng nhóm thấy trạng thái các yêu cầu mình gửi (chờ, đã duyệt, bị từ chối).
+- Hồ sơ đã bị sửa sau khi yêu cầu được gửi: người duyệt được báo và thấy giá trị hiện tại trước khi duyệt.
+
+### US12: Bình luận (P2, v1.2)
+
+Phó nhóm và Core Team (với Ban Thủ Quỹ) "có quyền comment" (ghi chú của chủ dự án).
+
+- Mỗi nhóm có một luồng **bình luận**: Trưởng, Phó nhóm đó, Core Team phụ trách nhóm, Head Unit, Core Team Leader viết và đọc được. Ai viết thì sửa được bình luận của mình; không xóa, có nhật ký.
+- Bình luận trên báo cáo tài chính (Core Team phụ trách Ban Thủ Quỹ) thuộc `006-finance`.
+
 ## Trường hợp biên
 
 - **Danh sách trống** (chưa có ai, chưa có nhóm, chưa có ban): mỗi trang có hướng dẫn và nút thêm đầu tiên.
 - **Trùng người**: cảnh báo khi thêm tay và khi import (họ tên giống nhau không dấu, hoặc trùng điện thoại, email); không tự gộp.
 - **Hai người sửa cùng một hồ sơ cùng lúc**: người lưu sau được báo hồ sơ đã thay đổi và phải tải lại; không âm thầm ghi đè.
-- **Leader vừa bị gỡ khỏi vai trò Trưởng/Phó** đang mở hồ sơ một thành viên: thao tác tiếp theo bị từ chối.
+- **Trưởng/Phó vừa bị gỡ khỏi vai trò** đang mở nhóm: thao tác tiếp theo bị từ chối. (v1.2) Tương tự Core Team khi nhóm không còn báo cáo cho mình.
+- (v1.2) **Yêu cầu sửa hồ sơ của một người đã rời nhóm**: vẫn duyệt được (người duyệt có quyền sửa hồ sơ), nhưng Trưởng nhóm không gửi thêm được.
+- (v1.2) **Nhóm chưa có đường báo cáo**: sơ đồ hiện nhóm ở tầng của nó, không có đường nối; trang quản lý nhắc gán.
 - **Người không còn sinh hoạt** vẫn ở trong nhóm hoặc giữ vai trò trong ban: hệ thống nhắc gỡ khỏi nhóm và kết thúc nhiệm kỳ, không tự làm.
 - **Lưu trữ một loại cột mốc, nhóm hay vai trò đang được dùng**: chỉ ẩn khỏi lựa chọn mới, không xóa; dữ liệu cũ giữ nguyên.
 - **Ngày không đầy đủ** (chỉ biết năm báp-têm): cho phép nhập năm, hoặc tháng và năm.
@@ -166,7 +204,7 @@ Là Thư ký hoặc Quản trị hệ thống, tôi muốn đưa danh sách đan
 - Ảnh đại diện của tín hữu.
 - Gộp hai hồ sơ trùng thành một (chỉ cảnh báo trùng).
 - Sơ đồ tổ chức trên trang công khai.
-- Tự động đổi quyền đăng nhập theo vị trí trong sơ đồ tổ chức hoặc vai trò trong nhóm (ngoài phạm vi xem của Leader ở US5).
+- Tự động đổi **chức vụ** của tài khoản theo vị trí trong sơ đồ (chức vụ vẫn gán ở trang Người dùng). (v1.2) Sơ đồ chỉ quyết định phạm vi: nhóm nào Core Team sửa được, nhóm nào Trưởng/Phó thấy.
 - CCCD, nghề nghiệp, thu nhập, quê quán: không thu.
 
 ## Quyết định đã chốt
@@ -175,13 +213,16 @@ Là Thư ký hoặc Quản trị hệ thống, tôi muốn đưa danh sách đan
 - 2026-12-07: Danh sách gồm cả thân hữu và tín hữu.
 - 2026-12-07 (v1.1): Bỏ danh sách trạng thái cấu hình được. Thay bằng hai mục cố định: **đức tin** (Tín hữu/Believer, Thân hữu/Non-believer) và **sinh hoạt** (Đang sinh hoạt, Đã chuyển đi, Đã qua đời). "Tín hữu chính thức" xem qua cột mốc Báp-têm, Gia nhập.
 - 2026-12-07: Có hai loại nhóm: ban ngành và nhóm nhỏ; danh sách cấu hình được trong admin. Dữ liệu liên kết với nhau: người ↔ gia đình ↔ nhóm ↔ ban điều hành ↔ tài khoản admin.
-- 2026-12-07: Sơ đồ tổ chức (các ban điều hành, vai trò, nhiệm kỳ) cấu hình trong admin; chỉ quản lý và hiển thị, không cấp quyền.
+- 2026-12-07: Sơ đồ tổ chức (các ban điều hành, vai trò, nhiệm kỳ) cấu hình trong admin; ~~chỉ quản lý và hiển thị, không cấp quyền~~ (thay ngày 2026-12-08).
 - 2026-12-07: Spec được duyệt, gồm các diễn giải: Leader thấy thành viên nhóm mà hồ sơ gắn với tài khoản của họ là Trưởng/Phó; mọi người dùng admin xem được sơ đồ tổ chức; Thủ quỹ chỉ tra họ tên và gia đình; chỉ Quản trị hệ thống xuất và xóa hồ sơ theo yêu cầu.
 - 2026-12-07 (v1.1): Không cần mẫu văn bản thu đồng ý. Hội Thánh chỉ ghi thông tin người đã đồng ý cung cấp (thông tin cơ bản, không có CCCD); danh sách hiện có được coi là đã đồng ý khi import.
 - 2026-12-07 (v1.1): Ban điều hành khởi tạo: Ban lãnh đạo (Mục sư quản nhiệm, Chấp sự, Trưởng ban ngành và nhóm nhỏ); Ban nhân sự mở rộng (Ban lãnh đạo và Phó ban ngành, nhóm nhỏ).
 - 2026-12-07 (v1.1): Năm ban ngành: Media Team (Ban Truyền Thông), Worship Team (Ban Thờ Phượng), Welcome Team (Ban Chào Mừng), Translation Team (Ban Thông Dịch), Ban Thủ Quỹ (tên tiếng Anh đề xuất: Treasury Team).
 - 2026-12-07 (roadmap v0.6): Nhật ký: ghi chú thăm viếng không lưu nội dung; hồ sơ tín hữu lưu đủ trước/sau nhưng dòng nhật ký chỉ hiện với người có quyền xem tín hữu.
 
+- 2026-12-08 (v1.2, đã duyệt "theo đề xuất"): quản lý người dùng chỉ ở Quản trị hệ thống; dải Hội chúng kèm số người đang sinh hoạt; chức vụ Staff cũ đổi tên tiếng Anh thành Personnel; bình luận theo US12; mô hình vai trò Head Unit / Core Team Leader / Core Team (Deacon hiện có là Core Team) / Trưởng, Phó nhóm (Ban điều hành nhóm) / Hội chúng; đường báo cáo trong sơ đồ quyết định phạm vi sửa của Core Team (không gồm nhóm nhỏ); Trưởng nhóm chỉ có "Nhóm của tôi", sửa hồ sơ qua yêu cầu một người duyệt; Phó nhóm xem và bình luận; Core Team phụ trách Ban Thủ Quỹ chỉ bình luận và đối chiếu; sơ đồ trên điện thoại là ảnh, tự cập nhật.
+
 ## Câu hỏi mở
 
 1. **Các cột của file Excel hiện có** (chỉ tên cột, không gửi dữ liệu thật), để mẫu import khớp. Bạn gửi sau; cần trước task import.
+2. (v1.2) **Ghi chú thăm viếng** cho Trưởng/Phó nhóm: chủ dự án quyết định sau. Tạm giữ như v1.1 (người trong nhóm mình); quyết trước T014.

@@ -1,6 +1,7 @@
 # 004: Tín hữu và tổ chức: Plan kỹ thuật
 
 > Trạng thái: **Đã duyệt** (2026-12-07)
+> **2026-12-08: spec v1.2 đã duyệt**; plan v1.2 ở mục 11 (cuối file), **đã duyệt 2026-12-08**. (mô hình vai trò mới, đường báo cáo, Nhóm của tôi, duyệt sửa hồ sơ). D9 ("sơ đồ không cấp quyền"), mục quyền và RLS của Leader sẽ được viết lại trong plan v1.2 sau khi spec được duyệt. Phần plan hiện tại vẫn đúng cho T001–T012.
 > Spec: [spec.md](spec.md) (đã duyệt v1.1)
 
 Tài liệu này mô tả **cách làm**. Tên bảng, hàm, file viết bằng tiếng Anh. Dùng lại nền của `001`: `has_permission()`, `audit.log_change()`, `requirePermission()`, i18n admin, dữ liệu giả trong `fake-data/`.
@@ -245,3 +246,69 @@ Mọi server action: `requirePermission()` → parse zod (schema dùng chung v�
 
 - **Tên cột file Excel thật** (chỉ tên cột): trước task import.
 - **Import dữ liệu thật**: sau khi feature lên production; bạn tự chạy import trên production và rà soát. Không cần dịch vụ mới.
+
+## 11. Thay đổi v1.2 (2026-12-08, đã duyệt)
+
+Thực hiện spec v1.2 (mô hình vai trò mới, đường báo cáo, sơ đồ hình, Nhóm của tôi, yêu cầu sửa hồ sơ, bình luận). Mục 1–10 vẫn đúng cho phần đã làm, trừ chỗ mục này thay thế.
+
+### 11.1 Quyết định kỹ thuật
+
+| # | Quyết định | Lý do | Phương án bỏ |
+|---|---|---|---|
+| D15 | **Giữ mã chức vụ, đổi tên hiển thị**: `pastoral_team` = Head Unit, `deacon` = "Deacon / Core Team", `leader` = Trưởng/Phó nhóm, `staff` = Personnel (Nhân sự). Thêm chức vụ mới `core_team_leader` | Chủ dự án muốn Deacon giữ nguyên ("để khỏi thay đổi"). Mã là định danh nội bộ trong hồ sơ, test, dữ liệu giả; đổi mã phải chuyển khóa ngoại khắp nơi mà người dùng không thấy khác gì. Comment trong migration ghi rõ mã nào là gì | Đổi mã (`head_unit`, `core_team`...): nhiều thay đổi, rủi ro, không thêm giá trị |
+| D16 | **Đường báo cáo là cột trỏ tới hồ sơ người**: `groups.reports_to_person_id` (nhóm → người) và `board_terms.reports_to_person_id` (người trong Ban quản trị → người trên) | Phạm vi Core Team so với `my_person_id()` (cơ chế đã có ở D2, D14). Trỏ tới người thay vì nhiệm kỳ nên gia hạn hay đổi vai trò không làm đứt đường | Trỏ tới nhiệm kỳ: kết thúc nhiệm kỳ là mất đường, phải gán lại; bảng cạnh riêng: thêm join mà không cần nhiều-nhiều |
+| D17 | **Phạm vi sửa nhóm** bằng hàm `public.managed_group_ids()` (`security definer`, `stable`): `groups.manage` → mọi nhóm; `groups.manage_reporting` → ban ngành (không nhóm nhỏ) có `reports_to_person_id = my_person_id()`. `change_group_role`, sửa nhóm và RLS của `groups`, `group_members` dùng hàm này | Một chỗ định nghĩa "ai sửa nhóm nào", giống D2 cho "ai thấy ai". Loại quyền vẫn từ chức vụ (spec: có tên trong sơ đồ mà không có chức vụ Core Team thì không sửa được) | Kiểm trong từng server action: database không chặn, gọi thẳng API là qua |
+| D18 | **Trưởng/Phó nhóm không vào khu quản trị**: bỏ `members.view_led` khỏi danh sách quyền mở trang Tín hữu, Gia đình, Nhóm; bỏ `org_chart.view` của chức vụ `leader`. Thêm quyền `my_groups.access` cho trang `/admin/my-groups`. `members.view_led` giữ lại nhưng chỉ còn là phạm vi RLS (đọc thành viên nhóm mình) | Trang mới vẫn nằm trong khung admin (cùng đăng nhập, menu chỉ còn Nhóm của tôi và Tài khoản), không phải dựng khu riêng. RLS phạm vi Leader đã có và đã test (D2) | Khu riêng `/portal`: là việc của `007-member-portal`; bỏ hẳn `members.view_led`: phải viết lại RLS đang chạy đúng |
+| D19 | **Trưởng sửa, Phó xem**: phân biệt theo vai trò trong nhóm, không theo chức vụ. Hàm `public.my_group_role(group_id)` trả `lead`, `deputy` hoặc null. Trưởng thêm và bớt **thành viên** (vai trò `member`) qua `change_group_role`; đổi ai làm Trưởng/Phó vẫn cần `managed_group_ids()` | Spec US10; một tài khoản có thể là Trưởng nhóm này, Phó nhóm khác | Hai chức vụ riêng cho Trưởng và Phó: một người không giữ được cả hai |
+| D20 | **Yêu cầu sửa hồ sơ** là bảng `member_change_requests`: `person_id`, `requested_by`, `changes jsonb` (mỗi trường: giá trị cũ, giá trị mới), `base_version`, `status` (`pending`, `approved`, `rejected`), `reviewed_by`, `reviewed_at`, `reason`. Gửi: Trưởng của một nhóm có người đó. Duyệt hoặc từ chối: hàm `public.review_member_change(id, approve, reason)` (`security definer`, quyền `member_changes.review`) áp dụng thay đổi trong một transaction. Trường cho phép: họ tên, tên gọi khác, giới tính, ngày sinh, điện thoại, email, địa chỉ | Hồ sơ chung không đổi cho tới khi duyệt (spec US11). Nhật ký có cả người gửi (dòng yêu cầu) và người duyệt (dòng `people`). `base_version` khác `version` hiện tại → giao diện báo hồ sơ đã đổi và hiện giá trị hiện tại trước khi duyệt | Cho Trưởng sửa thẳng rồi duyệt sau: hồ sơ chung đã sai trong lúc chờ |
+| D21 | **Bình luận nhóm**: bảng `group_comments` (`group_id`, `author_id`, `body` ≤ 2.000 ký tự). Đọc và viết: Trưởng, Phó của nhóm; người trong `managed_group_ids()` có `groups.manage_reporting`; Head Unit, Core Team Leader (quyền `groups.comment_all`). Tác giả sửa được của mình, không ai xóa. Nhật ký **không lưu nội dung** (như ghi chú thăm viếng) | Spec US12. Bình luận có thể nói về người trong nhóm nên đối xử như ghi chú: ai, khi nào, không nội dung | Lưu cả nội dung vào nhật ký: lộ nội dung cho người xem nhật ký |
+| D22 | **Sơ đồ hình là SVG dựng ở server** từ dữ liệu của hàm mới `public.org_chart_graph()` (`security definer`, `org_chart.view`; trả các tầng, người, nhóm kèm Trưởng/Phó, đường báo cáo, số người đang sinh hoạt; không liên lạc). Bố cục tính bằng TypeScript trong `src/lib/org-chart/layout.ts` (tầng cố định từ trên xuống; trong Ban quản trị xếp theo đường báo cáo; nhóm chia hai khối Ban ngành và Nhóm nhỏ; dải Hội chúng dưới cùng). Máy tính: SVG nhúng trong trang. Điện thoại: `<img>` trỏ tới route `GET /admin/org-chart/chart.svg` (kiểm quyền, `Cache-Control: private, no-store`), bấm để mở lớn và phóng to. Danh sách theo ban (T013) giữ ở dưới làm bản đọc được cho trình đọc màn hình | Không thêm thư viện. Ảnh luôn dựng từ dữ liệu hiện tại nên tự cập nhật sau mỗi thay đổi (spec US6), không có bước "vẽ lại". SVG phóng to không vỡ nét, nhẹ hơn PNG | Thư viện vẽ sơ đồ (mermaid, d3, react-flow): thêm phụ thuộc lớn cho bố cục cố định; PNG dựng ở server: cần thư viện ảnh, chữ tiếng Việt dễ lỗi font |
+| D23 | **Cấu hình chung tách khỏi sửa hồ sơ**: quyền mới `milestone_types.manage` (Thư ký, Quản trị hệ thống) thay `members.manage` cho danh sách loại cột mốc | Spec: Head Unit và Core Team Leader sửa hồ sơ nhưng không sửa cấu hình chung | Giữ chung `members.manage`: Head Unit sửa được cấu hình |
+
+### 11.2 Quyền theo chức vụ (thay bảng mục 3.2 khi xong T019)
+
+| Quyền | Gán cho |
+|---|---|
+| `members.view`, `groups.view`, `org_chart.view`, `pastoral_notes.access`, `audit.view` | `pastoral_team` (Head Unit), `core_team_leader`, `deacon` (Core Team) |
+| `members.manage`, `groups.manage`, `org_chart.manage`, `member_changes.review`, `groups.comment_all` | `pastoral_team`, `core_team_leader` |
+| `groups.manage_reporting` | `deacon` |
+| `users.manage` | **chỉ** nhiệm vụ `system_admin` (bỏ khỏi `pastoral_team`) |
+| `member_changes.review` | thêm nhiệm vụ `system_admin` |
+| `my_groups.access`, `members.view_led` (phạm vi RLS), `pastoral_notes.access` (tạm giữ, quyết trước T014) | `leader` (Trưởng/Phó nhóm); bỏ `org_chart.view` |
+| `milestone_types.manage` | nhiệm vụ `secretary`, `system_admin` |
+
+Nhiệm vụ Thư ký, Thủ quỹ, Media, Người kiểm đếm giữ như cũ.
+
+### 11.3 Database (migration mới, không sửa migration cũ)
+
+- `positions`: đổi `name_en`, `name_vi` (D15); thêm `core_team_leader`. Quyền mới và gán quyền theo 11.2.
+- `groups.reports_to_person_id`, `board_terms.reports_to_person_id` (null được, `on delete set null`); trigger chặn một người báo cáo cho chính mình.
+- Ban khởi tạo: đổi "Leadership Board" thành **Head Unit** (vai trò Mục sư quản nhiệm; bỏ "gồm Trưởng các nhóm"); vai trò Chấp sự chuyển sang ban mới **Core Team** (vai trò Core Team Leader, Core Team; giữ các nhiệm kỳ đã có); "Extended Staff Board" thành **Staff Team** (gồm Trưởng và Phó các nhóm, không gồm ban khác). Làm bằng `update` theo tên khởi tạo, an toàn khi chạy trên production đã có dữ liệu.
+- Hàm: `managed_group_ids()`, `my_group_role(group_id)`, `org_chart_graph()`, `review_member_change(...)`; sửa `change_group_role` (D17, D19) và RLS của `groups`, `group_members`.
+- Bảng mới `member_change_requests`, `group_comments`: RLS, nhật ký (`group_comments` không nội dung), pgTAP trong cùng migration.
+
+### 11.4 Màn hình
+
+| Đường dẫn | Ai | Nội dung |
+|---|---|---|
+| `/admin/org-chart` | `org_chart.view` | Sơ đồ hình (máy tính: SVG trong trang; điện thoại: ảnh bấm để mở lớn), rồi danh sách theo ban và lịch sử nhiệm kỳ (T013) |
+| `/admin/org-chart/chart.svg` | `org_chart.view` | Ảnh sơ đồ, luôn dựng mới |
+| `/admin/org-chart/manage` | `org_chart.manage` | Như T013, thêm "báo cáo cho" ở mỗi nhiệm kỳ; mục **Đường báo cáo của các nhóm** (mỗi nhóm một ô chọn người trong Ban quản trị), nhắc nhóm chưa có đường báo cáo |
+| `/admin/groups`, `/admin/groups/[id]` | như cũ, bỏ Leader | Nút sửa theo `managed_group_ids()`; ô bình luận (D21) |
+| `/admin/my-groups`, `/admin/my-groups/[id]` | `my_groups.access` | Nhóm mình; thành viên (họ tên, vai trò, điện thoại, email); Trưởng: thêm, bớt thành viên, gửi yêu cầu sửa; Phó: xem; cả hai: bình luận |
+| `/admin/member-changes` | `member_changes.review` | Yêu cầu chờ duyệt: trường nào đổi từ gì sang gì, cảnh báo khi hồ sơ đã đổi; Duyệt, Từ chối (kèm lý do) |
+
+Menu: thêm Nhóm của tôi, Yêu cầu sửa hồ sơ (kèm số chờ duyệt). Trưởng/Phó nhóm chỉ còn Tổng quan, Nhóm của tôi, Tài khoản.
+
+### 11.5 Dữ liệu giả và kiểm thử
+
+- `fake-data`: thêm tài khoản giả **Core Team Leader**; Fake Deacon là Core Team; gán đường báo cáo (ví dụ Media, Translation → Fake Deacon; nhóm nhỏ → Core Team Leader giả); một yêu cầu sửa hồ sơ chờ duyệt; vài bình luận. Không dùng tên thật trong sơ đồ của chủ dự án.
+- pgTAP: ma trận quyền mới theo từng tài khoản giả; Core Team sửa được ban ngành báo cáo cho mình, không sửa được ban khác và nhóm nhỏ; Trưởng thêm/bớt thành viên, không đổi Trưởng/Phó; Phó không sửa; Head Unit không còn `users.manage`; duyệt yêu cầu áp dụng đúng và một lần; bình luận đúng người đọc, nhật ký không có nội dung.
+- Unit: bố cục sơ đồ (`layout.ts`): tầng, thứ tự, đường nối, không chồng khung; dữ liệu trống.
+- E2e: theo tiêu chí từng task ở `tasks.md` phần D; `check:ui` cả hai ngôn ngữ, có trang điện thoại cho sơ đồ.
+
+### 11.6 Rủi ro
+
+- **Bố cục SVG tự viết**: tên dài, nhiều nhóm. Giới hạn: khung rộng cố định, tên xuống dòng tối đa hai dòng, khối nhóm chia cột theo số nhóm. Có unit test cho bố cục; nếu sau này bộ máy phức tạp hơn nhiều, xem lại D22.
+- **Thu hẹp quyền Leader** đụng các test đã có của T008–T012 (menu, trang Tín hữu, Nhóm): cập nhật test cùng task T021, không xóa test không liên quan.
+- **Bỏ `users.manage` của Head Unit** đụng test `001` (Pastoral Team mời người dùng): cập nhật trong T019.

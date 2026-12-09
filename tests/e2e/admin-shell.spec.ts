@@ -22,25 +22,46 @@ const TITLES = "/admin/titles";
 const MILESTONE_TYPES = "/admin/settings/milestone-types";
 const HOUSEHOLDS = "/admin/households";
 const GROUPS = "/admin/groups";
+const ORG_CHART = "/admin/org-chart";
 const AUDIT = "/admin/audit-log";
 const ACCOUNT = "/admin/account";
 
 const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
     [
         "pastoral",
-        [DASHBOARD, PEOPLE, HOUSEHOLDS, GROUPS, USERS, AUDIT, ACCOUNT],
+        [
+            DASHBOARD,
+            PEOPLE,
+            HOUSEHOLDS,
+            GROUPS,
+            ORG_CHART,
+            USERS,
+            AUDIT,
+            ACCOUNT,
+        ],
     ],
-    ["deacon", [DASHBOARD, PEOPLE, HOUSEHOLDS, GROUPS, AUDIT, ACCOUNT]],
-    ["leader", [DASHBOARD, PEOPLE, HOUSEHOLDS, GROUPS, ACCOUNT]],
+    [
+        "deacon",
+        [DASHBOARD, PEOPLE, HOUSEHOLDS, GROUPS, ORG_CHART, AUDIT, ACCOUNT],
+    ],
+    ["leader", [DASHBOARD, PEOPLE, HOUSEHOLDS, GROUPS, ORG_CHART, ACCOUNT]],
     ["staffNoResponsibility", [DASHBOARD, ACCOUNT]],
     // The fake Treasurer is also a Leader: households of their group's people.
-    ["treasurer", [DASHBOARD, PEOPLE, HOUSEHOLDS, GROUPS, ACCOUNT]],
+    ["treasurer", [DASHBOARD, PEOPLE, HOUSEHOLDS, GROUPS, ORG_CHART, ACCOUNT]],
     [
         "secretary",
-        [DASHBOARD, PEOPLE, HOUSEHOLDS, GROUPS, MILESTONE_TYPES, ACCOUNT],
+        [
+            DASHBOARD,
+            PEOPLE,
+            HOUSEHOLDS,
+            GROUPS,
+            ORG_CHART,
+            MILESTONE_TYPES,
+            ACCOUNT,
+        ],
     ],
-    ["media", [DASHBOARD, ACCOUNT]],
-    ["counter", [DASHBOARD, ACCOUNT]],
+    ["media", [DASHBOARD, ORG_CHART, ACCOUNT]],
+    ["counter", [DASHBOARD, ORG_CHART, ACCOUNT]],
     [
         "sysadmin",
         [
@@ -48,6 +69,7 @@ const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
             PEOPLE,
             HOUSEHOLDS,
             GROUPS,
+            ORG_CHART,
             USERS,
             TITLES,
             MILESTONE_TYPES,
@@ -55,7 +77,7 @@ const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
             ACCOUNT,
         ],
     ],
-    ["multi", [DASHBOARD, ACCOUNT]],
+    ["multi", [DASHBOARD, ORG_CHART, ACCOUNT]],
 ];
 
 test("each fake account sees exactly its menu", async ({
@@ -152,7 +174,7 @@ test("the menu is a sidebar on desktop and a drawer on mobile", async ({
     await expect(page.locator("aside")).toBeHidden();
     await openMenu.click();
     const drawer = page.getByRole("dialog");
-    await expect(drawer.getByRole("link")).toHaveCount(9);
+    await expect(drawer.getByRole("link")).toHaveCount(10);
     await drawer.getByRole("link", { name: "My account" }).click();
     await expect(page).toHaveURL(/\/admin\/account$/);
     await expect(drawer).toBeHidden();
