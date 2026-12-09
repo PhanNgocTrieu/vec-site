@@ -20,13 +20,18 @@ import { createGroup, updateGroup, type GroupActionResult } from "./actions";
 const FIELD =
     "border-input focus-visible:ring-ring/50 w-full rounded-lg border bg-transparent px-2.5 text-sm outline-none focus-visible:ring-3";
 
-/** Add a group (no groupId: then opens it to add people) or change its details. */
+/**
+ * Add a group (no groupId: then opens it to add people) or change its details. Without
+ * canChangeKind (Core Team, plan D17) the kind is not offered and stays as it is.
+ */
 export function GroupForm({
     groupId,
     defaults = { kind: "small_group", nameEn: "", nameVi: "", description: "" },
+    canChangeKind = true,
 }: {
     groupId?: string;
     defaults?: GroupInput;
+    canChangeKind?: boolean;
 }) {
     const t = useTranslations("Groups");
     const router = useRouter();
@@ -96,20 +101,22 @@ export function GroupForm({
                     {t("saved")}
                 </p>
             )}
-            <div className="flex flex-col gap-2">
-                <Label htmlFor="kind">{t("fields.kind")}</Label>
-                <select
-                    id="kind"
-                    className={`${FIELD} h-10`}
-                    {...register("kind")}
-                >
-                    {GROUP_KINDS.map((k) => (
-                        <option key={k} value={k}>
-                            {t(`kind.${k}`)}
-                        </option>
-                    ))}
-                </select>
-            </div>
+            {canChangeKind && (
+                <div className="flex flex-col gap-2">
+                    <Label htmlFor="kind">{t("fields.kind")}</Label>
+                    <select
+                        id="kind"
+                        className={`${FIELD} h-10`}
+                        {...register("kind")}
+                    >
+                        {GROUP_KINDS.map((k) => (
+                            <option key={k} value={k}>
+                                {t(`kind.${k}`)}
+                            </option>
+                        ))}
+                    </select>
+                </div>
+            )}
             {(["nameVi", "nameEn"] as const).map((name) => (
                 <div key={name} className="flex flex-col gap-2">
                     <Label htmlFor={name}>{t(`fields.${name}`)}</Label>

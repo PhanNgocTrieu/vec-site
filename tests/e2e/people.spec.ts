@@ -60,21 +60,14 @@ test("the Secretary searches without accents and filters", async ({
     await expect(page).toHaveURL(/\/admin\/people$/);
 });
 
-test("a Leader sees only the people of their group", async ({
+test("a group lead does not open the people list (004 T021: My groups instead)", async ({
     page,
     context,
     baseURL,
 }) => {
     await signInAs(context, fakeUsers.leader, baseURL!);
     await page.goto("/admin/people");
-    await expect(names(page)).toHaveText([
-        "Hoàng Gia Huy",
-        "John Smith",
-        "Lê Hoàng Long",
-        "Phạm Thị Hoa",
-    ]);
-    await page.goto("/admin/people?q=nguyen");
-    await expect(page.getByText("No one matches these filters.")).toBeVisible();
+    await expect(page).toHaveURL(/\/admin\/forbidden$/);
 });
 
 test("the Treasurer looks up names without contact details", async ({

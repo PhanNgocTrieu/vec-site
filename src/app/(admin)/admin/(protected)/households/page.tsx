@@ -16,8 +16,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * Households (004 US3): those with at least one person (archived ones are hidden). RLS:
- * everyone with members.view, or a Leader's people's households.
+ * Households (004 US3): those with at least one person (archived ones are hidden), for
+ * everyone with members.view. Group leads use "My groups" instead (plan D18).
  */
 export default async function HouseholdsPage() {
     const user = await requireAnyPermission(HOUSEHOLD_PAGE_PERMISSIONS);

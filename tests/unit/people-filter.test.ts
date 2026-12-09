@@ -125,9 +125,10 @@ describe("people list filters", () => {
 
 describe("people page mode", () => {
     const only = (permission: string) => (p: string) => p === permission;
-    it("shows the list to readers and Leaders, the lookup to the Treasurer", () => {
+    it("shows the list to readers, the lookup to the Treasurer, nothing to group leads", () => {
         expect(peoplePageMode(only("members.view"))).toBe("list");
-        expect(peoplePageMode(only("members.view_led"))).toBe("list");
+        // Group leads and deputies use "My groups" (004 T021, plan D18).
+        expect(peoplePageMode(only("members.view_led"))).toBeNull();
         expect(peoplePageMode(only("members.lookup"))).toBe("lookup");
         expect(peoplePageMode(() => false)).toBeNull();
     });

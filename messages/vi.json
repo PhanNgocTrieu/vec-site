@@ -806,6 +806,7 @@
             "tooLong": "Nội dung quá dài.",
             "invalid": "Có thông tin chưa hợp lệ. Kiểm tra rồi thử lại.",
             "notFound": "Nhóm hoặc người này không còn.",
+            "forbidden": "Bạn không còn sửa được nhóm này. Có thể nhóm không còn báo cáo cho bạn.",
             "archived": "Nhóm này đã lưu trữ, không nhận thêm thành viên.",
             "hasMembers": "Gỡ hết thành viên trước khi lưu trữ nhóm.",
             "failed": "Có lỗi xảy ra. Vui lòng thử lại."

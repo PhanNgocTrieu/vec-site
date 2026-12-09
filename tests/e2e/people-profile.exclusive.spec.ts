@@ -142,7 +142,7 @@ test("milestones with partial dates, in order, filterable, with archived types k
     }
 });
 
-test("a Deacon sees the profile without edit buttons; a Leader only their groups", async ({
+test("a Deacon sees the profile without edit buttons; a group lead does not open it", async ({
     page,
     context,
     baseURL,
@@ -164,9 +164,8 @@ test("a Deacon sees the profile without edit buttons; a Leader only their groups
     await expect(page).toHaveURL(/\/admin\/forbidden$/);
 
     await context.clearCookies();
+    // Group leads do not open profiles at all (004 T021, plan D18).
     await signInAs(context, fakeUsers.leader, baseURL!);
     await page.goto(`/admin/people/${AN}`);
-    await expect(
-        page.getByRole("heading", { name: "This page could not be found." }),
-    ).toBeVisible();
+    await expect(page).toHaveURL(/\/admin\/forbidden$/);
 });

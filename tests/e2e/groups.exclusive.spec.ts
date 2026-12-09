@@ -3,14 +3,14 @@ import { fakeUsers } from "@fake-data/fixtures/users";
 import { queryLocal } from "./helpers/db";
 import { signInAs } from "./helpers/supabase-session";
 
-// 004 T012: ministries and small groups (spec US5). Exclusive: it adds a group and
-// changes the fake Leader's role, which parallel tests rely on. Everything is put back.
+// 004 T012: ministries and small groups (spec US5); T021: Core Team's edit scope.
+// Exclusive: it adds a group and changes seeded groups, which parallel tests rely on.
+// Everything is put back.
 test.skip(!process.env.SUPABASE_SECRET_KEY, "needs Supabase local");
 
 const tag = Math.random().toString(36).slice(2, 8);
-// Seed: the fake Leader's profile is linked to Lê Hoàng Long, Lead of the Hai Chau group.
+// Seed: a small group (reports to the Core Team Leader).
 const HAI_CHAU = "dddddddd-0000-4000-8000-000000000001";
-const LONG = "bbbbbbbb-0000-4000-8000-000000000003";
 
 function addPerson(name: string): string {
     return queryLocal<{ id: string }>(
@@ -115,67 +115,71 @@ test("the Secretary creates a small group, adds a lead and a member, and archive
     }
 });
 
-test("a Leader sees their group's members, and loses them when no longer Lead", async ({
-    browser,
+test("Core Team edits the ministries reporting to them and only views other groups (T021)", async ({
+    page,
+    context,
     baseURL,
 }) => {
-    const [{ now }] = queryLocal<{ now: string }>("select now()::text as now");
-    const leaderContext = await browser.newContext();
-    const secretaryContext = await browser.newContext();
+    // Seed: Media Team reports to Nguyễn Văn An (the deacon@ account, Vietnamese),
+    // Worship Team to another Core Team member, small groups to the Core Team Leader.
+    const id = (nameEn: string) =>
+        queryLocal<{ id: string }>(
+            `select id from public.groups where name_en = '${nameEn}'`,
+        )[0].id;
+    const media = id("Media Team");
+    const worship = id("Worship Team");
+    const [{ description }] = queryLocal<{ description: string | null }>(
+        `select description from public.groups where id = '${media}'`,
+    );
+    const text = `Fake T021 description ${tag}`;
     try {
-        const leader = await leaderContext.newPage();
-        await signInAs(leaderContext, fakeUsers.leader, baseURL!);
-        await leader.goto("/admin/groups");
-        await leader
-            .getByRole("link", { name: "Hai Chau group (fake)" })
-            .click();
-        await expect(
-            leader
-                .getByRole("region", { name: "Members" })
-                .locator("[data-member]"),
-        ).toHaveCount(4);
-        // Viewing only: no role controls.
-        await expect(leader.getByRole("combobox")).toHaveCount(0);
-        await leader.goto("/admin/groups/new");
-        await expect(leader).toHaveURL(/\/admin\/forbidden$/);
-
-        // The Secretary makes Long a plain member.
-        const secretary = await secretaryContext.newPage();
-        await signInAs(secretaryContext, fakeUsers.secretary, baseURL!);
-        await secretary.goto(`/admin/groups/${HAI_CHAU}`);
-        // A choice made before the page has loaded its JavaScript is not saved: try
-        // again until the warning shows that it was.
-        await expect(async () => {
-            await secretary
-                .getByLabel("Role of Lê Hoàng Long")
-                .selectOption("member");
-            await expect(secretary.getByRole("note")).toHaveText(
-                "This group has no lead. Choose someone as Lead below.",
-                { timeout: 2_000 },
-            );
-        }).toPass();
-        await expect(secretary.getByLabel("Role of Lê Hoàng Long")).toHaveValue(
-            "member",
+        await signInAs(context, fakeUsers.deacon, baseURL!);
+        await page.goto("/admin/groups");
+        // Adding groups stays with groups.manage.
+        await expect(page.getByRole("link", { name: "Thêm nhóm" })).toHaveCount(
+            0,
         );
 
-        // The Leader's next page load: the group is gone.
-        await leader.goto("/admin/groups");
-        await expect(leader.getByRole("status")).toHaveText("No groups");
-        await leader.goto(`/admin/groups/${HAI_CHAU}`);
+        // Their own ministry: details (without the kind) and members.
+        await page.goto(`/admin/groups/${media}`);
+        const form = page.getByRole("form", { name: "Thông tin nhóm" });
+        await expect(form).toBeVisible();
+        await expect(form.getByLabel("Loại")).toHaveCount(0);
         await expect(
-            leader.getByRole("heading", {
-                name: "This page could not be found.",
-            }),
+            page.getByRole("region", { name: "Thêm người", exact: true }),
         ).toBeVisible();
+        await expect(async () => {
+            await form.getByLabel("Mô tả").fill(text);
+            await form.getByRole("button", { name: "Lưu" }).click();
+            await expect(form.getByText("Đã lưu.")).toBeVisible({
+                timeout: 2_000,
+            });
+        }).toPass();
+        expect(
+            queryLocal<{ description: string }>(
+                `select description from public.groups where id = '${media}'`,
+            )[0].description,
+        ).toBe(text);
+
+        // Another Core Team member's ministry and a small group: viewing only.
+        for (const group of [worship, HAI_CHAU]) {
+            await page.goto(`/admin/groups/${group}`);
+            await expect(
+                page.getByRole("region", { name: "Thành viên", exact: true }),
+            ).toBeVisible();
+            await expect(
+                page.getByRole("form", { name: "Thông tin nhóm" }),
+            ).toHaveCount(0);
+            await expect(
+                page.getByRole("region", { name: "Thêm người", exact: true }),
+            ).toHaveCount(0);
+            await expect(page.getByRole("combobox")).toHaveCount(0);
+        }
+        await page.goto("/admin/groups/new");
+        await expect(page).toHaveURL(/\/admin\/forbidden$/);
     } finally {
-        // Back to the seed: drop the rows made here, Long is Lead again.
         queryLocal(
-            `delete from public.group_members where group_id = '${HAI_CHAU}' and person_id = '${LONG}' and created_at >= '${now}' returning id`,
+            `update public.groups set description = ${description === null ? "null" : `'${description}'`} where id = '${media}' returning id`,
         );
-        queryLocal(
-            `update public.group_members set ended_on = null where group_id = '${HAI_CHAU}' and person_id = '${LONG}' and role = 'lead' returning id`,
-        );
-        await leaderContext.close();
-        await secretaryContext.close();
     }
 });

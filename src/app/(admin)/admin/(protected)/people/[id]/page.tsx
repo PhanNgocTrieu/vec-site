@@ -43,7 +43,7 @@ export default async function PersonPage({
 
     const supabase = await createClient();
     const [person, groups, milestones, types] = await Promise.all([
-        // RLS: someone outside a Leader's groups is simply not found.
+        // RLS: someone this user cannot read is simply not found.
         supabase
             .from("people")
             .select(
@@ -78,7 +78,7 @@ export default async function PersonPage({
     if (types.error) throw types.error;
     const p = person.data;
     const household = p.households;
-    // The other people of the household (RLS: a Leader sees only those in scope).
+    // The other people of the household (RLS: only those this user may read).
     const rank = (r: string | null) => RELATIONS.indexOf(r as Relation);
     const others = (household?.people ?? [])
         .filter((o) => o.id !== p.id)

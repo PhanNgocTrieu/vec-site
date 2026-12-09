@@ -34,8 +34,8 @@ const FIELD =
     "border-input focus-visible:ring-ring/50 h-10 w-full rounded-lg border bg-transparent px-2.5 text-sm outline-none focus-visible:ring-3";
 
 /**
- * People (004 US1). The list for members.view (everyone) and members.view_led (a Leader's
- * groups; RLS decides); the name lookup only for members.lookup (Treasurer).
+ * People (004 US1). The list for members.view; the name lookup only for members.lookup
+ * (Treasurer). Group leads use "My groups" instead (plan D18).
  */
 export default async function PeoplePage({
     searchParams,
@@ -68,7 +68,7 @@ async function PeopleList({
             : (row.name_en ?? row.name_vi)) ?? "";
 
     const supabase = await createClient();
-    // RLS: everyone sees all groups with groups.view; a Leader only theirs.
+    // RLS: everyone with groups.view sees all groups.
     const groups = await supabase
         .from("groups")
         .select("id, kind, name_en, name_vi")

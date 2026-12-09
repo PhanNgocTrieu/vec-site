@@ -1,7 +1,13 @@
 "use server";
 
 import { z } from "zod";
-import { requirePermission } from "@/lib/auth/permissions";
+import {
+    can,
+    requireAnyPermission,
+    requirePermission,
+} from "@/lib/auth/permissions";
+import { GROUP_EDIT_PERMISSIONS } from "@/lib/members/access";
+import { canEditGroup } from "@/lib/members/group-scope";
 import { lookupPeople, type PersonChoice } from "@/lib/members/lookup";
 import { createClient } from "@/lib/supabase/server";
 import {
@@ -13,7 +19,7 @@ import {
 import { todayIso } from "@/lib/validation/person";
 
 export type GroupActionError =
-    "invalid" | "notFound" | "archived" | "hasMembers" | "failed";
+    "invalid" | "notFound" | "forbidden" | "archived" | "hasMembers" | "failed";
 export type GroupActionResult =
     { ok: true; id: string } | { ok: false; error: GroupActionError };
 
@@ -22,6 +28,8 @@ const isUuid = (id: string) => z.uuid().safeParse(id).success;
 function failure(code: string | undefined, context: string): GroupActionResult {
     if (code === "23514" || code === "22023" || code === "22007")
         return { ok: false, error: "invalid" };
+    // The database's own scope check (managed_group_ids, guard_group_scope).
+    if (code === "42501") return { ok: false, error: "forbidden" };
     console.error(`${context} failed:`, code ?? "unknown");
     return { ok: false, error: "failed" };
 }
@@ -50,20 +58,44 @@ export async function createGroup(
     return error ? failure(error.code, "Add group") : { ok: true, id: data.id };
 }
 
-/** Changes a group's kind, names or description (groups.manage). */
+/**
+ * Checks that the user may edit this group (plan D17): every group with groups.manage,
+ * the ministries reporting to them with groups.manage_reporting. RLS checks it again.
+ */
+async function editScope(groupId: string): Promise<
+    | {
+          ok: true;
+          supabase: Awaited<ReturnType<typeof createClient>>;
+          all: boolean;
+      }
+    | { ok: false; result: GroupActionResult }
+> {
+    const user = await requireAnyPermission(GROUP_EDIT_PERMISSIONS);
+    if (!isUuid(groupId))
+        return { ok: false, result: { ok: false, error: "notFound" } };
+    const supabase = await createClient();
+    if (!(await canEditGroup(supabase, groupId)))
+        return { ok: false, result: { ok: false, error: "forbidden" } };
+    return { ok: true, supabase, all: can(user, "groups.manage") };
+}
+
+/**
+ * Changes a group's names or description, and its kind with groups.manage (Core Team
+ * cannot move a group between kinds: guard_group_scope).
+ */
 export async function updateGroup(
     id: string,
     input: GroupInput,
 ): Promise<GroupActionResult> {
-    await requirePermission("groups.manage");
-    if (!isUuid(id)) return { ok: false, error: "notFound" };
+    const scope = await editScope(id);
+    if (!scope.ok) return scope.result;
     const parsed = groupSchema.safeParse(input);
     if (!parsed.success) return { ok: false, error: "invalid" };
 
-    const supabase = await createClient();
-    const { data, error } = await supabase
+    const { kind, ...rest } = columns(parsed.data);
+    const { data, error } = await scope.supabase
         .from("groups")
-        .update(columns(parsed.data))
+        .update(scope.all ? { kind, ...rest } : rest)
         .eq("id", id)
         .select("id");
     if (error) return failure(error.code, "Update group");
@@ -78,11 +110,10 @@ export async function setGroupArchived(
     id: string,
     archived: boolean,
 ): Promise<GroupActionResult> {
-    await requirePermission("groups.manage");
-    if (!isUuid(id)) return { ok: false, error: "notFound" };
+    const scope = await editScope(id);
+    if (!scope.ok) return scope.result;
 
-    const supabase = await createClient();
-    const { data, error } = await supabase
+    const { data, error } = await scope.supabase
         .from("groups")
         .update({ archived_at: archived ? new Date().toISOString() : null })
         .eq("id", id)
@@ -92,9 +123,9 @@ export async function setGroupArchived(
     return data.length ? { ok: true, id } : { ok: false, error: "notFound" };
 }
 
-/** People matching a name, to add to a group. */
+/** People matching a name, to add to a group (anyone who edits some group). */
 export async function findPeople(query: string): Promise<PersonChoice[]> {
-    await requirePermission("groups.manage");
+    await requireAnyPermission(GROUP_EDIT_PERMISSIONS);
     return lookupPeople(await createClient(), query);
 }
 
@@ -108,13 +139,13 @@ export async function setGroupRole(
     personId: string,
     role: GroupRole | null,
 ): Promise<GroupActionResult> {
-    await requirePermission("groups.manage");
-    if (!isUuid(groupId) || !isUuid(personId))
-        return { ok: false, error: "notFound" };
+    const scope = await editScope(groupId);
+    if (!scope.ok) return scope.result;
+    if (!isUuid(personId)) return { ok: false, error: "notFound" };
     if (role !== null && !groupRoleSchema.safeParse(role).success)
         return { ok: false, error: "invalid" };
 
-    const supabase = await createClient();
+    const { supabase } = scope;
     const { data: group } = await supabase
         .from("groups")
         .select("archived_at")
