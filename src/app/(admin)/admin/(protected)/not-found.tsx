@@ -1,5 +1,8 @@
 import { getTranslations } from "next-intl/server";
 import Link from "next/link";
+import { SearchX } from "lucide-react";
+import { EmptyState } from "@/components/admin/EmptyState";
+import { Button } from "@/components/ui/button";
 
 /**
  * 404 inside the admin shell (menu, `html lang` from the admin layout), in the user's
@@ -9,18 +12,19 @@ import Link from "next/link";
 export default async function AdminNotFound() {
     const t = await getTranslations("Admin");
     return (
-        <section className="mx-auto max-w-lg py-10 text-center">
+        <section className="border-line bg-surface shadow-card rounded-card mx-auto max-w-lg border">
             <title>{t("notFoundTitle")}</title>
-            <h1 className="font-heading text-heading text-xl font-semibold">
-                {t("notFoundTitle")}
-            </h1>
-            <p className="text-muted-foreground mt-2">{t("notFoundBody")}</p>
-            <Link
-                href="/admin"
-                className="text-gold-text mt-4 inline-block font-medium underline underline-offset-4"
-            >
-                {t("backToDashboard")}
-            </Link>
+            <EmptyState
+                icon={SearchX}
+                headingLevel="h1"
+                title={t("notFoundTitle")}
+                body={t("notFoundBody")}
+                action={
+                    <Button asChild variant="outline">
+                        <Link href="/admin">{t("backToDashboard")}</Link>
+                    </Button>
+                }
+            />
         </section>
     );
 }

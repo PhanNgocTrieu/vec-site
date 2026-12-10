@@ -168,7 +168,7 @@ function DeleteMilestone({ item }: { item: MilestoneItem }) {
                     type="button"
                     variant="outline"
                     size="sm"
-                    disabled={pending}
+                    pending={pending}
                     aria-label={t("deleteLabel", { name: item.typeName })}
                 >
                     {t("delete")}
@@ -284,12 +284,12 @@ function MilestoneForm({
             onSubmit={onSubmit}
             noValidate
             aria-label={current ? t("editForm") : t("addForm")}
-            className="flex flex-col gap-3 rounded-lg border p-3"
+            className="border-line bg-surface-muted flex flex-col gap-3 rounded-md border p-3"
         >
             {result && !result.ok && (
                 <p
                     role="alert"
-                    className="text-destructive bg-destructive/10 rounded-lg p-2 text-sm"
+                    className="bg-danger-bg text-danger-fg rounded-md p-2 text-sm"
                 >
                     {t(`errors.${result.error}`)}
                 </p>
@@ -379,7 +379,7 @@ function MilestoneForm({
                 {error("note")}
             </div>
             <div className="flex gap-2">
-                <Button type="submit" className="h-10 px-4" disabled={pending}>
+                <Button type="submit" className="h-10 px-4" pending={pending}>
                     {pending ? t("saving") : t("save")}
                 </Button>
                 <Button

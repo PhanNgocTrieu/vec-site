@@ -1,5 +1,5 @@
+import { PageHeader } from "@/components/admin/PageHeader";
 import { getLocale, getTranslations } from "next-intl/server";
-import Link from "next/link";
 import { requirePermission } from "@/lib/auth/permissions";
 import { createClient } from "@/lib/supabase/server";
 import { InviteForm } from "./InviteForm";
@@ -12,6 +12,7 @@ type Named = { name_en: string; name_vi: string; sort_order: number };
 export default async function InvitePage() {
     await requirePermission("users.manage");
     const t = await getTranslations("Invite");
+    const tUsers = await getTranslations("Users");
     const locale = await getLocale();
     const name = (row: Named) => (locale === "vi" ? row.name_vi : row.name_en);
     const bySortOrder = (a: Named, b: Named) => a.sort_order - b.sort_order;
@@ -34,18 +35,11 @@ export default async function InvitePage() {
 
     return (
         <section className="flex flex-col gap-6">
-            <div className="flex flex-col gap-1">
-                <Link
-                    href="/admin/users"
-                    className="text-gold-text text-sm font-medium underline underline-offset-4"
-                >
-                    {t("backToUsers")}
-                </Link>
-                <h1 className="font-heading text-heading text-2xl font-semibold">
-                    {t("title")}
-                </h1>
-                <p className="text-muted-foreground text-sm">{t("intro")}</p>
-            </div>
+            <PageHeader
+                title={t("title")}
+                crumbs={[{ label: tUsers("title"), href: "/admin/users" }]}
+                description={t("intro")}
+            />
             <InviteForm
                 positions={positions.data!.sort(bySortOrder).map((p) => ({
                     value: p.code,

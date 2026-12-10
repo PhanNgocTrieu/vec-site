@@ -1,3 +1,14 @@
+import { Suspense } from "react";
+import { House, Plus } from "lucide-react";
+import {
+    DataTableCard,
+    RowCard,
+    RowCards,
+} from "@/components/admin/DataTableCard";
+import { DoneToast } from "@/components/admin/DoneToast";
+import { EmptyState } from "@/components/admin/EmptyState";
+import { PageHeader } from "@/components/admin/PageHeader";
+import { InitialsAvatar } from "@/components/ui/initials-avatar";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
@@ -20,13 +31,12 @@ export async function generateMetadata(): Promise<Metadata> {
  * everyone with members.view. Group leads use "My groups" instead (plan D18). A new
  * household is suggested and approved like any change (plan D31).
  */
-export default async function HouseholdsPage({
-    searchParams,
-}: PageProps<"/admin/households">) {
+export default async function HouseholdsPage() {
     const user = await requireAnyPermission(HOUSEHOLD_PAGE_PERMISSIONS);
     const canRequest = can(user, "member_changes.request");
-    const { done } = await searchParams;
+    const tMembers = await getTranslations("Members");
     const t = await getTranslations("Households");
+    const tAdmin = await getTranslations("Admin");
     const locale = await getLocale();
 
     const supabase = await createClient();
@@ -48,56 +58,90 @@ export default async function HouseholdsPage({
         .sort((a, b) => a.name.localeCompare(b.name, locale));
 
     return (
-        <section className="flex flex-col gap-6">
-            <div className="flex flex-wrap items-start justify-between gap-3">
-                <div className="flex flex-col gap-1">
-                    <h1 className="font-heading text-heading text-2xl font-semibold">
-                        {t("title")}
-                    </h1>
-                    <p className="text-muted-foreground text-sm" role="status">
+        <div className="flex flex-col gap-6">
+            <PageHeader
+                title={t("title")}
+                crumbs={[{ label: tMembers("title"), href: "/admin/people" }]}
+                description={
+                    <span role="status">
                         {t("count", { count: households.length })}
-                    </p>
-                </div>
-                {canRequest && (
-                    <Button asChild size="lg" className="h-10 px-4">
-                        <Link href="/admin/households/new">
-                            {t("addButton")}
-                        </Link>
-                    </Button>
-                )}
-            </div>
-
-            {done === "sent" && (
-                <p role="status" className="bg-muted rounded-lg p-3 text-sm">
-                    {t("requestSent")}
-                </p>
-            )}
-
-            {households.length === 0 ? (
-                <p className="text-muted-foreground rounded-lg border border-dashed p-6 text-center">
-                    {t("empty")}
-                </p>
-            ) : (
-                <ul className="flex flex-col divide-y rounded-lg border">
-                    {households.map((h) => (
-                        <li key={h.id} data-household className="p-3 text-sm">
-                            <Link
-                                href={`/admin/households/${h.id}`}
-                                data-household-name
-                                className="font-medium underline-offset-4 hover:underline"
-                            >
-                                {h.name}
+                    </span>
+                }
+                actions={
+                    canRequest && (
+                        <Button asChild>
+                            <Link href="/admin/households/new">
+                                <Plus aria-hidden />
+                                {t("addButton")}
                             </Link>
-                            {h.address && (
-                                <p className="text-muted-foreground">
-                                    {h.address}
-                                </p>
-                            )}
-                            <p>{h.people.map((p) => p.full_name).join(", ")}</p>
-                        </li>
-                    ))}
-                </ul>
-            )}
-        </section>
+                        </Button>
+                    )
+                }
+            />
+
+            <Suspense>
+                <DoneToast messages={{ sent: t("requestSent") }} />
+            </Suspense>
+
+            <DataTableCard
+                headingId="household-list"
+                title={tAdmin("listTitle")}
+                count={households.length}
+                empty={
+                    households.length === 0 ? (
+                        <EmptyState
+                            icon={House}
+                            headingLevel="h3"
+                            title={t("empty")}
+                        />
+                    ) : undefined
+                }
+                cards={
+                    <RowCards>
+                        {households.map((h) => (
+                            <RowCard key={h.id}>
+                                <div
+                                    data-household
+                                    className="flex flex-col gap-1"
+                                >
+                                    <Link
+                                        href={`/admin/households/${h.id}`}
+                                        data-household-name
+                                        className="text-ink font-semibold underline-offset-4 hover:underline"
+                                    >
+                                        {h.name}
+                                    </Link>
+                                    {h.address && (
+                                        <p className="text-ink-muted text-sm">
+                                            {h.address}
+                                        </p>
+                                    )}
+                                    {h.people.length > 0 && (
+                                        <ul
+                                            aria-label={h.name}
+                                            className="mt-1 flex flex-wrap gap-x-4 gap-y-2"
+                                        >
+                                            {h.people.map((p) => (
+                                                <li
+                                                    key={p.id}
+                                                    className="flex items-center gap-2 text-sm"
+                                                >
+                                                    <InitialsAvatar
+                                                        id={p.id}
+                                                        name={p.full_name}
+                                                        size="sm"
+                                                    />
+                                                    {p.full_name}
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    )}
+                                </div>
+                            </RowCard>
+                        ))}
+                    </RowCards>
+                }
+            />
+        </div>
     );
 }

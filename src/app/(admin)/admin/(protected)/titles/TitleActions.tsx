@@ -93,7 +93,7 @@ export function TitleActions({
                             ? t("showLabel", { name })
                             : t("hideLabel", { name })
                     }
-                    disabled={pending}
+                    pending={pending}
                     onClick={() => run(() => setTitleHidden(id, !hidden))}
                 >
                     {hidden ? t("show") : t("hide")}
@@ -106,7 +106,7 @@ export function TitleActions({
                                 variant="destructive"
                                 className="h-10 px-3"
                                 aria-label={t("deleteLabel", { name })}
-                                disabled={pending}
+                                pending={pending}
                             >
                                 {t("delete")}
                             </Button>

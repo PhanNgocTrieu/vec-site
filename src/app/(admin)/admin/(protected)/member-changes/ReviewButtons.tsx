@@ -56,7 +56,7 @@ export function ReviewButtons({
                         <Button
                             type="button"
                             className="h-10 px-4"
-                            disabled={pending}
+                            pending={pending}
                             aria-label={t("approveLabel", { name: personName })}
                         >
                             {t("approve")}
@@ -85,7 +85,7 @@ export function ReviewButtons({
                             type="button"
                             variant="outline"
                             className="h-10 px-4"
-                            disabled={pending}
+                            pending={pending}
                             aria-label={t("rejectLabel", { name: personName })}
                         >
                             {t("reject")}
@@ -146,7 +146,7 @@ export function ReviewButtons({
                                 <Button
                                     type="submit"
                                     variant="destructive"
-                                    disabled={pending}
+                                    pending={pending}
                                 >
                                     {t("reject")}
                                 </Button>

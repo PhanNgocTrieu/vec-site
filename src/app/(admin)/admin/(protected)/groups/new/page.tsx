@@ -1,6 +1,6 @@
+import { PageHeader } from "@/components/admin/PageHeader";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import Link from "next/link";
 import { requirePermission } from "@/lib/auth/permissions";
 import { GROUP_KINDS } from "@/lib/validation/group";
 import { GroupForm } from "../GroupForm";
@@ -28,18 +28,16 @@ export default async function NewGroupPage({
 
     return (
         <section className="flex flex-col gap-6">
-            <div className="flex flex-col gap-1">
-                <Link
-                    href={GROUP_LIST_PATH[kind]}
-                    className="text-gold-text text-sm font-medium underline underline-offset-4"
-                >
-                    {t("backToList")}
-                </Link>
-                <h1 className="font-heading text-heading text-2xl font-semibold">
-                    {t("addTitle")}
-                </h1>
-                <p className="text-muted-foreground text-sm">{t("addIntro")}</p>
-            </div>
+            <PageHeader
+                title={t("addTitle")}
+                crumbs={[
+                    {
+                        label: t(`listTitle.${kind}`),
+                        href: GROUP_LIST_PATH[kind],
+                    },
+                ]}
+                description={t("addIntro")}
+            />
             <GroupForm
                 defaults={{ kind, nameEn: "", nameVi: "", description: "" }}
             />

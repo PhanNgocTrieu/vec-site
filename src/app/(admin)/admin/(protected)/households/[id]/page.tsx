@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import { PageHeader } from "@/components/admin/PageHeader";
 import { getLocale, getTranslations } from "next-intl/server";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { z } from "zod";
 import { can, requireAnyPermission } from "@/lib/auth/permissions";
@@ -32,6 +32,7 @@ export default async function HouseholdPage({
     const { id } = await params;
     if (!z.uuid().safeParse(id).success) notFound();
     const t = await getTranslations("Households");
+    const tMembers = await getTranslations("Members");
     const locale = await getLocale();
 
     const supabase = await createClient();
@@ -79,30 +80,25 @@ export default async function HouseholdPage({
 
     return (
         <section className="flex flex-col gap-8">
-            <div className="flex flex-col gap-1">
-                <Link
-                    href="/admin/households"
-                    className="text-gold-text text-sm font-medium underline underline-offset-4"
-                >
-                    {t("backToList")}
-                </Link>
-                <h1 className="font-heading text-heading text-2xl font-semibold">
-                    {household.name}
-                </h1>
-                {household.address && (
-                    <p className="text-muted-foreground text-sm">
-                        {household.address}
-                    </p>
-                )}
-                {household.archived_at && (
-                    <p className="bg-muted rounded-lg p-3 text-sm">
-                        {t("archivedNotice")}
-                    </p>
-                )}
-            </div>
+            <PageHeader
+                title={household.name}
+                crumbs={[
+                    { label: tMembers("title"), href: "/admin/people" },
+                    { label: t("title"), href: "/admin/households" },
+                ]}
+                description={household.address ?? undefined}
+            />
+            {household.archived_at && (
+                <p className="bg-info-bg text-info-fg rounded-md p-3 text-sm">
+                    {t("archivedNotice")}
+                </p>
+            )}
 
-            <section aria-labelledby="members" className="flex flex-col gap-3">
-                <h2 id="members" className="text-lg font-semibold">
+            <section
+                aria-labelledby="members"
+                className="border-line bg-surface shadow-card rounded-card flex flex-col gap-4 border p-4 md:p-6"
+            >
+                <h2 id="members" className="text-heading text-xl font-semibold">
                     {t("members")}
                 </h2>
                 <HouseholdMembers
@@ -116,9 +112,12 @@ export default async function HouseholdPage({
             {canEditDetails && (
                 <section
                     aria-labelledby="details"
-                    className="flex flex-col gap-3"
+                    className="border-line bg-surface shadow-card rounded-card flex flex-col gap-4 border p-4 md:p-6"
                 >
-                    <h2 id="details" className="text-lg font-semibold">
+                    <h2
+                        id="details"
+                        className="text-heading text-xl font-semibold"
+                    >
                         {t("details")}
                     </h2>
                     <HouseholdForm

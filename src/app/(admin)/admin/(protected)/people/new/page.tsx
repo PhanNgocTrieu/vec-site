@@ -1,6 +1,6 @@
+import { PageHeader } from "@/components/admin/PageHeader";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import Link from "next/link";
 import { can, requirePermission } from "@/lib/auth/permissions";
 import { emptyPerson } from "@/lib/validation/person";
 import { PersonForm } from "../PersonForm";
@@ -20,20 +20,11 @@ export default async function NewPersonPage() {
 
     return (
         <section className="flex flex-col gap-6">
-            <div className="flex flex-col gap-1">
-                <Link
-                    href="/admin/people"
-                    className="text-gold-text text-sm font-medium underline underline-offset-4"
-                >
-                    {t("backToList")}
-                </Link>
-                <h1 className="font-heading text-heading text-2xl font-semibold">
-                    {t("addTitle")}
-                </h1>
-                <p className="text-muted-foreground text-sm">
-                    {t("requiredHint")}
-                </p>
-            </div>
+            <PageHeader
+                title={t("addTitle")}
+                crumbs={[{ label: t("title"), href: "/admin/people" }]}
+                description={t("requiredHint")}
+            />
             <PersonForm
                 defaults={emptyPerson()}
                 canMarkMilestones={can(user, "milestones.manage")}

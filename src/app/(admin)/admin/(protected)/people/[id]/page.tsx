@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { InitialsAvatar } from "@/components/ui/initials-avatar";
+import { PageHeader } from "@/components/admin/PageHeader";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -154,39 +156,41 @@ export default async function PersonPage({
 
     return (
         <section className="flex flex-col gap-8">
-            <div className="flex flex-wrap items-start justify-between gap-3">
-                <div className="flex flex-col gap-1">
-                    <Link
-                        href="/admin/people"
-                        className="text-gold-text text-sm font-medium underline underline-offset-4"
-                    >
-                        {t("backToList")}
-                    </Link>
-                    <h1 className="font-heading text-heading text-2xl font-semibold">
-                        {p.full_name}
-                    </h1>
-                </div>
-                {canRequest && (
-                    <Button asChild size="lg" className="h-10 px-4">
-                        <Link
-                            href={`/admin/people/${p.id}/edit`}
-                            aria-label={t("requestLabel", {
-                                name: p.full_name,
-                            })}
-                        >
-                            {t("requestButton")}
-                        </Link>
-                    </Button>
-                )}
-            </div>
+            <PageHeader
+                title={p.full_name}
+                crumbs={[{ label: t("title"), href: "/admin/people" }]}
+                leading={
+                    <InitialsAvatar id={p.id} name={p.full_name} size="xl" />
+                }
+                actions={
+                    canRequest && (
+                        <Button asChild>
+                            <Link
+                                href={`/admin/people/${p.id}/edit`}
+                                aria-label={t("requestLabel", {
+                                    name: p.full_name,
+                                })}
+                            >
+                                {t("requestButton")}
+                            </Link>
+                        </Button>
+                    )
+                }
+            />
             {done === "sent" && (
-                <p role="status" className="bg-muted rounded-lg p-3 text-sm">
+                <p
+                    role="status"
+                    className="bg-info-bg text-info-fg rounded-md p-3 text-sm"
+                >
                     {t("requestSent")}
                 </p>
             )}
 
-            <section aria-labelledby="info" className="flex flex-col gap-3">
-                <h2 id="info" className="text-lg font-semibold">
+            <section
+                aria-labelledby="info"
+                className="border-line bg-surface shadow-card rounded-card flex flex-col gap-4 border p-4 md:p-6"
+            >
+                <h2 id="info" className="text-heading text-xl font-semibold">
                     {t("sections.info")}
                 </h2>
                 <dl className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-[auto_1fr]">
@@ -204,9 +208,12 @@ export default async function PersonPage({
             {canLink && (
                 <section
                     aria-labelledby="account"
-                    className="flex flex-col gap-3"
+                    className="border-line bg-surface shadow-card rounded-card flex flex-col gap-4 border p-4 md:p-6"
                 >
-                    <h2 id="account" className="text-lg font-semibold">
+                    <h2
+                        id="account"
+                        className="text-heading text-xl font-semibold"
+                    >
                         {t("sections.account")}
                     </h2>
                     <AccountLink
@@ -230,9 +237,12 @@ export default async function PersonPage({
 
             <section
                 aria-labelledby="household"
-                className="flex flex-col gap-3"
+                className="border-line bg-surface shadow-card rounded-card flex flex-col gap-4 border p-4 md:p-6"
             >
-                <h2 id="household" className="text-lg font-semibold">
+                <h2
+                    id="household"
+                    className="text-heading text-xl font-semibold"
+                >
                     {t("sections.household")}
                 </h2>
                 {household ? (
@@ -276,8 +286,11 @@ export default async function PersonPage({
                 )}
             </section>
 
-            <section aria-labelledby="groups" className="flex flex-col gap-3">
-                <h2 id="groups" className="text-lg font-semibold">
+            <section
+                aria-labelledby="groups"
+                className="border-line bg-surface shadow-card rounded-card flex flex-col gap-4 border p-4 md:p-6"
+            >
+                <h2 id="groups" className="text-heading text-xl font-semibold">
                     {t("sections.groups")}
                 </h2>
                 {groups.data.length === 0 ? (
@@ -308,9 +321,12 @@ export default async function PersonPage({
 
             <section
                 aria-labelledby="milestones"
-                className="flex flex-col gap-3"
+                className="border-line bg-surface shadow-card rounded-card flex flex-col gap-4 border p-4 md:p-6"
             >
-                <h2 id="milestones" className="text-lg font-semibold">
+                <h2
+                    id="milestones"
+                    className="text-heading text-xl font-semibold"
+                >
                     {t("sections.milestones")}
                 </h2>
                 <MilestoneTimeline
@@ -343,9 +359,12 @@ export default async function PersonPage({
             {can(user, "members.erase") && (
                 <section
                     aria-labelledby="data-request"
-                    className="flex flex-col gap-3"
+                    className="border-line bg-surface shadow-card rounded-card flex flex-col gap-4 border p-4 md:p-6"
                 >
-                    <h2 id="data-request" className="text-lg font-semibold">
+                    <h2
+                        id="data-request"
+                        className="text-heading text-xl font-semibold"
+                    >
                         {t("sections.dataRequest")}
                     </h2>
                     <DataRequest

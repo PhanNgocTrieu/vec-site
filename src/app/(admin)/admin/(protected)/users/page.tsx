@@ -2,6 +2,24 @@ import { UserPlus } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { StatusBadge } from "@/components/ui/status-badge";
+import { Users } from "lucide-react";
+import {
+    DataTableCard,
+    RowCard,
+    RowCards,
+} from "@/components/admin/DataTableCard";
+import { EmptyState } from "@/components/admin/EmptyState";
+import { PageHeader } from "@/components/admin/PageHeader";
+import { InitialsAvatar } from "@/components/ui/initials-avatar";
+import { NATIVE_FIELD } from "@/components/ui/native-field";
+import {
+    Table,
+    TableBody,
+    TableCell,
+    TableHead,
+    TableHeader,
+    TableRow,
+} from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import { requirePermission } from "@/lib/auth/permissions";
 import { createClient } from "@/lib/supabase/server";
@@ -23,6 +41,7 @@ export default async function UsersPage({
 }: PageProps<"/admin/users">) {
     await requirePermission("users.manage");
     const t = await getTranslations("Users");
+    const tAdmin = await getTranslations("Admin");
     const tInvite = await getTranslations("Invite");
     const locale = await getLocale();
     const name = (row: Named) => (locale === "vi" ? row.name_vi : row.name_en);
@@ -115,7 +134,7 @@ export default async function UsersPage({
     const nameLink = (u: (typeof users)[number]) => (
         <Link
             href={`/admin/users/${u.id}`}
-            className="text-heading underline-offset-4 hover:underline"
+            className="text-ink underline-offset-4 hover:underline"
         >
             {u.fullName}
         </Link>
@@ -128,7 +147,7 @@ export default async function UsersPage({
                 <Link
                     href={`/admin/people/${person.id}`}
                     data-user-person
-                    className="text-muted-foreground block text-xs font-normal underline-offset-4 hover:underline"
+                    className="text-ink-muted block text-sm font-normal underline-offset-4 hover:underline"
                 >
                     {t("personRecord", { name: person.name })}
                 </Link>
@@ -154,7 +173,7 @@ export default async function UsersPage({
                 id={id}
                 name={id}
                 defaultValue={value ?? ""}
-                className="border-input focus-visible:ring-ring/50 h-10 rounded-lg border bg-transparent px-2.5 text-sm outline-none focus-visible:ring-3"
+                className={`${NATIVE_FIELD} h-10`}
             >
                 <option value="">{t("all")}</option>
                 {options.map((o) => (
@@ -166,29 +185,42 @@ export default async function UsersPage({
         </div>
     );
 
+    // Name with initials, the linked person record below (T015).
+    const who = (u: (typeof users)[number]) => (
+        <span className="flex min-w-0 items-center gap-3">
+            <InitialsAvatar id={u.id} name={u.fullName} size="lg" />
+            <span className="flex min-w-0 flex-col">
+                <span data-user-name className="font-semibold">
+                    {nameLink(u)}
+                </span>
+                {personLink(u)}
+            </span>
+        </span>
+    );
+
     return (
-        <section className="flex flex-col gap-6">
-            <div className="flex flex-wrap items-start justify-between gap-3">
-                <div className="flex flex-col gap-1">
-                    <h1 className="font-heading text-heading text-2xl font-semibold">
-                        {t("title")}
-                    </h1>
-                    <p className="text-muted-foreground text-sm" role="status">
+        <div className="flex flex-col gap-6">
+            <PageHeader
+                title={t("title")}
+                description={
+                    <span role="status">
                         {t("count", { count: users.length })}
-                    </p>
-                </div>
-                <Button asChild size="lg" className="h-10 px-4">
-                    <Link href="/admin/users/invite">
-                        <UserPlus aria-hidden />
-                        {tInvite("inviteButton")}
-                    </Link>
-                </Button>
-            </div>
+                    </span>
+                }
+                actions={
+                    <Button asChild>
+                        <Link href="/admin/users/invite">
+                            <UserPlus aria-hidden />
+                            {tInvite("inviteButton")}
+                        </Link>
+                    </Button>
+                }
+            />
 
             {/* GET form: the filters live in the URL and work without JavaScript. */}
             <form
                 action="/admin/users"
-                className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[repeat(4,minmax(0,1fr))_auto]"
+                className="border-line bg-surface shadow-card rounded-card grid gap-3 border p-4 sm:grid-cols-2 md:p-6 lg:grid-cols-[repeat(4,minmax(0,1fr))_auto]"
             >
                 {select(
                     "title",
@@ -229,9 +261,7 @@ export default async function UsersPage({
                     })),
                 )}
                 <div className="flex items-end gap-3">
-                    <Button type="submit" size="lg" className="h-10 px-4">
-                        {t("apply")}
-                    </Button>
+                    <Button type="submit">{t("apply")}</Button>
                     {hasFilters(filters) && (
                         <Link
                             href="/admin/users"
@@ -243,113 +273,105 @@ export default async function UsersPage({
                 </div>
             </form>
 
-            {users.length === 0 ? (
-                <p className="text-muted-foreground rounded-lg border border-dashed p-6 text-center">
-                    {hasFilters(filters) ? t("emptyFiltered") : t("empty")}
-                </p>
-            ) : (
-                <>
-                    {/* Phones: one card per user (a wide table would hide columns off-screen). */}
-                    <ul className="flex flex-col gap-3 md:hidden">
-                        {users.map((u) => (
-                            <li
-                                key={u.id}
-                                data-user
-                                className="rounded-lg border p-3 text-sm"
-                            >
-                                <div className="flex items-start justify-between gap-2">
-                                    <div>
-                                        <p
-                                            data-user-name
-                                            className="font-medium"
-                                        >
-                                            {nameLink(u)}
-                                        </p>
-                                        {personLink(u)}
-                                    </div>
-                                    {statusBadge(u.status)}
-                                </div>
-                                <p className="text-muted-foreground break-all">
-                                    {u.email}
-                                </p>
-                                <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
-                                    <dt className="text-muted-foreground">
-                                        {t("columns.position")}
-                                    </dt>
-                                    <dd>{positionName.get(u.positionCode)}</dd>
-                                    <dt className="text-muted-foreground">
-                                        {t("columns.titles")}
-                                    </dt>
-                                    <dd>{titlesOf(u)}</dd>
-                                    <dt className="text-muted-foreground">
-                                        {t("columns.responsibilities")}
-                                    </dt>
-                                    <dd>{responsibilitiesOf(u)}</dd>
-                                </dl>
-                            </li>
-                        ))}
-                    </ul>
-                    <div className="hidden overflow-x-auto rounded-lg border md:block">
-                        <table className="w-full text-left text-sm">
-                            <caption className="sr-only">{t("title")}</caption>
-                            <thead className="bg-muted text-muted-foreground">
-                                <tr>
-                                    {(
-                                        [
-                                            "name",
-                                            "email",
-                                            "titles",
-                                            "position",
-                                            "responsibilities",
-                                            "status",
-                                        ] as const
-                                    ).map((col) => (
-                                        <th
-                                            key={col}
-                                            scope="col"
-                                            className="px-3 py-2 font-medium whitespace-nowrap"
-                                        >
-                                            {t(`columns.${col}`)}
-                                        </th>
-                                    ))}
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {users.map((u) => (
-                                    <tr
-                                        key={u.id}
-                                        data-user
-                                        className="border-t align-top"
-                                    >
-                                        <th
-                                            scope="row"
-                                            className="px-3 py-2 font-medium whitespace-nowrap"
-                                        >
-                                            <span data-user-name>
-                                                {nameLink(u)}
-                                            </span>
-                                            {personLink(u)}
-                                        </th>
-                                        <td className="px-3 py-2">{u.email}</td>
-                                        <td className="px-3 py-2">
-                                            {titlesOf(u)}
-                                        </td>
-                                        <td className="px-3 py-2 whitespace-nowrap">
-                                            {positionName.get(u.positionCode)}
-                                        </td>
-                                        <td className="px-3 py-2">
-                                            {responsibilitiesOf(u)}
-                                        </td>
-                                        <td className="px-3 py-2">
-                                            {statusBadge(u.status)}
-                                        </td>
-                                    </tr>
+            <DataTableCard
+                headingId="user-list"
+                title={tAdmin("listTitle")}
+                count={users.length}
+                empty={
+                    users.length === 0 ? (
+                        <EmptyState
+                            icon={Users}
+                            headingLevel="h3"
+                            title={
+                                hasFilters(filters)
+                                    ? t("emptyFiltered")
+                                    : t("empty")
+                            }
+                        />
+                    ) : undefined
+                }
+                table={
+                    <Table>
+                        <caption className="sr-only">{t("title")}</caption>
+                        <TableHeader>
+                            <TableRow>
+                                {(
+                                    [
+                                        "name",
+                                        "email",
+                                        "titles",
+                                        "position",
+                                        "responsibilities",
+                                        "status",
+                                    ] as const
+                                ).map((col) => (
+                                    <TableHead key={col} scope="col">
+                                        {t(`columns.${col}`)}
+                                    </TableHead>
                                 ))}
-                            </tbody>
-                        </table>
-                    </div>
-                </>
-            )}
-        </section>
+                            </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                            {users.map((u) => (
+                                <TableRow key={u.id} data-user>
+                                    <th
+                                        scope="row"
+                                        className="h-14 px-4 py-2 text-left align-middle font-normal"
+                                    >
+                                        {who(u)}
+                                    </th>
+                                    <TableCell className="break-all">
+                                        {u.email}
+                                    </TableCell>
+                                    <TableCell>{titlesOf(u)}</TableCell>
+                                    <TableCell className="whitespace-nowrap">
+                                        {positionName.get(u.positionCode)}
+                                    </TableCell>
+                                    <TableCell>
+                                        {responsibilitiesOf(u)}
+                                    </TableCell>
+                                    <TableCell>
+                                        {statusBadge(u.status)}
+                                    </TableCell>
+                                </TableRow>
+                            ))}
+                        </TableBody>
+                    </Table>
+                }
+                cards={
+                    <RowCards>
+                        {users.map((u) => (
+                            <RowCard key={u.id}>
+                                <div data-user className="flex flex-col gap-2">
+                                    <div className="flex items-start justify-between gap-2">
+                                        {who(u)}
+                                        {statusBadge(u.status)}
+                                    </div>
+                                    <p className="text-ink-muted text-sm break-all">
+                                        {u.email}
+                                    </p>
+                                    <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
+                                        <dt className="text-ink-muted">
+                                            {t("columns.position")}
+                                        </dt>
+                                        <dd>
+                                            {positionName.get(u.positionCode)}
+                                        </dd>
+                                        <dt className="text-ink-muted">
+                                            {t("columns.titles")}
+                                        </dt>
+                                        <dd>{titlesOf(u)}</dd>
+                                        <dt className="text-ink-muted">
+                                            {t("columns.responsibilities")}
+                                        </dt>
+                                        <dd>{responsibilitiesOf(u)}</dd>
+                                    </dl>
+                                </div>
+                            </RowCard>
+                        ))}
+                    </RowCards>
+                }
+            />
+        </div>
     );
 }

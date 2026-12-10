@@ -48,15 +48,18 @@ export function UserStatus({
     return (
         <section
             aria-labelledby="status-heading"
-            className="flex max-w-xl flex-col gap-3 rounded-lg border p-4"
+            className="border-line bg-surface shadow-card rounded-card flex max-w-xl flex-col gap-3 border p-4 md:p-6"
         >
-            <h2 id="status-heading" className="text-lg font-semibold">
+            <h2
+                id="status-heading"
+                className="text-heading text-xl font-semibold"
+            >
                 {t("statusHeading")}
             </h2>
             {result && !result.ok && (
                 <p
                     role="alert"
-                    className="text-destructive bg-destructive/10 rounded-lg p-3 text-sm"
+                    className="bg-danger-bg text-danger-fg rounded-md p-3 text-sm"
                 >
                     {t(`errors.${result.error}`)}
                 </p>
@@ -71,7 +74,7 @@ export function UserStatus({
                             variant="outline"
                             size="lg"
                             className="h-10 px-4"
-                            disabled={pending}
+                            pending={pending}
                             onClick={() => change(false)}
                         >
                             {t("enable")}
@@ -90,7 +93,7 @@ export function UserStatus({
                                     variant="destructive"
                                     size="lg"
                                     className="h-10 px-4"
-                                    disabled={pending}
+                                    pending={pending}
                                 >
                                     {t("disable")}
                                 </Button>

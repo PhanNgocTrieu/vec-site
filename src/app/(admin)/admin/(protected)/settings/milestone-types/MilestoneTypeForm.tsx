@@ -99,7 +99,7 @@ export function MilestoneTypeForm({
             {result && !result.ok && (
                 <p
                     role="alert"
-                    className="text-destructive bg-destructive/10 rounded-lg p-2 text-sm"
+                    className="bg-danger-bg text-danger-fg rounded-md p-2 text-sm"
                 >
                     {t(`errors.${result.error}`)}
                 </p>
@@ -109,7 +109,7 @@ export function MilestoneTypeForm({
                 {field("nameVi")}
             </div>
             <div className="flex gap-2">
-                <Button type="submit" className="h-10 px-4" disabled={pending}>
+                <Button type="submit" className="h-10 px-4" pending={pending}>
                     {code ? t("save") : t("add")}
                 </Button>
                 {onDone && (
@@ -175,7 +175,7 @@ export function MilestoneTypeRow({
                     type="button"
                     variant="outline"
                     size="sm"
-                    disabled={pending}
+                    pending={pending}
                     aria-label={t(archived ? "restoreLabel" : "archiveLabel", {
                         name: nameEn,
                     })}

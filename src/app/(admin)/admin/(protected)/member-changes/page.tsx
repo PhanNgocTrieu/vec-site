@@ -1,4 +1,9 @@
 import type { Metadata } from "next";
+import { PageHeader } from "@/components/admin/PageHeader";
+import { DoneToast } from "@/components/admin/DoneToast";
+import { ClipboardCheck } from "lucide-react";
+import { Suspense } from "react";
+import { EmptyState } from "@/components/admin/EmptyState";
 import { getFormatter, getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { can, requirePermission } from "@/lib/auth/permissions";
@@ -27,11 +32,8 @@ export async function generateMetadata(): Promise<Metadata> {
  * or household changed after the request, a warning and the current values. One approval
  * is enough. Below: the requests the user sent, with their status.
  */
-export default async function MemberChangesPage({
-    searchParams,
-}: PageProps<"/admin/member-changes">) {
+export default async function MemberChangesPage() {
     const user = await requirePermission("member_changes.review");
-    const { done } = await searchParams;
     const t = await getTranslations("MemberChanges");
     const tm = await getTranslations("Members");
     const format = await getFormatter();
@@ -89,23 +91,19 @@ export default async function MemberChangesPage({
 
     return (
         <section className="flex flex-col gap-6">
-            <div className="flex flex-col gap-1">
-                <h1 className="font-heading text-heading text-2xl font-semibold">
-                    {t("title")}
-                </h1>
-                <p className="text-muted-foreground max-w-2xl text-sm">
-                    {t("intro")}
-                </p>
-            </div>
-            {(done === "approved" || done === "rejected") && (
-                <p role="status" className="bg-muted rounded-lg p-3 text-sm">
-                    {t(`done.${done}`)}
-                </p>
-            )}
+            <PageHeader title={t("title")} description={t("intro")} />
+            <Suspense>
+                <DoneToast
+                    messages={{
+                        approved: t("done.approved"),
+                        rejected: t("done.rejected"),
+                    }}
+                />
+            </Suspense>
             {requests.length === 0 ? (
-                <p className="text-muted-foreground rounded-lg border border-dashed p-6 text-center">
-                    {t("empty")}
-                </p>
+                <div className="border-line bg-surface rounded-card border">
+                    <EmptyState icon={ClipboardCheck} title={t("empty")} />
+                </div>
             ) : (
                 <ul className="flex flex-col gap-4">
                     {requests.map((r) => {
@@ -126,7 +124,7 @@ export default async function MemberChangesPage({
                                 key={r.id}
                                 data-request={r.id}
                                 aria-labelledby={headingId}
-                                className="flex flex-col gap-3 rounded-lg border p-4"
+                                className="border-line bg-surface shadow-card rounded-card flex flex-col gap-3 border p-4 md:p-6"
                             >
                                 <div className="flex flex-col gap-0.5">
                                     <h2
@@ -263,12 +261,15 @@ export default async function MemberChangesPage({
             {sent.length > 0 && (
                 <section
                     aria-labelledby="sent-requests"
-                    className="flex flex-col gap-3"
+                    className="border-line bg-surface shadow-card rounded-card flex flex-col gap-4 border p-4 md:p-6"
                 >
-                    <h2 id="sent-requests" className="text-lg font-semibold">
+                    <h2
+                        id="sent-requests"
+                        className="text-heading text-xl font-semibold"
+                    >
                         {t("sentTitle")}
                     </h2>
-                    <ul className="flex flex-col divide-y rounded-lg border">
+                    <ul className="border-line bg-surface shadow-card rounded-card divide-line flex flex-col divide-y border">
                         {sent.map((r) => (
                             <li
                                 key={r.id}

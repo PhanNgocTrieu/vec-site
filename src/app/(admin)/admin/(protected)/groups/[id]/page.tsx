@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import { PageHeader } from "@/components/admin/PageHeader";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { z } from "zod";
 import { can, requireAnyPermission } from "@/lib/auth/permissions";
@@ -91,41 +91,42 @@ export default async function GroupPage({
 
     return (
         <section className="flex flex-col gap-8">
-            <div className="flex flex-col gap-1">
-                <Link
-                    href={GROUP_LIST_PATH[group.kind as GroupKind]}
-                    className="text-gold-text text-sm font-medium underline underline-offset-4"
-                >
-                    {t("backToList")}
-                </Link>
-                <h1 className="font-heading text-heading text-2xl font-semibold">
-                    {name}
-                </h1>
-                <p className="text-muted-foreground text-sm">
-                    {t(`kind.${group.kind as GroupKind}`)}
-                </p>
+            <div className="flex flex-col gap-3">
+                <PageHeader
+                    title={name}
+                    crumbs={[
+                        {
+                            label: t(`listTitle.${group.kind as GroupKind}`),
+                            href: GROUP_LIST_PATH[group.kind as GroupKind],
+                        },
+                    ]}
+                    description={t(`kind.${group.kind as GroupKind}`)}
+                />
                 {group.description && (
                     <p className="max-w-prose text-sm whitespace-pre-line">
                         {group.description}
                     </p>
                 )}
                 {group.archived_at && (
-                    <p className="bg-muted rounded-lg p-3 text-sm">
+                    <p className="bg-info-bg text-info-fg rounded-md p-3 text-sm">
                         {t("archivedNotice")}
                     </p>
                 )}
                 {!group.archived_at && !hasLead && (
                     <p
                         role="note"
-                        className="text-destructive bg-destructive/10 rounded-lg p-3 text-sm"
+                        className="bg-danger-bg text-danger-fg rounded-md p-3 text-sm"
                     >
                         {t("noLeadWarning")}
                     </p>
                 )}
             </div>
 
-            <section aria-labelledby="members" className="flex flex-col gap-3">
-                <h2 id="members" className="text-lg font-semibold">
+            <section
+                aria-labelledby="members"
+                className="border-line bg-surface shadow-card rounded-card flex flex-col gap-4 border p-4 md:p-6"
+            >
+                <h2 id="members" className="text-heading text-xl font-semibold">
                     {t("members")}
                 </h2>
                 <GroupMembers
@@ -141,9 +142,12 @@ export default async function GroupPage({
             {past.length > 0 && (
                 <section
                     aria-labelledby="history"
-                    className="flex flex-col gap-3"
+                    className="border-line bg-surface shadow-card rounded-card flex flex-col gap-4 border p-4 md:p-6"
                 >
-                    <h2 id="history" className="text-lg font-semibold">
+                    <h2
+                        id="history"
+                        className="text-heading text-xl font-semibold"
+                    >
                         {t("history")}
                     </h2>
                     <ul className="flex flex-col gap-1 text-sm">
@@ -176,9 +180,12 @@ export default async function GroupPage({
             {canManage && (
                 <section
                     aria-labelledby="details"
-                    className="flex flex-col gap-3"
+                    className="border-line bg-surface shadow-card rounded-card flex flex-col gap-4 border p-4 md:p-6"
                 >
-                    <h2 id="details" className="text-lg font-semibold">
+                    <h2
+                        id="details"
+                        className="text-heading text-xl font-semibold"
+                    >
                         {t("details")}
                     </h2>
                     <GroupForm

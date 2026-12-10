@@ -1,3 +1,4 @@
+import { PageHeader } from "@/components/admin/PageHeader";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import Image from "next/image";
@@ -112,42 +113,33 @@ export default async function OrgChartPage() {
 
     return (
         <section className="flex flex-col gap-8">
-            <div className="flex flex-wrap items-start justify-between gap-3">
-                <div className="flex flex-col gap-1">
-                    <h1 className="font-heading text-heading text-2xl font-semibold">
-                        {t("title")}
-                    </h1>
-                    <p className="text-muted-foreground max-w-prose text-sm">
-                        {t("intro")}
-                    </p>
-                </div>
-                {can(user, "org_chart.manage") && (
-                    <Button
-                        asChild
-                        size="lg"
-                        variant="outline"
-                        className="h-10 px-4"
-                    >
-                        <Link href="/admin/org-chart/manage">
-                            {t("manageButton")}
-                        </Link>
-                    </Button>
-                )}
-            </div>
+            <PageHeader
+                title={t("title")}
+                description={t("intro")}
+                actions={
+                    can(user, "org_chart.manage") && (
+                        <Button asChild variant="outline">
+                            <Link href="/admin/org-chart/manage">
+                                {t("manageButton")}
+                            </Link>
+                        </Button>
+                    )
+                }
+            />
 
             <figure className="flex flex-col gap-2">
                 {/* Wide screens: the chart in the page, scaled to fit. Built by
                     renderOrgChartSvg(), every text from the database escaped. */}
                 <div
                     data-chart
-                    className="hidden rounded-lg border md:block [&>svg]:h-auto [&>svg]:w-full"
+                    className="border-line bg-surface rounded-card hidden border md:block [&>svg]:h-auto [&>svg]:w-full"
                     dangerouslySetInnerHTML={{ __html: chart.svg }}
                 />
                 {/* Phones: an image; open it full size to zoom. */}
                 <a
                     href="/admin/org-chart/chart.svg"
                     target="_blank"
-                    className="block rounded-lg border md:hidden"
+                    className="border-line bg-surface rounded-card block border md:hidden"
                 >
                     <Image
                         src="/admin/org-chart/chart.svg"
@@ -165,8 +157,11 @@ export default async function OrgChartPage() {
                 </figcaption>
             </figure>
 
-            <section aria-labelledby="blocks" className="flex flex-col gap-4">
-                <h2 id="blocks" className="text-lg font-semibold">
+            <section
+                aria-labelledby="blocks"
+                className="border-line bg-surface shadow-card rounded-card flex flex-col gap-4 border p-4 md:p-6"
+            >
+                <h2 id="blocks" className="text-heading text-xl font-semibold">
                     {t("blocksTitle")}
                 </h2>
                 {ORG_CHART_BLOCKS.map((code) => (
@@ -174,7 +169,7 @@ export default async function OrgChartPage() {
                         key={code}
                         aria-labelledby={`block-${code}`}
                         data-block={code}
-                        className="flex flex-col gap-2 rounded-lg border p-4"
+                        className="border-line bg-surface shadow-card rounded-card flex flex-col gap-2 border p-4 md:p-6"
                     >
                         <h3 id={`block-${code}`} className="font-semibold">
                             {t(`blocks.${code}`)}

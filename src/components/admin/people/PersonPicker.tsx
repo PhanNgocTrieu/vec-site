@@ -42,7 +42,7 @@ export function PersonPicker({
     return (
         <section
             aria-labelledby={`${id}-heading`}
-            className="flex flex-col gap-3 rounded-lg border p-3"
+            className="border-line bg-surface-muted flex flex-col gap-3 rounded-md border p-3"
         >
             <h3 id={`${id}-heading`} className="font-semibold">
                 {heading}

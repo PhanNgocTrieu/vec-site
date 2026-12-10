@@ -1,5 +1,5 @@
+import { PageHeader } from "@/components/admin/PageHeader";
 import { getTranslations } from "next-intl/server";
-import Link from "next/link";
 import { requirePermission } from "@/lib/auth/permissions";
 import { TitleForm } from "../TitleForm";
 
@@ -11,18 +11,11 @@ export default async function NewTitlePage() {
     const t = await getTranslations("Titles");
     return (
         <section className="flex flex-col gap-6">
-            <div className="flex flex-col gap-1">
-                <Link
-                    href="/admin/titles"
-                    className="text-gold-text text-sm font-medium underline underline-offset-4"
-                >
-                    {t("backToTitles")}
-                </Link>
-                <h1 className="font-heading text-heading text-2xl font-semibold">
-                    {t("newTitle")}
-                </h1>
-                <p className="text-muted-foreground text-sm">{t("noAccess")}</p>
-            </div>
+            <PageHeader
+                title={t("newTitle")}
+                crumbs={[{ label: t("title"), href: "/admin/titles" }]}
+                description={t("noAccess")}
+            />
             <TitleForm />
         </section>
     );

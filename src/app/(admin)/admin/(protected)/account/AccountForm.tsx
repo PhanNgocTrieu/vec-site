@@ -103,7 +103,7 @@ export function AccountForm({ defaults }: { defaults: AccountInput }) {
                     type="submit"
                     size="lg"
                     className="h-10"
-                    disabled={pending}
+                    pending={pending}
                 >
                     {t("save")}
                 </Button>

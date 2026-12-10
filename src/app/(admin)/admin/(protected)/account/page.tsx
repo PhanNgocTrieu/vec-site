@@ -1,3 +1,4 @@
+import { PageHeader } from "@/components/admin/PageHeader";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { requireActiveUser } from "@/lib/auth/permissions";
@@ -68,13 +69,11 @@ export default async function AccountPage() {
 
     return (
         <section className="flex flex-col gap-8">
-            <h1 className="font-heading text-heading text-2xl font-semibold">
-                {t("title")}
-            </h1>
+            <PageHeader title={t("title")} />
 
             <section
                 aria-labelledby="my-details"
-                className="flex flex-col gap-4"
+                className="border-line bg-surface shadow-card rounded-card flex flex-col gap-4 border p-4 md:p-6"
             >
                 <h2
                     id="my-details"
@@ -107,7 +106,7 @@ export default async function AccountPage() {
                 ) : (
                     <p
                         data-not-linked
-                        className="bg-muted max-w-2xl rounded-lg p-3 text-sm"
+                        className="bg-info-bg text-info-fg max-w-2xl rounded-md p-3 text-sm"
                     >
                         {tme("notLinked")}
                     </p>
@@ -116,7 +115,7 @@ export default async function AccountPage() {
 
             <section
                 aria-labelledby="account-settings"
-                className="flex flex-col gap-4"
+                className="border-line bg-surface shadow-card rounded-card flex flex-col gap-4 border p-4 md:p-6"
             >
                 <h2
                     id="account-settings"

@@ -58,7 +58,7 @@ function ErrorBox({ result }: { result: OrgChartActionResult | null }) {
     return result && !result.ok ? (
         <p
             role="alert"
-            className="text-destructive bg-destructive/10 rounded-lg p-3 text-sm"
+            className="bg-danger-bg text-danger-fg rounded-md p-3 text-sm"
         >
             {t(`errors.${result.error}`)}
         </p>
@@ -242,7 +242,7 @@ export function BoardForm({
                         type="submit"
                         size="lg"
                         className="h-10 px-4"
-                        disabled={pending}
+                        pending={pending}
                     >
                         {boardId ? t("save") : t("createBoard")}
                     </Button>
@@ -314,7 +314,7 @@ export function RoleForm({
                     <Button
                         type="submit"
                         className="h-10 px-4"
-                        disabled={pending}
+                        pending={pending}
                     >
                         {roleId ? t("save") : t("createRole")}
                     </Button>
@@ -411,7 +411,7 @@ export function BlockDescriptionForm({
                 <Button
                     type="submit"
                     className="h-10 px-4"
-                    disabled={pending}
+                    pending={pending}
                     aria-label={t("saveDescriptionOf", { block: blockName })}
                 >
                     {t("save")}
@@ -509,7 +509,7 @@ export function EndTerm({
                         type="button"
                         variant="outline"
                         size="sm"
-                        disabled={pending}
+                        pending={pending}
                         aria-label={t("endTermLabel", { name: fullName })}
                     >
                         {t("endTerm")}
@@ -676,7 +676,7 @@ export function ReportsTo({
                 type="button"
                 variant="outline"
                 size="sm"
-                disabled={pending}
+                pending={pending}
                 aria-label={t("saveReportsToOf", { name })}
                 onClick={() =>
                     startTransition(async () => {

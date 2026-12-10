@@ -1,4 +1,7 @@
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
+import { StatusBadge } from "@/components/ui/status-badge";
+import { PageHeader } from "@/components/admin/PageHeader";
+import { EmptyState } from "@/components/admin/EmptyState";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import {
@@ -12,7 +15,6 @@ import {
 } from "@/lib/audit/filter";
 import { requirePermission } from "@/lib/auth/permissions";
 import { createClient } from "@/lib/supabase/server";
-import { cn } from "@/lib/utils";
 
 // Admin pages render per request (see the admin layout).
 export const instant = false;
@@ -21,13 +23,6 @@ const PAGE_SIZE = 50;
 
 type Data = Record<string, unknown> | null;
 type Named = { name_en: string; name_vi: string };
-
-const ACTION_STYLES: Record<string, string> = {
-    insert: "bg-success/10 text-success",
-    update: "bg-gold-soft text-gold-text",
-    delete: "bg-destructive/10 text-destructive",
-    erase: "bg-destructive/10 text-destructive",
-};
 
 /** The audit log, newest first, with filters and paging (audit.view). */
 export default async function AuditLogPage({
@@ -191,19 +186,12 @@ export default async function AuditLogPage({
 
     return (
         <section className="flex flex-col gap-6">
-            <div className="flex flex-col gap-1">
-                <h1 className="font-heading text-heading text-2xl font-semibold">
-                    {t("title")}
-                </h1>
-                <p className="text-muted-foreground max-w-prose text-sm">
-                    {t("intro")}
-                </p>
-            </div>
+            <PageHeader title={t("title")} description={t("intro")} />
 
             {/* GET form: the filters live in the URL and work without JavaScript. */}
             <form
                 action="/admin/audit-log"
-                className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[repeat(5,minmax(0,1fr))_auto]"
+                className="border-line bg-surface shadow-card rounded-card grid gap-3 border p-4 sm:grid-cols-2 md:p-6 lg:grid-cols-[repeat(5,minmax(0,1fr))_auto]"
             >
                 {select(
                     "actor",
@@ -235,9 +223,7 @@ export default async function AuditLogPage({
                 {dateInput("from", filters.from)}
                 {dateInput("to", filters.to)}
                 <div className="flex items-end gap-3">
-                    <Button type="submit" size="lg" className="h-10 px-4">
-                        {t("apply")}
-                    </Button>
+                    <Button type="submit">{t("apply")}</Button>
                     {hasAuditFilters(filters) && (
                         <Link
                             href="/admin/audit-log"
@@ -250,11 +236,17 @@ export default async function AuditLogPage({
             </form>
 
             {page.length === 0 ? (
-                <p className="text-muted-foreground rounded-lg border border-dashed p-6 text-center">
-                    {hasAuditFilters(filters) ? t("emptyFiltered") : t("empty")}
-                </p>
+                <div className="border-line bg-surface rounded-card border">
+                    <EmptyState
+                        title={
+                            hasAuditFilters(filters)
+                                ? t("emptyFiltered")
+                                : t("empty")
+                        }
+                    />
+                </div>
             ) : (
-                <ol className="flex flex-col divide-y rounded-lg border">
+                <ol className="border-line bg-surface shadow-card rounded-card divide-line flex flex-col divide-y border">
                     {page.map((entry) => {
                         const changes = changedFields(
                             entry.old_data as Data,
@@ -264,7 +256,7 @@ export default async function AuditLogPage({
                             <li
                                 key={entry.id}
                                 data-audit-entry={entry.id}
-                                className="flex flex-col gap-1 p-3 text-sm"
+                                className="flex flex-col gap-1 px-4 py-3 text-sm md:px-6"
                             >
                                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                                     <time
@@ -283,16 +275,13 @@ export default async function AuditLogPage({
                                         {(entry.actor_name as string | null) ??
                                             t("system")}
                                     </span>
-                                    <span
-                                        className={cn(
-                                            "rounded-full px-2 py-0.5 text-xs font-medium",
-                                            ACTION_STYLES[entry.action],
-                                        )}
-                                    >
-                                        {t(
+                                    <StatusBadge
+                                        domain="audit"
+                                        status={entry.action}
+                                        label={t(
                                             `actions.${entry.action as (typeof AUDIT_ACTIONS)[number]}`,
                                         )}
-                                    </span>
+                                    />
                                 </div>
                                 <p data-audit-subject>
                                     <span className="text-muted-foreground">

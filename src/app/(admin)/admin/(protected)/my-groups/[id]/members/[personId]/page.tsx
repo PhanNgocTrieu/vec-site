@@ -1,6 +1,6 @@
+import { PageHeader } from "@/components/admin/PageHeader";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { z } from "zod";
 import { can, requirePermission } from "@/lib/auth/permissions";
@@ -83,24 +83,19 @@ export default async function SuggestChangePage({
 
     return (
         <section className="flex flex-col gap-6">
-            <div className="flex flex-col gap-1">
-                <Link
-                    href={`/admin/my-groups/${id}`}
-                    className="text-gold-text text-sm font-medium underline underline-offset-4"
-                >
-                    {t("backToGroup", { group: groupName })}
-                </Link>
-                <h1 className="font-heading text-heading text-2xl font-semibold">
-                    {t("changeTitle", { name: person.full_name })}
-                </h1>
-                <p className="text-muted-foreground max-w-2xl text-sm">
-                    {t("changeIntro")}
-                </p>
+            <div className="flex flex-col gap-3">
+                <PageHeader
+                    title={t("changeTitle", { name: person.full_name })}
+                    crumbs={[
+                        { label: groupName, href: `/admin/my-groups/${id}` },
+                    ]}
+                    description={t("changeIntro")}
+                />
                 <p className="text-muted-foreground text-sm">
                     {tm("requiredHint")}
                 </p>
                 {pending > 0 && (
-                    <p className="bg-muted max-w-2xl rounded-lg p-3 text-sm">
+                    <p className="bg-info-bg text-info-fg max-w-2xl rounded-md p-3 text-sm">
                         {t("pendingForPerson", { count: pending })}
                     </p>
                 )}
