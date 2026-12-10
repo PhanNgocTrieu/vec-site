@@ -3,9 +3,11 @@ import { fakeUsers } from "@fake-data/fixtures/users";
 import { queryLocal } from "./helpers/db";
 import { signInAs } from "./helpers/supabase-session";
 
-// 004 T013, T022: the org chart (spec US6). Exclusive: it changes the fake Media account's
-// language, gives and ends a Deacon term, changes a group lead and a reporting line, which parallel tests
-// rely on. Everything is put back.
+// 004 T013, T022, T032: the org chart (spec US6). Since v1.5 (plan D28) the page shows the
+// chart (colours, no lines) and each block's job description and people; dates and term
+// history are on the managing page. Exclusive: it changes the fake Media account's
+// language, gives and ends a Deacon term, changes a group lead, a reporting line and a
+// description, which parallel tests rely on. Everything is put back.
 test.skip(!process.env.SUPABASE_SECRET_KEY, "needs Supabase local");
 
 // Seed: Hai Chau group, Phạm Thị Hoa a plain member of it.
@@ -17,10 +19,14 @@ const AN = "bbbbbbbb-0000-4000-8000-000000000001";
 const BICH = "bbbbbbbb-0000-4000-8000-000000000002";
 const DUNG = "bbbbbbbb-0000-4000-8000-000000000006";
 
+// A block of the org chart page (Head Unit, Core Team, Small groups…) or a board of the
+// managing page: both are regions named by their heading.
 const board = (page: Page, name: string) =>
     page.getByRole("region", { name, exact: true });
 const holder = (page: Page, boardName: string, person: string) =>
     board(page, boardName).locator("[data-holder]").filter({ hasText: person });
+const colourOf = (page: Page, box: string) =>
+    page.locator(`[data-chart] g[data-box${box}]`).getAttribute("data-colour");
 
 test("Media reads the org chart in both languages, with names and roles only", async ({
     page,
@@ -37,23 +43,27 @@ test("Media reads the org chart in both languages, with names and roles only", a
         await expect(
             page.getByRole("heading", { name: "Org chart", level: 1 }),
         ).toBeVisible();
-        // Manual terms in the Core Team; group leads and deputies in the Staff Team.
-        await expect(holder(page, "Core Team", "Nguyễn Văn An")).toContainText(
-            "Deacon / Core Team (since Jan 1, 2024)",
+        // Each block: its job description and its people (no start dates, T032).
+        await expect(
+            board(page, "Head Unit").locator("[data-description]"),
+        ).toHaveText("Fake: leads the church and sets its direction.");
+        await expect(holder(page, "Core Team", "Nguyễn Văn An")).toHaveText(
+            "Nguyễn Văn An · Deacon / Core Team",
         );
-        await expect(holder(page, "Staff Team", "Nguyễn Văn An")).toContainText(
-            "Lead, Son Tra group (fake) (since Sep 1, 2024)",
+        await expect(
+            holder(page, "Small groups", "Hai Chau group (fake)"),
+        ).toContainText("Lead: Lê Hoàng Long · Deputy: Hoàng Gia Huy");
+        await expect(
+            holder(page, "System admin", "Fake System Admin"),
+        ).toBeVisible();
+        await expect(board(page, "The Assembly")).toContainText(
+            /\d+ active people/,
         );
-        await expect(holder(page, "Staff Team", "Lê Hoàng Long")).toContainText(
-            "Lead, Hai Chau group (fake)",
-        );
-        await expect(holder(page, "Staff Team", "Hoàng Gia Huy")).toContainText(
-            "Deputy, Hai Chau group (fake)",
-        );
-        // No contact details, no links to profiles, no edit button.
+        // No contact details, no dates or history, no links to profiles, no edit button.
         const main = page.getByRole("main");
         await expect(main).not.toContainText("@");
         await expect(main).not.toContainText("0900");
+        await expect(main).not.toContainText(/since|Term history/);
         await expect(main.locator('a[href^="/admin/people"]')).toHaveCount(0);
         await expect(
             page.getByRole("link", { name: "Edit org chart" }),
@@ -71,12 +81,18 @@ test("Media reads the org chart in both languages, with names and roles only", a
         await expect(
             page.getByRole("heading", { name: "Sơ đồ tổ chức", level: 1 }),
         ).toBeVisible();
-        await expect(holder(page, "Core Team", "Nguyễn Văn An")).toContainText(
-            "Chấp sự / Core Team (từ 1 thg 1, 2024)",
+        await expect(holder(page, "Core Team", "Nguyễn Văn An")).toHaveText(
+            "Nguyễn Văn An · Chấp sự / Core Team",
         );
         await expect(
-            holder(page, "Ban điều hành nhóm (Staff Team)", "Nguyễn Văn An"),
-        ).toContainText("Trưởng Nhóm Sơn Trà (giả)");
+            board(page, "Head Unit").locator("[data-description]"),
+        ).toHaveText("Giả: dẫn dắt Hội Thánh và định hướng chung.");
+        await expect(
+            holder(page, "Nhóm nhỏ", "Nhóm Sơn Trà (giả)"),
+        ).toContainText("Trưởng: Nguyễn Văn An");
+        await expect(
+            holder(page, "Quản trị hệ thống", "Fake System Admin"),
+        ).toBeVisible();
         // The drawn chart in Vietnamese too (T022).
         const chart = page.locator("[data-chart] svg");
         await expect(chart).toHaveAccessibleName("Sơ đồ tổ chức");
@@ -85,6 +101,7 @@ test("Media reads the org chart in both languages, with names and roles only", a
             "Nhóm nhỏ",
             "Trưởng: Lê Hoàng Long",
             "Phó: Hoàng Gia Huy",
+            "Quản trị hệ thống",
         ])
             await expect(chart).toContainText(text);
         await expect(chart).toContainText(
@@ -136,8 +153,8 @@ test("the Secretary gives and ends a Deacon term; group lead changes show in the
         );
 
         await page.goto("/admin/org-chart");
-        await expect(holder(page, "Core Team", "Phạm Thị Hoa")).toContainText(
-            "Deacon / Core Team (since Mar 1, 2026)",
+        await expect(holder(page, "Core Team", "Phạm Thị Hoa")).toHaveText(
+            "Phạm Thị Hoa · Deacon / Core Team",
         );
 
         // End the term: gone from the chart, kept in the history.
@@ -159,6 +176,8 @@ test("the Secretary gives and ends a Deacon term; group lead changes show in the
 
         await page.goto("/admin/org-chart");
         await expect(holder(page, "Core Team", "Phạm Thị Hoa")).toHaveCount(0);
+        // The history is on the managing page (T032).
+        await page.goto("/admin/org-chart/manage");
         await board(page, "Core Team").getByText("Term history").click();
         await expect(
             page.getByRole("list", { name: "Term history of Core Team" }),
@@ -178,9 +197,9 @@ test("the Secretary gives and ends a Deacon term; group lead changes show in the
             ).toContainText("Phạm Thị Hoa · Member", { timeout: 2_000 });
         }).toPass();
         await page.goto("/admin/org-chart");
-        await expect(holder(page, "Staff Team", "Phạm Thị Hoa")).toContainText(
-            "Lead, Hai Chau group (fake)",
-        );
+        await expect(
+            holder(page, "Small groups", "Hai Chau group (fake)"),
+        ).toContainText("Lead: Lê Hoàng Long, Phạm Thị Hoa");
         // The group's box in the drawn chart follows too (T022).
         await expect(page.locator("[data-chart] svg")).toContainText(
             /Hai Chau group \(fake\)Lead: Lê Hoàng Long,\s*Phạm Thị Hoa/,
@@ -199,8 +218,8 @@ test("the Secretary gives and ends a Deacon term; group lead changes show in the
     }
 });
 
-// 004 T022: the drawn chart (spec v1.2 US6, plan D22).
-test("the drawn chart: tiers and lines, an image on phones, changes show on the next load", async ({
+// 004 T022, T032: the drawn chart (spec US6, plans D22, D28).
+test("the drawn chart: tiers and colours without lines, an image on phones, changes show on the next load", async ({
     page,
     context,
     baseURL,
@@ -236,12 +255,18 @@ test("the drawn chart: tiers and lines, an image on phones, changes show on the 
             await expect(chart).toContainText(text);
         // Exact counts are checked in pgTAP (19): other tests add people while this runs.
         await expect(chart).toContainText(/The Assembly · \d+ active people/);
-        const [{ arrows }] = queryLocal<{ arrows: number }>(
-            `select (select count(*) from public.groups where archived_at is null and reports_to_person_id is not null)::int
-                + (select count(*) from public.board_terms where ended_on is null and reports_to_person_id is not null)::int as arrows`,
+        // No lines at all (T032): a group has the colour of the person it reports to.
+        await expect(chart.locator("polyline, line, path, marker")).toHaveCount(
+            0,
         );
-        // One arrow per reporting line.
-        await expect(chart.locator("polyline")).toHaveCount(arrows);
+        const [{ id: mediaId }] = queryLocal<{ id: string }>(
+            "select id::text from public.groups where name_en = 'Media Team'",
+        );
+        const anColour = await colourOf(page, `$=":${AN}"`);
+        expect(anColour).toMatch(/^[1-6]$/);
+        expect(await colourOf(page, `="group:${mediaId}"`)).toBe(anColour);
+        // People in the leadership have different colours (fewer than six in the seed).
+        expect(await colourOf(page, `$=":${BICH}"`)).not.toBe(anColour);
         await expect(chart).not.toContainText("@");
 
         // The image: built per request, never cached, no scripts.
@@ -288,22 +313,17 @@ test("the drawn chart: tiers and lines, an image on phones, changes show on the 
                 timeout: 2_000,
             });
         }).toPass();
-        const [{ id: mediaId, reports_to }] = queryLocal<{
-            id: string;
-            reports_to: string;
-        }>(
-            "select id::text, reports_to_person_id::text as reports_to from public.groups where name_en = 'Media Team'",
+        const [{ reports_to }] = queryLocal<{ reports_to: string }>(
+            "select reports_to_person_id::text as reports_to from public.groups where name_en = 'Media Team'",
         );
         expect(reports_to).toBe(BICH);
-        // The chart draws the Media Team's line to Bích now, no longer to An.
+        // The Media Team takes Bích's colour now, no longer An's.
         await page.goto("/admin/org-chart");
-        const mediaLine = page.locator(
-            `[data-chart] polyline[data-from="group:${mediaId}"]`,
-        );
-        await expect(mediaLine).toHaveCount(1);
-        await expect(mediaLine).toHaveAttribute(
-            "data-to",
-            new RegExp(`:${BICH}$`),
+        const bichColour = await colourOf(page, `$=":${BICH}"`);
+        expect(await colourOf(page, `="group:${mediaId}"`)).toBe(bichColour);
+        await expect(holder(page, "Ministries", "Media Team")).toHaveAttribute(
+            "data-colour",
+            bichColour!,
         );
         await page.goto("/admin/org-chart/manage");
 
@@ -323,6 +343,49 @@ test("the drawn chart: tiers and lines, an image on phones, changes show on the 
     } finally {
         queryLocal(
             `update public.groups set reports_to_person_id = '${AN}' where name_en = 'Media Team' returning id`,
+        );
+    }
+});
+
+// 004 T032 (plan D28): job descriptions are edited on the managing page.
+test("the Secretary edits a block's description in both languages", async ({
+    page,
+    context,
+    baseURL,
+}) => {
+    const [{ en, vi }] = queryLocal<{ en: string; vi: string }>(
+        "select description_en as en, description_vi as vi from public.org_chart_blocks where code = 'cell_groups'",
+    );
+    try {
+        await signInAs(context, fakeUsers.secretary, baseURL!);
+        await page.goto("/admin/org-chart/manage");
+        const blocks = page.getByRole("region", {
+            name: "What each block does",
+        });
+        await blocks.getByText("Edit the description of Small groups").click();
+        const form = blocks.getByRole("form", {
+            name: "Description of Small groups",
+        });
+        await form
+            .getByLabel("Description in English")
+            .fill("Fake T032: new description.");
+        await form
+            .getByLabel("Description in Vietnamese")
+            .fill("Giả T032: mô tả mới.");
+        await form
+            .getByRole("button", {
+                name: "Save the description of Small groups",
+            })
+            .click();
+        await expect(form.getByText("Saved.")).toBeVisible();
+
+        await page.goto("/admin/org-chart");
+        await expect(
+            board(page, "Small groups").locator("[data-description]"),
+        ).toHaveText("Fake T032: new description.");
+    } finally {
+        queryLocal(
+            `update public.org_chart_blocks set description_en = '${en}', description_vi = '${vi}' where code = 'cell_groups' returning code`,
         );
     }
 });

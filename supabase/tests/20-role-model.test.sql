@@ -147,10 +147,10 @@ select throws_ok(
 reset role;
 
 set local role authenticated;
-select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000006');
+select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000009');
 select lives_ok(
     $$insert into public.milestone_types (code, name_en, name_vi) values ('fake_type', 'Fake', 'Giả')$$,
-    'the Secretary still adds milestone types');
+    'the System admin adds milestone types (only them since plan D32)');
 reset role;
 
 -- Group lead (leader@, Long): plain members of his own group only (D19) ------------------------

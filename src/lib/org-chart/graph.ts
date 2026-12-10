@@ -2,7 +2,7 @@ import "server-only";
 import { getLocale, getTranslations } from "next-intl/server";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
-import { layoutOrgChart, type ChartLayout } from "./layout";
+import { layoutOrgChart, type ChartInput, type ChartLayout } from "./layout";
 import { renderOrgChartSvg } from "./svg";
 
 const named = {
@@ -38,16 +38,19 @@ const graphSchema = z.object({
         }),
     ),
     assembly: z.number(),
+    system_admins: z.array(z.string()),
 });
 
 /**
  * The drawn org chart for the signed-in reader, in their language: org_chart_graph()
  * (checks org_chart.view in the database), laid out and rendered as SVG. Built on every
- * request, so it always shows the current data (spec v1.2 US6).
+ * request, so it always shows the current data (spec v1.2 US6). `input` is the same data
+ * in the reader's language, for the text beside the chart (v1.5).
  */
 export async function orgChartSvg(): Promise<{
     svg: string;
     layout: ChartLayout;
+    input: ChartInput;
 }> {
     const supabase = await createClient();
     const { data, error } = await supabase.rpc("org_chart_graph");
@@ -60,40 +63,41 @@ export async function orgChartSvg(): Promise<{
             ? (row.name_vi ?? row.name_en)
             : (row.name_en ?? row.name_vi)) ?? "";
 
-    const layout = layoutOrgChart(
-        {
-            boards: graph.boards.map((b) => ({
-                id: b.id,
-                name: name(b),
-                people: b.people.map((p) => ({
-                    id: p.person_id,
-                    name: p.full_name,
-                    role: p.roles.map(name).join(", "),
-                    reportsTo: p.reports_to,
-                })),
+    const input: ChartInput = {
+        boards: graph.boards.map((b) => ({
+            id: b.id,
+            name: name(b),
+            people: b.people.map((p) => ({
+                id: p.person_id,
+                name: p.full_name,
+                role: p.roles.map(name).join(", "),
+                reportsTo: p.reports_to,
             })),
-            groups: graph.groups.map((g) => ({
-                id: g.id,
-                kind: g.kind,
-                name: name(g),
-                leads: g.leads,
-                deputies: g.deputies,
-                reportsTo: g.reports_to,
-            })),
-            assembly: graph.assembly,
-        },
-        {
-            ministries: t("chart.ministries"),
-            smallGroups: t("chart.smallGroups"),
-            leads: (names) => t("chart.leads", { names }),
-            deputies: (names) => t("chart.deputies", { names }),
-            noLead: t("chart.noLead"),
-            assembly: (count) => t("chart.assembly", { count }),
-        },
-    );
+        })),
+        groups: graph.groups.map((g) => ({
+            id: g.id,
+            kind: g.kind,
+            name: name(g),
+            leads: g.leads,
+            deputies: g.deputies,
+            reportsTo: g.reports_to,
+        })),
+        assembly: graph.assembly,
+        systemAdmins: graph.system_admins,
+    };
+    const layout = layoutOrgChart(input, {
+        ministries: t("chart.ministries"),
+        smallGroups: t("chart.smallGroups"),
+        leads: (names) => t("chart.leads", { names }),
+        deputies: (names) => t("chart.deputies", { names }),
+        noLead: t("chart.noLead"),
+        assembly: (count) => t("chart.assembly", { count }),
+        systemAdmin: t("blocks.system_admin"),
+        nobody: t("chart.nobody"),
+    });
     const svg = renderOrgChartSvg(layout, {
         title: t("title"),
         description: t("chart.description"),
     });
-    return { svg, layout };
+    return { svg, layout, input };
 }

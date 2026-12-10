@@ -228,7 +228,6 @@
         "nav": {
             "label": "Admin menu",
             "dashboard": "Dashboard",
-            "myGroups": "My groups",
             "people": "Members",
             "memberChanges": "Change requests",
             "orgChart": "Org chart",
@@ -236,6 +235,7 @@
             "titles": "Titles",
             "auditLog": "Audit log",
             "account": "My account",
+            "myMilestones": "My milestones",
             "milestoneTypes": "Milestone types",
             "waiting": "{count} waiting",
             "cellGroups": "Cell groups",
@@ -245,7 +245,9 @@
                 "management": "Management",
                 "self": "Self",
                 "system": "System"
-            }
+            },
+            "myCellGroups": "My cell groups",
+            "myDepartments": "My departments"
         }
     },
     "Login": {
@@ -826,12 +828,11 @@
     },
     "OrgChart": {
         "title": "Org chart",
-        "intro": "Who holds which role in the church's leadership, and since when. Group leads and deputies follow the Groups page.",
+        "intro": "The church's leadership and what each part does. Group leads and deputies follow the Groups page.",
         "manageButton": "Edit org chart",
         "empty": "The org chart is empty.",
         "groupLead": "Lead, {group}",
         "groupDeputy": "Deputy, {group}",
-        "roleSince": "{role} (since {date})",
         "since": "since {date}",
         "period": "{from} – {to}",
         "history": "Term history",
@@ -877,7 +878,9 @@
             "automatic": "Automatic members",
             "includeGroupLeads": "Include the lead of every group",
             "includeGroupDeputies": "Include the deputy of every group",
-            "includeBoardId": "Include everyone in another board"
+            "includeBoardId": "Include everyone in another board",
+            "descriptionVi": "Description in Vietnamese",
+            "descriptionEn": "Description in English"
         },
         "noBoard": "No other board",
         "nameHint": "At least one name is needed; the other language shows it when one is missing.",
@@ -916,22 +919,44 @@
             "deputies": "Deputy: {names}",
             "noLead": "No lead yet",
             "assembly": "The Assembly · {count, plural, one {# active person} other {# active people}}",
-            "description": "The church's leadership from the top: Head Unit, Core Team, then the ministries and small groups with their leads and deputies, then the assembly. Arrows show who reports to whom.",
+            "description": "The church's leadership from the top: Head Unit, Core Team, then the ministries and small groups with their leads and deputies, then the assembly; the System admin block on the right. Each person in the leadership has a colour, and each group has the colour of the person it reports to.",
             "imageAlt": "Org chart of the church (the same information is listed below)",
             "tapToOpen": "Tap the chart to open it full size and zoom.",
-            "textBelow": "The same information is listed below as text, with the term history."
+            "textBelow": "The same information is listed below as text, with what each block does.",
+            "nobody": "Nobody yet"
         },
         "reportsTo": "Reports to",
         "reportsToOf": "Reports to, {name}",
         "reportsToNobody": "Nobody",
         "saveReportsToOf": "Save who {name} reports to",
         "groupLines": "Reporting lines of ministries and small groups",
-        "groupLinesIntro": "Who each group reports to: the arrows in the chart. Later this also decides which groups a Core Team member may edit."
+        "groupLinesIntro": "Who each group reports to: the group takes that person's colour in the chart. This also decides which groups a Core Team member may edit.",
+        "blocksTitle": "What each block does",
+        "blocksIntro": "The job description of each block of the chart, shown under it in the reader's language.",
+        "noDescription": "No description yet.",
+        "descriptionOf": "Description of {block}",
+        "editDescriptionOf": "Edit the description of {block}",
+        "saveDescriptionOf": "Save the description of {block}",
+        "noHistory": "No terms yet.",
+        "blocks": {
+            "head_unit": "Head Unit",
+            "core_team": "Core Team",
+            "departments": "Ministries",
+            "cell_groups": "Small groups",
+            "assembly": "The Assembly",
+            "system_admin": "System admin"
+        }
     },
     "MyGroups": {
-        "title": "My groups",
-        "intro": "The groups you lead or help lead. Only you and the church's administrators see this page.",
-        "empty": "You are not the lead or deputy of any group right now.",
+        "title": {
+            "small_group": "My cell groups",
+            "ministry": "My departments"
+        },
+        "intro": "The groups you serve in and the groups you supervise. Only you and the church's administrators see this page.",
+        "empty": {
+            "small_group": "You do not lead, help lead or supervise any cell group right now.",
+            "ministry": "You do not lead, help lead or supervise any department right now."
+        },
         "notLinked": "Your account is not linked to a person in the church list yet, so no group can be shown. Ask the Secretary to link it.",
         "yourRole": "Your role: {role}",
         "memberCount": "{count, plural, =0 {No members} one {# member} other {# members}}",
@@ -976,7 +1001,18 @@
             "failed": "Something went wrong. Please try again.",
             "noChanges": "Nothing has changed. Edit a field before sending.",
             "invalid": "A value does not fit. Check the fields and try again."
-        }
+        },
+        "groupTitle": "My group",
+        "pic": "In charge (PIC)",
+        "picIntro": "Groups where you are the lead or the deputy.",
+        "care": "Supervising (Care)",
+        "careIntro": "Groups that report to you."
+    },
+    "MyMilestones": {
+        "title": "My milestones",
+        "intro": "The milestones in your faith journey recorded by the church, oldest first. The Head Unit and Core Team record them; ask them if something is missing or wrong.",
+        "empty": "No milestones are recorded for you yet.",
+        "notLinked": "Your account is not linked to a person in the church list yet, so no milestones can be shown. Ask the Secretary to link it."
     },
     "MemberChanges": {
         "title": "Change requests",

@@ -184,21 +184,28 @@ Thứ tự theo ưu tiên của chủ dự án: sơ đồ hình trước (T020, 
   - **Hoàn thành khi**: unit test menu theo từng vai trò giả (phần rỗng thì ẩn); e2e: menu máy tính và điện thoại có đúng phần và mục cho Quản trị hệ thống, Head Unit, Chấp sự, Trưởng nhóm, Media; mục sáng đúng ở Nhóm nhỏ và Ban ngành; `check:ui` hai ngôn ngữ, máy tính và điện thoại.
   - Xong 2026-12-10. `nav-items.ts` có `section` và `group`, `navSections()`; `AdminNav` hiện tiêu đề phần (danh sách có tên phần cho trình đọc màn hình) và nhóm Phục vụ. `/admin/cell-groups`, `/admin/departments` dùng chung `groups/GroupList.tsx` (lọc Đang hoạt động/Đã lưu trữ); `/admin/groups` chuyển về Ban ngành; thêm nhóm nhận `?kind=`; trang nhóm quay lại đúng danh sách. Nút Gia đình ở trang Tín hữu. Mục Tài khoản và Nhóm của tôi ở phần Cá nhân (đổi tên khi làm T031, T033). pgTAP 670; unit 340; e2e 308 qua.
 
-- [ ] **T031: Nhóm nhỏ của tôi, Ban ngành của tôi** (US10 v1.5, D30; sau T030)
+- [x] **T031: Nhóm nhỏ của tôi, Ban ngành của tôi** (US10 v1.5, D30; sau T030)
   - `/admin/my-cell-groups`, `/admin/my-departments` (thay mục Nhóm của tôi), trong phần Cá nhân; mỗi trang có phần Đảm nhiệm (PIC) và Giám sát (Care).
   - **Hoàn thành khi**: e2e: Trưởng nhóm nhỏ chỉ có Nhóm nhỏ của tôi (phần Đảm nhiệm); Chấp sự (Trưởng Sơn Trà, Media báo cáo cho mình) có Sơn Trà ở Đảm nhiệm và Media ở Giám sát, Media mở trang nhóm sửa được; người không có nhóm nào không thấy hai mục; `check:ui` hai ngôn ngữ.
+  - Xong 2026-12-10. Hàm `my_group_overview()` (PIC: Trưởng/Phó; Care: nhóm báo cáo cho mình), `MyGroupList` dùng chung cho `/admin/my-cell-groups`, `/admin/my-departments`; mục menu chỉ hiện khi có nhóm loại đó; `/admin/my-groups` chuyển về Nhóm nhỏ của tôi. pgTAP 24; e2e `my-groups.exclusive`, `admin-shell`.
 
-- [ ] **T032: Sơ đồ dùng màu và mô tả công việc** (US6 v1.5, D28)
+- [x] **T032: Sơ đồ dùng màu và mô tả công việc** (US6 v1.5, D28)
   - Migration `org_chart_blocks` (RLS, nhật ký, pgTAP), dữ liệu giả cho mô tả; khối Quản trị hệ thống. Sơ đồ (máy tính và ảnh điện thoại): bỏ mọi đường nối, tô màu theo người nhận báo cáo; bỏ ngày bắt đầu và lịch sử khỏi trang xem, lịch sử chuyển sang trang quản lý; sửa mô tả ở trang quản lý.
   - **Hoàn thành khi**: pgTAP cho `org_chart_blocks`; e2e: nhóm có màu của người nhận báo cáo, sơ đồ không có đường nối nào, mô tả hiện đúng ngôn ngữ, Thư ký sửa mô tả, Media không sửa được; `check:ui` hai ngôn ngữ, máy tính và điện thoại (tương phản màu qua axe).
+  - Xong 2026-12-10. Bảng `org_chart_blocks` (RLS, chỉ sửa hai cột mô tả, nhật ký), mô tả giả ở `fake-data/seed/09-org-chart-blocks.sql`; `org_chart_graph()` thêm Quản trị hệ thống. Sơ đồ không còn đường nối, màu `--org-1`…`--org-6`; trang xem: sơ đồ và công việc từng khối (mô tả, người trong khối, ô màu); trang quản lý: sửa mô tả, lịch sử nhiệm kỳ. pgTAP 26; unit layout, token; e2e `org-chart.exclusive`.
 
 - [ ] **T034: Mọi thay đổi hồ sơ qua yêu cầu** (US2, US3, US11 v1.5, D31; gia đình cũng qua yêu cầu)
   - Migration: `member_changes.request`, `members.create`, phạm vi gửi và duyệt, không tự duyệt, mở rộng trường; bỏ quyền sửa `people` trực tiếp. Form sửa hồ sơ thành form gửi yêu cầu (dùng chung); Phó nhóm có nút gửi; trang Yêu cầu sửa hồ sơ chỉ hiện yêu cầu mình được duyệt. Sửa test T009, T024 theo.
   - **Hoàn thành khi**: pgTAP: ai gửi được cho ai, ai duyệt được yêu cầu nào, không tự duyệt, Thư ký và Quản trị hệ thống không sửa được `people`; e2e: Phó nhóm gửi, Chấp sự giám sát duyệt; Head Unit gửi, Core Team Leader duyệt; Thư ký thêm người mới được, không có nút sửa; gia đình mới và chuyển gia đình qua yêu cầu; `check:ui` hai ngôn ngữ.
 
-- [ ] **T035: Cột mốc theo quyền mới** (US4 v1.5, D32)
+- [x] **T035: Cột mốc theo quyền mới** (US4 v1.5, D32)
   - Migration `milestones.manage`, `my_milestones()`; `milestone_types.manage` chỉ Quản trị hệ thống. Trang Cột mốc của tôi trong phần Cá nhân.
   - **Hoàn thành khi**: pgTAP và e2e: Chấp sự đánh dấu cột mốc, Thư ký không; mỗi người xem cột mốc của mình; Thư ký không vào trang loại cột mốc; `check:ui` hai ngôn ngữ.
+  - Xong 2026-12-10. Quyền `milestones.manage` (Head Unit, Core Team Leader, Core Team), policy ghi cột mốc theo quyền mới; Thư ký bỏ `milestone_types.manage`; form hồ sơ chỉ đề nghị cột mốc Chuyển đi/Qua đời cho người có quyền; `my_milestones()` và trang `/admin/my-milestones` (phần Cá nhân, mọi người dùng). pgTAP 25 (sửa 01, 04, 12, 17, 20); e2e `people-profile`, `people-edit`, `admin-shell`.
+
+- [ ] **T036: Phiên bị thu hồi khi đổi ngôn ngữ** (phát hiện 2026-12-10, chủ dự án duyệt; làm cùng đợt T034, T015, T033)
+  - Token còn hạn nhưng phiên đã bị thu hồi (đăng xuất mọi thiết bị, database local bị reset): trang vẫn mở vì `getClaims()` chỉ kiểm chữ ký, nhưng `saveOwnProfile()` gọi `auth.updateUser()` thì Supabase báo phiên không còn (`AuthSessionMissingError`) và người dùng thấy trang lỗi; ngôn ngữ đã lưu vào hồ sơ mà cookie chưa đổi. Sửa: khi Supabase báo phiên không còn, đăng xuất ở trình duyệt này và chuyển về `/admin/login` (như `requireActiveUser()` làm với tài khoản bị vô hiệu hóa); không để lưu dở.
+  - **Hoàn thành khi**: e2e: xóa phiên của tài khoản giả trong database, bấm đổi ngôn ngữ ở đầu trang (và lưu ở trang Tài khoản) thì về trang đăng nhập, không có trang lỗi; `check:ui` trang Tài khoản hai ngôn ngữ.
 
 - [ ] **T033: Thông tin cá nhân** (US14, D29; sau T015)
   - Hàm `update_my_person()` (pgTAP), trang `/admin/account` thành Thông tin cá nhân: sửa thông tin cơ bản của mình, cộng thiết lập tài khoản hiện có.

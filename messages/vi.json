@@ -228,7 +228,6 @@
         "nav": {
             "label": "Menu quản lý",
             "dashboard": "Tổng quan",
-            "myGroups": "Nhóm của tôi",
             "people": "Tín hữu",
             "memberChanges": "Yêu cầu sửa hồ sơ",
             "orgChart": "Sơ đồ tổ chức",
@@ -236,6 +235,7 @@
             "titles": "Chức danh",
             "auditLog": "Nhật ký thao tác",
             "account": "Tài khoản của tôi",
+            "myMilestones": "Cột mốc của tôi",
             "milestoneTypes": "Loại cột mốc",
             "waiting": "{count} đang chờ",
             "cellGroups": "Nhóm nhỏ",
@@ -245,7 +245,9 @@
                 "management": "Quản lý",
                 "self": "Cá nhân",
                 "system": "Hệ thống"
-            }
+            },
+            "myCellGroups": "Nhóm nhỏ của tôi",
+            "myDepartments": "Ban ngành của tôi"
         }
     },
     "Login": {
@@ -826,12 +828,11 @@
     },
     "OrgChart": {
         "title": "Sơ đồ tổ chức",
-        "intro": "Ai đang giữ vai trò gì trong bộ máy Hội Thánh, từ khi nào. Trưởng và Phó các nhóm lấy theo trang Nhóm.",
+        "intro": "Bộ máy Hội Thánh và công việc của từng khối. Trưởng và Phó các nhóm lấy theo trang Nhóm.",
         "manageButton": "Sửa sơ đồ",
         "empty": "Sơ đồ tổ chức chưa có ai.",
         "groupLead": "Trưởng {group}",
         "groupDeputy": "Phó {group}",
-        "roleSince": "{role} (từ {date})",
         "since": "từ {date}",
         "period": "{from} – {to}",
         "history": "Lịch sử nhiệm kỳ",
@@ -877,7 +878,9 @@
             "automatic": "Thành viên tự động",
             "includeGroupLeads": "Gồm Trưởng các nhóm",
             "includeGroupDeputies": "Gồm Phó các nhóm",
-            "includeBoardId": "Gồm mọi người của ban khác"
+            "includeBoardId": "Gồm mọi người của ban khác",
+            "descriptionVi": "Mô tả tiếng Việt",
+            "descriptionEn": "Mô tả tiếng Anh"
         },
         "noBoard": "Không gồm ban nào",
         "nameHint": "Cần ít nhất một tên; thiếu tên ngôn ngữ nào thì hiện tên còn lại.",
@@ -916,22 +919,44 @@
             "deputies": "Phó: {names}",
             "noLead": "Chưa có Trưởng",
             "assembly": "Hội chúng · {count} người đang sinh hoạt",
-            "description": "Bộ máy Hội Thánh từ trên xuống: Head Unit, Core Team, rồi các ban ngành và nhóm nhỏ với Trưởng và Phó, rồi hội chúng. Mũi tên chỉ ai báo cáo cho ai.",
+            "description": "Bộ máy Hội Thánh từ trên xuống: Head Unit, Core Team, rồi các ban ngành và nhóm nhỏ với Trưởng và Phó, rồi hội chúng; khối Quản trị hệ thống ở bên phải. Mỗi người trong Ban quản trị có một màu, mỗi nhóm mang màu của người nhóm báo cáo cho.",
             "imageAlt": "Sơ đồ tổ chức Hội Thánh (cùng thông tin có ở danh sách bên dưới)",
             "tapToOpen": "Bấm vào sơ đồ để mở lớn và phóng to.",
-            "textBelow": "Cùng thông tin được liệt kê bên dưới, kèm lịch sử nhiệm kỳ."
+            "textBelow": "Cùng thông tin được liệt kê bên dưới, kèm công việc của từng khối.",
+            "nobody": "Chưa có ai"
         },
         "reportsTo": "Báo cáo cho",
         "reportsToOf": "Báo cáo cho, {name}",
         "reportsToNobody": "Không ai",
         "saveReportsToOf": "Lưu người mà {name} báo cáo cho",
         "groupLines": "Đường báo cáo của ban ngành và nhóm nhỏ",
-        "groupLinesIntro": "Mỗi nhóm báo cáo cho ai: các mũi tên trên sơ đồ. Về sau, việc này cũng quyết định thành viên Core Team được sửa những nhóm nào."
+        "groupLinesIntro": "Mỗi nhóm báo cáo cho ai: nhóm mang màu của người đó trên sơ đồ. Việc này cũng quyết định thành viên Core Team được sửa những nhóm nào.",
+        "blocksTitle": "Công việc của từng khối",
+        "blocksIntro": "Mô tả công việc của từng khối trong sơ đồ, hiện bên dưới sơ đồ theo ngôn ngữ của người xem.",
+        "noDescription": "Chưa có mô tả.",
+        "descriptionOf": "Mô tả của {block}",
+        "editDescriptionOf": "Sửa mô tả của {block}",
+        "saveDescriptionOf": "Lưu mô tả của {block}",
+        "noHistory": "Chưa có nhiệm kỳ nào.",
+        "blocks": {
+            "head_unit": "Head Unit",
+            "core_team": "Core Team",
+            "departments": "Ban ngành",
+            "cell_groups": "Nhóm nhỏ",
+            "assembly": "Hội chúng",
+            "system_admin": "Quản trị hệ thống"
+        }
     },
     "MyGroups": {
-        "title": "Nhóm của tôi",
-        "intro": "Các nhóm bạn làm Trưởng hoặc Phó. Chỉ bạn và người quản trị của Hội Thánh thấy trang này.",
-        "empty": "Hiện bạn không là Trưởng hay Phó của nhóm nào.",
+        "title": {
+            "small_group": "Nhóm nhỏ của tôi",
+            "ministry": "Ban ngành của tôi"
+        },
+        "intro": "Các nhóm bạn đang phục vụ và các nhóm bạn giám sát. Chỉ bạn và người quản trị của Hội Thánh xem được trang này.",
+        "empty": {
+            "small_group": "Hiện bạn không là Trưởng, Phó hay người giám sát nhóm nhỏ nào.",
+            "ministry": "Hiện bạn không là Trưởng, Phó hay người giám sát ban ngành nào."
+        },
         "notLinked": "Tài khoản của bạn chưa gắn với một người trong danh sách Hội Thánh nên chưa hiện được nhóm nào. Nhờ Thư ký gắn giúp.",
         "yourRole": "Vai trò của bạn: {role}",
         "memberCount": "{count, plural, =0 {Chưa có thành viên} other {# thành viên}}",
@@ -976,7 +1001,18 @@
             "failed": "Có lỗi xảy ra. Vui lòng thử lại.",
             "noChanges": "Chưa có gì thay đổi. Hãy sửa ít nhất một ô trước khi gửi.",
             "invalid": "Có giá trị không hợp lệ. Hãy kiểm tra lại các ô."
-        }
+        },
+        "groupTitle": "Nhóm của tôi",
+        "pic": "Đảm nhiệm (PIC)",
+        "picIntro": "Nhóm bạn là Trưởng hoặc Phó.",
+        "care": "Giám sát (Care)",
+        "careIntro": "Nhóm báo cáo cho bạn."
+    },
+    "MyMilestones": {
+        "title": "Cột mốc của tôi",
+        "intro": "Các cột mốc trong hành trình đức tin của bạn mà Hội Thánh đã ghi lại, cũ nhất trước. Head Unit và Core Team ghi các cột mốc này; nếu thiếu hoặc sai, hãy báo họ.",
+        "empty": "Chưa có cột mốc nào được ghi cho bạn.",
+        "notLinked": "Tài khoản của bạn chưa được gắn với một người trong danh sách Hội Thánh nên chưa xem được cột mốc. Hãy nhờ Thư ký gắn tài khoản."
     },
     "MemberChanges": {
         "title": "Yêu cầu sửa hồ sơ",

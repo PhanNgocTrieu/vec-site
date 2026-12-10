@@ -3,7 +3,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { z } from "zod";
-import { requirePermission } from "@/lib/auth/permissions";
+import { can, requirePermission } from "@/lib/auth/permissions";
 import { createClient } from "@/lib/supabase/server";
 import { emptyPerson } from "@/lib/validation/person";
 import { PersonForm } from "../../PersonForm";
@@ -22,7 +22,7 @@ type Named = { name_en: string | null; name_vi: string | null };
 export default async function EditPersonPage({
     params,
 }: PageProps<"/admin/people/[id]/edit">) {
-    await requirePermission("members.manage");
+    const user = await requirePermission("members.manage");
     const { id } = await params;
     if (!z.uuid().safeParse(id).success) notFound();
     const t = await getTranslations("Members");
@@ -97,6 +97,7 @@ export default async function EditPersonPage({
                 personId={p.id}
                 version={p.version}
                 memberships={memberships}
+                canMarkMilestones={can(user, "milestones.manage")}
                 defaults={{
                     ...emptyPerson(),
                     fullName: p.full_name,

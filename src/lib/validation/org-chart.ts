@@ -41,3 +41,13 @@ export type BoardRoleInput = z.input<typeof boardRoleSchema>;
 
 /** A real calendar date as YYYY-MM-DD (a term's start or end). */
 export const termDateSchema = z.iso.date("date");
+
+export const BLOCK_DESCRIPTION_MAX = 1000;
+
+/** The job description of an org chart block in both languages (plan D28); may be empty. */
+export const blockDescriptionSchema = z.object({
+    descriptionEn: z.string().trim().max(BLOCK_DESCRIPTION_MAX, "tooLong"),
+    descriptionVi: z.string().trim().max(BLOCK_DESCRIPTION_MAX, "tooLong"),
+});
+
+export type BlockDescriptionInput = z.input<typeof blockDescriptionSchema>;

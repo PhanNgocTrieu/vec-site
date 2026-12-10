@@ -305,15 +305,18 @@ Nhiệm vụ Thư ký, Thủ quỹ, Media, Người kiểm đếm giữ như cũ
     - (Làm ở T014) D25 theo v1.5: bỏ `pastoral_notes.access` của `leader`; ba policy của `pastoral_notes` dùng `pastoral_notes.access` và `members.view`; tên người viết đọc qua `pastoral_note_thread(person)` (`security definer`, báo lỗi 42501 cho người không có quyền), như `group_comment_thread` ở T025.
     - (Làm ở T029) D26: migration `20261210130000_comments_for_admins.sql`.
     - (Làm ở T030) D27: route `/admin/cell-groups`, `/admin/departments` (`groups/GroupList.tsx`), `/admin/groups` chuyển hướng về Ban ngành; Tài khoản và Nhóm của tôi tạm ở phần Cá nhân cho tới T031, T033.
+    - (Làm ở T031) D30: hàm `my_group_overview()` (`security definer`): nhóm của người đang đăng nhập (Trưởng/Phó: `lead`, `deputy`; nhóm báo cáo cho mình: `care`; nhóm vừa là PIC vừa là Care chỉ hiện ở PIC), kèm số thành viên hiện tại; layout đọc một lần để biết hiện mục menu nào. `/admin/my-groups` chuyển về Nhóm nhỏ của tôi. Nhóm PIC mở `/admin/my-groups/[id]` khi có `my_groups.access`, còn lại mở trang nhóm.
+    - (Làm ở T032) D28: bảng `org_chart_blocks` có thêm `sort_order` (thứ tự hiện); API chỉ sửa được hai cột mô tả (quyền theo cột), không thêm, không xóa khối. `org_chart_graph()` thêm `system_admins` (họ tên tài khoản đang hoạt động có nhiệm vụ Quản trị hệ thống). Màu: mỗi người trong các ban của sơ đồ lấy màu theo thứ tự xuất hiện (vòng lại sau sáu màu); bảng màu ở `tokens.css` và `brand-colors.ts` (ảnh SVG không đọc được CSS), unit test giữ hai nơi khớp. Ở phần mô tả bên dưới sơ đồ, ban đầu tiên (theo thứ tự) là khối Head Unit, các ban còn lại là khối Core Team, như các tầng của sơ đồ.
+    - (Làm ở T035) D32: ba policy ghi của `milestones` cần `milestones.manage` và `members.view`. Form hồ sơ chỉ đề nghị thêm cột mốc "Chuyển đi"/"Qua đời" cho người có `milestones.manage` (Thư ký không còn thấy ô này; server từ chối nếu gửi thẳng). `my_milestones()` trả cả ghi chú của cột mốc cho chính người đó.
 - (v1.5) Migration: bỏ `pastoral_notes.access` của `leader` và phạm vi D25 (T014); `org_chart_blocks` (D28); `update_my_person()` (D29); quyền và phạm vi gửi, duyệt yêu cầu (D31); `milestones.manage`, `my_milestones()` (D32).
 
 ### 11.4 Màn hình
 
 | Đường dẫn | Ai | Nội dung |
 |---|---|---|
-| `/admin/org-chart` | `org_chart.view` | Sơ đồ hình (máy tính: SVG trong trang; điện thoại: ảnh bấm để mở lớn), rồi danh sách theo ban và lịch sử nhiệm kỳ (T013) |
+| `/admin/org-chart` | `org_chart.view` | Sơ đồ hình (máy tính: SVG trong trang; điện thoại: ảnh bấm để mở lớn), ~~rồi danh sách theo ban và lịch sử nhiệm kỳ (T013)~~ (v1.5, T032) rồi công việc của từng khối: mô tả và người trong khối, không ngày bắt đầu |
 | `/admin/org-chart/chart.svg` | `org_chart.view` | Ảnh sơ đồ, luôn dựng mới |
-| `/admin/org-chart/manage` | `org_chart.manage` | Như T013, thêm "báo cáo cho" ở mỗi nhiệm kỳ; mục **Đường báo cáo của các nhóm** (mỗi nhóm một ô chọn người trong Ban quản trị), nhắc nhóm chưa có đường báo cáo |
+| `/admin/org-chart/manage` | `org_chart.manage` | Như T013, thêm "báo cáo cho" ở mỗi nhiệm kỳ; mục **Đường báo cáo của các nhóm** (mỗi nhóm một ô chọn người trong Ban quản trị), nhắc nhóm chưa có đường báo cáo; (v1.5, T032) sửa mô tả từng khối, lịch sử nhiệm kỳ của từng ban |
 | `/admin/groups`, `/admin/groups/[id]` | như cũ; (v1.3) Trưởng/Phó qua `groups.view` | Nút sửa theo `managed_group_ids()`; ô bình luận (D21); (v1.3) thành viên đọc qua `group_roster()`, tên chỉ liên kết hồ sơ khi có `members.view` (D24) |
 | `/admin/my-groups`, `/admin/my-groups/[id]` | `my_groups.access` | Nhóm mình; thành viên (họ tên, vai trò, điện thoại, email); Trưởng: thêm, bớt thành viên, gửi yêu cầu sửa; Phó: xem; cả hai: bình luận |
 | `/admin/member-changes` | `member_changes.review` | Yêu cầu chờ duyệt: trường nào đổi từ gì sang gì, cảnh báo khi hồ sơ đã đổi; Duyệt, Từ chối (kèm lý do) |

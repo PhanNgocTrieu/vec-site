@@ -1,4 +1,5 @@
 import type { Permission } from "@/lib/auth/permissions";
+import type { GroupKind } from "@/lib/validation/group";
 import {
     GROUP_PAGE_PERMISSIONS,
     PEOPLE_PAGE_PERMISSIONS,
@@ -12,7 +13,9 @@ export type NavKey =
     | "cellGroups"
     | "departments"
     | "account"
-    | "myGroups"
+    | "myMilestones"
+    | "myCellGroups"
+    | "myDepartments"
     | "titles"
     | "users"
     | "milestoneTypes"
@@ -45,6 +48,8 @@ export type NavItem = {
  */
 export const NAV_ITEMS: readonly (NavItem & {
     permission?: Permission | readonly Permission[];
+    /** Shown only to users with at least one group of this kind (PIC or Care, D30). */
+    myGroupKind?: GroupKind;
 })[] = [
     { key: "dashboard", href: "/admin", section: "top" },
     {
@@ -82,12 +87,20 @@ export const NAV_ITEMS: readonly (NavItem & {
         permission: GROUP_PAGE_PERMISSIONS,
     },
     { key: "account", href: "/admin/account", section: "self" },
-    // Groups the user leads or deputizes (004 US10, plan D18).
+    // Every user's own milestones, read only (004 US4 v1.5, plan D32).
+    { key: "myMilestones", href: "/admin/my-milestones", section: "self" },
+    // Groups the user serves in (PIC) or supervises (Care) (004 US10 v1.5, plan D30).
     {
-        key: "myGroups",
-        href: "/admin/my-groups",
+        key: "myCellGroups",
+        href: "/admin/my-cell-groups",
         section: "self",
-        permission: "my_groups.access",
+        myGroupKind: "small_group",
+    },
+    {
+        key: "myDepartments",
+        href: "/admin/my-departments",
+        section: "self",
+        myGroupKind: "ministry",
     },
     {
         key: "titles",
@@ -115,16 +128,21 @@ export const NAV_ITEMS: readonly (NavItem & {
     },
 ];
 
-/** The menu entries this user may see, in display order. */
+/**
+ * The menu entries this user may see, in display order. `myGroupKinds`: the kinds of
+ * group the user has in My cell groups / My departments (my_group_overview()).
+ */
 export function visibleNavItems(
     has: (permission: Permission) => boolean,
+    myGroupKinds: readonly GroupKind[] = [],
 ): NavItem[] {
     return NAV_ITEMS.filter(
         (i) =>
-            !i.permission ||
-            (typeof i.permission === "string"
-                ? has(i.permission)
-                : i.permission.some(has)),
+            (!i.myGroupKind || myGroupKinds.includes(i.myGroupKind)) &&
+            (!i.permission ||
+                (typeof i.permission === "string"
+                    ? has(i.permission)
+                    : i.permission.some(has))),
     ).map(({ key, href, section, group }) => ({ key, href, section, group }));
 }
 

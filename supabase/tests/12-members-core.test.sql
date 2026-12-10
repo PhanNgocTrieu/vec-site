@@ -2,7 +2,7 @@
 -- Who reads and writes what (plan 3.4), triggers (search text, version, household archive,
 -- account link) and the audit trail. Fake data: fake-data/seed/03-members.sql (15 people).
 begin;
-select plan(53);
+select plan(54);
 
 -- Structure --------------------------------------------------------------------------------
 select has_table('public', 'people', 'people table exists');
@@ -123,12 +123,25 @@ select throws_ok(
     '23514', null, 'a household member needs a relation');
 select throws_ok(
     $$insert into public.milestones (person_id, type_code, occurred_on, precision)
+      values ('bbbbbbbb-0000-4000-8000-000000000099', 'baptized', '2010-01-01', 'year')$$,
+    '42501', null, 'secretary does not mark milestones (milestones.manage, plan D32)');
+reset role;
+
+-- Milestones are marked by the Head Unit (plan D32).
+set local role authenticated;
+set local request.jwt.claims = '{"sub": "aaaaaaaa-0000-4000-8000-000000000001", "role": "authenticated"}';
+select throws_ok(
+    $$insert into public.milestones (person_id, type_code, occurred_on, precision)
       values ('bbbbbbbb-0000-4000-8000-000000000099', 'baptized', '2010-05-01', 'year')$$,
     '23514', null, 'a year-only date is stored as 1 January');
 select lives_ok(
     $$insert into public.milestones (person_id, type_code, occurred_on, precision)
       values ('bbbbbbbb-0000-4000-8000-000000000099', 'baptized', '2010-01-01', 'year')$$,
-    'secretary adds a year-only milestone');
+    'head unit adds a year-only milestone');
+reset role;
+
+set local role authenticated;
+set local request.jwt.claims = '{"sub": "aaaaaaaa-0000-4000-8000-000000000006", "role": "authenticated"}';
 
 -- Household archive: Bích's household (Bích and Dũng) empties, then gets someone back.
 update public.people set household_id = null, household_relation = null
@@ -172,7 +185,7 @@ select is(
     'Fake Đã Sửa', 'audit: before and after are kept');
 select is(
     (select count(*)::int from audit.log
-     where table_name = 'public.milestones' and actor_id = 'aaaaaaaa-0000-4000-8000-000000000006'),
+     where table_name = 'public.milestones' and actor_id = 'aaaaaaaa-0000-4000-8000-000000000001'),
     1, 'audit: milestones are logged');
 select is(
     (select count(*)::int from audit.log

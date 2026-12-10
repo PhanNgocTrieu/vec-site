@@ -14,12 +14,20 @@ const only = (...held: Permission[]) => {
 };
 
 describe("admin menu", () => {
-    it("shows only the dashboard and the account page without permissions", () => {
-        expect(keys(() => false)).toEqual(["dashboard", "account"]);
+    it("shows only the dashboard and the personal pages without permissions", () => {
+        expect(keys(() => false)).toEqual([
+            "dashboard",
+            "account",
+            "myMilestones",
+        ]);
     });
 
     it("keeps the agreed order: top, management, self, system (004 US13)", () => {
-        expect(keys(() => true)).toEqual([
+        expect(
+            visibleNavItems(() => true, ["small_group", "ministry"]).map(
+                (i) => i.key,
+            ),
+        ).toEqual([
             "dashboard",
             "orgChart",
             "memberChanges",
@@ -27,7 +35,9 @@ describe("admin menu", () => {
             "cellGroups",
             "departments",
             "account",
-            "myGroups",
+            "myMilestones",
+            "myCellGroups",
+            "myDepartments",
             "titles",
             "users",
             "milestoneTypes",
@@ -46,7 +56,7 @@ describe("admin menu", () => {
             ]),
         ).toEqual([
             ["top", ["dashboard"]],
-            ["self", ["account"]],
+            ["self", ["account", "myMilestones"]],
             ["system", ["users"]],
         ]);
     });
@@ -65,16 +75,19 @@ describe("admin menu", () => {
             "dashboard",
             "people",
             "account",
+            "myMilestones",
         ]);
         // Group leads and deputies use "My groups" instead (004 T021, plan D18).
         expect(keys(only("members.view_led"))).toEqual([
             "dashboard",
             "account",
+            "myMilestones",
         ]);
         expect(keys(only("members.lookup"))).toEqual([
             "dashboard",
             "people",
             "account",
+            "myMilestones",
         ]);
     });
 
@@ -85,6 +98,7 @@ describe("admin menu", () => {
                 "cellGroups",
                 "departments",
                 "account",
+                "myMilestones",
             ]);
         }
     });
@@ -94,10 +108,12 @@ describe("admin menu", () => {
             "dashboard",
             "orgChart",
             "account",
+            "myMilestones",
         ]);
         expect(keys(only("org_chart.manage"))).toEqual([
             "dashboard",
             "account",
+            "myMilestones",
         ]);
     });
 
@@ -105,17 +121,31 @@ describe("admin menu", () => {
         expect(keys(only("milestone_types.manage"))).toEqual([
             "dashboard",
             "account",
+            "myMilestones",
             "milestoneTypes",
         ]);
-        expect(keys(only("members.manage"))).toEqual(["dashboard", "account"]);
+        expect(keys(only("members.manage"))).toEqual([
+            "dashboard",
+            "account",
+            "myMilestones",
+        ]);
     });
 
-    it("shows My groups to group leads and deputies, under Self (004 T023)", () => {
+    it("shows My cell groups and My departments by the user's own groups (004 T031)", () => {
+        // Not a permission: the kinds of group the user leads, deputizes or supervises.
         expect(keys(only("my_groups.access"))).toEqual([
             "dashboard",
             "account",
-            "myGroups",
+            "myMilestones",
         ]);
+        expect(
+            visibleNavItems(() => false, ["small_group"]).map((i) => i.key),
+        ).toEqual(["dashboard", "account", "myMilestones", "myCellGroups"]);
+        expect(
+            visibleNavItems(() => false, ["ministry", "ministry"]).map(
+                (i) => i.key,
+            ),
+        ).toEqual(["dashboard", "account", "myMilestones", "myDepartments"]);
     });
 
     it("shows change requests to reviewers only (004 T024)", () => {
@@ -123,12 +153,13 @@ describe("admin menu", () => {
             "dashboard",
             "memberChanges",
             "account",
+            "myMilestones",
         ]);
         expect(keys(only("members.manage"))).not.toContain("memberChanges");
     });
 
     it("shows everything with every permission, without the permission codes", () => {
-        const items = visibleNavItems(() => true);
+        const items = visibleNavItems(() => true, ["small_group", "ministry"]);
         expect(items).toHaveLength(NAV_ITEMS.length);
         expect(items.every((i) => !("permission" in i))).toBe(true);
     });

@@ -34,7 +34,9 @@ export type Permission =
     | "my_groups.access"
     | "member_changes.review"
     | "groups.comment_all"
-    | "milestone_types.manage";
+    | "milestone_types.manage"
+    // 004-members v1.5 (T035)
+    | "milestones.manage";
 
 export const LOGIN_PATH = "/admin/login";
 export const FORBIDDEN_PATH = "/admin/forbidden";

@@ -1,10 +1,16 @@
 import type { Metadata } from "next";
-import { getFormatter, getLocale, getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { can, requirePermission } from "@/lib/auth/permissions";
 import { orgChartSvg } from "@/lib/org-chart/graph";
+import { ORG_COLOURS } from "@/lib/org-chart/layout";
+import {
+    ORG_CHART_BLOCKS,
+    orgChartBlocks,
+    type OrgChartBlock,
+} from "@/lib/org-chart/blocks";
 import { createClient } from "@/lib/supabase/server";
 
 // Admin pages render per request (see the admin layout).
@@ -15,70 +21,94 @@ export async function generateMetadata(): Promise<Metadata> {
     return { title: t("title") };
 }
 
-type Named = { name_en: string | null; name_vi: string | null };
-type Entry = Named & { kind: string; started_on: string };
+type Holder = { key: string; name: string; detail?: string; colour?: number };
+
+/** A small square in a palette colour (the token, never a raw value); decorative. */
+function Swatch({ colour }: { colour?: number }) {
+    return (
+        <span
+            aria-hidden
+            className="inline-block size-3 shrink-0 rounded-sm border"
+            style={
+                colour === undefined
+                    ? undefined
+                    : {
+                          backgroundColor: `var(--org-${(colour % ORG_COLOURS) + 1})`,
+                      }
+            }
+        />
+    );
+}
 
 /**
- * The org chart (004 US6) for everyone with org_chart.view. On top, the drawn chart
- * (spec v1.2: tiers and reporting lines; inline on wide screens, an image to open full
- * size on phones). Below, the same as text: boards, who holds which role (manual terms,
- * plus group leads and deputies when a board includes them) and since when, and each
- * board's term history. Read through org_chart_graph(), org_chart() and
- * org_chart_history(): names and roles only, never contact details.
+ * The org chart (004 US6) for everyone with org_chart.view. Since v1.5 (plan D28) only
+ * the drawn chart (no lines: colours show who reports to whom; inline on wide screens, an
+ * image to open full size on phones) and, for each of its six blocks, its job description
+ * and who is in it. Start dates and term history are on the managing page. Read through
+ * org_chart_graph() and org_chart_blocks: names and roles only, never contact details.
  */
 export default async function OrgChartPage() {
     const user = await requirePermission("org_chart.view");
     const t = await getTranslations("OrgChart");
     const locale = await getLocale();
-    const format = await getFormatter();
-    const name = (row: Named) =>
-        (locale === "vi"
-            ? (row.name_vi ?? row.name_en)
-            : (row.name_en ?? row.name_vi)) ?? "";
-    const date = (value: string) =>
-        // Noon UTC: the same calendar day in Vietnam whatever the server's zone.
-        format.dateTime(new Date(`${value}T12:00:00Z`), {
-            dateStyle: "medium",
-        });
-    const roleName = (e: { kind: string } & Named) =>
-        e.kind === "group_lead"
-            ? t("groupLead", { group: name(e) })
-            : e.kind === "group_deputy"
-              ? t("groupDeputy", { group: name(e) })
-              : name(e);
 
-    const chart = await orgChartSvg();
     const supabase = await createClient();
-    const { data, error } = await supabase.rpc("org_chart");
-    if (error) throw error;
-    // Rows come ordered by board, then role: keep that order.
-    const boards = new Map<
-        string,
-        Named & { people: { fullName: string; roles: Entry[] }[] }
-    >();
-    for (const row of data) {
-        const board = boards.get(row.board_id) ?? {
-            name_en: row.board_name_en,
-            name_vi: row.board_name_vi,
-            people: [],
-        };
-        board.people.push({
-            fullName: row.full_name,
-            roles: row.roles as Entry[],
-        });
-        boards.set(row.board_id, board);
-    }
-    const histories = await Promise.all(
-        [...boards.keys()].map(async (id) => {
-            const { data: rows, error: e } = await supabase.rpc(
-                "org_chart_history",
-                { p_board_id: id },
-            );
-            if (e) throw e;
-            return [id, rows] as const;
-        }),
+    const [chart, blocks] = await Promise.all([
+        orgChartSvg(),
+        orgChartBlocks(supabase),
+    ]);
+    const { input, layout } = chart;
+    const colourOf = new Map(
+        layout.boxes
+            .filter((b) => b.kind === "person" && b.colour !== undefined)
+            .map((b) => [b.id.split(":").at(-1)!, b.colour!]),
     );
-    const history = new Map(histories);
+    const people = (boards: typeof input.boards): Holder[] =>
+        boards.flatMap((b) =>
+            b.people.map((p) => ({
+                key: `${b.id}:${p.id}`,
+                name: p.name,
+                detail: p.role,
+                colour: colourOf.get(p.id),
+            })),
+        );
+    const groups = (kind: "ministry" | "small_group"): Holder[] =>
+        input.groups
+            .filter((g) => g.kind === kind)
+            .map((g) => ({
+                key: g.id,
+                name: g.name,
+                detail: [
+                    g.leads.length
+                        ? t("chart.leads", { names: g.leads.join(", ") })
+                        : t("chart.noLead"),
+                    g.deputies.length &&
+                        t("chart.deputies", { names: g.deputies.join(", ") }),
+                ]
+                    .filter(Boolean)
+                    .join(" · "),
+                colour: g.reportsTo ? colourOf.get(g.reportsTo) : undefined,
+            }));
+    // The first board is the Head Unit, the others the Core Team (the chart's tiers).
+    const holders: Record<OrgChartBlock, Holder[]> = {
+        head_unit: people(input.boards.slice(0, 1)),
+        core_team: people(input.boards.slice(1)),
+        departments: groups("ministry"),
+        cell_groups: groups("small_group"),
+        assembly: [],
+        system_admin: input.systemAdmins.map((name, i) => ({
+            key: String(i),
+            name,
+        })),
+    };
+    const description = (code: OrgChartBlock) => {
+        const b = blocks.get(code);
+        return (
+            (locale === "vi"
+                ? (b?.descriptionVi ?? b?.descriptionEn)
+                : (b?.descriptionEn ?? b?.descriptionVi)) ?? null
+        );
+    };
 
     return (
         <section className="flex flex-col gap-8">
@@ -122,8 +152,8 @@ export default async function OrgChartPage() {
                     <Image
                         src="/admin/org-chart/chart.svg"
                         alt={t("chart.imageAlt")}
-                        width={Math.round(chart.layout.width)}
-                        height={Math.round(chart.layout.height)}
+                        width={Math.round(layout.width)}
+                        height={Math.round(layout.height)}
                         unoptimized
                         loading="eager"
                         className="h-auto w-full"
@@ -135,80 +165,72 @@ export default async function OrgChartPage() {
                 </figcaption>
             </figure>
 
-            {boards.size === 0 ? (
-                <p className="text-muted-foreground rounded-lg border border-dashed p-6 text-center">
-                    {t("empty")}
-                </p>
-            ) : (
-                [...boards].map(([id, board]) => (
+            <section aria-labelledby="blocks" className="flex flex-col gap-4">
+                <h2 id="blocks" className="text-lg font-semibold">
+                    {t("blocksTitle")}
+                </h2>
+                {ORG_CHART_BLOCKS.map((code) => (
                     <section
-                        key={id}
-                        aria-labelledby={`board-${id}`}
-                        data-board
-                        className="flex flex-col gap-3"
+                        key={code}
+                        aria-labelledby={`block-${code}`}
+                        data-block={code}
+                        className="flex flex-col gap-2 rounded-lg border p-4"
                     >
-                        <h2
-                            id={`board-${id}`}
-                            className="text-lg font-semibold"
+                        <h3 id={`block-${code}`} className="font-semibold">
+                            {t(`blocks.${code}`)}
+                        </h3>
+                        <p
+                            data-description
+                            className="max-w-prose text-sm whitespace-pre-line"
                         >
-                            {name(board)}
-                        </h2>
-                        <ul className="flex flex-col divide-y rounded-lg border">
-                            {board.people.map((p, i) => (
-                                <li
-                                    key={i}
-                                    data-holder
-                                    className="flex flex-col gap-1 p-3 text-sm sm:flex-row sm:items-baseline sm:justify-between"
-                                >
-                                    <span className="font-medium">
-                                        {p.fullName}
-                                    </span>
-                                    <span className="text-muted-foreground">
-                                        {p.roles
-                                            .map((r) =>
-                                                t("roleSince", {
-                                                    role: roleName(r),
-                                                    date: date(r.started_on),
-                                                }),
-                                            )
-                                            .join("; ")}
-                                    </span>
-                                </li>
-                            ))}
-                        </ul>
-                        <details className="text-sm">
-                            <summary className="text-brand-gold-text cursor-pointer font-medium underline underline-offset-4">
-                                {t("history")}
-                            </summary>
-                            <ul
-                                aria-label={t("historyOf", {
-                                    board: name(board),
+                            {description(code) ?? (
+                                <span className="text-muted-foreground">
+                                    {t("noDescription")}
+                                </span>
+                            )}
+                        </p>
+                        {code === "assembly" ? (
+                            <p className="text-muted-foreground text-sm">
+                                {t("chart.assembly", {
+                                    count: input.assembly,
                                 })}
-                                className="mt-2 flex flex-col gap-1"
-                            >
-                                {(history.get(id) ?? []).map((h, i) => (
-                                    <li key={i} data-term>
-                                        {h.full_name}
-                                        <span className="text-muted-foreground">
-                                            {" · "}
-                                            {roleName(h)}
-                                            {" · "}
-                                            {h.ended_on
-                                                ? t("period", {
-                                                      from: date(h.started_on),
-                                                      to: date(h.ended_on),
-                                                  })
-                                                : t("since", {
-                                                      date: date(h.started_on),
-                                                  })}
+                            </p>
+                        ) : holders[code].length === 0 ? (
+                            <p className="text-muted-foreground text-sm">
+                                {t("chart.nobody")}
+                            </p>
+                        ) : (
+                            <ul className="flex flex-col gap-1 text-sm">
+                                {holders[code].map((h) => (
+                                    <li
+                                        key={h.key}
+                                        data-holder
+                                        data-colour={
+                                            h.colour === undefined
+                                                ? ""
+                                                : h.colour + 1
+                                        }
+                                        className="flex items-baseline gap-2"
+                                    >
+                                        <Swatch colour={h.colour} />
+                                        <span>
+                                            <span className="font-medium">
+                                                {h.name}
+                                            </span>
+                                            {h.detail && (
+                                                <span className="text-muted-foreground">
+                                                    {" · "}
+                                                    {h.detail}
+                                                </span>
+                                            )}
                                         </span>
                                     </li>
                                 ))}
                             </ul>
-                        </details>
+                        )}
                     </section>
-                ))
-            )}
+                ))}
+            </section>
         </section>
     );
 }

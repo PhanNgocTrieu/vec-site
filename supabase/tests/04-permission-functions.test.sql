@@ -7,19 +7,19 @@ select plan(31);
 -- pastoral
 set local role authenticated;
 set local request.jwt.claims = '{"sub": "aaaaaaaa-0000-4000-8000-000000000001", "role": "authenticated"}';
-select set_eq('select public.my_permissions()', array['admin.access', 'audit.view', 'members.view', 'groups.view', 'org_chart.view', 'pastoral_notes.access', 'members.manage', 'groups.manage', 'org_chart.manage', 'member_changes.review', 'groups.comment_all']::text[], 'pastoral (Head Unit): permissions, no users.manage');
+select set_eq('select public.my_permissions()', array['admin.access', 'audit.view', 'members.view', 'groups.view', 'org_chart.view', 'pastoral_notes.access', 'members.manage', 'groups.manage', 'org_chart.manage', 'member_changes.review', 'groups.comment_all', 'milestones.manage']::text[], 'pastoral (Head Unit): permissions, no users.manage');
 reset role;
 
 -- Core Team Leader
 set local role authenticated;
 set local request.jwt.claims = '{"sub": "aaaaaaaa-0000-4000-8000-000000000013", "role": "authenticated"}';
-select set_eq('select public.my_permissions()', array['admin.access', 'audit.view', 'members.view', 'groups.view', 'org_chart.view', 'pastoral_notes.access', 'members.manage', 'groups.manage', 'org_chart.manage', 'member_changes.review', 'groups.comment_all']::text[], 'core team leader: permissions');
+select set_eq('select public.my_permissions()', array['admin.access', 'audit.view', 'members.view', 'groups.view', 'org_chart.view', 'pastoral_notes.access', 'members.manage', 'groups.manage', 'org_chart.manage', 'member_changes.review', 'groups.comment_all', 'milestones.manage']::text[], 'core team leader: permissions');
 reset role;
 
 -- deacon
 set local role authenticated;
 set local request.jwt.claims = '{"sub": "aaaaaaaa-0000-4000-8000-000000000002", "role": "authenticated"}';
-select set_eq('select public.my_permissions()', array['admin.access', 'audit.view', 'members.view', 'groups.view', 'org_chart.view', 'pastoral_notes.access', 'groups.manage_reporting']::text[], 'deacon (Core Team): permissions');
+select set_eq('select public.my_permissions()', array['admin.access', 'audit.view', 'members.view', 'groups.view', 'org_chart.view', 'pastoral_notes.access', 'groups.manage_reporting', 'milestones.manage']::text[], 'deacon (Core Team): permissions');
 reset role;
 
 -- leader
@@ -43,7 +43,7 @@ reset role;
 -- secretary
 set local role authenticated;
 set local request.jwt.claims = '{"sub": "aaaaaaaa-0000-4000-8000-000000000006", "role": "authenticated"}';
-select set_eq('select public.my_permissions()', array['admin.access', 'members.view', 'members.manage', 'members.import', 'groups.manage', 'org_chart.view', 'org_chart.manage', 'milestone_types.manage', 'groups.comment_all']::text[], 'secretary: permissions');
+select set_eq('select public.my_permissions()', array['admin.access', 'members.view', 'members.manage', 'members.import', 'groups.manage', 'org_chart.view', 'org_chart.manage', 'groups.comment_all']::text[], 'secretary: permissions');
 reset role;
 
 -- media

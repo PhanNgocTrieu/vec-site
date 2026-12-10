@@ -1,7 +1,11 @@
 "use server";
 
 import { z } from "zod";
-import { requirePermission } from "@/lib/auth/permissions";
+import {
+    can,
+    requirePermission,
+    type ActiveUser,
+} from "@/lib/auth/permissions";
 import { createClient } from "@/lib/supabase/server";
 import {
     MILESTONE_FOR_ACTIVITY,
@@ -51,6 +55,15 @@ type Client = Awaited<ReturnType<typeof createClient>>;
  * Adds the milestone that goes with a new inactive activity (plan 4.3), when the form
  * asked for it. The person is already saved: a failure is reported, not rolled back.
  */
+/**
+ * The form offers the milestone only to milestones.manage (plan D32): a request for it
+ * without that permission is refused before anything is saved.
+ */
+const milestoneAllowed = (user: ActiveUser, v: PersonValues) =>
+    v.activity === "active" ||
+    !v.addMilestone ||
+    can(user, "milestones.manage");
+
 async function addActivityMilestone(
     supabase: Client,
     personId: string,
@@ -75,10 +88,11 @@ export async function createPerson(
     input: PersonInput,
     { confirmDuplicate = false }: { confirmDuplicate?: boolean } = {},
 ): Promise<PersonActionResult> {
-    await requirePermission("members.manage");
+    const user = await requirePermission("members.manage");
     const parsed = personSchema.safeParse(input);
     if (!parsed.success) return { ok: false, error: "invalid" };
     const v = parsed.data;
+    if (!milestoneAllowed(user, v)) return { ok: false, error: "invalid" };
 
     const supabase = await createClient();
     if (!confirmDuplicate) {
@@ -126,12 +140,13 @@ export async function updatePerson(
     version: number,
     input: PersonInput,
 ): Promise<PersonActionResult> {
-    await requirePermission("members.manage");
+    const user = await requirePermission("members.manage");
     if (!isUuid(id) || !Number.isInteger(version))
         return { ok: false, error: "notFound" };
     const parsed = personSchema.safeParse(input);
     if (!parsed.success) return { ok: false, error: "invalid" };
     const v = parsed.data;
+    if (!milestoneAllowed(user, v)) return { ok: false, error: "invalid" };
 
     const supabase = await createClient();
     const { data: current, error: readError } = await supabase

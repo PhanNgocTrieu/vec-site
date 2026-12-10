@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { describe, expect, it } from "vitest";
-import { brandColors } from "@/styles/brand-colors";
+import { brandColors, orgColors } from "@/styles/brand-colors";
 
 const root = join(__dirname, "..", "..");
 const tokensCss = readFileSync(join(root, "src/styles/tokens.css"), "utf8");
@@ -36,6 +36,13 @@ describe("design tokens", () => {
     ])("brand-colors.ts matches --%s in tokens.css", (name, value) => {
         expect(cssVar(name)?.toLowerCase()).toBe(value.toLowerCase());
     });
+
+    it.each(orgColors.map((value, i) => [`org-${i + 1}`, value]))(
+        "brand-colors.ts matches --%s in tokens.css (org chart, plan D28)",
+        (name, value) => {
+            expect(cssVar(name)?.toLowerCase()).toBe(value.toLowerCase());
+        },
+    );
 
     it("no raw colour values outside the token files", () => {
         const offenders = sourceFiles(join(root, "src"))

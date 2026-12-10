@@ -13,12 +13,13 @@ $$;
 set local role authenticated;
 select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000006');
 update public.people set note = 'Fake: before erase' where id = 'bbbbbbbb-0000-4000-8000-000000000013';
-insert into public.milestones (person_id, type_code, occurred_on, precision)
-    values ('bbbbbbbb-0000-4000-8000-000000000013', 'believed', '2025-01-01', 'year');
 insert into public.board_terms (board_role_id, person_id, started_on)
     select id, 'bbbbbbbb-0000-4000-8000-000000000013', '2026-01-01'
     from public.board_roles where name_en = 'Deacon / Core Team';
 select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000001');
+-- Milestones are marked by the Head Unit and Core Team (plan D32).
+insert into public.milestones (person_id, type_code, occurred_on, precision)
+    values ('bbbbbbbb-0000-4000-8000-000000000013', 'believed', '2025-01-01', 'year');
 insert into public.pastoral_notes (person_id, body)
     values ('bbbbbbbb-0000-4000-8000-000000000013', 'Fake: note before erase');
 reset role;
