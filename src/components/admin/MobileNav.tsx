@@ -15,7 +15,7 @@ import {
 import { AdminNav } from "./AdminNav";
 import type { NavItem } from "./nav-items";
 
-/** The menu as a drawer, on screens narrower than the sidebar breakpoint. */
+/** The menu as a drawer, on screens narrower than the sidebar breakpoint (lg, 010 D10). */
 export function MobileNav({ items }: { items: NavItem[] }) {
     const t = useTranslations("Admin");
     const [open, setOpen] = useState(false);
@@ -23,7 +23,7 @@ export function MobileNav({ items }: { items: NavItem[] }) {
     return (
         <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" className="md:hidden">
+                <Button variant="ghost" size="icon" className="lg:hidden">
                     <Menu aria-hidden />
                     <span className="sr-only">{t("openMenu")}</span>
                 </Button>

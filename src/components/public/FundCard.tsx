@@ -68,7 +68,7 @@ export async function FundCard({ fund }: { fund: Fund }) {
                 <a
                     href={qr}
                     download={`vietqr-${fund.id}.png`}
-                    className="text-brand-navy text-sm font-medium underline underline-offset-4"
+                    className="text-heading text-sm font-medium underline underline-offset-4"
                 >
                     {t("downloadQr")}
                 </a>
@@ -76,7 +76,7 @@ export async function FundCard({ fund }: { fund: Fund }) {
             <div className="flex min-w-0 flex-col gap-3">
                 <h2
                     id={headingId}
-                    className="font-heading text-brand-navy text-xl font-semibold"
+                    className="font-heading text-heading text-xl font-semibold"
                 >
                     {name}
                 </h2>

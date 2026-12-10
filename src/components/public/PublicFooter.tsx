@@ -23,7 +23,7 @@ export async function PublicFooter() {
         <footer className="text-muted-foreground border-t text-sm">
             <div className="mx-auto grid max-w-5xl gap-6 px-4 py-8 sm:px-6 md:grid-cols-3">
                 <div className="flex flex-col gap-1">
-                    <p className="text-brand-navy font-medium">
+                    <p className="text-heading font-medium">
                         {t("churchName")}
                     </p>
                     <p>{t("vision")}</p>
@@ -33,14 +33,14 @@ export async function PublicFooter() {
                 </div>
 
                 <div className="flex flex-col gap-1">
-                    <h2 className="text-brand-navy font-medium">
+                    <h2 className="text-heading font-medium">
                         {t("footer.services")}
                     </h2>
                     <ServiceTimes variant="compact" />
                 </div>
 
                 <div className="flex flex-col gap-1">
-                    <h2 className="text-brand-navy font-medium">
+                    <h2 className="text-heading font-medium">
                         {t("footer.contact")}
                     </h2>
                     <p>
@@ -92,7 +92,7 @@ export async function PublicFooter() {
                     )}
                     <Link
                         href="/privacy"
-                        className="text-brand-navy mt-2 font-medium underline underline-offset-4"
+                        className="text-heading mt-2 font-medium underline underline-offset-4"
                     >
                         {t("footer.privacy")}
                     </Link>

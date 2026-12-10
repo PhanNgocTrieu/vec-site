@@ -8,7 +8,7 @@
     --color-foreground: var(--foreground);
     --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
     --font-mono: ui-monospace, monospace;
-    --font-heading: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    --font-heading: var(--font-lora), ui-serif, Georgia, serif;
     --color-brand-navy: var(--brand-navy);
     --color-brand-gold: var(--brand-gold);
     --color-brand-gold-text: var(--brand-gold-text);
@@ -43,13 +43,55 @@
     --color-popover: var(--popover);
     --color-card-foreground: var(--card-foreground);
     --color-card: var(--card);
-    --radius-sm: calc(var(--radius) * 0.6);
-    --radius-md: calc(var(--radius) * 0.8);
-    --radius-lg: var(--radius);
-    --radius-xl: calc(var(--radius) * 1.4);
-    --radius-2xl: calc(var(--radius) * 1.8);
-    --radius-3xl: calc(var(--radius) * 2.2);
-    --radius-4xl: calc(var(--radius) * 2.6);
+    --radius-sm: var(--corner-sm);
+    --radius-md: var(--corner-md);
+    --radius-lg: var(--corner-lg);
+    --radius-xl: var(--corner-xl);
+    --radius-2xl: var(--corner-xl);
+    --radius-card: var(--corner-lg);
+    /* Interface colours (010 plan D1) */
+    --color-navy: var(--navy);
+    --color-navy-strong: var(--navy-strong);
+    --color-gold: var(--gold);
+    --color-gold-soft: var(--gold-soft);
+    --color-gold-text: var(--gold-text);
+    --color-heading: var(--navy);
+    --color-canvas: var(--canvas);
+    --color-surface: var(--surface);
+    --color-surface-muted: var(--surface-muted);
+    --color-ink: var(--ink);
+    --color-ink-muted: var(--ink-muted);
+    --color-line: var(--line);
+    --color-sidebar-muted: var(--sidebar-muted);
+    --color-success-bg: var(--success-bg);
+    --color-success-dot: var(--success-dot);
+    --color-success-fg: var(--success-fg);
+    --color-warning-bg: var(--warning-bg);
+    --color-warning-dot: var(--warning-dot);
+    --color-warning-fg: var(--warning-fg);
+    --color-danger-bg: var(--danger-bg);
+    --color-danger-dot: var(--danger-dot);
+    --color-danger-fg: var(--danger-fg);
+    --color-info-bg: var(--info-bg);
+    --color-info-dot: var(--info-dot);
+    --color-info-fg: var(--info-fg);
+    --color-neutral-bg: var(--neutral-bg);
+    --color-neutral-dot: var(--neutral-dot);
+    --color-neutral-fg: var(--neutral-fg);
+    --color-accent-1: var(--accent-1);
+    --color-accent-2: var(--accent-2);
+    --color-accent-3: var(--accent-3);
+    --color-accent-4: var(--accent-4);
+    --color-accent-5: var(--accent-5);
+    --color-accent-6: var(--accent-6);
+    --shadow-xs: var(--elevation-xs);
+    --shadow-sm: var(--elevation-sm);
+    --shadow-md: var(--elevation-md);
+    --shadow-lg: var(--elevation-lg);
+    --shadow-card: var(--elevation-sm);
+    --ease-out: var(--motion-ease);
+    --default-transition-duration: var(--motion-fast);
+    --default-transition-timing-function: var(--motion-ease);
 }
 
 @layer base {
@@ -61,5 +103,40 @@
     }
     html {
         @apply font-sans;
+    }
+}
+
+@layer base {
+    h1,
+    h2 {
+        @apply font-heading;
+    }
+    .tabular {
+        font-variant-numeric: tabular-nums;
+    }
+}
+
+/* Reduced motion (010 US1, plan D4): no slide, scale or fade, wherever it comes from. */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Printing (010 plan D15): content only, no menus, shadows or coloured backgrounds. */
+@media print {
+    [data-print="hide"] {
+        display: none !important;
+    }
+    * {
+        box-shadow: none !important;
+    }
+    body {
+        background: var(--surface) !important;
     }
 }

@@ -26,6 +26,7 @@ import {
     requestLeaveHousehold,
     requestRelation,
 } from "../actions";
+import { NATIVE_FIELD } from "@/components/ui/native-field";
 
 export type Member = {
     id: string;
@@ -35,8 +36,7 @@ export type Member = {
     inScope: boolean;
 };
 
-const FIELD =
-    "border-input focus-visible:ring-ring/50 h-10 rounded-lg border bg-transparent px-2.5 text-sm outline-none focus-visible:ring-3";
+const FIELD = `${NATIVE_FIELD} h-10`;
 
 /**
  * The people of a household. With member_changes.request (plan D31): suggest another

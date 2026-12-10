@@ -47,13 +47,13 @@ export default async function AboutPage({
     const { locale } = await params;
     setRequestLocale(locale);
     const t = await getTranslations("About");
-    const heading = "font-heading text-brand-navy text-xl font-semibold";
+    const heading = "font-heading text-heading text-xl font-semibold";
     const beliefs = t("beliefs");
 
     return (
         <div className="mx-auto flex max-w-3xl flex-col gap-10 px-4 py-12 sm:px-6">
             <header className="flex flex-col gap-3">
-                <h1 className="font-heading text-brand-navy text-3xl font-semibold">
+                <h1 className="font-heading text-heading text-3xl font-semibold">
                     {t("title")}
                 </h1>
                 <p className="text-muted-foreground italic">{t("verse")}</p>
@@ -70,7 +70,7 @@ export default async function AboutPage({
                 <h2 id="vision" className={heading}>
                     {t("visionTitle")}
                 </h2>
-                <p className="border-brand-gold border-l-4 pl-4 text-lg">
+                <p className="border-gold border-l-4 pl-4 text-lg">
                     {t("vision")}
                 </p>
                 <dl className="grid gap-4 sm:grid-cols-2">
@@ -79,7 +79,7 @@ export default async function AboutPage({
                             key={point}
                             className="bg-muted flex flex-col gap-1 rounded-xl p-4"
                         >
-                            <dt className="text-brand-navy font-semibold">
+                            <dt className="text-heading font-semibold">
                                 {t(`visionPoints.${point}.title`)}
                             </dt>
                             <dd>{t(`visionPoints.${point}.body`)}</dd>

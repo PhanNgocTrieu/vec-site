@@ -7,13 +7,13 @@ export default async function NotFound() {
     return (
         <div className="mx-auto flex max-w-2xl flex-col items-start gap-4 px-6 py-16">
             <title>{t("notFoundTitle")}</title>
-            <h1 className="font-heading text-brand-navy text-3xl font-semibold">
+            <h1 className="font-heading text-heading text-3xl font-semibold">
                 {t("notFoundTitle")}
             </h1>
             <p>{t("notFoundBody")}</p>
             <Link
                 href="/"
-                className="text-brand-gold-text font-medium underline underline-offset-4"
+                className="text-gold-text font-medium underline underline-offset-4"
             >
                 {t("backHome")}
             </Link>

@@ -31,7 +31,7 @@ export default async function VisitPage({
     return (
         <div className="mx-auto flex max-w-3xl flex-col gap-10 px-4 py-12 sm:px-6">
             <header className="flex flex-col gap-3">
-                <h1 className="font-heading text-brand-navy text-3xl font-semibold">
+                <h1 className="font-heading text-heading text-3xl font-semibold">
                     {t("title")}
                 </h1>
                 <p className="text-lg">{t("intro")}</p>
@@ -40,7 +40,7 @@ export default async function VisitPage({
             <section aria-labelledby="services" className="flex flex-col gap-4">
                 <h2
                     id="services"
-                    className="font-heading text-brand-navy text-xl font-semibold"
+                    className="font-heading text-heading text-xl font-semibold"
                 >
                     {t("servicesTitle")}
                 </h2>
@@ -55,7 +55,7 @@ export default async function VisitPage({
             <section aria-labelledby="location" className="flex flex-col gap-3">
                 <h2
                     id="location"
-                    className="font-heading text-brand-navy text-xl font-semibold"
+                    className="font-heading text-heading text-xl font-semibold"
                 >
                     {t("locationTitle")}
                 </h2>
@@ -67,7 +67,7 @@ export default async function VisitPage({
                     <a
                         href={mapsHref(church.address)}
                         rel="noopener"
-                        className="text-brand-navy font-medium underline underline-offset-4"
+                        className="text-heading font-medium underline underline-offset-4"
                     >
                         {t("openMaps")}
                     </a>
@@ -80,7 +80,7 @@ export default async function VisitPage({
             >
                 <h2
                     id="first-visit"
-                    className="font-heading text-brand-navy text-xl font-semibold"
+                    className="font-heading text-heading text-xl font-semibold"
                 >
                     {t("firstVisitTitle")}
                 </h2>

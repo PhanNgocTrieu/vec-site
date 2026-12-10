@@ -86,11 +86,11 @@ export default async function MyGroupPage({
             <div className="flex flex-col gap-1">
                 <Link
                     href={MY_GROUP_LIST_PATH[group.kind as GroupKind]}
-                    className="text-brand-gold-text text-sm font-medium underline underline-offset-4"
+                    className="text-gold-text text-sm font-medium underline underline-offset-4"
                 >
                     {t("backToList")}
                 </Link>
-                <h1 className="font-heading text-brand-navy text-2xl font-semibold">
+                <h1 className="font-heading text-heading text-2xl font-semibold">
                     {name}
                 </h1>
                 <p className="text-muted-foreground text-sm">

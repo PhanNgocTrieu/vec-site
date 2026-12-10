@@ -86,11 +86,11 @@ export default async function SuggestChangePage({
             <div className="flex flex-col gap-1">
                 <Link
                     href={`/admin/my-groups/${id}`}
-                    className="text-brand-gold-text text-sm font-medium underline underline-offset-4"
+                    className="text-gold-text text-sm font-medium underline underline-offset-4"
                 >
                     {t("backToGroup", { group: groupName })}
                 </Link>
-                <h1 className="font-heading text-brand-navy text-2xl font-semibold">
+                <h1 className="font-heading text-heading text-2xl font-semibold">
                     {t("changeTitle", { name: person.full_name })}
                 </h1>
                 <p className="text-muted-foreground max-w-2xl text-sm">

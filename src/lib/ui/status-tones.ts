@@ -1,0 +1,44 @@
+/**
+ * One place that decides the colour of each status badge (010 plan D9,
+ * specs/ui-system/components.md "Huy hiệu trạng thái"). Pages pass the value and a
+ * translated label; later features add their statuses here.
+ */
+
+export const TONES = [
+    "success",
+    "warning",
+    "danger",
+    "info",
+    "neutral",
+] as const;
+export type Tone = (typeof TONES)[number];
+
+export const STATUS_TONES = {
+    /** Admin accounts (001). */
+    user: { invited: "warning", active: "success", disabled: "neutral" },
+    /** A person's activity in the church (004). */
+    activity: { active: "success", moved_away: "neutral", deceased: "neutral" },
+    /** Member change requests (004 US11). */
+    memberChange: {
+        pending: "warning",
+        approved: "success",
+        rejected: "danger",
+    },
+    /** Audit log actions (001). */
+    audit: {
+        insert: "success",
+        update: "info",
+        delete: "danger",
+        erase: "danger",
+    },
+    /** Groups (004). */
+    group: { active: "success", archived: "neutral" },
+} as const satisfies Record<string, Record<string, Tone>>;
+
+export type StatusDomain = keyof typeof STATUS_TONES;
+
+/** The tone of a status; an unknown value is neutral rather than an error. */
+export function statusTone(domain: StatusDomain, value: string): Tone {
+    const tones: Record<string, Tone> = STATUS_TONES[domain];
+    return tones[value] ?? "neutral";
+}

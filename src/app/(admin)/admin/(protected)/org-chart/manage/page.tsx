@@ -112,11 +112,11 @@ export default async function ManageOrgChartPage() {
             <div className="flex flex-col gap-1">
                 <Link
                     href="/admin/org-chart"
-                    className="text-brand-gold-text text-sm font-medium underline underline-offset-4"
+                    className="text-gold-text text-sm font-medium underline underline-offset-4"
                 >
                     {t("backToChart")}
                 </Link>
-                <h1 className="font-heading text-brand-navy text-2xl font-semibold">
+                <h1 className="font-heading text-heading text-2xl font-semibold">
                     {t("manageTitle")}
                 </h1>
                 <p className="text-muted-foreground max-w-prose text-sm">

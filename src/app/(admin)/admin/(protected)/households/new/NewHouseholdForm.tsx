@@ -18,9 +18,9 @@ import {
 } from "@/lib/validation/household";
 import { findPeople, requestNewHousehold } from "../actions";
 import { HouseholdFields } from "../HouseholdForm";
+import { NATIVE_FIELD } from "@/components/ui/native-field";
 
-const FIELD =
-    "border-input focus-visible:ring-ring/50 h-10 rounded-lg border bg-transparent px-2.5 text-sm outline-none focus-visible:ring-3";
+const FIELD = `${NATIVE_FIELD} h-10`;
 
 /**
  * Suggest a new household (004 US3, plan D31): a household starts with one person, so

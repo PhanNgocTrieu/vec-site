@@ -90,7 +90,7 @@ export default async function MemberChangesPage({
     return (
         <section className="flex flex-col gap-6">
             <div className="flex flex-col gap-1">
-                <h1 className="font-heading text-brand-navy text-2xl font-semibold">
+                <h1 className="font-heading text-heading text-2xl font-semibold">
                     {t("title")}
                 </h1>
                 <p className="text-muted-foreground max-w-2xl text-sm">
@@ -168,7 +168,7 @@ export default async function MemberChangesPage({
                                 {stale && (
                                     <p
                                         data-stale
-                                        className="bg-muted border-l-brand-gold rounded-lg border-l-4 p-3 text-sm"
+                                        className="bg-muted border-l-gold rounded-lg border-l-4 p-3 text-sm"
                                     >
                                         {t("stale")}
                                     </p>

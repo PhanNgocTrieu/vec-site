@@ -8,10 +8,10 @@ test("home page shows the logo in brand colours", async ({ page }) => {
         "fill",
         "var(--brand-gold)",
     );
-    // Heading uses the navy token (#1b2a4e).
+    // The logo keeps its own colours; headings use the interface navy (#23364d, 010 D1).
     await expect(page.getByRole("heading", { level: 1 })).toHaveCSS(
         "color",
-        "rgb(27, 42, 78)",
+        "rgb(35, 54, 77)",
     );
 });
 

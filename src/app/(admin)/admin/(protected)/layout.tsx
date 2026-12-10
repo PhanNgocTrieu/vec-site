@@ -37,14 +37,24 @@ export default async function ProtectedLayout({
     }
 
     return (
-        <div className="min-h-dvh md:grid md:grid-cols-[16rem_1fr]">
-            <aside className="bg-sidebar text-sidebar-foreground hidden flex-col gap-6 p-4 md:flex">
-                <Logo tone="dark" withName size={32} />
+        <div className="bg-canvas min-h-dvh lg:grid lg:grid-cols-[16.25rem_1fr]">
+            {/* Sidebar from lg up (010 plan D10); below, the same menu opens as a drawer. */}
+            <aside
+                data-print="hide"
+                className="bg-sidebar text-sidebar-foreground hidden flex-col gap-8 overflow-y-auto px-3 py-6 lg:sticky lg:top-0 lg:flex lg:h-dvh"
+            >
+                <Logo tone="dark" withName size={36} className="px-3" />
                 <AdminNav items={items} />
             </aside>
             <div className="flex min-w-0 flex-col">
-                <AdminHeader fullName={user.profile.full_name} items={items} />
-                <main className="flex-1 p-4 md:p-6">{children}</main>
+                <AdminHeader
+                    userId={user.id}
+                    fullName={user.profile.full_name}
+                    items={items}
+                />
+                <main className="mx-auto w-full max-w-[90rem] flex-1 px-4 py-6 md:px-8 md:py-8">
+                    {children}
+                </main>
             </div>
         </div>
     );

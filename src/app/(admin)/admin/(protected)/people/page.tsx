@@ -18,6 +18,7 @@ import {
 } from "@/lib/members/filter";
 import { createClient } from "@/lib/supabase/server";
 import { cn } from "@/lib/utils";
+import { NATIVE_FIELD } from "@/components/ui/native-field";
 
 // Admin pages render per request (see the admin layout).
 export const instant = false;
@@ -30,8 +31,7 @@ export async function generateMetadata(): Promise<Metadata> {
 type Named = { name_en: string | null; name_vi: string | null };
 type GroupRef = Named & { id: string; role: "lead" | "deputy" | "member" };
 
-const FIELD =
-    "border-input focus-visible:ring-ring/50 h-10 w-full rounded-lg border bg-transparent px-2.5 text-sm outline-none focus-visible:ring-3";
+const FIELD = `${NATIVE_FIELD} h-10 w-full`;
 
 /**
  * People (004 US1). The list for members.view; the name lookup only for members.lookup
@@ -161,7 +161,7 @@ async function PeopleList({
         <section className="flex flex-col gap-6">
             <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="flex flex-col gap-1">
-                    <h1 className="font-heading text-brand-navy text-2xl font-semibold">
+                    <h1 className="font-heading text-heading text-2xl font-semibold">
                         {t("title")}
                     </h1>
                     <p className="text-muted-foreground text-sm" role="status">
@@ -285,7 +285,7 @@ async function PeopleList({
                     {filtered && (
                         <Link
                             href="/admin/people"
-                            className="text-brand-gold-text text-sm font-medium underline underline-offset-4"
+                            className="text-gold-text text-sm font-medium underline underline-offset-4"
                         >
                             {t("clear")}
                         </Link>
@@ -470,7 +470,7 @@ function PageLink({
     ) : (
         <Link
             href={href}
-            className={cn(className, "text-brand-navy hover:underline")}
+            className={cn(className, "text-heading hover:underline")}
         >
             {children}
         </Link>
@@ -499,7 +499,7 @@ async function PeopleLookup({
     return (
         <section className="flex flex-col gap-6">
             <div className="flex flex-col gap-1">
-                <h1 className="font-heading text-brand-navy text-2xl font-semibold">
+                <h1 className="font-heading text-heading text-2xl font-semibold">
                     {t("lookupTitle")}
                 </h1>
                 <p className="text-muted-foreground text-sm">

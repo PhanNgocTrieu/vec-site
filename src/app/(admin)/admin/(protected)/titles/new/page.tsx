@@ -14,11 +14,11 @@ export default async function NewTitlePage() {
             <div className="flex flex-col gap-1">
                 <Link
                     href="/admin/titles"
-                    className="text-brand-gold-text text-sm font-medium underline underline-offset-4"
+                    className="text-gold-text text-sm font-medium underline underline-offset-4"
                 >
                     {t("backToTitles")}
                 </Link>
-                <h1 className="font-heading text-brand-navy text-2xl font-semibold">
+                <h1 className="font-heading text-heading text-2xl font-semibold">
                     {t("newTitle")}
                 </h1>
                 <p className="text-muted-foreground text-sm">{t("noAccess")}</p>

@@ -37,11 +37,11 @@ export default async function InvitePage() {
             <div className="flex flex-col gap-1">
                 <Link
                     href="/admin/users"
-                    className="text-brand-gold-text text-sm font-medium underline underline-offset-4"
+                    className="text-gold-text text-sm font-medium underline underline-offset-4"
                 >
                     {t("backToUsers")}
                 </Link>
-                <h1 className="font-heading text-brand-navy text-2xl font-semibold">
+                <h1 className="font-heading text-heading text-2xl font-semibold">
                     {t("title")}
                 </h1>
                 <p className="text-muted-foreground text-sm">{t("intro")}</p>

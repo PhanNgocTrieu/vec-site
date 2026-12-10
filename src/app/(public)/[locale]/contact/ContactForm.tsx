@@ -114,9 +114,7 @@ export function ContactForm() {
                 role="status"
                 className="bg-muted flex flex-col items-start gap-3 rounded-xl p-6"
             >
-                <p className="text-brand-navy font-semibold">
-                    {t("sentTitle")}
-                </p>
+                <p className="text-heading font-semibold">{t("sentTitle")}</p>
                 <p>{t("sentBody")}</p>
                 <Button
                     type="button"
@@ -227,7 +225,7 @@ export function ContactForm() {
                             link: (chunks) => (
                                 <Link
                                     href="/privacy"
-                                    className="text-brand-navy font-medium underline underline-offset-4"
+                                    className="text-heading font-medium underline underline-offset-4"
                                 >
                                     {chunks}
                                 </Link>

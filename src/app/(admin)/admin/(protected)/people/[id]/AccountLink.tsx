@@ -17,9 +17,9 @@ import {
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { linkAccount, type AccountLinkResult } from "./actions";
+import { NATIVE_FIELD } from "@/components/ui/native-field";
 
-const FIELD =
-    "border-input focus-visible:ring-ring/50 h-10 min-w-0 max-w-full rounded-lg border bg-transparent px-2.5 text-sm outline-none focus-visible:ring-3";
+const FIELD = `${NATIVE_FIELD} h-10 min-w-0 max-w-full`;
 
 /**
  * The admin account linked to a person (004 US2, T015; users.manage): link one of the

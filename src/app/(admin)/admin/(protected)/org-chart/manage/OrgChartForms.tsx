@@ -49,9 +49,9 @@ import {
     updateBoardRole,
     type OrgChartActionResult,
 } from "./actions";
+import { NATIVE_FIELD } from "@/components/ui/native-field";
 
-const FIELD =
-    "border-input focus-visible:ring-ring/50 h-10 rounded-lg border bg-transparent px-2.5 text-sm outline-none focus-visible:ring-3";
+const FIELD = `${NATIVE_FIELD} h-10`;
 
 function ErrorBox({ result }: { result: OrgChartActionResult | null }) {
     const t = useTranslations("OrgChart");

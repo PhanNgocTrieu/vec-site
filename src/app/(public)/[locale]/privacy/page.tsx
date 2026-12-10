@@ -42,13 +42,13 @@ export default async function PrivacyPage({
     setRequestLocale(locale);
     const t = await getTranslations("Privacy");
     const format = await getFormatter();
-    const heading = "font-heading text-brand-navy text-xl font-semibold";
+    const heading = "font-heading text-heading text-xl font-semibold";
     const hasEmail = !isPlaceholder(church.email);
 
     return (
         <div className="mx-auto flex max-w-3xl flex-col gap-8 px-4 py-12 sm:px-6">
             <header className="flex flex-col gap-3">
-                <h1 className="font-heading text-brand-navy text-3xl font-semibold">
+                <h1 className="font-heading text-heading text-3xl font-semibold">
                     {t("title")}
                 </h1>
                 <p className="text-muted-foreground text-sm">
@@ -83,7 +83,7 @@ export default async function PrivacyPage({
                 {hasEmail ? (
                     <a
                         href={`mailto:${church.email}`}
-                        className="text-brand-navy font-medium underline underline-offset-4"
+                        className="text-heading font-medium underline underline-offset-4"
                     >
                         {church.email}
                     </a>

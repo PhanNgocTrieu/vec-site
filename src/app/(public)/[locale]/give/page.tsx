@@ -29,7 +29,7 @@ export default async function GivePage({
     return (
         <div className="mx-auto flex max-w-3xl flex-col gap-8 px-4 py-12 sm:px-6">
             <header className="flex flex-col gap-3">
-                <h1 className="font-heading text-brand-navy text-3xl font-semibold">
+                <h1 className="font-heading text-heading text-3xl font-semibold">
                     {t("title")}
                 </h1>
                 <p className="text-lg">{t("intro")}</p>
@@ -48,9 +48,9 @@ export default async function GivePage({
 
             <aside
                 aria-labelledby="scam-warning"
-                className="border-brand-gold bg-muted flex flex-col gap-2 rounded-xl border-l-4 p-5"
+                className="border-gold bg-muted flex flex-col gap-2 rounded-xl border-l-4 p-5"
             >
-                <h2 id="scam-warning" className="text-brand-navy font-semibold">
+                <h2 id="scam-warning" className="text-heading font-semibold">
                     {t("scamTitle")}
                 </h2>
                 <p>{t("scam")}</p>

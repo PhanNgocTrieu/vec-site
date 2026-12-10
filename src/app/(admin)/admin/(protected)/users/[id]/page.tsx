@@ -2,7 +2,7 @@ import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { z } from "zod";
-import { StatusBadge } from "@/components/admin/StatusBadge";
+import { StatusBadge } from "@/components/ui/status-badge";
 import { requirePermission } from "@/lib/auth/permissions";
 import { createClient } from "@/lib/supabase/server";
 import { UserEditForm } from "./UserEditForm";
@@ -79,15 +79,16 @@ export default async function UserPage({
             <div className="flex flex-col gap-1">
                 <Link
                     href="/admin/users"
-                    className="text-brand-gold-text text-sm font-medium underline underline-offset-4"
+                    className="text-gold-text text-sm font-medium underline underline-offset-4"
                 >
                     {t("backToUsers")}
                 </Link>
                 <div className="flex flex-wrap items-center gap-3">
-                    <h1 className="font-heading text-brand-navy text-2xl font-semibold">
+                    <h1 className="font-heading text-heading text-2xl font-semibold">
                         {user.full_name}
                     </h1>
                     <StatusBadge
+                        domain="user"
                         status={status}
                         label={tUsers(`statuses.${status}`)}
                     />

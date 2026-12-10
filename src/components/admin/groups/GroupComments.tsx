@@ -15,9 +15,9 @@ import {
     editGroupComment,
     type CommentError,
 } from "./comment-actions";
+import { NATIVE_FIELD } from "@/components/ui/native-field";
 
-const FIELD =
-    "border-input focus-visible:ring-ring/50 w-full rounded-lg border bg-transparent px-2.5 py-2 text-sm outline-none focus-visible:ring-3 aria-invalid:border-destructive";
+const FIELD = `${NATIVE_FIELD} w-full py-2`;
 
 type FormError = "empty" | "tooLong" | CommentError;
 

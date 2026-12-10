@@ -1,7 +1,7 @@
 import { UserPlus } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
-import { StatusBadge } from "@/components/admin/StatusBadge";
+import { StatusBadge } from "@/components/ui/status-badge";
 import { Button } from "@/components/ui/button";
 import { requirePermission } from "@/lib/auth/permissions";
 import { createClient } from "@/lib/supabase/server";
@@ -106,6 +106,7 @@ export default async function UsersPage({
 
     const statusBadge = (status: string) => (
         <StatusBadge
+            domain="user"
             status={status}
             label={t(`statuses.${status as (typeof USER_STATUSES)[number]}`)}
         />
@@ -114,7 +115,7 @@ export default async function UsersPage({
     const nameLink = (u: (typeof users)[number]) => (
         <Link
             href={`/admin/users/${u.id}`}
-            className="text-brand-navy underline-offset-4 hover:underline"
+            className="text-heading underline-offset-4 hover:underline"
         >
             {u.fullName}
         </Link>
@@ -169,7 +170,7 @@ export default async function UsersPage({
         <section className="flex flex-col gap-6">
             <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="flex flex-col gap-1">
-                    <h1 className="font-heading text-brand-navy text-2xl font-semibold">
+                    <h1 className="font-heading text-heading text-2xl font-semibold">
                         {t("title")}
                     </h1>
                     <p className="text-muted-foreground text-sm" role="status">
@@ -234,7 +235,7 @@ export default async function UsersPage({
                     {hasFilters(filters) && (
                         <Link
                             href="/admin/users"
-                            className="text-brand-gold-text h-10 content-center text-sm font-medium underline underline-offset-4"
+                            className="text-gold-text h-10 content-center text-sm font-medium underline underline-offset-4"
                         >
                             {t("clear")}
                         </Link>
