@@ -39,7 +39,18 @@ export type Permission =
     | "milestones.manage"
     // 004-members v1.5 (T034)
     | "member_changes.request"
-    | "members.create";
+    | "members.create"
+    // 006-finance (T001)
+    | "finance.view"
+    | "finance.summary"
+    | "finance.record"
+    | "finance.manage_funds"
+    | "finance.manage_categories"
+    | "finance.reopen"
+    | "offering_counts.enter"
+    | "expense_requests.create"
+    | "expense_requests.review"
+    | "finance.comment";
 
 export const LOGIN_PATH = "/admin/login";
 export const FORBIDDEN_PATH = "/admin/forbidden";

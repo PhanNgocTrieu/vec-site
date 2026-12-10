@@ -10,7 +10,9 @@ create function pg_temp.act_as(id text) returns void language sql as $$
 $$;
 
 -- T024 adds public.member_change_requests (contact details in the changes).
-select is((select count(*)::int from audit.table_permissions), 7, 'seven tables need an extra permission');
+-- 006 T001 adds six finance tables, shown to finance.view.
+select is((select count(*)::int from audit.table_permissions where permission_code <> 'finance.view'), 7,
+    'seven member tables need an extra permission');
 
 -- Changes: a person edit logged under the Secretary (written as the owner: since plan D31
 -- records change only through approved requests), a group edit by the Secretary (no

@@ -12,6 +12,17 @@ export async function signInAs(
     user: string | { email: string; id: string },
     baseURL: string,
 ) {
+    const { jar } = await signedInClient(user);
+    await context.addCookies(jar.map((c) => ({ ...c, url: baseURL })));
+}
+
+/**
+ * Signs a user in on Supabase local and returns the client acting as them (RLS and
+ * Storage policies apply) with the session cookies, for tests that call the API directly.
+ */
+export async function signedInClient(
+    user: string | { email: string; id: string },
+) {
     const email = typeof user === "string" ? user : user.email;
     const url = process.env.SUPABASE_URL!;
     const secretKey = process.env.SUPABASE_SECRET_KEY!;
@@ -72,6 +83,5 @@ export async function signInAs(
         }));
     }
     if (error) throw error;
-
-    await context.addCookies(jar.map((c) => ({ ...c, url: baseURL })));
+    return { supabase, jar };
 }

@@ -15,6 +15,7 @@ const serverOnlyModules = [
     "src/lib/auth/account.ts",
     "src/lib/email.ts",
     "src/lib/contact.ts",
+    "src/lib/finance/file-storage.ts",
 ];
 
 function sourceFiles(dir: string): string[] {

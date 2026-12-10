@@ -37,8 +37,12 @@ select set_eq(
           'org_chart.view', 'org_chart.manage', 'pastoral_notes.access',
           'groups.manage_reporting', 'my_groups.access', 'member_changes.review',
           'groups.comment_all', 'milestone_types.manage', 'milestones.manage',
-          'member_changes.request', 'members.create'],
-    '23 permissions (001 and 004)'
+          'member_changes.request', 'members.create',
+          -- 006 T001
+          'finance.view', 'finance.summary', 'finance.record', 'finance.manage_funds',
+          'finance.manage_categories', 'finance.reopen', 'offering_counts.enter',
+          'expense_requests.create', 'expense_requests.review', 'finance.comment'],
+    '33 permissions (001, 004, 006)'
 );
 select is(
     (select count(*)::int from public.positions where name_en = '' or name_vi = ''),
@@ -79,13 +83,28 @@ select set_eq(
         -- 004 T034 (plan D31): every change through requests
         'pastoral_team:member_changes.request', 'core_team_leader:member_changes.request',
         'deacon:member_changes.request', 'leader:member_changes.request',
-        'deacon:member_changes.review'
+        'deacon:member_changes.review',
+        -- 006 T001 (plan 3.2)
+        'pastoral_team:finance.view', 'pastoral_team:finance.summary',
+        'pastoral_team:finance.manage_funds', 'pastoral_team:finance.reopen',
+        'pastoral_team:expense_requests.create', 'pastoral_team:expense_requests.review',
+        'pastoral_team:finance.comment',
+        'core_team_leader:finance.view', 'core_team_leader:finance.summary',
+        'core_team_leader:finance.manage_funds', 'core_team_leader:finance.reopen',
+        'core_team_leader:expense_requests.create', 'core_team_leader:expense_requests.review',
+        'core_team_leader:finance.comment',
+        'deacon:finance.view', 'deacon:finance.summary', 'deacon:finance.manage_funds',
+        'deacon:finance.reopen', 'deacon:expense_requests.create',
+        'deacon:expense_requests.review',
+        'leader:finance.summary', 'leader:expense_requests.create',
+        'staff:admin.access', 'staff:finance.summary', 'staff:expense_requests.create'
     ],
     'position permissions match the plan'
 );
-select is_empty(
-    $$select 1 from public.position_permissions where position_code = 'staff'$$,
-    'staff has no default permissions'
+select set_eq(
+    $$select permission_code from public.position_permissions where position_code = 'staff'$$,
+    array['admin.access', 'finance.summary', 'expense_requests.create'],
+    'staff (Personnel) has only admin access, the finance summary and expense requests (006)'
 );
 select set_eq(
     'select responsibility_code || '':'' || permission_code from public.responsibility_permissions',
@@ -105,7 +124,17 @@ select set_eq(
         -- 004 T019
         'system_admin:milestone_types.manage',
         -- 004 T029
-        'secretary:groups.comment_all', 'system_admin:groups.comment_all'
+        'secretary:groups.comment_all', 'system_admin:groups.comment_all',
+        -- 006 T001 (plan 3.2)
+        'treasurer:finance.view', 'treasurer:finance.summary', 'treasurer:finance.record',
+        'treasurer:finance.manage_funds', 'treasurer:finance.manage_categories',
+        'treasurer:finance.reopen', 'treasurer:expense_requests.create',
+        'treasurer:finance.comment',
+        'offering_counter:offering_counts.enter', 'offering_counter:finance.summary',
+        'offering_counter:expense_requests.create',
+        'secretary:finance.summary', 'secretary:expense_requests.create',
+        'media:finance.summary', 'media:expense_requests.create',
+        'system_admin:finance.summary', 'system_admin:expense_requests.create'
     ],
     'responsibility permissions match the plan'
 );
@@ -152,7 +181,7 @@ set local role authenticated;
 set local request.jwt.claims = '{"sub": "00000000-0000-0000-0000-000000000001", "role": "authenticated"}';
 
 select is((select count(*)::int from public.positions), 5, 'signed-in user reads positions');
-select is((select count(*)::int from public.responsibility_permissions), 28, 'signed-in user reads responsibility permissions');
+select is((select count(*)::int from public.responsibility_permissions), 45, 'signed-in user reads responsibility permissions');
 select throws_ok(
     $$insert into public.positions (code, name_en, name_vi, sort_order) values ('boss', 'Boss', 'Sếp', 99)$$,
     '42501',

@@ -277,7 +277,9 @@ test("the forbidden page follows the user's language", async ({
     await expect(page).toHaveURL(/\/admin\/audit-log$/);
 });
 
-test("Staff without a responsibility is told to contact the administrator", async ({
+// Since 006 (plan 3.2, decided 2026-12-11) Personnel open the admin without a
+// responsibility: the dashboard no longer says "contact the administrator".
+test("Personnel without a responsibility open the dashboard but not other areas", async ({
     page,
     context,
     baseURL,
@@ -285,10 +287,13 @@ test("Staff without a responsibility is told to contact the administrator", asyn
     await signInAs(context, fakeUsers.staffNoResponsibility, baseURL!);
     await page.goto("/admin");
     await expect(
+        page.getByRole("heading", { level: 1, name: "Dashboard" }),
+    ).toBeVisible();
+    await expect(
         page.getByText(
             "Your account has not been given a responsibility yet. Please contact the administrator.",
         ),
-    ).toBeVisible();
+    ).toHaveCount(0);
     await page.goto(USERS);
     await expect(page).toHaveURL(/\/admin\/forbidden$/);
 });

@@ -1,6 +1,6 @@
 # 006: Tài chính: Plan kỹ thuật
 
-> Trạng thái: Bản nháp, chờ duyệt (2026-12-10)
+> Trạng thái: **Đã duyệt** (2026-12-11)
 > Spec: [spec.md](spec.md) (đã duyệt v1.0, 2026-12-10)
 
 Tài liệu này mô tả **cách làm**. Tên bảng, hàm, file viết bằng tiếng Anh. Dùng lại nền của `001` và `004`: `has_permission()`, `audit.log_change()` và `audit.table_permissions`, `requirePermission()`, `person_lookup()`, cột `version` chống ghi đè, mẫu "yêu cầu rồi duyệt" của `review_member_change()`, các thành phần giao diện của `010`, dữ liệu giả trong `fake-data/`.
@@ -74,7 +74,7 @@ tests/unit/finance-*.test.ts
 | `accounting_period_events` | `id`, `month`, `action` (`close`, `reopen`), `reason`, `actor_id`, `at` | `reopen` bắt buộc có lý do |
 | `finance_transactions` | `id`, `occurred_on date`, `kind`, `fund_id`, `account_id`, `amount bigint`, `description`, `category_id`, `donor_person_id`, `offering_count_id`, `expense_request_id`, `transfer_id`, `attachment_path`, `voided_at`, `voided_by`, `void_reason`, `version`, `created_by`, `created_at`, `updated_at` | `amount > 0 and amount <= 100000000000`; `category_id` đúng chiều thu/chi; `donor_person_id` chỉ với `income`; `transfer_*` bắt buộc có `transfer_id`; hủy thì phải có lý do. Index `(occurred_on)`, `(fund_id, occurred_on)` |
 | `offering_counts` | `id`, `service_date`, `service_name`, `status`, `note`, `created_by`, `confirmed_by`, `confirmed_at`, `mismatch_note`, `posted_at`, `posted_by`, `version`, timestamps | `confirmed_by <> created_by` (D8) |
-| `offering_count_lines` | `count_id`, `fund_id`, `amount bigint` | pk `(count_id, fund_id)`; `amount > 0` |
+| `offering_count_lines` | `count_id`, `fund_id`, `amount bigint` | pk `(count_id, fund_id)`; `amount > 0`. Không xóa dòng (D4): người lập sửa quỹ hoặc số tiền; sửa dòng làm biên bản tăng `version` (xác nhận theo số cũ bị từ chối) và biên bản "không khớp" trở lại chờ xác nhận (T003) |
 | `expense_requests` | `id`, `requested_by`, `group_id` null, `purpose`, `amount_estimate bigint`, `attachment_path`, `status`, `reviewed_by`, `reviewed_at`, `reject_reason`, `transaction_id`, `version`, timestamps | `reviewed_by <> requested_by`; `paid` thì có `transaction_id` |
 | `finance_report_comments` | `id`, `month`, `author_id`, `body` (≤ 2000), `created_at`, `edited_at` | Không xóa |
 | `finance_report_reviews` | `month`, `reviewer_id`, `reviewed_at` | pk `(month, reviewer_id)` |
@@ -86,23 +86,23 @@ Không có dữ liệu thật ngoài quyền (D10). Quyền mới và gán:
 | Quyền | Ai có |
 |---|---|
 | `finance.view` (xem toàn bộ, xuất file, nhật ký tài chính) | Thủ quỹ; Head Unit; Core Team Leader; Core Team |
-| `finance.summary` (xem tổng) | Mọi chức vụ, nhiệm vụ có `admin.access` (Head Unit, Core Team Leader, Core Team, Trưởng/Phó nhóm, Thư ký, Media, Người kiểm đếm, Quản trị hệ thống, Thủ quỹ) |
+| `finance.summary` (xem tổng) | Mọi chức vụ, nhiệm vụ có `admin.access` (Head Unit, Core Team Leader, Core Team, Trưởng/Phó nhóm, Nhân sự, Thư ký, Media, Người kiểm đếm, Quản trị hệ thống, Thủ quỹ) |
 | `finance.record` (ghi sổ, thu chi, chuyển quỹ, hủy, ghi sổ biên bản, chi đề nghị đã duyệt, khóa sổ) | Thủ quỹ |
-| `finance.funds.manage` (quỹ, tài khoản tiền, Ban Thủ Quỹ) | Thủ quỹ; Core Team; Core Team Leader (*diễn giải*: Core Team Leader thuộc Core Team); Head Unit |
-| `finance.categories.manage` | Thủ quỹ |
-| `finance.periods.reopen` | Thủ quỹ; Core Team; Core Team Leader; Head Unit |
+| `finance.manage_funds` (quỹ, tài khoản tiền, Ban Thủ Quỹ) | Thủ quỹ; Core Team; Core Team Leader; Head Unit |
+| `finance.manage_categories` | Thủ quỹ |
+| `finance.reopen` | Thủ quỹ; Core Team; Core Team Leader; Head Unit |
 | `offering_counts.enter` (lập, xác nhận biên bản) | Người kiểm đếm |
 | `expense_requests.create` | Như `finance.summary` |
 | `expense_requests.review` | Core Team; Core Team Leader; Head Unit |
 | `finance.comment` | Head Unit; Core Team Leader; Thủ quỹ (Core Team phụ trách Ban Thủ Quỹ qua `can_comment_finance()`, D18) |
 
-**Cần chủ dự án quyết (khi duyệt plan):** chức vụ **Nhân sự (Staff Team)** hiện **không có quyền nào**, kể cả `admin.access`, nên chưa vào được trang admin. Spec nói Staff Team xem được phần tổng. Đề xuất: cấp cho Nhân sự `admin.access`, `finance.summary`, `expense_requests.create` (và không gì khác). Nếu không, Nhân sự vẫn chưa vào admin như hiện nay.
+**Đã chốt khi duyệt plan (2026-12-11):** chức vụ **Nhân sự (Staff Team)** trước đây không có quyền nào, kể cả `admin.access`. Nay được cấp đúng ba quyền: `admin.access`, `finance.summary`, `expense_requests.create`. Core Team Leader có `finance.manage_funds` và `finance.reopen` như Core Team.
 
 ### 3.3 Hàm và trigger
 
 - `finance_guard_period()` trigger `before insert or update` trên `finance_transactions`: từ chối khi tháng của `old.occurred_on` hoặc `new.occurred_on` đã khóa (D5). `finance_no_delete()` trigger `before delete` trên mọi bảng tài chính (D4).
 - `finance_bump_version()` như `004`.
-- `post_offering_count(id, account_id, version)`, `confirm_offering_count(id, version)`, `mark_count_mismatch(id, note, version)` (D8).
+- `post_offering_count(id, account_id, version)`, `confirm_offering_count(id, version)`, `mark_count_mismatch(id, note, version)` (D8). Bút toán của biên bản chỉ đổi bằng cách hủy; hủy một bút toán thì cả lần ghi sổ của biên bản bị hủy và biên bản về "đã xác nhận" để ghi sổ lại.
 - `record_transfer(from_fund, from_account, to_fund, to_account, amount, occurred_on, description)` tạo cặp (D2). `void_transaction(id, reason, version)` hủy cả cặp và trả biên bản về `confirmed` nếu bút toán sinh từ biên bản (spec, trường hợp biên).
 - `close_period(month)` (khóa theo thứ tự, trả về số biên bản chưa ghi sổ để cảnh báo), `reopen_period(month, reason)`.
 - `submit_expense_request(...)`, `cancel_expense_request(id, version)`, `review_expense_request(id, approve, reason, version)`, `pay_expense_request(id, fund_id, account_id, amount, occurred_on, note, version)` (D14).
@@ -113,9 +113,9 @@ Không có dữ liệu thật ngoài quyền (D10). Quyền mới và gán:
 
 | Bảng | SELECT | INSERT / UPDATE / DELETE |
 |---|---|---|
-| `finance_settings` | `finance.view` hoặc `finance.funds.manage` | UPDATE: `finance.funds.manage` |
-| `funds`, `money_accounts` | `finance.view`, `finance.funds.manage`, `offering_counts.enter` (chỉ quỹ còn dùng: để chọn khi kiểm đếm) | INSERT/UPDATE: `finance.funds.manage`. DELETE: không |
-| `finance_categories` | `finance.view` | INSERT/UPDATE: `finance.categories.manage` |
+| `finance_settings` | `finance.view` hoặc `finance.manage_funds` | UPDATE: `finance.manage_funds` |
+| `funds`, `money_accounts` | `finance.view`, `finance.manage_funds`, `offering_counts.enter` (chỉ quỹ còn dùng: để chọn khi kiểm đếm) | INSERT/UPDATE: `finance.manage_funds`. DELETE: không |
+| `finance_categories` | `finance.view` | INSERT/UPDATE: `finance.manage_categories` |
 | `accounting_periods`, `accounting_period_events` | `finance.view` | Chỉ qua hàm |
 | `finance_transactions` | `finance.view` | INSERT/UPDATE: `finance.record` (trigger khóa sổ áp dụng); hủy, chuyển quỹ qua hàm |
 | `offering_counts`, `offering_count_lines` | `finance.view`; người có `offering_counts.enter`: biên bản mình lập, và biên bản đang chờ xác nhận | INSERT/UPDATE: `offering_counts.enter`, chỉ biên bản mình lập khi còn `pending` hoặc `mismatch`; xác nhận, ghi sổ qua hàm |
@@ -158,10 +158,11 @@ Không bảng nào có policy DELETE. Bảng gắn `audit.log_change()`: tất c
 ## 8. Rủi ro và điểm cần kiểm chứng sớm
 
 1. **S1: Storage lần đầu.** Bucket riêng tư, policy trên `storage.objects` theo quyền, URL ký, giới hạn loại và kích thước, chạy ở Supabase local và CI. Cách kiểm: một task spike sớm với pgTAP cho policy và e2e tải lên, mở file. Dự phòng: bỏ đính kèm khỏi phiên bản đầu (ghi chú tự do thay chứng từ), làm sau.
+   - **Kết quả (2026-12-11, T002): ổn, không cần dự phòng.** Bucket `finance-files` tạo bằng migration (riêng tư, 10 MB, chỉ PDF/JPG/PNG), chạy ở Supabase local (CI kiểm lại ở PR của T001–T003). Policy trên `storage.objects`: đọc theo `finance.view`, thêm theo `finance.record`, không ai sửa hay xóa (Storage cũng chặn xóa thẳng bằng SQL). Tải lên và tạo URL ký 60 giây dùng phiên của chính người dùng (`src/lib/finance/file-storage.ts`), không dùng secret key. Server kiểm loại file bằng vài byte đầu (`src/lib/finance/files.ts`), không tin tên file. Storage trả `statusCode` "403" khi policy từ chối. Cột `finance_transactions.attachment_path` chỉ nhận đường dẫn trong thư mục của chính bút toán đó. Policy cho thư mục `expense-requests/` thêm ở T004, cùng bảng đề nghị chi. Kiểm: pgTAP `31-finance-files.test.sql`, unit `finance-files.test.ts`, e2e `finance-files.spec.ts`.
 2. **S2: Trigger khóa sổ và hàm `security definer`.** Hàm chạy quyền chủ sở hữu nhưng trigger vẫn phải chặn. Cách kiểm: pgTAP gọi từng hàm vào kỳ đã khóa. Dự phòng: kiểm tra kỳ ở đầu mỗi hàm.
 3. **S3: Excel tiếng Việt và số tiền.** `write-excel-file` ở route handler trên Vercel: kiểu số nguyên đúng (không thành chuỗi), tên file có dấu. Cách kiểm: e2e tải file và đọc lại bằng `read-excel-file`. Dự phòng: tên file không dấu, cột số tiền định dạng số.
 4. **S4: Trang in thành PDF.** Bảng dài qua nhiều trang, tiêu đề cột lặp lại, chữ có dấu. Cách kiểm: in thử trên Chrome và Safari. Dự phòng: thư viện tạo PDF ở server (cần chủ dự án duyệt phụ thuộc mới).
-5. **S5: Nhân sự chưa có quyền vào admin** (mục 3.2): cần quyết định khi duyệt plan.
+5. **S5: Nhân sự chưa có quyền vào admin** (mục 3.2): *đã chốt 2026-12-11*: cấp `admin.access`, `finance.summary`, `expense_requests.create`.
 
 ## 9. Đối chiếu với spec
 
