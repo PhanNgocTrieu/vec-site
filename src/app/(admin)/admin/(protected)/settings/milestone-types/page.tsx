@@ -1,3 +1,4 @@
+import { PageHeader } from "@/components/admin/PageHeader";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { requirePermission } from "@/lib/auth/permissions";
@@ -31,19 +32,16 @@ export default async function MilestoneTypesPage() {
     ];
 
     return (
-        <section className="flex flex-col gap-6">
-            <div className="flex flex-col gap-1">
-                <h1 className="font-heading text-heading text-2xl font-semibold">
-                    {t("title")}
-                </h1>
-                <p className="text-muted-foreground max-w-prose text-sm">
-                    {t("intro")}
-                </p>
-            </div>
+        <div className="flex flex-col gap-6">
+            <PageHeader title={t("title")} description={t("intro")} />
 
-            <ul className="flex flex-col divide-y rounded-lg border">
+            <ul className="border-line bg-surface shadow-card rounded-card divide-line flex flex-col divide-y border">
                 {list.map((m) => (
-                    <li key={m.code} data-milestone-type className="p-3">
+                    <li
+                        key={m.code}
+                        data-milestone-type
+                        className="px-4 py-3 md:px-6"
+                    >
                         <MilestoneTypeRow
                             code={m.code}
                             nameEn={m.name_en}
@@ -54,12 +52,18 @@ export default async function MilestoneTypesPage() {
                 ))}
             </ul>
 
-            <section aria-labelledby="add-type" className="flex flex-col gap-3">
-                <h2 id="add-type" className="text-lg font-semibold">
+            <section
+                aria-labelledby="add-type"
+                className="border-line bg-surface shadow-card rounded-card flex flex-col gap-4 border p-4 md:p-6"
+            >
+                <h2
+                    id="add-type"
+                    className="text-heading text-xl font-semibold"
+                >
                     {t("addHeading")}
                 </h2>
                 <MilestoneTypeForm />
             </section>
-        </section>
+        </div>
     );
 }

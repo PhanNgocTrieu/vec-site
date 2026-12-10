@@ -53,12 +53,12 @@
   - `dashboard.spec.ts`.
   - **Hoàn thành khi**: e2e xanh; `check:ui` sạch trên `/admin` và một trang khác, hai ngôn ngữ, ở 1024px nữa.
 
-- [ ] **T006: Trang danh sách (US3)**
+- [x] **T006: Trang danh sách (US3)**
   - Tín hữu, Gia đình, Nhóm, Người dùng, Chức danh, Yêu cầu thay đổi, Nhật ký, Loại cột mốc: `PageHeader`, `DataTableCard`, `PersonCell`, `Badge`, `ResponsiveRows`, `EmptyState`, `DoneToast`.
   - Dòng tiêu đề dính (S2). `ui-system.spec.ts`: dính sau khi cuộn, 320px không cuộn ngang, toast tự ẩn và URL mất `done`.
   - **Hoàn thành khi**: e2e xanh; `check:ui` sạch mọi trang danh sách hai ngôn ngữ.
 
-- [ ] **T007: Trang chi tiết, form và lưới thẻ (US4)**
+- [x] **T007: Trang chi tiết, form và lưới thẻ (US4)**
   - Trang chi tiết (người, gia đình, nhóm, người dùng, chức danh, nhóm của tôi) thành lưới thẻ theo phần, có đường dẫn; form ngắn trong thẻ, nút `pending`; Nhóm của tôi, Tế bào, Ban ngành, Cột mốc của tôi thành lưới thẻ; sơ đồ tổ chức đổi thẻ theo token; trang từ chối và 404 dùng `EmptyState`.
   - `ui-system.spec.ts`: bàn phím (vòng viền), giảm chuyển động.
   - **Hoàn thành khi**: e2e xanh; `check:ui` sạch mọi trang admin hai ngôn ngữ, máy tính và điện thoại.

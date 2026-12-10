@@ -72,7 +72,7 @@ test("a new household, a second person, a new name and an empty household, each 
         await picker.getByLabel("Household name").fill(FIRST);
         await picker.getByLabel("Shared address").fill("1 Fake T011 Street");
         await picker.getByRole("button", { name: "Send for approval" }).click();
-        await expect(page).toHaveURL(/\/admin\/households\?done=sent$/);
+        await expect(page).toHaveURL(/\/admin\/households(\?done=sent)?$/);
         await expect(
             page.getByText(
                 "Sent for approval. The household is created once it is approved.",

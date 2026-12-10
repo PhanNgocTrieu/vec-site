@@ -67,7 +67,7 @@ export function AccountLink({
                                 type="button"
                                 variant="outline"
                                 size="sm"
-                                disabled={pending}
+                                pending={pending}
                             >
                                 {t("unlink")}
                             </Button>

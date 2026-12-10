@@ -1,4 +1,7 @@
+import { InitialsAvatar } from "@/components/ui/initials-avatar";
+import { PageHeader } from "@/components/admin/PageHeader";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
+import { EmptyState } from "@/components/admin/EmptyState";
 import Link from "next/link";
 import { can, requireActiveUser } from "@/lib/auth/permissions";
 import { myGroupOverview, type MyGroup } from "@/lib/members/my-groups";
@@ -58,31 +61,42 @@ export async function MyGroupList({ kind }: { kind: GroupKind }) {
         intro: string,
         list: MyGroup[],
     ) => (
-        <section aria-labelledby={id} className="flex flex-col gap-3">
-            <h2 id={id} className="text-lg font-semibold">
-                {title}
-            </h2>
-            <p className="text-muted-foreground text-sm">{intro}</p>
-            <ul className="flex flex-col divide-y rounded-lg border">
+        <section aria-labelledby={id} className="flex flex-col gap-4">
+            <div className="flex flex-col gap-1">
+                <h2 id={id} className="text-heading text-xl font-semibold">
+                    {title}
+                </h2>
+                <p className="text-ink-muted text-sm">{intro}</p>
+            </div>
+            <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                 {list.map((g) => (
-                    <li key={g.id} data-my-group className="p-3 text-sm">
-                        <Link
-                            href={href(g)}
-                            className="font-medium underline-offset-4 hover:underline"
-                        >
-                            {name(g)}
-                        </Link>
-                        <p className="text-muted-foreground">
-                            {t("memberCount", { count: g.memberCount })}
-                            {g.relation !== "care" && (
-                                <>
-                                    {" · "}
-                                    {t("yourRole", {
-                                        role: tm(`groupRoles.${g.relation}`),
-                                    })}
-                                </>
-                            )}
-                        </p>
+                    <li
+                        key={g.id}
+                        data-my-group
+                        className="border-line bg-surface shadow-card rounded-card flex flex-col flex-row items-start gap-3 border p-4 text-sm transition-shadow hover:shadow-md"
+                    >
+                        <InitialsAvatar id={g.id} name={name(g)} />
+                        <div className="flex min-w-0 flex-col">
+                            <Link
+                                href={href(g)}
+                                className="text-heading font-semibold break-words underline-offset-4 hover:underline"
+                            >
+                                {name(g)}
+                            </Link>
+                            <p className="text-ink-muted">
+                                {t("memberCount", { count: g.memberCount })}
+                                {g.relation !== "care" && (
+                                    <>
+                                        {" · "}
+                                        {t("yourRole", {
+                                            role: tm(
+                                                `groupRoles.${g.relation}`,
+                                            ),
+                                        })}
+                                    </>
+                                )}
+                            </p>
+                        </div>
                     </li>
                 ))}
             </ul>
@@ -91,28 +105,28 @@ export async function MyGroupList({ kind }: { kind: GroupKind }) {
 
     return (
         <section className="flex flex-col gap-6">
-            <div className="flex flex-col gap-1">
-                <h1 className="font-heading text-heading text-2xl font-semibold">
-                    {t(`title.${kind}`)}
-                </h1>
-                <p className="text-muted-foreground text-sm">{t("intro")}</p>
-            </div>
+            <PageHeader title={t(`title.${kind}`)} description={t("intro")} />
             {groups.length === 0 && (
-                <p className="text-muted-foreground rounded-lg border border-dashed p-6 text-center">
-                    {me ? t(`empty.${kind}`) : t("notLinked")}
-                </p>
+                <div className="border-line bg-surface rounded-card border">
+                    <EmptyState
+                        title={me ? t(`empty.${kind}`) : t("notLinked")}
+                    />
+                </div>
             )}
             {pic.length > 0 && part("pic", t("pic"), t("picIntro"), pic)}
             {care.length > 0 && part("care", t("care"), t("careIntro"), care)}
             {requests.length > 0 && (
                 <section
                     aria-labelledby="my-requests"
-                    className="flex flex-col gap-3"
+                    className="border-line bg-surface shadow-card rounded-card flex flex-col gap-4 border p-4 md:p-6"
                 >
-                    <h2 id="my-requests" className="text-lg font-semibold">
+                    <h2
+                        id="my-requests"
+                        className="text-heading text-xl font-semibold"
+                    >
                         {t("myRequests")}
                     </h2>
-                    <ul className="flex flex-col divide-y rounded-lg border">
+                    <ul className="border-line bg-surface shadow-card rounded-card divide-line flex flex-col divide-y border">
                         {requests.map((r) => (
                             <li
                                 key={r.id}

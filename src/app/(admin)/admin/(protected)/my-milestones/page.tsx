@@ -1,4 +1,6 @@
+import { PageHeader } from "@/components/admin/PageHeader";
 import type { Metadata } from "next";
+import { EmptyState } from "@/components/admin/EmptyState";
 import { getLocale, getTranslations } from "next-intl/server";
 import { requireActiveUser } from "@/lib/auth/permissions";
 import { formatMilestoneDate } from "@/lib/members/milestone-date";
@@ -31,18 +33,15 @@ export default async function MyMilestonesPage() {
 
     return (
         <section className="flex flex-col gap-6">
-            <div className="flex flex-col gap-1">
-                <h1 className="font-heading text-heading text-2xl font-semibold">
-                    {t("title")}
-                </h1>
-                <p className="text-muted-foreground text-sm">{t("intro")}</p>
-            </div>
+            <PageHeader title={t("title")} description={t("intro")} />
             {milestones.length === 0 ? (
-                <p className="text-muted-foreground rounded-lg border border-dashed p-6 text-center">
-                    {meResult.data ? t("empty") : t("notLinked")}
-                </p>
+                <div className="border-line bg-surface rounded-card border">
+                    <EmptyState
+                        title={meResult.data ? t("empty") : t("notLinked")}
+                    />
+                </div>
             ) : (
-                <ol className="flex flex-col divide-y rounded-lg border">
+                <ol className="border-line bg-surface shadow-card rounded-card divide-line flex flex-col divide-y border">
                     {milestones.map((m) => (
                         <li
                             key={m.id}

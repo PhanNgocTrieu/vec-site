@@ -1,5 +1,8 @@
 import { getTranslations } from "next-intl/server";
 import Link from "next/link";
+import { ShieldAlert } from "lucide-react";
+import { EmptyState } from "@/components/admin/EmptyState";
+import { Button } from "@/components/ui/button";
 import { requireActiveUser } from "@/lib/auth/permissions";
 
 // Admin pages render per request (see the admin layout).
@@ -10,17 +13,18 @@ export default async function ForbiddenPage() {
     await requireActiveUser();
     const t = await getTranslations("Admin");
     return (
-        <section className="mx-auto max-w-lg py-10 text-center">
-            <h1 className="font-heading text-heading text-xl font-semibold">
-                {t("forbiddenTitle")}
-            </h1>
-            <p className="text-muted-foreground mt-2">{t("forbiddenBody")}</p>
-            <Link
-                href="/admin"
-                className="text-gold-text mt-4 inline-block font-medium underline underline-offset-4"
-            >
-                {t("backToDashboard")}
-            </Link>
+        <section className="border-line bg-surface shadow-card rounded-card mx-auto max-w-lg border">
+            <EmptyState
+                icon={ShieldAlert}
+                headingLevel="h1"
+                title={t("forbiddenTitle")}
+                body={t("forbiddenBody")}
+                action={
+                    <Button asChild variant="outline">
+                        <Link href="/admin">{t("backToDashboard")}</Link>
+                    </Button>
+                }
+            />
         </section>
     );
 }

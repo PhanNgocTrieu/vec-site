@@ -1,6 +1,6 @@
+import { PageHeader } from "@/components/admin/PageHeader";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { z } from "zod";
 import { can, requirePermission } from "@/lib/auth/permissions";
@@ -94,24 +94,20 @@ export default async function EditPersonPage({
 
     return (
         <section className="flex flex-col gap-6">
-            <div className="flex flex-col gap-1">
-                <Link
-                    href={`/admin/people/${p.id}`}
-                    className="text-gold-text text-sm font-medium underline underline-offset-4"
-                >
-                    {t("backToProfile", { name: p.full_name })}
-                </Link>
-                <h1 className="font-heading text-heading text-2xl font-semibold">
-                    {t("requestHeading", { name: p.full_name })}
-                </h1>
-                <p className="text-muted-foreground max-w-2xl text-sm">
-                    {t("requestIntro")}
-                </p>
+            <div className="flex flex-col gap-3">
+                <PageHeader
+                    title={t("requestHeading", { name: p.full_name })}
+                    crumbs={[
+                        { label: t("title"), href: "/admin/people" },
+                        { label: p.full_name, href: `/admin/people/${p.id}` },
+                    ]}
+                    description={t("requestIntro")}
+                />
                 <p className="text-muted-foreground text-sm">
                     {t("requiredHint")}
                 </p>
                 {pending > 0 && (
-                    <p className="bg-muted max-w-2xl rounded-lg p-3 text-sm">
+                    <p className="bg-info-bg text-info-fg max-w-2xl rounded-md p-3 text-sm">
                         {t("pendingForPerson", { count: pending })}
                     </p>
                 )}

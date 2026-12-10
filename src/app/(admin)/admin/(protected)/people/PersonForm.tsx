@@ -191,7 +191,7 @@ export function PersonForm({
             {result && !result.ok && result.error !== "duplicates" && (
                 <div
                     role="alert"
-                    className="text-destructive bg-destructive/10 flex flex-col gap-2 rounded-lg p-3 text-sm"
+                    className="bg-danger-bg text-danger-fg flex flex-col gap-2 rounded-md p-3 text-sm"
                 >
                     <p>{t(`errors.${result.error}`)}</p>
                     {result.error === "stale" && personId && (
@@ -210,7 +210,7 @@ export function PersonForm({
             {result && !result.ok && result.error === "duplicates" && (
                 <div
                     role="alert"
-                    className="bg-muted flex flex-col gap-3 rounded-lg border p-3 text-sm"
+                    className="border-line bg-surface-muted flex flex-col gap-3 rounded-md border p-3 text-sm"
                 >
                     <p className="font-medium">{t("duplicates.title")}</p>
                     <ul className="flex flex-col gap-2">
@@ -243,7 +243,7 @@ export function PersonForm({
                             type="button"
                             variant="outline"
                             className="h-10 px-4"
-                            disabled={pending}
+                            pending={pending}
                             onClick={save(true)}
                         >
                             {t("duplicates.createAnyway")}
@@ -269,7 +269,7 @@ export function PersonForm({
             {leaving && (canMarkMilestones || memberships.length > 0) && (
                 <div
                     data-leaving
-                    className="flex flex-col gap-3 rounded-lg border p-3 text-sm"
+                    className="border-line bg-surface-muted flex flex-col gap-3 rounded-md border p-3 text-sm"
                 >
                     {canMarkMilestones && (
                         <label className="flex items-center gap-2">
@@ -353,7 +353,7 @@ export function PersonForm({
                     type="submit"
                     size="lg"
                     className="h-10 px-4"
-                    disabled={pending}
+                    pending={pending}
                 >
                     {pending
                         ? t("saving")

@@ -120,7 +120,7 @@ export function MyDetailsForm({
             {result && !result.ok && (
                 <div
                     role="alert"
-                    className="text-destructive bg-destructive/10 flex flex-col gap-2 rounded-lg p-3 text-sm"
+                    className="bg-danger-bg text-danger-fg flex flex-col gap-2 rounded-md p-3 text-sm"
                 >
                     <p>{t(`errors.${result.error}`)}</p>
                     {result.error === "stale" && (
@@ -185,7 +185,7 @@ export function MyDetailsForm({
                     type="submit"
                     size="lg"
                     className="h-10"
-                    disabled={pending}
+                    pending={pending}
                 >
                     {t("save")}
                 </Button>

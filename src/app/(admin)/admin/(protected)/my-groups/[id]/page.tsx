@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import { PageHeader } from "@/components/admin/PageHeader";
 import { getLocale, getTranslations } from "next-intl/server";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { z } from "zod";
 import { can, requirePermission } from "@/lib/auth/permissions";
@@ -83,37 +83,44 @@ export default async function MyGroupPage({
 
     return (
         <section className="flex flex-col gap-8">
-            <div className="flex flex-col gap-1">
-                <Link
-                    href={MY_GROUP_LIST_PATH[group.kind as GroupKind]}
-                    className="text-gold-text text-sm font-medium underline underline-offset-4"
-                >
-                    {t("backToList")}
-                </Link>
-                <h1 className="font-heading text-heading text-2xl font-semibold">
-                    {name}
-                </h1>
-                <p className="text-muted-foreground text-sm">
-                    {tg(`kind.${group.kind as GroupKind}`)}
-                    {" · "}
-                    {t("yourRole", { role: tm(`groupRoles.${myRole}`) })}
-                </p>
+            <div className="flex flex-col gap-3">
+                <PageHeader
+                    title={name}
+                    crumbs={[
+                        {
+                            label: t(`title.${group.kind as GroupKind}`),
+                            href: MY_GROUP_LIST_PATH[group.kind as GroupKind],
+                        },
+                    ]}
+                    description={
+                        <>
+                            {tg(`kind.${group.kind as GroupKind}`)}
+                            {" · "}
+                            {t("yourRole", {
+                                role: tm(`groupRoles.${myRole}`),
+                            })}
+                        </>
+                    }
+                />
                 {done === "sent" && (
                     <p
                         role="status"
-                        className="bg-muted rounded-lg p-3 text-sm"
+                        className="bg-info-bg text-info-fg rounded-md p-3 text-sm"
                     >
                         {t("sent")}
                     </p>
                 )}
                 {myRole === "deputy" && (
-                    <p className="bg-muted rounded-lg p-3 text-sm">
+                    <p className="bg-info-bg text-info-fg rounded-md p-3 text-sm">
                         {t("deputyNote")}
                     </p>
                 )}
             </div>
-            <section aria-labelledby="members" className="flex flex-col gap-3">
-                <h2 id="members" className="text-lg font-semibold">
+            <section
+                aria-labelledby="members"
+                className="border-line bg-surface shadow-card rounded-card flex flex-col gap-4 border p-4 md:p-6"
+            >
+                <h2 id="members" className="text-heading text-xl font-semibold">
                     {t("members")}
                 </h2>
                 <MyGroupMembers

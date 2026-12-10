@@ -64,7 +64,7 @@ export function HouseholdMembers({
                     {t("noMembers")}
                 </p>
             ) : (
-                <ul className="flex flex-col divide-y rounded-lg border">
+                <ul className="border-line bg-surface shadow-card rounded-card divide-line flex flex-col divide-y border">
                     {members.map((m) => (
                         <li
                             key={m.id}
@@ -141,7 +141,7 @@ function MemberControls({
                 <Button
                     type="button"
                     size="sm"
-                    disabled={pending}
+                    pending={pending}
                     aria-label={t("suggestRelationLabel", {
                         name: member.fullName,
                     })}
@@ -158,7 +158,7 @@ function MemberControls({
                         type="button"
                         variant="outline"
                         size="sm"
-                        disabled={pending}
+                        pending={pending}
                         aria-label={t("removeLabel", { name: member.fullName })}
                     >
                         {t("remove")}

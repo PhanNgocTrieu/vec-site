@@ -1,4 +1,8 @@
+import { InitialsAvatar } from "@/components/ui/initials-avatar";
 import { getLocale, getTranslations } from "next-intl/server";
+import { PageHeader } from "@/components/admin/PageHeader";
+import { Plus, UsersRound } from "lucide-react";
+import { EmptyState } from "@/components/admin/EmptyState";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { can, requireAnyPermission } from "@/lib/auth/permissions";
@@ -77,10 +81,10 @@ export async function GroupList({
             href={href}
             aria-current={active ? "page" : undefined}
             className={cn(
-                "rounded-full border px-3 py-1.5 text-sm",
+                "rounded-full border px-4 py-2 text-sm font-medium transition-colors",
                 active
                     ? "bg-primary text-primary-foreground border-transparent"
-                    : "hover:bg-muted",
+                    : "border-line bg-surface hover:bg-surface-muted",
             )}
         >
             {label}
@@ -89,23 +93,24 @@ export async function GroupList({
 
     return (
         <section className="flex flex-col gap-6">
-            <div className="flex flex-wrap items-start justify-between gap-3">
-                <div className="flex flex-col gap-1">
-                    <h1 className="font-heading text-heading text-2xl font-semibold">
-                        {t(`listTitle.${kind}`)}
-                    </h1>
-                    <p className="text-muted-foreground text-sm" role="status">
+            <PageHeader
+                title={t(`listTitle.${kind}`)}
+                description={
+                    <span role="status">
                         {t("count", { count: groups.length })}
-                    </p>
-                </div>
-                {canManage && (
-                    <Button asChild size="lg" className="h-10 px-4">
-                        <Link href={`/admin/groups/new?kind=${kind}`}>
-                            {t("addButton")}
-                        </Link>
-                    </Button>
-                )}
-            </div>
+                    </span>
+                }
+                actions={
+                    canManage && (
+                        <Button asChild>
+                            <Link href={`/admin/groups/new?kind=${kind}`}>
+                                <Plus aria-hidden />
+                                {t("addButton")}
+                            </Link>
+                        </Button>
+                    )
+                }
+            />
 
             <nav aria-label={t("filter")} className="flex flex-wrap gap-2">
                 {pill(path, !showArchived, t("showCurrent"))}
@@ -113,26 +118,33 @@ export async function GroupList({
             </nav>
 
             {groups.length === 0 ? (
-                <p className="text-muted-foreground rounded-lg border border-dashed p-6 text-center">
-                    {t("empty")}
-                </p>
+                <div className="border-line bg-surface rounded-card border">
+                    <EmptyState icon={UsersRound} title={t("empty")} />
+                </div>
             ) : (
-                <ul className="flex flex-col divide-y rounded-lg border">
+                <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                     {groups.map((g) => (
-                        <li key={g.id} data-group className="p-3 text-sm">
-                            <div className="flex flex-wrap items-baseline justify-between gap-2">
-                                <Link
-                                    href={`/admin/groups/${g.id}`}
-                                    data-group-name
-                                    className="font-medium underline-offset-4 hover:underline"
-                                >
-                                    {name(g)}
-                                </Link>
-                                <span className="text-muted-foreground">
-                                    {t("memberCount", {
-                                        count: g.memberCount,
-                                    })}
-                                </span>
+                        <li
+                            key={g.id}
+                            data-group
+                            className="border-line bg-surface shadow-card rounded-card flex flex-col gap-3 border p-4 text-sm transition-shadow hover:shadow-md"
+                        >
+                            <div className="flex items-start gap-3">
+                                <InitialsAvatar id={g.id} name={name(g)} />
+                                <div className="flex min-w-0 flex-col">
+                                    <Link
+                                        href={`/admin/groups/${g.id}`}
+                                        data-group-name
+                                        className="text-heading font-semibold break-words underline-offset-4 hover:underline"
+                                    >
+                                        {name(g)}
+                                    </Link>
+                                    <span className="text-ink-muted">
+                                        {t("memberCount", {
+                                            count: g.memberCount,
+                                        })}
+                                    </span>
+                                </div>
                             </div>
                             {g.leads.length > 0 ? (
                                 <p>
@@ -143,7 +155,7 @@ export async function GroupList({
                                 !g.archived_at && (
                                     <p
                                         data-no-lead
-                                        className="text-destructive"
+                                        className="text-danger-fg font-medium"
                                     >
                                         {t("noLead")}
                                     </p>

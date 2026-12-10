@@ -63,7 +63,7 @@ export function MyGroupMembers({
                     {t("noMembers")}
                 </p>
             ) : (
-                <ul className="flex flex-col divide-y rounded-lg border">
+                <ul className="border-line bg-surface shadow-card rounded-card divide-line flex flex-col divide-y border">
                     {members.map((m) => (
                         <li
                             key={m.personId}
@@ -192,7 +192,7 @@ function RemoveMember({
                         type="button"
                         variant="outline"
                         size="sm"
-                        disabled={pending}
+                        pending={pending}
                         aria-label={t("removeLabel", { name: member.fullName })}
                     >
                         {t("remove")}

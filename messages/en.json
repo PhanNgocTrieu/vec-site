@@ -250,7 +250,8 @@
             "styleGuide": "Style guide"
         },
         "breadcrumb": "Breadcrumb",
-        "toastClose": "Close"
+        "toastClose": "Close",
+        "listTitle": "List"
     },
     "Login": {
         "intro": "For people the church has invited to the admin area.",
@@ -342,7 +343,6 @@
     "Invite": {
         "title": "Invite a user",
         "intro": "The person receives an email to sign in. They appear in the list as Invited until they sign in for the first time.",
-        "backToUsers": "← Users",
         "fullName": "Full name",
         "email": "Email",
         "language": "Language",
@@ -369,7 +369,6 @@
         }
     },
     "UserEdit": {
-        "backToUsers": "← Users",
         "you": "This is you",
         "invitedAt": "Invited",
         "activatedAt": "First sign-in",
@@ -412,7 +411,6 @@
         "addButton": "Add a title",
         "newTitle": "Add a title",
         "editTitle": "Edit {name}",
-        "backToTitles": "← Titles",
         "noAccess": "Titles do not give any access; positions and responsibilities do.",
         "renameHint": "The new name shows everywhere straight away, also for the people who hold this title.",
         "fields": {
@@ -567,7 +565,6 @@
         "noHousehold": "No household",
         "addButton": "Add person",
         "addTitle": "Add a person",
-        "backToList": "← Back to members",
         "requiredHint": "Fields marked * are required.",
         "choose": "Choose…",
         "notGiven": "Not given",
@@ -662,7 +659,6 @@
         "requestTitle": "Suggest changes",
         "requestHeading": "Suggest changes for {name}",
         "requestIntro": "Nobody edits someone else's record directly. Your changes are sent for approval to the Core Team member who supervises this person's group, or the Core Team Leader or Head Unit; the record changes once they approve. A milestone you add here is recorded at once.",
-        "backToProfile": "← Back to {name}",
         "pendingForPerson": "{count, plural, one {You already sent a request for this person that is waiting for approval.} other {You already sent # requests for this person that are waiting for approval.}}",
         "requestButton": "Suggest changes",
         "requestLabel": "Suggest changes for {name}",
@@ -745,7 +741,6 @@
         "addButton": "Suggest a household",
         "addTitle": "Suggest a new household",
         "addIntro": "A household starts with one person: find them, choose their relation and name the household. It is created once the request is approved; then you can suggest adding the others.",
-        "backToList": "← Back to households",
         "empty": "No households yet.",
         "fields": {
             "name": "Household name",
@@ -795,7 +790,6 @@
         "addButton": "Add group",
         "addTitle": "Add a group",
         "addIntro": "Create the group first, then add its people.",
-        "backToList": "← Back to groups",
         "empty": "No groups here.",
         "filter": "Filter groups",
         "showArchived": "Archived",
@@ -869,7 +863,6 @@
         "historyOf": "Term history of {board}",
         "manageTitle": "Edit org chart",
         "manageIntro": "Boards, their roles and who holds them. A place in the org chart never changes anyone's sign-in permissions: that is done on the Users page.",
-        "backToChart": "← Back to the org chart",
         "archivedBoard": "Archived: not shown in the org chart.",
         "archivedRole": "archived",
         "autoIntro": "Also shows automatically:",
@@ -990,7 +983,6 @@
         "notLinked": "Your account is not linked to a person in the church list yet, so no group can be shown. Ask the System admin to link it.",
         "yourRole": "Your role: {role}",
         "memberCount": "{count, plural, =0 {No members} one {# member} other {# members}}",
-        "backToList": "← Back to my groups",
         "members": "Members",
         "noMembers": "No one is in this group yet.",
         "phone": "Phone",
@@ -1011,7 +1003,6 @@
         "suggestChangeLabel": "Suggest changes to {name}",
         "changeTitle": "Suggest changes for {name}",
         "changeIntro": "The church list changes only after the Core Team member who supervises the person's group, the Core Team Leader or the Head Unit approves. You can follow your requests on My cell groups or My departments.",
-        "backToGroup": "← Back to {group}",
         "pendingForPerson": "{count, plural, one {You already sent a request for this person that is waiting for approval.} other {You already sent # requests for this person that are waiting for approval.}}",
         "sent": "Sent for approval. The record changes once it is approved.",
         "myRequests": "Change requests you sent",

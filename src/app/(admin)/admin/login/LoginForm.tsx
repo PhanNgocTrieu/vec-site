@@ -45,7 +45,7 @@ export function LoginForm({
                     type="submit"
                     size="lg"
                     className="h-10"
-                    disabled={pending}
+                    pending={pending}
                 >
                     {t("sendCode")}
                 </Button>
@@ -79,7 +79,7 @@ export function LoginForm({
                 value="verify"
                 size="lg"
                 className="h-10"
-                disabled={pending}
+                pending={pending}
             >
                 {t("verify")}
             </Button>
@@ -90,7 +90,7 @@ export function LoginForm({
                     value="send"
                     variant="link"
                     formNoValidate
-                    disabled={pending}
+                    pending={pending}
                     className="px-0"
                 >
                     {t("resend")}
@@ -101,7 +101,7 @@ export function LoginForm({
                     value="change"
                     variant="link"
                     formNoValidate
-                    disabled={pending}
+                    pending={pending}
                     className="px-0"
                 >
                     {t("otherEmail")}

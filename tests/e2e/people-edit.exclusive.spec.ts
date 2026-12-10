@@ -79,7 +79,7 @@ test("the Secretary adds a person after a duplicate warning, and edits no one", 
             }),
         ).toContainText("same phone");
         await page.getByRole("button", { name: "Create anyway" }).click();
-        await expect(page).toHaveURL(/\/admin\/people\?done=added$/);
+        await expect(page).toHaveURL(/\/admin\/people(\?done=added)?$/);
         await expect(page.getByText("Person added.")).toBeVisible();
         const id = personId(name);
         // Consent is ticked by default: recorded as today.

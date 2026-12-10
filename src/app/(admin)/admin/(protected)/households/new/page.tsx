@@ -1,6 +1,6 @@
+import { PageHeader } from "@/components/admin/PageHeader";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import Link from "next/link";
 import { requirePermission } from "@/lib/auth/permissions";
 import { NewHouseholdForm } from "./NewHouseholdForm";
 
@@ -19,23 +19,18 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function NewHouseholdPage() {
     await requirePermission("member_changes.request");
     const t = await getTranslations("Households");
+    const tMembers = await getTranslations("Members");
 
     return (
         <section className="flex flex-col gap-6">
-            <div className="flex flex-col gap-1">
-                <Link
-                    href="/admin/households"
-                    className="text-gold-text text-sm font-medium underline underline-offset-4"
-                >
-                    {t("backToList")}
-                </Link>
-                <h1 className="font-heading text-heading text-2xl font-semibold">
-                    {t("addTitle")}
-                </h1>
-                <p className="text-muted-foreground max-w-2xl text-sm">
-                    {t("addIntro")}
-                </p>
-            </div>
+            <PageHeader
+                title={t("addTitle")}
+                crumbs={[
+                    { label: tMembers("title"), href: "/admin/people" },
+                    { label: t("title"), href: "/admin/households" },
+                ]}
+                description={t("addIntro")}
+            />
             <NewHouseholdForm />
         </section>
     );

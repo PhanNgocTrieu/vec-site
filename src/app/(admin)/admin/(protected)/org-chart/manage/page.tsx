@@ -1,3 +1,4 @@
+import { PageHeader } from "@/components/admin/PageHeader";
 import type { Metadata } from "next";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
@@ -109,30 +110,21 @@ export default async function ManageOrgChartPage() {
 
     return (
         <section className="flex flex-col gap-8">
-            <div className="flex flex-col gap-1">
-                <Link
-                    href="/admin/org-chart"
-                    className="text-gold-text text-sm font-medium underline underline-offset-4"
-                >
-                    {t("backToChart")}
-                </Link>
-                <h1 className="font-heading text-heading text-2xl font-semibold">
-                    {t("manageTitle")}
-                </h1>
-                <p className="text-muted-foreground max-w-prose text-sm">
-                    {t("manageIntro")}
-                </p>
-            </div>
+            <PageHeader
+                title={t("manageTitle")}
+                crumbs={[{ label: t("title"), href: "/admin/org-chart" }]}
+                description={t("manageIntro")}
+            />
 
             <section
                 aria-labelledby="block-descriptions"
                 data-block-descriptions
-                className="flex flex-col gap-4 rounded-lg border p-4"
+                className="border-line bg-surface shadow-card rounded-card flex flex-col gap-4 border p-4 md:p-6"
             >
                 <div className="flex flex-col gap-1">
                     <h2
                         id="block-descriptions"
-                        className="text-lg font-semibold"
+                        className="text-heading text-xl font-semibold"
                     >
                         {t("blocksTitle")}
                     </h2>
@@ -181,12 +173,12 @@ export default async function ManageOrgChartPage() {
                         key={board.id}
                         aria-labelledby={`board-${board.id}`}
                         data-board
-                        className="flex flex-col gap-4 rounded-lg border p-4"
+                        className="border-line bg-surface shadow-card rounded-card flex flex-col gap-4 border p-4 md:p-6"
                     >
                         <div className="flex flex-col gap-1">
                             <h2
                                 id={`board-${board.id}`}
-                                className="text-lg font-semibold"
+                                className="text-heading text-xl font-semibold"
                             >
                                 {name(board)}
                             </h2>
@@ -226,7 +218,7 @@ export default async function ManageOrgChartPage() {
                                         {t("noHolders")}
                                     </p>
                                 ) : (
-                                    <ul className="flex flex-col divide-y rounded-lg border">
+                                    <ul className="border-line bg-surface shadow-card rounded-card divide-line flex flex-col divide-y border">
                                         {role.board_terms
                                             .sort((a, b) =>
                                                 (
@@ -420,10 +412,13 @@ export default async function ManageOrgChartPage() {
                 <section
                     aria-labelledby="group-lines"
                     data-group-lines
-                    className="flex flex-col gap-4 rounded-lg border p-4"
+                    className="border-line bg-surface shadow-card rounded-card flex flex-col gap-4 border p-4 md:p-6"
                 >
                     <div className="flex flex-col gap-1">
-                        <h2 id="group-lines" className="text-lg font-semibold">
+                        <h2
+                            id="group-lines"
+                            className="text-heading text-xl font-semibold"
+                        >
                             {t("groupLines")}
                         </h2>
                         <p className="text-muted-foreground max-w-prose text-sm">
@@ -446,7 +441,7 @@ export default async function ManageOrgChartPage() {
                                         `chart.${k.kind === "ministry" ? "ministries" : "smallGroups"}`,
                                     )}
                                 </h3>
-                                <ul className="flex flex-col divide-y rounded-lg border">
+                                <ul className="border-line bg-surface shadow-card rounded-card divide-line flex flex-col divide-y border">
                                     {k.groups.map((g) => (
                                         <li
                                             key={g.id}
@@ -476,9 +471,12 @@ export default async function ManageOrgChartPage() {
 
             <section
                 aria-labelledby="add-board"
-                className="flex flex-col gap-3"
+                className="border-line bg-surface shadow-card rounded-card flex flex-col gap-4 border p-4 md:p-6"
             >
-                <h2 id="add-board" className="text-lg font-semibold">
+                <h2
+                    id="add-board"
+                    className="text-heading text-xl font-semibold"
+                >
                     {t("addBoard")}
                 </h2>
                 <BoardForm

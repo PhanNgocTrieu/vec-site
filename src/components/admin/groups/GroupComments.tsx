@@ -65,8 +65,11 @@ export function GroupComments({
     };
 
     return (
-        <section aria-labelledby="comments" className="flex flex-col gap-3">
-            <h2 id="comments" className="text-lg font-semibold">
+        <section
+            aria-labelledby="comments"
+            className="border-line bg-surface shadow-card rounded-card flex flex-col gap-4 border p-4 md:p-6"
+        >
+            <h2 id="comments" className="text-heading text-xl font-semibold">
                 {t("title")}
             </h2>
             <p className="text-muted-foreground max-w-2xl text-sm">
@@ -75,7 +78,7 @@ export function GroupComments({
             {comments.length === 0 ? (
                 <p className="text-muted-foreground text-sm">{t("empty")}</p>
             ) : (
-                <ol className="flex flex-col divide-y rounded-lg border">
+                <ol className="divide-line border-line bg-surface flex flex-col divide-y rounded-md border">
                     {comments.map((c) => (
                         <CommentItem
                             key={c.id}
@@ -90,7 +93,9 @@ export function GroupComments({
                 </ol>
             )}
             {closed ? (
-                <p className="bg-muted rounded-lg p-3 text-sm">{t("closed")}</p>
+                <p className="bg-info-bg text-info-fg rounded-md p-3 text-sm">
+                    {t("closed")}
+                </p>
             ) : (
                 <form
                     onSubmit={post}
@@ -123,7 +128,7 @@ export function GroupComments({
                         <Button
                             type="submit"
                             className="h-10 px-4"
-                            disabled={pending}
+                            pending={pending}
                         >
                             {t("post")}
                         </Button>
@@ -207,7 +212,7 @@ function CommentItem({
                         </p>
                     )}
                     <div className="flex gap-2">
-                        <Button type="submit" size="sm" disabled={pending}>
+                        <Button type="submit" size="sm" pending={pending}>
                             {t("save")}
                         </Button>
                         <Button

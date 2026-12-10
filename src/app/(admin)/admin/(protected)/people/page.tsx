@@ -1,6 +1,25 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
+import { Suspense } from "react";
+import { Contact, UserPlus } from "lucide-react";
+import {
+    DataTableCard,
+    RowCard,
+    RowCards,
+} from "@/components/admin/DataTableCard";
+import { DoneToast } from "@/components/admin/DoneToast";
+import { EmptyState } from "@/components/admin/EmptyState";
+import { PageHeader } from "@/components/admin/PageHeader";
+import { PersonCell } from "@/components/admin/PersonCell";
+import {
+    Table,
+    TableBody,
+    TableCell,
+    TableHead,
+    TableHeader,
+    TableRow,
+} from "@/components/ui/table";
 import { SearchInput } from "@/components/admin/people/SearchInput";
 import { Button } from "@/components/ui/button";
 import { can, requireAnyPermission } from "@/lib/auth/permissions";
@@ -64,6 +83,7 @@ async function PeopleList({
     canAdd: boolean;
 }) {
     const t = await getTranslations("Members");
+    const tAdmin = await getTranslations("Admin");
     const locale = await getLocale();
     const name = (row: Named) =>
         (locale === "vi"
@@ -93,7 +113,6 @@ async function PeopleList({
     const pages = pageCount(total);
     const page = filters.page ?? 1;
     const filtered = hasPeopleFilters(filters);
-    const done = DONE.find((d) => d === params.done);
 
     const groupsOf = (groups: unknown) =>
         (groups as GroupRef[])
@@ -157,50 +176,51 @@ async function PeopleList({
         </div>
     );
 
+    const nameSub = (p: (typeof people)[number]) =>
+        [p.other_name && `(${p.other_name})`, status(p)]
+            .filter(Boolean)
+            .join(" · ") || undefined;
+
     return (
-        <section className="flex flex-col gap-6">
-            <div className="flex flex-wrap items-start justify-between gap-3">
-                <div className="flex flex-col gap-1">
-                    <h1 className="font-heading text-heading text-2xl font-semibold">
-                        {t("title")}
-                    </h1>
-                    <p className="text-muted-foreground text-sm" role="status">
-                        {t("count", { count: total })}
-                    </p>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                    {/* Households have no menu entry of their own (plan D27). */}
-                    <Button
-                        asChild
-                        size="lg"
-                        variant="outline"
-                        className="h-10 px-4"
-                    >
-                        <Link href="/admin/households">
-                            {t("householdsLink")}
-                        </Link>
-                    </Button>
-                    {canAdd && (
-                        <Button asChild size="lg" className="h-10 px-4">
-                            <Link href="/admin/people/new">
-                                {t("addButton")}
+        <div className="flex flex-col gap-6">
+            <PageHeader
+                title={t("title")}
+                description={
+                    <span role="status">{t("count", { count: total })}</span>
+                }
+                actions={
+                    <>
+                        {/* Households have no menu entry of their own (plan D27). */}
+                        <Button asChild variant="outline">
+                            <Link href="/admin/households">
+                                {t("householdsLink")}
                             </Link>
                         </Button>
-                    )}
-                </div>
-            </div>
+                        {canAdd && (
+                            <Button asChild>
+                                <Link href="/admin/people/new">
+                                    <UserPlus aria-hidden />
+                                    {t("addButton")}
+                                </Link>
+                            </Button>
+                        )}
+                    </>
+                }
+            />
 
-            {done && (
-                <p
-                    aria-live="polite"
-                    className="bg-success/10 text-success rounded-lg p-3 text-sm"
-                >
-                    {t(`done.${done}`)}
-                </p>
-            )}
+            <Suspense>
+                <DoneToast
+                    messages={Object.fromEntries(
+                        DONE.map((d) => [d, t(`done.${d}`)]),
+                    )}
+                />
+            </Suspense>
 
             {/* GET form: the filters live in the URL and work without JavaScript. */}
-            <form action="/admin/people" className="flex flex-col gap-3">
+            <form
+                action="/admin/people"
+                className="border-line bg-surface shadow-card rounded-card flex flex-col gap-3 border p-4 md:p-6"
+            >
                 <div className="flex flex-col gap-1.5">
                     <label htmlFor="q" className="text-sm font-medium">
                         {t("search")}
@@ -215,7 +235,7 @@ async function PeopleList({
                     />
                 </div>
                 <details
-                    className="rounded-lg border p-3"
+                    className="border-line rounded-md border p-3"
                     open={Object.keys(filters).some(
                         (k) => k !== "q" && k !== "page",
                     )}
@@ -279,9 +299,7 @@ async function PeopleList({
                     </div>
                 </details>
                 <div className="flex items-center gap-3">
-                    <Button type="submit" size="lg" className="h-10 px-4">
-                        {t("apply")}
-                    </Button>
+                    <Button type="submit">{t("apply")}</Button>
                     {filtered && (
                         <Link
                             href="/admin/people"
@@ -293,138 +311,116 @@ async function PeopleList({
                 </div>
             </form>
 
-            {people.length === 0 ? (
-                <p className="text-muted-foreground rounded-lg border border-dashed p-6 text-center">
-                    {filtered ? t("emptyFiltered") : t("empty")}
-                </p>
-            ) : (
-                <>
-                    {/* Phones: one card per person (a wide table would hide columns off-screen). */}
-                    <ul className="flex flex-col gap-3 md:hidden">
-                        {people.map((p) => (
-                            <li
-                                key={p.id}
-                                data-person
-                                className="rounded-lg border p-3 text-sm"
-                            >
-                                <p className="font-medium">
-                                    <Link
-                                        href={`/admin/people/${p.id}`}
-                                        data-person-name
-                                        className="underline-offset-4 hover:underline"
-                                    >
-                                        {p.full_name}
-                                    </Link>
-                                    {p.other_name && (
-                                        <span className="text-muted-foreground font-normal">
-                                            {" "}
-                                            ({p.other_name})
-                                        </span>
-                                    )}
-                                </p>
-                                {status(p) && (
-                                    <p className="text-muted-foreground text-xs">
-                                        {status(p)}
-                                    </p>
-                                )}
-                                <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
-                                    <dt className="text-muted-foreground">
-                                        {t("columns.phone")}
-                                    </dt>
-                                    <dd>{p.phone ?? "—"}</dd>
-                                    <dt className="text-muted-foreground">
-                                        {t("columns.email")}
-                                    </dt>
-                                    <dd className="break-all">
-                                        {p.email ?? "—"}
-                                    </dd>
-                                    <dt className="text-muted-foreground">
-                                        {t("columns.household")}
-                                    </dt>
-                                    <dd>{p.household_name ?? "—"}</dd>
-                                    <dt className="text-muted-foreground">
-                                        {t("columns.groups")}
-                                    </dt>
-                                    <dd>{groupsOf(p.groups)}</dd>
-                                </dl>
-                            </li>
-                        ))}
-                    </ul>
-                    <div className="hidden overflow-x-auto rounded-lg border md:block">
-                        <table className="w-full text-left text-sm">
-                            <caption className="sr-only">{t("title")}</caption>
-                            <thead className="bg-muted text-muted-foreground">
-                                <tr>
-                                    {(
-                                        [
-                                            "name",
-                                            "phone",
-                                            "email",
-                                            "household",
-                                            "groups",
-                                        ] as const
-                                    ).map((col) => (
-                                        <th
-                                            key={col}
-                                            scope="col"
-                                            className="px-3 py-2 font-medium whitespace-nowrap"
-                                        >
-                                            {t(`columns.${col}`)}
-                                        </th>
-                                    ))}
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {people.map((p) => (
-                                    <tr
-                                        key={p.id}
-                                        data-person
-                                        className="border-t align-top"
-                                    >
-                                        <th
-                                            scope="row"
-                                            className="px-3 py-2 font-medium"
-                                        >
-                                            <Link
-                                                href={`/admin/people/${p.id}`}
-                                                data-person-name
-                                                className="underline-offset-4 hover:underline"
-                                            >
-                                                {p.full_name}
-                                            </Link>
-                                            {p.other_name && (
-                                                <span className="text-muted-foreground font-normal">
-                                                    {" "}
-                                                    ({p.other_name})
-                                                </span>
-                                            )}
-                                            {status(p) && (
-                                                <span className="text-muted-foreground block text-xs font-normal">
-                                                    {status(p)}
-                                                </span>
-                                            )}
-                                        </th>
-                                        <td className="px-3 py-2 whitespace-nowrap">
-                                            {p.phone ?? "—"}
-                                        </td>
-                                        <td className="px-3 py-2">
-                                            {p.email ?? "—"}
-                                        </td>
-                                        <td className="px-3 py-2">
-                                            {p.household_name ?? "—"}
-                                        </td>
-                                        <td className="px-3 py-2">
-                                            {groupsOf(p.groups)}
-                                        </td>
-                                    </tr>
+            <DataTableCard
+                headingId="people-list"
+                title={tAdmin("listTitle")}
+                count={total}
+                empty={
+                    people.length === 0 ? (
+                        <EmptyState
+                            icon={Contact}
+                            headingLevel="h3"
+                            title={filtered ? t("emptyFiltered") : t("empty")}
+                        />
+                    ) : undefined
+                }
+                table={
+                    <Table>
+                        <caption className="sr-only">{t("title")}</caption>
+                        <TableHeader>
+                            <TableRow>
+                                {(
+                                    [
+                                        "name",
+                                        "phone",
+                                        "email",
+                                        "household",
+                                        "groups",
+                                    ] as const
+                                ).map((col) => (
+                                    <TableHead key={col} scope="col">
+                                        {t(`columns.${col}`)}
+                                    </TableHead>
                                 ))}
-                            </tbody>
-                        </table>
-                    </div>
-                    {pages > 1 && (
+                            </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                            {people.map((p) => (
+                                <TableRow key={p.id} data-person>
+                                    <th
+                                        scope="row"
+                                        className="h-14 max-w-xs px-4 py-2 text-left align-middle font-normal"
+                                    >
+                                        <PersonCell
+                                            id={p.id}
+                                            name={p.full_name}
+                                            href={`/admin/people/${p.id}`}
+                                            sub={nameSub(p)}
+                                            nameProps={{
+                                                "data-person-name": true,
+                                            }}
+                                        />
+                                    </th>
+                                    <TableCell className="tabular whitespace-nowrap">
+                                        {p.phone ?? "—"}
+                                    </TableCell>
+                                    <TableCell className="break-all">
+                                        {p.email ?? "—"}
+                                    </TableCell>
+                                    <TableCell>
+                                        {p.household_name ?? "—"}
+                                    </TableCell>
+                                    <TableCell>{groupsOf(p.groups)}</TableCell>
+                                </TableRow>
+                            ))}
+                        </TableBody>
+                    </Table>
+                }
+                cards={
+                    <RowCards>
+                        {people.map((p) => (
+                            <RowCard key={p.id}>
+                                <div
+                                    data-person
+                                    className="flex flex-col gap-2"
+                                >
+                                    <PersonCell
+                                        id={p.id}
+                                        name={p.full_name}
+                                        href={`/admin/people/${p.id}`}
+                                        sub={nameSub(p)}
+                                        nameProps={{ "data-person-name": true }}
+                                    />
+                                    <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
+                                        <dt className="text-ink-muted">
+                                            {t("columns.phone")}
+                                        </dt>
+                                        <dd>{p.phone ?? "—"}</dd>
+                                        <dt className="text-ink-muted">
+                                            {t("columns.email")}
+                                        </dt>
+                                        <dd className="break-all">
+                                            {p.email ?? "—"}
+                                        </dd>
+                                        <dt className="text-ink-muted">
+                                            {t("columns.household")}
+                                        </dt>
+                                        <dd>{p.household_name ?? "—"}</dd>
+                                        <dt className="text-ink-muted">
+                                            {t("columns.groups")}
+                                        </dt>
+                                        <dd>{groupsOf(p.groups)}</dd>
+                                    </dl>
+                                </div>
+                            </RowCard>
+                        ))}
+                    </RowCards>
+                }
+                footer={
+                    pages > 1 ? (
                         <nav
                             aria-label={t("paging")}
-                            className="flex items-center justify-between gap-3 text-sm"
+                            className="flex w-full items-center justify-between gap-3 text-sm"
                         >
                             <PageLink
                                 href={peopleHref({
@@ -446,10 +442,10 @@ async function PeopleList({
                                 {t("next")}
                             </PageLink>
                         </nav>
-                    )}
-                </>
-            )}
-        </section>
+                    ) : undefined
+                }
+            />
+        </div>
     );
 }
 
@@ -497,16 +493,15 @@ async function PeopleLookup({
     const found = result?.data ?? [];
 
     return (
-        <section className="flex flex-col gap-6">
-            <div className="flex flex-col gap-1">
-                <h1 className="font-heading text-heading text-2xl font-semibold">
-                    {t("lookupTitle")}
-                </h1>
-                <p className="text-muted-foreground text-sm">
-                    {t("lookupIntro")}
-                </p>
-            </div>
-            <form action="/admin/people" className="flex items-end gap-3">
+        <div className="flex flex-col gap-6">
+            <PageHeader
+                title={t("lookupTitle")}
+                description={t("lookupIntro")}
+            />
+            <form
+                action="/admin/people"
+                className="border-line bg-surface shadow-card rounded-card flex items-end gap-3 border p-4 md:p-6"
+            >
                 <div className="flex flex-1 flex-col gap-1.5">
                     <label htmlFor="q" className="text-sm font-medium">
                         {t("search")}
@@ -520,35 +515,37 @@ async function PeopleLookup({
                         className={FIELD}
                     />
                 </div>
-                <Button type="submit" size="lg" className="h-10 px-4">
-                    {t("lookupButton")}
-                </Button>
+                <Button type="submit">{t("lookupButton")}</Button>
             </form>
             {q &&
                 (found.length === 0 ? (
-                    <p
+                    <div
                         role="status"
-                        className="text-muted-foreground rounded-lg border border-dashed p-6 text-center"
+                        className="border-line bg-surface rounded-card border"
                     >
-                        {t("lookupEmpty")}
-                    </p>
+                        <EmptyState
+                            icon={Contact}
+                            headingLevel="h2"
+                            title={t("lookupEmpty")}
+                        />
+                    </div>
                 ) : (
                     <ul
-                        className="flex flex-col divide-y rounded-lg border"
+                        className="border-line bg-surface shadow-card rounded-card divide-line flex flex-col divide-y border"
                         aria-label={t("lookupResults")}
                     >
                         {found.map((p) => (
-                            <li key={p.id} data-person className="p-3 text-sm">
-                                <p data-person-name className="font-medium">
-                                    {p.full_name}
-                                </p>
-                                <p className="text-muted-foreground">
-                                    {p.household_name ?? t("noHousehold")}
-                                </p>
+                            <li key={p.id} data-person className="px-4 py-3">
+                                <PersonCell
+                                    id={p.id}
+                                    name={p.full_name}
+                                    sub={p.household_name ?? t("noHousehold")}
+                                    nameProps={{ "data-person-name": true }}
+                                />
                             </li>
                         ))}
                     </ul>
                 ))}
-        </section>
+        </div>
     );
 }

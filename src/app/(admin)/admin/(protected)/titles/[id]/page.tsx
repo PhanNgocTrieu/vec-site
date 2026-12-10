@@ -1,5 +1,5 @@
+import { PageHeader } from "@/components/admin/PageHeader";
 import { getLocale, getTranslations } from "next-intl/server";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { z } from "zod";
 import { requirePermission } from "@/lib/auth/permissions";
@@ -30,22 +30,13 @@ export default async function EditTitlePage({
 
     return (
         <section className="flex flex-col gap-6">
-            <div className="flex flex-col gap-1">
-                <Link
-                    href="/admin/titles"
-                    className="text-gold-text text-sm font-medium underline underline-offset-4"
-                >
-                    {t("backToTitles")}
-                </Link>
-                <h1 className="font-heading text-heading text-2xl font-semibold">
-                    {t("editTitle", {
-                        name: locale === "vi" ? title.name_vi : title.name_en,
-                    })}
-                </h1>
-                <p className="text-muted-foreground text-sm">
-                    {t("renameHint")}
-                </p>
-            </div>
+            <PageHeader
+                title={t("editTitle", {
+                    name: locale === "vi" ? title.name_vi : title.name_en,
+                })}
+                crumbs={[{ label: t("title"), href: "/admin/titles" }]}
+                description={t("renameHint")}
+            />
             <TitleForm
                 titleId={title.id}
                 defaults={{

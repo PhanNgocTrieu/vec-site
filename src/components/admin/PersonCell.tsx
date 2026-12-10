@@ -11,11 +11,14 @@ export function PersonCell({
     name,
     sub,
     href,
+    nameProps,
 }: {
     id: string;
     name: string;
     sub?: React.ReactNode;
     href?: string;
+    /** Extra attributes on the name (data hooks used by tests and scripts). */
+    nameProps?: Record<`data-${string}`, string | boolean>;
 }) {
     return (
         <span className="flex min-w-0 items-center gap-3">
@@ -24,12 +27,16 @@ export function PersonCell({
                 {href ? (
                     <Link
                         href={href}
-                        className="text-ink font-semibold break-words hover:underline"
+                        {...nameProps}
+                        className="text-ink font-semibold break-words underline-offset-4 hover:underline"
                     >
                         {name}
                     </Link>
                 ) : (
-                    <span className="text-ink font-semibold break-words">
+                    <span
+                        {...nameProps}
+                        className="text-ink font-semibold break-words"
+                    >
                         {name}
                     </span>
                 )}

@@ -81,7 +81,7 @@ function NewHouseholdDetails({ chosen }: { chosen: PersonChoice }) {
             {result && !result.ok && (
                 <p
                     role="alert"
-                    className="text-destructive bg-destructive/10 rounded-lg p-3 text-sm"
+                    className="bg-danger-bg text-danger-fg rounded-md p-3 text-sm"
                 >
                     {tr(`errors.${result.error}`)}
                 </p>
@@ -107,7 +107,7 @@ function NewHouseholdDetails({ chosen }: { chosen: PersonChoice }) {
                     type="submit"
                     size="lg"
                     className="h-10 px-4"
-                    disabled={pending}
+                    pending={pending}
                 >
                     {tr("send")}
                 </Button>

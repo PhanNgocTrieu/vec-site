@@ -250,7 +250,8 @@
             "styleGuide": "Mẫu giao diện"
         },
         "breadcrumb": "Đường dẫn",
-        "toastClose": "Đóng"
+        "toastClose": "Đóng",
+        "listTitle": "Danh sách"
     },
     "Login": {
         "intro": "Dành cho người đã được Hội thánh mời vào trang quản lý.",
@@ -342,7 +343,6 @@
     "Invite": {
         "title": "Mời người dùng",
         "intro": "Người được mời sẽ nhận email để đăng nhập. Họ hiện trong danh sách với trạng thái Đã mời cho đến lần đăng nhập đầu tiên.",
-        "backToUsers": "← Người dùng",
         "fullName": "Họ tên",
         "email": "Email",
         "language": "Ngôn ngữ",
@@ -369,7 +369,6 @@
         }
     },
     "UserEdit": {
-        "backToUsers": "← Người dùng",
         "you": "Đây là bạn",
         "invitedAt": "Được mời",
         "activatedAt": "Đăng nhập lần đầu",
@@ -412,7 +411,6 @@
         "addButton": "Thêm chức danh",
         "newTitle": "Thêm chức danh",
         "editTitle": "Sửa {name}",
-        "backToTitles": "← Chức danh",
         "noAccess": "Chức danh không cấp quyền; quyền đến từ chức vụ và nhiệm vụ.",
         "renameHint": "Tên mới hiển thị ngay ở mọi nơi, kể cả với người đang giữ chức danh này.",
         "fields": {
@@ -567,7 +565,6 @@
         "noHousehold": "Chưa có gia đình",
         "addButton": "Thêm người",
         "addTitle": "Thêm người",
-        "backToList": "← Về danh sách tín hữu",
         "requiredHint": "Ô có dấu * là bắt buộc.",
         "choose": "Chọn…",
         "notGiven": "Không ghi",
@@ -662,7 +659,6 @@
         "requestTitle": "Đề nghị sửa hồ sơ",
         "requestHeading": "Đề nghị sửa hồ sơ của {name}",
         "requestIntro": "Không ai sửa thẳng hồ sơ của người khác. Thay đổi của bạn được gửi cho Core Team giám sát nhóm của người này, hoặc Core Team Leader, Head Unit duyệt; hồ sơ chỉ đổi khi được duyệt. Cột mốc bạn thêm ở đây được ghi ngay.",
-        "backToProfile": "← Quay lại hồ sơ {name}",
         "pendingForPerson": "{count, plural, other {Bạn đã gửi # yêu cầu cho người này đang chờ duyệt.}}",
         "requestButton": "Đề nghị sửa",
         "requestLabel": "Đề nghị sửa hồ sơ của {name}",
@@ -745,7 +741,6 @@
         "addButton": "Đề nghị gia đình mới",
         "addTitle": "Đề nghị tạo gia đình mới",
         "addIntro": "Một gia đình bắt đầu với một người: tìm người đó, chọn quan hệ và đặt tên gia đình. Gia đình được tạo khi yêu cầu được duyệt; sau đó bạn đề nghị thêm những người còn lại.",
-        "backToList": "← Về danh sách gia đình",
         "empty": "Chưa có gia đình nào.",
         "fields": {
             "name": "Tên gia đình",
@@ -795,7 +790,6 @@
         "addButton": "Thêm nhóm",
         "addTitle": "Thêm nhóm",
         "addIntro": "Tạo nhóm trước, rồi thêm người vào.",
-        "backToList": "← Về danh sách nhóm",
         "empty": "Không có nhóm nào ở đây.",
         "filter": "Lọc nhóm",
         "showArchived": "Đã lưu trữ",
@@ -869,7 +863,6 @@
         "historyOf": "Lịch sử nhiệm kỳ của {board}",
         "manageTitle": "Sửa sơ đồ tổ chức",
         "manageIntro": "Các ban, vai trò trong ban và người giữ vai trò. Vị trí trong sơ đồ không bao giờ đổi quyền đăng nhập của ai: việc đó làm ở trang Người dùng.",
-        "backToChart": "← Về sơ đồ tổ chức",
         "archivedBoard": "Đã lưu trữ: không hiện trong sơ đồ.",
         "archivedRole": "đã lưu trữ",
         "autoIntro": "Tự động hiện thêm:",
@@ -990,7 +983,6 @@
         "notLinked": "Tài khoản của bạn chưa gắn với một người trong danh sách Hội Thánh nên chưa hiện được nhóm nào. Nhờ Quản trị hệ thống gắn giúp.",
         "yourRole": "Vai trò của bạn: {role}",
         "memberCount": "{count, plural, =0 {Chưa có thành viên} other {# thành viên}}",
-        "backToList": "← Về Nhóm của tôi",
         "members": "Thành viên",
         "noMembers": "Nhóm chưa có ai.",
         "phone": "Điện thoại",
@@ -1011,7 +1003,6 @@
         "suggestChangeLabel": "Đề nghị sửa thông tin của {name}",
         "changeTitle": "Đề nghị sửa thông tin của {name}",
         "changeIntro": "Danh sách Hội Thánh chỉ đổi khi Core Team giám sát nhóm của người này, Core Team Leader hoặc Head Unit duyệt. Bạn theo dõi các yêu cầu của mình ở trang Nhóm nhỏ của tôi hoặc Ban ngành của tôi.",
-        "backToGroup": "← Về {group}",
         "pendingForPerson": "{count, plural, other {Bạn đã gửi # yêu cầu cho người này, đang chờ duyệt.}}",
         "sent": "Đã gửi để duyệt. Hồ sơ sẽ đổi khi được duyệt.",
         "myRequests": "Yêu cầu sửa hồ sơ bạn đã gửi",

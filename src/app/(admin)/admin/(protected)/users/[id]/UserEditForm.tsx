@@ -98,9 +98,12 @@ export function UserEditForm({
             onSubmit={onSubmit}
             noValidate
             aria-labelledby="edit-heading"
-            className="flex max-w-xl flex-col gap-6 rounded-lg border p-4"
+            className="border-line bg-surface shadow-card rounded-card flex max-w-xl flex-col gap-6 border p-4 md:p-6"
         >
-            <h2 id="edit-heading" className="text-lg font-semibold">
+            <h2
+                id="edit-heading"
+                className="text-heading text-xl font-semibold"
+            >
                 {t("editHeading")}
             </h2>
             {result?.ok && (
@@ -114,7 +117,7 @@ export function UserEditForm({
             {result && !result.ok && (
                 <p
                     role="alert"
-                    className="text-destructive bg-destructive/10 rounded-lg p-3 text-sm"
+                    className="bg-danger-bg text-danger-fg rounded-md p-3 text-sm"
                 >
                     {t(`errors.${result.error}`)}
                 </p>
@@ -177,7 +180,7 @@ export function UserEditForm({
                         type="submit"
                         size="lg"
                         className="h-10 px-4"
-                        disabled={pending}
+                        pending={pending}
                     >
                         {pending ? t("saving") : t("save")}
                     </Button>

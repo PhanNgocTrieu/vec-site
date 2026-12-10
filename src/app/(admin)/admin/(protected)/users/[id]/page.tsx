@@ -1,5 +1,6 @@
+import { InitialsAvatar } from "@/components/ui/initials-avatar";
+import { PageHeader } from "@/components/admin/PageHeader";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { z } from "zod";
 import { StatusBadge } from "@/components/ui/status-badge";
@@ -76,27 +77,31 @@ export default async function UserPage({
 
     return (
         <section className="flex flex-col gap-6">
-            <div className="flex flex-col gap-1">
-                <Link
-                    href="/admin/users"
-                    className="text-gold-text text-sm font-medium underline underline-offset-4"
-                >
-                    {t("backToUsers")}
-                </Link>
-                <div className="flex flex-wrap items-center gap-3">
-                    <h1 className="font-heading text-heading text-2xl font-semibold">
-                        {user.full_name}
-                    </h1>
-                    <StatusBadge
-                        domain="user"
-                        status={status}
-                        label={tUsers(`statuses.${status}`)}
-                    />
-                </div>
-                <p className="text-muted-foreground text-sm break-all">
-                    {user.email}
-                    {user.id === manager.id && ` · ${t("you")}`}
-                </p>
+            <div className="flex flex-col gap-3">
+                <PageHeader
+                    title={user.full_name}
+                    crumbs={[{ label: tUsers("title"), href: "/admin/users" }]}
+                    leading={
+                        <InitialsAvatar
+                            id={user.id}
+                            name={user.full_name}
+                            size="xl"
+                        />
+                    }
+                    description={
+                        <span className="break-all">
+                            {user.email}
+                            {user.id === manager.id && ` · ${t("you")}`}
+                        </span>
+                    }
+                    meta={
+                        <StatusBadge
+                            domain="user"
+                            status={status}
+                            label={tUsers(`statuses.${status}`)}
+                        />
+                    }
+                />
                 <dl className="text-muted-foreground flex flex-wrap gap-x-4 text-sm">
                     {history.map(([key, value]) =>
                         value ? (

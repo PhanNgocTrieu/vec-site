@@ -118,7 +118,7 @@ export function InviteForm({
             {result && !result.ok && (
                 <p
                     role="alert"
-                    className="text-destructive bg-destructive/10 rounded-lg p-3 text-sm"
+                    className="bg-danger-bg text-danger-fg rounded-md p-3 text-sm"
                 >
                     {t(`errors.${result.error}`)}
                 </p>
@@ -218,7 +218,7 @@ export function InviteForm({
                     type="submit"
                     size="lg"
                     className="h-10 px-4"
-                    disabled={pending}
+                    pending={pending}
                 >
                     {pending ? t("sending") : t("submit")}
                 </Button>

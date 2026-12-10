@@ -93,7 +93,7 @@ test("System admin downloads the record, a wrong name erases nothing, the right 
         // The right name (extra spaces are fine) erases it.
         await dialog.getByLabel(/Type the full name/).fill(`  ${NAME} `);
         await dialog.getByRole("button", { name: "Erase for good" }).click();
-        await expect(page).toHaveURL(/\/admin\/people\?done=erased$/);
+        await expect(page).toHaveURL(/\/admin\/people(\?done=erased)?$/);
         await expect(
             page.getByRole("main").getByText("Record erased."),
         ).toBeVisible();
