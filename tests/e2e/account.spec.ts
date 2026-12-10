@@ -31,7 +31,7 @@ test("switching to Vietnamese changes the whole admin and survives signing in ag
 
     // Page, menu and header all switch.
     await expect(
-        page.getByRole("heading", { name: "Tài khoản của tôi" }),
+        page.getByRole("heading", { name: "Thông tin cá nhân" }),
     ).toBeVisible();
     await expect(page.locator("html")).toHaveAttribute("lang", "vi");
     await expect(page.getByRole("button", { name: "Đăng xuất" })).toBeVisible();

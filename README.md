@@ -136,6 +136,34 @@ Làm sau mỗi lần đổi cấu hình đăng nhập, và trước khi mời ng
 
 Đăng nhập Google không có test tự động vì cần tài khoản Google thật.
 
+## 8b. Quản lý tín hữu (feature 004)
+
+Các trang trong khu quản trị, theo phần của menu:
+
+- **Quản lý**: Tín hữu (`/admin/people`), Gia đình, Nhóm nhỏ, Ban ngành, Sơ đồ tổ chức, Yêu cầu sửa hồ sơ (`/admin/member-changes`).
+- **Cá nhân**: Thông tin cá nhân (`/admin/account`), Cột mốc của tôi, Nhóm nhỏ của tôi, Ban ngành của tôi.
+- **Hệ thống**: Người dùng, Chức danh, Loại cột mốc, Nhật ký.
+
+Ai làm được gì (chi tiết: `specs/004-members/spec.md`, `specs/001-foundation/spec.md`):
+
+| Việc | Ai |
+|---|---|
+| Thêm người mới (sau này: import Excel) | Thư ký, Quản trị hệ thống |
+| Sửa hồ sơ, gia đình của **người khác** | Không ai sửa thẳng. Người phụ trách bấm **Đề nghị sửa**: Trưởng và Phó nhóm (thành viên nhóm mình), Core Team (các nhóm báo cáo cho mình), Core Team Leader và Head Unit (mọi người) |
+| Duyệt yêu cầu sửa | Core Team giám sát nhóm của người đó, Core Team Leader, Head Unit; không ai duyệt yêu cầu của chính mình |
+| Sửa thông tin cơ bản của **chính mình** (họ tên, tên khác, giới tính, ngày sinh, điện thoại, email, địa chỉ) | Mọi người dùng có tài khoản gắn hồ sơ, ở trang Thông tin cá nhân; lưu ngay, có nhật ký |
+| Đánh dấu cột mốc | Head Unit, Core Team Leader, Core Team |
+| Gắn, gỡ tài khoản admin với hồ sơ | Quản trị hệ thống, ở phần **Tài khoản admin** trên trang hồ sơ. Phạm vi của Trưởng/Phó nhóm và Core Team đi theo liên kết này |
+| Xuất và xóa hồ sơ theo yêu cầu | Quản trị hệ thống |
+
+**Khi một người yêu cầu xem hoặc xóa dữ liệu của mình:**
+
+1. Quản trị hệ thống mở hồ sơ, phần **Yêu cầu về dữ liệu**, bấm **Tải hồ sơ**: một file JSON gồm thông tin, gia đình, nhóm, cột mốc, nhiệm kỳ (không có ghi chú thăm viếng). Gửi file cho người đó qua kênh riêng.
+2. Nếu người đó gắn với một tài khoản admin: gỡ tài khoản trước (phần Tài khoản admin), và vô hiệu hóa tài khoản ở trang Người dùng nếu cần.
+3. Bấm **Xóa theo yêu cầu**, gõ lại đúng họ tên, bấm **Xóa hẳn**. Hồ sơ, nhóm, cột mốc, nhiệm kỳ, ghi chú thăm viếng và lịch sử của chúng bị xóa; nhật ký chỉ giữ một dòng "Xóa theo yêu cầu", không có thông tin của người đó. Không hoàn tác được.
+
+**Import danh sách thật** (T017, chưa làm: chờ định dạng file Excel): trang `/admin/people/import` sẽ đọc file ngay trong trình duyệt, xem trước, báo lỗi từng dòng và người trùng trước khi ghi. File Excel thật chỉ để ở máy, không bao giờ đưa vào repo.
+
 ## 9. Sửa nội dung trang công khai
 
 Nội dung trang công khai nằm trong repo và được sửa **qua PR** (cho đến khi có màn hình quản lý nội dung ở `003-cms`). Có hai loại:

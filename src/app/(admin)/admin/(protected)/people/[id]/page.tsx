@@ -12,6 +12,7 @@ import { pastoralNotes } from "@/lib/members/pastoral-notes";
 import { createClient } from "@/lib/supabase/server";
 import { RELATIONS, type Relation } from "@/lib/validation/household";
 import { AccountLink } from "./AccountLink";
+import { DataRequest } from "./DataRequest";
 import { MilestoneTimeline } from "./MilestoneTimeline";
 
 // Admin pages render per request (see the admin layout).
@@ -337,6 +338,22 @@ export default async function PersonPage({
                     personName={p.full_name}
                     notes={notes}
                 />
+            )}
+
+            {can(user, "members.erase") && (
+                <section
+                    aria-labelledby="data-request"
+                    className="flex flex-col gap-3"
+                >
+                    <h2 id="data-request" className="text-lg font-semibold">
+                        {t("sections.dataRequest")}
+                    </h2>
+                    <DataRequest
+                        personId={p.id}
+                        personName={p.full_name}
+                        linked={p.profile_id !== null}
+                    />
+                </section>
             )}
         </section>
     );

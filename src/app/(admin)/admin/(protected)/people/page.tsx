@@ -50,7 +50,7 @@ export default async function PeoplePage({
     );
 }
 
-const DONE = ["added"] as const;
+const DONE = ["added", "erased"] as const;
 
 async function PeopleList({
     params,

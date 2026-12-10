@@ -1167,6 +1167,20 @@ export type Database = {
                 Args: Record<PropertyKey, never>;
                 Returns: string[];
             };
+            my_person: {
+                Args: Record<PropertyKey, never>;
+                Returns: {
+                    address: string;
+                    birth_date: string;
+                    email: string;
+                    full_name: string;
+                    gender: string;
+                    id: string;
+                    other_name: string;
+                    phone: string;
+                    version: number;
+                }[];
+            };
             my_person_id: { Args: Record<PropertyKey, never>; Returns: string };
             normalize_phone: { Args: { value: string }; Returns: string };
             org_chart: {
@@ -1346,6 +1360,10 @@ export type Database = {
                     id: string;
                     status: string;
                 }[];
+            };
+            update_my_person: {
+                Args: { p_values: Json; p_version: number };
+                Returns: number;
             };
             update_user_access: {
                 Args: {

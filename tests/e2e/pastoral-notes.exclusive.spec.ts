@@ -110,7 +110,11 @@ for (const user of ["secretary", "sysadmin"] as const) {
         await expect(
             page.getByRole("region", { name: "Pastoral notes" }),
         ).toHaveCount(0);
-        // "pastoral note", not "pastoral": the account picker lists "Fake Pastoral Team".
-        await expect(page.locator("main")).not.toContainText(/pastoral note/i);
+        // No count, no empty state, no note text. (The words "pastoral notes" alone may
+        // appear: the data request section says the export leaves them out.)
+        const main = page.locator("main");
+        await expect(main).not.toContainText(/\d+\s+pastoral notes?/i);
+        await expect(main).not.toContainText(/no pastoral notes about/i);
+        await expect(main).not.toContainText("Ghi chú giả: thăm gia đình");
     });
 }

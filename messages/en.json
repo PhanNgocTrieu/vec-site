@@ -234,7 +234,7 @@
             "users": "Users",
             "titles": "Titles",
             "auditLog": "Audit log",
-            "account": "My account",
+            "account": "Personal information",
             "myMilestones": "My milestones",
             "milestoneTypes": "Milestone types",
             "waiting": "{count} waiting",
@@ -274,7 +274,8 @@
         }
     },
     "Account": {
-        "title": "My account",
+        "title": "Personal information",
+        "settingsHeading": "Account settings",
         "fullName": "Full name",
         "language": "Language",
         "languageHint": "Used for the admin area and for emails we send you, on every device.",
@@ -289,6 +290,20 @@
         "errors": {
             "nameRequired": "Enter your name.",
             "nameTooLong": "The name is too long (at most 120 characters).",
+            "failed": "Could not save. Please try again."
+        }
+    },
+    "MyDetails": {
+        "title": "My details",
+        "intro": "Your details in the church list. Changes are saved at once; the church can see who changed what. Faith, activity and household are kept by the people who care for you: ask them if something there is wrong.",
+        "save": "Save my details",
+        "saved": "Saved.",
+        "reload": "Open the page again",
+        "notLinked": "Your account is not linked to a person in the church list yet, so there are no details to edit here. Ask the System admin to link it.",
+        "errors": {
+            "notLinked": "Your account is not linked to a person in the church list. Ask the System admin to link it.",
+            "stale": "Your details were changed after you opened this page. Nothing was saved; open the page again to see the current details.",
+            "invalid": "Some fields are not valid. Check the form and try again.",
             "failed": "Could not save. Please try again."
         }
     },
@@ -559,7 +574,8 @@
         "reload": "Reload to see the latest version",
         "boardRole": "{role}, {board}",
         "done": {
-            "added": "Person added."
+            "added": "Person added.",
+            "erased": "Record erased. One line in the audit log says it was erased on request."
         },
         "fields": {
             "fullName": "Full name",
@@ -625,7 +641,8 @@
             "household": "Household",
             "groups": "Groups",
             "milestones": "Milestones",
-            "account": "Admin account"
+            "account": "Admin account",
+            "dataRequest": "Data request"
         },
         "consent": "Consent",
         "consentOn": "Confirmed on {date}",
@@ -968,7 +985,7 @@
             "small_group": "You do not lead, help lead or supervise any cell group right now.",
             "ministry": "You do not lead, help lead or supervise any department right now."
         },
-        "notLinked": "Your account is not linked to a person in the church list yet, so no group can be shown. Ask the Secretary to link it.",
+        "notLinked": "Your account is not linked to a person in the church list yet, so no group can be shown. Ask the System admin to link it.",
         "yourRole": "Your role: {role}",
         "memberCount": "{count, plural, =0 {No members} one {# member} other {# members}}",
         "backToList": "← Back to my groups",
@@ -1020,7 +1037,7 @@
         "title": "My milestones",
         "intro": "The milestones in your faith journey recorded by the church, oldest first. The Head Unit and Core Team record them; ask them if something is missing or wrong.",
         "empty": "No milestones are recorded for you yet.",
-        "notLinked": "Your account is not linked to a person in the church list yet, so no milestones can be shown. Ask the Secretary to link it."
+        "notLinked": "Your account is not linked to a person in the church list yet, so no milestones can be shown. Ask the System admin to link it."
     },
     "MemberChanges": {
         "title": "Change requests",
@@ -1144,6 +1161,24 @@
             "taken": "This account is already linked to someone else.",
             "forbidden": "You cannot link admin accounts.",
             "failed": "Something went wrong. Please try again."
+        }
+    },
+    "DataRequest": {
+        "intro": "When someone asks for their data or asks to be removed: download their record first (JSON: details, household, groups, milestones, board terms; no pastoral notes), then erase it. Erasing removes the record, its groups, milestones and history for good.",
+        "export": "Download record",
+        "erase": "Erase on request",
+        "eraseTitle": "Erase {name}?",
+        "eraseBody": "This cannot be undone. The record, its group memberships, milestones, board terms and pastoral notes are deleted, with their history. The audit log keeps only a line saying a record was erased on request.",
+        "typeName": "Type the full name to confirm: {name}",
+        "eraseConfirm": "Erase for good",
+        "cancel": "Cancel",
+        "unlinkFirst": "This person is linked to an admin account. Unlink it (Admin account section) before erasing.",
+        "errors": {
+            "nameMismatch": "The name does not match. Nothing was erased.",
+            "linked": "This person is linked to an admin account. Unlink it first. Nothing was erased.",
+            "notFound": "This record no longer exists.",
+            "forbidden": "You cannot erase records.",
+            "failed": "Could not erase. Nothing was changed. Please try again."
         }
     }
 }

@@ -166,3 +166,40 @@ export async function linkAccount(
             return { ok: false, error: "failed" };
     }
 }
+
+export type EraseError =
+    "nameMismatch" | "linked" | "notFound" | "forbidden" | "failed";
+export type EraseResult = { ok: true } | { ok: false; error: EraseError };
+
+/**
+ * Erases a person on request (004 T016, plan D13; members.erase): the record, what hangs
+ * on it and their audit rows; one "erased" audit entry stays. erase_person() checks the
+ * typed name and refuses a record still linked to an admin account.
+ */
+export async function erasePerson(
+    personId: string,
+    typedName: string,
+): Promise<EraseResult> {
+    await requirePermission("members.erase");
+    if (!isUuid(personId)) return { ok: false, error: "notFound" };
+
+    const supabase = await createClient();
+    const { error } = await supabase.rpc("erase_person", {
+        p_person_id: personId,
+        p_typed_name: typedName,
+    });
+    if (!error) return { ok: true };
+    switch (error.code) {
+        case "22023":
+            return { ok: false, error: "nameMismatch" };
+        case "55000":
+            return { ok: false, error: "linked" };
+        case "P0002":
+            return { ok: false, error: "notFound" };
+        case "42501":
+            return { ok: false, error: "forbidden" };
+        default:
+            console.error("Erase person failed:", error.code);
+            return { ok: false, error: "failed" };
+    }
+}
