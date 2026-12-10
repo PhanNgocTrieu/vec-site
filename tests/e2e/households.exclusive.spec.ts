@@ -21,7 +21,10 @@ function addPerson(name: string): string {
 }
 
 async function createHousehold(page: Page, name: string, address: string) {
-    await page.goto("/admin/households");
+    // Households have no menu entry: they open from the Members page (004 T030).
+    await page.goto("/admin/people");
+    await page.getByRole("link", { name: "Households" }).click();
+    await expect(page).toHaveURL(/\/admin\/households$/);
     await page.getByRole("link", { name: "Add household" }).click();
     await page.getByLabel("Household name").fill(name);
     await page.getByLabel("Shared address").fill(address);

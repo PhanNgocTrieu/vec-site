@@ -19,7 +19,7 @@ export function todayIso(now: Date = new Date()): string {
 }
 
 const isoDate = /^\d{4}-\d{2}-\d{2}$/;
-const isRealDate = (v: string) =>
+export const isRealDate = (v: string) =>
     isoDate.test(v) &&
     !Number.isNaN(Date.parse(`${v}T00:00:00Z`)) &&
     new Date(`${v}T00:00:00Z`).toISOString().startsWith(v);

@@ -1,83 +1,130 @@
 import { describe, expect, it } from "vitest";
-import { NAV_ITEMS, visibleNavItems } from "@/components/admin/nav-items";
+import {
+    NAV_ITEMS,
+    navSections,
+    visibleNavItems,
+} from "@/components/admin/nav-items";
+import type { Permission } from "@/lib/auth/permissions";
+
+const keys = (has: (p: Permission) => boolean) =>
+    visibleNavItems(has).map((i) => i.key);
+const only = (...held: Permission[]) => {
+    const set = new Set<Permission>(held);
+    return (p: Permission) => set.has(p);
+};
 
 describe("admin menu", () => {
     it("shows only the dashboard and the account page without permissions", () => {
-        expect(visibleNavItems(() => false).map((i) => i.key)).toEqual([
+        expect(keys(() => false)).toEqual(["dashboard", "account"]);
+    });
+
+    it("keeps the agreed order: top, management, self, system (004 US13)", () => {
+        expect(keys(() => true)).toEqual([
             "dashboard",
+            "orgChart",
+            "memberChanges",
+            "people",
+            "cellGroups",
+            "departments",
             "account",
+            "myGroups",
+            "titles",
+            "users",
+            "milestoneTypes",
+            "auditLog",
         ]);
     });
 
-    it("adds each entry when its permission is held", () => {
-        const held = new Set(["users.manage", "audit.view"]);
-        expect(visibleNavItems((p) => held.has(p)).map((i) => i.key)).toEqual([
-            "dashboard",
-            "users",
-            "auditLog",
-            "account",
+    it("groups the entries by section and drops empty sections", () => {
+        expect(
+            navSections(visibleNavItems(() => false)).map((s) => s.section),
+        ).toEqual(["top", "self"]);
+        expect(
+            navSections(visibleNavItems(only("users.manage"))).map((s) => [
+                s.section,
+                s.items.map((i) => i.key),
+            ]),
+        ).toEqual([
+            ["top", ["dashboard"]],
+            ["self", ["account"]],
+            ["system", ["users"]],
+        ]);
+    });
+
+    it("puts the two group lists under Serving, in Management", () => {
+        const items = visibleNavItems(only("groups.view"));
+        const serving = items.filter((i) => i.group === "serving");
+        expect(serving.map((i) => [i.key, i.href, i.section])).toEqual([
+            ["cellGroups", "/admin/cell-groups", "management"],
+            ["departments", "/admin/departments", "management"],
         ]);
     });
 
     it("shows Members to anyone with one of the people permissions (004)", () => {
-        expect(
-            visibleNavItems((p) => p === "members.view").map((i) => i.key),
-        ).toEqual(["dashboard", "people", "households", "account"]);
+        expect(keys(only("members.view"))).toEqual([
+            "dashboard",
+            "people",
+            "account",
+        ]);
         // Group leads and deputies use "My groups" instead (004 T021, plan D18).
-        expect(
-            visibleNavItems((p) => p === "members.view_led").map((i) => i.key),
-        ).toEqual(["dashboard", "account"]);
-        // The Treasurer's name lookup: no households.
-        expect(
-            visibleNavItems((p) => p === "members.lookup").map((i) => i.key),
-        ).toEqual(["dashboard", "people", "account"]);
+        expect(keys(only("members.view_led"))).toEqual([
+            "dashboard",
+            "account",
+        ]);
+        expect(keys(only("members.lookup"))).toEqual([
+            "dashboard",
+            "people",
+            "account",
+        ]);
     });
 
-    it("shows Groups to group viewers and managers (004 T012)", () => {
-        for (const permission of ["groups.view", "groups.manage"]) {
-            expect(
-                visibleNavItems((p) => p === permission).map((i) => i.key),
-                permission,
-            ).toEqual(["dashboard", "groups", "account"]);
+    it("shows the group lists to group viewers and managers (004 T012, T030)", () => {
+        for (const permission of ["groups.view", "groups.manage"] as const) {
+            expect(keys(only(permission)), permission).toEqual([
+                "dashboard",
+                "cellGroups",
+                "departments",
+                "account",
+            ]);
         }
     });
 
     it("shows the org chart to org chart viewers (004 T013)", () => {
-        expect(
-            visibleNavItems((p) => p === "org_chart.view").map((i) => i.key),
-        ).toEqual(["dashboard", "orgChart", "account"]);
-        expect(
-            visibleNavItems((p) => p === "org_chart.manage").map((i) => i.key),
-        ).toEqual(["dashboard", "account"]);
+        expect(keys(only("org_chart.view"))).toEqual([
+            "dashboard",
+            "orgChart",
+            "account",
+        ]);
+        expect(keys(only("org_chart.manage"))).toEqual([
+            "dashboard",
+            "account",
+        ]);
     });
 
-    it("shows milestone types to configuration managers only (004 T019)", () => {
-        expect(
-            visibleNavItems((p) => p === "milestone_types.manage").map(
-                (i) => i.key,
-            ),
-        ).toEqual(["dashboard", "milestoneTypes", "account"]);
-        // Head Unit and Core Team Leader edit members but not the milestone list.
-        expect(
-            visibleNavItems((p) => p === "members.manage").map((i) => i.key),
-        ).toEqual(["dashboard", "account"]);
+    it("shows milestone types to configuration managers only, under System (004 T019)", () => {
+        expect(keys(only("milestone_types.manage"))).toEqual([
+            "dashboard",
+            "account",
+            "milestoneTypes",
+        ]);
+        expect(keys(only("members.manage"))).toEqual(["dashboard", "account"]);
     });
 
-    it("shows My groups to group leads and deputies (004 T023)", () => {
-        expect(
-            visibleNavItems((p) => p === "my_groups.access").map((i) => i.key),
-        ).toEqual(["dashboard", "myGroups", "account"]);
+    it("shows My groups to group leads and deputies, under Self (004 T023)", () => {
+        expect(keys(only("my_groups.access"))).toEqual([
+            "dashboard",
+            "account",
+            "myGroups",
+        ]);
     });
 
     it("shows change requests to reviewers only (004 T024)", () => {
-        expect(
-            visibleNavItems((p) => p === "member_changes.review").map(
-                (i) => i.key,
-            ),
-        ).toEqual(["dashboard", "memberChanges", "account"]);
-        expect(
-            visibleNavItems((p) => p === "members.manage").map((i) => i.key),
-        ).not.toContain("memberChanges");
+        expect(keys(only("member_changes.review"))).toEqual([
+            "dashboard",
+            "memberChanges",
+            "account",
+        ]);
+        expect(keys(only("members.manage"))).not.toContain("memberChanges");
     });
 
     it("shows everything with every permission, without the permission codes", () => {

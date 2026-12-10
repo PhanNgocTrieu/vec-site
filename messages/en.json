@@ -231,15 +231,21 @@
             "myGroups": "My groups",
             "people": "Members",
             "memberChanges": "Change requests",
-            "households": "Households",
-            "groups": "Groups",
             "orgChart": "Org chart",
             "users": "Users",
             "titles": "Titles",
             "auditLog": "Audit log",
             "account": "My account",
             "milestoneTypes": "Milestone types",
-            "waiting": "{count} waiting"
+            "waiting": "{count} waiting",
+            "cellGroups": "Cell groups",
+            "departments": "Departments",
+            "serving": "Serving",
+            "sections": {
+                "management": "Management",
+                "self": "Self",
+                "system": "System"
+            }
         }
     },
     "Login": {
@@ -625,7 +631,8 @@
             "other": "Other"
         },
         "noGroups": "Not in any group.",
-        "householdOthers": "Others in the household"
+        "householdOthers": "Others in the household",
+        "householdsLink": "Households"
     },
     "Milestones": {
         "empty": "No milestones yet.",
@@ -759,15 +766,10 @@
         "backToList": "← Back to groups",
         "empty": "No groups here.",
         "filter": "Filter groups",
-        "allKinds": "All",
         "showArchived": "Archived",
         "kind": {
             "ministry": "Ministry",
             "small_group": "Small group"
-        },
-        "kindPlural": {
-            "ministry": "Ministries",
-            "small_group": "Small groups"
         },
         "memberCount": "{count, plural, =0 {no members} one {# member} other {# members}}",
         "noLead": "No lead",
@@ -815,7 +817,12 @@
             "archived": "This group is archived and takes no new members.",
             "hasMembers": "Remove everyone before archiving this group.",
             "failed": "Something went wrong. Please try again."
-        }
+        },
+        "listTitle": {
+            "small_group": "Cell groups",
+            "ministry": "Departments"
+        },
+        "showCurrent": "Current"
     },
     "OrgChart": {
         "title": "Org chart",
@@ -1008,7 +1015,7 @@
     },
     "GroupComments": {
         "title": "Comments",
-        "intro": "Seen only by the group's lead and deputy, the Core Team member it reports to, the Head Unit and the Core Team Leader. You can edit what you wrote; comments are not deleted.",
+        "intro": "Seen only by the group's lead and deputy, the Core Team member it reports to, the Head Unit, the Core Team Leader, the Secretary and the System admin. You can edit what you wrote; comments are not deleted.",
         "empty": "No comments yet.",
         "closed": "This group is archived: its comments are kept, but no new ones can be added.",
         "write": "Write a comment",
@@ -1027,6 +1034,30 @@
             "invalid": "Write something first.",
             "forbidden": "You can no longer comment on this group, or edit this comment.",
             "notFound": "This group no longer exists.",
+            "failed": "Something went wrong. Please try again."
+        }
+    },
+    "PastoralNotes": {
+        "title": "Pastoral notes",
+        "intro": "Private notes about visits and care. Seen only by the Head Unit, the Core Team Leader and the Core Team. You can edit what you wrote; notes are not deleted. The activity log never keeps the text.",
+        "empty": "No pastoral notes about {name} yet.",
+        "add": "Add a note",
+        "visitedOn": "Visit date",
+        "body": "Note",
+        "save": "Save note",
+        "cancel": "Cancel",
+        "edit": "Edit",
+        "editLabel": "Edit your note from {date}",
+        "you": "(you)",
+        "formerUser": "A former user",
+        "edited": "edited",
+        "errors": {
+            "dateInvalid": "Choose the visit date (today or earlier).",
+            "empty": "Write the note first.",
+            "tooLong": "A note can be at most 5,000 characters.",
+            "invalid": "Check the date and the note.",
+            "forbidden": "You can no longer add or edit notes about this person.",
+            "notFound": "This person or note no longer exists.",
             "failed": "Something went wrong. Please try again."
         }
     }

@@ -23,11 +23,14 @@ const USERS = "/admin/users";
 const TITLES = "/admin/titles";
 const MILESTONE_TYPES = "/admin/settings/milestone-types";
 const HOUSEHOLDS = "/admin/households";
-const GROUPS = "/admin/groups";
+const CELL_GROUPS = "/admin/cell-groups";
+const DEPARTMENTS = "/admin/departments";
 const ORG_CHART = "/admin/org-chart";
 const AUDIT = "/admin/audit-log";
 const ACCOUNT = "/admin/account";
 
+// 004 T030 (US13, plan D27): menu order top, Management, Self, System; Households open
+// from the Members page; Groups split into Cell groups and Departments.
 const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
     // Head Unit and Core Team Leader (004 T019): no Users page, no shared configuration;
     // they review change requests (T024).
@@ -35,48 +38,70 @@ const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
         "pastoral",
         [
             DASHBOARD,
-            PEOPLE,
-            MEMBER_CHANGES,
-            HOUSEHOLDS,
-            GROUPS,
             ORG_CHART,
-            AUDIT,
+            MEMBER_CHANGES,
+            PEOPLE,
+            CELL_GROUPS,
+            DEPARTMENTS,
             ACCOUNT,
+            AUDIT,
         ],
     ],
     [
         "coreLeader",
         [
             DASHBOARD,
-            PEOPLE,
-            MEMBER_CHANGES,
-            HOUSEHOLDS,
-            GROUPS,
             ORG_CHART,
-            AUDIT,
+            MEMBER_CHANGES,
+            PEOPLE,
+            CELL_GROUPS,
+            DEPARTMENTS,
             ACCOUNT,
+            AUDIT,
         ],
     ],
     [
         "deacon",
-        [DASHBOARD, PEOPLE, HOUSEHOLDS, GROUPS, ORG_CHART, AUDIT, ACCOUNT],
+        [
+            DASHBOARD,
+            ORG_CHART,
+            PEOPLE,
+            CELL_GROUPS,
+            DEPARTMENTS,
+            ACCOUNT,
+            AUDIT,
+        ],
     ],
     // Group leads and deputies: My groups (004 T023), the name lookup and groups read-only
     // (T026, plan D24), no other member pages or org chart (T021, D18).
-    ["leader", [DASHBOARD, MY_GROUPS, PEOPLE, GROUPS, ACCOUNT]],
+    [
+        "leader",
+        [DASHBOARD, PEOPLE, CELL_GROUPS, DEPARTMENTS, ACCOUNT, MY_GROUPS],
+    ],
     ["staffNoResponsibility", [DASHBOARD, ACCOUNT]],
     // The fake Treasurer is also a group lead: the name lookup, groups and the org chart.
-    ["treasurer", [DASHBOARD, MY_GROUPS, PEOPLE, GROUPS, ORG_CHART, ACCOUNT]],
+    [
+        "treasurer",
+        [
+            DASHBOARD,
+            ORG_CHART,
+            PEOPLE,
+            CELL_GROUPS,
+            DEPARTMENTS,
+            ACCOUNT,
+            MY_GROUPS,
+        ],
+    ],
     [
         "secretary",
         [
             DASHBOARD,
-            PEOPLE,
-            HOUSEHOLDS,
-            GROUPS,
             ORG_CHART,
-            MILESTONE_TYPES,
+            PEOPLE,
+            CELL_GROUPS,
+            DEPARTMENTS,
             ACCOUNT,
+            MILESTONE_TYPES,
         ],
     ],
     ["media", [DASHBOARD, ORG_CHART, ACCOUNT]],
@@ -85,16 +110,16 @@ const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
         "sysadmin",
         [
             DASHBOARD,
-            PEOPLE,
-            MEMBER_CHANGES,
-            HOUSEHOLDS,
-            GROUPS,
             ORG_CHART,
-            USERS,
+            MEMBER_CHANGES,
+            PEOPLE,
+            CELL_GROUPS,
+            DEPARTMENTS,
+            ACCOUNT,
             TITLES,
+            USERS,
             MILESTONE_TYPES,
             AUDIT,
-            ACCOUNT,
         ],
     ],
     ["multi", [DASHBOARD, ORG_CHART, ACCOUNT]],
@@ -256,14 +281,32 @@ test("the menu is a sidebar on desktop and a drawer on mobile", async ({
             .getByRole("link", { name: "Titles" })
             .click();
         await expect(page).toHaveURL(/\/admin\/titles$/);
+        // Sections and the Serving group (004 T030, US13).
+        const aside = page.locator("aside");
+        await expect(
+            aside.getByRole("list", { name: "System" }).getByRole("link"),
+        ).toHaveText(["Titles", "Users", "Milestone types", "Audit log"]);
+        const serving = aside.getByRole("list", { name: "Serving" });
+        await expect(serving.getByRole("link")).toHaveText([
+            "Cell groups",
+            "Departments",
+        ]);
+        await serving.getByRole("link", { name: "Departments" }).click();
+        await expect(page).toHaveURL(/\/admin\/departments$/);
+        await expect(
+            serving.getByRole("link", { name: "Departments" }),
+        ).toHaveAttribute("aria-current", "page");
         return;
     }
 
     await expect(page.locator("aside")).toBeHidden();
     await openMenu.click();
     const drawer = page.getByRole("dialog");
-    // Ten menu entries and, since 004 T024, Change requests.
+    // Eleven entries (004 T030: no Households entry, Groups split in two).
     await expect(drawer.getByRole("link")).toHaveCount(11);
+    await expect(
+        drawer.getByRole("list", { name: "Management" }),
+    ).toBeVisible();
     await drawer.getByRole("link", { name: "My account" }).click();
     await expect(page).toHaveURL(/\/admin\/account$/);
     await expect(drawer).toBeHidden();

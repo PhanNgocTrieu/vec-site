@@ -175,11 +175,26 @@ async function PeopleList({
                         {t("count", { count: total })}
                     </p>
                 </div>
-                {canManage && (
-                    <Button asChild size="lg" className="h-10 px-4">
-                        <Link href="/admin/people/new">{t("addButton")}</Link>
+                <div className="flex flex-wrap gap-2">
+                    {/* Households have no menu entry of their own (plan D27). */}
+                    <Button
+                        asChild
+                        size="lg"
+                        variant="outline"
+                        className="h-10 px-4"
+                    >
+                        <Link href="/admin/households">
+                            {t("householdsLink")}
+                        </Link>
                     </Button>
-                )}
+                    {canManage && (
+                        <Button asChild size="lg" className="h-10 px-4">
+                            <Link href="/admin/people/new">
+                                {t("addButton")}
+                            </Link>
+                        </Button>
+                    )}
+                </div>
             </div>
 
             {done && (

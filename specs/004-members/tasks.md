@@ -102,9 +102,11 @@
   - **Hoàn thành khi**: e2e: Media xem sơ đồ ở hai ngôn ngữ, không có liên lạc; Secretary gán Chấp sự, kết thúc nhiệm kỳ → vào lịch sử; đổi Trưởng ở trang nhóm → sơ đồ đổi theo; Media vào trang quản lý → không có quyền.
   - Xong 2026-12-08. Mục menu **Sơ đồ tổ chức** cho `org_chart.view` (mọi người dùng admin trừ Staff không có nhiệm vụ). Trang xem đọc `org_chart()` và `org_chart_history()`: họ tên, vai trò, ngày bắt đầu, không liên lạc, không link hồ sơ. Trang quản lý: thêm/sửa ban (tên, thứ tự, các cờ tự động, "gồm mọi người của ban khác"; vòng lặp bị database chặn), thêm/sửa vai trò, giao vai trò với ngày bắt đầu, kết thúc nhiệm kỳ với ngày chọn (xác nhận), lưu trữ ban hoặc vai trò (vai trò còn người giữ thì không lưu trữ được, kiểm tra cả ở server). Ban chưa có ai hiện thời không hiện trên trang xem, vì `org_chart()` chỉ trả dòng có người. 312 unit; e2e 283 qua (thêm `org-chart.exclusive.spec.ts`).
 
-- [ ] **T014: Ghi chú thăm viếng**
+- [x] **T014: Ghi chú thăm viếng**
   - Phần Ghi chú trong hồ sơ (chỉ tải khi có `pastoral_notes.access`): thêm (ngày, nội dung), sửa ghi chú của mình, mới nhất ở trên, tên người viết. Namespace `PastoralNotes`.
-  - **Hoàn thành khi**: e2e: Deacon thêm và sửa ghi chú của mình, không sửa được ghi chú người khác; Secretary và System admin không thấy phần ghi chú (không có số lượng); Leader thấy ghi chú người trong nhóm mình; trang Nhật ký của System admin không có dòng ghi chú.
+  - ~~(v1.4) Migration: `pastoral_scope_person_ids()` và policy mới của `pastoral_notes` (D25).~~ (v1.5, D25) Migration: bỏ `pastoral_notes.access` của chức vụ `leader`; policy của `pastoral_notes` dùng `pastoral_notes.access` và `members.view`. Trưởng/Phó nhóm không thấy ghi chú nào.
+  - **Hoàn thành khi**: pgTAP: (v1.5) Trưởng và Phó nhóm không thấy, không thêm ghi chú (kể cả về thành viên nhóm mình); `pastoral_note_thread()` báo lỗi với họ. E2e: Deacon thêm và sửa ghi chú của mình, không sửa được ghi chú người khác; Secretary và System admin không thấy phần ghi chú (không có số lượng); trang Nhật ký của System admin không có dòng ghi chú.
+  - Xong 2026-12-10 (theo v1.5). Phần **Ghi chú thăm viếng** cuối trang hồ sơ (chỉ hiện khi có `pastoral_notes.access`): mới nhất ở trên theo ngày thăm, tên người viết, "(bạn)", "đã sửa"; thêm và sửa (ngày thăm không sau hôm nay, tối đa 5.000 ký tự). Migration `20261210120000_pastoral_notes_access.sql`: bỏ quyền của `leader`, policy theo `members.view`, hàm `pastoral_note_thread(person)` (tên người viết). Component `src/components/admin/pastoral/PastoralNotes.tsx`. Test nhật ký (16) đổi người viết ghi chú sang Chấp sự.
 
 - [ ] **T015: Gắn tài khoản admin với hồ sơ**
   - Trong hồ sơ (cần `members.manage` và `users.manage`): chọn tài khoản chưa gắn, gỡ gắn. Hồ sơ hiện "có tài khoản admin"; trang Người dùng hiện tên hồ sơ.
@@ -168,6 +170,40 @@ Thứ tự theo ưu tiên của chủ dự án: sơ đồ hình trước (T020, 
   - **Hoàn thành khi**: pgTAP và e2e: Phó bình luận được nhóm mình; Core Team bình luận ở ban báo cáo cho mình; người khác không thấy; sửa được của mình; nhật ký không có nội dung.
   - Xong 2026-12-10. Migration `20261210110000_group_comments.sql`: bảng `group_comments` (nội dung 1–2.000 ký tự), hàm `can_comment_group()` (Trưởng/Phó của nhóm theo `my_group_role()`; Core Team có `groups.manage_reporting` cho nhóm trong `managed_group_ids()`; `groups.comment_all`), RLS đọc, viết (không trên nhóm đã lưu trữ), sửa bình luận của mình (chỉ cột `body`), không có quyền xóa; nhật ký `audit.log_group_comment()` bỏ nội dung; `group_comment_thread()` trả tên người viết. Dữ liệu giả `08-group-comments.sql`: 4 bình luận. Màn hình: `src/components/admin/groups/GroupComments.tsx` (danh sách cũ trước, "(bạn)", "đã sửa", sửa tại chỗ, ô viết mới) và `comment-actions.ts`, hiện ở trang nhóm và Nhóm của tôi khi `can_comment_group()` đúng. Thư ký và Quản trị hệ thống không thấy khung bình luận (D21 không liệt kê). pgTAP: file mới `23-group-comments` (27 kiểm tra), tổng 662; e2e `group-comments.exclusive.spec.ts` 3 test, toàn bộ 305 qua; unit 335.
 
+## E. Thay đổi theo spec v1.4 và v1.5 (2026-12-10, đã duyệt)
+
+- ~~**T028: Ghi chú thăm viếng của Trưởng nhóm ở Nhóm của tôi**~~ (v1.5: **bỏ**, chủ dự án quyết 2026-12-10; thay bằng theo dõi thăm viếng ở feature Mục vụ).
+
+- [x] **T029: Bình luận cho Thư ký và Quản trị hệ thống** (US12 v1.4, D26)
+  - Migration: `groups.comment_all` cho nhiệm vụ `secretary`, `system_admin`. Sửa test T025 theo (đang chứng minh hai vai trò này không thấy).
+  - **Hoàn thành khi**: pgTAP và e2e: Thư ký, Quản trị hệ thống đọc và viết bình luận ở mọi nhóm; Media, Thủ quỹ vẫn không.
+  - Xong 2026-12-10. Migration `20261210130000_comments_for_admins.sql`; lời giới thiệu khung bình luận nêu thêm hai vai trò; e2e nhóm sửa theo (Thư ký giờ thấy khung bình luận ở nhóm lưu trữ).
+
+- [x] **T030: Menu theo phần, Nhóm nhỏ và Ban ngành** (US13, D27; v1.5)
+  - `nav-items.ts` thành các phần (Quản lý, Cá nhân, Hệ thống) với tiêu đề; mục con Phục vụ → Nhóm nhỏ, Ban ngành. Trang `/admin/cell-groups`, `/admin/departments`; `/admin/groups` chuyển về Ban ngành. Bỏ mục Gia đình khỏi menu, thêm liên kết ở trang Tín hữu. Nhật ký và Loại cột mốc sang phần Hệ thống.
+  - **Hoàn thành khi**: unit test menu theo từng vai trò giả (phần rỗng thì ẩn); e2e: menu máy tính và điện thoại có đúng phần và mục cho Quản trị hệ thống, Head Unit, Chấp sự, Trưởng nhóm, Media; mục sáng đúng ở Nhóm nhỏ và Ban ngành; `check:ui` hai ngôn ngữ, máy tính và điện thoại.
+  - Xong 2026-12-10. `nav-items.ts` có `section` và `group`, `navSections()`; `AdminNav` hiện tiêu đề phần (danh sách có tên phần cho trình đọc màn hình) và nhóm Phục vụ. `/admin/cell-groups`, `/admin/departments` dùng chung `groups/GroupList.tsx` (lọc Đang hoạt động/Đã lưu trữ); `/admin/groups` chuyển về Ban ngành; thêm nhóm nhận `?kind=`; trang nhóm quay lại đúng danh sách. Nút Gia đình ở trang Tín hữu. Mục Tài khoản và Nhóm của tôi ở phần Cá nhân (đổi tên khi làm T031, T033). pgTAP 670; unit 340; e2e 308 qua.
+
+- [ ] **T031: Nhóm nhỏ của tôi, Ban ngành của tôi** (US10 v1.5, D30; sau T030)
+  - `/admin/my-cell-groups`, `/admin/my-departments` (thay mục Nhóm của tôi), trong phần Cá nhân; mỗi trang có phần Đảm nhiệm (PIC) và Giám sát (Care).
+  - **Hoàn thành khi**: e2e: Trưởng nhóm nhỏ chỉ có Nhóm nhỏ của tôi (phần Đảm nhiệm); Chấp sự (Trưởng Sơn Trà, Media báo cáo cho mình) có Sơn Trà ở Đảm nhiệm và Media ở Giám sát, Media mở trang nhóm sửa được; người không có nhóm nào không thấy hai mục; `check:ui` hai ngôn ngữ.
+
+- [ ] **T032: Sơ đồ dùng màu và mô tả công việc** (US6 v1.5, D28)
+  - Migration `org_chart_blocks` (RLS, nhật ký, pgTAP), dữ liệu giả cho mô tả; khối Quản trị hệ thống. Sơ đồ (máy tính và ảnh điện thoại): bỏ mọi đường nối, tô màu theo người nhận báo cáo; bỏ ngày bắt đầu và lịch sử khỏi trang xem, lịch sử chuyển sang trang quản lý; sửa mô tả ở trang quản lý.
+  - **Hoàn thành khi**: pgTAP cho `org_chart_blocks`; e2e: nhóm có màu của người nhận báo cáo, sơ đồ không có đường nối nào, mô tả hiện đúng ngôn ngữ, Thư ký sửa mô tả, Media không sửa được; `check:ui` hai ngôn ngữ, máy tính và điện thoại (tương phản màu qua axe).
+
+- [ ] **T034: Mọi thay đổi hồ sơ qua yêu cầu** (US2, US3, US11 v1.5, D31; gia đình cũng qua yêu cầu)
+  - Migration: `member_changes.request`, `members.create`, phạm vi gửi và duyệt, không tự duyệt, mở rộng trường; bỏ quyền sửa `people` trực tiếp. Form sửa hồ sơ thành form gửi yêu cầu (dùng chung); Phó nhóm có nút gửi; trang Yêu cầu sửa hồ sơ chỉ hiện yêu cầu mình được duyệt. Sửa test T009, T024 theo.
+  - **Hoàn thành khi**: pgTAP: ai gửi được cho ai, ai duyệt được yêu cầu nào, không tự duyệt, Thư ký và Quản trị hệ thống không sửa được `people`; e2e: Phó nhóm gửi, Chấp sự giám sát duyệt; Head Unit gửi, Core Team Leader duyệt; Thư ký thêm người mới được, không có nút sửa; gia đình mới và chuyển gia đình qua yêu cầu; `check:ui` hai ngôn ngữ.
+
+- [ ] **T035: Cột mốc theo quyền mới** (US4 v1.5, D32)
+  - Migration `milestones.manage`, `my_milestones()`; `milestone_types.manage` chỉ Quản trị hệ thống. Trang Cột mốc của tôi trong phần Cá nhân.
+  - **Hoàn thành khi**: pgTAP và e2e: Chấp sự đánh dấu cột mốc, Thư ký không; mỗi người xem cột mốc của mình; Thư ký không vào trang loại cột mốc; `check:ui` hai ngôn ngữ.
+
+- [ ] **T033: Thông tin cá nhân** (US14, D29; sau T015)
+  - Hàm `update_my_person()` (pgTAP), trang `/admin/account` thành Thông tin cá nhân: sửa thông tin cơ bản của mình, cộng thiết lập tài khoản hiện có.
+  - **Hoàn thành khi**: pgTAP: chỉ sửa được hồ sơ của mình, chỉ các trường cho phép, có nhật ký; e2e: Trưởng nhóm sửa điện thoại của mình, hồ sơ đổi ngay, không tạo yêu cầu; tài khoản chưa gắn hồ sơ thấy lời nhắc; `check:ui` hai ngôn ngữ.
+
 ## C. Production và tài liệu
 
 - [ ] **T018: Production và tài liệu**
@@ -186,12 +222,14 @@ Thứ tự theo ưu tiên của chủ dự án: sơ đồ hình trước (T020, 
 | US1 Danh sách và tìm kiếm | T002, T003, T007, T008 |
 | US2 Hồ sơ một người | T002, T007, T009, T015 |
 | US3 Gia đình | T002, T011 |
-| US4 Cột mốc thuộc linh | T002, T007, T010 |
+| US4 Cột mốc thuộc linh | T002, T007, T010, T035 |
 | US5 Ban ngành và nhóm nhỏ | T003, T012, T026 |
-| US6 Sơ đồ tổ chức | T004, T013, T020, T022 |
-| US10 Nhóm của tôi (v1.2, v1.3) | T019, T021, T026, T023 |
-| US11 Yêu cầu sửa hồ sơ (v1.2) | T024 |
-| US12 Bình luận (v1.2) | T025 |
+| US6 Sơ đồ tổ chức | T004, T013, T020, T022, T032 |
+| US10 Nhóm của tôi (v1.2, v1.3, v1.5) | T019, T021, T026, T023, T031 |
+| US11 Yêu cầu sửa hồ sơ (v1.2, v1.5) | T024, T034 |
+| US12 Bình luận (v1.2) | T025, T029 |
+| US13 Menu theo phần (v1.5) | T030 |
+| US14 Thông tin cá nhân (v1.5) | T015, T033 |
 | US7 Ghi chú thăm viếng | T005, T014 |
 | US8 Đồng ý, xuất, xóa | T002, T006, T009, T016 |
 | US9 Import Excel | T001, T007, T017, T018 |

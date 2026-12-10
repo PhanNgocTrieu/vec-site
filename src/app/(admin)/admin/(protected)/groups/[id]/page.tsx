@@ -15,6 +15,7 @@ import {
 } from "@/lib/validation/group";
 import { GroupComments } from "@/components/admin/groups/GroupComments";
 import { GroupForm } from "../GroupForm";
+import { GROUP_LIST_PATH } from "../GroupList";
 import { GroupArchive, GroupMembers } from "./GroupMembers";
 
 // Admin pages render per request (see the admin layout).
@@ -92,7 +93,7 @@ export default async function GroupPage({
         <section className="flex flex-col gap-8">
             <div className="flex flex-col gap-1">
                 <Link
-                    href="/admin/groups"
+                    href={GROUP_LIST_PATH[group.kind as GroupKind]}
                     className="text-brand-gold-text text-sm font-medium underline underline-offset-4"
                 >
                     {t("backToList")}

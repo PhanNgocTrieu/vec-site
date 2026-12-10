@@ -42,9 +42,10 @@ test("the Secretary creates a small group, adds a lead and a member, and archive
     const member = addPerson(`Fake T012 Member ${tag}`);
     try {
         await signInAs(context, fakeUsers.secretary, baseURL!);
-        await page.goto("/admin/groups");
+        // From Cell groups, the new group is a small group already (004 T030).
+        await page.goto("/admin/cell-groups");
         await page.getByRole("link", { name: "Add group" }).click();
-        await page.getByLabel("Kind").selectOption("small_group");
+        await expect(page.getByLabel("Kind")).toHaveValue("small_group");
         await page.getByLabel("Name in Vietnamese").fill(group);
         await page.getByRole("button", { name: "Create group" }).click();
         await expect(page.getByRole("heading", { name: group })).toBeVisible();
@@ -57,16 +58,16 @@ test("the Secretary creates a small group, adds a lead and a member, and archive
         await addToGroup(page, `Fake T012 Member ${tag}`, "Member");
         await expect(page.getByRole("note")).toHaveCount(0);
 
-        // The list: lead, count, filter by kind.
-        await page.goto("/admin/groups?kind=small_group");
+        // The list: lead, count; Cell groups and Departments are separate lists.
+        await page.goto("/admin/cell-groups");
         const row = page.locator("[data-group]").filter({ hasText: group });
-        await expect(row).toContainText("Small group · 2 members");
+        await expect(row).toContainText("2 members");
         await expect(row).toContainText(`Lead: Fake T012 Lead ${tag}`);
-        await page.goto("/admin/groups?kind=ministry");
+        await page.goto("/admin/departments");
         await expect(page.getByText(group)).toHaveCount(0);
 
         // A group with people cannot be archived; take them out first.
-        await page.goto("/admin/groups?kind=small_group");
+        await page.goto("/admin/cell-groups");
         await page.getByRole("link", { name: group }).click();
         await expect(
             page.getByRole("button", { name: "Archive group" }),
@@ -93,7 +94,10 @@ test("the Secretary creates a small group, adds a lead and a member, and archive
         ).toContainText(`Fake T012 Lead ${tag} · Lead`);
 
         await page.getByRole("button", { name: "Archive group" }).click();
-        await expect(page.getByText("This group is archived")).toBeVisible();
+        // Since T029 the Secretary also sees the comments, closed on archived groups.
+        await expect(
+            page.getByText("This group is archived: it takes no new members."),
+        ).toBeVisible();
         // Archived: nobody can be added, and it leaves the list.
         await expect(
             page.getByRole("region", { name: "Add a person" }),
@@ -101,9 +105,9 @@ test("the Secretary creates a small group, adds a lead and a member, and archive
         await expect(
             page.getByText("Use the group again to add people."),
         ).toBeVisible();
-        await page.goto("/admin/groups");
+        await page.goto("/admin/cell-groups");
         await expect(page.getByText(group)).toHaveCount(0);
-        await page.goto("/admin/groups?archived=1");
+        await page.goto("/admin/cell-groups?archived=1");
         await expect(page.getByText(group)).toBeVisible();
     } finally {
         queryLocal(
@@ -134,7 +138,7 @@ test("Core Team edits the ministries reporting to them and only views other grou
     const text = `Fake T021 description ${tag}`;
     try {
         await signInAs(context, fakeUsers.deacon, baseURL!);
-        await page.goto("/admin/groups");
+        await page.goto("/admin/departments");
         // Adding groups stays with groups.manage.
         await expect(page.getByRole("link", { name: "Thêm nhóm" })).toHaveCount(
             0,

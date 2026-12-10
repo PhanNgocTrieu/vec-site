@@ -1,13 +1,14 @@
 -- 004-members T025 (spec US12, plan D21): group comments. Readers and writers: the group's
 -- lead and deputy, Core Team for the ministries reporting to them, Head Unit and Core Team
--- Leader. Authors edit their own; nobody deletes; the audit log has no text.
+-- Leader, (v1.4, T029) the Secretary and the System admin. Authors edit their own; nobody
+-- deletes; the audit log has no text.
 -- Fake data (fake-data/seed): leader@ (…03) leads Hải Châu (dddd…01), deputy Hoàng Gia
 -- Huy (…11, no account: the fake Treasurer is linked to him here). deacon@ (…02, An) is
 -- Core Team; Media Team reports to him; he also leads Sơn Trà (dddd…02). Seeded comments:
 -- 7c7c…01 (leader, Hải Châu), …02 (Core Team Leader, Hải Châu), …03 (deacon, Sơn Trà),
 -- …04 (deacon, Media Team).
 begin;
-select plan(27);
+select plan(30);
 
 create function pg_temp.act_as(id text) returns void language sql as $$
     select set_config('request.jwt.claims', json_build_object('sub', id, 'role', 'authenticated')::text, true);
@@ -87,14 +88,26 @@ select is_empty(
     $$select 1 from public.group_comments where group_id = 'dddddddd-0000-4000-8000-000000000001'$$,
     'and does not see its comments');
 
--- Secretary and System admin manage groups but are not in the comment threads.
+-- Secretary and System admin (v1.4, D26): every group, like the Head Unit.
 select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000006');
-select is_empty('select 1 from public.group_comments', 'the Secretary reads no comments');
+select is((select count(distinct group_id)::int from public.group_comments), 3,
+    'the Secretary reads the comments of every group');
+select lives_ok(
+    $$insert into public.group_comments (group_id, body) values ('dddddddd-0000-4000-8000-000000000001', 'Secretary comment')$$,
+    'and comments on any group');
+select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000009');
+select is((select count(distinct group_id)::int from public.group_comments), 3,
+    'the System admin reads the comments of every group');
+select lives_ok(
+    $$insert into public.group_comments (group_id, body) values ('dddddddd-0000-4000-8000-000000000002', 'System admin comment')$$,
+    'and comments on any group');
+
+-- Media: not in any thread.
+select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000007');
+select is_empty('select 1 from public.group_comments', 'Media reads no comments');
 select throws_ok(
     $$insert into public.group_comments (group_id, body) values ('dddddddd-0000-4000-8000-000000000001', 'x')$$,
     '42501', null, 'nor writes one');
-select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000009');
-select is_empty('select 1 from public.group_comments', 'the System admin reads no comments');
 
 -- Head Unit and Core Team Leader: every group.
 select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000001');

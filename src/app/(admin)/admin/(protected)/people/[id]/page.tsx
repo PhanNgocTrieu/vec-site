@@ -3,10 +3,12 @@ import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { z } from "zod";
+import { PastoralNotes } from "@/components/admin/pastoral/PastoralNotes";
 import { Button } from "@/components/ui/button";
 import { can, requireAnyPermission } from "@/lib/auth/permissions";
 import { HOUSEHOLD_PAGE_PERMISSIONS } from "@/lib/members/access";
 import type { Precision } from "@/lib/members/milestone-date";
+import { pastoralNotes } from "@/lib/members/pastoral-notes";
 import { createClient } from "@/lib/supabase/server";
 import { RELATIONS, type Relation } from "@/lib/validation/household";
 import { MilestoneTimeline } from "./MilestoneTimeline";
@@ -24,7 +26,7 @@ type Named = { name_en: string | null; name_vi: string | null };
 /**
  * A person's profile (004 US2, US4): details, household, groups and the milestone
  * timeline. Edit links and milestone changes for members.manage only. Pastoral notes
- * come with T014.
+ * (US7) only for pastoral_notes.access: without it the section is absent, no count.
  */
 export default async function PersonPage({
     params,
@@ -42,7 +44,7 @@ export default async function PersonPage({
             : (row?.name_en ?? row?.name_vi)) ?? "";
 
     const supabase = await createClient();
-    const [person, groups, milestones, types] = await Promise.all([
+    const [person, groups, milestones, types, notes] = await Promise.all([
         // RLS: someone this user cannot read is simply not found.
         supabase
             .from("people")
@@ -70,6 +72,7 @@ export default async function PersonPage({
             .is("archived_at", null)
             .order("sort_order")
             .order("name_en"),
+        pastoralNotes(supabase, user, id),
     ]);
     if (person.error) throw person.error;
     if (!person.data) notFound();
@@ -265,6 +268,14 @@ export default async function PersonPage({
                     }))}
                 />
             </section>
+
+            {notes && (
+                <PastoralNotes
+                    personId={p.id}
+                    personName={p.full_name}
+                    notes={notes}
+                />
+            )}
         </section>
     );
 }

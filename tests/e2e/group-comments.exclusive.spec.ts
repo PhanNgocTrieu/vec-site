@@ -115,7 +115,7 @@ test("a deputy comments on their group", async ({ page, context, baseURL }) => {
     }
 });
 
-test("Core Team comments on the ministries reporting to them; others see no thread", async ({
+test("Core Team comments on the ministries reporting to them; Secretary and System admin on every group", async ({
     browser,
     baseURL,
 }) => {
@@ -143,17 +143,24 @@ test("Core Team comments on the ministries reporting to them; others see no thre
         }
         await deacon.close();
 
-        // The Secretary and the System admin manage groups but are not in the threads.
+        // The Secretary and the System admin (v1.4, T029) read and write every thread.
         for (const key of ["secretary", "sysadmin"] as const) {
             const context = await browser.newContext();
             const p = await context.newPage();
             await signInAs(context, fakeUsers[key], baseURL!);
             await p.goto(`/admin/groups/${media}`);
-            await expect(p.getByRole("heading", { level: 1 })).toBeVisible();
+            const thread = p.getByRole("region", { name: "Comments" });
             await expect(
-                p.getByRole("region", { name: /^(Comments|Bình luận)$/ }),
-                key,
-            ).toHaveCount(0);
+                thread.locator("[data-comment]").first(),
+            ).toBeVisible();
+            const text = `Fake: note from the ${key}.`;
+            await thread
+                .getByRole("textbox", { name: "Write a comment" })
+                .fill(text);
+            await thread.getByRole("button", { name: "Post comment" }).click();
+            await expect(
+                thread.locator("[data-comment]").filter({ hasText: text }),
+            ).toContainText("(you)");
             await context.close();
         }
     } finally {
