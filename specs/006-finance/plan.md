@@ -107,6 +107,7 @@ Không có dữ liệu thật ngoài quyền (D10). Quyền mới và gán:
 - `close_period(month)` (khóa theo thứ tự, trả về số biên bản chưa ghi sổ để cảnh báo), `reopen_period(month, reason)`.
 - `submit_expense_request(purpose, amount_estimate, group_id)`, `attach_expense_request_file(id, path, version)` (tải báo giá lên thư mục của đề nghị rồi gắn vào), `cancel_expense_request(id, version)`, `review_expense_request(id, approve, reason, version)`, `pay_expense_request(id, fund_id, account_id, amount, occurred_on, note, version, category_id)` (D14; loại chi tùy chọn, để báo cáo theo loại).
 - `finance_report(from_month, to_month)`, `finance_summary(year)` (D6, D16), `finance_donor_names(ids uuid[])` (D12), `can_comment_finance()` (D18), `pending_finance_work_count()` cho số đếm trên menu.
+- (Thêm khi làm T008–T009, 2026-12-11) `finance_group_options()` (`security definer`, cần `finance.manage_funds` hoặc `expense_requests.create`): danh sách nhóm đang hoạt động để chọn Ban Thủ Quỹ và nhóm của đề nghị chi, vì Thủ quỹ và Nhân sự không đọc được bảng `groups`. `finance_actor_names(ids uuid[])` (`security definer`, cần `finance.view`, `offering_counts.enter` hoặc `expense_requests.create`): chỉ trả tên người dùng đã thao tác trên hồ sơ tài chính (lập, xác nhận, ghi sổ biên bản; gửi, duyệt, chi đề nghị), không tên ai khác. `save_offering_count(id, service_date, service_name, note, lines jsonb, version)` (**`security invoker`**): lưu biên bản và các dòng trong một transaction; RLS của người kiểm đếm vẫn áp dụng (chỉ người lập sửa biên bản đang mở), dòng đã lưu đổi quỹ hoặc số tiền nhưng không bị bỏ (D4).
 - Mọi hàm `security definer`, `set search_path = ''`, kiểm quyền đầu tiên, lỗi quyền `42501`, trạng thái sai `55000`, ghi đè `40001`, dữ liệu sai `22023` (như các migration trước).
 
 ### 3.4 RLS và nhật ký
@@ -140,6 +141,7 @@ Không bảng nào có policy DELETE. Bảng gắn `audit.log_change()`: tất c
 - Bố cục theo `specs/ui-system/patterns.md`: danh sách (C) cho sổ quỹ, đề nghị, biên bản; chi tiết (D); form ngắn (E); kiểm đếm theo bố cục I (một cột, nút chính 48px dính đáy).
 - Thành phần dùng chung: `PageHeader`, `DataTableCard`, `StatCard` (Tổng quan), `StatusBadge` với miền mới `offeringCount`, `expenseRequest`, `transaction` (đã hủy) trong `status-tones.ts`, `EmptyState`, `DoneToast`.
 - Số tiền: cột căn phải, chữ số đều (`tabular`), bút toán đã hủy gạch ngang kèm nhãn "Đã hủy".
+- (T007–T009) Số đếm việc chờ (`pending_finance_work_count()`) hiện trên mục **Tổng quan tài chính** cho người có quyền duyệt, ghi sổ hoặc kiểm đếm, vì Sổ quỹ và Đề nghị chi chưa có trang (T010, T012). Ô chọn Ban Thủ Quỹ chỉ liệt kê ban ngành. Form kiểm đếm giữ dữ liệu khi mất mạng (báo lỗi, không xóa form); người kiểm đếm báo "không khớp" thì quay về danh sách, vì RLS không còn cho họ xem biên bản đó.
 - Namespace `Finance` trong `messages/en.json` và `vi.json`; tên quỹ, loại theo ngôn ngữ người dùng (tiếng Anh nếu thiếu tiếng Việt và ngược lại).
 
 ## 6. Dữ liệu giả

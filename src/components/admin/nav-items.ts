@@ -12,6 +12,9 @@ export type NavKey =
     | "people"
     | "cellGroups"
     | "departments"
+    | "financeOverview"
+    | "offeringCounts"
+    | "financeSettings"
     | "account"
     | "myMilestones"
     | "myCellGroups"
@@ -23,10 +26,16 @@ export type NavKey =
     | "styleGuide";
 
 /**
- * Menu sections (004 US13, plan D27). `top` has no heading. The Ministries section comes
- * with feature 009.
+ * Menu sections (004 US13, plan D27). `top` has no heading. Finance sits between
+ * Management and Self (006 plan D21). The Ministries section comes with feature 009.
  */
-export const NAV_SECTIONS = ["top", "management", "self", "system"] as const;
+export const NAV_SECTIONS = [
+    "top",
+    "management",
+    "finance",
+    "self",
+    "system",
+] as const;
 export type NavSection = (typeof NAV_SECTIONS)[number];
 
 /** Entries shown together under a label inside a section (Serving: the two group lists). */
@@ -86,6 +95,26 @@ export const NAV_ITEMS: readonly (NavItem & {
         section: "management",
         group: "serving",
         permission: GROUP_PAGE_PERMISSIONS,
+    },
+    // Finance (006 plan D21). The overview is the totals level every admin user sees; its
+    // count is the finance work waiting for this user (pending_finance_work_count()).
+    {
+        key: "financeOverview",
+        href: "/admin/finance",
+        section: "finance",
+        permission: "finance.summary",
+    },
+    {
+        key: "offeringCounts",
+        href: "/admin/finance/counts",
+        section: "finance",
+        permission: ["offering_counts.enter", "finance.view"],
+    },
+    {
+        key: "financeSettings",
+        href: "/admin/finance/settings",
+        section: "finance",
+        permission: ["finance.manage_funds", "finance.manage_categories"],
     },
     { key: "account", href: "/admin/account", section: "self" },
     // Every user's own milestones, read only (004 US4 v1.5, plan D32).

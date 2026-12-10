@@ -1,0 +1,136 @@
+import { expect, test } from "@playwright/test";
+import { fakeUsers } from "@fake-data/fixtures/users";
+import { queryLocal } from "./helpers/db";
+import { signedInClient, signInAs } from "./helpers/supabase-session";
+
+// 006 T007 (spec US9, plan D6, D21): the finance overview shows totals to every admin user;
+// the summary level reads no finance table. Figures come from the fake ledger
+// (fake-data/seed/10-finance.sql), read back here with SQL so other tests may add rows.
+test.skip(!process.env.SUPABASE_SECRET_KEY, "needs Supabase local");
+
+const GENERAL = "eeeeeeee-0000-4000-8000-000000000101";
+
+function generalBalance(): number {
+    const [{ balance }] = queryLocal<{ balance: number }>(
+        `select coalesce(sum(public.finance_signed_amount(kind, amount)), 0)::bigint as balance
+         from public.finance_transactions
+         where fund_id = '${GENERAL}' and voided_at is null`,
+    );
+    return Number(balance);
+}
+
+test("the Secretary sees the totals of each fund, and the Finance section of the menu", async ({
+    page,
+    context,
+    baseURL,
+}, testInfo) => {
+    const mobile = testInfo.project.name === "mobile";
+    await signInAs(context, fakeUsers.secretary, baseURL!);
+    await page.goto("/admin/finance");
+    await expect(
+        page.getByRole("heading", { level: 1, name: "Finance overview" }),
+    ).toBeVisible();
+    const balance = new Intl.NumberFormat("en-US").format(generalBalance());
+
+    if (mobile) {
+        // Phones list the funds as cards (010 plan D6).
+        await expect(
+            page
+                .getByRole("region", { name: /^Funds/ })
+                .getByRole("listitem")
+                .filter({ hasText: "General fund (fake)" }),
+        ).toContainText(`₫${balance}`);
+    } else {
+        const row = page
+            .getByRole("table", { name: /each fund/ })
+            .locator(`[data-fund="${GENERAL}"]`);
+        await expect(row).toContainText("General fund (fake)");
+        await expect(row.getByRole("cell").last()).toHaveText(balance);
+
+        // The Finance section of the menu: the overview only, for the Secretary.
+        const menu = page
+            .getByRole("navigation", { name: "Admin menu" })
+            .first();
+        await expect(
+            menu.getByRole("link", { name: "Finance overview" }),
+        ).toHaveAttribute("aria-current", "page");
+        await expect(
+            menu.getByRole("link", { name: "Finance settings" }),
+        ).toHaveCount(0);
+        await expect(
+            menu.getByRole("link", { name: "Offering counts" }),
+        ).toHaveCount(0);
+    }
+
+    // Totals only: no entry or donor.
+    await expect(page.getByText("Bank transfer gift (fake)")).toHaveCount(0);
+
+    // One fund at a time, by month and quarter.
+    await page.getByRole("link", { name: "Missions fund (fake)" }).click();
+    await expect(page).toHaveURL(/fund=eeeeeeee-0000-4000-8000-000000000102/);
+    await expect(
+        page.getByRole("link", { name: "Missions fund (fake)" }),
+    ).toHaveAttribute("aria-current", "true");
+    await expect(
+        mobile
+            ? page.getByRole("listitem").filter({ hasText: /^Quarter 4/ })
+            : page.getByRole("row", { name: /^Quarter 4 / }),
+    ).toBeVisible();
+});
+
+test("Personnel see the totals and move between years", async ({
+    page,
+    context,
+    baseURL,
+}) => {
+    await signInAs(context, fakeUsers.staffNoResponsibility, baseURL!);
+    await page.goto("/admin/finance?year=2026");
+    await expect(
+        page.getByRole("heading", { level: 1, name: "Finance overview" }),
+    ).toBeVisible();
+    await expect(
+        page.getByText("General fund (fake)").locator("visible=true").first(),
+    ).toBeVisible();
+    await page.goto("/admin/finance?year=2025");
+    await expect(page.getByRole("link", { name: "Next year" })).toHaveAttribute(
+        "href",
+        "/admin/finance?year=2026",
+    );
+});
+
+test("the summary level reads no finance table, only the totals function", async () => {
+    const { supabase } = await signedInClient(fakeUsers.secretary);
+    for (const table of [
+        "finance_transactions",
+        "funds",
+        "money_accounts",
+        "offering_counts",
+    ] as const) {
+        const { data, error } = await supabase
+            .from(table)
+            .select("id")
+            .limit(1);
+        expect(error ?? data, table).toEqual([]);
+    }
+    const { data, error } = await supabase.rpc("finance_summary", {
+        p_year: 2026,
+    });
+    expect(error).toBeNull();
+    expect(
+        (data as { fund_id: string }[]).some((r) => r.fund_id === GENERAL),
+    ).toBe(true);
+});
+
+test("an account without admin access is sent away from the overview", async ({
+    page,
+    context,
+    baseURL,
+}) => {
+    await signInAs(
+        context,
+        `finance-noaccess-${Date.now()}@vision-fake.test`,
+        baseURL!,
+    );
+    await page.goto("/admin/finance");
+    await expect(page).not.toHaveURL(/\/admin\/finance$/);
+});

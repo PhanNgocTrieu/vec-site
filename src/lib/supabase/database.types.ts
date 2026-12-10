@@ -1679,11 +1679,27 @@ export type Database = {
                 Args: { p_person_id: string; p_typed_name: string };
                 Returns: undefined;
             };
+            finance_actor_names: {
+                Args: { p_ids: string[] };
+                Returns: {
+                    full_name: string;
+                    id: string;
+                }[];
+            };
             finance_donor_names: {
                 Args: { p_ids: string[] };
                 Returns: {
                     full_name: string;
                     id: string;
+                }[];
+            };
+            finance_group_options: {
+                Args: Record<PropertyKey, never>;
+                Returns: {
+                    id: string;
+                    kind: string;
+                    name_en: string;
+                    name_vi: string;
                 }[];
             };
             finance_internal: {
@@ -2013,6 +2029,17 @@ export type Database = {
                     p_request_id: string;
                 };
                 Returns: undefined;
+            };
+            save_offering_count: {
+                Args: {
+                    p_id: string;
+                    p_lines: Json;
+                    p_note: string;
+                    p_service_date: string;
+                    p_service_name: string;
+                    p_version?: number;
+                };
+                Returns: string;
             };
             search_people: {
                 Args: {

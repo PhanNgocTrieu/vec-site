@@ -260,9 +260,13 @@
             "waiting": "{count} đang chờ",
             "cellGroups": "Nhóm nhỏ",
             "departments": "Ban ngành",
+            "financeOverview": "Tổng quan tài chính",
+            "offeringCounts": "Kiểm đếm",
+            "financeSettings": "Cài đặt tài chính",
             "serving": "Phục vụ",
             "sections": {
                 "management": "Quản lý",
+                "finance": "Tài chính",
                 "self": "Cá nhân",
                 "system": "Hệ thống"
             },
@@ -1333,6 +1337,248 @@
             "inviteNote": "Cho một người vào khu quản trị",
             "account": "Thông tin cá nhân",
             "accountNote": "Thông tin và ngôn ngữ của bạn"
+        }
+    },
+    "Finance": {
+        "overview": {
+            "title": "Tổng quan tài chính",
+            "intro": "Thu, chi và số dư của từng quỹ. Chỉ có số tổng: từng khoản, người dâng và chứng từ do ban thủ quỹ giữ.",
+            "yearNav": "Chọn năm",
+            "previousYear": "Năm trước",
+            "nextYear": "Năm sau",
+            "totalBalance": "Số dư các quỹ",
+            "balanceNote": "Tính đến cuối {month}",
+            "balanceToday": "Tính đến hôm nay, {date}",
+            "income": "Thu năm {year}",
+            "expense": "Chi năm {year}",
+            "fundsTitle": "Các quỹ",
+            "fundsCaption": "Thu, chi và số dư của từng quỹ trong năm",
+            "monthsTitle": "Theo tháng và quý",
+            "monthsCaption": "Thu, chi và số dư theo tháng, có tổng theo quý",
+            "fundFilter": "Xem một quỹ",
+            "allFunds": "Tất cả quỹ",
+            "columns": {
+                "fund": "Quỹ",
+                "period": "Tháng",
+                "income": "Thu (VND)",
+                "expense": "Chi (VND)",
+                "balance": "Số dư (VND)",
+                "balanceEnd": "Số dư cuối tháng (VND)"
+            },
+            "quarter": "Quý {quarter}",
+            "amountsNote": "Thu và chi từ đầu năm.",
+            "summaryOnly": "Chuyển tiền giữa các quỹ làm đổi số dư nhưng không tính là thu hay chi.",
+            "emptyTitle": "Chưa có quỹ nào",
+            "emptyBody": "Thủ quỹ thêm các quỹ của Hội Thánh ở Cài đặt tài chính."
+        },
+        "settings": {
+            "title": "Cài đặt tài chính",
+            "intro": "Các quỹ của Hội Thánh, nơi giữ tiền và các loại thu chi dùng trong báo cáo. Không xóa gì ở đây: mục ngưng dùng vẫn còn trong các khoản cũ và báo cáo.",
+            "active": "Đang dùng",
+            "archived": "Ngưng dùng",
+            "edit": "Sửa",
+            "editLabel": "Sửa {name}",
+            "funds": {
+                "title": "Quỹ",
+                "add": "Thêm quỹ",
+                "empty": "Chưa có quỹ nào. Thêm quỹ đầu tiên của Hội Thánh.",
+                "offeringFund": "Nhận tiền dâng"
+            },
+            "accounts": {
+                "title": "Tài khoản tiền",
+                "add": "Thêm tài khoản tiền",
+                "empty": "Chưa có tài khoản tiền. Thêm két tiền mặt hoặc tài khoản ngân hàng.",
+                "cash": "Tiền mặt",
+                "bankDetails": "{bank} · tài khoản đuôi {last4}"
+            },
+            "categories": {
+                "title": "Loại thu chi",
+                "add": "Thêm loại",
+                "empty": "Chưa có loại thu chi.",
+                "income": "Thu",
+                "expense": "Chi"
+            },
+            "opening": {
+                "title": "Số dư đầu kỳ",
+                "add": "Thêm số dư đầu kỳ",
+                "empty": "Chưa có số dư đầu kỳ",
+                "intro": "Số tiền mỗi quỹ đang có ở mỗi tài khoản tiền vào ngày Hội Thánh bắt đầu dùng sổ quỹ này.",
+                "line": "{date} · {amount}"
+            },
+            "treasury": {
+                "title": "Ban Thủ Quỹ",
+                "intro": "Thành viên Core Team mà ban này báo cáo lên trên sơ đồ tổ chức được bình luận và đối chiếu báo cáo tháng.",
+                "label": "Ban Thủ Quỹ",
+                "none": "Chưa chọn",
+                "save": "Lưu"
+            },
+            "archive": {
+                "archive": "Ngưng dùng",
+                "archiveLabel": "Ngưng dùng {name}",
+                "restore": "Dùng lại",
+                "restoreLabel": "Dùng lại {name}",
+                "confirmTitle": "Ngưng dùng {name}?",
+                "confirmBody": "Các khoản cũ vẫn còn trong sổ quỹ và báo cáo, nhưng không chọn được cho khoản mới. Bạn có thể dùng lại sau.",
+                "cancel": "Hủy"
+            },
+            "done": {
+                "fundAdded": "Đã thêm quỹ.",
+                "fundSaved": "Đã lưu quỹ.",
+                "accountAdded": "Đã thêm tài khoản tiền.",
+                "accountSaved": "Đã lưu tài khoản tiền.",
+                "categoryAdded": "Đã thêm loại.",
+                "categorySaved": "Đã lưu loại.",
+                "openingAdded": "Đã thêm số dư đầu kỳ.",
+                "treasurySaved": "Đã lưu Ban Thủ Quỹ."
+            },
+            "form": {
+                "newFund": "Thêm quỹ",
+                "editFund": "Sửa {name}",
+                "newAccount": "Thêm tài khoản tiền",
+                "editAccount": "Sửa {name}",
+                "accountIntro": "Với tài khoản ngân hàng, chỉ lưu tên ngân hàng và 4 số cuối, không bao giờ lưu số tài khoản đầy đủ.",
+                "newCategory": "Thêm loại thu chi",
+                "editCategory": "Sửa {name}",
+                "newOpening": "Thêm số dư đầu kỳ",
+                "nameEn": "Tên tiếng Anh",
+                "nameVi": "Tên tiếng Việt",
+                "nameHint": "Cần ít nhất một tên; ngôn ngữ thiếu tên sẽ hiện tên còn lại.",
+                "descriptionEn": "Mô tả tiếng Anh (không bắt buộc)",
+                "descriptionVi": "Mô tả tiếng Việt (không bắt buộc)",
+                "receivesOfferings": "Tiền dâng buổi nhóm vào quỹ này",
+                "receivesOfferingsHint": "Mỗi lúc chỉ một quỹ. Biên bản kiểm đếm chọn sẵn quỹ này; người kiểm đếm đổi được.",
+                "kind": "Loại",
+                "kinds": {
+                    "cash": "Tiền mặt",
+                    "bank": "Tài khoản ngân hàng"
+                },
+                "accountName": "Tên",
+                "accountNameHint": "Tên mọi người dễ nhận ra, ví dụ \"Két tiền mặt\" hoặc \"Tài khoản chính\".",
+                "bankName": "Ngân hàng",
+                "accountLast4": "4 số cuối của số tài khoản",
+                "accountLast4Hint": "Chỉ lưu 4 số này.",
+                "direction": "Dùng cho",
+                "directions": {
+                    "income": "Thu",
+                    "expense": "Chi"
+                },
+                "fund": "Quỹ",
+                "account": "Tài khoản tiền",
+                "occurredOn": "Ngày",
+                "openingDateHint": "Thường là ngày đầu của tháng đầu tiên bạn nhập.",
+                "amount": "Số tiền (VND)",
+                "amountHint": "Số nguyên đồng, ví dụ 1.500.000 hoặc 1500000.",
+                "add": "Thêm",
+                "save": "Lưu",
+                "saving": "Đang lưu…"
+            }
+        },
+        "counts": {
+            "title": "Biên bản kiểm đếm",
+            "intro": "Lập biên bản tiền dâng sau buổi nhóm và nhờ người thứ hai kiểm lại. Thủ quỹ ghi sổ các biên bản đã xác nhận.",
+            "add": "Lập biên bản",
+            "newTitle": "Lập biên bản kiểm đếm",
+            "editTitle": "Sửa biên bản",
+            "detailTitle": "{service}, {date}",
+            "waiting": {
+                "title": "Chờ người thứ hai xác nhận",
+                "empty": "Không có biên bản nào đang chờ."
+            },
+            "mine": {
+                "title": "Biên bản gần đây của tôi",
+                "empty": "Bạn chưa lập biên bản nào."
+            },
+            "toPost": {
+                "title": "Đã xác nhận, chờ ghi sổ",
+                "empty": "Không có biên bản đã xác nhận nào chờ ghi sổ."
+            },
+            "all": {
+                "title": "Tất cả biên bản",
+                "empty": "Chưa có biên bản nào."
+            },
+            "status": {
+                "pending": "Chờ xác nhận",
+                "mismatch": "Không khớp",
+                "confirmed": "Đã xác nhận",
+                "posted": "Đã ghi sổ"
+            },
+            "madeBy": "{name} lập",
+            "form": {
+                "serviceDate": "Ngày buổi nhóm",
+                "serviceName": "Buổi nhóm",
+                "serviceNameHint": "Ví dụ: Thờ phượng Chúa nhật, 9 giờ.",
+                "amounts": "Số tiền theo quỹ",
+                "fund": "Quỹ",
+                "amount": "Tổng số tiền (VND)",
+                "amountHint": "Số nguyên đồng, ví dụ 1.500.000.",
+                "removeLine": "Bỏ số tiền {n}",
+                "addLine": "Thêm quỹ khác",
+                "note": "Ghi chú (không bắt buộc)",
+                "total": "Tổng cộng",
+                "send": "Gửi để xác nhận",
+                "save": "Lưu",
+                "saving": "Đang lưu…"
+            },
+            "detail": {
+                "amounts": "Số tiền",
+                "total": "Tổng cộng",
+                "note": "Ghi chú",
+                "people": "Người thực hiện",
+                "madeAt": "{name} lập, {time}",
+                "confirmedAt": "{name} xác nhận, {time}",
+                "postedAt": "{name} ghi sổ, {time}",
+                "someone": "người dùng cũ",
+                "mismatchNote": "Chỗ không khớp",
+                "edit": "Sửa biên bản",
+                "ownWaiting": "Cần người thứ hai đếm lại và xác nhận. Bạn không tự xác nhận biên bản của mình được.",
+                "ownMismatch": "Người thứ hai đếm ra số khác. Hãy sửa biên bản, sau đó biên bản lại chờ xác nhận.",
+                "checkHint": "Đếm lại tiền dâng. Nếu tổng của bạn giống, hãy xác nhận.",
+                "confirm": "Xác nhận số tiền",
+                "mismatch": "Không khớp",
+                "mismatchLabel": "Khác ở chỗ nào?",
+                "mismatchHint": "Ví dụ: tôi đếm được 1.450.000 cho quỹ Chung.",
+                "sendMismatch": "Gửi lại cho {name}",
+                "cancel": "Hủy",
+                "postTitle": "Ghi sổ",
+                "postHint": "Mỗi quỹ thành một khoản thu, ngày là ngày buổi nhóm.",
+                "account": "Tài khoản tiền nhận",
+                "post": "Ghi sổ",
+                "noAccount": "Hãy thêm tài khoản tiền trong cài đặt tài chính trước.",
+                "waitingConfirm": "Đang chờ người thứ hai xác nhận.",
+                "waitingPost": "Đã xác nhận. Đang chờ Thủ quỹ ghi sổ."
+            },
+            "done": {
+                "added": "Đã gửi biên bản để xác nhận.",
+                "saved": "Đã lưu biên bản. Biên bản lại chờ xác nhận.",
+                "confirmed": "Đã xác nhận biên bản.",
+                "mismatch": "Đã gửi lại cho người lập.",
+                "posted": "Đã ghi sổ biên bản."
+            }
+        },
+        "errors": {
+            "invalid": "Có thông tin chưa hợp lệ. Kiểm tra lại rồi thử lại.",
+            "notFound": "Mục này không còn nữa. Tải lại trang.",
+            "offeringFundTaken": "Đã có quỹ khác nhận tiền dâng. Bỏ chọn ở quỹ đó trước.",
+            "archived": "Quỹ, tài khoản tiền hoặc loại đó đã ngưng dùng.",
+            "closedMonth": "Tháng đó đã khóa sổ. Nhờ người có quyền mở lại.",
+            "failed": "Có lỗi xảy ra. Thử lại sau giây lát.",
+            "nameRequired": "Nhập tên.",
+            "tooLong": "Quá dài.",
+            "bankNameRequired": "Nhập tên ngân hàng.",
+            "last4Invalid": "Nhập đúng 4 chữ số.",
+            "amountRequired": "Nhập số tiền.",
+            "amountInvalid": "Nhập số nguyên đồng, lớn hơn 0, ví dụ 1.500.000.",
+            "dateRequired": "Chọn ngày.",
+            "fundRequired": "Chọn quỹ.",
+            "accountRequired": "Chọn tài khoản tiền.",
+            "serviceNameRequired": "Nhập buổi nhóm.",
+            "fundTwice": "Mỗi quỹ chỉ một dòng.",
+            "mismatchNoteRequired": "Hãy ghi chỗ không khớp.",
+            "stale": "Có người vừa thay đổi biên bản này. Hãy tải lại trang và kiểm lại số tiền.",
+            "ownCount": "Cần người thứ hai xác nhận biên bản của bạn.",
+            "notWaiting": "Biên bản này không còn chờ bước này. Hãy tải lại trang.",
+            "forbidden": "Bạn không được làm việc này.",
+            "network": "Không kết nối được máy chủ. Dữ liệu bạn nhập vẫn còn: hãy kiểm tra kết nối rồi thử lại."
         }
     }
 }

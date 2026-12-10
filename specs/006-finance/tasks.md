@@ -57,17 +57,17 @@
 
 ## B. Giao diện
 
-- [ ] **T007: Nền giao diện tài chính**
+- [x] **T007: Nền giao diện tài chính**
   - `src/lib/finance/money.ts` (`vndAmount`, định dạng), `src/lib/validation/finance.ts`, miền trạng thái mới trong `status-tones.ts`, phần **Tài chính** trong `nav-items.ts` (có số đếm), namespace `Finance` en/vi.
   - Trang **Tổng quan tài chính** (`/admin/finance`, mức tổng, `finance_summary()`).
   - Vitest: `vndAmount`, định dạng, khoảng tháng/quý/năm, menu. E2e: Thư ký và Nhân sự thấy tổng, không thấy chi tiết; người không có quyền bị chặn.
   - **Hoàn thành khi**: unit, e2e xanh; `check:ui` sạch hai ngôn ngữ.
 
-- [ ] **T008: Cài đặt tài chính (US1)**
+- [x] **T008: Cài đặt tài chính (US1)**
   - Quỹ (thêm, sửa, ngưng, quỹ nhận tiền dâng), tài khoản tiền, loại thu chi, chọn Ban Thủ Quỹ; số dư đầu kỳ.
   - **Hoàn thành khi**: e2e quản lý quỹ, tài khoản, loại; quyền Thủ quỹ, Core Team, Head Unit; `check:ui` sạch.
 
-- [ ] **T009: Kiểm đếm trên điện thoại (US2, US3)**
+- [x] **T009: Kiểm đếm trên điện thoại (US2, US3)**
   - Trang kiểm đếm bố cục I: lập, xác nhận, không khớp, sửa; Thủ quỹ ghi sổ biên bản.
   - **Hoàn thành khi**: e2e hai người trên điện thoại (gồm tự xác nhận bị chặn, mất mạng giữ dữ liệu); `check:ui --mobile` sạch.
 

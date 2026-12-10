@@ -13,7 +13,8 @@ export const instant = false;
  * Shell of every signed-in admin page: checks the session and the account status on each
  * load (a disabled account is signed out here), and builds the menu from the user's
  * permissions, with the number of member change requests waiting for reviewers (004
- * US11). Pages still check their own permission.
+ * US11) and of finance work waiting for this user (006). Pages still check their own
+ * permission.
  */
 export default async function ProtectedLayout({
     children,
@@ -33,6 +34,24 @@ export default async function ProtectedLayout({
         // The badge is a convenience: the menu still works without it.
         if (error) console.error("Pending change count failed:", error.code);
         const item = items.find((i) => i.key === "memberChanges");
+        if (item && data) item.count = data;
+    }
+    // Finance work waiting for this user: requests to review or pay, counts to confirm or
+    // post (006 plan D21). Zero for everyone else, so it is asked only when it can count.
+    if (
+        (
+            [
+                "expense_requests.review",
+                "finance.record",
+                "offering_counts.enter",
+            ] as const
+        ).some((p) => can(user, p))
+    ) {
+        const { data, error } = await supabase.rpc(
+            "pending_finance_work_count",
+        );
+        if (error) console.error("Finance work count failed:", error.code);
+        const item = items.find((i) => i.key === "financeOverview");
         if (item && data) item.count = data;
     }
 
