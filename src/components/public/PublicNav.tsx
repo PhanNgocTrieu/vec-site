@@ -42,7 +42,7 @@ export function PublicNav({
                                         ? "px-3 py-2 text-sm"
                                         : "px-3 py-3 text-base",
                                     current
-                                        ? "text-brand-navy decoration-brand-gold underline decoration-2 underline-offset-8"
+                                        ? "text-heading decoration-gold underline decoration-2 underline-offset-8"
                                         : "text-foreground",
                                 )}
                             >

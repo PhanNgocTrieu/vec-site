@@ -33,15 +33,15 @@ export default async function ContactPage({
     const { locale } = await params;
     setRequestLocale(locale);
     const t = await getTranslations("Contact");
-    const heading = "font-heading text-brand-navy text-xl font-semibold";
+    const heading = "font-heading text-heading text-xl font-semibold";
     const value = (v: string) =>
         isPlaceholder(v) ? placeholderFor(locale) : v;
-    const link = "text-brand-navy font-medium underline underline-offset-4";
+    const link = "text-heading font-medium underline underline-offset-4";
 
     return (
         <div className="mx-auto flex max-w-5xl flex-col gap-10 px-4 py-12 sm:px-6">
             <header className="flex max-w-3xl flex-col gap-3">
-                <h1 className="font-heading text-brand-navy text-3xl font-semibold">
+                <h1 className="font-heading text-heading text-3xl font-semibold">
                     {t("title")}
                 </h1>
                 <p className="text-lg">{t("intro")}</p>

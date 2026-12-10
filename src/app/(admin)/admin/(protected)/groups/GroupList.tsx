@@ -79,7 +79,7 @@ export async function GroupList({
             className={cn(
                 "rounded-full border px-3 py-1.5 text-sm",
                 active
-                    ? "bg-brand-navy text-primary-foreground border-transparent"
+                    ? "bg-primary text-primary-foreground border-transparent"
                     : "hover:bg-muted",
             )}
         >
@@ -91,7 +91,7 @@ export async function GroupList({
         <section className="flex flex-col gap-6">
             <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="flex flex-col gap-1">
-                    <h1 className="font-heading text-brand-navy text-2xl font-semibold">
+                    <h1 className="font-heading text-heading text-2xl font-semibold">
                         {t(`listTitle.${kind}`)}
                     </h1>
                     <p className="text-muted-foreground text-sm" role="status">

@@ -27,9 +27,9 @@ import {
     requestPersonChange,
     type PersonActionResult,
 } from "./actions";
+import { NATIVE_FIELD } from "@/components/ui/native-field";
 
-const FIELD =
-    "border-input focus-visible:ring-ring/50 w-full rounded-lg border bg-transparent px-2.5 text-sm outline-none focus-visible:ring-3 aria-invalid:border-destructive";
+const FIELD = `${NATIVE_FIELD} w-full`;
 
 type TextField = Exclude<
     keyof PersonInput,
@@ -218,7 +218,7 @@ export function PersonForm({
                             <li key={d.id} data-duplicate>
                                 <Link
                                     href={`/admin/people/${d.id}`}
-                                    className="text-brand-gold-text font-medium underline underline-offset-4"
+                                    className="text-gold-text font-medium underline underline-offset-4"
                                 >
                                     {d.fullName}
                                 </Link>

@@ -97,11 +97,11 @@ export default async function EditPersonPage({
             <div className="flex flex-col gap-1">
                 <Link
                     href={`/admin/people/${p.id}`}
-                    className="text-brand-gold-text text-sm font-medium underline underline-offset-4"
+                    className="text-gold-text text-sm font-medium underline underline-offset-4"
                 >
                     {t("backToProfile", { name: p.full_name })}
                 </Link>
-                <h1 className="font-heading text-brand-navy text-2xl font-semibold">
+                <h1 className="font-heading text-heading text-2xl font-semibold">
                     {t("requestHeading", { name: p.full_name })}
                 </h1>
                 <p className="text-muted-foreground max-w-2xl text-sm">

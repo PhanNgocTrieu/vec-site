@@ -31,6 +31,8 @@ const AUDIT = "/admin/audit-log";
 const ACCOUNT = "/admin/account";
 // Every user's own milestones (004 T035, plan D32).
 const MY_MILESTONES = "/admin/my-milestones";
+// Style guide (010 US6): System admin only, through users.manage (plan D13).
+const STYLE_GUIDE = "/admin/style-guide";
 
 // 004 T030 (US13, plan D27): menu order top, Management, Self, System; Households open
 // from the Members page; Groups split into Cell groups and Departments.
@@ -146,6 +148,7 @@ const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
             USERS,
             MILESTONE_TYPES,
             AUDIT,
+            STYLE_GUIDE,
         ],
     ],
     ["multi", [DASHBOARD, ORG_CHART, ACCOUNT, MY_MILESTONES]],
@@ -311,7 +314,13 @@ test("the menu is a sidebar on desktop and a drawer on mobile", async ({
         const aside = page.locator("aside");
         await expect(
             aside.getByRole("list", { name: "System" }).getByRole("link"),
-        ).toHaveText(["Titles", "Users", "Milestone types", "Audit log"]);
+        ).toHaveText([
+            "Titles",
+            "Users",
+            "Milestone types",
+            "Audit log",
+            "Style guide",
+        ]);
         const serving = aside.getByRole("list", { name: "Serving" });
         await expect(serving.getByRole("link")).toHaveText([
             "Cell groups",
@@ -328,9 +337,9 @@ test("the menu is a sidebar on desktop and a drawer on mobile", async ({
     await expect(page.locator("aside")).toBeHidden();
     await openMenu.click();
     const drawer = page.getByRole("dialog");
-    // Eleven entries (004 T030: no Households entry, Groups split in two; T035: My
-    // milestones; T034: no Change requests for System admin).
-    await expect(drawer.getByRole("link")).toHaveCount(11);
+    // Twelve entries (004 T030: no Households entry, Groups split in two; T035: My
+    // milestones; T034: no Change requests for System admin; 010 T004: Style guide).
+    await expect(drawer.getByRole("link")).toHaveCount(12);
     await expect(
         drawer.getByRole("list", { name: "Management" }),
     ).toBeVisible();
@@ -399,7 +408,10 @@ test("an account disabled while signed in is signed out on its next step", async
     if (testInfo.project.name === "mobile") {
         await page.getByRole("button", { name: "Open menu" }).click();
     }
-    await page.getByRole("link", { name: "Personal information" }).click();
+    // Exact: the dashboard also has a "Personal information" shortcut (010 T005).
+    await page
+        .getByRole("link", { name: "Personal information", exact: true })
+        .click();
     await expect(page).toHaveURL(/\/admin\/login\?error=disabled$/);
     await expect(page.getByRole("main").getByRole("alert")).toHaveText(
         "This account has been disabled. Contact the church administrator.",

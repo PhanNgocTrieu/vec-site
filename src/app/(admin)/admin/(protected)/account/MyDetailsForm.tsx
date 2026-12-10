@@ -21,9 +21,9 @@ import {
     PHONE_MAX,
 } from "@/lib/validation/person";
 import { updateMyDetails, type UpdateMyDetailsResult } from "./actions";
+import { NATIVE_FIELD } from "@/components/ui/native-field";
 
-const FIELD =
-    "border-input focus-visible:ring-ring/50 w-full rounded-lg border bg-transparent px-2.5 text-sm outline-none focus-visible:ring-3 aria-invalid:border-destructive";
+const FIELD = `${NATIVE_FIELD} w-full`;
 
 type TextField = Exclude<keyof MyDetailsInput, "gender">;
 

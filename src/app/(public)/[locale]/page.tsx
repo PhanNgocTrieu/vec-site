@@ -49,7 +49,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             />
             <section className="flex max-w-2xl flex-col items-start gap-6">
                 <Logo size={72} />
-                <h1 className="font-heading text-brand-navy text-3xl font-semibold md:text-4xl">
+                <h1 className="font-heading text-heading text-3xl font-semibold md:text-4xl">
                     {t("churchName")}
                 </h1>
                 <p className="text-lg">{t("vision")}</p>
@@ -82,7 +82,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             >
                 <h2
                     id="home-services"
-                    className="font-heading text-brand-navy text-xl font-semibold"
+                    className="font-heading text-heading text-xl font-semibold"
                 >
                     {tHome("servicesTitle")}
                 </h2>
@@ -90,7 +90,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                 <p>{address}</p>
                 <Link
                     href="/visit"
-                    className="text-brand-navy font-medium underline underline-offset-4"
+                    className="text-heading font-medium underline underline-offset-4"
                 >
                     {tHome("planVisit")}
                 </Link>

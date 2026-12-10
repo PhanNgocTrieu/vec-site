@@ -26,6 +26,7 @@ import {
     setGroupRole,
     type GroupActionResult,
 } from "../actions";
+import { NATIVE_FIELD } from "@/components/ui/native-field";
 
 export type GroupMember = {
     personId: string;
@@ -34,8 +35,7 @@ export type GroupMember = {
     startedOn: string;
 };
 
-const FIELD =
-    "border-input focus-visible:ring-ring/50 h-10 rounded-lg border bg-transparent px-2.5 text-sm outline-none focus-visible:ring-3";
+const FIELD = `${NATIVE_FIELD} h-10`;
 
 /**
  * Current members; whoever may edit the group changes roles, takes people out, adds

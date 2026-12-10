@@ -39,7 +39,7 @@ export async function ServiceTimes({
                     <li key={s.id} data-service={s.id}>
                         {variant === "full" ? (
                             <>
-                                <span className="text-brand-navy block font-medium">
+                                <span className="text-heading block font-medium">
                                     {t(`services.${s.id}`)}
                                 </span>
                                 <span className="block">{when}</span>

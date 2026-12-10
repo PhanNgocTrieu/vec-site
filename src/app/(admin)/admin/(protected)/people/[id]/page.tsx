@@ -158,11 +158,11 @@ export default async function PersonPage({
                 <div className="flex flex-col gap-1">
                     <Link
                         href="/admin/people"
-                        className="text-brand-gold-text text-sm font-medium underline underline-offset-4"
+                        className="text-gold-text text-sm font-medium underline underline-offset-4"
                     >
                         {t("backToList")}
                     </Link>
-                    <h1 className="font-heading text-brand-navy text-2xl font-semibold">
+                    <h1 className="font-heading text-heading text-2xl font-semibold">
                         {p.full_name}
                     </h1>
                 </div>
@@ -240,7 +240,7 @@ export default async function PersonPage({
                         <p>
                             <Link
                                 href={`/admin/households/${household.id}`}
-                                className="text-brand-gold-text font-medium underline underline-offset-4"
+                                className="text-gold-text font-medium underline underline-offset-4"
                             >
                                 {household.name}
                             </Link>

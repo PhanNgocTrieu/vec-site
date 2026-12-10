@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale } from "next-intl/server";
-import { inter } from "@/styles/fonts";
+import { inter, lora } from "@/styles/fonts";
 import "../../globals.css";
 
 // Every admin page depends on the signed-in user (session, language, permissions),
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
     const locale = await getLocale();
     return (
-        <html lang={locale} className={inter.variable}>
+        <html lang={locale} className={`${inter.variable} ${lora.variable}`}>
             <body className="min-h-dvh antialiased">
                 <NextIntlClientProvider>{children}</NextIntlClientProvider>
             </body>

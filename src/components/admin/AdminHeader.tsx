@@ -2,13 +2,20 @@ import { LogOut } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { setAdminLocale, signOut } from "@/app/(admin)/admin/actions";
 import { Button } from "@/components/ui/button";
+import { InitialsAvatar } from "@/components/ui/initials-avatar";
 import { MobileNav } from "./MobileNav";
 import type { NavItem } from "./nav-items";
 
+/**
+ * Top bar of the admin shell (specs/ui-system/patterns.md A): menu button below lg, the
+ * signed-in person, language switch and sign-out.
+ */
 export async function AdminHeader({
+    userId,
     fullName,
     items,
 }: {
+    userId: string;
     fullName: string;
     items: NavItem[];
 }) {
@@ -16,10 +23,14 @@ export async function AdminHeader({
     const locale = await getLocale();
 
     return (
-        <header className="bg-background flex h-14 items-center gap-2 border-b px-2 md:px-6">
+        <header
+            data-print="hide"
+            className="bg-canvas border-line flex h-16 items-center gap-2 border-b px-2 md:px-8"
+        >
             <MobileNav items={items} />
-            <p className="min-w-0 flex-1 truncate text-sm font-medium">
-                {fullName}
+            <p className="flex min-w-0 flex-1 items-center gap-3 font-medium">
+                <InitialsAvatar id={userId} name={fullName} />
+                <span className="truncate">{fullName}</span>
             </p>
             <form action={setAdminLocale}>
                 <input

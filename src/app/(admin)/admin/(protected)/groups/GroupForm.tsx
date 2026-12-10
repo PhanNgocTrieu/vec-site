@@ -16,9 +16,9 @@ import {
     type GroupInput,
 } from "@/lib/validation/group";
 import { createGroup, updateGroup, type GroupActionResult } from "./actions";
+import { NATIVE_FIELD } from "@/components/ui/native-field";
 
-const FIELD =
-    "border-input focus-visible:ring-ring/50 w-full rounded-lg border bg-transparent px-2.5 text-sm outline-none focus-visible:ring-3";
+const FIELD = `${NATIVE_FIELD} w-full`;
 
 /**
  * Add a group (no groupId: then opens it to add people) or change its details. Without

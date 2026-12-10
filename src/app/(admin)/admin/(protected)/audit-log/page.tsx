@@ -24,7 +24,7 @@ type Named = { name_en: string; name_vi: string };
 
 const ACTION_STYLES: Record<string, string> = {
     insert: "bg-success/10 text-success",
-    update: "bg-brand-gold/15 text-brand-gold-text",
+    update: "bg-gold-soft text-gold-text",
     delete: "bg-destructive/10 text-destructive",
     erase: "bg-destructive/10 text-destructive",
 };
@@ -192,7 +192,7 @@ export default async function AuditLogPage({
     return (
         <section className="flex flex-col gap-6">
             <div className="flex flex-col gap-1">
-                <h1 className="font-heading text-brand-navy text-2xl font-semibold">
+                <h1 className="font-heading text-heading text-2xl font-semibold">
                     {t("title")}
                 </h1>
                 <p className="text-muted-foreground max-w-prose text-sm">
@@ -241,7 +241,7 @@ export default async function AuditLogPage({
                     {hasAuditFilters(filters) && (
                         <Link
                             href="/admin/audit-log"
-                            className="text-brand-gold-text h-10 content-center text-sm font-medium whitespace-nowrap underline underline-offset-4"
+                            className="text-gold-text h-10 content-center text-sm font-medium whitespace-nowrap underline underline-offset-4"
                         >
                             {t("clear")}
                         </Link>
@@ -303,7 +303,7 @@ export default async function AuditLogPage({
                                 </p>
                                 {changes.length > 0 && (
                                     <details className="mt-1">
-                                        <summary className="text-brand-gold-text w-fit cursor-pointer font-medium">
+                                        <summary className="text-gold-text w-fit cursor-pointer font-medium">
                                             {t("details", {
                                                 count: changes.length,
                                             })}
@@ -387,7 +387,7 @@ export default async function AuditLogPage({
                     {filters.before && (
                         <Link
                             href={`/admin/audit-log${auditQuery(filters, { before: undefined })}`}
-                            className="text-brand-gold-text underline underline-offset-4"
+                            className="text-gold-text underline underline-offset-4"
                         >
                             {t("newest")}
                         </Link>
@@ -395,7 +395,7 @@ export default async function AuditLogPage({
                     {hasOlder && (
                         <Link
                             href={`/admin/audit-log${auditQuery(filters, { before: page.at(-1)!.id })}`}
-                            className="text-brand-gold-text underline underline-offset-4"
+                            className="text-gold-text underline underline-offset-4"
                         >
                             {t("older")}
                         </Link>

@@ -19,7 +19,8 @@ export type NavKey =
     | "titles"
     | "users"
     | "milestoneTypes"
-    | "auditLog";
+    | "auditLog"
+    | "styleGuide";
 
 /**
  * Menu sections (004 US13, plan D27). `top` has no heading. The Ministries section comes
@@ -125,6 +126,13 @@ export const NAV_ITEMS: readonly (NavItem & {
         href: "/admin/audit-log",
         section: "system",
         permission: "audit.view",
+    },
+    // 010 US6: only the System admin holds users.manage (plan D13).
+    {
+        key: "styleGuide",
+        href: "/admin/style-guide",
+        section: "system",
+        permission: "users.manage",
     },
 ];
 

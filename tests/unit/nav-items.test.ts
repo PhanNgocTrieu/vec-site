@@ -42,6 +42,7 @@ describe("admin menu", () => {
             "users",
             "milestoneTypes",
             "auditLog",
+            "styleGuide",
         ]);
     });
 
@@ -57,7 +58,7 @@ describe("admin menu", () => {
         ).toEqual([
             ["top", ["dashboard"]],
             ["self", ["account", "myMilestones"]],
-            ["system", ["users"]],
+            ["system", ["users", "styleGuide"]],
         ]);
     });
 

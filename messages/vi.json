@@ -216,7 +216,6 @@
         "openMenu": "Mở menu",
         "closeMenu": "Đóng menu",
         "menuDescription": "Các trang bạn mở được trong khu vực quản lý.",
-        "dashboardEmpty": "Các chức năng quản lý Hội thánh sẽ xuất hiện ở đây khi được thêm vào.",
         "noResponsibilityTitle": "Chưa được giao nhiệm vụ",
         "noResponsibilityBody": "Tài khoản chưa được giao nhiệm vụ, hãy liên hệ người quản trị.",
         "forbiddenTitle": "Không có quyền truy cập",
@@ -247,8 +246,11 @@
                 "system": "Hệ thống"
             },
             "myCellGroups": "Nhóm nhỏ của tôi",
-            "myDepartments": "Ban ngành của tôi"
-        }
+            "myDepartments": "Ban ngành của tôi",
+            "styleGuide": "Mẫu giao diện"
+        },
+        "breadcrumb": "Đường dẫn",
+        "toastClose": "Đóng"
     },
     "Login": {
         "intro": "Dành cho người đã được Hội thánh mời vào trang quản lý.",
@@ -1179,6 +1181,146 @@
             "notFound": "Hồ sơ này không còn.",
             "forbidden": "Bạn không có quyền xóa hồ sơ.",
             "failed": "Chưa xóa được. Không có gì thay đổi. Hãy thử lại."
+        }
+    },
+    "StyleGuide": {
+        "title": "Mẫu giao diện",
+        "description": "Mọi thành phần dùng chung cùng các trạng thái, để duyệt giao diện trước khi áp dụng cho các trang.",
+        "sections": {
+            "colours": "Màu",
+            "type": "Chữ",
+            "buttons": "Nút",
+            "fields": "Ô nhập",
+            "badges": "Huy hiệu trạng thái và nhãn",
+            "people": "Người",
+            "stats": "Số liệu",
+            "table": "Bảng",
+            "feedback": "Phản hồi",
+            "navigation": "Tab và menu"
+        },
+        "colours": {
+            "navy": "Navy · màu chính",
+            "gold": "Vàng dịu · màu nhấn",
+            "goldSoft": "Vàng nhạt",
+            "canvas": "Ngà · nền trang",
+            "surface": "Trắng · thẻ",
+            "surfaceMuted": "Ngà · khối phụ",
+            "ink": "Chữ",
+            "inkMuted": "Chữ phụ"
+        },
+        "type": {
+            "display": "Chào buổi tối, An",
+            "h1": "Tiêu đề trang",
+            "h2": "Tiêu đề thẻ",
+            "h3": "Tiêu đề nhỏ",
+            "body": "Thân bài dùng Inter, 15 pixel, cho form, bảng và mọi nhãn. Tiếng Việt giữ đủ dấu: Hội Thánh, Quỹ Truyền giáo, Nhóm tế bào.",
+            "small": "Chữ phụ và ghi chú",
+            "number": "1.248"
+        },
+        "buttons": {
+            "primary": "Lưu",
+            "outline": "Xuất file",
+            "secondary": "Lọc",
+            "ghost": "Xem tất cả",
+            "destructive": "Xóa",
+            "link": "Xem tất cả",
+            "pending": "Đang lưu…",
+            "disabled": "Không được phép",
+            "small": "Nhỏ",
+            "large": "Lớn",
+            "icon": "Cài đặt"
+        },
+        "fields": {
+            "name": "Họ và tên",
+            "namePlaceholder": "Ví dụ: Nguyễn An",
+            "nameHint": "Như trên giấy tờ.",
+            "email": "Email",
+            "emailError": "Nhập địa chỉ email hợp lệ.",
+            "group": "Nhóm nhỏ",
+            "groupPlaceholder": "Chọn nhóm",
+            "groupA": "Nhóm mẫu A",
+            "groupB": "Nhóm mẫu B",
+            "note": "Ghi chú",
+            "agree": "Đã đồng ý được liên hệ",
+            "notify": "Thông báo qua email",
+            "required": "bắt buộc"
+        },
+        "badges": {
+            "success": "Đang sinh hoạt",
+            "warning": "Chờ duyệt",
+            "danger": "Từ chối",
+            "info": "Đã cập nhật",
+            "neutral": "Đã chuyển đi",
+            "tag": "Chấp sự"
+        },
+        "people": {
+            "short": "Tín hữu mẫu",
+            "long": "Tín hữu mẫu có họ tên rất dài cần xuống dòng chứ không làm bảng rộng ra",
+            "sub": "Nhóm mẫu A"
+        },
+        "stats": {
+            "members": "Tín hữu",
+            "membersNote": "đang sinh hoạt",
+            "groups": "Nhóm",
+            "groupsNote": "nhóm nhỏ và ban ngành",
+            "pending": "Chờ duyệt",
+            "pendingNote": "yêu cầu sửa hồ sơ"
+        },
+        "table": {
+            "title": "Tín hữu",
+            "colName": "Họ tên",
+            "colGroup": "Nhóm",
+            "colStatus": "Trạng thái",
+            "rowActions": "Thao tác cho {name}",
+            "open": "Mở",
+            "edit": "Sửa",
+            "remove": "Gỡ",
+            "empty": "Không có tín hữu nào khớp bộ lọc",
+            "emptyBody": "Đổi bộ lọc, hoặc thêm người.",
+            "add": "Thêm người"
+        },
+        "feedback": {
+            "toast": "Đã lưu thay đổi.",
+            "loading": "Đang tải…",
+            "inline": "Tài khoản này chưa liên kết với hồ sơ tín hữu. Hãy nhờ Quản trị hệ thống."
+        },
+        "navigation": {
+            "tabInfo": "Thông tin",
+            "tabGroups": "Nhóm",
+            "tabMilestones": "Cột mốc",
+            "tabInfoBody": "Thông tin của người này.",
+            "tabGroupsBody": "Các nhóm người này tham gia.",
+            "tabMilestonesBody": "Báp-têm, tín hữu chính thức và các cột mốc khác.",
+            "menu": "Thao tác khác"
+        }
+    },
+    "Dashboard": {
+        "greeting": {
+            "morning": "Chào buổi sáng, {name}",
+            "afternoon": "Chào buổi chiều, {name}",
+            "evening": "Chào buổi tối, {name}"
+        },
+        "subtitle": "Đây là những gì đang diễn ra ở Hội Thánh hôm nay.",
+        "stats": {
+            "members": "Tín hữu",
+            "membersNote": "đang sinh hoạt",
+            "groups": "Nhóm",
+            "groupsNote": "nhóm nhỏ và ban ngành",
+            "pending": "Chờ duyệt",
+            "pendingNote": "yêu cầu sửa hồ sơ",
+            "myGroups": "Nhóm của tôi",
+            "myGroupsNote": "bạn phụ trách hoặc chăm sóc"
+        },
+        "quick": {
+            "title": "Thao tác nhanh",
+            "addPerson": "Thêm người",
+            "addPersonNote": "Tín hữu hoặc khách mới",
+            "review": "Duyệt yêu cầu",
+            "reviewNote": "Các yêu cầu đang chờ bạn",
+            "invite": "Mời người dùng",
+            "inviteNote": "Cho một người vào khu quản trị",
+            "account": "Thông tin cá nhân",
+            "accountNote": "Thông tin và ngôn ngữ của bạn"
         }
     }
 }

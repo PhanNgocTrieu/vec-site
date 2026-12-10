@@ -216,7 +216,6 @@
         "openMenu": "Open menu",
         "closeMenu": "Close menu",
         "menuDescription": "Pages you can open in the admin area.",
-        "dashboardEmpty": "Church management features will appear here as they are added.",
         "noResponsibilityTitle": "No responsibility assigned yet",
         "noResponsibilityBody": "Your account has not been given a responsibility yet. Please contact the administrator.",
         "forbiddenTitle": "You do not have access to this page",
@@ -247,8 +246,11 @@
                 "system": "System"
             },
             "myCellGroups": "My cell groups",
-            "myDepartments": "My departments"
-        }
+            "myDepartments": "My departments",
+            "styleGuide": "Style guide"
+        },
+        "breadcrumb": "Breadcrumb",
+        "toastClose": "Close"
     },
     "Login": {
         "intro": "For people the church has invited to the admin area.",
@@ -1179,6 +1181,146 @@
             "notFound": "This record no longer exists.",
             "forbidden": "You cannot erase records.",
             "failed": "Could not erase. Nothing was changed. Please try again."
+        }
+    },
+    "StyleGuide": {
+        "title": "Style guide",
+        "description": "Every shared component with its states, to check the look before it is used on the pages.",
+        "sections": {
+            "colours": "Colours",
+            "type": "Type",
+            "buttons": "Buttons",
+            "fields": "Form fields",
+            "badges": "Status badges and tags",
+            "people": "People",
+            "stats": "Figures",
+            "table": "Table",
+            "feedback": "Feedback",
+            "navigation": "Tabs and menus"
+        },
+        "colours": {
+            "navy": "Navy · primary",
+            "gold": "Muted gold · accent",
+            "goldSoft": "Soft gold",
+            "canvas": "Ivory · page",
+            "surface": "White · cards",
+            "surfaceMuted": "Ivory · blocks",
+            "ink": "Text",
+            "inkMuted": "Secondary text"
+        },
+        "type": {
+            "display": "Good evening, An",
+            "h1": "Page title",
+            "h2": "Card title",
+            "h3": "Small heading",
+            "body": "Body text in Inter, 15 pixels, for forms, tables and every label. Vietnamese keeps every mark: Hội Thánh, Quỹ Truyền giáo, Nhóm tế bào.",
+            "small": "Secondary text and notes",
+            "number": "1,248"
+        },
+        "buttons": {
+            "primary": "Save",
+            "outline": "Export",
+            "secondary": "Filter",
+            "ghost": "Show all",
+            "destructive": "Delete",
+            "link": "View all",
+            "pending": "Saving…",
+            "disabled": "Not allowed",
+            "small": "Small",
+            "large": "Large",
+            "icon": "Settings"
+        },
+        "fields": {
+            "name": "Full name",
+            "namePlaceholder": "For example: An Nguyễn",
+            "nameHint": "As written on official papers.",
+            "email": "Email",
+            "emailError": "Enter a valid email address.",
+            "group": "Small group",
+            "groupPlaceholder": "Choose a group",
+            "groupA": "Sample group A",
+            "groupB": "Sample group B",
+            "note": "Note",
+            "agree": "Has agreed to be contacted",
+            "notify": "Email notifications",
+            "required": "required"
+        },
+        "badges": {
+            "success": "Active",
+            "warning": "Waiting for approval",
+            "danger": "Rejected",
+            "info": "Updated",
+            "neutral": "Moved away",
+            "tag": "Deacon"
+        },
+        "people": {
+            "short": "Sample member",
+            "long": "Sample member with a very long name that must wrap instead of widening the table",
+            "sub": "Sample group A"
+        },
+        "stats": {
+            "members": "Members",
+            "membersNote": "active in the church",
+            "groups": "Groups",
+            "groupsNote": "cell groups and ministries",
+            "pending": "Waiting for approval",
+            "pendingNote": "change requests"
+        },
+        "table": {
+            "title": "Members",
+            "colName": "Name",
+            "colGroup": "Group",
+            "colStatus": "Status",
+            "rowActions": "Actions for {name}",
+            "open": "Open",
+            "edit": "Edit",
+            "remove": "Remove",
+            "empty": "No members match this filter",
+            "emptyBody": "Change the filter, or add a person.",
+            "add": "Add a person"
+        },
+        "feedback": {
+            "toast": "Changes saved.",
+            "loading": "Loading…",
+            "inline": "This account is not linked to a member record yet. Ask the System admin."
+        },
+        "navigation": {
+            "tabInfo": "Details",
+            "tabGroups": "Groups",
+            "tabMilestones": "Milestones",
+            "tabInfoBody": "Details of the person.",
+            "tabGroupsBody": "Groups this person belongs to.",
+            "tabMilestonesBody": "Baptism, membership and other milestones.",
+            "menu": "More actions"
+        }
+    },
+    "Dashboard": {
+        "greeting": {
+            "morning": "Good morning, {name}",
+            "afternoon": "Good afternoon, {name}",
+            "evening": "Good evening, {name}"
+        },
+        "subtitle": "Here is what is happening in the church today.",
+        "stats": {
+            "members": "Members",
+            "membersNote": "active in the church",
+            "groups": "Groups",
+            "groupsNote": "cell groups and ministries",
+            "pending": "Waiting for review",
+            "pendingNote": "member record changes",
+            "myGroups": "My groups",
+            "myGroupsNote": "you lead or look after"
+        },
+        "quick": {
+            "title": "Quick actions",
+            "addPerson": "Add a person",
+            "addPersonNote": "A new member or visitor",
+            "review": "Review changes",
+            "reviewNote": "Requests waiting for you",
+            "invite": "Invite a user",
+            "inviteNote": "Give someone access to the admin area",
+            "account": "Personal information",
+            "accountNote": "Your details and language"
         }
     }
 }

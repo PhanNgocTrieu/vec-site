@@ -9,6 +9,7 @@ import {
     LayoutDashboard,
     Milestone,
     Network,
+    Palette,
     ScrollText,
     Tags,
     UserRound,
@@ -38,6 +39,7 @@ const ICONS: Record<NavKey, LucideIcon> = {
     users: Users,
     milestoneTypes: Flag,
     auditLog: ScrollText,
+    styleGuide: Palette,
 };
 
 /**
@@ -56,7 +58,7 @@ export function AdminNav({
     const id = useId();
 
     return (
-        <nav aria-label={t("label")} className="flex flex-col gap-4">
+        <nav aria-label={t("label")} className="flex flex-col gap-5">
             {navSections(items).map(({ section, items: entries }) => {
                 const headingId = `${id}-${section}`;
                 const serving = entries.filter((e) => e.group === "serving");
@@ -65,7 +67,7 @@ export function AdminNav({
                         {section !== "top" && (
                             <p
                                 id={headingId}
-                                className="text-sidebar-foreground/70 px-3 text-xs font-semibold tracking-wide uppercase"
+                                className="text-sidebar-muted px-3 text-xs font-semibold tracking-wide uppercase"
                             >
                                 {t(`sections.${section}`)}
                             </p>
@@ -139,14 +141,15 @@ function NavLink({
                 onClick={onNavigate}
                 aria-current={current ? "page" : undefined}
                 className={cn(
-                    "hover:bg-sidebar-accent focus-visible:ring-sidebar-ring flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium outline-none focus-visible:ring-2",
-                    current && "bg-sidebar-accent text-sidebar-primary",
+                    "hover:bg-sidebar-accent focus-visible:ring-sidebar-ring flex min-h-11 items-center gap-3 rounded-md px-3 py-2 text-[0.9375rem] font-medium transition-colors outline-none focus-visible:ring-2",
+                    current &&
+                        "bg-sidebar-primary text-sidebar-primary-foreground hover:bg-sidebar-primary",
                 )}
             >
-                <Icon className="size-4" aria-hidden />
+                <Icon className="size-5 shrink-0" aria-hidden />
                 {t(key)}
                 {count ? (
-                    <span className="bg-brand-gold text-brand-navy ml-auto rounded-full px-2 text-xs font-semibold">
+                    <span className="bg-gold-soft text-navy ml-auto rounded-full px-2 text-xs font-semibold">
                         <span aria-hidden>{count}</span>
                         <span className="sr-only">
                             {t("waiting", { count })}

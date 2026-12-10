@@ -36,6 +36,7 @@ import {
     updateMilestone,
     type MilestoneActionResult,
 } from "./actions";
+import { NATIVE_FIELD } from "@/components/ui/native-field";
 
 export type MilestoneItem = {
     id: string;
@@ -48,8 +49,7 @@ export type MilestoneItem = {
 };
 export type MilestoneTypeOption = { code: string; name: string };
 
-const FIELD =
-    "border-input focus-visible:ring-ring/50 h-10 w-full rounded-lg border bg-transparent px-2.5 text-sm outline-none focus-visible:ring-3 aria-invalid:border-destructive";
+const FIELD = `${NATIVE_FIELD} h-10 w-full`;
 
 /**
  * A person's milestones, oldest first (004 US4). With members.manage: add, edit and

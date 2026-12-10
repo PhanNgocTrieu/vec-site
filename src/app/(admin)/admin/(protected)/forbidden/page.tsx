@@ -11,13 +11,13 @@ export default async function ForbiddenPage() {
     const t = await getTranslations("Admin");
     return (
         <section className="mx-auto max-w-lg py-10 text-center">
-            <h1 className="font-heading text-brand-navy text-xl font-semibold">
+            <h1 className="font-heading text-heading text-xl font-semibold">
                 {t("forbiddenTitle")}
             </h1>
             <p className="text-muted-foreground mt-2">{t("forbiddenBody")}</p>
             <Link
                 href="/admin"
-                className="text-brand-gold-text mt-4 inline-block font-medium underline underline-offset-4"
+                className="text-gold-text mt-4 inline-block font-medium underline underline-offset-4"
             >
                 {t("backToDashboard")}
             </Link>

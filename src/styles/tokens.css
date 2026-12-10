@@ -10,7 +10,7 @@
     --brand-navy: #1b2a4e;
     --brand-gold: #e0a326;
     /* Gold dark enough for text (WCAG AA needs 4.5:1): 5.42:1 on white, 4.83:1 on the
-       light gold tint of badges (bg-brand-gold/15). */
+       light gold tint. Logo and generated images only since 010 (plan D1). */
     --brand-gold-text: #8a6314;
     --brand-on-dark: #ffffff;
 
@@ -24,42 +24,99 @@
     --org-5: #6d28d9;
     --org-6: #1d4ed8;
 
-    /* Semantic colours (used by shadcn/ui components) */
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: var(--brand-navy);
-    --primary-foreground: var(--brand-on-dark);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: var(--brand-navy);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.5 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: var(--brand-navy);
-    /* Red dark enough for text: 5.79:1 on white, 4.83:1 on its light tint
-       (bg-destructive/10, used by error boxes and the destructive button). */
-    --destructive: oklch(0.53 0.225 27.325);
-    --success: oklch(0.52 0.13 150);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: var(--brand-navy);
-    --chart-1: var(--brand-navy);
-    --chart-2: var(--brand-gold);
-    --chart-3: oklch(0.6 0.1 250);
-    --chart-4: oklch(0.75 0.12 80);
-    --chart-5: oklch(0.45 0 0);
-    --sidebar: var(--brand-navy);
-    --sidebar-foreground: var(--brand-on-dark);
-    --sidebar-primary: var(--brand-gold);
-    --sidebar-primary-foreground: var(--brand-navy);
-    --sidebar-accent: oklch(1 0 0 / 10%);
-    --sidebar-accent-foreground: var(--brand-on-dark);
-    --sidebar-border: oklch(1 0 0 / 15%);
-    --sidebar-ring: var(--brand-gold);
+    /* Interface colours (010, specs/ui-system/foundations.md). The logo colours above stay
+       for the logo, icons and generated images only (010 plan D1). Contrast on text pairs is
+       checked by tests/unit/design-tokens.test.ts. */
+    --navy: #23364d;
+    --navy-strong: #1a2838;
+    --gold: #c2a477; /* never as text on a light background (2.4:1) */
+    --gold-soft: #eadfcb;
+    --gold-text: #7a5c2e;
+    --canvas: #f7f4ee;
+    --surface: #ffffff;
+    --surface-muted: #f2ede3;
+    --ink: #1f2733;
+    --ink-muted: #6b6459;
+    --line: #e6dfd2;
+
+    /* Status: light background, dot, text (text >= 4.5:1 on its background). */
+    --success-bg: #e3f1e9;
+    --success-dot: #2f8f5b;
+    --success-fg: #1e6b42;
+    --warning-bg: #f9eedd;
+    --warning-dot: #d08a1e;
+    --warning-fg: #8a5a0f;
+    --danger-bg: #f8e5e1;
+    --danger-dot: #c2412d;
+    --danger-fg: #9b2c1c;
+    --info-bg: #e3ebf4;
+    --info-dot: #3a6ea5;
+    --info-fg: #2a5383;
+    --neutral-bg: #efedea;
+    --neutral-dot: #8c857a;
+    --neutral-fg: #575148;
+
+    /* Six muted colours for initials avatars, calendars and charts; white text on each. */
+    --accent-1: #23364d;
+    --accent-2: #7a5c2e;
+    --accent-3: #3d6b5a;
+    --accent-4: #9b3d2e;
+    --accent-5: #5e4b7a;
+    --accent-6: #2a5383;
+
+    /* Semantic colours (used by shadcn/ui components), pointing at the interface colours */
+    --background: var(--canvas);
+    --foreground: var(--ink);
+    --card: var(--surface);
+    --card-foreground: var(--ink);
+    --popover: var(--surface);
+    --popover-foreground: var(--ink);
+    --primary: var(--navy);
+    --primary-foreground: var(--surface);
+    --secondary: var(--surface-muted);
+    --secondary-foreground: var(--navy);
+    --muted: var(--surface-muted);
+    --muted-foreground: var(--ink-muted);
+    --accent: var(--surface-muted);
+    --accent-foreground: var(--navy);
+    --destructive: var(--danger-fg);
+    --success: var(--success-fg);
+    --border: var(--line);
+    --input: var(--line);
+    --ring: var(--navy);
+    --chart-1: var(--navy);
+    --chart-2: var(--gold);
+    --chart-3: var(--accent-3);
+    --chart-4: var(--accent-4);
+    --chart-5: var(--accent-6);
+    --sidebar: var(--navy);
+    --sidebar-foreground: var(--surface);
+    --sidebar-primary: var(--gold);
+    --sidebar-primary-foreground: var(--navy);
+    --sidebar-accent: rgb(255 255 255 / 10%);
+    --sidebar-accent-foreground: var(--surface);
+    --sidebar-border: rgb(255 255 255 / 15%);
+    --sidebar-muted: rgb(255 255 255 / 70%);
+    --sidebar-ring: var(--gold);
 
     /* Shape */
-    --radius: 0.625rem;
+    --radius: 0.875rem;
+    --corner-sm: 6px;
+    --corner-md: 10px;
+    --corner-lg: 14px;
+    --corner-xl: 24px;
+
+    /* Elevation: navy-tinted shadows (ui-system foundations, "Bóng đổ") */
+    --elevation-xs: 0 1px 2px rgb(35 54 77 / 6%);
+    --elevation-sm: 0 1px 2px rgb(35 54 77 / 6%), 0 2px 8px rgb(35 54 77 / 5%);
+    --elevation-md:
+        0 4px 12px rgb(35 54 77 / 10%), 0 1px 3px rgb(35 54 77 / 6%);
+    --elevation-lg:
+        0 16px 40px rgb(35 54 77 / 16%), 0 2px 8px rgb(35 54 77 / 8%);
+
+    /* Motion: short and only as feedback; switched off by prefers-reduced-motion (globals.css) */
+    --motion-fast: 120ms;
+    --motion-base: 180ms;
+    --motion-slow: 240ms;
+    --motion-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }

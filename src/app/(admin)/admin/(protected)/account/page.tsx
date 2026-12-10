@@ -68,7 +68,7 @@ export default async function AccountPage() {
 
     return (
         <section className="flex flex-col gap-8">
-            <h1 className="font-heading text-brand-navy text-2xl font-semibold">
+            <h1 className="font-heading text-heading text-2xl font-semibold">
                 {t("title")}
             </h1>
 
@@ -78,7 +78,7 @@ export default async function AccountPage() {
             >
                 <h2
                     id="my-details"
-                    className="font-heading text-brand-navy text-xl font-semibold"
+                    className="font-heading text-heading text-xl font-semibold"
                 >
                     {tme("title")}
                 </h2>
@@ -120,7 +120,7 @@ export default async function AccountPage() {
             >
                 <h2
                     id="account-settings"
-                    className="font-heading text-brand-navy text-xl font-semibold"
+                    className="font-heading text-heading text-xl font-semibold"
                 >
                     {t("settingsHeading")}
                 </h2>
