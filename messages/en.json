@@ -260,9 +260,13 @@
             "waiting": "{count} waiting",
             "cellGroups": "Cell groups",
             "departments": "Departments",
+            "financeOverview": "Finance overview",
+            "offeringCounts": "Offering counts",
+            "financeSettings": "Finance settings",
             "serving": "Serving",
             "sections": {
                 "management": "Management",
+                "finance": "Finance",
                 "self": "Self",
                 "system": "System"
             },
@@ -1333,6 +1337,248 @@
             "inviteNote": "Give someone access to the admin area",
             "account": "Personal information",
             "accountNote": "Your details and language"
+        }
+    },
+    "Finance": {
+        "overview": {
+            "title": "Finance overview",
+            "intro": "Income, spending and balances of each fund. Totals only: entries, donors and receipts stay with the treasury.",
+            "yearNav": "Choose a year",
+            "previousYear": "Previous year",
+            "nextYear": "Next year",
+            "totalBalance": "Balance of all funds",
+            "balanceNote": "At the end of {month}",
+            "balanceToday": "Up to today, {date}",
+            "income": "Income in {year}",
+            "expense": "Spending in {year}",
+            "fundsTitle": "Funds",
+            "fundsCaption": "Income, spending and balance of each fund this year",
+            "monthsTitle": "By month and quarter",
+            "monthsCaption": "Income, spending and balance by month, with quarter totals",
+            "fundFilter": "Show one fund",
+            "allFunds": "All funds",
+            "columns": {
+                "fund": "Fund",
+                "period": "Month",
+                "income": "Income (VND)",
+                "expense": "Spending (VND)",
+                "balance": "Balance (VND)",
+                "balanceEnd": "Balance at month end (VND)"
+            },
+            "quarter": "Quarter {quarter}",
+            "amountsNote": "Income and spending since the start of the year.",
+            "summaryOnly": "Transfers between funds change balances but are not counted as income or spending.",
+            "emptyTitle": "No funds yet",
+            "emptyBody": "The Treasurer adds the church's funds in Finance settings."
+        },
+        "settings": {
+            "title": "Finance settings",
+            "intro": "The church's funds, where its money is kept, and the categories used in reports. Nothing here is deleted: what is no longer used stays in past entries and reports.",
+            "active": "In use",
+            "archived": "Not in use",
+            "edit": "Edit",
+            "editLabel": "Edit {name}",
+            "funds": {
+                "title": "Funds",
+                "add": "Add a fund",
+                "empty": "No funds yet. Add the church's first fund.",
+                "offeringFund": "Receives offerings"
+            },
+            "accounts": {
+                "title": "Money accounts",
+                "add": "Add a money account",
+                "empty": "No money accounts yet. Add the cash box or a bank account.",
+                "cash": "Cash",
+                "bankDetails": "{bank} · account ending {last4}"
+            },
+            "categories": {
+                "title": "Income and spending categories",
+                "add": "Add a category",
+                "empty": "No categories yet.",
+                "income": "Income",
+                "expense": "Spending"
+            },
+            "opening": {
+                "title": "Opening balances",
+                "add": "Add an opening balance",
+                "empty": "No opening balance yet",
+                "intro": "What each fund holds in each money account on the day the church starts using this ledger.",
+                "line": "{date} · {amount}"
+            },
+            "treasury": {
+                "title": "Treasury group",
+                "intro": "The Core Team member this ministry reports to on the org chart may comment on and check the monthly reports.",
+                "label": "Treasury group",
+                "none": "Not chosen",
+                "save": "Save"
+            },
+            "archive": {
+                "archive": "Stop using",
+                "archiveLabel": "Stop using {name}",
+                "restore": "Use again",
+                "restoreLabel": "Use {name} again",
+                "confirmTitle": "Stop using {name}?",
+                "confirmBody": "Its past entries stay in the ledger and the reports, but it can no longer be chosen for new ones. You can use it again later.",
+                "cancel": "Cancel"
+            },
+            "done": {
+                "fundAdded": "Fund added.",
+                "fundSaved": "Fund saved.",
+                "accountAdded": "Money account added.",
+                "accountSaved": "Money account saved.",
+                "categoryAdded": "Category added.",
+                "categorySaved": "Category saved.",
+                "openingAdded": "Opening balance added.",
+                "treasurySaved": "Treasury group saved."
+            },
+            "form": {
+                "newFund": "Add a fund",
+                "editFund": "Edit {name}",
+                "newAccount": "Add a money account",
+                "editAccount": "Edit {name}",
+                "accountIntro": "For a bank account, only the bank's name and the last four digits are kept: never the full account number.",
+                "newCategory": "Add a category",
+                "editCategory": "Edit {name}",
+                "newOpening": "Add an opening balance",
+                "nameEn": "Name in English",
+                "nameVi": "Name in Vietnamese",
+                "nameHint": "Give at least one name; the other language shows it when its own is missing.",
+                "descriptionEn": "Description in English (optional)",
+                "descriptionVi": "Description in Vietnamese (optional)",
+                "receivesOfferings": "Offerings at services go to this fund",
+                "receivesOfferingsHint": "Only one fund at a time. Offering counts choose it first; the counter can change it.",
+                "kind": "Type",
+                "kinds": {
+                    "cash": "Cash",
+                    "bank": "Bank account"
+                },
+                "accountName": "Name",
+                "accountNameHint": "How people will know it, for example \"Cash box\" or \"Main account\".",
+                "bankName": "Bank",
+                "accountLast4": "Last 4 digits of the account number",
+                "accountLast4Hint": "Only these four digits are kept.",
+                "direction": "Used for",
+                "directions": {
+                    "income": "Income",
+                    "expense": "Spending"
+                },
+                "fund": "Fund",
+                "account": "Money account",
+                "occurredOn": "Date",
+                "openingDateHint": "Usually the first day of the first month you enter.",
+                "amount": "Amount (VND)",
+                "amountHint": "Whole đồng, for example 1.500.000 or 1500000.",
+                "add": "Add",
+                "save": "Save",
+                "saving": "Saving…"
+            }
+        },
+        "counts": {
+            "title": "Offering counts",
+            "intro": "Count the offering after a service and ask a second person to check it. The Treasurer posts confirmed counts to the ledger.",
+            "add": "New count",
+            "newTitle": "New offering count",
+            "editTitle": "Correct the count",
+            "detailTitle": "{service}, {date}",
+            "waiting": {
+                "title": "Waiting for a second person",
+                "empty": "No count is waiting."
+            },
+            "mine": {
+                "title": "My recent counts",
+                "empty": "You have not made a count yet."
+            },
+            "toPost": {
+                "title": "Confirmed, to post",
+                "empty": "No confirmed count is waiting to be posted."
+            },
+            "all": {
+                "title": "All counts",
+                "empty": "No count yet."
+            },
+            "status": {
+                "pending": "Waiting to be checked",
+                "mismatch": "Does not match",
+                "confirmed": "Confirmed",
+                "posted": "Posted"
+            },
+            "madeBy": "Counted by {name}",
+            "form": {
+                "serviceDate": "Service date",
+                "serviceName": "Service",
+                "serviceNameHint": "For example: Sunday service, 9am.",
+                "amounts": "Amounts by fund",
+                "fund": "Fund",
+                "amount": "Total amount (VND)",
+                "amountHint": "Whole đồng, for example 1.500.000.",
+                "removeLine": "Remove amount {n}",
+                "addLine": "Add another fund",
+                "note": "Note (optional)",
+                "total": "Total",
+                "send": "Send for checking",
+                "save": "Save",
+                "saving": "Saving…"
+            },
+            "detail": {
+                "amounts": "Amounts",
+                "total": "Total",
+                "note": "Note",
+                "people": "Who did what",
+                "madeAt": "Counted by {name}, {time}",
+                "confirmedAt": "Confirmed by {name}, {time}",
+                "postedAt": "Posted by {name}, {time}",
+                "someone": "a former user",
+                "mismatchNote": "What did not match",
+                "edit": "Correct the count",
+                "ownWaiting": "A second person must count again and confirm. You cannot confirm your own count.",
+                "ownMismatch": "The second person found a different amount. Correct the count, then it waits for checking again.",
+                "checkHint": "Count the offering again. If your total is the same, confirm it.",
+                "confirm": "Confirm the amounts",
+                "mismatch": "It does not match",
+                "mismatchLabel": "What is different?",
+                "mismatchHint": "For example: I counted 1.450.000 for the General fund.",
+                "sendMismatch": "Send back to {name}",
+                "cancel": "Cancel",
+                "postTitle": "Post to the ledger",
+                "postHint": "Each fund becomes one income entry dated the service day.",
+                "account": "Money account received into",
+                "post": "Post",
+                "noAccount": "Add a money account in finance settings first.",
+                "waitingConfirm": "Waiting for a second person to confirm.",
+                "waitingPost": "Confirmed. Waiting for the Treasurer to post it."
+            },
+            "done": {
+                "added": "Count sent for checking.",
+                "saved": "Count saved. It waits for checking again.",
+                "confirmed": "Count confirmed.",
+                "mismatch": "Sent back to the person who counted.",
+                "posted": "Count posted to the ledger."
+            }
+        },
+        "errors": {
+            "invalid": "Some details are not valid. Check them and try again.",
+            "notFound": "This item no longer exists. Reload the page.",
+            "offeringFundTaken": "Another fund already receives offerings. Untick it on that fund first.",
+            "archived": "That fund, money account or category is no longer in use.",
+            "closedMonth": "That month is closed. Ask someone who may reopen it.",
+            "failed": "Something went wrong. Try again in a moment.",
+            "nameRequired": "Enter a name.",
+            "tooLong": "This is too long.",
+            "bankNameRequired": "Enter the bank's name.",
+            "last4Invalid": "Enter exactly four digits.",
+            "amountRequired": "Enter an amount.",
+            "amountInvalid": "Enter a whole amount in đồng, above zero, for example 1.500.000.",
+            "dateRequired": "Choose a date.",
+            "fundRequired": "Choose a fund.",
+            "accountRequired": "Choose a money account.",
+            "serviceNameRequired": "Enter the service.",
+            "fundTwice": "Each fund appears once.",
+            "mismatchNoteRequired": "Say what does not match.",
+            "stale": "Someone changed this count meanwhile. Reload the page and check the amounts again.",
+            "ownCount": "A second person must confirm your count.",
+            "notWaiting": "This count is no longer waiting for this step. Reload the page.",
+            "forbidden": "You cannot do this.",
+            "network": "Could not reach the server. Your entries are still here: check the connection and try again."
         }
     }
 }

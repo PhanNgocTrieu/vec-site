@@ -22,7 +22,7 @@ describe("admin menu", () => {
         ]);
     });
 
-    it("keeps the agreed order: top, management, self, system (004 US13)", () => {
+    it("keeps the agreed order: top, management, finance, self, system (004 US13, 006 D21)", () => {
         expect(
             visibleNavItems(() => true, ["small_group", "ministry"]).map(
                 (i) => i.key,
@@ -34,6 +34,9 @@ describe("admin menu", () => {
             "people",
             "cellGroups",
             "departments",
+            "financeOverview",
+            "offeringCounts",
+            "financeSettings",
             "account",
             "myMilestones",
             "myCellGroups",

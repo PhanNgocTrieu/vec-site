@@ -33,6 +33,23 @@ export const STATUS_TONES = {
     },
     /** Groups (004). */
     group: { active: "success", archived: "neutral" },
+    /** Offering counts (006 US2, US3). */
+    offeringCount: {
+        pending: "warning",
+        mismatch: "danger",
+        confirmed: "info",
+        posted: "success",
+    },
+    /** Expense requests (006 US7). */
+    expenseRequest: {
+        pending: "warning",
+        approved: "info",
+        paid: "success",
+        rejected: "danger",
+        cancelled: "neutral",
+    },
+    /** Finance funds, money accounts, categories (006 US1). */
+    financeItem: { active: "success", archived: "neutral" },
 } as const satisfies Record<string, Record<string, Tone>>;
 
 export type StatusDomain = keyof typeof STATUS_TONES;
