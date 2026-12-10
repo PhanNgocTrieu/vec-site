@@ -39,18 +39,18 @@
   - pgTAP `32-offering-counts.test.sql`: tự xác nhận bị chặn, hai xác nhận cùng lúc chỉ một được, Người kiểm đếm thấy đúng biên bản, ghi sổ một lần, ghi sổ vào kỳ khóa bị chặn.
   - **Hoàn thành khi**: `pnpm db:test` xanh.
 
-- [ ] **T004: Đề nghị chi (D14)**
+- [x] **T004: Đề nghị chi (D14)**
   - Migration `expense_requests`: bảng và các hàm gửi, hủy, duyệt, chi; RLS (người gửi thấy của mình); nhật ký; `pending_finance_work_count()`.
   - pgTAP `33-expense-requests.test.sql`: không tự duyệt, chỉ người duyệt có quyền, chi tạo bút toán liên kết, người gửi thấy trạng thái, không ai khác thấy đề nghị người khác.
   - **Hoàn thành khi**: `pnpm db:test` xanh.
 
-- [ ] **T005: Báo cáo, bình luận, xóa hồ sơ (D6, D12, D13, D16, D18)**
+- [x] **T005: Báo cáo, bình luận, xóa hồ sơ (D6, D12, D13, D16, D18)**
   - Migration `finance_reports`: `finance_report()`, `finance_summary()`, `finance_donor_names()`, `can_comment_finance()`, bảng bình luận và đối chiếu.
   - Migration `erase_person_finance`: mở rộng `erase_person()` (bút toán thành ẩn danh, nhật ký sạch `donor_person_id`).
   - pgTAP `34-finance-reports.test.sql`, `35-erase-person-finance.test.sql`: báo cáo khớp tổng bút toán (nhiều kịch bản: hủy, chuyển quỹ, số dư đầu kỳ, nhiều tháng), mức tổng không đọc được bảng, quyền bình luận theo sơ đồ.
   - **Hoàn thành khi**: `pnpm db:test` xanh.
 
-- [ ] **T006: Dữ liệu giả**
+- [x] **T006: Dữ liệu giả**
   - `fake-data/seed/10-finance.sql` theo plan mục 6; nhiệm vụ Thủ quỹ, Người kiểm đếm cho tài khoản giả; thêm người kiểm đếm thứ hai nếu cần.
   - `check:no-fake-data` nhận ra dữ liệu tài chính giả nếu cần.
   - **Hoàn thành khi**: `pnpm db:reset` chạy; pgTAP và e2e đầy đủ xanh.

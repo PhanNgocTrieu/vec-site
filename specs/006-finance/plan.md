@@ -72,12 +72,12 @@ tests/unit/finance-*.test.ts
 | `finance_categories` | `id`, `direction` (`income`, `expense`), `name_en`, `name_vi`, `sort_order`, `archived_at` | Loại đã dùng chỉ ngưng |
 | `accounting_periods` | `month date pk` (ngày 1), `closed_at`, `closed_by` | `month` là ngày đầu tháng |
 | `accounting_period_events` | `id`, `month`, `action` (`close`, `reopen`), `reason`, `actor_id`, `at` | `reopen` bắt buộc có lý do |
-| `finance_transactions` | `id`, `occurred_on date`, `kind`, `fund_id`, `account_id`, `amount bigint`, `description`, `category_id`, `donor_person_id`, `offering_count_id`, `expense_request_id`, `transfer_id`, `attachment_path`, `voided_at`, `voided_by`, `void_reason`, `version`, `created_by`, `created_at`, `updated_at` | `amount > 0 and amount <= 100000000000`; `category_id` đúng chiều thu/chi; `donor_person_id` chỉ với `income`; `transfer_*` bắt buộc có `transfer_id`; hủy thì phải có lý do. Index `(occurred_on)`, `(fund_id, occurred_on)` |
+| `finance_transactions` | `id`, `occurred_on date`, `kind`, `fund_id`, `account_id`, `amount bigint`, `description`, `category_id`, `donor_person_id`, `offering_count_id`, `transfer_id`, `attachment_path`, `voided_at`, `voided_by`, `void_reason`, `version`, `created_by`, `created_at`, `updated_at` | `amount > 0 and amount <= 100000000000`; `category_id` đúng chiều thu/chi; `donor_person_id` chỉ với `income`; `transfer_*` bắt buộc có `transfer_id`; hủy thì phải có lý do. Index `(occurred_on)`, `(fund_id, occurred_on)` |
 | `offering_counts` | `id`, `service_date`, `service_name`, `status`, `note`, `created_by`, `confirmed_by`, `confirmed_at`, `mismatch_note`, `posted_at`, `posted_by`, `version`, timestamps | `confirmed_by <> created_by` (D8) |
 | `offering_count_lines` | `count_id`, `fund_id`, `amount bigint` | pk `(count_id, fund_id)`; `amount > 0`. Không xóa dòng (D4): người lập sửa quỹ hoặc số tiền; sửa dòng làm biên bản tăng `version` (xác nhận theo số cũ bị từ chối) và biên bản "không khớp" trở lại chờ xác nhận (T003) |
-| `expense_requests` | `id`, `requested_by`, `group_id` null, `purpose`, `amount_estimate bigint`, `attachment_path`, `status`, `reviewed_by`, `reviewed_at`, `reject_reason`, `transaction_id`, `version`, timestamps | `reviewed_by <> requested_by`; `paid` thì có `transaction_id` |
+| `expense_requests` | `id`, `requested_by`, `group_id` null, `purpose`, `amount_estimate bigint`, `attachment_path`, `status`, `reviewed_by`, `reviewed_at`, `reject_reason`, `transaction_id`, `paid_by`, `paid_at`, `version`, timestamps | `reviewed_by <> requested_by`; `paid` thì có `transaction_id` (bút toán chi tìm đề nghị của nó qua cột này, sổ quỹ không có cột ngược lại; T004). Hủy bút toán chi thì đề nghị về "đã duyệt" để chi lại |
 | `finance_report_comments` | `id`, `month`, `author_id`, `body` (≤ 2000), `created_at`, `edited_at` | Không xóa |
-| `finance_report_reviews` | `month`, `reviewer_id`, `reviewed_at` | pk `(month, reviewer_id)` |
+| `finance_report_reviews` | `id`, `month`, `reviewer_id`, `reviewed_at` | unique `(month, reviewer_id)`; khóa riêng `id` để lần đối chiếu còn lại (không tên) nếu tài khoản người đối chiếu bị gỡ (T005) |
 
 ### 3.2 Dữ liệu khởi tạo và quyền mới
 
@@ -105,7 +105,7 @@ Không có dữ liệu thật ngoài quyền (D10). Quyền mới và gán:
 - `post_offering_count(id, account_id, version)`, `confirm_offering_count(id, version)`, `mark_count_mismatch(id, note, version)` (D8). Bút toán của biên bản chỉ đổi bằng cách hủy; hủy một bút toán thì cả lần ghi sổ của biên bản bị hủy và biên bản về "đã xác nhận" để ghi sổ lại.
 - `record_transfer(from_fund, from_account, to_fund, to_account, amount, occurred_on, description)` tạo cặp (D2). `void_transaction(id, reason, version)` hủy cả cặp và trả biên bản về `confirmed` nếu bút toán sinh từ biên bản (spec, trường hợp biên).
 - `close_period(month)` (khóa theo thứ tự, trả về số biên bản chưa ghi sổ để cảnh báo), `reopen_period(month, reason)`.
-- `submit_expense_request(...)`, `cancel_expense_request(id, version)`, `review_expense_request(id, approve, reason, version)`, `pay_expense_request(id, fund_id, account_id, amount, occurred_on, note, version)` (D14).
+- `submit_expense_request(purpose, amount_estimate, group_id)`, `attach_expense_request_file(id, path, version)` (tải báo giá lên thư mục của đề nghị rồi gắn vào), `cancel_expense_request(id, version)`, `review_expense_request(id, approve, reason, version)`, `pay_expense_request(id, fund_id, account_id, amount, occurred_on, note, version, category_id)` (D14; loại chi tùy chọn, để báo cáo theo loại).
 - `finance_report(from_month, to_month)`, `finance_summary(year)` (D6, D16), `finance_donor_names(ids uuid[])` (D12), `can_comment_finance()` (D18), `pending_finance_work_count()` cho số đếm trên menu.
 - Mọi hàm `security definer`, `set search_path = ''`, kiểm quyền đầu tiên, lỗi quyền `42501`, trạng thái sai `55000`, ghi đè `40001`, dữ liệu sai `22023` (như các migration trước).
 

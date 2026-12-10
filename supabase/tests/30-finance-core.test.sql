@@ -14,6 +14,11 @@ grant select, insert on ids to authenticated;
 create function pg_temp.id(n text) returns uuid language sql as $$ select id from ids where name = n $$;
 grant execute on function pg_temp.id(text) to authenticated;
 
+-- Start from a ledger without the fake seed's choices (fake-data/seed/10-finance.sql): no
+-- offering fund yet, no closed month. Rolled back at the end.
+update public.funds set receives_offerings = false;
+update public.accounting_periods set closed_at = null, closed_by = null;
+
 -- Permissions ------------------------------------------------------------------------------
 select results_eq(
     $$select code from public.permissions where code like 'finance.%' or code like 'offering_counts.%'

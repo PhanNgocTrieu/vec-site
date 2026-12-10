@@ -250,6 +250,100 @@ export type Database = {
                 };
                 Relationships: [];
             };
+            expense_requests: {
+                Row: {
+                    amount_estimate: number;
+                    attachment_path: string | null;
+                    created_at: string;
+                    group_id: string | null;
+                    id: string;
+                    paid_at: string | null;
+                    paid_by: string | null;
+                    purpose: string;
+                    reject_reason: string | null;
+                    requested_by: string | null;
+                    reviewed_at: string | null;
+                    reviewed_by: string | null;
+                    status: string;
+                    transaction_id: string | null;
+                    updated_at: string;
+                    version: number;
+                };
+                ComputedFields: never;
+                Insert: {
+                    amount_estimate: number;
+                    attachment_path?: string | null;
+                    created_at?: string;
+                    group_id?: string | null;
+                    id?: string;
+                    paid_at?: string | null;
+                    paid_by?: string | null;
+                    purpose: string;
+                    reject_reason?: string | null;
+                    requested_by?: string | null;
+                    reviewed_at?: string | null;
+                    reviewed_by?: string | null;
+                    status?: string;
+                    transaction_id?: string | null;
+                    updated_at?: string;
+                    version?: number;
+                };
+                Update: {
+                    amount_estimate?: number;
+                    attachment_path?: string | null;
+                    created_at?: string;
+                    group_id?: string | null;
+                    id?: string;
+                    paid_at?: string | null;
+                    paid_by?: string | null;
+                    purpose?: string;
+                    reject_reason?: string | null;
+                    requested_by?: string | null;
+                    reviewed_at?: string | null;
+                    reviewed_by?: string | null;
+                    status?: string;
+                    transaction_id?: string | null;
+                    updated_at?: string;
+                    version?: number;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "expense_requests_group_id_fkey";
+                        columns: ["group_id"];
+                        isOneToOne: false;
+                        referencedRelation: "groups";
+                        referencedColumns: ["id"];
+                    },
+                    {
+                        foreignKeyName: "expense_requests_paid_by_fkey";
+                        columns: ["paid_by"];
+                        isOneToOne: false;
+                        referencedRelation: "profiles";
+                        referencedColumns: ["id"];
+                    },
+                    {
+                        foreignKeyName: "expense_requests_requested_by_fkey";
+                        columns: ["requested_by"];
+                        isOneToOne: false;
+                        referencedRelation: "profiles";
+                        referencedColumns: ["id"];
+                    },
+                    {
+                        foreignKeyName: "expense_requests_reviewed_by_fkey";
+                        columns: ["reviewed_by"];
+                        isOneToOne: false;
+                        referencedRelation: "profiles";
+                        referencedColumns: ["id"];
+                    },
+                    {
+                        foreignKeyName: "expense_requests_transaction_id_fkey";
+                        columns: ["transaction_id"];
+                        isOneToOne: false;
+                        referencedRelation: "finance_transactions";
+                        referencedColumns: ["id"];
+                    },
+                ];
+            };
             finance_categories: {
                 Row: {
                     archived_at: string | null;
@@ -283,6 +377,72 @@ export type Database = {
                     updated_at?: string;
                 };
                 Relationships: [];
+            };
+            finance_report_comments: {
+                Row: {
+                    author_id: string | null;
+                    body: string;
+                    created_at: string;
+                    edited_at: string | null;
+                    id: string;
+                    month: string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    author_id?: string | null;
+                    body: string;
+                    created_at?: string;
+                    edited_at?: string | null;
+                    id?: string;
+                    month: string;
+                };
+                Update: {
+                    author_id?: string | null;
+                    body?: string;
+                    created_at?: string;
+                    edited_at?: string | null;
+                    id?: string;
+                    month?: string;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "finance_report_comments_author_id_fkey";
+                        columns: ["author_id"];
+                        isOneToOne: false;
+                        referencedRelation: "profiles";
+                        referencedColumns: ["id"];
+                    },
+                ];
+            };
+            finance_report_reviews: {
+                Row: {
+                    id: string;
+                    month: string;
+                    reviewed_at: string;
+                    reviewer_id: string | null;
+                };
+                ComputedFields: never;
+                Insert: {
+                    id?: string;
+                    month: string;
+                    reviewed_at?: string;
+                    reviewer_id?: string | null;
+                };
+                Update: {
+                    id?: string;
+                    month?: string;
+                    reviewed_at?: string;
+                    reviewer_id?: string | null;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "finance_report_reviews_reviewer_id_fkey";
+                        columns: ["reviewer_id"];
+                        isOneToOne: false;
+                        referencedRelation: "profiles";
+                        referencedColumns: ["id"];
+                    },
+                ];
             };
             finance_settings: {
                 Row: {
@@ -1427,6 +1587,10 @@ export type Database = {
                 Args: Record<PropertyKey, never>;
                 Returns: number;
             };
+            attach_expense_request_file: {
+                Args: { p_id: string; p_path: string; p_version: number };
+                Returns: undefined;
+            };
             audit_log_actors: {
                 Args: Record<PropertyKey, never>;
                 Returns: {
@@ -1463,6 +1627,10 @@ export type Database = {
                     table_name: string;
                 }[];
             };
+            can_comment_finance: {
+                Args: Record<PropertyKey, never>;
+                Returns: boolean;
+            };
             can_comment_group: {
                 Args: { p_group_id: string };
                 Returns: boolean;
@@ -1481,6 +1649,10 @@ export type Database = {
                 Returns: boolean;
             };
             can_view_person: { Args: { person: string }; Returns: boolean };
+            cancel_expense_request: {
+                Args: { p_id: string; p_version: number };
+                Returns: undefined;
+            };
             change_group_role: {
                 Args: {
                     p_group_id: string;
@@ -1507,11 +1679,38 @@ export type Database = {
                 Args: { p_person_id: string; p_typed_name: string };
                 Returns: undefined;
             };
+            finance_donor_names: {
+                Args: { p_ids: string[] };
+                Returns: {
+                    full_name: string;
+                    id: string;
+                }[];
+            };
             finance_internal: {
                 Args: Record<PropertyKey, never>;
                 Returns: boolean;
             };
             finance_month_closed: { Args: { p_day: string }; Returns: boolean };
+            finance_report: {
+                Args: { p_from: string; p_to: string };
+                Returns: Json;
+            };
+            finance_signed_amount: {
+                Args: { p_amount: number; p_kind: string };
+                Returns: number;
+            };
+            finance_summary: {
+                Args: { p_year: number };
+                Returns: {
+                    closing_balance: number;
+                    expense: number;
+                    fund_id: string;
+                    income: number;
+                    month: string;
+                    name_en: string;
+                    name_vi: string;
+                }[];
+            };
             group_comment_thread: {
                 Args: { p_group_id: string };
                 Returns: {
@@ -1692,6 +1891,23 @@ export type Database = {
                     visited_on: string;
                 }[];
             };
+            pay_expense_request: {
+                Args: {
+                    p_account_id: string;
+                    p_amount: number;
+                    p_category_id?: string;
+                    p_fund_id: string;
+                    p_id: string;
+                    p_note: string;
+                    p_occurred_on: string;
+                    p_version: number;
+                };
+                Returns: string;
+            };
+            pending_finance_work_count: {
+                Args: Record<PropertyKey, never>;
+                Returns: number;
+            };
             pending_member_change_count: {
                 Args: Record<PropertyKey, never>;
                 Returns: number;
@@ -1781,6 +1997,15 @@ export type Database = {
                 };
                 Returns: string;
             };
+            review_expense_request: {
+                Args: {
+                    p_approve: boolean;
+                    p_id: string;
+                    p_reason: string;
+                    p_version: number;
+                };
+                Returns: undefined;
+            };
             review_member_change: {
                 Args: {
                     p_approve: boolean;
@@ -1823,6 +2048,14 @@ export type Database = {
                 }[];
             };
             search_terms: { Args: { query: string }; Returns: string[] };
+            submit_expense_request: {
+                Args: {
+                    p_amount_estimate: number;
+                    p_group_id?: string;
+                    p_purpose: string;
+                };
+                Returns: string;
+            };
             title_holder_counts: {
                 Args: Record<PropertyKey, never>;
                 Returns: {
