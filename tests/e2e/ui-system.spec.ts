@@ -94,3 +94,25 @@ test("the saved message shows, leaves the address and hides itself", async ({
     await expect(page).toHaveURL(/\/admin\/titles$/);
     await expect(message).toBeHidden({ timeout: 8000 });
 });
+
+test("public home: four entry cards, and sections show at once with reduced motion", async ({
+    page,
+}) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/vi");
+    const entries = page.getByRole("region", { name: "Tìm đến đúng nơi" });
+    const links = entries.getByRole("link");
+    await expect(links).toHaveCount(4);
+    expect(
+        await links.evaluateAll((els) =>
+            els.map((e) => e.getAttribute("href")),
+        ),
+    ).toEqual(["/vi/about", "/vi/visit", "/vi/give", "/vi/contact"]);
+    await expect(
+        entries.getByRole("heading", { level: 3, name: "Ghé thăm Hội Thánh" }),
+    ).toBeVisible();
+    // Fade-in on scroll is off: everything is fully visible before scrolling.
+    for (const el of await page.locator("[data-reveal]").all()) {
+        expect(await el.evaluate((e) => getComputedStyle(e).opacity)).toBe("1");
+    }
+});

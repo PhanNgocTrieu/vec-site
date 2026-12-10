@@ -35,7 +35,28 @@
         "ctaContact": "Liên hệ",
         "ctaGive": "Dâng hiến",
         "servicesTitle": "Nhóm cùng chúng tôi",
-        "planVisit": "Giờ nhóm và đường đi"
+        "planVisit": "Giờ nhóm và đường đi",
+        "heroInvite": "Mời bạn đến thờ phượng cùng chúng tôi.",
+        "welcomeTitle": "Chào mừng bạn đến với gia đình Hội Thánh",
+        "entriesTitle": "Tìm đến đúng nơi",
+        "entries": {
+            "about": {
+                "title": "Về chúng tôi",
+                "body": "Câu chuyện, khải tượng, sứ mạng và niềm tin của chúng tôi."
+            },
+            "visit": {
+                "title": "Ghé thăm Hội Thánh",
+                "body": "Giờ nhóm, đường đi và những điều bạn sẽ gặp."
+            },
+            "give": {
+                "title": "Góp phần",
+                "body": "Cùng góp phần vào công việc của Hội Thánh."
+            },
+            "contact": {
+                "title": "Liên lạc",
+                "body": "Gửi lời nhắn, chúng tôi sẽ trả lời."
+            }
+        }
     },
     "About": {
         "title": "Giới thiệu",

@@ -65,14 +65,14 @@
 
 ## C. Trang công khai
 
-- [ ] **T008: Trang công khai (US5, D12)**
+- [x] **T008: Trang công khai (US5, D12)**
   - Đầu trang (dính, mờ), hero navy có họa tiết thập tự SVG, thẻ Giờ nhóm, lưới lối vào, các phần nền xen kẽ, chân trang navy; hiện dần khi cuộn bằng CSS (S4).
   - Trang vẫn tĩnh (build báo `○`/`●`); Lighthouse điện thoại `/` và `/vi` ≥ 90 hiệu năng (S6), ghi vào plan mục 8.
   - **Hoàn thành khi**: e2e trang công khai xanh; `check:ui` sạch mọi trang công khai hai ngôn ngữ, máy tính và điện thoại.
 
 ## D. Tài liệu
 
-- [ ] **T009: Tài liệu**
+- [x] **T009: Tài liệu**
   - `ui-system` cập nhật theo những gì đã làm (tên token thật, quyết định S1–S6); `CLAUDE.md` (UI: dùng thành phần dùng chung, trang mẫu); roadmap trạng thái 010; README nếu có lệnh mới.
   - **Hoàn thành khi**: `pnpm format:check`, `check:i18n` sạch.
 

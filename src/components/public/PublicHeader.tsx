@@ -6,8 +6,8 @@ import { PublicNav } from "./PublicNav";
 
 export function PublicHeader() {
     return (
-        <header className="border-b">
-            <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+        <header className="border-line bg-canvas/85 supports-[backdrop-filter]:bg-canvas/70 sticky top-0 z-40 border-b backdrop-blur">
+            <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
                 {/* Shows "VEC"; its accessible name is still the full church name. */}
                 <Link href="/" className="rounded-md">
                     <Logo withName short size={40} />

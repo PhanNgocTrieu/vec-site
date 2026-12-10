@@ -86,13 +86,15 @@ Thang 4px: 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 96.
 
 ## Bo góc
 
+Tên token thật trong `src/styles/tokens.css` (010 plan D4): biến gốc là `--corner-*`, `--elevation-*`, `--motion-*`, vì `@theme inline` của Tailwind không cho biến `--radius-*` trỏ vào biến cùng tên. Lớp Tailwind tương ứng ghi trong ngoặc.
+
 | Token | Giá trị | Dùng cho |
 |---|---|---|
-| `--radius-sm` | 6px | Huy hiệu vuông, ô chọn |
-| `--radius-md` | 10px | Ô nhập, mục menu, ô ngày |
-| `--radius-lg` | 14px | Thẻ, bảng, hộp thoại |
-| `--radius-xl` | 24px | Ảnh và thẻ lớn ở trang công khai |
-| `--radius-full` | 9999px | Nút, huy hiệu trạng thái, ảnh đại diện, nút chuyển kiểu xem |
+| `--corner-sm` (`rounded-sm`) | 6px | Huy hiệu vuông, ô chọn |
+| `--corner-md` (`rounded-md`) | 10px | Ô nhập, mục menu, ô ngày |
+| `--corner-lg` (`rounded-card`, `rounded-lg`) | 14px | Thẻ, bảng, hộp thoại |
+| `--corner-xl` (`rounded-3xl` ở trang công khai) | 24px | Ảnh và thẻ lớn ở trang công khai |
+| `rounded-full` | 9999px | Nút, huy hiệu trạng thái, ảnh đại diện, nút chuyển kiểu xem |
 
 Nút bo tròn hẳn (dạng viên thuốc), như `content-management.png`. Thẻ bo vừa, nên nhìn mềm nhưng vẫn gọn.
 
@@ -102,19 +104,19 @@ Bóng có sắc navy rất nhạt, không dùng màu đen thuần, để hợp v
 
 | Token | Dùng cho |
 |---|---|
-| `--shadow-xs` | Ô nhập, nút viền |
-| `--shadow-sm` | Thẻ, bảng (luôn đi kèm viền `--line`) |
-| `--shadow-md` | Thẻ bấm được khi di chuột, menu thả xuống, ô lịch nổi |
-| `--shadow-lg` | Hộp thoại, ngăn kéo trượt ra (Sheet), thông báo nổi |
+| `--elevation-xs` (`shadow-xs`) | Ô nhập, nút viền |
+| `--elevation-sm` (`shadow-card`, `shadow-sm`) | Thẻ, bảng (luôn đi kèm viền `--line`) |
+| `--elevation-md` (`shadow-md`) | Thẻ bấm được khi di chuột, menu thả xuống, ô lịch nổi |
+| `--elevation-lg` (`shadow-lg`) | Hộp thoại, ngăn kéo trượt ra (Sheet), thông báo nổi |
 
 ## Chuyển động
 
 | Token | Giá trị | Dùng cho |
 |---|---|---|
-| `--duration-fast` | 120ms | Màu nút, nền dòng bảng khi di chuột |
-| `--duration-base` | 180ms | Thẻ nổi khi di chuột, menu thả xuống, mở rộng hoặc thu gọn |
-| `--duration-slow` | 240ms | Hộp thoại, ngăn kéo, nội dung trang hiện dần |
-| `--ease-out` | `cubic-bezier(0.2, 0.8, 0.2, 1)` | Mặc định |
+| `--motion-fast` | 120ms | Màu nút, nền dòng bảng khi di chuột |
+| `--motion-base` (mặc định của `transition`) | 180ms | Thẻ nổi khi di chuột, menu thả xuống, mở rộng hoặc thu gọn |
+| `--motion-slow` | 240ms | Hộp thoại, ngăn kéo, nội dung trang hiện dần |
+| `--motion-ease` | `cubic-bezier(0.2, 0.8, 0.2, 1)` | Mặc định |
 
 Chỉ dùng những chuyển động sau:
 - thẻ bấm được nhích lên 2px và bóng tăng lên `md`;
@@ -122,6 +124,7 @@ Chỉ dùng những chuyển động sau:
 - dòng bảng đổi nền;
 - hộp thoại và menu hiện dần kèm phóng nhẹ từ 98%;
 - nội dung trang hiện dần trong 240ms;
+- ở trang công khai, các phần hiện dần khi cuộn tới, chỉ bằng CSS (`data-reveal`, `animation-timeline: view()`); trình duyệt không hỗ trợ hoặc bật "giảm chuyển động" thì hiện sẵn (010 plan D12, S4);
 - con số trên thẻ số liệu hiện ra, không chạy số.
 
 `prefers-reduced-motion: reduce` tắt hết các chuyển động trên. Không dùng hiệu ứng cuộn trang, nảy hay lắc.

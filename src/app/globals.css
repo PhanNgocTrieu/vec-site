@@ -116,6 +116,29 @@
     }
 }
 
+/* Public pages: sections fade in as they scroll into view (010 plan D12, S4). CSS only;
+   where scroll-driven animations are missing or motion is reduced, content shows as is. */
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        [data-reveal] {
+            animation: reveal linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 40%;
+        }
+    }
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        translate: 0 1.5rem;
+    }
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
 /* Reduced motion (010 US1, plan D4): no slide, scale or fade, wherever it comes from. */
 @media (prefers-reduced-motion: reduce) {
     *,

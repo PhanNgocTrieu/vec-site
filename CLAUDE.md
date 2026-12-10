@@ -87,6 +87,7 @@ Religious affiliation is sensitive personal data under Vietnamese law. Treat all
 ## UI
 
 - Colors, fonts and radii come from design tokens (CSS variables in one place). No raw hex values in components.
+- Design system: `specs/ui-system/` (tokens in `src/styles/tokens.css`, contrast checked by `tests/unit/design-tokens.test.ts`). Build pages from the shared components (`src/components/ui/`, `src/components/admin/`: `PageHeader`, `DataTableCard`, `PersonCell`, `StatusBadge`, `EmptyState`, `DoneToast`, `StatCard`); see them live on `/admin/style-guide` (System admin). Headings use Lora (`font-heading`), text Inter.
 - The admin area is used by non-technical volunteers: clear labels, confirmations for destructive actions, helpful empty states.
 - Mobile-first for attendance and offering-count screens.
 - Accessibility: semantic HTML, labelled form fields, keyboard navigation, sufficient contrast.

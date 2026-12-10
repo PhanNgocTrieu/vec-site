@@ -35,7 +35,28 @@
         "ctaContact": "Contact us",
         "ctaGive": "Give",
         "servicesTitle": "Join us",
-        "planVisit": "Service times and directions"
+        "planVisit": "Service times and directions",
+        "heroInvite": "You are warmly welcome to worship with us.",
+        "welcomeTitle": "Welcome to our church family",
+        "entriesTitle": "Find your way",
+        "entries": {
+            "about": {
+                "title": "About us",
+                "body": "Our story, vision, mission and beliefs."
+            },
+            "visit": {
+                "title": "Visit us",
+                "body": "Service times, directions and what to expect."
+            },
+            "give": {
+                "title": "Giving",
+                "body": "Take part in the work of the church."
+            },
+            "contact": {
+                "title": "Get in touch",
+                "body": "Send us a message; we will reply."
+            }
+        }
     },
     "About": {
         "title": "About us",
