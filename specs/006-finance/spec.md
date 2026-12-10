@@ -1,11 +1,11 @@
 # 006: Tài chính
 
-> Trạng thái: Bản nháp v0.1, chờ duyệt (2026-12-10)
+> Trạng thái: Bản nháp v0.3, chờ duyệt (2026-12-10; v0.2: chủ dự án trả lời câu hỏi mở 2–6, 9, 10 và phạm vi xem; v0.3: quỹ nhận tiền dâng, hạn mức 5 triệu, bỏ import sao kê, không nối trang Dâng hiến)
 > Phase 3 trong [000-roadmap.md](../000-roadmap.md) (Mốc B, phần B: tài chính)
 
 ## Mục tiêu
 
-Thay sổ quỹ và file Excel bằng một nơi ghi nhận **mọi khoản thu chi của Hội Thánh theo từng quỹ**: biên bản kiểm đếm dâng hiến sau mỗi buổi nhóm (hai người xác nhận), tiền chuyển khoản vào tài khoản ngân hàng, các khoản chi có duyệt, khóa sổ hằng tháng và báo cáo thu chi. Mục tiêu là **minh bạch và đối chiếu được**: không xóa số liệu, mọi thay đổi có nhật ký, sổ đã khóa không sửa được, và Ban quản trị xem được báo cáo bất cứ lúc nào.
+Thay sổ quỹ và file Excel bằng một nơi ghi nhận **mọi khoản thu chi của Hội Thánh theo từng quỹ**: biên bản kiểm đếm dâng hiến sau mỗi buổi nhóm (hai người xác nhận), tiền dâng chuyển khoản vào tài khoản ngân hàng (Thủ quỹ nhập tay), các khoản chi có duyệt, khóa sổ hằng tháng và báo cáo thu chi. Mục tiêu là **minh bạch và đối chiếu được**: không xóa số liệu, mọi thay đổi có nhật ký, sổ đã khóa không sửa được, và Ban quản trị xem được báo cáo bất cứ lúc nào.
 
 ## Khái niệm
 
@@ -13,11 +13,11 @@ Thay sổ quỹ và file Excel bằng một nơi ghi nhận **mọi khoản thu 
 |---|---|---|
 | Quỹ | Fund | Một nguồn tiền có mục đích riêng (ví dụ quỹ tự trị, quỹ truyền giáo, quỹ nhân sự). Danh sách cấu hình được; mỗi quỹ có số dư riêng |
 | Tài khoản tiền | Money account | Nơi tiền thật nằm: **tiền mặt** (két) hoặc **tài khoản ngân hàng**. Một quỹ có thể có tiền ở nhiều tài khoản; đã biết mỗi quỹ có một tài khoản ngân hàng (2026-12-07) |
-| Biên bản kiểm đếm | Offering count | Ghi nhận số tiền dâng của một buổi nhóm, chia theo quỹ (và theo loại tiền giấy nếu cần), do một người kiểm đếm lập |
+| Biên bản kiểm đếm | Offering count | Ghi nhận tổng số tiền dâng của một buổi nhóm, mặc định vào **quỹ tự trị**, do một người kiểm đếm lập |
 | Xác nhận | Confirmation | Người kiểm đếm thứ hai (khác người lập) kiểm lại và xác nhận biên bản. Biên bản đủ hai xác nhận mới được ghi vào sổ |
 | Bút toán | Transaction | Một dòng trong sổ quỹ: thu hoặc chi, số tiền, quỹ, tài khoản tiền, ngày, nội dung, chứng từ |
 | Hủy bút toán | Void | Thay cho xóa: bút toán bị đánh dấu hủy kèm lý do, vẫn hiện trong sổ và báo cáo (gạch ngang), không tính vào số dư |
-| Đề nghị chi | Expense request | Một khoản chi chờ duyệt theo quy trình duyệt chi (quy trình sẽ chốt, câu hỏi mở 2) |
+| Đề nghị chi | Expense request | Một khoản chi **trên 5.000.000đ** chờ Head Unit duyệt trước khi chi |
 | Kỳ kế toán | Accounting period | Một tháng. **Khóa sổ** một kỳ thì mọi bút toán trong kỳ chỉ còn xem |
 | Chuyển quỹ | Fund transfer | Chuyển tiền giữa hai quỹ hoặc hai tài khoản tiền: một cặp bút toán chi và thu luôn đi cùng nhau |
 | Số dư đầu kỳ | Opening balance | Số dư của từng quỹ, tài khoản tiền khi bắt đầu dùng hệ thống |
@@ -28,16 +28,17 @@ Khớp với ma trận quyền ở `001-foundation/spec.md` (cột tài chính) 
 
 | Việc | Ai |
 |---|---|
-| Lập biên bản kiểm đếm, xác nhận biên bản của người khác | Người kiểm đếm (Offering counter). **Không** xem sổ quỹ và báo cáo |
-| Ghi sổ biên bản đã đủ xác nhận, nhập thu chi, chuyển quỹ, hủy bút toán, import sao kê, khóa sổ tháng | Thủ quỹ (Treasurer) |
-| Quản lý danh sách quỹ và tài khoản tiền | Thủ quỹ (câu hỏi mở 5: có cần Head Unit duyệt khi thêm quỹ không) |
-| Duyệt đề nghị chi | Theo quy trình duyệt chi (câu hỏi mở 2); dự kiến Head Unit |
-| Xem sổ quỹ và báo cáo | Thủ quỹ, Head Unit, Core Team Leader, Core Team |
+| Lập biên bản kiểm đếm, xác nhận biên bản của người khác | Người kiểm đếm (Offering counter). Không xem sổ quỹ chi tiết |
+| Ghi sổ biên bản đã đủ xác nhận, nhập thu chi, chuyển quỹ, hủy bút toán, khóa sổ tháng | Thủ quỹ (Treasurer) |
+| Thêm, sửa, ngưng quỹ và tài khoản tiền | Thủ quỹ, Core Team, Head Unit |
+| Quản lý danh sách loại thu chi | Thủ quỹ |
+| Duyệt đề nghị chi trên 5.000.000đ | Head Unit; Core Team Leader duyệt thay khi Head Unit vắng (*diễn giải*, chờ duyệt). Không ai duyệt đề nghị của chính mình |
+| Xem **toàn bộ**: từng bút toán, tên và số tiền của từng người dâng, báo cáo chi tiết, xuất file | Thủ quỹ, Core Team Leader, Core Team, Head Unit |
+| Xem **tổng**: tổng thu, tổng chi, số dư theo quỹ, theo tháng và quý | Mọi người dùng admin còn lại (Staff Team, Thư ký, Media, Quản trị hệ thống, Trưởng/Phó nhóm, Người kiểm đếm). Không thấy từng bút toán, tên người dâng, chứng từ |
 | Bình luận trên báo cáo tháng, đối chiếu chéo | Core Team phụ trách Ban Thủ Quỹ (theo sơ đồ tổ chức), Head Unit, Core Team Leader. **Không sửa** sổ sách |
-| Mở lại kỳ đã khóa | Head Unit, theo đề nghị của Thủ quỹ, kèm lý do (câu hỏi mở 6) |
-| Không thấy gì về tài chính | Thư ký, Media, Quản trị hệ thống, Trưởng/Phó nhóm (trừ khi được giao nhiệm vụ Thủ quỹ hay Người kiểm đếm). Nhật ký tài chính chỉ hiện với người xem được tài chính |
+| Mở lại kỳ đã khóa | Thủ quỹ, Core Team hoặc Head Unit, bắt buộc ghi lý do; có nhật ký |
 
-Mọi quyền kiểm tra ở cơ sở dữ liệu và server, không chỉ ẩn trên giao diện.
+Nhật ký tài chính chỉ hiện với người xem được toàn bộ. Mọi quyền kiểm tra ở cơ sở dữ liệu và server, không chỉ ẩn trên giao diện.
 
 ## User stories & tiêu chí chấp nhận
 
@@ -49,17 +50,20 @@ Là Thủ quỹ, tôi muốn khai báo các quỹ và nơi giữ tiền, để m
 - **Given** tôi thêm tài khoản tiền (tiền mặt hoặc ngân hàng: tên ngân hàng, 4 số cuối tài khoản), **then** chọn được khi ghi sổ. Số tài khoản đầy đủ không hiện trên danh sách.
 - **Given** tôi nhập số dư đầu kỳ cho một quỹ và tài khoản tiền vào một ngày, **then** số dư của quỹ bắt đầu từ đó; số dư đầu kỳ chỉ sửa được khi kỳ đầu chưa khóa.
 - **Given** một quỹ đã có bút toán, **when** tôi muốn bỏ nó, **then** chỉ **ngưng dùng** được (không xóa); quỹ ngưng dùng vẫn hiện trong báo cáo cũ.
-- Quỹ công khai trên trang Dâng hiến (`002`) vẫn quản lý riêng cho tới khi chủ dự án quyết nối hai danh sách (câu hỏi mở 7).
+- Thủ quỹ, Core Team và Head Unit đều thêm, sửa, ngưng được quỹ; mọi thay đổi có nhật ký.
+- **Loại thu chi** (dâng hiến, quà tặng, điện nước, lương, truyền giáo...) là danh sách do Thủ quỹ thêm, sửa, ngưng; loại đã dùng chỉ ngưng, không xóa.
+- Một quỹ được đánh dấu **nhận tiền dâng buổi nhóm** (ban đầu là quỹ tự trị); biên bản kiểm đếm mặc định ghi vào quỹ này.
+- Danh sách quỹ ở đây **không nối** với thông tin dâng hiến trên trang công khai (`002`). Trang công khai có trang quản lý riêng về sau (`003`); kêu gọi dâng hiến công khai chưa làm.
 
 ### US2: Biên bản kiểm đếm hai người xác nhận (P1)
 
 Là Người kiểm đếm, tôi muốn lập biên bản ngay trên điện thoại sau buổi nhóm và nhờ người thứ hai xác nhận.
 
-- **Given** tôi mở trang kiểm đếm trên điện thoại, **when** tôi chọn buổi nhóm (ngày, tên buổi), nhập số tiền theo từng quỹ (và số tờ theo mệnh giá nếu bật, câu hỏi mở 3), **then** biên bản được lưu ở trạng thái **chờ xác nhận**, tổng tự tính, số tiền là số nguyên đồng.
+- **Given** tôi mở trang kiểm đếm trên điện thoại, **when** tôi chọn buổi nhóm (ngày, tên buổi), nhập **tổng số tiền** (mặc định vào quỹ nhận tiền dâng buổi nhóm, đổi được sang quỹ khác; không đếm theo mệnh giá vì Hội Thánh chủ yếu dùng tài khoản ngân hàng), **then** biên bản được lưu ở trạng thái **chờ xác nhận**, tổng tự tính, số tiền là số nguyên đồng.
 - **Given** một biên bản chờ xác nhận do người khác lập, **when** tôi đếm lại và bấm xác nhận, **then** biên bản sang trạng thái **đã xác nhận**, ghi tên và giờ của cả hai người.
 - **Given** biên bản do chính tôi lập, **then** tôi **không** xác nhận được (giao diện và database đều chặn).
 - **Given** người xác nhận thấy số không khớp, **when** họ bấm "Không khớp" kèm ghi chú, **then** biên bản trở về người lập để sửa; mọi lần sửa có nhật ký.
-- Người kiểm đếm chỉ thấy các biên bản gần đây của mình và các biên bản chờ xác nhận; không thấy sổ quỹ, số dư hay báo cáo.
+- Người kiểm đếm thấy các biên bản gần đây của mình và các biên bản chờ xác nhận; ngoài ra chỉ thấy phần tổng như mọi người dùng admin.
 - Hai người cùng xác nhận một lúc: chỉ một lần xác nhận được ghi.
 
 ### US3: Ghi sổ biên bản (P1)
@@ -80,29 +84,26 @@ Là Thủ quỹ, tôi muốn ghi các khoản thu (chuyển khoản, dâng riên
 - **Given** một bút toán sai, **when** tôi hủy với lý do, **then** bút toán vẫn hiện (gạch ngang, có lý do, người hủy, giờ hủy) và không tính vào số dư. **Không có nút xóa.**
 - Sửa bút toán trong kỳ chưa khóa: có nhật ký trước/sau. Kỳ đã khóa: không sửa, không hủy, không thêm.
 
-### US5: Dâng hiến đứng tên (P2)
+### US5: Dâng hiến đứng tên (P1)
 
-Là Thủ quỹ, tôi muốn ghi người dâng cho các khoản chuyển khoản có ghi tên, để sau này tín hữu xem được lịch sử dâng của mình (`007`).
+Là Thủ quỹ, tôi muốn ghi người dâng cho các khoản chuyển khoản có ghi tên, để ban điều hành (Head Unit, Core Team Leader, Core Team) biết ai dâng bao nhiêu.
 
 - **Given** một bút toán thu, **when** tôi gắn một người trong danh sách Hội Thánh (tra tên), **then** khoản đó thuộc lịch sử dâng của người đó.
 - Dâng ẩn danh (tiền mặt trong biên bản) không gắn tên.
-- Tên người dâng chỉ hiện với người xem được tài chính.
-- (câu hỏi mở 4: Hội Thánh có cần theo dõi dâng hiến theo từng người không.)
+- Tên và số tiền của từng người dâng chỉ hiện với người xem được toàn bộ (Thủ quỹ, Core Team Leader, Core Team, Head Unit). Staff Team và người dùng admin khác chỉ thấy tổng.
+- Tín hữu tự xem lịch sử dâng của mình: chưa làm (xem `007`).
 
-### US6: Import sao kê ngân hàng (P2)
+### US6: (bỏ ở v0.3)
 
-Là Thủ quỹ, tôi muốn tải file sao kê (CSV hoặc Excel) để không phải gõ từng giao dịch chuyển khoản.
-
-- **Given** tôi tải file sao kê của một tài khoản ngân hàng, **then** hệ thống hiện bảng xem trước: ngày, số tiền, nội dung chuyển khoản; giao dịch đã có trong sổ (cùng ngày, số tiền, mã giao dịch) được đánh dấu trùng và bỏ chọn sẵn.
-- **Given** tôi gán quỹ (và người dâng nếu có) cho từng dòng rồi xác nhận, **then** các dòng được chọn thành bút toán; báo tổng số đã thêm, đã bỏ qua.
-- File sai định dạng: báo lỗi, không ghi gì. File chỉ đọc trong trình duyệt và không lưu lại.
-- (câu hỏi mở 8: ngân hàng nào, mẫu file nào.)
+Import sao kê ngân hàng: không làm. Giữ nguyên số của các user story sau.
 
 ### US7: Duyệt chi (P2)
 
 Là người đề nghị chi, tôi muốn gửi đề nghị và biết khi nào được duyệt. Là người duyệt, tôi muốn thấy các đề nghị chờ duyệt.
 
-- **Given** một đề nghị chi (số tiền, quỹ, mục đích, chứng từ), **then** nó chờ người duyệt theo quy trình (câu hỏi mở 2).
+- **Given** một khoản chi từ 5.000.000đ trở xuống, **then** Thủ quỹ ghi sổ thẳng, không cần duyệt.
+- **Given** một đề nghị chi **trên 5.000.000đ** (số tiền, quỹ, mục đích, chứng từ), **then** nó chờ Head Unit duyệt; Thủ quỹ không ghi sổ khoản chi trên hạn mức khi chưa có đề nghị đã duyệt. Hạn mức là cấu hình (ban đầu 5.000.000đ), Head Unit đổi được.
+- Người gửi đề nghị chi: mọi người dùng admin (*diễn giải*, chờ duyệt).
 - **Given** người duyệt chấp thuận, **then** Thủ quỹ thấy đề nghị trong danh sách "đã duyệt, chờ chi" và ghi sổ khoản chi từ đó; khoản chi liên kết với đề nghị.
 - **Given** người duyệt từ chối kèm lý do, **then** người đề nghị thấy lý do.
 - Không ai duyệt đề nghị của chính mình.
@@ -114,15 +115,17 @@ Là Thủ quỹ, tôi muốn khóa sổ sau khi đối chiếu xong một tháng
 - **Given** tôi khóa sổ tháng 11, **then** mọi bút toán có ngày trong tháng 11 chỉ còn xem; thêm, sửa, hủy đều bị từ chối, kể cả gọi thẳng API.
 - **Given** còn biên bản đã xác nhận mà chưa ghi sổ trong tháng, **then** hệ thống cảnh báo trước khi khóa.
 - Khóa theo thứ tự: không khóa tháng 12 khi tháng 11 còn mở.
-- Mở lại kỳ đã khóa theo câu hỏi mở 6; có nhật ký và lý do.
+- **Given** một kỳ đã khóa, **when** Thủ quỹ, Core Team hoặc Head Unit mở lại kèm lý do, **then** kỳ mở cho tới khi khóa lại; việc mở lại, lý do và mọi sửa đổi sau đó có nhật ký; báo cáo tháng ghi "đã mở lại" kèm người và ngày.
 
 ### US9: Báo cáo (P1)
 
-Là Head Unit, Core Team hoặc Thủ quỹ, tôi muốn xem thu chi theo tháng, năm và theo từng quỹ.
+Là Head Unit, Core Team hoặc Thủ quỹ, tôi muốn xem thu chi theo tháng, quý, năm và theo từng quỹ.
 
 - **Given** tôi chọn một tháng, **then** thấy cho từng quỹ: số dư đầu kỳ, tổng thu, tổng chi, số dư cuối kỳ, và chi tiết theo loại thu chi; bút toán đã hủy hiện riêng.
 - **Given** tôi chọn một năm, **then** thấy bảng 12 tháng theo quỹ và biểu đồ thu chi.
 - **Given** báo cáo, **when** tôi xuất **Excel** hoặc **PDF**, **then** file có tên Hội Thánh, kỳ báo cáo, ngày xuất, người xuất; số tiền định dạng VND.
+- **Given** tôi chọn một quý, **then** thấy bảng tổng kết chi tiêu trong quý; **when** tôi xuất file chi tiết các khoản chi trong quý, **then** có file Excel/PDF để gửi Hội Thánh. File này **không** đưa lên trang công khai.
+- **Given** tôi là người dùng admin khác (không xem được toàn bộ), **then** tôi thấy trang tổng: tổng thu, tổng chi, số dư theo quỹ, theo tháng và quý; không thấy từng bút toán, tên người dâng, chứng từ, không xuất được file chi tiết.
 - Số dư trong báo cáo luôn khớp tổng các bút toán (kiểm thử tự động).
 
 ### US10: Bình luận và đối chiếu (P2)
@@ -141,7 +144,7 @@ Là Core Team phụ trách Ban Thủ Quỹ, tôi muốn bình luận trên báo 
 - Hai Thủ quỹ sửa cùng một bút toán: người lưu sau được báo đã thay đổi.
 - Hủy một bút toán sinh từ biên bản: biên bản trở lại trạng thái "đã xác nhận, chưa ghi sổ".
 - Người kiểm đếm bị gỡ nhiệm vụ khi biên bản đang chờ: biên bản vẫn giữ tên họ, người khác xác nhận được.
-- Mất mạng khi đang nhập biên bản trên điện thoại: dữ liệu đã gõ không mất khi gửi lại (câu hỏi mở 9 nếu cần dùng hoàn toàn ngoại tuyến).
+- Mất mạng khi đang nhập biên bản trên điện thoại: báo lỗi, dữ liệu đã gõ vẫn trên màn hình để gửi lại. Không làm chế độ ngoại tuyến.
 - Tiền ngoại tệ: ngoài phạm vi; mọi số tiền là VND.
 
 ## Ngoài phạm vi
@@ -149,7 +152,9 @@ Là Core Team phụ trách Ban Thủ Quỹ, tôi muốn bình luận trên báo 
 - Nhận dâng hiến trực tuyến qua cổng thanh toán (backlog; xem điều khoản Vercel Hobby).
 - Kế toán kép đầy đủ, hóa đơn VAT, bảng lương, thuế.
 - Ngân sách năm và so sánh với thực chi (có thể thêm sau).
-- Nối trực tiếp với ngân hàng (API); chỉ import file sao kê.
+- Nối trực tiếp với ngân hàng (API) và **import file sao kê**: Thủ quỹ nhập tay các khoản chuyển khoản.
+- Nối danh sách quỹ với thông tin dâng hiến trên trang công khai; kêu gọi dâng hiến công khai.
+- Kiểm đếm theo mệnh giá; chế độ ngoại tuyến.
 - Tín hữu xem lịch sử dâng của mình: `007-member-portal`.
 - Mẫu báo cáo riêng cho hệ phái (chưa thuộc hệ phái nào).
 
@@ -159,16 +164,15 @@ Là Core Team phụ trách Ban Thủ Quỹ, tôi muốn bình luận trên báo 
 - 2026-12-07: Đã biết ba quỹ (tự trị, truyền giáo, nhân sự), mỗi quỹ một tài khoản ngân hàng.
 - 2026-12-07: Nhật ký tài chính lưu đủ trước/sau, chỉ hiện với người xem được tài chính.
 - 2026-12-08: Core Team phụ trách Ban Thủ Quỹ nhận báo cáo, bình luận, đối chiếu chéo, không sửa sổ sách.
-
-## Câu hỏi mở
-
-1. **Danh sách quỹ chính thức** (ngoài ba quỹ đã biết) và quỹ nào nhận tiền dâng trong buổi nhóm. (cần trước plan)
-2. **Quy trình duyệt chi**: khoản nào cần duyệt (mọi khoản, hay trên một hạn mức)? Ai duyệt (Head Unit, Core Team Leader, hai người)? Người đề nghị chi là ai (Trưởng ban, bất kỳ người dùng admin)? (cần trước plan; nếu chưa chốt, US7 tách sang sau)
-3. Biên bản kiểm đếm có cần **đếm theo mệnh giá** (số tờ 500.000đ, 200.000đ...) hay chỉ tổng theo quỹ? (cần trước plan)
-4. Có cần **dâng hiến đứng tên** (US5) không, và tín hữu có được xem lịch sử dâng của mình không (`007`)? (cần trước plan)
-5. Thêm hoặc ngưng một quỹ: Thủ quỹ tự làm, hay cần Head Unit duyệt? (cần trước plan)
-6. **Mở lại kỳ đã khóa**: có cho phép không; nếu có, ai làm (Head Unit) và có cần hai người không? (cần trước plan)
-7. Có nối danh sách quỹ với các quỹ hiện trên trang Dâng hiến công khai không? (chốt ở plan)
-8. Ngân hàng của các tài khoản và **mẫu file sao kê** (tên cột, chỉ cột; không gửi dữ liệu thật). (cần trước task import)
-9. Trang kiểm đếm có cần chạy khi **không có mạng** (lưu tạm, gửi sau) không? (chốt ở plan)
-10. Có cần **loại thu chi** cố định (ví dụ: dâng hiến, quà tặng, điện nước, lương, truyền giáo...) để báo cáo theo loại không? Danh sách do ai quản lý? (cần trước plan)
+- 2026-12-10 (chủ dự án trả lời):
+    - Duyệt chi: khoản từ một hạn mức trở lên cần Head Unit duyệt; dưới hạn mức Thủ quỹ ghi thẳng.
+    - Kiểm đếm chỉ nhập tổng theo quỹ, không theo mệnh giá (Hội Thánh chủ yếu dùng tài khoản ngân hàng, vẫn có lúc dùng tiền mặt).
+    - Có dâng hiến đứng tên. Thủ quỹ, Core Team Leader, Core Team, Head Unit thấy toàn bộ; mọi người dùng admin khác (kể cả Staff Team) chỉ thấy tổng thu chi theo quỹ, không công khai.
+    - Báo cáo cho Hội Thánh: bảng tổng kết chi tiêu theo quý và file chi tiết các khoản chi trong quý xuất ra để gửi, không đưa lên website.
+    - Thêm, ngưng quỹ: Thủ quỹ, Core Team, Head Unit.
+    - Mở lại kỳ đã khóa: được, do Thủ quỹ, Core Team hoặc Head Unit, có lý do và nhật ký.
+    - Có loại thu chi, Thủ quỹ quản lý danh sách.
+    - Không cần chạy khi không có mạng.
+    - Tiền dâng buổi nhóm vào quỹ tự trị. Hạn mức duyệt chi: **trên 5.000.000đ**.
+    - Không import sao kê ngân hàng; file Excel xuất ra dựa trên số liệu đã nhập trong admin.
+    - Không nối quỹ với trang Dâng hiến công khai; trang công khai có phần quản lý riêng về sau; chưa kêu gọi dâng hiến công khai.
