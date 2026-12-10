@@ -25,7 +25,8 @@ type Named = { name_en: string | null; name_vi: string | null };
 
 /**
  * A person's profile (004 US2, US4): details, household, groups and the milestone
- * timeline. Edit links and milestone changes for members.manage only. Pastoral notes
+ * timeline. Edit links for members.manage, milestone changes for milestones.manage (v1.5,
+ * D32). Pastoral notes
  * (US7) only for pastoral_notes.access: without it the section is absent, no count.
  */
 export default async function PersonPage({
@@ -33,6 +34,7 @@ export default async function PersonPage({
 }: PageProps<"/admin/people/[id]">) {
     const user = await requireAnyPermission(HOUSEHOLD_PAGE_PERMISSIONS);
     const canManage = can(user, "members.manage");
+    const canMarkMilestones = can(user, "milestones.manage");
     const { id } = await params;
     if (!z.uuid().safeParse(id).success) notFound();
     const t = await getTranslations("Members");
@@ -252,7 +254,7 @@ export default async function PersonPage({
                 </h2>
                 <MilestoneTimeline
                     personId={p.id}
-                    canManage={canManage}
+                    canManage={canMarkMilestones}
                     types={types.data.map((ty) => ({
                         code: ty.code,
                         name: name(ty),

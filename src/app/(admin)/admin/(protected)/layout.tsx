@@ -2,6 +2,7 @@ import { Logo } from "@/components/brand/Logo";
 import { AdminHeader } from "@/components/admin/AdminHeader";
 import { AdminNav } from "@/components/admin/AdminNav";
 import { visibleNavItems } from "@/components/admin/nav-items";
+import { myGroupOverview } from "@/lib/members/my-groups";
 import { can, requireActiveUser } from "@/lib/auth/permissions";
 import { createClient } from "@/lib/supabase/server";
 
@@ -18,9 +19,14 @@ export default async function ProtectedLayout({
     children,
 }: LayoutProps<"/admin">) {
     const user = await requireActiveUser();
-    const items = visibleNavItems((p) => can(user, p));
+    const supabase = await createClient();
+    // My cell groups / My departments show only when the user has such a group (D30).
+    const myGroups = await myGroupOverview(supabase);
+    const items = visibleNavItems(
+        (p) => can(user, p),
+        myGroups.map((g) => g.kind),
+    );
     if (can(user, "member_changes.review")) {
-        const supabase = await createClient();
         const { data, error } = await supabase.rpc(
             "pending_member_change_count",
         );

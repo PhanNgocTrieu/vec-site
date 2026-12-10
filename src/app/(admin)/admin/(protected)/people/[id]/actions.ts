@@ -44,12 +44,12 @@ async function typeIsActive(supabase: Client, code: string) {
     return data !== null;
 }
 
-/** Adds a milestone to a person (members.manage, 004 US4). */
+/** Adds a milestone to a person (milestones.manage, 004 US4 v1.5). */
 export async function addMilestone(
     personId: string,
     input: MilestoneInput,
 ): Promise<MilestoneActionResult> {
-    await requirePermission("members.manage");
+    await requirePermission("milestones.manage");
     if (!isUuid(personId)) return { ok: false, error: "notFound" };
     const parsed = milestoneSchema.safeParse(input);
     if (!parsed.success) return { ok: false, error: "invalid" };
@@ -70,14 +70,14 @@ export async function addMilestone(
 }
 
 /**
- * Changes a milestone's date or note (members.manage). Its type may only change to a type
+ * Changes a milestone's date or note (milestones.manage). Its type may only change to a type
  * in use; keeping an archived type is allowed.
  */
 export async function updateMilestone(
     milestoneId: string,
     input: MilestoneInput,
 ): Promise<MilestoneActionResult> {
-    await requirePermission("members.manage");
+    await requirePermission("milestones.manage");
     if (!isUuid(milestoneId)) return { ok: false, error: "notFound" };
     const parsed = milestoneSchema.safeParse(input);
     if (!parsed.success) return { ok: false, error: "invalid" };
@@ -112,11 +112,11 @@ export async function updateMilestone(
     return { ok: true };
 }
 
-/** Removes a milestone entered by mistake (members.manage). The audit log keeps it. */
+/** Removes a milestone entered by mistake (milestones.manage). The audit log keeps it. */
 export async function deleteMilestone(
     milestoneId: string,
 ): Promise<MilestoneActionResult> {
-    await requirePermission("members.manage");
+    await requirePermission("milestones.manage");
     if (!isUuid(milestoneId)) return { ok: false, error: "notFound" };
 
     const supabase = await createClient();

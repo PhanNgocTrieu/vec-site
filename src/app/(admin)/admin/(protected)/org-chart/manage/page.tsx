@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { can, requirePermission } from "@/lib/auth/permissions";
+import { ORG_CHART_BLOCKS, orgChartBlocks } from "@/lib/org-chart/blocks";
 import { createClient } from "@/lib/supabase/server";
 import {
     AddHolder,
     ArchiveButton,
+    BlockDescriptionForm,
     BoardForm,
     EndTerm,
     ReportsTo,
@@ -30,8 +32,10 @@ const bySortOrder = (
 
 /**
  * Edit the org chart (org_chart.manage, 004 US6): boards and their automatic members,
- * roles, who holds each role since when, and who each holder and each group reports to
- * (spec v1.2: the lines of the drawn chart). A place here never grants permissions.
+ * roles, who holds each role since when and each board's term history, who each holder
+ * and each group reports to (spec v1.2; the colours of the drawn chart since v1.5), and
+ * the job description of each block (v1.5, plan D28). A place here never grants
+ * permissions.
  */
 export default async function ManageOrgChartPage() {
     const user = await requirePermission("org_chart.manage");
@@ -58,6 +62,24 @@ export default async function ManageOrgChartPage() {
     if (error) throw error;
     const boards = data.sort(bySortOrder);
     const boardNames = new Map(boards.map((b) => [b.id, name(b)]));
+    const roleName = (e: Named & { kind: string }) =>
+        e.kind === "group_lead"
+            ? t("groupLead", { group: name(e) })
+            : e.kind === "group_deputy"
+              ? t("groupDeputy", { group: name(e) })
+              : name(e);
+    const [blocks, ...histories] = await Promise.all([
+        orgChartBlocks(supabase),
+        ...boards.map(async (b) => {
+            const { data: rows, error: e } = await supabase.rpc(
+                "org_chart_history",
+                { p_board_id: b.id },
+            );
+            if (e) throw e;
+            return [b.id, rows] as const;
+        }),
+    ]);
+    const history = new Map(histories);
 
     // Lines go to people holding a role in an active board (the boxes of the chart).
     const holders = new Map<string, string>();
@@ -101,6 +123,49 @@ export default async function ManageOrgChartPage() {
                     {t("manageIntro")}
                 </p>
             </div>
+
+            <section
+                aria-labelledby="block-descriptions"
+                data-block-descriptions
+                className="flex flex-col gap-4 rounded-lg border p-4"
+            >
+                <div className="flex flex-col gap-1">
+                    <h2
+                        id="block-descriptions"
+                        className="text-lg font-semibold"
+                    >
+                        {t("blocksTitle")}
+                    </h2>
+                    <p className="text-muted-foreground max-w-prose text-sm">
+                        {t("blocksIntro")}
+                    </p>
+                </div>
+                {ORG_CHART_BLOCKS.map((code) => (
+                    <details
+                        key={code}
+                        data-block={code}
+                        className="border-t pt-3 text-sm"
+                    >
+                        <summary className="cursor-pointer font-medium">
+                            {t("editDescriptionOf", {
+                                block: t(`blocks.${code}`),
+                            })}
+                        </summary>
+                        <div className="mt-3 max-w-xl">
+                            <BlockDescriptionForm
+                                code={code}
+                                blockName={t(`blocks.${code}`)}
+                                defaults={{
+                                    descriptionEn:
+                                        blocks.get(code)?.descriptionEn ?? "",
+                                    descriptionVi:
+                                        blocks.get(code)?.descriptionVi ?? "",
+                                }}
+                            />
+                        </div>
+                    </details>
+                ))}
+            </section>
 
             {boards.map((board) => {
                 const automatic = [
@@ -264,6 +329,50 @@ export default async function ManageOrgChartPage() {
                         ))}
 
                         <details className="border-t pt-3 text-sm">
+                            <summary className="cursor-pointer font-medium">
+                                {t("history")}
+                            </summary>
+                            {(history.get(board.id) ?? []).length === 0 ? (
+                                <p className="text-muted-foreground mt-2">
+                                    {t("noHistory")}
+                                </p>
+                            ) : (
+                                <ul
+                                    aria-label={t("historyOf", {
+                                        board: name(board),
+                                    })}
+                                    className="mt-2 flex flex-col gap-1"
+                                >
+                                    {(history.get(board.id) ?? []).map(
+                                        (h, i) => (
+                                            <li key={i} data-term>
+                                                {h.full_name}
+                                                <span className="text-muted-foreground">
+                                                    {" · "}
+                                                    {roleName(h)}
+                                                    {" · "}
+                                                    {h.ended_on
+                                                        ? t("period", {
+                                                              from: date(
+                                                                  h.started_on,
+                                                              ),
+                                                              to: date(
+                                                                  h.ended_on,
+                                                              ),
+                                                          })
+                                                        : t("since", {
+                                                              date: date(
+                                                                  h.started_on,
+                                                              ),
+                                                          })}
+                                                </span>
+                                            </li>
+                                        ),
+                                    )}
+                                </ul>
+                            )}
+                        </details>
+                        <details className="text-sm">
                             <summary className="cursor-pointer font-medium">
                                 {t("addRole")}
                             </summary>

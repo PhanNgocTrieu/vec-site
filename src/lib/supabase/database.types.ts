@@ -487,6 +487,34 @@ export type Database = {
                     },
                 ];
             };
+            org_chart_blocks: {
+                Row: {
+                    code: string;
+                    created_at: string;
+                    description_en: string | null;
+                    description_vi: string | null;
+                    sort_order: number;
+                    updated_at: string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    code: string;
+                    created_at?: string;
+                    description_en?: string | null;
+                    description_vi?: string | null;
+                    sort_order: number;
+                    updated_at?: string;
+                };
+                Update: {
+                    code?: string;
+                    created_at?: string;
+                    description_en?: string | null;
+                    description_vi?: string | null;
+                    sort_order?: number;
+                    updated_at?: string;
+                };
+                Relationships: [];
+            };
             pastoral_notes: {
                 Row: {
                     author_id: string;
@@ -1059,6 +1087,17 @@ export type Database = {
                 Args: { direction: number; target_title_id: string };
                 Returns: undefined;
             };
+            my_group_overview: {
+                Args: Record<PropertyKey, never>;
+                Returns: {
+                    group_id: string;
+                    kind: string;
+                    member_count: number;
+                    name_en: string;
+                    name_vi: string;
+                    relation: string;
+                }[];
+            };
             my_group_role: { Args: { p_group_id: string }; Returns: string };
             my_member_change_requests: {
                 Args: Record<PropertyKey, never>;
@@ -1071,6 +1110,18 @@ export type Database = {
                     reason: string;
                     reviewed_at: string;
                     status: string;
+                }[];
+            };
+            my_milestones: {
+                Args: Record<PropertyKey, never>;
+                Returns: {
+                    id: string;
+                    name_en: string;
+                    name_vi: string;
+                    note: string;
+                    occurred_on: string;
+                    precision: string;
+                    type_code: string;
                 }[];
             };
             my_permissions: {

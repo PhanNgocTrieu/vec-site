@@ -3,11 +3,14 @@
 import { z } from "zod";
 import { can, requirePermission } from "@/lib/auth/permissions";
 import { lookupPeople, type PersonChoice } from "@/lib/members/lookup";
+import { ORG_CHART_BLOCKS, type OrgChartBlock } from "@/lib/org-chart/blocks";
 import { createClient } from "@/lib/supabase/server";
 import {
+    blockDescriptionSchema,
     boardRoleSchema,
     boardSchema,
     termDateSchema,
+    type BlockDescriptionInput,
     type BoardInput,
     type BoardRoleInput,
 } from "@/lib/validation/org-chart";
@@ -294,5 +297,34 @@ export async function setGroupReportsTo(
     if (error) return failure(error.code, "Set group reporting line");
     return data.length
         ? { ok: true, id: groupId }
+        : { ok: false, error: "notFound" };
+}
+
+/**
+ * Saves the job description of one of the six blocks of the org chart (org_chart.manage,
+ * spec v1.5 US6, plan D28). An empty text clears it; the audit trigger logs the change.
+ */
+export async function updateBlockDescription(
+    code: OrgChartBlock,
+    input: BlockDescriptionInput,
+): Promise<OrgChartActionResult> {
+    await requirePermission("org_chart.manage");
+    if (!ORG_CHART_BLOCKS.includes(code))
+        return { ok: false, error: "notFound" };
+    const parsed = blockDescriptionSchema.safeParse(input);
+    if (!parsed.success) return { ok: false, error: "invalid" };
+
+    const supabase = await createClient();
+    const { data, error } = await supabase
+        .from("org_chart_blocks")
+        .update({
+            description_en: parsed.data.descriptionEn || null,
+            description_vi: parsed.data.descriptionVi || null,
+        })
+        .eq("code", code)
+        .select("code");
+    if (error) return failure(error.code, "Update block description");
+    return data.length
+        ? { ok: true, id: code }
         : { ok: false, error: "notFound" };
 }

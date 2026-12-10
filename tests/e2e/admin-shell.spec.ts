@@ -16,7 +16,8 @@ import {
 test.skip(!process.env.SUPABASE_SECRET_KEY, "needs Supabase local");
 
 const DASHBOARD = "/admin";
-const MY_GROUPS = "/admin/my-groups";
+const MY_CELL_GROUPS = "/admin/my-cell-groups";
+const MY_DEPARTMENTS = "/admin/my-departments";
 const PEOPLE = "/admin/people";
 const MEMBER_CHANGES = "/admin/member-changes";
 const USERS = "/admin/users";
@@ -28,6 +29,8 @@ const DEPARTMENTS = "/admin/departments";
 const ORG_CHART = "/admin/org-chart";
 const AUDIT = "/admin/audit-log";
 const ACCOUNT = "/admin/account";
+// Every user's own milestones (004 T035, plan D32).
+const MY_MILESTONES = "/admin/my-milestones";
 
 // 004 T030 (US13, plan D27): menu order top, Management, Self, System; Households open
 // from the Members page; Groups split into Cell groups and Departments.
@@ -44,6 +47,7 @@ const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
             CELL_GROUPS,
             DEPARTMENTS,
             ACCOUNT,
+            MY_MILESTONES,
             AUDIT,
         ],
     ],
@@ -57,6 +61,9 @@ const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
             CELL_GROUPS,
             DEPARTMENTS,
             ACCOUNT,
+            MY_MILESTONES,
+            // Every cell group reports to the Core Team Leader (Care, T031).
+            MY_CELL_GROUPS,
             AUDIT,
         ],
     ],
@@ -69,17 +76,30 @@ const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
             CELL_GROUPS,
             DEPARTMENTS,
             ACCOUNT,
+            MY_MILESTONES,
+            // Leads Sơn Trà (PIC); Media and Translation report to him (Care).
+            MY_CELL_GROUPS,
+            MY_DEPARTMENTS,
             AUDIT,
         ],
     ],
-    // Group leads and deputies: My groups (004 T023), the name lookup and groups read-only
-    // (T026, plan D24), no other member pages or org chart (T021, D18).
+    // Group leads and deputies: My cell groups / My departments by their own groups (004
+    // T031), the name lookup and groups read-only (T026, plan D24), no other member pages
+    // or org chart (T021, D18).
     [
         "leader",
-        [DASHBOARD, PEOPLE, CELL_GROUPS, DEPARTMENTS, ACCOUNT, MY_GROUPS],
+        [
+            DASHBOARD,
+            PEOPLE,
+            CELL_GROUPS,
+            DEPARTMENTS,
+            ACCOUNT,
+            MY_MILESTONES,
+            MY_CELL_GROUPS,
+        ],
     ],
-    ["staffNoResponsibility", [DASHBOARD, ACCOUNT]],
-    // The fake Treasurer is also a group lead: the name lookup, groups and the org chart.
+    ["staffNoResponsibility", [DASHBOARD, ACCOUNT, MY_MILESTONES]],
+    // The fake Treasurer has the group lead position but no person record: no "my" lists.
     [
         "treasurer",
         [
@@ -89,7 +109,7 @@ const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
             CELL_GROUPS,
             DEPARTMENTS,
             ACCOUNT,
-            MY_GROUPS,
+            MY_MILESTONES,
         ],
     ],
     [
@@ -101,11 +121,14 @@ const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
             CELL_GROUPS,
             DEPARTMENTS,
             ACCOUNT,
-            MILESTONE_TYPES,
+            MY_MILESTONES,
+            // The fake Secretary's person leads Worship Team (PIC, T031). Milestone types:
+            // System admin only (T035).
+            MY_DEPARTMENTS,
         ],
     ],
-    ["media", [DASHBOARD, ORG_CHART, ACCOUNT]],
-    ["counter", [DASHBOARD, ORG_CHART, ACCOUNT]],
+    ["media", [DASHBOARD, ORG_CHART, ACCOUNT, MY_MILESTONES]],
+    ["counter", [DASHBOARD, ORG_CHART, ACCOUNT, MY_MILESTONES]],
     [
         "sysadmin",
         [
@@ -116,13 +139,14 @@ const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
             CELL_GROUPS,
             DEPARTMENTS,
             ACCOUNT,
+            MY_MILESTONES,
             TITLES,
             USERS,
             MILESTONE_TYPES,
             AUDIT,
         ],
     ],
-    ["multi", [DASHBOARD, ORG_CHART, ACCOUNT]],
+    ["multi", [DASHBOARD, ORG_CHART, ACCOUNT, MY_MILESTONES]],
 ];
 
 test("each fake account sees exactly its menu", async ({
@@ -302,8 +326,9 @@ test("the menu is a sidebar on desktop and a drawer on mobile", async ({
     await expect(page.locator("aside")).toBeHidden();
     await openMenu.click();
     const drawer = page.getByRole("dialog");
-    // Eleven entries (004 T030: no Households entry, Groups split in two).
-    await expect(drawer.getByRole("link")).toHaveCount(11);
+    // Twelve entries (004 T030: no Households entry, Groups split in two; T035: My
+    // milestones).
+    await expect(drawer.getByRole("link")).toHaveCount(12);
     await expect(
         drawer.getByRole("list", { name: "Management" }),
     ).toBeVisible();

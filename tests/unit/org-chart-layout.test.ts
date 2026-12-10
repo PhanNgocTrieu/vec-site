@@ -15,6 +15,8 @@ const labels: ChartLabels = {
     deputies: (names) => `Deputy: ${names}`,
     noLead: "No lead yet",
     assembly: (count) => `The Assembly · ${count} active people`,
+    systemAdmin: "System admin",
+    nobody: "Nobody yet",
 };
 
 // Shaped like the fake data: Head Unit, Core Team (leader, two deacons), groups.
@@ -86,6 +88,7 @@ const input: ChartInput = {
         },
     ],
     assembly: 13,
+    systemAdmins: ["Admin One"],
 };
 
 const box = (boxes: Box[], id: string) => {
@@ -103,7 +106,7 @@ const overlap = (a: Box, b: Box) =>
 
 describe("org chart layout", () => {
     const layout = layoutOrgChart(input, labels);
-    const { boxes, edges } = layout;
+    const { boxes } = layout;
 
     it("draws tiers top-down: Head Unit, Core Team, groups, assembly", () => {
         const head = box(boxes, "board:head");
@@ -142,7 +145,7 @@ describe("org chart layout", () => {
             inside(box(boxes, "group:s1"), box(boxes, "section:small_group")),
         ).toBe(true);
         const leaves = boxes.filter(
-            (b) => b.kind !== "board" && b.kind !== "section",
+            (b) => !["board", "section", "admins"].includes(b.kind),
         );
         for (const [i, a] of leaves.entries())
             for (const b of leaves.slice(i + 1))
@@ -163,35 +166,35 @@ describe("org chart layout", () => {
         );
     });
 
-    it("draws one line per reporting line, from the box up to the person", () => {
-        const pairs = edges.map((e) => `${e.from}→${e.to}`).sort();
-        expect(pairs).toEqual(
-            [
-                "person:core:leader→person:head:pastor",
-                "person:core:a→person:core:leader",
-                "person:core:b→person:core:leader",
-                "group:m0→person:core:a",
-                "group:m1→person:core:a",
-                "group:m2→person:core:b",
-                "group:m3→person:core:b",
-                "group:m4→person:core:b",
-                "group:s1→person:core:leader",
-            ].sort(),
-        );
-        for (const e of edges) {
-            const from = box(boxes, e.from);
-            const to = box(boxes, e.to);
-            const [first, last] = [e.points[0], e.points.at(-1)!];
-            expect(first[1]).toBe(from.y); // leaves the top of the box
-            expect(last[1]).toBe(to.y + to.h); // ends at the bottom of the person
-            expect(last[0]).toBeGreaterThan(to.x);
-            expect(last[0]).toBeLessThan(to.x + to.w);
-            // Only horizontal and vertical segments.
-            for (const [i, p] of e.points.slice(1).entries()) {
-                const q = e.points[i];
-                expect(p[0] === q[0] || p[1] === q[1]).toBe(true);
-            }
+    it("gives each person a colour in order, and each group its person's colour (v1.5)", () => {
+        const colour = (id: string) => box(boxes, id).colour;
+        expect(
+            ["head:pastor", "core:leader", "core:a", "core:b"].map((id) =>
+                colour(`person:${id}`),
+            ),
+        ).toEqual([0, 1, 2, 3]);
+        expect(colour("group:m0")).toBe(colour("person:core:a"));
+        expect(colour("group:m4")).toBe(colour("person:core:b"));
+        expect(colour("group:s1")).toBe(colour("person:core:leader"));
+        // No reporting line: neutral.
+        expect(colour("group:s2")).toBeUndefined();
+    });
+
+    it("puts the System admin block apart, on the right, with its people", () => {
+        const admins = box(boxes, "admins");
+        expect(admins.lines[0].text).toBe("System admin");
+        expect(box(boxes, "admin:0").lines[0].text).toBe("Admin One");
+        expect(inside(box(boxes, "admin:0"), admins)).toBe(true);
+        for (const id of [
+            "board:head",
+            "board:core",
+            "section:small_group",
+            "assembly",
+        ]) {
+            const b = box(boxes, id);
+            expect(b.x + b.w).toBeLessThan(admins.x);
         }
+        expect(admins.x + admins.w).toBeLessThanOrEqual(layout.width);
     });
 
     it("shows leads and deputies in a group box, or that it has no lead", () => {
@@ -228,22 +231,27 @@ describe("org chart layout", () => {
                     },
                 ],
                 assembly: 0,
+                systemAdmins: [],
             },
             labels,
         );
         expect(
             looped.boxes.filter((b) => b.id.startsWith("person:")),
         ).toHaveLength(2);
-        expect(looped.edges.some((e) => e.from === "group:g")).toBe(false);
+        expect(box(looped.boxes, "group:g").colour).toBeUndefined();
+        expect(box(looped.boxes, "admin:0").lines[0].text).toBe("Nobody yet");
     });
 
-    it("draws only the assembly when there is nothing else", () => {
+    it("draws only the assembly and the System admin block when there is nothing else", () => {
         const empty = layoutOrgChart(
-            { boards: [], groups: [], assembly: 0 },
+            { boards: [], groups: [], assembly: 0, systemAdmins: [] },
             labels,
         );
-        expect(empty.boxes.map((b) => b.kind)).toEqual(["assembly"]);
-        expect(empty.edges).toEqual([]);
+        expect(empty.boxes.map((b) => b.kind)).toEqual([
+            "assembly",
+            "admin",
+            "admins",
+        ]);
     });
 });
 
@@ -282,6 +290,7 @@ describe("org chart SVG", () => {
                     ],
                     groups: [],
                     assembly: 1,
+                    systemAdmins: [],
                 },
                 labels,
             ),
@@ -296,16 +305,18 @@ describe("org chart SVG", () => {
         );
     });
 
-    it("draws an arrow per reporting line and labels the image", () => {
+    it("draws no lines, colours boxes from the palette, and labels the image", () => {
         const layout = layoutOrgChart(input, labels);
         const svg = renderOrgChartSvg(layout, {
             title: "Org chart",
             description: "d",
         });
-        expect(svg.match(/<polyline /g)).toHaveLength(layout.edges.length);
+        expect(svg).not.toMatch(/<(polyline|line|path|marker)\b/);
         expect(svg).toContain(
-            'data-from="group:s1" data-to="person:core:leader"',
+            '<g data-box="person:core:leader" data-colour="2">',
         );
+        expect(svg).toContain('<g data-box="group:s1" data-colour="2">');
+        expect(svg).toContain('<g data-box="group:s2" data-colour="">');
         expect(svg).toContain('role="img"');
         expect(svg).toContain('<title id="org-chart-title">Org chart</title>');
     });

@@ -26,9 +26,9 @@ test("the lead sees contact details, adds and removes a member, but not leads or
         await page
             .getByRole("navigation", { name: "Admin menu" })
             .first()
-            .getByRole("link", { name: "My groups" })
+            .getByRole("link", { name: "My cell groups" })
             .click();
-        await expect(page).toHaveURL(/\/admin\/my-groups$/);
+        await expect(page).toHaveURL(/\/admin\/my-cell-groups$/);
         const item = page.locator("[data-my-group]");
         await expect(item).toHaveCount(1);
         await expect(item).toContainText("Your role: Lead");
@@ -149,10 +149,10 @@ test("no longer lead: the group is gone on the next load; others cannot open the
         queryLocal(
             `update public.group_members set ended_on = current_date where group_id = '${HAI_CHAU}' and person_id = '${LONG}' and role = 'lead' and ended_on is null returning id`,
         );
-        await page.goto("/admin/my-groups");
+        await page.goto("/admin/my-cell-groups");
         await expect(
             page.getByText(
-                "You are not the lead or deputy of any group right now.",
+                "You do not lead, help lead or supervise any cell group right now.",
             ),
         ).toBeVisible();
         await page.goto(`/admin/my-groups/${HAI_CHAU}`);
@@ -162,10 +162,10 @@ test("no longer lead: the group is gone on the next load; others cannot open the
             }),
         ).toBeVisible();
 
-        // Core Team has no My groups (not a group lead position).
+        // Core Team works on groups from the group pages, not the lead's page.
         const other = await deacon.newPage();
         await signInAs(deacon, fakeUsers.deacon, baseURL!);
-        await other.goto("/admin/my-groups");
+        await other.goto(`/admin/my-groups/${HAI_CHAU}`);
         await expect(other).toHaveURL(/\/admin\/forbidden$/);
     } finally {
         queryLocal(
@@ -174,4 +174,57 @@ test("no longer lead: the group is gone on the next load; others cannot open the
         await leader.close();
         await deacon.close();
     }
+});
+
+// 004 T031 (US10 v1.5, plan D30): My cell groups and My departments, PIC and Care.
+test("Core Team sees the group they lead (PIC) and the ministries reporting to them (Care)", async ({
+    page,
+    context,
+    baseURL,
+}) => {
+    // Seed: deacon@ (Vietnamese) is Nguyễn Văn An, lead of Sơn Trà; Media Team and
+    // Translation Team report to him.
+    await signInAs(context, fakeUsers.deacon, baseURL!);
+    await page.goto("/admin/my-cell-groups");
+    const pic = page.getByRole("region", { name: "Đảm nhiệm (PIC)" });
+    await expect(pic.locator("[data-my-group]")).toHaveCount(1);
+    await expect(pic).toContainText("Vai trò của bạn: Trưởng");
+    await expect(
+        page.getByRole("region", { name: "Giám sát (Care)" }),
+    ).toHaveCount(0);
+
+    await page.goto("/admin/my-departments");
+    await expect(
+        page.getByRole("region", { name: "Đảm nhiệm (PIC)" }),
+    ).toHaveCount(0);
+    const care = page.getByRole("region", { name: "Giám sát (Care)" });
+    await expect(care.getByRole("link")).toHaveText([
+        "Ban Thông Dịch",
+        "Ban Truyền Thông",
+    ]);
+    // A Care group opens the group page, where Core Team edits it.
+    await care.getByRole("link", { name: "Ban Truyền Thông" }).click();
+    await expect(page).toHaveURL(/\/admin\/groups\/[0-9a-f-]+$/);
+    await expect(
+        page.getByRole("form", { name: "Thông tin nhóm" }),
+    ).toBeVisible();
+});
+
+test("an account without groups has no My cell groups or My departments", async ({
+    page,
+    context,
+    baseURL,
+}) => {
+    // The fake Media account has no person record.
+    await signInAs(context, fakeUsers.media, baseURL!);
+    await page.goto("/admin");
+    const menu = page.getByRole("navigation", { name: "Admin menu" }).first();
+    await expect(menu.getByRole("link", { name: "Dashboard" })).toBeVisible();
+    await expect(
+        menu.getByRole("link", { name: /^My (cell groups|departments)$/ }),
+    ).toHaveCount(0);
+    await page.goto("/admin/my-departments");
+    await expect(
+        page.getByText("Your account is not linked to a person"),
+    ).toBeVisible();
 });

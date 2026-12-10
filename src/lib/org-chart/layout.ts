@@ -1,8 +1,10 @@
 /**
  * Layout of the drawn org chart (004 spec v1.2 US6, plan D22): fixed tiers from the top
  * (management boards, then ministries and small groups side by side, then the assembly),
- * boxes in rows, orthogonal lines for the reporting lines. Pure: no DOM, no fonts, so the
- * same layout serves the page and the phone image, and unit tests can check it.
+ * boxes in rows, and the System admin block apart on the right. Since v1.5 (plan D28) no
+ * lines at all: each person in the boards has a colour of the palette (in order) and each
+ * group takes the colour of the person it reports to. Pure: no DOM, no fonts, so the same
+ * layout serves the page and the phone image, and unit tests can check it.
  */
 
 export type ChartPerson = {
@@ -25,6 +27,8 @@ export type ChartInput = {
     boards: ChartBoard[];
     groups: ChartGroup[];
     assembly: number;
+    /** Names of the active System admins (their own block, v1.5). */
+    systemAdmins: string[];
 };
 export type ChartLabels = {
     ministries: string;
@@ -36,25 +40,38 @@ export type ChartLabels = {
     noLead: string;
     /** "The assembly · {count} active people" */
     assembly: (count: number) => string;
+    systemAdmin: string;
+    /** Shown in the System admin block when nobody holds it. */
+    nobody: string;
 };
 
 export type TextLine = { text: string; bold?: boolean; muted?: boolean };
+/** Number of colours in the palette (--org-1 … --org-6). */
+export const ORG_COLOURS = 6;
+
 export type Box = {
     id: string;
-    kind: "board" | "head" | "person" | "section" | "group" | "assembly";
+    kind:
+        | "board"
+        | "person"
+        | "section"
+        | "group"
+        | "assembly"
+        | "admins"
+        | "admin";
     x: number;
     y: number;
     w: number;
     h: number;
     /** Text inside the box; for board and section containers, the title at the top. */
     lines: TextLine[];
+    /** Palette index (0-based) of a person, or of a group reporting to a person. */
+    colour?: number;
 };
-export type Edge = { from: string; to: string; points: [number, number][] };
 export type ChartLayout = {
     width: number;
     height: number;
     boxes: Box[];
-    edges: Edge[];
 };
 
 export const FONT_SIZE = 14;
@@ -70,8 +87,8 @@ const ROW_GAP = 36;
 const BOARD_GAP = 36;
 const SECTION_GAP = 32;
 const MAX_GROUP_COLS = 3;
-const LANE_GAP = 10;
 const ASSEMBLY_H = 44;
+const ADMIN_H = 40;
 const MIN_WIDTH = 640;
 /** Average glyph width as a share of the font size (Latin and Vietnamese text). */
 const CHAR_WIDTH = 0.52;
@@ -185,12 +202,17 @@ export function layoutOrgChart(
     );
 
     const boxes: Box[] = [];
-    const edges: Edge[] = [];
-    const personBox = new Map<string, Box>();
+    // One colour per person, in board order; a person in two boards keeps the first.
+    const colourOf = new Map<string, number>();
+    for (const { rows } of boards)
+        for (const row of rows)
+            for (const p of row)
+                if (!colourOf.has(p.id))
+                    colourOf.set(p.id, colourOf.size % ORG_COLOURS);
     let y = PAD;
 
-    // Management boards, top-down. The first board is the head (highlighted).
-    boards.forEach(({ board, rows }, index) => {
+    // Management boards, top-down.
+    boards.forEach(({ board, rows }) => {
         const top = y;
         let rowY = top + TITLE_H;
         const people: Box[] = [];
@@ -199,7 +221,8 @@ export function layoutOrgChart(
             for (const p of row) {
                 const box: Box = {
                     id: `person:${board.id}:${p.id}`,
-                    kind: index === 0 ? "head" : "person",
+                    kind: "person",
+                    colour: colourOf.get(p.id),
                     x,
                     y: rowY,
                     w: PERSON_W,
@@ -215,8 +238,6 @@ export function layoutOrgChart(
                     ],
                 };
                 people.push(box);
-                // A person in two boards: lines go to the first (higher) one.
-                if (!personBox.has(p.id)) personBox.set(p.id, box);
                 x += PERSON_W + GAP;
             }
             rowY += PERSON_H + ROW_GAP;
@@ -235,50 +256,11 @@ export function layoutOrgChart(
         y = top + h + BOARD_GAP;
     });
 
-    // People reporting to people.
-    for (const { board } of boards) {
-        for (const p of board.people) {
-            const child = boxes.find(
-                (b) => b.id === `person:${board.id}:${p.id}`,
-            );
-            const parent = p.reportsTo ? personBox.get(p.reportsTo) : undefined;
-            if (!child || !parent || parent === child) continue;
-            const cx = child.x + child.w / 2;
-            const px = parent.x + parent.w / 2;
-            const parentBottom = parent.y + parent.h;
-            const midY = (parentBottom + child.y) / 2;
-            edges.push({
-                from: child.id,
-                to: parent.id,
-                points: [
-                    [cx, child.y],
-                    [cx, midY],
-                    [px, midY],
-                    [px, parentBottom],
-                ],
-            });
-        }
-    }
-
-    // A channel above the groups: one lane per person groups report to.
-    const targets = [
-        ...new Set(
-            input.groups
-                .map((g) => g.reportsTo)
-                .filter((id): id is string => !!id && personBox.has(id)),
-        ),
-    ].sort((a, b) => personBox.get(a)!.x - personBox.get(b)!.x);
-    // Under the last board (or at the top when there is none).
-    const channelTop = boards.length ? y - BOARD_GAP + 8 : y;
-    const groupsTop =
-        channelTop + Math.max(BOARD_GAP, (targets.length + 1) * LANE_GAP + 12);
-    const laneY = (id: string) =>
-        channelTop + (targets.indexOf(id) + 1) * LANE_GAP;
+    const groupsTop = y;
 
     // Ministries and small groups side by side.
     let sectionX = PAD + (contentWidth - groupsWidth) / 2;
     let groupsBottom = groupsTop;
-    const groupBox = new Map<string, { box: Box; row: number }>();
     for (const s of sections) {
         const w = sectionWidth(s.cols);
         const rows = Math.ceil(s.groups.length / s.cols);
@@ -296,54 +278,20 @@ export function layoutOrgChart(
         s.groups.forEach((g, i) => {
             const row = Math.floor(i / s.cols);
             const col = i % s.cols;
-            const box: Box = {
+            boxes.push({
                 id: `group:${g.id}`,
                 kind: "group",
+                // Neutral when it reports to nobody in the chart.
+                colour: g.reportsTo ? colourOf.get(g.reportsTo) : undefined,
                 x: sectionX + CONTAINER_PAD + col * (GROUP_W + GAP),
                 y: groupsTop + TITLE_H + row * (groupH + ROW_GAP),
                 w: GROUP_W,
                 h: groupH,
                 lines: groupLines.get(g.id) ?? [],
-            };
-            boxes.push(box);
-            groupBox.set(g.id, { box, row });
+            });
         });
         groupsBottom = Math.max(groupsBottom, groupsTop + h);
         sectionX += w + SECTION_GAP;
-    }
-
-    // Groups reporting to people: up (through the gap left of the box on lower rows),
-    // along their lane, then up into the person. Several lines into one person spread out.
-    const incoming = new Map<string, number>();
-    const incomingTotal = new Map<string, number>();
-    for (const g of input.groups)
-        if (g.reportsTo && personBox.has(g.reportsTo))
-            incomingTotal.set(
-                g.reportsTo,
-                (incomingTotal.get(g.reportsTo) ?? 0) + 1,
-            );
-    for (const g of input.groups) {
-        const placed = groupBox.get(g.id);
-        const target = g.reportsTo ? personBox.get(g.reportsTo) : undefined;
-        if (!placed || !target || !g.reportsTo) continue;
-        const { box, row } = placed;
-        const n = incomingTotal.get(g.reportsTo) ?? 1;
-        const i = incoming.get(g.reportsTo) ?? 0;
-        incoming.set(g.reportsTo, i + 1);
-        const spread = Math.min(12, (target.w - 40) / Math.max(1, n));
-        const tx = target.x + target.w / 2 + (i - (n - 1) / 2) * spread;
-        const lane = laneY(g.reportsTo);
-        const cx = box.x + box.w / 2;
-        const points: [number, number][] = [[cx, box.y]];
-        if (row > 0) {
-            const above = box.y - ROW_GAP / 2;
-            const gutter = box.x - GAP / 2;
-            points.push([cx, above], [gutter, above], [gutter, lane]);
-        } else {
-            points.push([cx, lane]);
-        }
-        points.push([tx, lane], [tx, target.y + target.h]);
-        edges.push({ from: box.id, to: target.id, points });
     }
 
     // The assembly underneath everything.
@@ -358,10 +306,45 @@ export function layoutOrgChart(
         lines: [{ text: labels.assembly(input.assembly), bold: true }],
     });
 
+    // The System admin block, apart on the right, from the top.
+    const adminX = PAD + contentWidth + SECTION_GAP;
+    const adminW = PERSON_W + 2 * CONTAINER_PAD;
+    const adminNames = input.systemAdmins.length
+        ? input.systemAdmins
+        : [labels.nobody];
+    adminNames.forEach((name, i) =>
+        boxes.push({
+            id: `admin:${i}`,
+            kind: "admin",
+            x: adminX + CONTAINER_PAD,
+            y: PAD + TITLE_H + i * (ADMIN_H + GAP / 2),
+            w: PERSON_W,
+            h: ADMIN_H,
+            lines: wrap(name, PERSON_W - 16, 1).map((text) => ({
+                text,
+                bold: input.systemAdmins.length > 0,
+                muted: input.systemAdmins.length === 0,
+            })),
+        }),
+    );
+    const adminH =
+        TITLE_H +
+        adminNames.length * ADMIN_H +
+        (adminNames.length - 1) * (GAP / 2) +
+        CONTAINER_PAD;
+    boxes.push({
+        id: "admins",
+        kind: "admins",
+        x: adminX,
+        y: PAD,
+        w: adminW,
+        h: adminH,
+        lines: [{ text: labels.systemAdmin, bold: true }],
+    });
+
     return {
-        width: contentWidth + 2 * PAD,
-        height: assemblyY + ASSEMBLY_H + PAD,
+        width: adminX + adminW + PAD,
+        height: Math.max(assemblyY + ASSEMBLY_H, PAD + adminH) + PAD,
         boxes,
-        edges,
     };
 }

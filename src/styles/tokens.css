@@ -14,6 +14,16 @@
     --brand-gold-text: #8a6314;
     --brand-on-dark: #ffffff;
 
+    /* Org chart (004 plan D28): one colour per person in the management boards; the groups
+       reporting to them share it. All carry white text (contrast on white text: 5.42,
+       14.11, 5.47, 8.02, 7.10, 6.70 to 1). Mirrored in brand-colors.ts for the chart image. */
+    --org-1: #8a6314;
+    --org-2: #1b2a4e;
+    --org-3: #0f766e;
+    --org-4: #9f1239;
+    --org-5: #6d28d9;
+    --org-6: #1d4ed8;
+
     /* Semantic colours (used by shadcn/ui components) */
     --background: oklch(1 0 0);
     --foreground: oklch(0.145 0 0);

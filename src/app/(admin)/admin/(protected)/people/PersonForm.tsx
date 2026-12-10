@@ -42,11 +42,14 @@ export function PersonForm({
     version,
     defaults,
     memberships = [],
+    canMarkMilestones = false,
 }: {
     personId?: string;
     version?: number;
     defaults: PersonInput;
     memberships?: string[];
+    /** milestones.manage (plan D32): offer the milestone that goes with leaving. */
+    canMarkMilestones?: boolean;
 }) {
     const t = useTranslations("Members");
     const router = useRouter();
@@ -59,7 +62,10 @@ export function PersonForm({
         formState: { errors },
     } = useForm<PersonInput>({
         resolver: zodResolver(personSchema),
-        defaultValues: defaults,
+        defaultValues: {
+            ...defaults,
+            addMilestone: canMarkMilestones && defaults.addMilestone,
+        },
     });
 
     const activity = watch("activity");
@@ -243,24 +249,26 @@ export function PersonForm({
                 {text("email", EMAIL_MAX, { type: "email" })}
             </div>
 
-            {leaving && (
+            {leaving && (canMarkMilestones || memberships.length > 0) && (
                 <div
                     data-leaving
                     className="flex flex-col gap-3 rounded-lg border p-3 text-sm"
                 >
-                    <label className="flex items-center gap-2">
-                        <input
-                            type="checkbox"
-                            className="size-4"
-                            {...register("addMilestone")}
-                        />
-                        {t("leaving.addMilestone", {
-                            milestone: t(
-                                `leaving.milestone.${MILESTONE_FOR_ACTIVITY[activity as "moved_away" | "deceased"]}`,
-                            ),
-                        })}
-                    </label>
-                    {addMilestone && (
+                    {canMarkMilestones && (
+                        <label className="flex items-center gap-2">
+                            <input
+                                type="checkbox"
+                                className="size-4"
+                                {...register("addMilestone")}
+                            />
+                            {t("leaving.addMilestone", {
+                                milestone: t(
+                                    `leaving.milestone.${MILESTONE_FOR_ACTIVITY[activity as "moved_away" | "deceased"]}`,
+                                ),
+                            })}
+                        </label>
+                    )}
+                    {canMarkMilestones && addMilestone && (
                         <div className="flex max-w-xs flex-col gap-2">
                             <Label htmlFor="milestoneOn">
                                 {t("fields.milestoneOn")}

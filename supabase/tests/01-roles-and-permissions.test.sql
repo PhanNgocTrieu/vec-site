@@ -36,8 +36,8 @@ select set_eq(
           'members.import', 'members.erase', 'groups.view', 'groups.manage',
           'org_chart.view', 'org_chart.manage', 'pastoral_notes.access',
           'groups.manage_reporting', 'my_groups.access', 'member_changes.review',
-          'groups.comment_all', 'milestone_types.manage'],
-    '20 permissions (001 and 004)'
+          'groups.comment_all', 'milestone_types.manage', 'milestones.manage'],
+    '21 permissions (001 and 004)'
 );
 select is(
     (select count(*)::int from public.positions where name_en = '' or name_vi = ''),
@@ -71,7 +71,10 @@ select set_eq(
         'deacon:groups.manage_reporting',
         'leader:my_groups.access',
         -- 004 T026 (plan D24): name lookup and read-only groups
-        'leader:members.lookup', 'leader:groups.view'
+        'leader:members.lookup', 'leader:groups.view',
+        -- 004 T035 (plan D32): milestones
+        'pastoral_team:milestones.manage', 'core_team_leader:milestones.manage',
+        'deacon:milestones.manage'
     ],
     'position permissions match the plan'
 );
@@ -96,7 +99,6 @@ select set_eq(
         'system_admin:org_chart.view', 'system_admin:org_chart.manage',
         -- 004 T019
         'system_admin:member_changes.review', 'system_admin:milestone_types.manage',
-        'secretary:milestone_types.manage',
         -- 004 T029
         'secretary:groups.comment_all', 'system_admin:groups.comment_all'
     ],
@@ -145,7 +147,7 @@ set local role authenticated;
 set local request.jwt.claims = '{"sub": "00000000-0000-0000-0000-000000000001", "role": "authenticated"}';
 
 select is((select count(*)::int from public.positions), 5, 'signed-in user reads positions');
-select is((select count(*)::int from public.responsibility_permissions), 30, 'signed-in user reads responsibility permissions');
+select is((select count(*)::int from public.responsibility_permissions), 29, 'signed-in user reads responsibility permissions');
 select throws_ok(
     $$insert into public.positions (code, name_en, name_vi, sort_order) values ('boss', 'Boss', 'Sếp', 99)$$,
     '42501',

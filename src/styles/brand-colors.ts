@@ -8,3 +8,13 @@ export const brandColors = {
     goldText: "#8a6314",
     onDark: "#ffffff",
 } as const;
+
+/** The org chart palette (--org-1 … --org-6 in tokens.css, plan D28), in order. */
+export const orgColors = [
+    "#8a6314",
+    "#1b2a4e",
+    "#0f766e",
+    "#9f1239",
+    "#6d28d9",
+    "#1d4ed8",
+] as const;

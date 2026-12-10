@@ -21,11 +21,15 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import type { PersonChoice } from "@/lib/members/lookup";
+import type { OrgChartBlock } from "@/lib/org-chart/blocks";
 import {
+    BLOCK_DESCRIPTION_MAX,
     BOARD_NAME_MAX,
     SORT_ORDER_MAX,
+    blockDescriptionSchema,
     boardRoleSchema,
     boardSchema,
+    type BlockDescriptionInput,
     type BoardInput,
     type BoardRoleInput,
 } from "@/lib/validation/org-chart";
@@ -40,6 +44,7 @@ import {
     setBoardRoleArchived,
     setGroupReportsTo,
     setTermReportsTo,
+    updateBlockDescription,
     updateBoard,
     updateBoardRole,
     type OrgChartActionResult,
@@ -316,6 +321,103 @@ export function RoleForm({
                 </div>
             </form>
         </FormProvider>
+    );
+}
+
+/** The job description of one org chart block, in both languages (plan D28). */
+export function BlockDescriptionForm({
+    code,
+    blockName,
+    defaults,
+}: {
+    code: OrgChartBlock;
+    blockName: string;
+    defaults: BlockDescriptionInput;
+}) {
+    const t = useTranslations("OrgChart");
+    const router = useRouter();
+    const prefix = useId();
+    const [pending, startTransition] = useTransition();
+    const [result, setResult] = useState<OrgChartActionResult | null>(null);
+    const {
+        register,
+        handleSubmit,
+        reset,
+        formState: { errors, isDirty },
+    } = useForm<BlockDescriptionInput>({
+        resolver: zodResolver(blockDescriptionSchema),
+        defaultValues: defaults,
+    });
+
+    const onSubmit = handleSubmit((values) => {
+        setResult(null);
+        startTransition(async () => {
+            const res = await updateBlockDescription(code, values);
+            setResult(res);
+            if (!res.ok) return;
+            reset(values);
+            router.refresh();
+        });
+    });
+
+    return (
+        <form
+            onSubmit={onSubmit}
+            noValidate
+            aria-label={t("descriptionOf", { block: blockName })}
+            className="flex flex-col gap-3"
+        >
+            <ErrorBox result={result} />
+            {result?.ok && !isDirty && (
+                <p
+                    aria-live="polite"
+                    className="bg-success/10 text-success rounded-lg p-3 text-sm"
+                >
+                    {t("saved")}
+                </p>
+            )}
+            {(["descriptionVi", "descriptionEn"] as const).map((name) => {
+                const error = errors[name]?.message;
+                return (
+                    <div key={name} className="flex flex-col gap-2">
+                        <Label htmlFor={`${prefix}-${name}`}>
+                            {t(`fields.${name}`)}
+                        </Label>
+                        <textarea
+                            id={`${prefix}-${name}`}
+                            rows={3}
+                            maxLength={BLOCK_DESCRIPTION_MAX}
+                            className={`${FIELD} h-auto py-2`}
+                            {...(error
+                                ? {
+                                      "aria-invalid": true,
+                                      "aria-describedby": `${prefix}-${name}-error`,
+                                  }
+                                : {})}
+                            {...register(name)}
+                        />
+                        {error && (
+                            <p
+                                id={`${prefix}-${name}-error`}
+                                className="text-destructive text-sm"
+                            >
+                                {t(`errors.${error}`)}
+                            </p>
+                        )}
+                    </div>
+                );
+            })}
+            <div>
+                <Button
+                    type="submit"
+                    className="h-10 px-4"
+                    disabled={pending}
+                    aria-label={t("saveDescriptionOf", { block: blockName })}
+                >
+                    {t("save")}
+                </Button>
+            </div>
+        </form>
     );
 }
 

@@ -97,7 +97,8 @@ test.describe("as the Secretary", () => {
             await expect(page).toHaveURL(/\/admin\/people\?done=saved$/);
             await expect(page.getByText("Changes saved.")).toBeVisible();
 
-            // Moved away: the form offers the milestone; the person leaves the default list.
+            // Moved away: the person leaves the default list. The Secretary is not offered
+            // the milestone: Head Unit and Core Team mark milestones (004 T035, plan D32).
             await page.goto(`/admin/people/${id}/edit`);
             await expect(page.getByLabel("Other name")).toHaveValue(
                 "Fake Nick",
@@ -105,7 +106,7 @@ test.describe("as the Secretary", () => {
             await page.getByLabel("Status").selectOption("moved_away");
             await expect(
                 page.getByLabel("Also add the milestone “Moved away”"),
-            ).toBeChecked();
+            ).toHaveCount(0);
             await page.getByRole("button", { name: "Save changes" }).click();
             await expect(page).toHaveURL(/done=saved/);
 
@@ -119,7 +120,7 @@ test.describe("as the Secretary", () => {
                 queryLocal<{ type_code: string }>(
                     `select type_code from public.milestones where person_id = '${id}'`,
                 ).map((m) => m.type_code),
-            ).toEqual(["moved_out"]);
+            ).toEqual([]);
         } finally {
             cleanUp(name);
         }

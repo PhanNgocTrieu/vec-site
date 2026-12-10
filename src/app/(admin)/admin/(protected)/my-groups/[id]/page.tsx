@@ -13,13 +13,14 @@ import {
     type GroupRole,
 } from "@/lib/validation/group";
 import { MyGroupMembers } from "./MyGroupMembers";
+import { MY_GROUP_LIST_PATH } from "../MyGroupList";
 
 // Admin pages render per request (see the admin layout).
 export const instant = false;
 
 export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations("MyGroups");
-    return { title: t("title") };
+    return { title: t("groupTitle") };
 }
 
 /**
@@ -84,7 +85,7 @@ export default async function MyGroupPage({
         <section className="flex flex-col gap-8">
             <div className="flex flex-col gap-1">
                 <Link
-                    href="/admin/my-groups"
+                    href={MY_GROUP_LIST_PATH[group.kind as GroupKind]}
                     className="text-brand-gold-text text-sm font-medium underline underline-offset-4"
                 >
                     {t("backToList")}

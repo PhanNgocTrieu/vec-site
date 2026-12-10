@@ -3,9 +3,11 @@ import { fakeUsers } from "@fake-data/fixtures/users";
 import { queryLocal } from "./helpers/db";
 import { signInAs } from "./helpers/supabase-session";
 
-// 004 T010: the profile page, milestones and milestone types (spec US2, US4). Exclusive:
-// it adds a person and a milestone type, which would change what parallel tests count.
-// Everything made here is named "Fake T010 …" and removed afterwards.
+// 004 T010: the profile page, milestones and milestone types (spec US2, US4). Since T035
+// (plan D32) the Head Unit and Core Team mark milestones and only the System admin edits
+// milestone types. Exclusive: it adds people, milestones and a milestone type, which would
+// change what parallel tests count. Everything made here is named "Fake T010 …" or "Fake
+// T035 …" and removed afterwards.
 test.skip(!process.env.SUPABASE_SECRET_KEY, "needs Supabase local");
 
 const suffix = () => Math.random().toString(36).slice(2, 8);
@@ -39,13 +41,18 @@ async function addMilestone(
 test("milestones with partial dates, in order, filterable, with archived types kept", async ({
     page,
     context,
+    browser,
     baseURL,
 }) => {
     const name = `Fake T010 ${suffix()}`;
     const typeEn = `Fake T010 type ${suffix()}`;
     const id = addPerson(name);
+    // Milestone types in a second window, as the System admin.
+    const adminContext = await browser.newContext();
+    const admin = await adminContext.newPage();
     try {
-        await signInAs(context, fakeUsers.secretary, baseURL!);
+        await signInAs(context, fakeUsers.pastoral, baseURL!);
+        await signInAs(adminContext, fakeUsers.sysadmin, baseURL!);
 
         // From the list, the name opens the profile.
         await page.goto(`/admin/people?q=${encodeURIComponent(name)}`);
@@ -98,19 +105,18 @@ test("milestones with partial dates, in order, filterable, with archived types k
         ).toHaveText(["06/1949", "03/1950"]);
 
         // A new type, used, then archived: no longer offered, still shown.
-        await page.goto("/admin/settings/milestone-types");
-        const add = page.getByRole("form", { name: "Add a milestone type" });
+        await admin.goto("/admin/settings/milestone-types");
+        const add = admin.getByRole("form", { name: "Add a milestone type" });
         await add.getByLabel("Name in English").fill(typeEn);
         await add.getByLabel("Name in Vietnamese").fill(`${typeEn} (vi)`);
         await add.getByRole("button", { name: "Add type" }).click();
-        await expect(page.getByText(`${typeEn} (vi)`)).toBeVisible();
+        await expect(admin.getByText(`${typeEn} (vi)`)).toBeVisible();
 
         await page.goto(`/admin/people/${id}`);
         await addMilestone(page, typeEn, { year: "1960" });
-        await page.goto("/admin/settings/milestone-types");
-        await page.getByRole("button", { name: `Archive ${typeEn}` }).click();
+        await admin.getByRole("button", { name: `Archive ${typeEn}` }).click();
         await expect(
-            page.getByRole("button", { name: `Use ${typeEn} again` }),
+            admin.getByRole("button", { name: `Use ${typeEn} again` }),
         ).toBeVisible();
 
         await page.goto(`/admin/people/${id}`);
@@ -135,6 +141,7 @@ test("milestones with partial dates, in order, filterable, with archived types k
             timeline(page).locator("[data-milestone-type]"),
         ).toHaveText(["Came to faith", "Baptism"]);
     } finally {
+        await adminContext.close();
         queryLocal(`delete from public.people where id = '${id}' returning id`);
         queryLocal(
             `delete from public.milestone_types where name_en = '${typeEn}' returning code`,
@@ -142,30 +149,136 @@ test("milestones with partial dates, in order, filterable, with archived types k
     }
 });
 
-test("a Deacon sees the profile without edit buttons; a group lead does not open it", async ({
+test("a Deacon marks milestones but does not edit the record; a group lead does not open it", async ({
     page,
     context,
     baseURL,
 }) => {
-    await signInAs(context, fakeUsers.deacon, baseURL!);
-    await page.goto(`/admin/people/${AN}`);
-    await expect(
-        page.getByRole("heading", { name: "Nguyễn Văn An", level: 1 }),
-    ).toBeVisible();
-    // The Deacon's language is Vietnamese.
-    await expect(page.getByRole("region", { name: "Cột mốc" })).toContainText(
-        "Báp-têm",
-    );
-    await expect(page.getByRole("link", { name: /^Sửa/ })).toHaveCount(0);
-    await expect(
-        page.getByRole("button", { name: /Sửa|Xóa|Thêm/ }),
-    ).toHaveCount(0);
-    await page.goto("/admin/settings/milestone-types");
-    await expect(page).toHaveURL(/\/admin\/forbidden$/);
+    const name = `Fake T035 ${suffix()}`;
+    const id = addPerson(name);
+    try {
+        await signInAs(context, fakeUsers.deacon, baseURL!);
+        await page.goto(`/admin/people/${AN}`);
+        await expect(
+            page.getByRole("heading", { name: "Nguyễn Văn An", level: 1 }),
+        ).toBeVisible();
+        // The Deacon's language is Vietnamese.
+        const milestones = page.getByRole("region", { name: "Cột mốc" });
+        await expect(milestones).toContainText("Báp-têm");
+        await expect(page.getByRole("link", { name: /^Sửa/ })).toHaveCount(0);
+        await expect(
+            milestones.getByRole("button", { name: "Sửa cột mốc Báp-têm" }),
+        ).toBeVisible();
+
+        // Core Team marks a milestone without approval (004 T035, plan D32).
+        await page.goto(`/admin/people/${id}`);
+        await page.getByRole("button", { name: "Thêm cột mốc" }).click();
+        const form = page.getByRole("form", { name: "Thêm cột mốc" });
+        await form.getByLabel("Cột mốc").selectOption({ label: "Báp-têm" });
+        await form.getByLabel("Năm").fill("2020");
+        await form.getByRole("button", { name: "Lưu cột mốc" }).click();
+        await expect(form).toBeHidden();
+        await expect(
+            page
+                .getByRole("region", { name: "Cột mốc" })
+                .locator("[data-milestone-type]"),
+        ).toHaveText(["Báp-têm"]);
+        expect(
+            queryLocal<{ type_code: string }>(
+                `select type_code from public.milestones where person_id = '${id}'`,
+            ).map((m) => m.type_code),
+        ).toEqual(["baptized"]);
+        await page.goto("/admin/settings/milestone-types");
+        await expect(page).toHaveURL(/\/admin\/forbidden$/);
+    } finally {
+        queryLocal(`delete from public.people where id = '${id}' returning id`);
+    }
 
     await context.clearCookies();
     // Group leads do not open profiles at all (004 T021, plan D18).
     await signInAs(context, fakeUsers.leader, baseURL!);
     await page.goto(`/admin/people/${AN}`);
     await expect(page).toHaveURL(/\/admin\/forbidden$/);
+});
+
+test("the Secretary does not mark milestones or edit their types (004 T035)", async ({
+    page,
+    context,
+    baseURL,
+}) => {
+    await signInAs(context, fakeUsers.secretary, baseURL!);
+    await page.goto(`/admin/people/${AN}`);
+    await expect(timeline(page)).toContainText("Baptism");
+    await expect(
+        timeline(page).getByRole("button", { name: /milestone/i }),
+    ).toHaveCount(0);
+    await page.goto("/admin/settings/milestone-types");
+    await expect(page).toHaveURL(/\/admin\/forbidden$/);
+});
+
+test("the Head Unit is offered the milestone when someone moves away (004 T035)", async ({
+    page,
+    context,
+    baseURL,
+}) => {
+    const name = `Fake T035 ${suffix()}`;
+    const id = addPerson(name);
+    try {
+        await signInAs(context, fakeUsers.pastoral, baseURL!);
+        await page.goto(`/admin/people/${id}/edit`);
+        await page.getByLabel("Status").selectOption("moved_away");
+        await expect(
+            page.getByLabel("Also add the milestone “Moved away”"),
+        ).toBeChecked();
+        await page.getByRole("button", { name: "Save changes" }).click();
+        await expect(page).toHaveURL(/done=saved/);
+        expect(
+            queryLocal<{ type_code: string }>(
+                `select type_code from public.milestones where person_id = '${id}'`,
+            ).map((m) => m.type_code),
+        ).toEqual(["moved_out"]);
+    } finally {
+        queryLocal(`delete from public.people where id = '${id}' returning id`);
+    }
+});
+
+test("each user reads their own milestones under My milestones (004 T035)", async ({
+    page,
+    context,
+    baseURL,
+}) => {
+    // A group lead opens it from the menu and sees their own milestone, though not others'.
+    await signInAs(context, fakeUsers.leader, baseURL!);
+    await page.goto("/admin");
+    await page
+        .getByRole("navigation", { name: "Admin menu" })
+        .first()
+        .getByRole("link", { name: "My milestones" })
+        .click();
+    await expect(page).toHaveURL(/\/admin\/my-milestones$/);
+    await expect(page.locator("[data-my-milestone]")).toHaveText([
+        /^24\/12\/2018 · Baptism/,
+    ]);
+
+    // The Deacon's record (An): three seeded milestones, oldest first, in Vietnamese, read
+    // only here.
+    await context.clearCookies();
+    await signInAs(context, fakeUsers.deacon, baseURL!);
+    await page.goto("/admin/my-milestones");
+    await expect(page.locator("[data-my-milestone]")).toHaveText([
+        /^2008 · Tin Chúa/,
+        /^12\/04\/2009 · Báp-têm/,
+        /^06\/2017 · Gia nhập Hội Thánh/,
+    ]);
+    await expect(
+        page.getByRole("main").getByRole("button", { name: /Sửa|Xóa|Thêm/ }),
+    ).toHaveCount(0);
+
+    // No person record: told why nothing is shown.
+    await context.clearCookies();
+    await signInAs(context, fakeUsers.media, baseURL!);
+    await page.goto("/admin/my-milestones");
+    await expect(
+        page.getByText("Your account is not linked to a person"),
+    ).toBeVisible();
 });
