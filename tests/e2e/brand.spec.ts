@@ -8,10 +8,14 @@ test("home page shows the logo in brand colours", async ({ page }) => {
         "fill",
         "var(--brand-gold)",
     );
-    // The logo keeps its own colours; headings use the interface navy (#23364d, 010 D1).
+    // The logo keeps its own colours; headings use the interface navy (#23364d, 010 D1),
+    // except the title on the navy hero, which is white (010 D12).
+    await expect(
+        page.getByRole("heading", { name: "Welcome to our church family" }),
+    ).toHaveCSS("color", "rgb(35, 54, 77)");
     await expect(page.getByRole("heading", { level: 1 })).toHaveCSS(
         "color",
-        "rgb(35, 54, 77)",
+        "rgb(255, 255, 255)",
     );
 });
 

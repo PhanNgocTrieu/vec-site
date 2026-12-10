@@ -20,10 +20,10 @@ export async function PublicFooter() {
         isPlaceholder(value) ? placeholder : value;
 
     return (
-        <footer className="text-muted-foreground border-t text-sm">
-            <div className="mx-auto grid max-w-5xl gap-6 px-4 py-8 sm:px-6 md:grid-cols-3">
+        <footer className="bg-navy text-surface/80 mt-auto text-sm">
+            <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-3">
                 <div className="flex flex-col gap-1">
-                    <p className="text-heading font-medium">
+                    <p className="text-surface font-medium">
                         {t("churchName")}
                     </p>
                     <p>{t("vision")}</p>
@@ -33,14 +33,14 @@ export async function PublicFooter() {
                 </div>
 
                 <div className="flex flex-col gap-1">
-                    <h2 className="text-heading font-medium">
+                    <h2 className="text-surface font-medium">
                         {t("footer.services")}
                     </h2>
                     <ServiceTimes variant="compact" />
                 </div>
 
                 <div className="flex flex-col gap-1">
-                    <h2 className="text-heading font-medium">
+                    <h2 className="text-surface font-medium">
                         {t("footer.contact")}
                     </h2>
                     <p>
@@ -57,7 +57,7 @@ export async function PublicFooter() {
                     </p>
                     <p>
                         {church.contactName && (
-                            <span className="text-foreground">
+                            <span className="text-surface">
                                 {church.contactName}:{" "}
                             </span>
                         )}
@@ -92,7 +92,7 @@ export async function PublicFooter() {
                     )}
                     <Link
                         href="/privacy"
-                        className="text-heading mt-2 font-medium underline underline-offset-4"
+                        className="text-surface mt-2 font-medium underline underline-offset-4"
                     >
                         {t("footer.privacy")}
                     </Link>
