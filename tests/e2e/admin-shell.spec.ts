@@ -334,11 +334,11 @@ test("the menu is a sidebar on desktop and a drawer on mobile", async ({
     await expect(
         drawer.getByRole("list", { name: "Management" }),
     ).toBeVisible();
-    await drawer.getByRole("link", { name: "My account" }).click();
+    await drawer.getByRole("link", { name: "Personal information" }).click();
     await expect(page).toHaveURL(/\/admin\/account$/);
     await expect(drawer).toBeHidden();
     await expect(
-        page.getByRole("heading", { name: "My account" }),
+        page.getByRole("heading", { name: "Personal information" }),
     ).toBeVisible();
 });
 
@@ -399,7 +399,7 @@ test("an account disabled while signed in is signed out on its next step", async
     if (testInfo.project.name === "mobile") {
         await page.getByRole("button", { name: "Open menu" }).click();
     }
-    await page.getByRole("link", { name: "My account" }).click();
+    await page.getByRole("link", { name: "Personal information" }).click();
     await expect(page).toHaveURL(/\/admin\/login\?error=disabled$/);
     await expect(page.getByRole("main").getByRole("alert")).toHaveText(
         "This account has been disabled. Contact the church administrator.",

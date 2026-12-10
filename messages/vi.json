@@ -234,7 +234,7 @@
             "users": "Người dùng",
             "titles": "Chức danh",
             "auditLog": "Nhật ký thao tác",
-            "account": "Tài khoản của tôi",
+            "account": "Thông tin cá nhân",
             "myMilestones": "Cột mốc của tôi",
             "milestoneTypes": "Loại cột mốc",
             "waiting": "{count} đang chờ",
@@ -274,7 +274,8 @@
         }
     },
     "Account": {
-        "title": "Tài khoản của tôi",
+        "title": "Thông tin cá nhân",
+        "settingsHeading": "Thiết lập tài khoản",
         "fullName": "Họ tên",
         "language": "Ngôn ngữ",
         "languageHint": "Dùng cho trang quản lý và email gửi cho bạn, trên mọi thiết bị.",
@@ -290,6 +291,20 @@
             "nameRequired": "Hãy nhập họ tên.",
             "nameTooLong": "Họ tên quá dài (tối đa 120 ký tự).",
             "failed": "Không lưu được. Hãy thử lại."
+        }
+    },
+    "MyDetails": {
+        "title": "Thông tin của tôi",
+        "intro": "Thông tin của bạn trong danh sách Hội Thánh. Thay đổi được lưu ngay; Hội Thánh xem được ai đã sửa gì. Đức tin, sinh hoạt và gia đình do những người chăm sóc bạn cập nhật: hãy báo họ nếu có gì chưa đúng.",
+        "save": "Lưu thông tin của tôi",
+        "saved": "Đã lưu.",
+        "reload": "Mở lại trang",
+        "notLinked": "Tài khoản của bạn chưa được gắn với một người trong danh sách Hội Thánh nên chưa có thông tin để sửa ở đây. Hãy nhờ Quản trị hệ thống gắn tài khoản.",
+        "errors": {
+            "notLinked": "Tài khoản của bạn chưa được gắn với một người trong danh sách Hội Thánh. Hãy nhờ Quản trị hệ thống gắn tài khoản.",
+            "stale": "Thông tin của bạn đã bị sửa sau khi bạn mở trang này. Chưa có gì được lưu; hãy mở lại trang để xem thông tin hiện tại.",
+            "invalid": "Có trường chưa hợp lệ. Hãy kiểm tra lại form.",
+            "failed": "Chưa lưu được. Hãy thử lại."
         }
     },
     "Users": {
@@ -559,7 +574,8 @@
         "reload": "Tải lại để xem bản mới nhất",
         "boardRole": "{role}, {board}",
         "done": {
-            "added": "Đã thêm người."
+            "added": "Đã thêm người.",
+            "erased": "Đã xóa hồ sơ. Nhật ký chỉ còn một dòng ghi đã xóa theo yêu cầu."
         },
         "fields": {
             "fullName": "Họ tên",
@@ -625,7 +641,8 @@
             "household": "Gia đình",
             "groups": "Nhóm",
             "milestones": "Cột mốc",
-            "account": "Tài khoản admin"
+            "account": "Tài khoản admin",
+            "dataRequest": "Yêu cầu về dữ liệu"
         },
         "consent": "Đồng ý",
         "consentOn": "Đã xác nhận ngày {date}",
@@ -968,7 +985,7 @@
             "small_group": "Hiện bạn không là Trưởng, Phó hay người giám sát nhóm nhỏ nào.",
             "ministry": "Hiện bạn không là Trưởng, Phó hay người giám sát ban ngành nào."
         },
-        "notLinked": "Tài khoản của bạn chưa gắn với một người trong danh sách Hội Thánh nên chưa hiện được nhóm nào. Nhờ Thư ký gắn giúp.",
+        "notLinked": "Tài khoản của bạn chưa gắn với một người trong danh sách Hội Thánh nên chưa hiện được nhóm nào. Nhờ Quản trị hệ thống gắn giúp.",
         "yourRole": "Vai trò của bạn: {role}",
         "memberCount": "{count, plural, =0 {Chưa có thành viên} other {# thành viên}}",
         "backToList": "← Về Nhóm của tôi",
@@ -1020,7 +1037,7 @@
         "title": "Cột mốc của tôi",
         "intro": "Các cột mốc trong hành trình đức tin của bạn mà Hội Thánh đã ghi lại, cũ nhất trước. Head Unit và Core Team ghi các cột mốc này; nếu thiếu hoặc sai, hãy báo họ.",
         "empty": "Chưa có cột mốc nào được ghi cho bạn.",
-        "notLinked": "Tài khoản của bạn chưa được gắn với một người trong danh sách Hội Thánh nên chưa xem được cột mốc. Hãy nhờ Thư ký gắn tài khoản."
+        "notLinked": "Tài khoản của bạn chưa được gắn với một người trong danh sách Hội Thánh nên chưa có cột mốc nào để hiện. Hãy nhờ Quản trị hệ thống gắn tài khoản."
     },
     "MemberChanges": {
         "title": "Yêu cầu sửa hồ sơ",
@@ -1144,6 +1161,24 @@
             "taken": "Tài khoản này đã gắn với người khác.",
             "forbidden": "Bạn không gắn được tài khoản admin.",
             "failed": "Có lỗi xảy ra. Vui lòng thử lại."
+        }
+    },
+    "DataRequest": {
+        "intro": "Khi một người yêu cầu xem dữ liệu của mình hoặc yêu cầu xóa: tải hồ sơ trước (JSON: thông tin, gia đình, nhóm, cột mốc, nhiệm kỳ; không có ghi chú thăm viếng), rồi xóa. Xóa là xóa hẳn hồ sơ, nhóm, cột mốc và lịch sử của người đó.",
+        "export": "Tải hồ sơ",
+        "erase": "Xóa theo yêu cầu",
+        "eraseTitle": "Xóa {name}?",
+        "eraseBody": "Không hoàn tác được. Hồ sơ, việc tham gia nhóm, cột mốc, nhiệm kỳ và ghi chú thăm viếng bị xóa cùng lịch sử. Nhật ký chỉ giữ một dòng ghi đã xóa một hồ sơ theo yêu cầu.",
+        "typeName": "Gõ lại họ tên để xác nhận: {name}",
+        "eraseConfirm": "Xóa hẳn",
+        "cancel": "Hủy",
+        "unlinkFirst": "Người này đang gắn với một tài khoản admin. Gỡ tài khoản (phần Tài khoản admin) trước khi xóa.",
+        "errors": {
+            "nameMismatch": "Họ tên không khớp. Chưa xóa gì.",
+            "linked": "Người này đang gắn với một tài khoản admin. Hãy gỡ trước. Chưa xóa gì.",
+            "notFound": "Hồ sơ này không còn.",
+            "forbidden": "Bạn không có quyền xóa hồ sơ.",
+            "failed": "Chưa xóa được. Không có gì thay đổi. Hãy thử lại."
         }
     }
 }

@@ -116,7 +116,7 @@ test("disabling signs the person out at their next action; enabling lets them ba
     const theirPage = await theirs.newPage();
     await theirPage.goto("/admin/account");
     await expect(
-        theirPage.getByRole("heading", { name: "My account" }),
+        theirPage.getByRole("heading", { name: "Personal information" }),
     ).toBeVisible();
 
     await signInAs(context, fakeUsers.sysadmin, baseURL!);

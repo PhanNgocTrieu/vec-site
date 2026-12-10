@@ -62,7 +62,7 @@ test("switching the language in the header after the session was revoked goes to
     }
 });
 
-test("saving the language on My account after the session was revoked goes to the login page", async ({
+test("saving the language on Personal information after the session was revoked goes to the login page", async ({
     page,
     context,
     baseURL,

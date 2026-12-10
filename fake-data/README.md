@@ -46,6 +46,17 @@ Email đầy đủ: `<tên>@vision-fake.test`. UUID: `aaaaaaaa-0000-4000-8000-00
 | 10 | `multi` | Staff | Media, Offering counter | active | en | | Người có nhiều nhiệm vụ |
 | 11 | `disabled` | Deacon | | disabled | en | | Bị vô hiệu hóa (cả trong Supabase Auth): không đăng nhập được, không có quyền |
 | 12 | `invited` | Leader | | invited | en | | Đã mời, chưa đăng nhập lần nào: chưa có quyền |
-| 13 | `coreleader` | Core Team Leader | | active | en | | Core Team Leader (004 v1.2): sửa hồ sơ, mọi nhóm, sơ đồ; duyệt yêu cầu sửa hồ sơ. Gắn với hồ sơ giả Võ Văn Dũng |
+| 13 | `coreleader` | Core Team Leader | | active | en | | Core Team Leader (004 v1.2, v1.5): mọi nhóm, sơ đồ; gửi và duyệt yêu cầu sửa hồ sơ của mọi người. Gắn với hồ sơ giả Võ Văn Dũng |
+
+**Tài khoản gắn hồ sơ giả** (004 T015; phạm vi Trưởng/Phó nhóm và Core Team đi theo liên kết này; trang Thông tin cá nhân sửa hồ sơ được gắn):
+
+| Tài khoản | Hồ sơ giả (`bbbbbbbb-0000-4000-8000-0000000000NN`) | Vai trò trong nhóm |
+|---|---|---|
+| `deacon` | 01 Nguyễn Văn An | Trưởng nhóm Sơn Trà; Media và Translation báo cáo cho An |
+| `secretary` | 02 Trần Thị Bích | Trưởng Worship Team |
+| `leader` | 03 Lê Hoàng Long | Trưởng nhóm Hải Châu (Phó: Huy, 11) |
+| `coreleader` | 06 Võ Văn Dũng | Core Team Leader |
+
+Các tài khoản khác (kể cả `pastoral`, `sysadmin`) không gắn hồ sơ: trang Thông tin cá nhân và Cột mốc của tôi hiện lời nhắc. Test cần một Phó nhóm thì tạm gắn `treasurer` với Huy (11) rồi gỡ. Người không thuộc nhóm nào: Ngô Quốc Bảo (13).
 
 Các tài khoản `active` đăng nhập được ở máy bằng mã email: mã gửi về Mailpit (http://127.0.0.1:54324).

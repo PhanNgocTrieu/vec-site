@@ -109,13 +109,14 @@
   - Xong 2026-12-10 (theo v1.5). Phần **Ghi chú thăm viếng** cuối trang hồ sơ (chỉ hiện khi có `pastoral_notes.access`): mới nhất ở trên theo ngày thăm, tên người viết, "(bạn)", "đã sửa"; thêm và sửa (ngày thăm không sau hôm nay, tối đa 5.000 ký tự). Migration `20261210120000_pastoral_notes_access.sql`: bỏ quyền của `leader`, policy theo `members.view`, hàm `pastoral_note_thread(person)` (tên người viết). Component `src/components/admin/pastoral/PastoralNotes.tsx`. Test nhật ký (16) đổi người viết ghi chú sang Chấp sự.
 
 - [x] **T015: Gắn tài khoản admin với hồ sơ**
-  - Trong hồ sơ (cần `users.manage` và `members.view`; xem D14 sau v1.5): chọn tài khoản chưa gắn, gỡ gắn. Hồ sơ hiện "có tài khoản admin"; trang Người dùng hiện tên hồ sơ.
+  - Trong hồ sơ (cần `users.manage` và `members.view`; xem D14, chủ dự án duyệt 2026-12-10): chọn tài khoản chưa gắn, gỡ gắn. Hồ sơ hiện "có tài khoản admin"; trang Người dùng hiện tên hồ sơ.
   - **Hoàn thành khi**: e2e: System admin gắn tài khoản Leader với một hồ sơ là Trưởng nhóm → Leader thấy thành viên nhóm đó; một tài khoản không gắn được hai hồ sơ; Secretary không thấy nút gắn.
   - Xong 2026-12-10. Migration `20261210180000_link_person_account.sql`: hàm `link_person_account(person, profile)` (`security definer`; gỡ khi `profile` null; tài khoản đã gắn hồ sơ khác báo 23505) và `unlinked_accounts()`. Phần **Tài khoản admin** trên hồ sơ (`AccountLink.tsx`: chọn tài khoản, gắn, gỡ có hộp xác nhận); mọi người có quyền xem hồ sơ thấy dòng "Tài khoản admin"; trang Người dùng hiện "Hồ sơ: <tên>". pgTAP 28; e2e `account-link.exclusive`.
 
-- [ ] **T016: Xuất và xóa hồ sơ theo yêu cầu**
+- [x] **T016: Xuất và xóa hồ sơ theo yêu cầu**
   - `GET /admin/people/[id]/export` (plan D13). Nút "Xuất hồ sơ" và "Xóa theo yêu cầu" (hộp xác nhận gõ lại họ tên) cho `members.erase`. Trang Nhật ký hiển thị hành động `erase`.
   - **Hoàn thành khi**: e2e: System admin tải JSON (có hồ sơ, gia đình, nhóm, cột mốc; không có ghi chú thăm viếng); gõ sai tên → không xóa; gõ đúng → hồ sơ biến mất, nhật ký có dòng "đã xóa theo yêu cầu"; Secretary không có hai nút và route trả 403.
+  - Xong 2026-12-10. Route `people/[id]/export/route.ts` (`members.erase`, `no-store`, tên file theo id) đọc qua `src/lib/members/export-person.ts` với quyền của người dùng (RLS); không có ghi chú thăm viếng. Phần **Yêu cầu về dữ liệu** trên hồ sơ (`DataRequest.tsx`): Tải hồ sơ; Xóa theo yêu cầu có hộp gõ lại họ tên, báo lỗi ngay trong hộp, nút bị khóa khi hồ sơ còn gắn tài khoản (database cũng từ chối). Danh sách Tín hữu báo "Đã xóa hồ sơ". Không cần migration (`erase_person()` có từ T010). E2e `erase-person.exclusive`.
 
 - [ ] **T017: Import từ Excel**
   - `/admin/people/import` (`members.import`): tải mẫu, đọc file trong trình duyệt (T001), kiểm tra cột và từng dòng (`src/lib/validation/import.ts`), tìm trùng, bảng xem trước (bỏ chọn dòng, bỏ qua / vẫn tạo dòng trùng), ô đồng ý đánh dấu sẵn, xác nhận, tổng kết (plan 4.6). Tên cột theo file Excel thật. Namespace `MemberImport`.
@@ -211,9 +212,10 @@ Thứ tự theo ưu tiên của chủ dự án: sơ đồ hình trước (T020, 
   - **Hoàn thành khi**: e2e: xóa phiên của tài khoản giả trong database, bấm đổi ngôn ngữ ở đầu trang (và lưu ở trang Tài khoản) thì về trang đăng nhập, không có trang lỗi; `check:ui` trang Tài khoản hai ngôn ngữ.
   - Xong 2026-12-10. `saveOwnProfile()` (`src/lib/auth/account.ts`) hỏi Supabase phiên còn không trước khi ghi; khi đổi ngôn ngữ thì đổi trên tài khoản trước, hồ sơ sau, cookie cuối. Phiên không còn → đăng xuất ở trình duyệt này, về `/admin/login?error=session_ended` (lời nhắc hai ngôn ngữ). E2e `revoked-session`.
 
-- [ ] **T033: Thông tin cá nhân** (US14, D29; sau T015)
+- [x] **T033: Thông tin cá nhân** (US14, D29; sau T015)
   - Hàm `update_my_person()` (pgTAP), trang `/admin/account` thành Thông tin cá nhân: sửa thông tin cơ bản của mình, cộng thiết lập tài khoản hiện có.
   - **Hoàn thành khi**: pgTAP: chỉ sửa được hồ sơ của mình, chỉ các trường cho phép, có nhật ký; e2e: Trưởng nhóm sửa điện thoại của mình, hồ sơ đổi ngay, không tạo yêu cầu; tài khoản chưa gắn hồ sơ thấy lời nhắc; `check:ui` hai ngôn ngữ.
+  - Xong 2026-12-10. Migration `20261210190000_update_my_person.sql`: `update_my_person(values, version)` (`security definer`, chỉ hồ sơ `my_person_id()`, tài khoản đang hoạt động; họ tên, tên khác, giới tính, ngày sinh, điện thoại, email, địa chỉ; form cũ báo 40001) và `my_person()` (đọc hồ sơ của mình, kể cả khi không có `members.view`). Trang `/admin/account` thành **Thông tin cá nhân**: phần Thông tin của tôi (`MyDetailsForm.tsx`, lưu ngay) và Thiết lập tài khoản. Lời nhắc chưa gắn hồ sơ (ở đây, Cột mốc của tôi, Nhóm của tôi) đổi thành nhờ Quản trị hệ thống (người gắn từ T015). pgTAP 29; e2e `my-details.exclusive`.
 
 ## C. Production và tài liệu
 
@@ -223,6 +225,7 @@ Thứ tự theo ưu tiên của chủ dự án: sơ đồ hình trước (T020, 
   - Bạn import danh sách thật trên production và rà soát vài hồ sơ.
   - **Hoàn thành khi**: các kiểm tra trên đạt; tài liệu khớp code.
   - **Cần**: Supabase staging, production; file Excel thật (chỉ ở máy bạn).
+  - Đang làm (2026-12-10): phần tài liệu xong (README mục 8b, `fake-data/README.md` tài khoản gắn hồ sơ, roadmap). Production: workflow deploy đã chạy migration và `check:no-fake-data` (qua). Còn lại: bạn kiểm tra luồng chính trên preview (có Vercel Authentication, tôi không mở được) và import danh sách thật, sau T017.
 
 ---
 
