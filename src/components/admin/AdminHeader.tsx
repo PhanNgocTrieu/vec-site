@@ -45,7 +45,10 @@ export async function AdminHeader({
             <form action={signOut}>
                 <Button type="submit" variant="outline" size="sm">
                     <LogOut aria-hidden />
-                    {t("signOut")}
+                    {/* Icon only on narrow screens, so the name has room. */}
+                    <span className="sr-only sm:not-sr-only">
+                        {t("signOut")}
+                    </span>
                 </Button>
             </form>
         </header>
