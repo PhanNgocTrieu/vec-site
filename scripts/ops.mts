@@ -17,6 +17,11 @@ export const FAKE_PERSON_IDS = {
     first: "bbbbbbbb-0000-4000-8000-000000000000",
     last: "bbbbbbbb-0000-4000-8000-ffffffffffff",
 } as const;
+/** Ids of the fake finance rows in fake-data/seed/10-finance.sql: eeeeeeee-0000-4000-8000-…. */
+export const FAKE_FINANCE_IDS = {
+    first: "eeeeeeee-0000-4000-8000-000000000000",
+    last: "eeeeeeee-0000-4000-8000-ffffffffffff",
+} as const;
 export const DEFAULT_ENV_FILE = ".env.local";
 /** Same as the account and invite forms (src/lib/validation/account.ts; a unit test checks). */
 export const FULL_NAME_MAX = 120;
