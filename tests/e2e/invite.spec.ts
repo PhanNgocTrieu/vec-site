@@ -129,7 +129,7 @@ test.describe("as System admin", () => {
         await deleteTestUser(email);
     });
 
-    test("an invited Staff member without a responsibility gets in and sees the notice", async ({
+    test("an invited Personnel member without a responsibility gets in to the dashboard", async ({
         page,
         browser,
     }, testInfo) => {
@@ -145,11 +145,10 @@ test.describe("as System admin", () => {
         const theirs = await browser.newContext();
         const theirPage = await theirs.newPage();
         await signInWithCode(theirPage, email);
-        // Staff without a responsibility: in, with the "no responsibility" message.
+        // Personnel without a responsibility open the dashboard (006 plan 3.2: admin
+        // access, the finance summary, expense requests).
         await expect(
-            theirPage.getByRole("heading", {
-                name: "No responsibility assigned yet",
-            }),
+            theirPage.getByRole("heading", { level: 1, name: "Dashboard" }),
         ).toBeVisible();
         expect(await profileStatus((await findUserId(email))!)).toBe("active");
         await theirs.close();

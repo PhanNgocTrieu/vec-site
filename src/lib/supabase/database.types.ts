@@ -9,6 +9,76 @@ export type Json =
 export type Database = {
     public: {
         Tables: {
+            accounting_period_events: {
+                Row: {
+                    action: string;
+                    actor_id: string | null;
+                    at: string;
+                    id: string;
+                    month: string;
+                    reason: string | null;
+                };
+                ComputedFields: never;
+                Insert: {
+                    action: string;
+                    actor_id?: string | null;
+                    at?: string;
+                    id?: string;
+                    month: string;
+                    reason?: string | null;
+                };
+                Update: {
+                    action?: string;
+                    actor_id?: string | null;
+                    at?: string;
+                    id?: string;
+                    month?: string;
+                    reason?: string | null;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "accounting_period_events_actor_id_fkey";
+                        columns: ["actor_id"];
+                        isOneToOne: false;
+                        referencedRelation: "profiles";
+                        referencedColumns: ["id"];
+                    },
+                    {
+                        foreignKeyName: "accounting_period_events_month_fkey";
+                        columns: ["month"];
+                        isOneToOne: false;
+                        referencedRelation: "accounting_periods";
+                        referencedColumns: ["month"];
+                    },
+                ];
+            };
+            accounting_periods: {
+                Row: {
+                    closed_at: string | null;
+                    closed_by: string | null;
+                    month: string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    closed_at?: string | null;
+                    closed_by?: string | null;
+                    month: string;
+                };
+                Update: {
+                    closed_at?: string | null;
+                    closed_by?: string | null;
+                    month?: string;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "accounting_periods_closed_by_fkey";
+                        columns: ["closed_by"];
+                        isOneToOne: false;
+                        referencedRelation: "profiles";
+                        referencedColumns: ["id"];
+                    },
+                ];
+            };
             board_roles: {
                 Row: {
                     archived_at: string | null;
@@ -177,6 +247,224 @@ export type Database = {
                     sent?: boolean;
                     source_hash?: string;
                     submission_id?: string;
+                };
+                Relationships: [];
+            };
+            finance_categories: {
+                Row: {
+                    archived_at: string | null;
+                    created_at: string;
+                    direction: string;
+                    id: string;
+                    name_en: string | null;
+                    name_vi: string | null;
+                    sort_order: number;
+                    updated_at: string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    archived_at?: string | null;
+                    created_at?: string;
+                    direction: string;
+                    id?: string;
+                    name_en?: string | null;
+                    name_vi?: string | null;
+                    sort_order?: number;
+                    updated_at?: string;
+                };
+                Update: {
+                    archived_at?: string | null;
+                    created_at?: string;
+                    direction?: string;
+                    id?: string;
+                    name_en?: string | null;
+                    name_vi?: string | null;
+                    sort_order?: number;
+                    updated_at?: string;
+                };
+                Relationships: [];
+            };
+            finance_settings: {
+                Row: {
+                    id: boolean;
+                    treasury_group_id: string | null;
+                    updated_at: string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    id?: boolean;
+                    treasury_group_id?: string | null;
+                    updated_at?: string;
+                };
+                Update: {
+                    id?: boolean;
+                    treasury_group_id?: string | null;
+                    updated_at?: string;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "finance_settings_treasury_group_id_fkey";
+                        columns: ["treasury_group_id"];
+                        isOneToOne: false;
+                        referencedRelation: "groups";
+                        referencedColumns: ["id"];
+                    },
+                ];
+            };
+            finance_transactions: {
+                Row: {
+                    account_id: string;
+                    amount: number;
+                    attachment_path: string | null;
+                    category_id: string | null;
+                    created_at: string;
+                    created_by: string | null;
+                    description: string | null;
+                    donor_person_id: string | null;
+                    fund_id: string;
+                    id: string;
+                    kind: string;
+                    occurred_on: string;
+                    offering_count_id: string | null;
+                    transfer_id: string | null;
+                    updated_at: string;
+                    version: number;
+                    void_reason: string | null;
+                    voided_at: string | null;
+                    voided_by: string | null;
+                };
+                ComputedFields: never;
+                Insert: {
+                    account_id: string;
+                    amount: number;
+                    attachment_path?: string | null;
+                    category_id?: string | null;
+                    created_at?: string;
+                    created_by?: string | null;
+                    description?: string | null;
+                    donor_person_id?: string | null;
+                    fund_id: string;
+                    id?: string;
+                    kind: string;
+                    occurred_on: string;
+                    offering_count_id?: string | null;
+                    transfer_id?: string | null;
+                    updated_at?: string;
+                    version?: number;
+                    void_reason?: string | null;
+                    voided_at?: string | null;
+                    voided_by?: string | null;
+                };
+                Update: {
+                    account_id?: string;
+                    amount?: number;
+                    attachment_path?: string | null;
+                    category_id?: string | null;
+                    created_at?: string;
+                    created_by?: string | null;
+                    description?: string | null;
+                    donor_person_id?: string | null;
+                    fund_id?: string;
+                    id?: string;
+                    kind?: string;
+                    occurred_on?: string;
+                    offering_count_id?: string | null;
+                    transfer_id?: string | null;
+                    updated_at?: string;
+                    version?: number;
+                    void_reason?: string | null;
+                    voided_at?: string | null;
+                    voided_by?: string | null;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "finance_transactions_account_id_fkey";
+                        columns: ["account_id"];
+                        isOneToOne: false;
+                        referencedRelation: "money_accounts";
+                        referencedColumns: ["id"];
+                    },
+                    {
+                        foreignKeyName: "finance_transactions_category_id_fkey";
+                        columns: ["category_id"];
+                        isOneToOne: false;
+                        referencedRelation: "finance_categories";
+                        referencedColumns: ["id"];
+                    },
+                    {
+                        foreignKeyName: "finance_transactions_created_by_fkey";
+                        columns: ["created_by"];
+                        isOneToOne: false;
+                        referencedRelation: "profiles";
+                        referencedColumns: ["id"];
+                    },
+                    {
+                        foreignKeyName: "finance_transactions_donor_person_id_fkey";
+                        columns: ["donor_person_id"];
+                        isOneToOne: false;
+                        referencedRelation: "people";
+                        referencedColumns: ["id"];
+                    },
+                    {
+                        foreignKeyName: "finance_transactions_fund_id_fkey";
+                        columns: ["fund_id"];
+                        isOneToOne: false;
+                        referencedRelation: "funds";
+                        referencedColumns: ["id"];
+                    },
+                    {
+                        foreignKeyName: "finance_transactions_offering_count_id_fkey";
+                        columns: ["offering_count_id"];
+                        isOneToOne: false;
+                        referencedRelation: "offering_counts";
+                        referencedColumns: ["id"];
+                    },
+                    {
+                        foreignKeyName: "finance_transactions_voided_by_fkey";
+                        columns: ["voided_by"];
+                        isOneToOne: false;
+                        referencedRelation: "profiles";
+                        referencedColumns: ["id"];
+                    },
+                ];
+            };
+            funds: {
+                Row: {
+                    archived_at: string | null;
+                    created_at: string;
+                    description_en: string | null;
+                    description_vi: string | null;
+                    id: string;
+                    name_en: string | null;
+                    name_vi: string | null;
+                    receives_offerings: boolean;
+                    sort_order: number;
+                    updated_at: string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    archived_at?: string | null;
+                    created_at?: string;
+                    description_en?: string | null;
+                    description_vi?: string | null;
+                    id?: string;
+                    name_en?: string | null;
+                    name_vi?: string | null;
+                    receives_offerings?: boolean;
+                    sort_order?: number;
+                    updated_at?: string;
+                };
+                Update: {
+                    archived_at?: string | null;
+                    created_at?: string;
+                    description_en?: string | null;
+                    description_vi?: string | null;
+                    id?: string;
+                    name_en?: string | null;
+                    name_vi?: string | null;
+                    receives_offerings?: boolean;
+                    sort_order?: number;
+                    updated_at?: string;
                 };
                 Relationships: [];
             };
@@ -497,6 +785,152 @@ export type Database = {
                         isOneToOne: false;
                         referencedRelation: "milestone_types";
                         referencedColumns: ["code"];
+                    },
+                ];
+            };
+            money_accounts: {
+                Row: {
+                    account_last4: string | null;
+                    archived_at: string | null;
+                    bank_name: string | null;
+                    created_at: string;
+                    id: string;
+                    kind: string;
+                    name: string;
+                    sort_order: number;
+                    updated_at: string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    account_last4?: string | null;
+                    archived_at?: string | null;
+                    bank_name?: string | null;
+                    created_at?: string;
+                    id?: string;
+                    kind: string;
+                    name: string;
+                    sort_order?: number;
+                    updated_at?: string;
+                };
+                Update: {
+                    account_last4?: string | null;
+                    archived_at?: string | null;
+                    bank_name?: string | null;
+                    created_at?: string;
+                    id?: string;
+                    kind?: string;
+                    name?: string;
+                    sort_order?: number;
+                    updated_at?: string;
+                };
+                Relationships: [];
+            };
+            offering_count_lines: {
+                Row: {
+                    amount: number;
+                    count_id: string;
+                    fund_id: string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    amount: number;
+                    count_id: string;
+                    fund_id: string;
+                };
+                Update: {
+                    amount?: number;
+                    count_id?: string;
+                    fund_id?: string;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "offering_count_lines_count_id_fkey";
+                        columns: ["count_id"];
+                        isOneToOne: false;
+                        referencedRelation: "offering_counts";
+                        referencedColumns: ["id"];
+                    },
+                    {
+                        foreignKeyName: "offering_count_lines_fund_id_fkey";
+                        columns: ["fund_id"];
+                        isOneToOne: false;
+                        referencedRelation: "funds";
+                        referencedColumns: ["id"];
+                    },
+                ];
+            };
+            offering_counts: {
+                Row: {
+                    confirmed_at: string | null;
+                    confirmed_by: string | null;
+                    created_at: string;
+                    created_by: string | null;
+                    id: string;
+                    mismatch_note: string | null;
+                    note: string | null;
+                    posted_at: string | null;
+                    posted_by: string | null;
+                    service_date: string;
+                    service_name: string;
+                    status: string;
+                    updated_at: string;
+                    version: number;
+                    can_see_offering_count: boolean | null;
+                };
+                ComputedFields: "can_see_offering_count";
+                Insert: {
+                    confirmed_at?: string | null;
+                    confirmed_by?: string | null;
+                    created_at?: string;
+                    created_by?: string | null;
+                    id?: string;
+                    mismatch_note?: string | null;
+                    note?: string | null;
+                    posted_at?: string | null;
+                    posted_by?: string | null;
+                    service_date: string;
+                    service_name: string;
+                    status?: string;
+                    updated_at?: string;
+                    version?: number;
+                };
+                Update: {
+                    confirmed_at?: string | null;
+                    confirmed_by?: string | null;
+                    created_at?: string;
+                    created_by?: string | null;
+                    id?: string;
+                    mismatch_note?: string | null;
+                    note?: string | null;
+                    posted_at?: string | null;
+                    posted_by?: string | null;
+                    service_date?: string;
+                    service_name?: string;
+                    status?: string;
+                    updated_at?: string;
+                    version?: number;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "offering_counts_confirmed_by_fkey";
+                        columns: ["confirmed_by"];
+                        isOneToOne: false;
+                        referencedRelation: "profiles";
+                        referencedColumns: ["id"];
+                    },
+                    {
+                        foreignKeyName: "offering_counts_created_by_fkey";
+                        columns: ["created_by"];
+                        isOneToOne: false;
+                        referencedRelation: "profiles";
+                        referencedColumns: ["id"];
+                    },
+                    {
+                        foreignKeyName: "offering_counts_posted_by_fkey";
+                        columns: ["posted_by"];
+                        isOneToOne: false;
+                        referencedRelation: "profiles";
+                        referencedColumns: ["id"];
                     },
                 ];
             };
@@ -1037,6 +1471,15 @@ export type Database = {
                 Args: { p_request_id: string };
                 Returns: boolean;
             };
+            can_see_offering_count: {
+                Args: {
+                    p_count: Omit<
+                        Database["public"]["Tables"]["offering_counts"]["Row"],
+                        Database["public"]["Tables"]["offering_counts"]["ComputedFields"]
+                    >;
+                };
+                Returns: boolean;
+            };
             can_view_person: { Args: { person: string }; Returns: boolean };
             change_group_role: {
                 Args: {
@@ -1045,6 +1488,11 @@ export type Database = {
                     p_person_id: string;
                     p_role: string;
                 };
+                Returns: undefined;
+            };
+            close_period: { Args: { p_month: string }; Returns: undefined };
+            confirm_offering_count: {
+                Args: { p_id: string; p_version: number };
                 Returns: undefined;
             };
             contact_attempt: {
@@ -1059,6 +1507,11 @@ export type Database = {
                 Args: { p_person_id: string; p_typed_name: string };
                 Returns: undefined;
             };
+            finance_internal: {
+                Args: Record<PropertyKey, never>;
+                Returns: boolean;
+            };
+            finance_month_closed: { Args: { p_day: string }; Returns: boolean };
             group_comment_thread: {
                 Args: { p_group_id: string };
                 Returns: {
@@ -1111,6 +1564,10 @@ export type Database = {
             managed_group_ids: {
                 Args: Record<PropertyKey, never>;
                 Returns: string[];
+            };
+            mark_count_mismatch: {
+                Args: { p_id: string; p_note: string; p_version: number };
+                Returns: undefined;
             };
             member_change_oversight: {
                 Args: { p_person_id: string };
@@ -1288,6 +1745,26 @@ export type Database = {
                     matches: string[];
                 }[];
             };
+            post_offering_count: {
+                Args: { p_account_id: string; p_id: string; p_version: number };
+                Returns: undefined;
+            };
+            record_transfer: {
+                Args: {
+                    p_amount: number;
+                    p_description?: string;
+                    p_from_account: string;
+                    p_from_fund: string;
+                    p_occurred_on: string;
+                    p_to_account: string;
+                    p_to_fund: string;
+                };
+                Returns: string;
+            };
+            reopen_period: {
+                Args: { p_month: string; p_reason: string };
+                Returns: undefined;
+            };
             request_household_change: {
                 Args: {
                     p_household_id: string;
@@ -1373,6 +1850,10 @@ export type Database = {
                     new_title_ids: string[];
                     target_user_id: string;
                 };
+                Returns: undefined;
+            };
+            void_transaction: {
+                Args: { p_id: string; p_reason: string; p_version: number };
                 Returns: undefined;
             };
         };

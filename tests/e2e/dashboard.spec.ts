@@ -63,7 +63,9 @@ test("the System admin gets the invite shortcut", async ({
     await expect(page).toHaveURL(/\/admin\/users\/invite$/);
 });
 
-test("without admin access, the dashboard explains what to do", async ({
+// Since 006 every active position has admin access (Personnel too, plan 3.2): the
+// "no responsibility assigned yet" state is kept in the page for a position without it.
+test("Personnel without a responsibility see the dashboard, not the empty state", async ({
     page,
     context,
     baseURL,
@@ -71,10 +73,9 @@ test("without admin access, the dashboard explains what to do", async ({
     await signInAs(context, fakeUsers.staffNoResponsibility, baseURL!);
     await page.goto("/admin");
     await expect(
-        page.getByRole("heading", {
-            level: 1,
-            name: "No responsibility assigned yet",
-        }),
+        page.getByRole("heading", { level: 1, name: "Dashboard" }),
     ).toBeVisible();
-    await expect(page.getByRole("region")).toHaveCount(0);
+    await expect(
+        page.getByRole("heading", { name: "No responsibility assigned yet" }),
+    ).toHaveCount(0);
 });
