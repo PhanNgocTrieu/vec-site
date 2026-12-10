@@ -1,6 +1,6 @@
 # 001: Nền tảng (Foundation)
 
-> Trạng thái: **Đã duyệt** v0.3 (2026-12-03). v0.4 (2026-12-08, **đã duyệt**): **mô hình vai trò mới**, mục "Thay đổi 2026-12-08" bên dưới; phần còn lại giữ nguyên. v0.5 (2026-12-09, **đã duyệt**): Trưởng/Phó nhóm được tra tên và xem các nhóm khác (dòng Trưởng/Phó nhóm, theo trả lời của chủ dự án)
+> Trạng thái: **Đã duyệt** v0.3 (2026-12-03). v0.4 (2026-12-08, **đã duyệt**): **mô hình vai trò mới**, mục "Thay đổi 2026-12-08" bên dưới; phần còn lại giữ nguyên. v0.5 (2026-12-09, **đã duyệt**): Trưởng/Phó nhóm được tra tên và xem các nhóm khác (dòng Trưởng/Phó nhóm, theo trả lời của chủ dự án). v0.7 (2026-12-10, **đã duyệt 2026-12-10**): bỏ ghi chú thăm viếng của Trưởng nhóm; **mọi thay đổi hồ sơ người khác qua yêu cầu**, Trưởng/Phó nhóm và Core Team gửi theo phạm vi, Core Team giám sát duyệt; Thư ký và Quản trị hệ thống không sửa hồ sơ (vẫn thêm người mới, import); cột mốc do Head Unit và Core Team đánh dấu; mọi người dùng admin tự sửa thông tin cơ bản của chính mình, không cần duyệt (chi tiết `004` spec v1.5). v0.6 (2026-12-10, **đã duyệt 2026-12-10**): ghi chú thăm viếng chỉ cho Trưởng nhóm (thành viên hiện tại của nhóm mình, kể cả chính mình), không cho Phó; Thư ký và Quản trị hệ thống đọc và viết bình luận nhóm (chi tiết `004` spec v1.4)
 > Phase 0 trong [000-roadmap.md](../000-roadmap.md)
 
 ## Mục tiêu
@@ -49,12 +49,14 @@ Thay các chức vụ ở bảng "Chức vụ" bên dưới (bảng cũ giữ l�
 | **Head Unit** | Pastoral Team | Mục sư quản nhiệm. Không phải Quản trị hệ thống (không cần hiểu công nghệ) | Xem và giám sát hầu hết thông tin Hội Thánh: tín hữu, nhóm, sơ đồ, sinh hoạt, tài chính, nhật ký. **Không** quản lý người dùng (việc của Quản trị hệ thống). Sửa thông tin quản trị: hồ sơ, nhóm, sơ đồ tổ chức; **duyệt yêu cầu sửa hồ sơ**. **Không** sửa cấu hình hệ thống (chức danh, các danh sách cấu hình chung, database). Thông tin mật về vận hành website (nếu sau này có) bị ẩn |
 | **Core Team Leader** | (mới) | Người đứng đầu Core Team, báo cáo cho Head Unit | Xem mọi thông tin quản trị. Cập nhật và giám sát mọi hoạt động: hồ sơ, mọi nhóm (kể cả nhóm nhỏ), sơ đồ tổ chức; **duyệt yêu cầu sửa hồ sơ**. Nhận báo cáo của các Core Team |
 | **Core Team** | Deacon | Thành viên Core Team, báo cáo cho Core Team Leader. Chức vụ Deacon hiện có được xem là Core Team (hiển thị "Deacon / Core Team") | Xem mọi thông tin quản trị. **Chỉ sửa các nhóm báo cáo cho mình** trong sơ đồ tổ chức (ví dụ một người phụ trách Worship, Welcome, Thủ Quỹ; người khác phụ trách Media, Translation). Không sửa nhóm nhỏ. Với Ban Thủ Quỹ: nhận báo cáo, **bình luận**, đối chiếu chéo thu chi, **không sửa** sổ sách |
-| **Trưởng/Phó nhóm** (Ban điều hành nhóm, Staff Team) | Leader | Trưởng và Phó của các ban ngành và nhóm nhỏ. Mỗi nhóm thường có 1 Trưởng và 2 Phó (có thể nhiều hơn) | Đăng nhập, có trang **"Nhóm của tôi"**. (v0.5) Danh sách Hội Thánh và thành viên nhóm là hai dữ liệu riêng: tra tên toàn Hội Thánh (họ tên và gia đình, không liên lạc), xem các nhóm khác gồm những ai và vai trò gì (chỉ xem); điện thoại, email chỉ của thành viên nhóm mình; không vào các trang quản trị khác. **Trưởng**: xem danh sách nhóm mình, thêm và bớt thành viên, **gửi yêu cầu sửa thông tin thành viên** (chờ một người trong Head Unit, Core Team Leader hoặc Quản trị hệ thống duyệt). **Phó**: xem và **bình luận**, không sửa |
+| **Trưởng/Phó nhóm** (Ban điều hành nhóm, Staff Team) | Leader | Trưởng và Phó của các ban ngành và nhóm nhỏ. Mỗi nhóm thường có 1 Trưởng và 2 Phó (có thể nhiều hơn) | Đăng nhập, có trang **"Nhóm của tôi"**. (v0.5) Danh sách Hội Thánh và thành viên nhóm là hai dữ liệu riêng: tra tên toàn Hội Thánh (họ tên và gia đình, không liên lạc), xem các nhóm khác gồm những ai và vai trò gì (chỉ xem); điện thoại, email chỉ của thành viên nhóm mình; không vào các trang quản trị khác. **Trưởng**: xem danh sách nhóm mình, thêm và bớt thành viên, **gửi yêu cầu sửa thông tin thành viên** (chờ một người trong Head Unit, Core Team Leader hoặc Quản trị hệ thống duyệt). **Phó**: xem và **bình luận**, không sửa. ~~(v0.6) Ghi chú thăm viếng: chỉ **Trưởng**~~ (v0.7) Không có ghi chú thăm viếng (cả Trưởng và Phó) |
 | **Nhân sự** (tiếng Anh đổi thành **Personnel**) | Staff | Nhân sự trọn thời gian, tình nguyện viên phục vụ | Như cũ: không có quyền mặc định, làm theo nhiệm vụ được giao. Đổi tên để không trùng với "Staff Team" |
 
 **Hội chúng** (Assembly): tín hữu và thân hữu đã đồng ý sinh hoạt cùng Hội Thánh. Không vào admin; xem trang công khai (cổng tín hữu ở phase 6).
 
 **Phạm vi theo sơ đồ tổ chức**: phạm vi sửa của Core Team và phạm vi của Trưởng/Phó nhóm lấy từ dữ liệu của `004-members` (đường báo cáo của nhóm, vai trò trong nhóm). Đây là chỗ duy nhất vị trí trong sơ đồ quyết định quyền; chức danh vẫn chỉ để hiển thị.
+
+**(v0.7) Thông tin của chính mình**: mọi người dùng admin có tài khoản gắn với hồ sơ tự sửa thông tin cơ bản của mình (điện thoại, email, địa chỉ...) mà không cần duyệt, có nhật ký. Sửa hồ sơ người khác: **luôn qua yêu cầu** do người chịu trách nhiệm gửi (Trưởng/Phó nhóm, Core Team theo nhóm mình giám sát, Core Team Leader, Head Unit), Core Team giám sát nhóm đó duyệt; không ai duyệt yêu cầu của chính mình. Điều này thay quy tắc "hồ sơ tín hữu chỉ System admin và Secretary sửa" (chi tiết `004` spec v1.5).
 
 ### Chức vụ
 
@@ -194,7 +196,7 @@ Là developer, tôi muốn chạy dự án ở máy, kiểm tra tự động và
 
 ## Quyết định đã chốt
 
-- Ghi chú thăm viếng: Ban lãnh đạo, Chấp sự và Leader (trong nhóm mình) đều xem và thêm được.
+- Ghi chú thăm viếng: Ban lãnh đạo, Chấp sự và Leader (trong nhóm mình) đều xem và thêm được. (v0.6: chỉ Trưởng nhóm, không Phó; xem dòng Trưởng/Phó nhóm ở mục "Thay đổi 2026-12-08".)
 - Hồ sơ tín hữu: chỉ Quản trị hệ thống sửa, trừ khi ủy quyền cho người khác qua nhiệm vụ Secretary. Ban lãnh đạo và Chấp sự chỉ xem.
 - Chức danh (MSQN, MSNC, MS Phụ tá, Truyền đạo, Chấp sự, Nhân sự trọn thời gian, Trưởng/Phó nhóm, Trưởng/Phó ban ngành) tách riêng khỏi quyền.
 - Chức vụ được duyệt và gán theo từng người, không suy ra từ chức danh.

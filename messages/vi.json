@@ -231,15 +231,21 @@
             "myGroups": "Nhóm của tôi",
             "people": "Tín hữu",
             "memberChanges": "Yêu cầu sửa hồ sơ",
-            "households": "Gia đình",
-            "groups": "Nhóm",
             "orgChart": "Sơ đồ tổ chức",
             "users": "Người dùng",
             "titles": "Chức danh",
             "auditLog": "Nhật ký thao tác",
             "account": "Tài khoản của tôi",
             "milestoneTypes": "Loại cột mốc",
-            "waiting": "{count} đang chờ"
+            "waiting": "{count} đang chờ",
+            "cellGroups": "Nhóm nhỏ",
+            "departments": "Ban ngành",
+            "serving": "Phục vụ",
+            "sections": {
+                "management": "Quản lý",
+                "self": "Cá nhân",
+                "system": "Hệ thống"
+            }
         }
     },
     "Login": {
@@ -625,7 +631,8 @@
             "other": "Khác"
         },
         "noGroups": "Chưa ở nhóm nào.",
-        "householdOthers": "Những người khác trong gia đình"
+        "householdOthers": "Những người khác trong gia đình",
+        "householdsLink": "Gia đình"
     },
     "Milestones": {
         "empty": "Chưa có cột mốc.",
@@ -759,13 +766,8 @@
         "backToList": "← Về danh sách nhóm",
         "empty": "Không có nhóm nào ở đây.",
         "filter": "Lọc nhóm",
-        "allKinds": "Tất cả",
         "showArchived": "Đã lưu trữ",
         "kind": {
-            "ministry": "Ban ngành",
-            "small_group": "Nhóm nhỏ"
-        },
-        "kindPlural": {
             "ministry": "Ban ngành",
             "small_group": "Nhóm nhỏ"
         },
@@ -815,7 +817,12 @@
             "archived": "Nhóm này đã lưu trữ, không nhận thêm thành viên.",
             "hasMembers": "Gỡ hết thành viên trước khi lưu trữ nhóm.",
             "failed": "Có lỗi xảy ra. Vui lòng thử lại."
-        }
+        },
+        "listTitle": {
+            "small_group": "Nhóm nhỏ",
+            "ministry": "Ban ngành"
+        },
+        "showCurrent": "Đang hoạt động"
     },
     "OrgChart": {
         "title": "Sơ đồ tổ chức",
@@ -1008,7 +1015,7 @@
     },
     "GroupComments": {
         "title": "Bình luận",
-        "intro": "Chỉ Trưởng, Phó nhóm, người Core Team mà nhóm báo cáo, Head Unit và Core Team Leader thấy. Bạn sửa được bình luận của mình; bình luận không bị xóa.",
+        "intro": "Chỉ Trưởng, Phó nhóm, người Core Team mà nhóm báo cáo, Head Unit, Core Team Leader, Thư ký và Quản trị hệ thống thấy. Bạn sửa được bình luận của mình; bình luận không bị xóa.",
         "empty": "Chưa có bình luận nào.",
         "closed": "Nhóm đã lưu trữ: bình luận được giữ lại nhưng không thêm mới được.",
         "write": "Viết bình luận",
@@ -1027,6 +1034,30 @@
             "invalid": "Hãy viết nội dung trước.",
             "forbidden": "Bạn không còn bình luận được ở nhóm này, hoặc không sửa được bình luận này.",
             "notFound": "Nhóm này không còn.",
+            "failed": "Có lỗi xảy ra. Vui lòng thử lại."
+        }
+    },
+    "PastoralNotes": {
+        "title": "Ghi chú thăm viếng",
+        "intro": "Ghi chú riêng tư về việc thăm viếng, chăm sóc. Chỉ Head Unit, Core Team Leader và Core Team xem được. Bạn sửa được ghi chú mình viết; ghi chú không bị xóa. Nhật ký thao tác không lưu nội dung.",
+        "empty": "Chưa có ghi chú thăm viếng nào về {name}.",
+        "add": "Thêm ghi chú",
+        "visitedOn": "Ngày thăm",
+        "body": "Ghi chú",
+        "save": "Lưu ghi chú",
+        "cancel": "Hủy",
+        "edit": "Sửa",
+        "editLabel": "Sửa ghi chú của bạn ngày {date}",
+        "you": "(bạn)",
+        "formerUser": "Một người dùng cũ",
+        "edited": "đã sửa",
+        "errors": {
+            "dateInvalid": "Chọn ngày thăm (hôm nay hoặc trước đó).",
+            "empty": "Hãy viết ghi chú trước.",
+            "tooLong": "Ghi chú dài tối đa 5.000 ký tự.",
+            "invalid": "Kiểm tra lại ngày và nội dung ghi chú.",
+            "forbidden": "Bạn không còn thêm hoặc sửa ghi chú về người này được nữa.",
+            "notFound": "Người này hoặc ghi chú này không còn nữa.",
             "failed": "Có lỗi xảy ra. Vui lòng thử lại."
         }
     }

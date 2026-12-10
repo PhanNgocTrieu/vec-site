@@ -1,6 +1,6 @@
 # 004: Tín hữu và tổ chức
 
-> Trạng thái: **v1.3 (2026-12-09) đã duyệt**: Trưởng/Phó nhóm tra tên toàn Hội Thánh và xem các nhóm khác, chỉ xem (theo trả lời của chủ dự án; các phần đổi ghi "(v1.3)"). **Đã duyệt** v1.1 (2026-12-07); **v1.2 (2026-12-08) đã duyệt**: mô hình vai trò mới (Head Unit, Core Team Leader, Core Team, Trưởng/Phó nhóm), sơ đồ tổ chức có đường báo cáo và cấp phạm vi sửa cho Core Team, trang "Nhóm của tôi", duyệt yêu cầu sửa hồ sơ, ảnh sơ đồ trên điện thoại. Các phần đổi ở v1.2 có ghi "(v1.2)". v1.1: trả lời câu hỏi mở (đồng ý, ban điều hành tự động theo Trưởng/Phó nhóm, năm ban ngành, đức tin và sinh hoạt thay trạng thái)
+> Trạng thái: **v1.5 (2026-12-10) đã duyệt 2026-12-10**: menu quản trị chia nhóm (US13); sơ đồ tổ chức bỏ **mọi** đường nối, dùng màu, thêm mô tả công việc từng khối (US6); **mọi thay đổi hồ sơ người khác qua yêu cầu, Core Team giám sát duyệt**; Thư ký và Quản trị hệ thống không sửa hồ sơ (US2, US11); cột mốc do Head Unit và Core Team đánh dấu, mỗi người xem cột mốc của mình (US4, US14); mỗi người tự sửa thông tin của mình không cần duyệt (US14); "Nhóm của tôi" tách thành Nhóm nhỏ của tôi và Ban ngành của tôi (US10); **bỏ ghi chú thăm viếng của Trưởng nhóm** (thay bằng theo dõi thăm viếng ở feature Mục vụ, roadmap v1.1) (theo trả lời của chủ dự án; các phần đổi ghi "(v1.5)"). **v1.4 (2026-12-10) đã duyệt 2026-12-10**: ghi chú thăm viếng chỉ cho **Trưởng** nhóm (không cho Phó), với thành viên hiện tại của nhóm mình, ở "Nhóm của tôi"; Thư ký và Quản trị hệ thống đọc và viết bình luận mọi nhóm (theo trả lời của chủ dự án; các phần đổi ghi "(v1.4)"). **v1.3 (2026-12-09) đã duyệt**: Trưởng/Phó nhóm tra tên toàn Hội Thánh và xem các nhóm khác, chỉ xem (theo trả lời của chủ dự án; các phần đổi ghi "(v1.3)"). **Đã duyệt** v1.1 (2026-12-07); **v1.2 (2026-12-08) đã duyệt**: mô hình vai trò mới (Head Unit, Core Team Leader, Core Team, Trưởng/Phó nhóm), sơ đồ tổ chức có đường báo cáo và cấp phạm vi sửa cho Core Team, trang "Nhóm của tôi", duyệt yêu cầu sửa hồ sơ, ảnh sơ đồ trên điện thoại. Các phần đổi ở v1.2 có ghi "(v1.2)". v1.1: trả lời câu hỏi mở (đồng ý, ban điều hành tự động theo Trưởng/Phó nhóm, năm ban ngành, đức tin và sinh hoạt thay trạng thái)
 > Phase 2 trong [000-roadmap.md](../000-roadmap.md) (feature A của phần quản trị, roadmap v0.6)
 
 ## Mục tiêu
@@ -42,18 +42,21 @@ Theo ma trận quyền của [001-foundation/spec.md](../001-foundation/spec.md#
 | Khu vực | Head Unit | Core Team Leader | Core Team (gồm Deacon) | Trưởng nhóm | Phó nhóm | Treasurer | Secretary | System admin | Media, Counter, Nhân sự |
 |---|---|---|---|---|---|---|---|---|---|
 | Khu quản trị (Tín hữu, Gia đình, Nhóm, Sơ đồ, Nhật ký) | Có | Có | Có | (v1.3) Tra tên; Nhóm (chỉ xem) | (v1.3) Tra tên; Nhóm (chỉ xem) | Tra tên | Có | Có | Không (trừ Sơ đồ) |
-| Danh sách và hồ sơ người, gia đình, cột mốc | Xem, sửa | Xem, sửa | Xem | Qua "Nhóm của tôi": xem thành viên nhóm mình; sửa = **gửi yêu cầu** | Xem thành viên nhóm mình | Tra tên (họ tên và gia đình) | Quản lý | Quản lý | Không |
-| Duyệt yêu cầu sửa hồ sơ | Duyệt | Duyệt | Không | Gửi | Không | Không | Không | Duyệt | Không |
+| Danh sách và hồ sơ người, gia đình | Xem; (v1.5) sửa = **gửi yêu cầu** (mọi người) | Xem; (v1.5) sửa = **gửi yêu cầu** (mọi người) | Xem; (v1.5) sửa = **gửi yêu cầu** (người trong các nhóm mình giám sát) | Qua "Nhóm của tôi": xem thành viên nhóm mình; sửa = **gửi yêu cầu** | Xem thành viên nhóm mình; (v1.5) sửa = **gửi yêu cầu** | Tra tên (họ tên và gia đình) | ~~Quản lý~~ (v1.5) Xem; thêm người mới; không sửa hồ sơ | ~~Quản lý~~ (v1.5) Xem; thêm người mới; không sửa hồ sơ | Không |
+| (v1.5) Đánh dấu cột mốc cho tín hữu | Có | Có | Có (người mình xem được) | Không | Không | Không | Không | Không | Không |
+| Duyệt yêu cầu sửa hồ sơ | Duyệt (mọi yêu cầu) | Duyệt (mọi yêu cầu) | (v1.5) **Duyệt** yêu cầu về người trong các nhóm mình giám sát | Gửi | (v1.5) Gửi | Không | Không | ~~Duyệt~~ (v1.5) Không | Không |
 | Ban ngành, nhóm nhỏ và thành viên nhóm | Quản lý | Quản lý (mọi nhóm) | Xem mọi nhóm; **quản lý nhóm báo cáo cho mình** (trừ nhóm nhỏ) | Thêm, bớt thành viên nhóm mình | Xem, bình luận nhóm mình | Không | Quản lý | Quản lý | Không |
-| Ghi chú thăm viếng | Xem, thêm | Xem, thêm | Xem, thêm | **Chờ quyết định** (v1.1: người trong nhóm mình) | **Chờ quyết định** | Không | Không | Không | Không |
+| Ghi chú thăm viếng | Xem, thêm | Xem, thêm | Xem, thêm | ~~(v1.4) Xem, thêm: thành viên hiện tại của nhóm mình~~ (v1.5) Không | (v1.4) Không | Không | Không | Không | Không |
 | Sơ đồ tổ chức (xem) | Xem | Xem | Xem | Không | Không | Xem | Xem | Xem | Xem |
 | Sơ đồ tổ chức (sửa ban, vai trò, nhiệm kỳ, đường báo cáo) | Quản lý | Quản lý | Không | Không | Không | Không | Quản lý | Quản lý | Không |
-| Danh sách loại cột mốc (cấu hình) | Không | Không | Không | Không | Không | Không | Quản lý | Quản lý | Không |
+| Danh sách loại cột mốc (cấu hình) | Không | Không | Không | Không | Không | Không | ~~Quản lý~~ (v1.5) Không | Quản lý | Không |
 | Import từ Excel | Không | Không | Không | Không | Không | Không | Có | Có | Không |
 | Xuất, xóa hồ sơ theo yêu cầu của chủ hồ sơ | Không | Không | Không | Không | Không | Không | Không | Có | Không |
 
-- "Quản lý" = thêm, sửa, lưu trữ. (v1.2) Hồ sơ tín hữu do Secretary, System admin, Head Unit và Core Team Leader sửa; Trưởng nhóm chỉ gửi yêu cầu.
+- "Quản lý" = thêm, sửa, lưu trữ. ~~(v1.2) Hồ sơ tín hữu do Secretary, System admin, Head Unit và Core Team Leader sửa; Trưởng nhóm chỉ gửi yêu cầu.~~ (v1.5) **Không ai sửa thẳng hồ sơ người khác**: người chịu trách nhiệm (Trưởng/Phó nhóm, Core Team, Core Team Leader, Head Unit) gửi yêu cầu, Core Team giám sát nhóm của người đó duyệt (US11). Thư ký và Quản trị hệ thống thêm người mới, import, (Quản trị hệ thống) xuất và xóa theo yêu cầu, nhưng không sửa hồ sơ.
+- (v1.5) **Giám sát (Care)**: Core Team giám sát các nhóm có đường báo cáo tới mình; Core Team Leader và Head Unit giám sát mọi nhóm. **Đảm nhiệm (PIC)**: Trưởng/Phó của nhóm.
 - Ghi chú thăm viếng: ai viết thì người đó sửa được ghi chú của mình; **không ai xóa** được.
+- (v1.5) **Thông tin của chính mình**: mọi người dùng admin có tài khoản gắn với hồ sơ tự sửa thông tin cơ bản của mình (US14), không cần duyệt, có nhật ký. Sửa hồ sơ **người khác** vẫn theo bảng trên.
 - Trưởng/Phó nhóm: phạm vi là các nhóm mà **hồ sơ người** gắn với tài khoản của họ đang là Trưởng hoặc Phó. Tài khoản chưa gắn hồ sơ thì không thấy nhóm nào.
 - (v1.2) Core Team: phạm vi sửa là các nhóm có **đường báo cáo** tới người (hồ sơ gắn với tài khoản của họ) trong sơ đồ. Loại quyền vẫn từ chức vụ: có trong sơ đồ mà tài khoản không có chức vụ Core Team thì không sửa được gì.
 - (v1.2) Core Team phụ trách Ban Thủ Quỹ: nhận báo cáo, bình luận, đối chiếu thu chi; **không sửa** sổ sách (việc của nhiệm vụ Treasurer, `006-finance`).
@@ -76,7 +79,7 @@ Là Thư ký hoặc người trong Ban quản trị (Head Unit, Core Team), tôi
 
 ### US2: Hồ sơ một người (P1)
 
-Là Thư ký hoặc Quản trị hệ thống, tôi muốn thêm và cập nhật hồ sơ một người.
+Là Thư ký hoặc Quản trị hệ thống, tôi muốn thêm và cập nhật hồ sơ một người. (v1.5) Thư ký và Quản trị hệ thống chỉ **thêm** người mới; **cập nhật** hồ sơ đi qua yêu cầu sửa (US11), form sửa hồ sơ thành form gửi yêu cầu.
 
 - Hồ sơ gồm: họ tên, tên gọi khác hoặc tên tiếng Anh, giới tính, ngày sinh, điện thoại, email, địa chỉ (nếu không lấy theo gia đình), đức tin, sinh hoạt, gia đình và quan hệ, các nhóm, cột mốc, ghi chú chung, ngày đồng ý (hoặc "chưa xác nhận").
 - Chỉ **họ tên** và **đức tin** là bắt buộc (sinh hoạt mặc định là Đang sinh hoạt). Email và điện thoại kiểm tra định dạng nếu có.
@@ -88,7 +91,7 @@ Là Thư ký hoặc Quản trị hệ thống, tôi muốn thêm và cập nhậ
 
 ### US3: Gia đình (P1)
 
-Là Thư ký, tôi muốn nhóm các thành viên thành gia đình để biết ai là người nhà của ai và dùng chung địa chỉ.
+Là Thư ký ((v1.5) nay là người chịu trách nhiệm gửi yêu cầu, Core Team giám sát duyệt, như hồ sơ: US11), tôi muốn nhóm các thành viên thành gia đình để biết ai là người nhà của ai và dùng chung địa chỉ.
 
 - **Given** tôi tạo một gia đình với tên (ví dụ "Gia đình anh An") và địa chỉ, **when** tôi thêm người vào với quan hệ, **then** hồ sơ mỗi người hiện gia đình và các thành viên còn lại.
 - Một người thuộc tối đa một gia đình; chuyển sang gia đình khác thì rời gia đình cũ.
@@ -96,10 +99,11 @@ Là Thư ký, tôi muốn nhóm các thành viên thành gia đình để biết
 
 ### US4: Cột mốc thuộc linh (P2)
 
-Là Thư ký, tôi muốn ghi các cột mốc (tin Chúa, báp-têm, gia nhập, kết hôn, chuyển đến, chuyển đi, qua đời) để theo dõi hành trình đức tin.
+Là ~~Thư ký~~ (v1.5) Head Unit, Core Team Leader hoặc Core Team, tôi muốn ghi các cột mốc (tin Chúa, báp-têm, gia nhập, kết hôn, chuyển đến, chuyển đi, qua đời) để theo dõi hành trình đức tin.
 
 - **Given** tôi thêm một cột mốc với loại và ngày (có thể chỉ biết năm, hoặc tháng và năm), **then** hồ sơ hiện dòng thời gian các cột mốc theo thứ tự.
 - Danh sách lọc được theo "báp-têm trong khoảng thời gian" và "gia nhập trong khoảng thời gian".
+- (v1.5) Đánh dấu cột mốc không cần duyệt (có nhật ký). Mỗi người dùng xem cột mốc của chính mình ở phần Cá nhân (US14). Danh sách **loại** cột mốc chỉ Quản trị hệ thống quản lý, ở phần Hệ thống của menu.
 
 ### US5: Ban ngành và nhóm nhỏ (P1)
 
@@ -121,20 +125,22 @@ Là Head Unit, Core Team Leader, Thư ký hoặc Quản trị hệ thống, tôi
 
 - Sơ đồ có các tầng, từ trên xuống: **Head Unit** (Mục sư quản nhiệm) → **Core Team** (Core Team Leader và các Core Team) → **Ban ngành** và **Nhóm nhỏ** (mỗi nhóm hiện Trưởng và Phó, tức Ban điều hành nhóm) → **Hội chúng** (dải dưới cùng, kèm **số người đang sinh hoạt**, chỉ con số).
 - **Given** tôi tạo ban, vai trò, gán người với ngày bắt đầu, **then** sơ đồ hiện người đó ở đúng ban. Kết thúc nhiệm kỳ (ngày kết thúc) → không còn ở sơ đồ hiện tại, vẫn có trong **lịch sử nhiệm kỳ**. Một vai trò có thể có nhiều người cùng lúc.
-- **Given** tôi đặt cho một người trong Ban quản trị "báo cáo cho" một người khác (ví dụ Core Team → Core Team Leader → Head Unit), **then** sơ đồ vẽ đường nối giữa hai người.
-- **Given** tôi đặt cho một ban ngành hoặc nhóm nhỏ "báo cáo cho" một người trong Core Team, **then** sơ đồ vẽ đường từ nhóm tới người đó, và người đó (nếu tài khoản có chức vụ Core Team) **sửa được nhóm đó** từ lần tải trang tiếp theo (US5). Nhóm nhỏ có thể cùng báo cáo cho một người (ví dụ cả khối nhóm nhỏ báo cáo cho Core Team Leader). Đổi đường báo cáo thì phạm vi đổi theo.
+- (v1.5) **Trang xem sơ đồ** chỉ gồm sơ đồ và **mô tả công việc của từng khối** (Head Unit, Core Team, Ban ngành, Nhóm nhỏ, Hội chúng, Quản trị hệ thống). Mỗi khối hiện họ tên người giữ vai trò; **không vẽ đường nối nào** (kể cả giữa người trong Ban quản trị); thay vào đó mỗi người trong Ban quản trị có một **màu**, và mỗi ban ngành, nhóm nhỏ có màu của người nó báo cáo cho. Không hiện ngày bắt đầu và lịch sử nhiệm kỳ (vẫn có ở trang quản lý). Khối **Quản trị hệ thống** đứng riêng một bên, hiện người có nhiệm vụ Quản trị hệ thống. Mô tả công việc có hai ngôn ngữ, sửa ở trang quản lý sơ đồ.
+- **Given** tôi đặt cho một người trong Ban quản trị "báo cáo cho" một người khác (ví dụ Core Team → Core Team Leader → Head Unit), **then** ~~sơ đồ vẽ đường nối giữa hai người~~ (v1.5) dữ liệu được lưu (dùng cho phạm vi), sơ đồ không vẽ đường.
+- **Given** tôi đặt cho một ban ngành hoặc nhóm nhỏ "báo cáo cho" một người trong Core Team, **then** sơ đồ ~~vẽ đường từ nhóm tới người đó~~ (v1.5) tô nhóm cùng màu với người đó, và người đó (nếu tài khoản có chức vụ Core Team) **sửa được nhóm đó** từ lần tải trang tiếp theo (US5). Nhóm nhỏ có thể cùng báo cáo cho một người (ví dụ cả khối nhóm nhỏ báo cáo cho Core Team Leader). Đổi đường báo cáo thì phạm vi đổi theo.
 - Trưởng/Phó trong khung nhóm lấy theo trang Nhóm: đổi Trưởng/Phó ở trang nhóm thì sơ đồ đổi theo, không nhập lại.
-- Sơ đồ hiện họ tên, vai trò, nhóm, ngày bắt đầu; **không** hiện liên lạc hay thông tin cá nhân khác.
+- Sơ đồ hiện họ tên, vai trò, nhóm, ~~ngày bắt đầu~~ (v1.5: bỏ); **không** hiện liên lạc hay thông tin cá nhân khác.
 - **Trên điện thoại**: hiện **ảnh sơ đồ**, bấm để xem lớn và phóng to. Ảnh được tạo từ dữ liệu hiện tại mỗi lần xem, nên sau khi đổi vai trò, đường báo cáo hay Trưởng/Phó, sơ đồ tự cập nhật, không cần ai "vẽ lại".
 - Sơ đồ hiển thị đúng ngôn ngữ người dùng đã chọn.
 
 ### US7: Ghi chú thăm viếng (P2)
 
-Là Head Unit, Core Team (gồm Chấp sự) hoặc Trưởng/Phó nhóm (v1.2: phần Trưởng/Phó chờ quyết định), tôi muốn ghi lại các lần thăm viếng, chăm sóc để cùng theo dõi tình trạng của người được chăm sóc.
+Là Head Unit, Core Team Leader hoặc Core Team (gồm Chấp sự), tôi muốn ghi lại các lần thăm viếng, chăm sóc để cùng theo dõi tình trạng của người được chăm sóc.
 
 - **Given** tôi có quyền với người đó, **when** tôi thêm ghi chú (ngày, nội dung), **then** ghi chú hiện trong hồ sơ, mới nhất ở trên, kèm tên người viết.
 - Tôi sửa được ghi chú do tôi viết; không ai xóa được ghi chú.
-- **Given** tôi là Thư ký, Quản trị hệ thống, Thủ quỹ hoặc Trưởng/Phó của nhóm khác, **then** tôi không thấy ghi chú (kể cả số lượng), dù gọi thẳng API.
+- ~~(v1.4) Trưởng nhóm xem và thêm ghi chú về thành viên hiện tại của nhóm mình.~~ (v1.5) Bỏ: Trưởng nhóm không có ghi chú thăm viếng. Việc thăm viếng được theo dõi bằng trạng thái (đã thăm, đang chờ, cần làm) ở phần Thăm viếng của feature Mục vụ (roadmap v1.1).
+- **Given** tôi là Thư ký, Quản trị hệ thống, Thủ quỹ, **Phó nhóm** (v1.4) hoặc Trưởng của nhóm khác, (v1.5) hoặc **Trưởng nhóm**, **then** tôi không thấy ghi chú (kể cả số lượng), dù gọi thẳng API.
 - Nhật ký thao tác ghi: ai, khi nào, thêm hay sửa, ghi chú nào, của người nào; **không lưu nội dung** ghi chú.
 
 ### US8: Đồng ý, xuất và xóa hồ sơ theo yêu cầu (P2)
@@ -161,8 +167,9 @@ Là Trưởng hoặc Phó nhóm, tôi muốn quản lý nhóm mình mà không c
 - **Given** tôi là Trưởng hoặc Phó của một hay nhiều nhóm, **when** tôi đăng nhập, **then** tôi có trang **"Nhóm của tôi"**: các nhóm mình, danh sách thành viên (họ tên, vai trò trong nhóm, điện thoại, email). (v1.3) Menu có thêm Tín hữu (chỉ tra tên) và Nhóm (chỉ xem, US5); không có Gia đình, Sơ đồ, Nhật ký; mở thẳng các trang đó → "Không có quyền truy cập".
 - **Given** tôi là **Trưởng**, **then** tôi thêm thành viên (tìm theo tên trong danh sách chung của Hội Thánh, kể cả người chưa ở nhóm nào) và bớt thành viên khỏi nhóm mình. Đổi ai làm Trưởng/Phó vẫn do Thư ký, Head Unit, Core Team Leader hoặc Core Team phụ trách nhóm làm.
 - **Given** tôi là **Phó**, **then** tôi xem được nhóm mình và **bình luận** (US12), không thêm, bớt hay sửa.
+- (v1.5) "Nhóm của tôi" tách thành hai mục trong phần **Cá nhân** của menu (US13): **Nhóm nhỏ của tôi** (nhóm nhỏ tôi là Trưởng/Phó) và **Ban ngành của tôi** (ban ngành). Mỗi trang có hai phần: **Đảm nhiệm (PIC)**: nhóm tôi là Trưởng/Phó; **Giám sát (Care)**: nhóm báo cáo cho tôi (Core Team, Core Team Leader). Mỗi mục chỉ hiện khi có ít nhất một nhóm.
 
-### US11: Yêu cầu sửa hồ sơ (P1, v1.2)
+### US11: Yêu cầu sửa hồ sơ (P1, v1.2; v1.5 mở rộng)
 
 Là Trưởng nhóm, tôi muốn cập nhật thông tin thành viên nhóm mình; vì hồ sơ là danh sách chung của Hội Thánh, thay đổi cần được duyệt.
 
@@ -170,13 +177,41 @@ Là Trưởng nhóm, tôi muốn cập nhật thông tin thành viên nhóm mìn
 - **Given** tôi là Head Unit, Core Team Leader hoặc Quản trị hệ thống, **then** tôi thấy danh sách yêu cầu chờ duyệt; **một** người duyệt là đủ. Duyệt → hồ sơ đổi theo (có nhật ký, ghi cả người gửi và người duyệt). Từ chối → hồ sơ giữ nguyên, kèm lý do.
 - Trưởng nhóm thấy trạng thái các yêu cầu mình gửi (chờ, đã duyệt, bị từ chối).
 - Hồ sơ đã bị sửa sau khi yêu cầu được gửi: người duyệt được báo và thấy giá trị hiện tại trước khi duyệt.
+- (v1.5) **Mọi** thay đổi hồ sơ người khác đi qua yêu cầu:
+  - **Gửi**: Trưởng và Phó nhóm (thành viên hiện tại của nhóm mình); Core Team (người trong các nhóm mình giám sát); Core Team Leader và Head Unit (mọi người).
+  - **Duyệt**: Core Team giám sát một nhóm mà người đó đang thuộc; Core Team Leader và Head Unit duyệt được mọi yêu cầu. **Không ai duyệt yêu cầu của chính mình.** Quản trị hệ thống không còn duyệt.
+  - Yêu cầu gồm mọi trường của form hồ sơ (không chỉ thông tin cơ bản), kể cả gia đình và quan hệ; trừ cột mốc. Tạo gia đình mới, sửa tên, địa chỉ gia đình cũng qua yêu cầu.
+  - Người không còn ai duyệt được (ví dụ người không thuộc nhóm nào có đường báo cáo): Core Team Leader và Head Unit duyệt.
 
 ### US12: Bình luận (P2, v1.2)
 
 Phó nhóm và Core Team (với Ban Thủ Quỹ) "có quyền comment" (ghi chú của chủ dự án).
 
-- Mỗi nhóm có một luồng **bình luận**: Trưởng, Phó nhóm đó, Core Team phụ trách nhóm, Head Unit, Core Team Leader viết và đọc được. Ai viết thì sửa được bình luận của mình; không xóa, có nhật ký.
+- Mỗi nhóm có một luồng **bình luận**: Trưởng, Phó nhóm đó, Core Team phụ trách nhóm, Head Unit, Core Team Leader, (v1.4) Thư ký và Quản trị hệ thống viết và đọc được. Ai viết thì sửa được bình luận của mình; không xóa, có nhật ký.
 - Bình luận trên báo cáo tài chính (Core Team phụ trách Ban Thủ Quỹ) thuộc `006-finance`.
+
+### US13: Menu quản trị theo nhóm (P1, v1.5)
+
+Là người dùng khu quản trị, tôi muốn menu chia theo việc, để dễ tìm.
+
+- Menu chia thành các phần (mỗi mục vẫn chỉ hiện khi tôi có quyền; phần không còn mục nào thì ẩn):
+  - **Tổng quan** (Dashboard), **Sơ đồ tổ chức** (Org chart): ở đầu.
+  - **Quản lý** (Management): **Yêu cầu sửa hồ sơ** (Change Requests), **Tín hữu** (Members; trang Gia đình nằm trong phần này), **Phục vụ** (Serving) gồm **Nhóm nhỏ** (Cell Groups) và **Ban ngành** (Departments).
+  - **Mục vụ** (Ministries): thêm khi làm feature Mục vụ (roadmap v1.1), chưa có ở `004`.
+  - **Cá nhân** (Self): **Thông tin cá nhân** (Personal Information, gộp trang Tài khoản và US14), **Cột mốc của tôi** (US4), **Nhóm nhỏ của tôi**, **Ban ngành của tôi** (US10); **Việc của tôi** (My Tasks) thêm ở feature Mục vụ.
+  - **Hệ thống** (Database): **Chức danh** (Titles), **Người dùng** (Users), **Loại cột mốc**, **Nhật ký** (Audit log; người xem giữ như cũ).
+- Trang Nhóm hiện có tách thành hai mục Nhóm nhỏ và Ban ngành (cùng chức năng, lọc theo loại).
+- Trên điện thoại, menu kéo ra có cùng các phần.
+
+### US14: Thông tin cá nhân (P1, v1.5)
+
+Là người dùng khu quản trị, tôi muốn tự cập nhật thông tin của mình mà không phải chờ duyệt.
+
+- **Given** tài khoản của tôi gắn với một hồ sơ (T015), **when** tôi sửa thông tin cơ bản của mình (điện thoại, email, địa chỉ... như các trường của yêu cầu sửa hồ sơ, US11) ở trang Thông tin cá nhân, **then** hồ sơ đổi ngay, có nhật ký.
+- Sửa thông tin của **người khác** vẫn theo bảng quyền: người không có quyền sửa hồ sơ (Trưởng nhóm) phải gửi yêu cầu (US11).
+- Tài khoản chưa gắn hồ sơ: trang hiện lời nhắc liên hệ Quản trị hệ thống, không có form.
+- Trang này cũng có các thiết lập tài khoản hiện có (tên hiển thị, ngôn ngữ).
+- (v1.5) Phần Cá nhân có **Cột mốc của tôi**: dòng thời gian cột mốc của chính mình, chỉ xem.
 
 ## Trường hợp biên
 
@@ -223,8 +258,11 @@ Phó nhóm và Core Team (với Ban Thủ Quỹ) "có quyền comment" (ghi chú
 
 - 2026-12-08 (v1.2, đã duyệt "theo đề xuất"): quản lý người dùng chỉ ở Quản trị hệ thống; dải Hội chúng kèm số người đang sinh hoạt; chức vụ Staff cũ đổi tên tiếng Anh thành Personnel; bình luận theo US12; mô hình vai trò Head Unit / Core Team Leader / Core Team (Deacon hiện có là Core Team) / Trưởng, Phó nhóm (Ban điều hành nhóm) / Hội chúng; đường báo cáo trong sơ đồ quyết định phạm vi sửa của Core Team (không gồm nhóm nhỏ); Trưởng nhóm chỉ có "Nhóm của tôi", sửa hồ sơ qua yêu cầu một người duyệt; Phó nhóm xem và bình luận; Core Team phụ trách Ban Thủ Quỹ chỉ bình luận và đối chiếu; sơ đồ trên điện thoại là ảnh, tự cập nhật.
 - 2026-12-09 (v1.3, chủ dự án trả lời khi làm T023): danh sách Hội Thánh và thành viên nhóm là hai dữ liệu riêng, nối qua nhóm. Trưởng và Phó mọi nhóm (ban ngành và nhóm nhỏ) tra được tên toàn Hội Thánh (họ tên và gia đình, không liên lạc) và xem được các nhóm khác gồm những ai, vai trò gì (chỉ xem); chỉ thao tác trên nhóm mình.
+- 2026-12-10 (v1.4): ghi chú thăm viếng chỉ cho Trưởng nhóm; Thư ký và Quản trị hệ thống vào luồng bình luận nhóm.
+- 2026-12-10 (v1.5, chủ dự án đề xuất menu mới): menu chia phần Quản lý, Mục vụ, Cá nhân, Hệ thống; Người dùng chỉ ở phần Hệ thống (chỉ Quản trị hệ thống); sơ đồ giữ tên người, bỏ đường báo cáo của nhóm (màu thể hiện), thêm mô tả công việc từng khối; mỗi người tự sửa thông tin của mình không cần duyệt; thêm Ban ngành của tôi; bỏ ghi chú thăm viếng của Trưởng nhóm (bảng theo dõi thăm viếng ở feature Mục vụ thay thế). Trả lời thêm cùng ngày: sơ đồ bỏ mọi đường nối; trang nhóm của tôi có phần Đảm nhiệm (PIC) và Giám sát (Care); mọi thay đổi hồ sơ người khác qua yêu cầu, Trưởng/Phó và Core Team gửi theo phạm vi, Core Team giám sát duyệt, Thư ký và Quản trị hệ thống không sửa hồ sơ; cột mốc do Head Unit và Core Team đánh dấu, loại cột mốc ở phần Hệ thống (chỉ Quản trị hệ thống).
 
 ## Câu hỏi mở
 
 1. **Các cột của file Excel hiện có** (chỉ tên cột, không gửi dữ liệu thật), để mẫu import khớp. Bạn gửi sau; cần trước task import.
-2. (v1.2) **Ghi chú thăm viếng** cho Trưởng/Phó nhóm: chủ dự án quyết định sau. Tạm giữ như v1.1 (người trong nhóm mình); quyết trước T014.
+2. ~~(v1.2) **Ghi chú thăm viếng** cho Trưởng/Phó nhóm~~: **đã chốt 2026-12-10** (v1.4): chỉ Trưởng nhóm; (v1.5, cùng ngày) **bỏ**: Trưởng/Phó nhóm không có ghi chú thăm viếng, thay bằng theo dõi thăm viếng ở feature Mục vụ.
+3. ~~(v1.5) **Gia đình**~~: **đã chốt 2026-12-10**: tạo, sửa gia đình và chuyển người giữa các gia đình cũng **qua yêu cầu**, Core Team giám sát duyệt (như hồ sơ, US11).

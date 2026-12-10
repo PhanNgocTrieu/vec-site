@@ -57,7 +57,7 @@ select set_eq(
         'pastoral_team:org_chart.view', 'pastoral_team:pastoral_notes.access',
         'deacon:members.view', 'deacon:groups.view',
         'deacon:org_chart.view', 'deacon:pastoral_notes.access',
-        'leader:members.view_led', 'leader:pastoral_notes.access',
+        'leader:members.view_led',
         -- 004 T019 (plan 11.2)
         'pastoral_team:members.manage', 'pastoral_team:groups.manage',
         'pastoral_team:org_chart.manage', 'pastoral_team:member_changes.review',
@@ -96,7 +96,9 @@ select set_eq(
         'system_admin:org_chart.view', 'system_admin:org_chart.manage',
         -- 004 T019
         'system_admin:member_changes.review', 'system_admin:milestone_types.manage',
-        'secretary:milestone_types.manage'
+        'secretary:milestone_types.manage',
+        -- 004 T029
+        'secretary:groups.comment_all', 'system_admin:groups.comment_all'
     ],
     'responsibility permissions match the plan'
 );
@@ -143,7 +145,7 @@ set local role authenticated;
 set local request.jwt.claims = '{"sub": "00000000-0000-0000-0000-000000000001", "role": "authenticated"}';
 
 select is((select count(*)::int from public.positions), 5, 'signed-in user reads positions');
-select is((select count(*)::int from public.responsibility_permissions), 28, 'signed-in user reads responsibility permissions');
+select is((select count(*)::int from public.responsibility_permissions), 30, 'signed-in user reads responsibility permissions');
 select throws_ok(
     $$insert into public.positions (code, name_en, name_vi, sort_order) values ('boss', 'Boss', 'Sếp', 99)$$,
     '42501',

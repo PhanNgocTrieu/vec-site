@@ -1,42 +1,47 @@
 "use client";
 
 import {
+    Building2,
     ClipboardCheck,
     Contact,
     Flag,
     HeartHandshake,
-    House,
-    Network,
     LayoutDashboard,
+    Network,
     ScrollText,
     Tags,
     UserRound,
-    UsersRound,
     Users,
+    UsersRound,
     type LucideIcon,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useId } from "react";
 import { cn } from "@/lib/utils";
-import type { NavItem, NavKey } from "./nav-items";
+import { navSections, type NavItem, type NavKey } from "./nav-items";
 
 const ICONS: Record<NavKey, LucideIcon> = {
     dashboard: LayoutDashboard,
-    myGroups: HeartHandshake,
-    people: Contact,
-    memberChanges: ClipboardCheck,
-    households: House,
-    groups: UsersRound,
     orgChart: Network,
-    users: Users,
+    memberChanges: ClipboardCheck,
+    people: Contact,
+    cellGroups: UsersRound,
+    departments: Building2,
+    account: UserRound,
+    myGroups: HeartHandshake,
     titles: Tags,
+    users: Users,
     milestoneTypes: Flag,
     auditLog: ScrollText,
-    account: UserRound,
 };
 
-/** Menu links; the current page is marked for screen readers and highlighted. */
+/**
+ * Menu links by section (004 US13, plan D27): each section after the first has a
+ * heading; Serving groups the two group lists. The current page is marked for screen
+ * readers and highlighted.
+ */
 export function AdminNav({
     items,
     onNavigate,
@@ -45,45 +50,107 @@ export function AdminNav({
     onNavigate?: () => void;
 }) {
     const t = useTranslations("Admin.nav");
-    const pathname = usePathname();
+    const id = useId();
 
     return (
-        <nav aria-label={t("label")}>
-            <ul className="flex flex-col gap-1">
-                {items.map(({ key, href, count }) => {
-                    const Icon = ICONS[key];
-                    const current =
-                        href === "/admin"
-                            ? pathname === href
-                            : pathname === href ||
-                              pathname.startsWith(`${href}/`);
-                    return (
-                        <li key={key}>
-                            <Link
-                                href={href}
-                                onClick={onNavigate}
-                                aria-current={current ? "page" : undefined}
-                                className={cn(
-                                    "hover:bg-sidebar-accent focus-visible:ring-sidebar-ring flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium outline-none focus-visible:ring-2",
-                                    current &&
-                                        "bg-sidebar-accent text-sidebar-primary",
-                                )}
+        <nav aria-label={t("label")} className="flex flex-col gap-4">
+            {navSections(items).map(({ section, items: entries }) => {
+                const headingId = `${id}-${section}`;
+                const serving = entries.filter((e) => e.group === "serving");
+                return (
+                    <div key={section} className="flex flex-col gap-1">
+                        {section !== "top" && (
+                            <p
+                                id={headingId}
+                                className="text-sidebar-foreground/70 px-3 text-xs font-semibold tracking-wide uppercase"
                             >
-                                <Icon className="size-4" aria-hidden />
-                                {t(key)}
-                                {count ? (
-                                    <span className="bg-brand-gold text-brand-navy ml-auto rounded-full px-2 text-xs font-semibold">
-                                        <span aria-hidden>{count}</span>
-                                        <span className="sr-only">
-                                            {t("waiting", { count })}
-                                        </span>
-                                    </span>
-                                ) : null}
-                            </Link>
-                        </li>
-                    );
-                })}
-            </ul>
+                                {t(`sections.${section}`)}
+                            </p>
+                        )}
+                        <ul
+                            aria-labelledby={
+                                section !== "top" ? headingId : undefined
+                            }
+                            className="flex flex-col gap-1"
+                        >
+                            {entries.map((item) => {
+                                if (item.group !== "serving")
+                                    return (
+                                        <NavLink
+                                            key={item.key}
+                                            item={item}
+                                            onNavigate={onNavigate}
+                                        />
+                                    );
+                                // The Serving label comes once, before its entries.
+                                if (item !== serving[0]) return null;
+                                return (
+                                    <li key="serving">
+                                        <p
+                                            id={`${id}-serving`}
+                                            className="px-3 pt-1 pb-0.5 text-sm font-medium"
+                                        >
+                                            {t("serving")}
+                                        </p>
+                                        <ul
+                                            aria-labelledby={`${id}-serving`}
+                                            className="flex flex-col gap-1 pl-4"
+                                        >
+                                            {serving.map((s) => (
+                                                <NavLink
+                                                    key={s.key}
+                                                    item={s}
+                                                    onNavigate={onNavigate}
+                                                />
+                                            ))}
+                                        </ul>
+                                    </li>
+                                );
+                            })}
+                        </ul>
+                    </div>
+                );
+            })}
         </nav>
+    );
+}
+
+function NavLink({
+    item: { key, href, count },
+    onNavigate,
+}: {
+    item: NavItem;
+    onNavigate?: () => void;
+}) {
+    const t = useTranslations("Admin.nav");
+    const pathname = usePathname();
+    const Icon = ICONS[key];
+    const current =
+        href === "/admin"
+            ? pathname === href
+            : pathname === href || pathname.startsWith(`${href}/`);
+    return (
+        <li>
+            <Link
+                href={href}
+                onClick={onNavigate}
+                aria-current={current ? "page" : undefined}
+                className={cn(
+                    "hover:bg-sidebar-accent focus-visible:ring-sidebar-ring flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium outline-none focus-visible:ring-2",
+                    current && "bg-sidebar-accent text-sidebar-primary",
+                )}
+            >
+                <Icon className="size-4" aria-hidden />
+                {t(key)}
+                {count ? (
+                    <span className="bg-brand-gold text-brand-navy ml-auto rounded-full px-2 text-xs font-semibold">
+                        <span aria-hidden>{count}</span>
+                        <span className="sr-only">
+                            {t("waiting", { count })}
+                        </span>
+                    </span>
+                ) : null}
+            </Link>
+        </li>
     );
 }

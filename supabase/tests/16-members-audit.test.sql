@@ -12,12 +12,13 @@ $$;
 -- T024 adds public.member_change_requests (contact details in the changes).
 select is((select count(*)::int from audit.table_permissions), 7, 'seven tables need an extra permission');
 
--- Changes: the Secretary edits a person and a group (no personal data), the Leader adds a note.
+-- Changes: the Secretary edits a person and a group (no personal data), the Deacon adds a note
+-- (spec v1.5: group leads have no pastoral notes).
 set local role authenticated;
 select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000006');
 update public.people set note = 'Fake audit test' where id = 'bbbbbbbb-0000-4000-8000-000000000004';
 update public.groups set description = 'Fake audit test' where id = 'dddddddd-0000-4000-8000-000000000002';
-select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000003');
+select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000002');
 insert into public.pastoral_notes (person_id, body)
     values ('bbbbbbbb-0000-4000-8000-000000000004', 'Fake: audit test note');
 
@@ -40,7 +41,7 @@ select ok(
     exists (select 1 from public.audit_log_tables() where table_name = 'public.people'),
     'sysadmin: people are offered in the table filter');
 select ok(
-    not exists (select 1 from public.audit_log_actors() where actor_id = 'aaaaaaaa-0000-4000-8000-000000000003'),
+    not exists (select 1 from public.audit_log_actors() where actor_id = 'aaaaaaaa-0000-4000-8000-000000000002'),
     'sysadmin: someone who only wrote notes is not in the actor filter');
 select is(
     (select count(*)::int from audit.log where table_name = 'public.pastoral_notes'),
@@ -59,7 +60,7 @@ select ok(
     (select not (new_data ? 'body') from public.audit_log_entries(date_from => now(), table_filter => 'public.pastoral_notes')),
     'the note row has no body');
 select ok(
-    exists (select 1 from public.audit_log_actors() where actor_id = 'aaaaaaaa-0000-4000-8000-000000000003'),
+    exists (select 1 from public.audit_log_actors() where actor_id = 'aaaaaaaa-0000-4000-8000-000000000002'),
     'pastoral: the note writer is in the actor filter');
 reset role;
 

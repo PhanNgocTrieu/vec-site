@@ -1119,6 +1119,18 @@ export type Database = {
                     started_on: string;
                 }[];
             };
+            pastoral_note_thread: {
+                Args: { p_person_id: string };
+                Returns: {
+                    author_name: string;
+                    body: string;
+                    created_at: string;
+                    id: string;
+                    mine: boolean;
+                    updated_at: string;
+                    visited_on: string;
+                }[];
+            };
             pending_member_change_count: {
                 Args: Record<PropertyKey, never>;
                 Returns: number;

@@ -15,7 +15,7 @@ test("a group lead views another group's members and roles, read-only", async ({
     baseURL,
 }) => {
     await signInAs(context, fakeUsers.leader, baseURL!);
-    await page.goto("/admin/groups");
+    await page.goto("/admin/cell-groups");
     await expect(
         page.getByRole("link", { name: "Son Tra group (fake)" }),
     ).toBeVisible();
