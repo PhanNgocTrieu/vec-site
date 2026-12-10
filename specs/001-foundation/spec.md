@@ -1,6 +1,6 @@
 # 001: Nền tảng (Foundation)
 
-> Trạng thái: **Đã duyệt** v0.3 (2026-12-03). v0.4 (2026-12-08, **đã duyệt**): **mô hình vai trò mới**, mục "Thay đổi 2026-12-08" bên dưới; phần còn lại giữ nguyên. v0.5 (2026-12-09, **đã duyệt**): Trưởng/Phó nhóm được tra tên và xem các nhóm khác (dòng Trưởng/Phó nhóm, theo trả lời của chủ dự án). v0.7 (2026-12-10, **đã duyệt 2026-12-10**): bỏ ghi chú thăm viếng của Trưởng nhóm; **mọi thay đổi hồ sơ người khác qua yêu cầu**, Trưởng/Phó nhóm và Core Team gửi theo phạm vi, Core Team giám sát duyệt; Thư ký và Quản trị hệ thống không sửa hồ sơ (vẫn thêm người mới, import); cột mốc do Head Unit và Core Team đánh dấu; mọi người dùng admin tự sửa thông tin cơ bản của chính mình, không cần duyệt (chi tiết `004` spec v1.5). v0.6 (2026-12-10, **đã duyệt 2026-12-10**): ghi chú thăm viếng chỉ cho Trưởng nhóm (thành viên hiện tại của nhóm mình, kể cả chính mình), không cho Phó; Thư ký và Quản trị hệ thống đọc và viết bình luận nhóm (chi tiết `004` spec v1.4)
+> Trạng thái: **Đã duyệt** v0.3 (2026-12-03). v0.8 (2026-12-10, **đã duyệt 2026-12-10** cùng `006` spec v1.0): tài chính chia hai mức xem: **toàn bộ** (từng bút toán, tên người dâng, xuất file) cho Thủ quỹ, Core Team Leader, Core Team, Head Unit; **tổng** (tổng thu chi, số dư theo quỹ) cho mọi người dùng admin khác, kể cả Quản trị hệ thống. Mọi người dùng admin gửi được đề nghị chi; Core Team, Core Team Leader, Head Unit duyệt. Chi tiết ở `006` spec. v0.4 (2026-12-08, **đã duyệt**): **mô hình vai trò mới**, mục "Thay đổi 2026-12-08" bên dưới; phần còn lại giữ nguyên. v0.5 (2026-12-09, **đã duyệt**): Trưởng/Phó nhóm được tra tên và xem các nhóm khác (dòng Trưởng/Phó nhóm, theo trả lời của chủ dự án). v0.7 (2026-12-10, **đã duyệt 2026-12-10**): bỏ ghi chú thăm viếng của Trưởng nhóm; **mọi thay đổi hồ sơ người khác qua yêu cầu**, Trưởng/Phó nhóm và Core Team gửi theo phạm vi, Core Team giám sát duyệt; Thư ký và Quản trị hệ thống không sửa hồ sơ (vẫn thêm người mới, import); cột mốc do Head Unit và Core Team đánh dấu; mọi người dùng admin tự sửa thông tin cơ bản của chính mình, không cần duyệt (chi tiết `004` spec v1.5). v0.6 (2026-12-10, **đã duyệt 2026-12-10**): ghi chú thăm viếng chỉ cho Trưởng nhóm (thành viên hiện tại của nhóm mình, kể cả chính mình), không cho Phó; Thư ký và Quản trị hệ thống đọc và viết bình luận nhóm (chi tiết `004` spec v1.4)
 > Phase 0 trong [000-roadmap.md](../000-roadmap.md)
 
 ## Mục tiêu
@@ -75,7 +75,7 @@ Thay các chức vụ ở bảng "Chức vụ" bên dưới (bảng cũ giữ l�
 | Thư ký | Secretary | Người được Quản trị hệ thống **ủy quyền** quản lý dữ liệu tín hữu (ví dụ một mục sư) | Quản lý hồ sơ tín hữu và gia đình, ban ngành và nhóm nhỏ, import dữ liệu từ Excel, xem toàn bộ điểm danh |
 | Biên tập / Media | Media | Staff (Ban Media) | Quản lý nội dung trang công khai: bài viết, bài giảng, sự kiện công khai, hình ảnh, các trang giới thiệu |
 | Người kiểm đếm | Offering counter | Nhiều người, luân phiên | Nhập biên bản kiểm đếm dâng hiến của một buổi nhóm, hoặc **kiểm tra lại và xác nhận** biên bản do người khác nhập. Mỗi người dùng tài khoản riêng để hệ thống chứng minh được có 2 người khác nhau. Không xem được sổ quỹ và báo cáo |
-| Quản trị hệ thống | System admin | Người phụ trách hệ thống (hiện là người xây dựng hệ thống) | Mời người dùng, gán chức danh, chức vụ và nhiệm vụ, vô hiệu hóa tài khoản, quản lý danh sách chức danh, xem nhật ký thao tác. **Quản lý hồ sơ tín hữu** (người duy nhất sửa được, cùng những ai được giao nhiệm vụ Secretary). Không xem ghi chú thăm viếng và tài chính |
+| Quản trị hệ thống | System admin | Người phụ trách hệ thống (hiện là người xây dựng hệ thống) | Mời người dùng, gán chức danh, chức vụ và nhiệm vụ, vô hiệu hóa tài khoản, quản lý danh sách chức danh, xem nhật ký thao tác. **Quản lý hồ sơ tín hữu** (người duy nhất sửa được, cùng những ai được giao nhiệm vụ Secretary). Không xem ghi chú thăm viếng; tài chính chỉ xem phần tổng (v0.8) |
 
 Vai trò **Tín hữu (Member)** cho cổng tín hữu để dành cho phase 5.
 
@@ -96,6 +96,8 @@ Dùng để định hướng. Mỗi feature sau sẽ chốt chi tiết quyền t
 | Điểm danh, sự kiện | Xem | Xem | Quản lý (nhóm mình) | | Quản lý | Sự kiện công khai | | |
 | Biên bản kiểm đếm | Xem | Xem | | Ghi sổ | | | Nhập, xác nhận | |
 | Sổ quỹ, báo cáo tài chính | Xem, duyệt | Xem | | Quản lý | | | | |
+
+(v0.8) Dòng tài chính theo `006` spec v1.0: Head Unit, Core Team Leader, Core Team xem toàn bộ và duyệt đề nghị chi; mọi người dùng admin khác xem tổng và gửi đề nghị chi; Quản trị hệ thống không còn "không xem tài chính" ở phần tổng.
 | Nội dung trang công khai | Quản lý | Xem | | | | Quản lý | | |
 
 Ghi chú thăm viếng: ai viết thì người đó sửa được ghi chú của mình; không ai xóa được. Chi tiết chốt ở `004-members`.

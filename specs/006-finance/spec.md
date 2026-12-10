@@ -1,6 +1,6 @@
 # 006: Tài chính
 
-> Trạng thái: Bản nháp v0.3, chờ duyệt (2026-12-10; v0.2: chủ dự án trả lời câu hỏi mở 2–6, 9, 10 và phạm vi xem; v0.3: quỹ nhận tiền dâng, hạn mức 5 triệu, bỏ import sao kê, không nối trang Dâng hiến)
+> Trạng thái: **Đã duyệt** v1.0 (2026-12-10; v0.2: chủ dự án trả lời câu hỏi mở 2–6, 9, 10 và phạm vi xem; v0.3: quỹ nhận tiền dâng, bỏ import sao kê, không nối trang Dâng hiến; v1.0: bỏ hạn mức duyệt chi, thay bằng đề nghị mua sắm do ban ngành, nhóm gửi)
 > Phase 3 trong [000-roadmap.md](../000-roadmap.md) (Mốc B, phần B: tài chính)
 
 ## Mục tiêu
@@ -17,7 +17,7 @@ Thay sổ quỹ và file Excel bằng một nơi ghi nhận **mọi khoản thu 
 | Xác nhận | Confirmation | Người kiểm đếm thứ hai (khác người lập) kiểm lại và xác nhận biên bản. Biên bản đủ hai xác nhận mới được ghi vào sổ |
 | Bút toán | Transaction | Một dòng trong sổ quỹ: thu hoặc chi, số tiền, quỹ, tài khoản tiền, ngày, nội dung, chứng từ |
 | Hủy bút toán | Void | Thay cho xóa: bút toán bị đánh dấu hủy kèm lý do, vẫn hiện trong sổ và báo cáo (gạch ngang), không tính vào số dư |
-| Đề nghị chi | Expense request | Một khoản chi **trên 5.000.000đ** chờ Head Unit duyệt trước khi chi |
+| Đề nghị chi | Expense request | Một ban ngành hoặc nhóm nhỏ đề nghị mua thứ cần thiết (ví dụ Ban Thờ Phượng mua đàn). Được duyệt thì Thủ quỹ chi và ghi sổ |
 | Kỳ kế toán | Accounting period | Một tháng. **Khóa sổ** một kỳ thì mọi bút toán trong kỳ chỉ còn xem |
 | Chuyển quỹ | Fund transfer | Chuyển tiền giữa hai quỹ hoặc hai tài khoản tiền: một cặp bút toán chi và thu luôn đi cùng nhau |
 | Số dư đầu kỳ | Opening balance | Số dư của từng quỹ, tài khoản tiền khi bắt đầu dùng hệ thống |
@@ -32,7 +32,8 @@ Khớp với ma trận quyền ở `001-foundation/spec.md` (cột tài chính) 
 | Ghi sổ biên bản đã đủ xác nhận, nhập thu chi, chuyển quỹ, hủy bút toán, khóa sổ tháng | Thủ quỹ (Treasurer) |
 | Thêm, sửa, ngưng quỹ và tài khoản tiền | Thủ quỹ, Core Team, Head Unit |
 | Quản lý danh sách loại thu chi | Thủ quỹ |
-| Duyệt đề nghị chi trên 5.000.000đ | Head Unit; Core Team Leader duyệt thay khi Head Unit vắng (*diễn giải*, chờ duyệt). Không ai duyệt đề nghị của chính mình |
+| Gửi đề nghị chi | Mọi người dùng admin; chỉ thấy đề nghị của chính mình |
+| Duyệt đề nghị chi | Core Team, Core Team Leader, Head Unit (quyền như nhau). Không ai duyệt đề nghị của chính mình |
 | Xem **toàn bộ**: từng bút toán, tên và số tiền của từng người dâng, báo cáo chi tiết, xuất file | Thủ quỹ, Core Team Leader, Core Team, Head Unit |
 | Xem **tổng**: tổng thu, tổng chi, số dư theo quỹ, theo tháng và quý | Mọi người dùng admin còn lại (Staff Team, Thư ký, Media, Quản trị hệ thống, Trưởng/Phó nhóm, Người kiểm đếm). Không thấy từng bút toán, tên người dâng, chứng từ |
 | Bình luận trên báo cáo tháng, đối chiếu chéo | Core Team phụ trách Ban Thủ Quỹ (theo sơ đồ tổ chức), Head Unit, Core Team Leader. **Không sửa** sổ sách |
@@ -97,16 +98,17 @@ Là Thủ quỹ, tôi muốn ghi người dâng cho các khoản chuyển khoả
 
 Import sao kê ngân hàng: không làm. Giữ nguyên số của các user story sau.
 
-### US7: Duyệt chi (P2)
+### US7: Đề nghị chi (P2)
 
-Là người đề nghị chi, tôi muốn gửi đề nghị và biết khi nào được duyệt. Là người duyệt, tôi muốn thấy các đề nghị chờ duyệt.
+Là người phục vụ trong một ban ngành hay nhóm nhỏ, tôi muốn gửi đề nghị mua thứ cần thiết và biết khi nào được duyệt, được chi. Là người duyệt, tôi muốn thấy các đề nghị chờ duyệt.
 
-- **Given** một khoản chi từ 5.000.000đ trở xuống, **then** Thủ quỹ ghi sổ thẳng, không cần duyệt.
-- **Given** một đề nghị chi **trên 5.000.000đ** (số tiền, quỹ, mục đích, chứng từ), **then** nó chờ Head Unit duyệt; Thủ quỹ không ghi sổ khoản chi trên hạn mức khi chưa có đề nghị đã duyệt. Hạn mức là cấu hình (ban đầu 5.000.000đ), Head Unit đổi được.
-- Người gửi đề nghị chi: mọi người dùng admin (*diễn giải*, chờ duyệt).
-- **Given** người duyệt chấp thuận, **then** Thủ quỹ thấy đề nghị trong danh sách "đã duyệt, chờ chi" và ghi sổ khoản chi từ đó; khoản chi liên kết với đề nghị.
-- **Given** người duyệt từ chối kèm lý do, **then** người đề nghị thấy lý do.
-- Không ai duyệt đề nghị của chính mình.
+- Khoản chi thường **không cần duyệt**: Thủ quỹ ghi sổ thẳng (US4). Duyệt chỉ áp dụng cho đề nghị chi.
+- **Given** tôi là người dùng admin, **when** tôi gửi đề nghị (số tiền dự kiến, mục đích, ban ngành hoặc nhóm nếu có, chứng từ hoặc báo giá tùy chọn), **then** đề nghị ở trạng thái **chờ duyệt** và tôi thấy nó trong danh sách đề nghị của mình.
+- **Given** một đề nghị chờ duyệt, **when** một Core Team, Core Team Leader hoặc Head Unit (không phải người gửi) chấp thuận, **then** đề nghị sang **đã duyệt, chờ chi**; ghi tên và giờ người duyệt.
+- **Given** người duyệt từ chối kèm lý do, **then** người gửi thấy lý do.
+- **Given** một đề nghị đã duyệt, **when** Thủ quỹ chi và ghi sổ khoản chi từ đề nghị (quỹ, tài khoản tiền, số tiền thật, ghi chú), **then** đề nghị sang **đã chi**, liên kết với bút toán; người gửi thấy đã chi.
+- Người gửi chỉ thấy đề nghị của mình; không thấy sổ quỹ chi tiết.
+- Người gửi hủy được đề nghị của mình khi còn chờ duyệt.
 
 ### US8: Khóa sổ tháng (P1)
 
@@ -165,7 +167,6 @@ Là Core Team phụ trách Ban Thủ Quỹ, tôi muốn bình luận trên báo 
 - 2026-12-07: Nhật ký tài chính lưu đủ trước/sau, chỉ hiện với người xem được tài chính.
 - 2026-12-08: Core Team phụ trách Ban Thủ Quỹ nhận báo cáo, bình luận, đối chiếu chéo, không sửa sổ sách.
 - 2026-12-10 (chủ dự án trả lời):
-    - Duyệt chi: khoản từ một hạn mức trở lên cần Head Unit duyệt; dưới hạn mức Thủ quỹ ghi thẳng.
     - Kiểm đếm chỉ nhập tổng theo quỹ, không theo mệnh giá (Hội Thánh chủ yếu dùng tài khoản ngân hàng, vẫn có lúc dùng tiền mặt).
     - Có dâng hiến đứng tên. Thủ quỹ, Core Team Leader, Core Team, Head Unit thấy toàn bộ; mọi người dùng admin khác (kể cả Staff Team) chỉ thấy tổng thu chi theo quỹ, không công khai.
     - Báo cáo cho Hội Thánh: bảng tổng kết chi tiêu theo quý và file chi tiết các khoản chi trong quý xuất ra để gửi, không đưa lên website.
@@ -173,6 +174,7 @@ Là Core Team phụ trách Ban Thủ Quỹ, tôi muốn bình luận trên báo 
     - Mở lại kỳ đã khóa: được, do Thủ quỹ, Core Team hoặc Head Unit, có lý do và nhật ký.
     - Có loại thu chi, Thủ quỹ quản lý danh sách.
     - Không cần chạy khi không có mạng.
-    - Tiền dâng buổi nhóm vào quỹ tự trị. Hạn mức duyệt chi: **trên 5.000.000đ**.
+    - Tiền dâng buổi nhóm vào quỹ tự trị.
     - Không import sao kê ngân hàng; file Excel xuất ra dựa trên số liệu đã nhập trong admin.
     - Không nối quỹ với trang Dâng hiến công khai; trang công khai có phần quản lý riêng về sau; chưa kêu gọi dâng hiến công khai.
+    - Chi tiêu không cần duyệt. **Đề nghị chi** (mua thứ cần thiết cho ban ngành, nhóm nhỏ): mọi người dùng admin gửi; Core Team, Core Team Leader hoặc Head Unit duyệt, quyền như nhau; Thủ quỹ chi rồi ghi sổ, liên kết với đề nghị.
