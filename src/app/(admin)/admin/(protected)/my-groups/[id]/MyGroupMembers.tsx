@@ -36,19 +36,22 @@ export type MyGroupMember = {
 
 /**
  * Members with their contact details. The lead removes plain members (not leads or
- * deputies), adds people as members (plan D19) and suggests changes to anyone's details
- * (US11, sent for approval); a deputy only views.
+ * deputies) and adds people as members (plan D19); the lead and the deputy suggest
+ * changes to anyone's details (US11, sent for approval; deputies since plan D31).
  */
 export function MyGroupMembers({
     groupId,
     groupName,
     members,
     isLead,
+    canSuggest,
 }: {
     groupId: string;
     groupName: string;
     members: MyGroupMember[];
     isLead: boolean;
+    /** Lead or deputy with member_changes.request (plan D31). */
+    canSuggest: boolean;
 }) {
     const t = useTranslations("MyGroups");
     const tm = useTranslations("Members");
@@ -107,7 +110,7 @@ export function MyGroupMembers({
                                     </p>
                                 )}
                             </div>
-                            {isLead && (
+                            {canSuggest && (
                                 <div className="flex flex-wrap items-start gap-2">
                                     <Link
                                         href={`/admin/my-groups/${groupId}/members/${m.personId}`}
@@ -121,7 +124,7 @@ export function MyGroupMembers({
                                     >
                                         {t("suggestChange")}
                                     </Link>
-                                    {m.role === "member" && (
+                                    {isLead && m.role === "member" && (
                                         <RemoveMember
                                             groupId={groupId}
                                             groupName={groupName}

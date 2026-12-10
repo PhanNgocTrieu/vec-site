@@ -325,6 +325,7 @@ export type Database = {
                     id: string;
                     name: string;
                     updated_at: string;
+                    version: number;
                 };
                 ComputedFields: never;
                 Insert: {
@@ -334,6 +335,7 @@ export type Database = {
                     id?: string;
                     name: string;
                     updated_at?: string;
+                    version?: number;
                 };
                 Update: {
                     address?: string | null;
@@ -342,6 +344,7 @@ export type Database = {
                     id?: string;
                     name?: string;
                     updated_at?: string;
+                    version?: number;
                 };
                 Relationships: [];
             };
@@ -350,8 +353,9 @@ export type Database = {
                     base_version: number;
                     changes: NonNullable<Json>;
                     created_at: string;
+                    household_id: string | null;
                     id: string;
-                    person_id: string;
+                    person_id: string | null;
                     reason: string | null;
                     requested_by: string | null;
                     reviewed_at: string | null;
@@ -363,8 +367,9 @@ export type Database = {
                     base_version: number;
                     changes: NonNullable<Json>;
                     created_at?: string;
+                    household_id?: string | null;
                     id?: string;
-                    person_id: string;
+                    person_id?: string | null;
                     reason?: string | null;
                     requested_by?: string | null;
                     reviewed_at?: string | null;
@@ -375,8 +380,9 @@ export type Database = {
                     base_version?: number;
                     changes?: NonNullable<Json>;
                     created_at?: string;
+                    household_id?: string | null;
                     id?: string;
-                    person_id?: string;
+                    person_id?: string | null;
                     reason?: string | null;
                     requested_by?: string | null;
                     reviewed_at?: string | null;
@@ -384,6 +390,13 @@ export type Database = {
                     status?: string;
                 };
                 Relationships: [
+                    {
+                        foreignKeyName: "member_change_requests_household_id_fkey";
+                        columns: ["household_id"];
+                        isOneToOne: false;
+                        referencedRelation: "households";
+                        referencedColumns: ["id"];
+                    },
                     {
                         foreignKeyName: "member_change_requests_person_id_fkey";
                         columns: ["person_id"];
@@ -1020,6 +1033,10 @@ export type Database = {
                 Args: { p_group_id: string };
                 Returns: boolean;
             };
+            can_review_member_change: {
+                Args: { p_request_id: string };
+                Returns: boolean;
+            };
             can_view_person: { Args: { person: string }; Returns: boolean };
             change_group_role: {
                 Args: {
@@ -1069,6 +1086,14 @@ export type Database = {
                 Args: { target_user_id: string };
                 Returns: boolean;
             };
+            household_change_oversight: {
+                Args: { p_household_id: string };
+                Returns: boolean;
+            };
+            household_change_scope: {
+                Args: { p_household_id: string };
+                Returns: boolean;
+            };
             immutable_unaccent: { Args: { value: string }; Returns: string };
             import_people: { Args: { rows: Json }; Returns: number };
             led_group_ids: {
@@ -1079,9 +1104,21 @@ export type Database = {
                 Args: Record<PropertyKey, never>;
                 Returns: string[];
             };
+            link_person_account: {
+                Args: { p_person_id: string; p_profile_id?: string };
+                Returns: undefined;
+            };
             managed_group_ids: {
                 Args: Record<PropertyKey, never>;
                 Returns: string[];
+            };
+            member_change_oversight: {
+                Args: { p_person_id: string };
+                Returns: boolean;
+            };
+            member_change_scope: {
+                Args: { p_person_id: string };
+                Returns: boolean;
             };
             move_title: {
                 Args: { direction: number; target_title_id: string };
@@ -1104,6 +1141,8 @@ export type Database = {
                 Returns: {
                     changes: Json;
                     created_at: string;
+                    household_id: string;
+                    household_name: string;
                     id: string;
                     person_id: string;
                     person_name: string;
@@ -1194,6 +1233,9 @@ export type Database = {
                     created_at: string;
                     current_values: Json;
                     current_version: number;
+                    household_id: string;
+                    household_name: string;
+                    household_names: Json;
                     id: string;
                     person_id: string;
                     person_name: string;
@@ -1232,8 +1274,20 @@ export type Database = {
                     matches: string[];
                 }[];
             };
+            request_household_change: {
+                Args: {
+                    p_household_id: string;
+                    p_values: Json;
+                    p_version?: number;
+                };
+                Returns: string;
+            };
             request_member_change: {
-                Args: { p_person_id: string; p_values: Json };
+                Args: {
+                    p_person_id: string;
+                    p_values: Json;
+                    p_version?: number;
+                };
                 Returns: string;
             };
             review_member_change: {
@@ -1283,6 +1337,14 @@ export type Database = {
                 Returns: {
                     holders: number;
                     title_id: string;
+                }[];
+            };
+            unlinked_accounts: {
+                Args: Record<PropertyKey, never>;
+                Returns: {
+                    full_name: string;
+                    id: string;
+                    status: string;
                 }[];
             };
             update_user_access: {

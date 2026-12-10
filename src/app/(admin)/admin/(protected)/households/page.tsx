@@ -17,11 +17,15 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /**
  * Households (004 US3): those with at least one person (archived ones are hidden), for
- * everyone with members.view. Group leads use "My groups" instead (plan D18).
+ * everyone with members.view. Group leads use "My groups" instead (plan D18). A new
+ * household is suggested and approved like any change (plan D31).
  */
-export default async function HouseholdsPage() {
+export default async function HouseholdsPage({
+    searchParams,
+}: PageProps<"/admin/households">) {
     const user = await requireAnyPermission(HOUSEHOLD_PAGE_PERMISSIONS);
-    const canManage = can(user, "members.manage");
+    const canRequest = can(user, "member_changes.request");
+    const { done } = await searchParams;
     const t = await getTranslations("Households");
     const locale = await getLocale();
 
@@ -54,7 +58,7 @@ export default async function HouseholdsPage() {
                         {t("count", { count: households.length })}
                     </p>
                 </div>
-                {canManage && (
+                {canRequest && (
                     <Button asChild size="lg" className="h-10 px-4">
                         <Link href="/admin/households/new">
                             {t("addButton")}
@@ -62,6 +66,12 @@ export default async function HouseholdsPage() {
                     </Button>
                 )}
             </div>
+
+            {done === "sent" && (
+                <p role="status" className="bg-muted rounded-lg p-3 text-sm">
+                    {t("requestSent")}
+                </p>
+            )}
 
             {households.length === 0 ? (
                 <p className="text-muted-foreground rounded-lg border border-dashed p-6 text-center">

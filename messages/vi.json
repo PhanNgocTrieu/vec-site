@@ -269,7 +269,8 @@
             "link_invalid": "Đường dẫn đăng nhập không hợp lệ hoặc đã hết hạn. Hãy nhập email để nhận mã mới.",
             "not_invited": "Tài khoản này không đăng nhập được. Hãy nhờ người quản trị của Hội thánh gửi lời mời.",
             "disabled": "Tài khoản này đã bị vô hiệu hóa. Hãy liên hệ người quản trị của Hội thánh.",
-            "google_failed": "Không mở được đăng nhập Google. Hãy thử lại, hoặc đăng nhập bằng email."
+            "google_failed": "Không mở được đăng nhập Google. Hãy thử lại, hoặc đăng nhập bằng email.",
+            "session_ended": "Phiên đăng nhập đã kết thúc, ví dụ vì bạn đã đăng xuất trên mọi thiết bị. Hãy đăng nhập lại."
         }
     },
     "Account": {
@@ -318,7 +319,8 @@
             "invited": "Đã mời",
             "active": "Đang hoạt động",
             "disabled": "Đã vô hiệu hóa"
-        }
+        },
+        "personRecord": "Hồ sơ: {name}"
     },
     "Invite": {
         "title": "Mời người dùng",
@@ -531,8 +533,7 @@
             "phone": "Điện thoại",
             "email": "Email",
             "household": "Gia đình",
-            "groups": "Nhóm",
-            "actions": "Thao tác"
+            "groups": "Nhóm"
         },
         "empty": "Danh sách chưa có ai.",
         "emptyFiltered": "Không có ai khớp bộ lọc.",
@@ -549,22 +550,16 @@
         "noHousehold": "Chưa có gia đình",
         "addButton": "Thêm người",
         "addTitle": "Thêm người",
-        "editTitle": "Sửa hồ sơ",
-        "editHeading": "Sửa hồ sơ {name}",
         "backToList": "← Về danh sách tín hữu",
         "requiredHint": "Ô có dấu * là bắt buộc.",
-        "edit": "Sửa",
-        "editPerson": "Sửa hồ sơ {name}",
         "choose": "Chọn…",
         "notGiven": "Không ghi",
         "add": "Thêm người",
-        "save": "Lưu thay đổi",
         "saving": "Đang lưu…",
         "reload": "Tải lại để xem bản mới nhất",
         "boardRole": "{role}, {board}",
         "done": {
-            "added": "Đã thêm người.",
-            "saved": "Đã lưu thay đổi."
+            "added": "Đã thêm người."
         },
         "fields": {
             "fullName": "Họ tên",
@@ -578,7 +573,12 @@
             "address": "Địa chỉ",
             "note": "Ghi chú",
             "consent": "Người này đã đồng ý cung cấp thông tin cho Hội Thánh.",
-            "milestoneOn": "Ngày"
+            "milestoneOn": "Ngày",
+            "consentOn": "Đồng ý",
+            "household": "Gia đình",
+            "householdRelation": "Quan hệ trong gia đình",
+            "newHousehold": "Gia đình mới",
+            "householdName": "Tên gia đình"
         },
         "hints": {
             "otherName": "Tên thường gọi hoặc tên tiếng Anh, nếu có.",
@@ -594,9 +594,12 @@
             "milestoneDateInvalid": "Nhập ngày không ở tương lai.",
             "invalid": "Có thông tin chưa hợp lệ. Kiểm tra lại rồi thử lần nữa.",
             "notFound": "Hồ sơ này không còn.",
-            "stale": "Người khác vừa sửa hồ sơ này sau khi bạn mở. Thay đổi của bạn chưa được lưu và vẫn còn trong form.",
-            "milestoneFailed": "Đã lưu hồ sơ nhưng chưa thêm được cột mốc. Hãy thêm sau ở trang hồ sơ.",
-            "failed": "Có lỗi xảy ra. Vui lòng thử lại."
+            "stale": "Có người khác đã sửa hồ sơ này sau khi bạn mở. Chưa có gì được gửi; nội dung bạn nhập vẫn còn trong form.",
+            "milestoneFailed": "Yêu cầu đã được gửi nhưng không thêm được cột mốc. Hãy thêm sau ở trang hồ sơ.",
+            "failed": "Có lỗi xảy ra. Vui lòng thử lại.",
+            "forbidden": "Bạn không phụ trách người này nên không thể đề nghị sửa hồ sơ của họ.",
+            "noChanges": "Chưa có gì thay đổi. Hãy sửa một mục trước khi gửi.",
+            "alreadyHere": "Người này đã ở trong gia đình này."
         },
         "duplicates": {
             "title": "Người này có thể đã có trong danh sách:",
@@ -621,7 +624,8 @@
             "info": "Thông tin",
             "household": "Gia đình",
             "groups": "Nhóm",
-            "milestones": "Cột mốc"
+            "milestones": "Cột mốc",
+            "account": "Tài khoản admin"
         },
         "consent": "Đồng ý",
         "consentOn": "Đã xác nhận ngày {date}",
@@ -634,7 +638,18 @@
         },
         "noGroups": "Chưa ở nhóm nào.",
         "householdOthers": "Những người khác trong gia đình",
-        "householdsLink": "Gia đình"
+        "householdsLink": "Gia đình",
+        "sendRequest": "Gửi để duyệt",
+        "requestTitle": "Đề nghị sửa hồ sơ",
+        "requestHeading": "Đề nghị sửa hồ sơ của {name}",
+        "requestIntro": "Không ai sửa thẳng hồ sơ của người khác. Thay đổi của bạn được gửi cho Core Team giám sát nhóm của người này, hoặc Core Team Leader, Head Unit duyệt; hồ sơ chỉ đổi khi được duyệt. Cột mốc bạn thêm ở đây được ghi ngay.",
+        "backToProfile": "← Quay lại hồ sơ {name}",
+        "pendingForPerson": "{count, plural, other {Bạn đã gửi # yêu cầu cho người này đang chờ duyệt.}}",
+        "requestButton": "Đề nghị sửa",
+        "requestLabel": "Đề nghị sửa hồ sơ của {name}",
+        "requestSent": "Đã gửi để duyệt. Hồ sơ sẽ đổi khi yêu cầu được duyệt.",
+        "adminAccount": "Tài khoản admin",
+        "hasAdminAccount": "Có tài khoản admin"
     },
     "Milestones": {
         "empty": "Chưa có cột mốc.",
@@ -708,9 +723,9 @@
         "title": "Gia đình",
         "detailTitle": "Gia đình",
         "count": "{count, plural, =0 {Chưa có gia đình} other {# gia đình}}",
-        "addButton": "Thêm gia đình",
-        "addTitle": "Thêm gia đình",
-        "addIntro": "Tạo gia đình trước, rồi thêm người vào.",
+        "addButton": "Đề nghị gia đình mới",
+        "addTitle": "Đề nghị tạo gia đình mới",
+        "addIntro": "Một gia đình bắt đầu với một người: tìm người đó, chọn quan hệ và đặt tên gia đình. Gia đình được tạo khi yêu cầu được duyệt; sau đó bạn đề nghị thêm những người còn lại.",
         "backToList": "← Về danh sách gia đình",
         "empty": "Chưa có gia đình nào.",
         "fields": {
@@ -719,10 +734,7 @@
         },
         "nameHint": "Ví dụ: Gia đình anh An.",
         "addressHint": "Dùng cho những người trong gia đình không có địa chỉ riêng.",
-        "create": "Tạo gia đình",
-        "save": "Lưu",
-        "saved": "Đã lưu.",
-        "editForm": "Thông tin gia đình",
+        "editForm": "Đề nghị sửa thông tin gia đình",
         "details": "Thông tin",
         "members": "Thành viên",
         "noMembers": "Gia đình này không còn ai. Thêm người để dùng lại.",
@@ -730,22 +742,21 @@
         "addMember": "Thêm người",
         "willMove": "(đang ở {household}: sẽ rời gia đình đó)",
         "relation": "Quan hệ",
-        "addToHousehold": "Thêm vào gia đình",
+        "addToHousehold": "Đề nghị thêm",
         "relationOf": "Quan hệ của {name}",
         "remove": "Gỡ",
         "removeLabel": "Gỡ {name} khỏi gia đình",
-        "removeTitle": "Gỡ khỏi gia đình?",
-        "removeBody": "{name} sẽ không còn trong {household}. Hồ sơ vẫn giữ nguyên.",
-        "removeConfirm": "Gỡ",
+        "removeTitle": "Đề nghị đưa ra khỏi gia đình?",
+        "removeBody": "Một yêu cầu đưa {name} ra khỏi {household} sẽ được gửi để duyệt. Hồ sơ của họ vẫn còn.",
+        "removeConfirm": "Gửi để duyệt",
         "cancel": "Hủy",
         "errors": {
             "nameRequired": "Nhập tên gia đình.",
-            "tooLong": "Nội dung quá dài.",
-            "invalid": "Có thông tin chưa hợp lệ. Kiểm tra rồi thử lại.",
-            "notFound": "Gia đình hoặc người này không còn.",
-            "alreadyHere": "Người này đã ở trong gia đình này.",
-            "failed": "Có lỗi xảy ra. Vui lòng thử lại."
-        }
+            "tooLong": "Nội dung quá dài."
+        },
+        "firstPerson": "Người đầu tiên trong gia đình",
+        "suggestRelationLabel": "Đề nghị quan hệ này cho {name}",
+        "requestSent": "Đã gửi để duyệt. Gia đình sẽ được tạo khi yêu cầu được duyệt."
     },
     "PersonPicker": {
         "findPerson": "Tìm người theo tên",
@@ -966,7 +977,7 @@
         "phone": "Điện thoại",
         "email": "Email",
         "noContact": "Chưa có điện thoại hay email",
-        "deputyNote": "Là Phó nhóm, bạn xem được nhóm. Việc thêm, bớt người do Trưởng nhóm làm.",
+        "deputyNote": "Là Phó nhóm, bạn xem được nhóm và đề nghị sửa thông tin của thành viên. Thêm và bớt người do Trưởng nhóm làm.",
         "addMember": "Thêm người",
         "addHint": "Tìm theo tên trong danh sách Hội Thánh. Người mới vào nhóm với vai trò thành viên; Thư ký hoặc Core Team đổi ai làm Trưởng, Phó.",
         "addToGroup": "Thêm vào nhóm",
@@ -980,10 +991,9 @@
         "suggestChange": "Đề nghị sửa",
         "suggestChangeLabel": "Đề nghị sửa thông tin của {name}",
         "changeTitle": "Đề nghị sửa thông tin của {name}",
-        "changeIntro": "Danh sách Hội Thánh chỉ đổi sau khi Head Unit, Core Team Leader hoặc Quản trị hệ thống duyệt. Bạn theo dõi các yêu cầu của mình ở trang Nhóm của tôi.",
+        "changeIntro": "Danh sách Hội Thánh chỉ đổi khi Core Team giám sát nhóm của người này, Core Team Leader hoặc Head Unit duyệt. Bạn theo dõi các yêu cầu của mình ở trang Nhóm nhỏ của tôi hoặc Ban ngành của tôi.",
         "backToGroup": "← Về {group}",
         "pendingForPerson": "{count, plural, other {Bạn đã gửi # yêu cầu cho người này, đang chờ duyệt.}}",
-        "send": "Gửi để duyệt",
         "sent": "Đã gửi để duyệt. Hồ sơ sẽ đổi khi được duyệt.",
         "myRequests": "Yêu cầu sửa hồ sơ bạn đã gửi",
         "sentOn": "Gửi ngày {date}",
@@ -998,9 +1008,7 @@
             "notFound": "Nhóm hoặc người này không còn.",
             "forbidden": "Bạn không còn đổi được nhóm này. Có thể bạn không còn là Trưởng nhóm.",
             "alreadyIn": "Người này đã ở trong nhóm.",
-            "failed": "Có lỗi xảy ra. Vui lòng thử lại.",
-            "noChanges": "Chưa có gì thay đổi. Hãy sửa ít nhất một ô trước khi gửi.",
-            "invalid": "Có giá trị không hợp lệ. Hãy kiểm tra lại các ô."
+            "failed": "Có lỗi xảy ra. Vui lòng thử lại."
         },
         "groupTitle": "Nhóm của tôi",
         "pic": "Đảm nhiệm (PIC)",
@@ -1016,7 +1024,7 @@
     },
     "MemberChanges": {
         "title": "Yêu cầu sửa hồ sơ",
-        "intro": "Trưởng nhóm đề nghị sửa thông tin thành viên nhóm mình. Hồ sơ chỉ đổi khi một người trong các bạn duyệt; một người duyệt là đủ.",
+        "intro": "Yêu cầu về những người bạn giám sát: Core Team thấy các nhóm báo cáo cho mình, Core Team Leader và Head Unit thấy mọi người. Hồ sơ chỉ đổi khi một trong các bạn duyệt; một người duyệt là đủ, và không ai duyệt yêu cầu của chính mình.",
         "empty": "Không có yêu cầu nào đang chờ.",
         "sentBy": "{name} gửi ngày {date}",
         "formerUser": "một người dùng cũ",
@@ -1025,15 +1033,15 @@
         "new": "Đề nghị",
         "current": "Hiện tại",
         "emptyValue": "(trống)",
-        "stale": "Hồ sơ đã được sửa sau khi yêu cầu được gửi. Hãy xem giá trị hiện tại trước khi duyệt.",
+        "stale": "Đã có thay đổi sau khi yêu cầu được gửi. Hãy xem giá trị hiện tại trước khi duyệt.",
         "approve": "Duyệt",
         "approveLabel": "Duyệt thay đổi cho {name}",
         "approveTitle": "Duyệt các thay đổi này?",
-        "approveBody": "Hồ sơ của {name} sẽ đổi ngay. Nhật ký ghi người gửi và người duyệt.",
+        "approveBody": "{name} sẽ đổi ngay. Nhật ký giữ lại ai gửi và ai duyệt.",
         "reject": "Từ chối",
         "rejectLabel": "Từ chối thay đổi cho {name}",
         "rejectTitle": "Từ chối các thay đổi này?",
-        "rejectBody": "Hồ sơ của {name} giữ nguyên. Trưởng nhóm sẽ thấy lý do của bạn.",
+        "rejectBody": "{name} giữ nguyên. Người gửi yêu cầu sẽ thấy lý do của bạn.",
         "reasonLabel": "Lý do",
         "cancel": "Hủy",
         "done": {
@@ -1044,9 +1052,20 @@
             "notFound": "Yêu cầu này không còn. Hãy tải lại trang.",
             "alreadyReviewed": "Yêu cầu này đã được người khác xử lý. Hãy tải lại trang.",
             "reasonRequired": "Hãy nhập lý do.",
-            "invalid": "Một giá trị được đề nghị không còn hợp lệ. Hãy từ chối và nhờ Trưởng nhóm gửi lại.",
-            "forbidden": "Bạn không có quyền duyệt yêu cầu sửa hồ sơ.",
+            "invalid": "Một giá trị được yêu cầu không còn hợp lệ. Hãy từ chối và đề nghị gửi lại.",
+            "forbidden": "Bạn không duyệt được yêu cầu này.",
             "failed": "Có lỗi xảy ra. Vui lòng thử lại."
+        },
+        "householdPrefix": "Gia đình:",
+        "unknownHousehold": "(một gia đình không còn nữa)",
+        "newHouseholdValue": "{name}, {address}",
+        "sentTitle": "Yêu cầu bạn đã gửi",
+        "sentOn": "Gửi ngày {date} · Thay đổi: {list}",
+        "reason": "Lý do: {reason}",
+        "status": {
+            "pending": "Chờ duyệt",
+            "approved": "Đã duyệt",
+            "rejected": "Bị từ chối"
         }
     },
     "GroupComments": {
@@ -1094,6 +1113,36 @@
             "invalid": "Kiểm tra lại ngày và nội dung ghi chú.",
             "forbidden": "Bạn không còn thêm hoặc sửa ghi chú về người này được nữa.",
             "notFound": "Người này hoặc ghi chú này không còn nữa.",
+            "failed": "Có lỗi xảy ra. Vui lòng thử lại."
+        }
+    },
+    "ChangeRequests": {
+        "send": "Gửi để duyệt",
+        "sent": "Đã gửi để duyệt. Chưa có gì thay đổi cho tới khi được duyệt.",
+        "errors": {
+            "notFound": "Người hoặc gia đình này không còn nữa.",
+            "forbidden": "Bạn không phụ trách người hoặc gia đình này nên không thể đề nghị sửa.",
+            "noChanges": "Chưa có gì thay đổi.",
+            "stale": "Có người khác đã sửa sau khi bạn mở trang. Hãy tải lại trang rồi thử lại.",
+            "invalid": "Một số thông tin không hợp lệ. Hãy kiểm tra và thử lại.",
+            "alreadyHere": "Người này đã ở trong gia đình này.",
+            "failed": "Có lỗi xảy ra. Vui lòng thử lại."
+        }
+    },
+    "AccountLink": {
+        "linkedTo": "Đã gắn với tài khoản {name}.",
+        "unlink": "Gỡ gắn",
+        "unlinkTitle": "Gỡ gắn tài khoản này?",
+        "unlinkBody": "Tài khoản {account} sẽ không còn gắn với {person}. Nếu đang là Trưởng/Phó nhóm, tài khoản sẽ không còn thấy nhóm đó.",
+        "cancel": "Hủy",
+        "noneFree": "Mọi tài khoản admin đều đã gắn với một hồ sơ.",
+        "choose": "Gắn một tài khoản admin",
+        "placeholder": "Chọn tài khoản…",
+        "link": "Gắn",
+        "errors": {
+            "notFound": "Hồ sơ hoặc tài khoản này không còn nữa. Hãy tải lại trang.",
+            "taken": "Tài khoản này đã gắn với người khác.",
+            "forbidden": "Bạn không gắn được tài khoản admin.",
             "failed": "Có lỗi xảy ra. Vui lòng thử lại."
         }
     }

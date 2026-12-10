@@ -72,6 +72,8 @@ const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
         [
             DASHBOARD,
             ORG_CHART,
+            // Reviews requests about the groups reporting to him (T034, plan D31).
+            MEMBER_CHANGES,
             PEOPLE,
             CELL_GROUPS,
             DEPARTMENTS,
@@ -134,7 +136,7 @@ const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
         [
             DASHBOARD,
             ORG_CHART,
-            MEMBER_CHANGES,
+            // No Change requests: System admin no longer reviews (T034, plan D31).
             PEOPLE,
             CELL_GROUPS,
             DEPARTMENTS,
@@ -241,7 +243,7 @@ test("a signed-out visitor to an unknown admin address goes to the login page", 
     await expect(page).toHaveURL(/\/admin\/login$/);
 });
 
-test("the Head Unit edits people but opens neither Users nor milestone types (004 T021)", async ({
+test("the Head Unit suggests changes to people but opens neither Users nor milestone types (004 T021, T034)", async ({
     page,
     context,
     baseURL,
@@ -249,7 +251,7 @@ test("the Head Unit edits people but opens neither Users nor milestone types (00
     await signInAs(context, fakeUsers.pastoral, baseURL!);
     await page.goto(`${PEOPLE}/bbbbbbbb-0000-4000-8000-000000000003`);
     await expect(
-        page.getByRole("link", { name: "Edit Lê Hoàng Long" }),
+        page.getByRole("link", { name: "Suggest changes for Lê Hoàng Long" }),
     ).toBeVisible();
     for (const path of [USERS, MILESTONE_TYPES]) {
         await page.goto(path);
@@ -326,9 +328,9 @@ test("the menu is a sidebar on desktop and a drawer on mobile", async ({
     await expect(page.locator("aside")).toBeHidden();
     await openMenu.click();
     const drawer = page.getByRole("dialog");
-    // Twelve entries (004 T030: no Households entry, Groups split in two; T035: My
-    // milestones).
-    await expect(drawer.getByRole("link")).toHaveCount(12);
+    // Eleven entries (004 T030: no Households entry, Groups split in two; T035: My
+    // milestones; T034: no Change requests for System admin).
+    await expect(drawer.getByRole("link")).toHaveCount(11);
     await expect(
         drawer.getByRole("list", { name: "Management" }),
     ).toBeVisible();

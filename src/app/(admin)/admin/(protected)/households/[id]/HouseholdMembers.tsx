@@ -2,7 +2,6 @@
 
 import { useTranslations } from "next-intl";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useId, useState, useTransition } from "react";
 import {
     AlertDialog,
@@ -18,32 +17,42 @@ import {
 import { PersonPicker } from "@/components/admin/people/PersonPicker";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
+import type { ChangeRequestResult } from "@/lib/members/change-requests";
 import type { PersonChoice } from "@/lib/members/lookup";
 import { RELATIONS, type Relation } from "@/lib/validation/household";
 import {
-    addToHousehold,
     findPeople,
-    removeFromHousehold,
-    setRelation,
-    type HouseholdActionResult,
+    requestJoinHousehold,
+    requestLeaveHousehold,
+    requestRelation,
 } from "../actions";
 
-export type Member = { id: string; fullName: string; relation: Relation };
+export type Member = {
+    id: string;
+    fullName: string;
+    relation: Relation;
+    /** The user is responsible for this person: may suggest changes (plan D31). */
+    inScope: boolean;
+};
 
 const FIELD =
     "border-input focus-visible:ring-ring/50 h-10 rounded-lg border bg-transparent px-2.5 text-sm outline-none focus-visible:ring-3";
 
-/** The people of a household; with members.manage, change relations, remove, add. */
+/**
+ * The people of a household. With member_changes.request (plan D31): suggest another
+ * relation or removing someone the user is responsible for, or adding someone; each is
+ * sent for approval.
+ */
 export function HouseholdMembers({
     householdId,
     householdName,
     members,
-    canManage,
+    canRequest,
 }: {
     householdId: string;
     householdName: string;
     members: Member[];
-    canManage: boolean;
+    canRequest: boolean;
 }) {
     const t = useTranslations("Households");
     const tm = useTranslations("Members");
@@ -70,14 +79,14 @@ export function HouseholdMembers({
                                 >
                                     {m.fullName}
                                 </Link>
-                                {!canManage && (
+                                {!(canRequest && m.inScope) && (
                                     <span className="text-muted-foreground">
                                         {" · "}
                                         {tm(`relation.${m.relation}`)}
                                     </span>
                                 )}
                             </span>
-                            {canManage && (
+                            {canRequest && m.inScope && (
                                 <MemberControls
                                     member={m}
                                     householdName={householdName}
@@ -87,7 +96,7 @@ export function HouseholdMembers({
                     ))}
                 </ul>
             )}
-            {canManage && <AddMember householdId={householdId} />}
+            {canRequest && <AddMember householdId={householdId} />}
         </div>
     );
 }
@@ -101,17 +110,14 @@ function MemberControls({
 }) {
     const t = useTranslations("Households");
     const tm = useTranslations("Members");
-    const router = useRouter();
+    const tr = useTranslations("ChangeRequests");
     const id = useId();
+    const [relation, setRelationValue] = useState<Relation>(member.relation);
     const [pending, startTransition] = useTransition();
-    const [result, setResult] = useState<HouseholdActionResult | null>(null);
+    const [result, setResult] = useState<ChangeRequestResult | null>(null);
 
-    const run = (action: () => Promise<HouseholdActionResult>) =>
-        startTransition(async () => {
-            const res = await action();
-            setResult(res);
-            router.refresh();
-        });
+    const run = (action: () => Promise<ChangeRequestResult>) =>
+        startTransition(async () => setResult(await action()));
 
     return (
         <div className="flex flex-wrap items-center gap-2">
@@ -121,13 +127,9 @@ function MemberControls({
             <select
                 id={id}
                 className={FIELD}
-                defaultValue={member.relation}
+                value={relation}
                 disabled={pending}
-                onChange={(e) =>
-                    run(() =>
-                        setRelation(member.id, e.target.value as Relation),
-                    )
-                }
+                onChange={(e) => setRelationValue(e.target.value as Relation)}
             >
                 {RELATIONS.map((r) => (
                     <option key={r} value={r}>
@@ -135,6 +137,21 @@ function MemberControls({
                     </option>
                 ))}
             </select>
+            {relation !== member.relation && (
+                <Button
+                    type="button"
+                    size="sm"
+                    disabled={pending}
+                    aria-label={t("suggestRelationLabel", {
+                        name: member.fullName,
+                    })}
+                    onClick={() =>
+                        run(() => requestRelation(member.id, relation))
+                    }
+                >
+                    {tr("send")}
+                </Button>
+            )}
             <AlertDialog>
                 <AlertDialogTrigger asChild>
                     <Button
@@ -162,7 +179,7 @@ function MemberControls({
                         <AlertDialogAction
                             variant="destructive"
                             onClick={() =>
-                                run(() => removeFromHousehold(member.id))
+                                run(() => requestLeaveHousehold(member.id))
                             }
                         >
                             {t("removeConfirm")}
@@ -172,7 +189,12 @@ function MemberControls({
             </AlertDialog>
             {result && !result.ok && (
                 <p role="alert" className="text-destructive w-full text-sm">
-                    {t(`errors.${result.error}`)}
+                    {tr(`errors.${result.error}`)}
+                </p>
+            )}
+            {result?.ok && (
+                <p role="status" className="text-success w-full text-sm">
+                    {tr("sent")}
                 </p>
             )}
         </div>
@@ -184,11 +206,11 @@ function AddMember({ householdId }: { householdId: string }) {
     const t = useTranslations("Households");
     return (
         <PersonPicker heading={t("addMember")} find={findPeople}>
-            {(chosen, done) => (
+            {(chosen) => (
                 <AddChosen
+                    key={chosen.id}
                     householdId={householdId}
                     chosen={chosen}
-                    done={done}
                 />
             )}
         </PersonPicker>
@@ -198,27 +220,22 @@ function AddMember({ householdId }: { householdId: string }) {
 function AddChosen({
     householdId,
     chosen,
-    done,
 }: {
     householdId: string;
     chosen: PersonChoice;
-    done: () => void;
 }) {
     const t = useTranslations("Households");
     const tm = useTranslations("Members");
-    const router = useRouter();
+    const tr = useTranslations("ChangeRequests");
     const [relation, setRelationValue] = useState<Relation>("other");
-    const [result, setResult] = useState<HouseholdActionResult | null>(null);
+    const [result, setResult] = useState<ChangeRequestResult | null>(null);
     const [pending, startTransition] = useTransition();
 
     const add = () =>
         startTransition(async () => {
-            const res = await addToHousehold(householdId, chosen.id, relation);
-            setResult(res);
-            if (res.ok) {
-                done();
-                router.refresh();
-            }
+            setResult(
+                await requestJoinHousehold(householdId, chosen.id, relation),
+            );
         });
 
     return (
@@ -253,7 +270,7 @@ function AddChosen({
                 <Button
                     type="button"
                     className="h-10 px-4"
-                    disabled={pending}
+                    disabled={pending || result?.ok}
                     onClick={add}
                 >
                     {t("addToHousehold")}
@@ -261,7 +278,12 @@ function AddChosen({
             </div>
             {result && !result.ok && (
                 <p role="alert" className="text-destructive text-sm">
-                    {t(`errors.${result.error}`)}
+                    {tr(`errors.${result.error}`)}
+                </p>
+            )}
+            {result?.ok && (
+                <p role="status" className="text-success text-sm">
+                    {tr("sent")}
                 </p>
             )}
         </>

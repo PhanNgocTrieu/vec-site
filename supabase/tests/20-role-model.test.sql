@@ -5,7 +5,7 @@
 -- small groups to Võ Văn Dũng (…06, the coreleader@ account). The leader@ account is Lê
 -- Hoàng Long (…03), lead of the Hải Châu group (dddd…01): deputy …11, members …04, …07.
 begin;
-select plan(45);
+select plan(46);
 
 create function pg_temp.act_as(id text) returns void language sql as $$
     select set_config('request.jwt.claims', json_build_object('sub', id, 'role', 'authenticated')::text, true);
@@ -122,12 +122,17 @@ select set_eq('select public.managed_group_ids()', 'select id from public.groups
 select lives_ok(
     $$select public.change_group_role((select hai_chau from ids), 'bbbbbbbb-0000-4000-8000-000000000004', 'deputy', '2026-12-01')$$,
     'core team leader changes roles in a small group');
-select lives_ok(
+-- Spec v1.5 (plan D31): changes to a record go through requests, even for the Core Team
+-- Leader (details in 27-all-changes-by-request.test.sql).
+select throws_ok(
     $$update public.people set other_name = 'Edited by the Core Team Leader' where id = 'bbbbbbbb-0000-4000-8000-000000000013'$$,
-    'core team leader edits a person''s record');
+    '42501', null, 'core team leader does not edit a record directly');
+select lives_ok(
+    $$select public.request_member_change('bbbbbbbb-0000-4000-8000-000000000013', '{"other_name": "Asked by the Core Team Leader"}')$$,
+    'core team leader sends a change request instead');
 reset role;
 select is((select other_name from public.people where id = 'bbbbbbbb-0000-4000-8000-000000000013'),
-    'Edited by the Core Team Leader', 'the record was saved');
+    null, 'the record waits for approval');
 -- Back to the seed for the lead tests below.
 delete from public.group_members where group_id = 'dddddddd-0000-4000-8000-000000000001'
     and person_id = 'bbbbbbbb-0000-4000-8000-000000000004' and role = 'deputy';
@@ -138,9 +143,9 @@ set local role authenticated;
 select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000001');
 select set_eq('select public.managed_group_ids()', 'select id from public.groups',
     'head unit: manages every group');
-select lives_ok(
+select throws_ok(
     $$update public.people set other_name = 'Edited by the Head Unit' where id = 'bbbbbbbb-0000-4000-8000-000000000013'$$,
-    'head unit edits a person''s record');
+    '42501', null, 'head unit does not edit a record directly (plan D31)');
 select throws_ok(
     $$insert into public.milestone_types (code, name_en, name_vi) values ('fake_type', 'Fake', 'Giả')$$,
     '42501', null, 'head unit cannot add milestone types (shared configuration, D23)');

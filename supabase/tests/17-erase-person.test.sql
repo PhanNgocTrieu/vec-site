@@ -9,10 +9,11 @@ create function pg_temp.act_as(id text) returns void language sql as $$
     select set_config('request.jwt.claims', json_build_object('sub', id, 'role', 'authenticated')::text, true);
 $$;
 
--- Related rows, each logged under its author.
-set local role authenticated;
+-- Related rows, each logged under its author. The record edit is written as the owner
+-- (records change only through approved requests since plan D31).
 select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000006');
 update public.people set note = 'Fake: before erase' where id = 'bbbbbbbb-0000-4000-8000-000000000013';
+set local role authenticated;
 insert into public.board_terms (board_role_id, person_id, started_on)
     select id, 'bbbbbbbb-0000-4000-8000-000000000013', '2026-01-01'
     from public.board_roles where name_en = 'Deacon / Core Team';

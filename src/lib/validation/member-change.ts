@@ -1,12 +1,12 @@
-import { z } from "zod";
-import { basicPersonFields } from "@/lib/validation/person";
+import type { PersonValues } from "@/lib/validation/person";
 
 /**
- * Fields a group lead may ask to change (004 US11, plan D20), in form order, with the
- * column of public.people each one maps to. The same list is enforced in the database
- * (request_member_change).
+ * Columns of public.people the person form changes through a request (004 US11, plan
+ * D20, D31): every field of the form except milestones, in form order. The same list is
+ * enforced in the database (request_member_change); consent_on is decided from the
+ * consent box and the record (personChangeValues).
  */
-export const CHANGE_FIELDS = {
+export const PERSON_FORM_COLUMNS = {
     fullName: "full_name",
     otherName: "other_name",
     gender: "gender",
@@ -14,43 +14,72 @@ export const CHANGE_FIELDS = {
     phone: "phone",
     email: "email",
     address: "address",
+    faith: "faith",
+    activity: "activity",
+    note: "note",
 } as const;
 
 /** Longest reason a reviewer gives when rejecting (checked in the database too). */
 export const REASON_MAX = 500;
 
-export type ChangeField = keyof typeof CHANGE_FIELDS;
-export type ChangeColumn = (typeof CHANGE_FIELDS)[ChangeField];
+/**
+ * What a stored request can change, in display order, with its label under
+ * `Members.fields`: the person's fields, household and relation, a new household, and
+ * (household requests) the household's name and address.
+ */
+export const CHANGE_LABELS = {
+    full_name: "fullName",
+    other_name: "otherName",
+    gender: "gender",
+    birth_date: "birthDate",
+    phone: "phone",
+    email: "email",
+    address: "address",
+    faith: "faith",
+    activity: "activity",
+    note: "note",
+    consent_on: "consentOn",
+    household_id: "household",
+    household_relation: "householdRelation",
+    new_household: "newHousehold",
+    name: "householdName",
+} as const;
 
-/** The change request form, shared by the browser and the server action. */
-export const memberChangeSchema = z.object(basicPersonFields);
+export type ChangeKey = keyof typeof CHANGE_LABELS;
 
-export type MemberChangeInput = z.input<typeof memberChangeSchema>;
-export type MemberChangeValues = z.output<typeof memberChangeSchema>;
+/** One stored change. Values are text, except a new household: { name, address }. */
+export type NewHousehold = { name: string; address: string | null };
+export type StoredChange = {
+    old: string | null;
+    new: string | NewHousehold | null;
+};
 
-/** One stored change: { old, new } per column (see the migration). */
-export type StoredChange = { old: string | null; new: string | null };
-export type StoredChanges = Partial<Record<ChangeColumn, StoredChange>>;
-
-/** The form values as the database function expects them: column → text or null. */
-export function changeValues(
-    v: MemberChangeValues,
-): Record<ChangeColumn, string | null> {
-    return Object.fromEntries(
-        (Object.keys(CHANGE_FIELDS) as ChangeField[]).map((field) => [
-            CHANGE_FIELDS[field],
-            v[field] === "" ? null : v[field],
-        ]),
-    ) as Record<ChangeColumn, string | null>;
+/**
+ * The person form's values as request_member_change expects them: column → text or
+ * null. Consent keeps the date already recorded; ticking it for the first time records
+ * today; unticking clears it.
+ */
+export function personChangeValues(
+    v: PersonValues,
+    consentOn: string | null,
+    today: string,
+): Record<string, string | null> {
+    const values: Record<string, string | null> = {};
+    for (const [field, column] of Object.entries(PERSON_FORM_COLUMNS)) {
+        const value = v[field as keyof typeof PERSON_FORM_COLUMNS];
+        values[column] = value === "" ? null : value;
+    }
+    values.consent_on = v.consent ? (consentOn ?? today) : null;
+    return values;
 }
 
-/** Stored changes in form order, for display. Unknown keys are ignored. */
+/** Stored changes in display order, for display. Unknown keys are ignored. */
 export function orderedChanges(
     changes: unknown,
-): { field: ChangeField; change: StoredChange }[] {
+): { key: ChangeKey; change: StoredChange }[] {
     if (!changes || typeof changes !== "object") return [];
-    const stored = changes as StoredChanges;
-    return (Object.keys(CHANGE_FIELDS) as ChangeField[])
-        .filter((field) => stored[CHANGE_FIELDS[field]])
-        .map((field) => ({ field, change: stored[CHANGE_FIELDS[field]]! }));
+    const stored = changes as Partial<Record<ChangeKey, StoredChange>>;
+    return (Object.keys(CHANGE_LABELS) as ChangeKey[])
+        .filter((key) => stored[key])
+        .map((key) => ({ key, change: stored[key]! }));
 }

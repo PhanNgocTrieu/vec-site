@@ -6,7 +6,12 @@ import {
     requirePermission,
     type ActiveUser,
 } from "@/lib/auth/permissions";
+import {
+    changeRequestFailure,
+    type ChangeRequestError,
+} from "@/lib/members/change-requests";
 import { createClient } from "@/lib/supabase/server";
+import { personChangeValues } from "@/lib/validation/member-change";
 import {
     MILESTONE_FOR_ACTIVITY,
     personColumns,
@@ -23,8 +28,7 @@ export type Duplicate = {
     matches: string[];
 };
 
-export type PersonActionError =
-    "invalid" | "notFound" | "stale" | "milestoneFailed" | "failed";
+export type PersonActionError = ChangeRequestError | "milestoneFailed";
 export type PersonActionResult =
     | { ok: true; id: string }
     | { ok: false; error: PersonActionError }
@@ -81,14 +85,14 @@ async function addActivityMilestone(
 }
 
 /**
- * Adds a person (members.manage). Unless the user already chose "create anyway", a
+ * Adds a person (members.create: Secretary, System admin). Unless the user already chose "create anyway", a
  * possible duplicate (same name without accents, phone or email) is returned instead.
  */
 export async function createPerson(
     input: PersonInput,
     { confirmDuplicate = false }: { confirmDuplicate?: boolean } = {},
 ): Promise<PersonActionResult> {
-    const user = await requirePermission("members.manage");
+    const user = await requirePermission("members.create");
     const parsed = personSchema.safeParse(input);
     if (!parsed.success) return { ok: false, error: "invalid" };
     const v = parsed.data;
@@ -132,15 +136,19 @@ export async function createPerson(
 }
 
 /**
- * Saves a person (members.manage) if nobody changed them since the form was opened
- * (`version`, plan D7). Otherwise "stale": the form keeps what was typed.
+ * Sends a change request for a person (004 US11, plan D31; member_changes.request): the
+ * record changes only when someone who oversees the person approves. Refused when the
+ * record changed since the form was opened (`version`, plan D7). request_member_change
+ * checks the scope again, reads the old values itself and drops unchanged fields. The
+ * milestone that goes with leaving needs no approval (plan D32): it is added when the
+ * request is sent.
  */
-export async function updatePerson(
+export async function requestPersonChange(
     id: string,
     version: number,
     input: PersonInput,
 ): Promise<PersonActionResult> {
-    const user = await requirePermission("members.manage");
+    const user = await requirePermission("member_changes.request");
     if (!isUuid(id) || !Number.isInteger(version))
         return { ok: false, error: "notFound" };
     const parsed = personSchema.safeParse(input);
@@ -158,19 +166,15 @@ export async function updatePerson(
     if (!current) return { ok: false, error: "notFound" };
     if (current.version !== version) return { ok: false, error: "stale" };
 
-    const { data, error } = await supabase
-        .from("people")
-        .update({
-            ...personColumns(v),
-            // Keep the date consent was first recorded; untick clears it.
-            consent_on: v.consent ? (current.consent_on ?? todayIso()) : null,
-        })
-        .eq("id", id)
-        .eq("version", version)
-        .select("id");
-    if (error) return failure(error.code, "Update person");
-    // Someone saved between the read and this update.
-    if (!data.length) return { ok: false, error: "stale" };
+    const { error } = await supabase.rpc("request_member_change", {
+        p_person_id: id,
+        p_values: personChangeValues(v, current.consent_on, todayIso()),
+        p_version: version,
+    });
+    if (error) {
+        const res = changeRequestFailure(error.code, "Request person change");
+        return res.ok ? { ok: true, id } : res;
+    }
 
     if (
         v.activity !== current.activity &&

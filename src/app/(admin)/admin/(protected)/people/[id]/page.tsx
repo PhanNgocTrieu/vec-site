@@ -11,6 +11,7 @@ import type { Precision } from "@/lib/members/milestone-date";
 import { pastoralNotes } from "@/lib/members/pastoral-notes";
 import { createClient } from "@/lib/supabase/server";
 import { RELATIONS, type Relation } from "@/lib/validation/household";
+import { AccountLink } from "./AccountLink";
 import { MilestoneTimeline } from "./MilestoneTimeline";
 
 // Admin pages render per request (see the admin layout).
@@ -25,17 +26,18 @@ type Named = { name_en: string | null; name_vi: string | null };
 
 /**
  * A person's profile (004 US2, US4): details, household, groups and the milestone
- * timeline. Edit links for members.manage, milestone changes for milestones.manage (v1.5,
- * D32). Pastoral notes
+ * timeline. "Suggest changes" for someone the user is responsible for (member_change_scope,
+ * plan D31), milestone changes for milestones.manage (v1.5, D32). Pastoral notes
  * (US7) only for pastoral_notes.access: without it the section is absent, no count.
  */
 export default async function PersonPage({
     params,
+    searchParams,
 }: PageProps<"/admin/people/[id]">) {
     const user = await requireAnyPermission(HOUSEHOLD_PAGE_PERMISSIONS);
-    const canManage = can(user, "members.manage");
     const canMarkMilestones = can(user, "milestones.manage");
     const { id } = await params;
+    const { done } = await searchParams;
     if (!z.uuid().safeParse(id).success) notFound();
     const t = await getTranslations("Members");
     const locale = await getLocale();
@@ -46,36 +48,59 @@ export default async function PersonPage({
             : (row?.name_en ?? row?.name_vi)) ?? "";
 
     const supabase = await createClient();
-    const [person, groups, milestones, types, notes] = await Promise.all([
-        // RLS: someone this user cannot read is simply not found.
-        supabase
-            .from("people")
-            .select(
-                "id, full_name, other_name, gender, birth_date, phone, email, address, faith, activity, note, consent_on, household_relation, households (id, name, address, people (id, full_name, household_relation))",
-            )
-            .eq("id", id)
-            .maybeSingle(),
-        supabase
-            .from("group_members")
-            .select("role, started_on, groups (id, kind, name_en, name_vi)")
-            .eq("person_id", id)
-            .is("ended_on", null),
-        supabase
-            .from("milestones")
-            .select(
-                "id, type_code, occurred_on, precision, note, milestone_types (name_en, name_vi, archived_at)",
-            )
-            .eq("person_id", id)
-            .order("occurred_on")
-            .order("created_at"),
-        supabase
-            .from("milestone_types")
-            .select("code, name_en, name_vi")
-            .is("archived_at", null)
-            .order("sort_order")
-            .order("name_en"),
-        pastoralNotes(supabase, user, id),
-    ]);
+    const [person, groups, milestones, types, notes, scope] = await Promise.all(
+        [
+            // RLS: someone this user cannot read is simply not found.
+            supabase
+                .from("people")
+                .select(
+                    "id, full_name, other_name, gender, birth_date, phone, email, address, faith, activity, note, consent_on, profile_id, household_relation, households (id, name, address, people (id, full_name, household_relation))",
+                )
+                .eq("id", id)
+                .maybeSingle(),
+            supabase
+                .from("group_members")
+                .select("role, started_on, groups (id, kind, name_en, name_vi)")
+                .eq("person_id", id)
+                .is("ended_on", null),
+            supabase
+                .from("milestones")
+                .select(
+                    "id, type_code, occurred_on, precision, note, milestone_types (name_en, name_vi, archived_at)",
+                )
+                .eq("person_id", id)
+                .order("occurred_on")
+                .order("created_at"),
+            supabase
+                .from("milestone_types")
+                .select("code, name_en, name_vi")
+                .is("archived_at", null)
+                .order("sort_order")
+                .order("name_en"),
+            pastoralNotes(supabase, user, id),
+            can(user, "member_changes.request")
+                ? supabase.rpc("member_change_scope", { p_person_id: id })
+                : Promise.resolve({ data: false, error: null }),
+        ],
+    );
+    if (scope.error) throw scope.error;
+    const canRequest = scope.data === true;
+    // The linked admin account (T015): System admin links and unlinks.
+    const canLink = can(user, "users.manage");
+    const [linkedAccount, freeAccounts] = canLink
+        ? await Promise.all([
+              person.data?.profile_id
+                  ? supabase
+                        .from("profiles")
+                        .select("id, full_name")
+                        .eq("id", person.data.profile_id)
+                        .maybeSingle()
+                  : Promise.resolve({ data: null, error: null }),
+              supabase.rpc("unlinked_accounts"),
+          ])
+        : [];
+    if (linkedAccount?.error) throw linkedAccount.error;
+    if (freeAccounts?.error) throw freeAccounts.error;
     if (person.error) throw person.error;
     if (!person.data) notFound();
     if (groups.error) throw groups.error;
@@ -123,6 +148,7 @@ export default async function PersonPage({
                 ? t("consentOn", { date: date(p.consent_on) })
                 : t("unconfirmed"),
         ],
+        [t("adminAccount"), p.profile_id ? t("hasAdminAccount") : null],
     ];
 
     return (
@@ -139,17 +165,24 @@ export default async function PersonPage({
                         {p.full_name}
                     </h1>
                 </div>
-                {canManage && (
+                {canRequest && (
                     <Button asChild size="lg" className="h-10 px-4">
                         <Link
                             href={`/admin/people/${p.id}/edit`}
-                            aria-label={t("editPerson", { name: p.full_name })}
+                            aria-label={t("requestLabel", {
+                                name: p.full_name,
+                            })}
                         >
-                            {t("edit")}
+                            {t("requestButton")}
                         </Link>
                     </Button>
                 )}
             </div>
+            {done === "sent" && (
+                <p role="status" className="bg-muted rounded-lg p-3 text-sm">
+                    {t("requestSent")}
+                </p>
+            )}
 
             <section aria-labelledby="info" className="flex flex-col gap-3">
                 <h2 id="info" className="text-lg font-semibold">
@@ -166,6 +199,33 @@ export default async function PersonPage({
                     ))}
                 </dl>
             </section>
+
+            {canLink && (
+                <section
+                    aria-labelledby="account"
+                    className="flex flex-col gap-3"
+                >
+                    <h2 id="account" className="text-lg font-semibold">
+                        {t("sections.account")}
+                    </h2>
+                    <AccountLink
+                        personId={p.id}
+                        personName={p.full_name}
+                        linked={
+                            linkedAccount?.data
+                                ? {
+                                      id: linkedAccount.data.id,
+                                      fullName: linkedAccount.data.full_name,
+                                  }
+                                : null
+                        }
+                        accounts={(freeAccounts?.data ?? []).map((a) => ({
+                            id: a.id,
+                            fullName: a.full_name,
+                        }))}
+                    />
+                </section>
+            )}
 
             <section
                 aria-labelledby="household"

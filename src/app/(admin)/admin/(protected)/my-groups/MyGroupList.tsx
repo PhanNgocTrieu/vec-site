@@ -4,7 +4,7 @@ import { can, requireActiveUser } from "@/lib/auth/permissions";
 import { myGroupOverview, type MyGroup } from "@/lib/members/my-groups";
 import { createClient } from "@/lib/supabase/server";
 import type { GroupKind } from "@/lib/validation/group";
-import { orderedChanges } from "@/lib/validation/member-change";
+import { CHANGE_LABELS, orderedChanges } from "@/lib/validation/member-change";
 
 /** Where each kind of "my" group list lives (plan D30). */
 export const MY_GROUP_LIST_PATH: Record<GroupKind, string> = {
@@ -121,7 +121,7 @@ export async function MyGroupList({ kind }: { kind: GroupKind }) {
                             >
                                 <p className="flex flex-wrap items-baseline gap-x-2">
                                     <span className="font-medium">
-                                        {r.person_name}
+                                        {r.person_name ?? r.household_name}
                                     </span>
                                     <span aria-hidden>·</span>
                                     <span
@@ -149,8 +149,10 @@ export async function MyGroupList({ kind }: { kind: GroupKind }) {
                                     {" · "}
                                     {t("changedFields", {
                                         list: orderedChanges(r.changes)
-                                            .map(({ field }) =>
-                                                tm(`fields.${field}`),
+                                            .map(({ key }) =>
+                                                tm(
+                                                    `fields.${CHANGE_LABELS[key]}`,
+                                                ),
                                             )
                                             .join(", "),
                                     })}

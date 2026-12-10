@@ -12,11 +12,12 @@ $$;
 -- T024 adds public.member_change_requests (contact details in the changes).
 select is((select count(*)::int from audit.table_permissions), 7, 'seven tables need an extra permission');
 
--- Changes: the Secretary edits a person and a group (no personal data), the Deacon adds a note
--- (spec v1.5: group leads have no pastoral notes).
-set local role authenticated;
+-- Changes: a person edit logged under the Secretary (written as the owner: since plan D31
+-- records change only through approved requests), a group edit by the Secretary (no
+-- personal data), and a note by the Deacon (spec v1.5: group leads have no pastoral notes).
 select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000006');
 update public.people set note = 'Fake audit test' where id = 'bbbbbbbb-0000-4000-8000-000000000004';
+set local role authenticated;
 update public.groups set description = 'Fake audit test' where id = 'dddddddd-0000-4000-8000-000000000002';
 select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000002');
 insert into public.pastoral_notes (person_id, body)

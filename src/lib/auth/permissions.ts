@@ -36,7 +36,10 @@ export type Permission =
     | "groups.comment_all"
     | "milestone_types.manage"
     // 004-members v1.5 (T035)
-    | "milestones.manage";
+    | "milestones.manage"
+    // 004-members v1.5 (T034)
+    | "member_changes.request"
+    | "members.create";
 
 export const LOGIN_PATH = "/admin/login";
 export const FORBIDDEN_PATH = "/admin/forbidden";

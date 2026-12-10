@@ -1,6 +1,7 @@
 -- 004-members T024 (spec US11, plan D20): a group lead asks for changes to a member's
--- record; the record changes only when a reviewer (Head Unit, Core Team Leader, System
--- admin) approves, once; rejecting needs a reason and changes nothing.
+-- record; the record changes only when a reviewer approves, once; rejecting needs a reason
+-- and changes nothing. Since T034 (plan D31) deputies and Core Team send too, System admin
+-- no longer reviews; scopes in detail: 27-all-changes-by-request.test.sql.
 -- Fake data (fake-data/seed): leader@ (…03) is Lê Hoàng Long, lead of Hải Châu (dddd…01):
 -- deputy Hoàng Gia Huy (…11), members Phạm Thị Hoa (…04), John Smith (…07), past member
 -- …13. Nguyễn Văn An (…01) leads Sơn Trà and is the deacon@ account (Core Team). One
@@ -48,8 +49,8 @@ select throws_ok(
     $$select public.request_member_change('bbbbbbbb-0000-4000-8000-000000000007', '{"full_name": "John Smith"}')$$,
     '22023', 'Nothing changed', 'a request without a change is refused');
 select throws_ok(
-    $$select public.request_member_change('bbbbbbbb-0000-4000-8000-000000000007', '{"note": "x"}')$$,
-    '22023', null, 'fields outside D20 are refused');
+    $$select public.request_member_change('bbbbbbbb-0000-4000-8000-000000000007', '{"profile_id": null}')$$,
+    '22023', null, 'fields outside the person form are refused (D31)');
 select throws_ok(
     $$select public.request_member_change('bbbbbbbb-0000-4000-8000-000000000007', '{"email": "not-an-email"}')$$,
     '23514', null, 'an invalid email is refused when sent');
@@ -91,19 +92,21 @@ update public.people set profile_id = 'aaaaaaaa-0000-4000-8000-000000000005'
 where id = 'bbbbbbbb-0000-4000-8000-000000000011';
 set local role authenticated;
 select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000005');
-select throws_ok(
+select lives_ok(
     $$select public.request_member_change('bbbbbbbb-0000-4000-8000-000000000004', '{"phone": "0900 111 222"}')$$,
-    '42501', null, 'a deputy cannot send a request');
-select is_empty('select 1 from public.member_change_requests', 'and reads no one else''s requests');
+    'a deputy sends a request too (D31)');
+select is_empty(
+    $$select 1 from public.member_change_requests where requested_by <> 'aaaaaaaa-0000-4000-8000-000000000005'$$,
+    'and reads no one else''s requests');
 
 -- Core Team (deacon@, An, who also leads Sơn Trà) and Secretary --------------------------
 select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000002');
 select throws_ok(
-    $$select public.request_member_change('bbbbbbbb-0000-4000-8000-000000000008', '{"phone": "0900 111 222"}')$$,
-    '42501', null, 'Core Team has no My groups, so sends no request');
+    $$select public.request_member_change('bbbbbbbb-0000-4000-8000-000000000004', '{"phone": "0900 111 222"}')$$,
+    '42501', null, 'Core Team sends nothing for people outside their groups');
 select throws_ok(
     $$select public.review_member_change('9e9e9e9e-0000-4000-8000-000000000001', true)$$,
-    '42501', null, 'Core Team cannot approve');
+    '42501', null, 'Core Team cannot approve a request about someone they do not oversee');
 select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000006');
 select throws_ok(
     $$select public.review_member_change('9e9e9e9e-0000-4000-8000-000000000001', true)$$,
@@ -111,9 +114,9 @@ select throws_ok(
 
 -- Reviewers -------------------------------------------------------------------------------
 select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000009');
-select is(public.pending_member_change_count(), 2, 'System admin: two pending');
+select is(public.pending_member_change_count(), 0, 'System admin no longer reviews (D31)');
 select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000001');
-select is(public.pending_member_change_count(), 2, 'Head Unit: two pending');
+select is(public.pending_member_change_count(), 3, 'Head Unit: three pending');
 
 select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000013');
 select results_eq(

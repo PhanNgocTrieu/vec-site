@@ -2,13 +2,17 @@ import "server-only";
 import type { SupabaseClient, User } from "@supabase/supabase-js";
 import type { Database } from "@/lib/supabase/database.types";
 
-/** Why a sign-in was refused, as shown on the login page (`?error=`). */
+/**
+ * Why a sign-in was refused, or why the user was signed out, as shown on the login page
+ * (`?error=`). session_ended: the session was revoked elsewhere (004 T036).
+ */
 export type SignInError =
     | "code_invalid"
     | "link_invalid"
     | "not_invited"
     | "disabled"
-    | "google_failed";
+    | "google_failed"
+    | "session_ended";
 
 export const SIGN_IN_ERRORS: readonly SignInError[] = [
     "code_invalid",
@@ -16,6 +20,7 @@ export const SIGN_IN_ERRORS: readonly SignInError[] = [
     "not_invited",
     "disabled",
     "google_failed",
+    "session_ended",
 ];
 
 /**

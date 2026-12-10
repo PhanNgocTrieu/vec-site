@@ -2,7 +2,7 @@
 -- Who reads and writes what (plan 3.4), triggers (search text, version, household archive,
 -- account link) and the audit trail. Fake data: fake-data/seed/03-members.sql (15 people).
 begin;
-select plan(54);
+select plan(56);
 
 -- Structure --------------------------------------------------------------------------------
 select has_table('public', 'people', 'people table exists');
@@ -50,8 +50,10 @@ reset role;
 set local role authenticated;
 set local request.jwt.claims = '{"sub": "aaaaaaaa-0000-4000-8000-000000000002", "role": "authenticated"}';
 select is((select count(*)::int from public.people), 15, 'deacon: sees every person');
--- Without members.manage an update matches no row: nothing changes.
-update public.people set note = 'deacon was here' where id = 'bbbbbbbb-0000-4000-8000-000000000013';
+-- Nobody edits a record directly (plan D31): changes go through requests.
+select throws_ok(
+    $$update public.people set note = 'deacon was here' where id = 'bbbbbbbb-0000-4000-8000-000000000013'$$,
+    '42501', null, 'deacon cannot edit a person directly');
 select throws_ok(
     $$insert into public.people (full_name, faith) values ('Fake Deacon Insert', 'believer')$$,
     '42501', null, 'deacon cannot add a person');
@@ -99,8 +101,16 @@ select lives_ok(
 select is(
     (select version from public.people where id = 'bbbbbbbb-0000-4000-8000-000000000099'), 1,
     'a new person starts at version 1');
+select throws_ok(
+    $$update public.people set full_name = 'Fake Đã Sửa' where id = 'bbbbbbbb-0000-4000-8000-000000000099'$$,
+    '42501', null, 'secretary adds people but does not edit them (plan D31)');
+reset role;
+-- Triggers, as an approved request would run them (no signed-in user).
+set local request.jwt.claims = '{}';
 update public.people set full_name = 'Fake Đã Sửa' , version = 42
     where id = 'bbbbbbbb-0000-4000-8000-000000000099';
+set local role authenticated;
+set local request.jwt.claims = '{"sub": "aaaaaaaa-0000-4000-8000-000000000006", "role": "authenticated"}';
 select is(
     (select version from public.people where id = 'bbbbbbbb-0000-4000-8000-000000000099'), 2,
     'version goes up by one and cannot be set by the client');
@@ -113,7 +123,7 @@ select throws_ok(
 select throws_ok(
     $$update public.people set profile_id = 'aaaaaaaa-0000-4000-8000-000000000007'
       where id = 'bbbbbbbb-0000-4000-8000-000000000099'$$,
-    '42501', null, 'secretary cannot link an admin account (needs users.manage)');
+    '42501', null, 'secretary cannot link an admin account');
 select throws_ok(
     $$insert into public.people (full_name, faith) values ('X', 'believer')$$,
     '23514', null, 'a name needs at least 2 characters');
@@ -140,10 +150,9 @@ select lives_ok(
     'head unit adds a year-only milestone');
 reset role;
 
-set local role authenticated;
-set local request.jwt.claims = '{"sub": "aaaaaaaa-0000-4000-8000-000000000006", "role": "authenticated"}';
-
--- Household archive: Bích's household (Bích and Dũng) empties, then gets someone back.
+-- Household archive: Bích's household (Bích and Dũng) empties, then gets someone back
+-- (as an approved request would change it).
+set local request.jwt.claims = '{}';
 update public.people set household_id = null, household_relation = null
     where id in ('bbbbbbbb-0000-4000-8000-000000000002', 'bbbbbbbb-0000-4000-8000-000000000006');
 select isnt(
@@ -157,18 +166,15 @@ select is(
 select is(
     (select archived_at from public.households where id = 'cccccccc-0000-4000-8000-000000000001'), null,
     'other households are untouched');
-reset role;
 
--- System admin links an account (members.manage + users.manage) ---------------------------
+-- System admin links an account (users.manage, T015: link_person_account) ----------------
 set local role authenticated;
 set local request.jwt.claims = '{"sub": "aaaaaaaa-0000-4000-8000-000000000009", "role": "authenticated"}';
 select lives_ok(
-    $$update public.people set profile_id = 'aaaaaaaa-0000-4000-8000-000000000007'
-      where id = 'bbbbbbbb-0000-4000-8000-000000000099'$$,
+    $$select public.link_person_account('bbbbbbbb-0000-4000-8000-000000000099', 'aaaaaaaa-0000-4000-8000-000000000007')$$,
     'sysadmin links an admin account to a person');
 select throws_ok(
-    $$update public.people set profile_id = 'aaaaaaaa-0000-4000-8000-000000000007'
-      where id = 'bbbbbbbb-0000-4000-8000-000000000015'$$,
+    $$select public.link_person_account('bbbbbbbb-0000-4000-8000-000000000015', 'aaaaaaaa-0000-4000-8000-000000000007')$$,
     '23505', null, 'one account links to at most one person');
 reset role;
 
@@ -177,11 +183,11 @@ select is(
     (select count(*)::int from audit.log
      where table_name = 'public.people' and record_id = 'bbbbbbbb-0000-4000-8000-000000000099'
        and actor_id = 'aaaaaaaa-0000-4000-8000-000000000006'),
-    2, 'audit: the secretary''s insert and edit of the new person');
+    1, 'audit: the secretary''s insert of the new person');
 select is(
     (select new_data ->> 'full_name' from audit.log
      where table_name = 'public.people' and record_id = 'bbbbbbbb-0000-4000-8000-000000000099'
-       and action = 'update' and actor_id = 'aaaaaaaa-0000-4000-8000-000000000006'),
+       and action = 'update' and actor_id is null),
     'Fake Đã Sửa', 'audit: before and after are kept');
 select is(
     (select count(*)::int from audit.log
@@ -189,9 +195,9 @@ select is(
     1, 'audit: milestones are logged');
 select is(
     (select count(*)::int from audit.log
-     where table_name = 'public.households' and actor_id = 'aaaaaaaa-0000-4000-8000-000000000006'
-       and record_id = 'cccccccc-0000-4000-8000-000000000002'),
-    2, 'audit: the household archive and un-archive are logged under the secretary');
+     where table_name = 'public.households' and record_id = 'cccccccc-0000-4000-8000-000000000002'
+       and action = 'update'),
+    2, 'audit: the household archive and un-archive are logged');
 
 -- Permissions of 004 ------------------------------------------------------------------------
 set local role authenticated;

@@ -3,8 +3,10 @@ import { fakeUsers } from "@fake-data/fixtures/users";
 import { queryLocal } from "./helpers/db";
 import { signInAs } from "./helpers/supabase-session";
 
-// 004 T024: member change requests (spec US11, plan D20). Exclusive: it changes John
-// Smith's record, adds requests and links the fake Treasurer account to a person record.
+// 004 T024: member change requests (spec US11, plan D20; since T034, plan D31: deputies
+// send too, the Core Team approves for the groups they supervise). Exclusive: it changes
+// John Smith's and Emily's records, adds requests and links the fake Treasurer account to
+// a person record.
 // Everything is put back; the seeded request for Phạm Thị Hoa is left pending.
 test.skip(!process.env.SUPABASE_SECRET_KEY, "needs Supabase local");
 
@@ -14,6 +16,8 @@ const HAI_CHAU = "dddddddd-0000-4000-8000-000000000001";
 const JOHN = "bbbbbbbb-0000-4000-8000-000000000007";
 const HUY = "bbbbbbbb-0000-4000-8000-000000000011";
 const MARY = "bbbbbbbb-0000-4000-8000-000000000008";
+// Emily Fake (…14): in Media, which reports to the Deacon; no phone in the seed.
+const EMILY = "bbbbbbbb-0000-4000-8000-000000000014";
 
 const john = () =>
     queryLocal<{ other_name: string | null; phone: string | null }>(
@@ -159,7 +163,7 @@ test("a reviewer sees a record changed since the request, and rejects with a rea
             has: review.getByRole("heading", { name: "John Smith" }),
         });
         await expect(request.locator("[data-stale]")).toHaveText(
-            "This record was changed after the request was sent. Check the current values before approving.",
+            "This was changed after the request was sent. Check the current values before approving.",
         );
         await expect(
             request.getByRole("columnheader", { name: "Now" }),
@@ -195,10 +199,11 @@ test("a reviewer sees a record changed since the request, and rejects with a rea
     }
 });
 
-test("only the lead suggests changes, only for current members; reviewers only review", async ({
+test("a deputy suggests a change and the Core Team member who supervises approves; the Secretary does not review", async ({
     browser,
     baseURL,
 }) => {
+    const [{ now }] = queryLocal<{ now: string }>("select now()::text as now");
     // The lead: not for someone outside the group.
     const lead = await browser.newContext();
     const page = await lead.newPage();
@@ -209,41 +214,76 @@ test("only the lead suggests changes, only for current members; reviewers only r
     ).toBeVisible();
     await lead.close();
 
-    // A deputy (the fake Treasurer linked to Huy for this test; Vietnamese): no link, no
-    // page.
+    // A deputy (the fake Treasurer linked to Huy for this test; Vietnamese) suggests a
+    // change for Emily, who joins Hai Chau for this test and is in Media, which reports
+    // to the Deacon (plan D31).
     queryLocal(
         `update public.people set profile_id = '${fakeUsers.treasurer.id}' where id = '${HUY}' returning id`,
     );
+    queryLocal(
+        `insert into public.group_members (group_id, person_id, role, started_on) values ('${HAI_CHAU}', '${EMILY}', 'member', '2026-12-01') returning id`,
+    );
     const deputy = await browser.newContext();
+    const deacon = await browser.newContext();
     try {
         const other = await deputy.newPage();
         await signInAs(deputy, fakeUsers.treasurer, baseURL!);
         await other.goto(`/admin/my-groups/${HAI_CHAU}`);
-        await expect(other.locator("[data-member]")).toHaveCount(4);
+        await other
+            .getByRole("link", { name: "Đề nghị sửa thông tin của Emily Fake" })
+            .click();
+        await other
+            .getByRole("textbox", { name: "Điện thoại" })
+            .fill("0900 555 014");
+        await other.getByRole("button", { name: "Gửi để duyệt" }).click();
+        await expect(other).toHaveURL(/\?done=sent$/);
+
+        // The Deacon (Vietnamese) reviews it; the request about Hoa (in a cell group,
+        // supervised by the Core Team Leader) is not theirs.
+        const review = await deacon.newPage();
+        await signInAs(deacon, fakeUsers.deacon, baseURL!);
+        await review.goto("/admin/member-changes");
         await expect(
-            other.getByRole("link", { name: /^Đề nghị sửa/ }),
+            review.getByRole("heading", { name: "Phạm Thị Hoa" }),
         ).toHaveCount(0);
-        await other.goto(`/admin/my-groups/${HAI_CHAU}/members/${JOHN}`);
-        await expect(
-            other.getByRole("heading", {
-                level: 1,
-                name: "Không tìm thấy trang",
-            }),
-        ).toBeVisible();
+        const request = review.getByRole("listitem").filter({
+            has: review.getByRole("heading", { name: "Emily Fake" }),
+        });
+        await request
+            .getByRole("button", { name: "Duyệt thay đổi cho Emily Fake" })
+            .click();
+        await review
+            .getByRole("alertdialog")
+            .getByRole("button", { name: "Duyệt" })
+            .click();
+        await expect(review.locator("main").getByRole("status")).toBeVisible();
+        expect(
+            queryLocal<{ phone: string }>(
+                `select phone from public.people where id = '${EMILY}'`,
+            )[0].phone,
+        ).toBe("0900 555 014");
     } finally {
+        queryLocal(
+            `delete from public.member_change_requests where person_id = '${EMILY}' and created_at >= '${now}' returning id`,
+        );
+        queryLocal(
+            `update public.people set phone = null where id = '${EMILY}' returning id`,
+        );
+        queryLocal(
+            `delete from public.group_members where group_id = '${HAI_CHAU}' and person_id = '${EMILY}' returning id`,
+        );
         queryLocal(
             `update public.people set profile_id = null where id = '${HUY}' returning id`,
         );
         await deputy.close();
+        await deacon.close();
     }
 
-    // Core Team and the Secretary edit or view records but do not review requests.
-    for (const key of ["deacon", "secretary"] as const) {
-        const context = await browser.newContext();
-        const p = await context.newPage();
-        await signInAs(context, fakeUsers[key], baseURL!);
-        await p.goto("/admin/member-changes");
-        await expect(p, key).toHaveURL(/\/admin\/forbidden$/);
-        await context.close();
-    }
+    // The Secretary adds people but reviews nothing.
+    const context = await browser.newContext();
+    const p = await context.newPage();
+    await signInAs(context, fakeUsers.secretary, baseURL!);
+    await p.goto("/admin/member-changes");
+    await expect(p).toHaveURL(/\/admin\/forbidden$/);
+    await context.close();
 });

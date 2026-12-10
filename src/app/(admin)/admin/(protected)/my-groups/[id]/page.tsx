@@ -3,7 +3,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { z } from "zod";
-import { requirePermission } from "@/lib/auth/permissions";
+import { can, requirePermission } from "@/lib/auth/permissions";
 import { GroupComments } from "@/components/admin/groups/GroupComments";
 import { groupComments } from "@/lib/members/group-comments";
 import { createClient } from "@/lib/supabase/server";
@@ -33,7 +33,7 @@ export default async function MyGroupPage({
     params,
     searchParams,
 }: PageProps<"/admin/my-groups/[id]">) {
-    await requirePermission("my_groups.access");
+    const user = await requirePermission("my_groups.access");
     const { id } = await params;
     const { done } = await searchParams;
     if (!z.uuid().safeParse(id).success) notFound();
@@ -98,7 +98,7 @@ export default async function MyGroupPage({
                     {" · "}
                     {t("yourRole", { role: tm(`groupRoles.${myRole}`) })}
                 </p>
-                {done === "sent" && myRole === "lead" && (
+                {done === "sent" && (
                     <p
                         role="status"
                         className="bg-muted rounded-lg p-3 text-sm"
@@ -121,6 +121,7 @@ export default async function MyGroupPage({
                     groupName={name}
                     members={members}
                     isLead={myRole === "lead"}
+                    canSuggest={can(user, "member_changes.request")}
                 />
             </section>
             {comments && (
