@@ -44,21 +44,24 @@ export default async function PeoplePage({
     const mode = peoplePageMode((p) => can(user, p));
     const params = await searchParams;
     return mode === "list" ? (
-        <PeopleList params={params} canManage={can(user, "members.manage")} />
+        <PeopleList params={params} canAdd={can(user, "members.create")} />
     ) : (
         <PeopleLookup params={params} />
     );
 }
 
-const DONE = ["added", "saved"] as const;
+const DONE = ["added"] as const;
 
 async function PeopleList({
     params,
-    canManage,
+    canAdd,
 }: {
     params: Record<string, string | string[] | undefined>;
-    /** members.manage: add and edit links (Secretary, System admin). */
-    canManage: boolean;
+    /**
+     * members.create: the add button (Secretary, System admin). Nobody edits from the
+     * list (plan D31): changes are suggested from the profile.
+     */
+    canAdd: boolean;
 }) {
     const t = await getTranslations("Members");
     const locale = await getLocale();
@@ -91,16 +94,6 @@ async function PeopleList({
     const page = filters.page ?? 1;
     const filtered = hasPeopleFilters(filters);
     const done = DONE.find((d) => d === params.done);
-    const editLink = (p: (typeof people)[number]) =>
-        canManage && (
-            <Link
-                href={`/admin/people/${p.id}/edit`}
-                aria-label={t("editPerson", { name: p.full_name })}
-                className="text-brand-gold-text text-sm font-medium underline underline-offset-4"
-            >
-                {t("edit")}
-            </Link>
-        );
 
     const groupsOf = (groups: unknown) =>
         (groups as GroupRef[])
@@ -187,7 +180,7 @@ async function PeopleList({
                             {t("householdsLink")}
                         </Link>
                     </Button>
-                    {canManage && (
+                    {canAdd && (
                         <Button asChild size="lg" className="h-10 px-4">
                             <Link href="/admin/people/new">
                                 {t("addButton")}
@@ -354,9 +347,6 @@ async function PeopleList({
                                     </dt>
                                     <dd>{groupsOf(p.groups)}</dd>
                                 </dl>
-                                {canManage && (
-                                    <p className="mt-2">{editLink(p)}</p>
-                                )}
                             </li>
                         ))}
                     </ul>
@@ -382,13 +372,6 @@ async function PeopleList({
                                             {t(`columns.${col}`)}
                                         </th>
                                     ))}
-                                    {canManage && (
-                                        <th scope="col" className="px-3 py-2">
-                                            <span className="sr-only">
-                                                {t("columns.actions")}
-                                            </span>
-                                        </th>
-                                    )}
                                 </tr>
                             </thead>
                             <tbody>
@@ -433,11 +416,6 @@ async function PeopleList({
                                         <td className="px-3 py-2">
                                             {groupsOf(p.groups)}
                                         </td>
-                                        {canManage && (
-                                            <td className="px-3 py-2 whitespace-nowrap">
-                                                {editLink(p)}
-                                            </td>
-                                        )}
                                     </tr>
                                 ))}
                             </tbody>

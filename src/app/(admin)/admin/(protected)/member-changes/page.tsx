@@ -3,10 +3,12 @@ import { getFormatter, getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { can, requirePermission } from "@/lib/auth/permissions";
 import { createClient } from "@/lib/supabase/server";
+import type { Relation } from "@/lib/validation/household";
 import {
-    CHANGE_FIELDS,
+    CHANGE_LABELS,
     orderedChanges,
-    type ChangeField,
+    type ChangeKey,
+    type StoredChange,
 } from "@/lib/validation/member-change";
 import { ReviewButtons } from "./ReviewButtons";
 
@@ -19,9 +21,11 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * Member change requests waiting for approval (004 US11, plan D20; Head Unit, Core Team
- * Leader, System admin). Each shows what changes from what to what; when the record was
- * changed after the request, a warning and the current values. One approval is enough.
+ * Change requests waiting for approval (004 US11, plan D20, D31): only those the user may
+ * review (Core Team: people in the groups they oversee; Head Unit, Core Team Leader:
+ * everyone; never their own). Each shows what changes from what to what; when the record
+ * or household changed after the request, a warning and the current values. One approval
+ * is enough. Below: the requests the user sent, with their status.
  */
 export default async function MemberChangesPage({
     searchParams,
@@ -33,25 +37,54 @@ export default async function MemberChangesPage({
     const format = await getFormatter();
 
     const supabase = await createClient();
-    const { data: requests, error } = await supabase.rpc(
-        "pending_member_changes",
-    );
-    if (error) throw error;
+    const [pendingResult, sentResult] = await Promise.all([
+        supabase.rpc("pending_member_changes"),
+        supabase.rpc("my_member_change_requests"),
+    ]);
+    if (pendingResult.error) throw pendingResult.error;
+    if (sentResult.error) throw sentResult.error;
+    const requests = pendingResult.data;
+    const sent = sentResult.data;
     const linkProfiles = can(user, "members.view");
 
-    const show = (field: ChangeField, value: string | null | undefined) => {
+    const show = (
+        key: ChangeKey,
+        value: StoredChange["new"] | undefined,
+        householdNames: Record<string, string>,
+    ) => {
         if (value === null || value === undefined || value === "")
             return (
                 <span className="text-muted-foreground">{t("emptyValue")}</span>
             );
-        if (field === "gender")
-            return tm(`gender.${value as "male" | "female"}`);
-        if (field === "birthDate")
-            return format.dateTime(new Date(`${value}T12:00:00Z`), {
-                dateStyle: "medium",
-                timeZone: "UTC",
-            });
-        return value;
+        if (typeof value === "object")
+            return value.address
+                ? t("newHouseholdValue", {
+                      name: value.name,
+                      address: value.address,
+                  })
+                : value.name;
+        switch (key) {
+            case "gender":
+                return tm(`gender.${value as "male" | "female"}`);
+            case "faith":
+                return tm(`faith.${value as "believer" | "non_believer"}`);
+            case "activity":
+                return tm(
+                    `activity.${value as "active" | "moved_away" | "deceased"}`,
+                );
+            case "household_relation":
+                return tm(`relation.${value as Relation}`);
+            case "household_id":
+                return householdNames[value] ?? t("unknownHousehold");
+            case "birth_date":
+            case "consent_on":
+                return format.dateTime(new Date(`${value}T12:00:00Z`), {
+                    dateStyle: "medium",
+                    timeZone: "UTC",
+                });
+            default:
+                return value;
+        }
     };
 
     return (
@@ -81,6 +114,12 @@ export default async function MemberChangesPage({
                             string,
                             string | null
                         >;
+                        const householdNames = (r.household_names ??
+                            {}) as Record<string, string>;
+                        const isHousehold = r.household_id !== null;
+                        const subject =
+                            (isHousehold ? r.household_name : r.person_name) ??
+                            "";
                         const headingId = `request-${r.id}`;
                         return (
                             <li
@@ -94,15 +133,21 @@ export default async function MemberChangesPage({
                                         id={headingId}
                                         className="text-base font-semibold"
                                     >
+                                        {isHousehold &&
+                                            `${t("householdPrefix")} `}
                                         {linkProfiles ? (
                                             <Link
-                                                href={`/admin/people/${r.person_id}`}
+                                                href={
+                                                    isHousehold
+                                                        ? `/admin/households/${r.household_id}`
+                                                        : `/admin/people/${r.person_id}`
+                                                }
                                                 className="underline-offset-4 hover:underline"
                                             >
-                                                {r.person_name}
+                                                {subject}
                                             </Link>
                                         ) : (
-                                            r.person_name
+                                            subject
                                         )}
                                     </h2>
                                     <p className="text-muted-foreground text-sm">
@@ -161,39 +206,42 @@ export default async function MemberChangesPage({
                                     </thead>
                                     <tbody>
                                         {orderedChanges(r.changes).map(
-                                            ({ field, change }) => (
+                                            ({ key, change }) => (
                                                 <tr
-                                                    key={field}
-                                                    data-field={field}
+                                                    key={key}
+                                                    data-field={
+                                                        CHANGE_LABELS[key]
+                                                    }
                                                     className="border-t align-top"
                                                 >
                                                     <th
                                                         scope="row"
                                                         className="py-2 pr-2 font-medium"
                                                     >
-                                                        {tm(`fields.${field}`)}
+                                                        {tm(
+                                                            `fields.${CHANGE_LABELS[key]}`,
+                                                        )}
                                                     </th>
                                                     <td className="py-2 pr-2">
                                                         {show(
-                                                            field,
+                                                            key,
                                                             change.old,
+                                                            householdNames,
                                                         )}
                                                     </td>
                                                     <td className="py-2 pr-2 font-medium">
                                                         {show(
-                                                            field,
+                                                            key,
                                                             change.new,
+                                                            householdNames,
                                                         )}
                                                     </td>
                                                     {stale && (
                                                         <td className="py-2">
                                                             {show(
-                                                                field,
-                                                                current[
-                                                                    CHANGE_FIELDS[
-                                                                        field
-                                                                    ]
-                                                                ],
+                                                                key,
+                                                                current[key],
+                                                                householdNames,
                                                             )}
                                                         </td>
                                                     )}
@@ -204,12 +252,71 @@ export default async function MemberChangesPage({
                                 </table>
                                 <ReviewButtons
                                     requestId={r.id}
-                                    personName={r.person_name}
+                                    personName={subject}
                                 />
                             </li>
                         );
                     })}
                 </ul>
+            )}
+
+            {sent.length > 0 && (
+                <section
+                    aria-labelledby="sent-requests"
+                    className="flex flex-col gap-3"
+                >
+                    <h2 id="sent-requests" className="text-lg font-semibold">
+                        {t("sentTitle")}
+                    </h2>
+                    <ul className="flex flex-col divide-y rounded-lg border">
+                        {sent.map((r) => (
+                            <li
+                                key={r.id}
+                                data-sent-request={r.id}
+                                className="flex flex-col gap-0.5 p-3 text-sm"
+                            >
+                                <p className="flex flex-wrap items-baseline gap-x-2">
+                                    <span className="font-medium">
+                                        {r.person_name ?? r.household_name}
+                                    </span>
+                                    <span aria-hidden>·</span>
+                                    <span
+                                        data-status={r.status}
+                                        className={
+                                            r.status === "rejected"
+                                                ? "text-destructive font-medium"
+                                                : r.status === "approved"
+                                                  ? "font-medium"
+                                                  : "text-muted-foreground"
+                                        }
+                                    >
+                                        {t(
+                                            `status.${r.status as "pending" | "approved" | "rejected"}`,
+                                        )}
+                                    </span>
+                                </p>
+                                <p className="text-muted-foreground">
+                                    {t("sentOn", {
+                                        date: format.dateTime(
+                                            new Date(r.created_at),
+                                            { dateStyle: "medium" },
+                                        ),
+                                        list: orderedChanges(r.changes)
+                                            .map(({ key }) =>
+                                                tm(
+                                                    `fields.${CHANGE_LABELS[key]}`,
+                                                ),
+                                            )
+                                            .join(", "),
+                                    })}
+                                </p>
+                                {r.status === "rejected" && r.reason && (
+                                    <p>{t("reason", { reason: r.reason })}</p>
+                                )}
+                            </li>
+                        ))}
+                    </ul>
+                </section>
             )}
         </section>
     );

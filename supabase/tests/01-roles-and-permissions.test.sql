@@ -36,8 +36,9 @@ select set_eq(
           'members.import', 'members.erase', 'groups.view', 'groups.manage',
           'org_chart.view', 'org_chart.manage', 'pastoral_notes.access',
           'groups.manage_reporting', 'my_groups.access', 'member_changes.review',
-          'groups.comment_all', 'milestone_types.manage', 'milestones.manage'],
-    '21 permissions (001 and 004)'
+          'groups.comment_all', 'milestone_types.manage', 'milestones.manage',
+          'member_changes.request', 'members.create'],
+    '23 permissions (001 and 004)'
 );
 select is(
     (select count(*)::int from public.positions where name_en = '' or name_vi = ''),
@@ -74,7 +75,11 @@ select set_eq(
         'leader:members.lookup', 'leader:groups.view',
         -- 004 T035 (plan D32): milestones
         'pastoral_team:milestones.manage', 'core_team_leader:milestones.manage',
-        'deacon:milestones.manage'
+        'deacon:milestones.manage',
+        -- 004 T034 (plan D31): every change through requests
+        'pastoral_team:member_changes.request', 'core_team_leader:member_changes.request',
+        'deacon:member_changes.request', 'leader:member_changes.request',
+        'deacon:member_changes.review'
     ],
     'position permissions match the plan'
 );
@@ -91,14 +96,14 @@ select set_eq(
         'system_admin:titles.manage', 'system_admin:audit.view',
         -- 004
         'treasurer:members.lookup', 'treasurer:org_chart.view',
-        'secretary:members.view', 'secretary:members.manage', 'secretary:members.import',
+        'secretary:members.view', 'secretary:members.create', 'secretary:members.import',
         'secretary:groups.manage', 'secretary:org_chart.view', 'secretary:org_chart.manage',
         'media:org_chart.view', 'offering_counter:org_chart.view',
-        'system_admin:members.view', 'system_admin:members.manage', 'system_admin:members.import',
+        'system_admin:members.view', 'system_admin:members.create', 'system_admin:members.import',
         'system_admin:members.erase', 'system_admin:groups.manage',
         'system_admin:org_chart.view', 'system_admin:org_chart.manage',
         -- 004 T019
-        'system_admin:member_changes.review', 'system_admin:milestone_types.manage',
+        'system_admin:milestone_types.manage',
         -- 004 T029
         'secretary:groups.comment_all', 'system_admin:groups.comment_all'
     ],
@@ -147,7 +152,7 @@ set local role authenticated;
 set local request.jwt.claims = '{"sub": "00000000-0000-0000-0000-000000000001", "role": "authenticated"}';
 
 select is((select count(*)::int from public.positions), 5, 'signed-in user reads positions');
-select is((select count(*)::int from public.responsibility_permissions), 29, 'signed-in user reads responsibility permissions');
+select is((select count(*)::int from public.responsibility_permissions), 28, 'signed-in user reads responsibility permissions');
 select throws_ok(
     $$insert into public.positions (code, name_en, name_vi, sort_order) values ('boss', 'Boss', 'Sếp', 99)$$,
     '42501',

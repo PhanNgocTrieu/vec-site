@@ -93,7 +93,7 @@ test("the lead sees contact details, adds and removes a member, but not leads or
     }
 });
 
-test("a deputy views their group without changing it", async ({
+test("a deputy views their group and may suggest changes, but adds and removes no one", async ({
     page,
     context,
     baseURL,
@@ -112,7 +112,7 @@ test("a deputy views their group without changing it", async ({
         await page.goto(`/admin/my-groups/${HAI_CHAU}`);
         await expect(
             page.getByText(
-                "Là Phó nhóm, bạn xem được nhóm. Việc thêm, bớt người do Trưởng nhóm làm.",
+                "Là Phó nhóm, bạn xem được nhóm và đề nghị sửa thông tin của thành viên. Thêm và bớt người do Trưởng nhóm làm.",
             ),
         ).toBeVisible();
         const members = page.getByRole("region", {
@@ -122,6 +122,10 @@ test("a deputy views their group without changing it", async ({
         await expect(members.locator("[data-member]")).toHaveCount(4);
         await expect(members).toContainText("0900 000 004");
         await expect(page.getByRole("button", { name: /^Gỡ / })).toHaveCount(0);
+        // Since T034 (plan D31) deputies suggest changes too.
+        await expect(
+            members.getByRole("link", { name: /^Đề nghị sửa thông tin/ }),
+        ).toHaveCount(4);
         await expect(
             page.getByRole("region", { name: "Thêm người" }),
         ).toHaveCount(0);

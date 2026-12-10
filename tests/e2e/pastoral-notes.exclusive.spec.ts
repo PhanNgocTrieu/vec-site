@@ -110,6 +110,7 @@ for (const user of ["secretary", "sysadmin"] as const) {
         await expect(
             page.getByRole("region", { name: "Pastoral notes" }),
         ).toHaveCount(0);
-        await expect(page.locator("main")).not.toContainText(/pastoral/i);
+        // "pastoral note", not "pastoral": the account picker lists "Fake Pastoral Team".
+        await expect(page.locator("main")).not.toContainText(/pastoral note/i);
     });
 }

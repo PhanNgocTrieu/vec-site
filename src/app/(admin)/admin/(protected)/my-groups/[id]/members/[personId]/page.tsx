@@ -3,10 +3,10 @@ import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { z } from "zod";
-import { requirePermission } from "@/lib/auth/permissions";
+import { can, requirePermission } from "@/lib/auth/permissions";
 import { createClient } from "@/lib/supabase/server";
-import type { MemberChangeInput } from "@/lib/validation/member-change";
-import { MemberChangeForm } from "./MemberChangeForm";
+import { emptyPerson } from "@/lib/validation/person";
+import { PersonForm } from "../../../../people/PersonForm";
 
 // Admin pages render per request (see the admin layout).
 export const instant = false;
@@ -17,14 +17,16 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * A group lead suggests changes to a current member's basic details (004 US11, plan D20).
- * Only for the lead of the group (not the deputy) and a current member of it; anything
+ * A group lead or deputy suggests changes to a current member of their group (004 US11,
+ * plan D20, D31): the same person form as the people pages, sent for approval. Anything
  * else is not found. The record itself changes only when a reviewer approves.
  */
 export default async function SuggestChangePage({
     params,
 }: PageProps<"/admin/my-groups/[id]/members/[personId]">) {
-    await requirePermission("my_groups.access");
+    // A My groups page, so My groups access first; sending also needs the request right.
+    const user = await requirePermission("my_groups.access");
+    if (!can(user, "member_changes.request")) notFound();
     const { id, personId } = await params;
     if (
         !z.uuid().safeParse(id).success ||
@@ -32,6 +34,7 @@ export default async function SuggestChangePage({
     )
         notFound();
     const t = await getTranslations("MyGroups");
+    const tm = await getTranslations("Members");
     const locale = await getLocale();
 
     const supabase = await createClient();
@@ -40,7 +43,7 @@ export default async function SuggestChangePage({
         { p_group_id: id },
     );
     if (roleError) throw roleError;
-    if (myRole !== "lead") notFound();
+    if (myRole !== "lead" && myRole !== "deputy") notFound();
 
     const [groupResult, memberResult, personResult, requestsResult] =
         await Promise.all([
@@ -58,7 +61,7 @@ export default async function SuggestChangePage({
             supabase
                 .from("people")
                 .select(
-                    "full_name, other_name, gender, birth_date, phone, email, address",
+                    "full_name, other_name, gender, birth_date, phone, email, address, faith, activity, note, consent_on, version",
                 )
                 .eq("id", personId)
                 .maybeSingle(),
@@ -77,15 +80,6 @@ export default async function SuggestChangePage({
     const pending = (requestsResult.data ?? []).filter(
         (r) => r.person_id === personId && r.status === "pending",
     ).length;
-    const defaults: MemberChangeInput = {
-        fullName: person.full_name,
-        otherName: person.other_name ?? "",
-        gender: (person.gender ?? "") as MemberChangeInput["gender"],
-        birthDate: person.birth_date ?? "",
-        phone: person.phone ?? "",
-        email: person.email ?? "",
-        address: person.address ?? "",
-    };
 
     return (
         <section className="flex flex-col gap-6">
@@ -102,16 +96,35 @@ export default async function SuggestChangePage({
                 <p className="text-muted-foreground max-w-2xl text-sm">
                     {t("changeIntro")}
                 </p>
+                <p className="text-muted-foreground text-sm">
+                    {tm("requiredHint")}
+                </p>
                 {pending > 0 && (
                     <p className="bg-muted max-w-2xl rounded-lg p-3 text-sm">
                         {t("pendingForPerson", { count: pending })}
                     </p>
                 )}
             </div>
-            <MemberChangeForm
-                groupId={id}
+            <PersonForm
                 personId={personId}
-                defaults={defaults}
+                version={person.version}
+                doneHref={`/admin/my-groups/${id}?done=sent`}
+                reloadHref={`/admin/my-groups/${id}/members/${personId}`}
+                defaults={{
+                    ...emptyPerson(),
+                    fullName: person.full_name,
+                    otherName: person.other_name ?? "",
+                    gender: (person.gender as "male" | "female" | null) ?? "",
+                    birthDate: person.birth_date ?? "",
+                    phone: person.phone ?? "",
+                    email: person.email ?? "",
+                    address: person.address ?? "",
+                    faith: person.faith as "believer" | "non_believer",
+                    activity: person.activity as
+                        "active" | "moved_away" | "deceased",
+                    note: person.note ?? "",
+                    consent: person.consent_on !== null,
+                }}
             />
         </section>
     );

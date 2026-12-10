@@ -30,23 +30,43 @@ export default async function UsersPage({
 
     // Acting as the signed-in manager: RLS returns every profile only with users.manage.
     const supabase = await createClient();
-    const [positions, responsibilities, titles, profiles] = await Promise.all([
-        supabase.from("positions").select("code, name_en, name_vi, sort_order"),
-        supabase
-            .from("responsibilities")
-            .select("code, name_en, name_vi, sort_order"),
-        supabase
-            .from("titles")
-            .select("id, name_en, name_vi, sort_order, is_hidden"),
-        supabase
-            .from("profiles")
-            .select(
-                "id, full_name, email, position_code, status, user_titles(title_id), user_responsibilities(responsibility_code)",
-            ),
-    ]);
-    for (const result of [positions, responsibilities, titles, profiles]) {
+    const [positions, responsibilities, titles, profiles, linked] =
+        await Promise.all([
+            supabase
+                .from("positions")
+                .select("code, name_en, name_vi, sort_order"),
+            supabase
+                .from("responsibilities")
+                .select("code, name_en, name_vi, sort_order"),
+            supabase
+                .from("titles")
+                .select("id, name_en, name_vi, sort_order, is_hidden"),
+            supabase
+                .from("profiles")
+                .select(
+                    "id, full_name, email, position_code, status, user_titles(title_id), user_responsibilities(responsibility_code)",
+                ),
+            // The person record each account is linked to (T015; RLS: members.view).
+            supabase
+                .from("people")
+                .select("id, full_name, profile_id")
+                .not("profile_id", "is", null),
+        ]);
+    for (const result of [
+        positions,
+        responsibilities,
+        titles,
+        profiles,
+        linked,
+    ]) {
         if (result.error) throw result.error;
     }
+    const personOf = new Map(
+        linked.data!.map((p) => [
+            p.profile_id,
+            { id: p.id, name: p.full_name },
+        ]),
+    );
     const positionList = positions.data!.sort(bySortOrder);
     const responsibilityList = responsibilities.data!.sort(bySortOrder);
     const titleList = titles.data!.sort(bySortOrder);
@@ -99,6 +119,21 @@ export default async function UsersPage({
             {u.fullName}
         </Link>
     );
+    // The person record the account is linked to (T015), shown below the name.
+    const personLink = (u: (typeof users)[number]) => {
+        const person = personOf.get(u.id);
+        return (
+            person && (
+                <Link
+                    href={`/admin/people/${person.id}`}
+                    data-user-person
+                    className="text-muted-foreground block text-xs font-normal underline-offset-4 hover:underline"
+                >
+                    {t("personRecord", { name: person.name })}
+                </Link>
+            )
+        );
+    };
     const titlesOf = (u: (typeof users)[number]) =>
         names(u.titleIds.map((id) => titleById.get(id)));
     const responsibilitiesOf = (u: (typeof users)[number]) =>
@@ -222,9 +257,15 @@ export default async function UsersPage({
                                 className="rounded-lg border p-3 text-sm"
                             >
                                 <div className="flex items-start justify-between gap-2">
-                                    <p data-user-name className="font-medium">
-                                        {nameLink(u)}
-                                    </p>
+                                    <div>
+                                        <p
+                                            data-user-name
+                                            className="font-medium"
+                                        >
+                                            {nameLink(u)}
+                                        </p>
+                                        {personLink(u)}
+                                    </div>
                                     {statusBadge(u.status)}
                                 </div>
                                 <p className="text-muted-foreground break-all">
@@ -280,11 +321,13 @@ export default async function UsersPage({
                                         className="border-t align-top"
                                     >
                                         <th
-                                            data-user-name
                                             scope="row"
                                             className="px-3 py-2 font-medium whitespace-nowrap"
                                         >
-                                            {nameLink(u)}
+                                            <span data-user-name>
+                                                {nameLink(u)}
+                                            </span>
+                                            {personLink(u)}
                                         </th>
                                         <td className="px-3 py-2">{u.email}</td>
                                         <td className="px-3 py-2">

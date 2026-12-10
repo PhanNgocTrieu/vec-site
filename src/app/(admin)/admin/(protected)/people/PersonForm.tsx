@@ -22,7 +22,11 @@ import {
     todayIso,
     type PersonInput,
 } from "@/lib/validation/person";
-import { createPerson, updatePerson, type PersonActionResult } from "./actions";
+import {
+    createPerson,
+    requestPersonChange,
+    type PersonActionResult,
+} from "./actions";
 
 const FIELD =
     "border-input focus-visible:ring-ring/50 w-full rounded-lg border bg-transparent px-2.5 text-sm outline-none focus-visible:ring-3 aria-invalid:border-destructive";
@@ -33,9 +37,11 @@ type TextField = Exclude<
 >;
 
 /**
- * Add a person (no personId) or edit one (004 US2, plan 4.1–4.3). Back to the list when
- * saved. `memberships`: the person's current groups and board roles, named in the
- * reminder shown when they stop being active.
+ * Add a person (no personId: back to the list when added) or ask for changes to one
+ * (004 US2, US11, plan 4.1–4.3, D31): the same form, sent as a change request that
+ * someone who oversees the person approves; then on to `doneHref`. Used on the people
+ * pages and on My groups. `memberships`: the person's current groups and board roles,
+ * named in the reminder shown when they stop being active.
  */
 export function PersonForm({
     personId,
@@ -43,6 +49,8 @@ export function PersonForm({
     defaults,
     memberships = [],
     canMarkMilestones = false,
+    doneHref,
+    reloadHref,
 }: {
     personId?: string;
     version?: number;
@@ -50,6 +58,10 @@ export function PersonForm({
     memberships?: string[];
     /** milestones.manage (plan D32): offer the milestone that goes with leaving. */
     canMarkMilestones?: boolean;
+    /** Where to go once a change request is sent. */
+    doneHref?: string;
+    /** This page, opened again with the current record (after a "stale" error). */
+    reloadHref?: string;
 }) {
     const t = useTranslations("Members");
     const router = useRouter();
@@ -79,12 +91,15 @@ export function PersonForm({
             startTransition(async () => {
                 const res =
                     personId && version !== undefined
-                        ? await updatePerson(personId, version, values)
+                        ? await requestPersonChange(personId, version, values)
                         : await createPerson(values, { confirmDuplicate });
                 setResult(res);
                 if (res.ok)
                     router.push(
-                        `/admin/people?done=${personId ? "saved" : "added"}`,
+                        personId
+                            ? (doneHref ??
+                                  `/admin/people/${personId}?done=sent`)
+                            : "/admin/people?done=added",
                     );
             });
         });
@@ -181,7 +196,9 @@ export function PersonForm({
                     <p>{t(`errors.${result.error}`)}</p>
                     {result.error === "stale" && personId && (
                         <a
-                            href={`/admin/people/${personId}/edit`}
+                            href={
+                                reloadHref ?? `/admin/people/${personId}/edit`
+                            }
                             className="font-medium underline underline-offset-4"
                         >
                             {t("reload")}
@@ -338,7 +355,11 @@ export function PersonForm({
                     className="h-10 px-4"
                     disabled={pending}
                 >
-                    {pending ? t("saving") : personId ? t("save") : t("add")}
+                    {pending
+                        ? t("saving")
+                        : personId
+                          ? t("sendRequest")
+                          : t("add")}
                 </Button>
             </div>
         </form>

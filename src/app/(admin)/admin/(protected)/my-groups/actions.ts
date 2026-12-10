@@ -4,11 +4,6 @@ import { z } from "zod";
 import { requirePermission } from "@/lib/auth/permissions";
 import { lookupPeople, type PersonChoice } from "@/lib/members/lookup";
 import { createClient } from "@/lib/supabase/server";
-import {
-    changeValues,
-    memberChangeSchema,
-    type MemberChangeInput,
-} from "@/lib/validation/member-change";
 import { todayIso } from "@/lib/validation/person";
 
 export type MyGroupActionError =
@@ -97,49 +92,4 @@ export async function removeFromMyGroup(
         p_on: todayIso(),
     });
     return error ? failure(error.code, "Remove from my group") : { ok: true };
-}
-
-export type ChangeRequestError =
-    "notFound" | "forbidden" | "noChanges" | "invalid" | "failed";
-export type ChangeRequestResult =
-    { ok: true } | { ok: false; error: ChangeRequestError };
-
-/**
- * A group lead asks for changes to a current member's basic details (004 US11, plan D20).
- * Nothing changes in the record until a reviewer approves. request_member_change checks
- * again that the person is a current member of a group this user leads, reads the old
- * values itself and drops fields that did not change.
- */
-export async function requestMemberChange(
-    groupId: string,
-    personId: string,
-    input: MemberChangeInput,
-): Promise<ChangeRequestResult> {
-    const supabase = await leadOf(groupId);
-    if (!supabase) return { ok: false, error: "forbidden" };
-    if (!isUuid(personId)) return { ok: false, error: "notFound" };
-    const parsed = memberChangeSchema.safeParse(input);
-    if (!parsed.success) return { ok: false, error: "invalid" };
-
-    const { error } = await supabase.rpc("request_member_change", {
-        p_person_id: personId,
-        p_values: changeValues(parsed.data),
-    });
-    if (!error) return { ok: true };
-    switch (error.code) {
-        case "42501":
-            return { ok: false, error: "forbidden" };
-        case "P0002":
-            return { ok: false, error: "notFound" };
-        // The only 22023 our values can cause: nothing differs from the record.
-        case "22023":
-            return { ok: false, error: "noChanges" };
-        case "23514":
-        case "22007":
-        case "22008":
-            return { ok: false, error: "invalid" };
-        default:
-            console.error("Request member change failed:", error.code);
-            return { ok: false, error: "failed" };
-    }
 }

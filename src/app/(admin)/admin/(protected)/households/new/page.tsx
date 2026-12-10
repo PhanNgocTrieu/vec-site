@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { requirePermission } from "@/lib/auth/permissions";
-import { HouseholdForm } from "../HouseholdForm";
+import { NewHouseholdForm } from "./NewHouseholdForm";
 
 // Admin pages render per request (see the admin layout).
 export const instant = false;
@@ -12,9 +12,12 @@ export async function generateMetadata(): Promise<Metadata> {
     return { title: t("addTitle") };
 }
 
-/** Create a household (members.manage); people are added on its page. */
+/**
+ * Suggest a new household (member_changes.request, 004 US3, plan D31): its first person,
+ * their relation, the name and shared address, sent for approval.
+ */
 export default async function NewHouseholdPage() {
-    await requirePermission("members.manage");
+    await requirePermission("member_changes.request");
     const t = await getTranslations("Households");
 
     return (
@@ -29,9 +32,11 @@ export default async function NewHouseholdPage() {
                 <h1 className="font-heading text-brand-navy text-2xl font-semibold">
                     {t("addTitle")}
                 </h1>
-                <p className="text-muted-foreground text-sm">{t("addIntro")}</p>
+                <p className="text-muted-foreground max-w-2xl text-sm">
+                    {t("addIntro")}
+                </p>
             </div>
-            <HouseholdForm />
+            <NewHouseholdForm />
         </section>
     );
 }

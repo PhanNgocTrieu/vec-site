@@ -108,9 +108,10 @@
   - **Hoàn thành khi**: pgTAP: (v1.5) Trưởng và Phó nhóm không thấy, không thêm ghi chú (kể cả về thành viên nhóm mình); `pastoral_note_thread()` báo lỗi với họ. E2e: Deacon thêm và sửa ghi chú của mình, không sửa được ghi chú người khác; Secretary và System admin không thấy phần ghi chú (không có số lượng); trang Nhật ký của System admin không có dòng ghi chú.
   - Xong 2026-12-10 (theo v1.5). Phần **Ghi chú thăm viếng** cuối trang hồ sơ (chỉ hiện khi có `pastoral_notes.access`): mới nhất ở trên theo ngày thăm, tên người viết, "(bạn)", "đã sửa"; thêm và sửa (ngày thăm không sau hôm nay, tối đa 5.000 ký tự). Migration `20261210120000_pastoral_notes_access.sql`: bỏ quyền của `leader`, policy theo `members.view`, hàm `pastoral_note_thread(person)` (tên người viết). Component `src/components/admin/pastoral/PastoralNotes.tsx`. Test nhật ký (16) đổi người viết ghi chú sang Chấp sự.
 
-- [ ] **T015: Gắn tài khoản admin với hồ sơ**
-  - Trong hồ sơ (cần `members.manage` và `users.manage`): chọn tài khoản chưa gắn, gỡ gắn. Hồ sơ hiện "có tài khoản admin"; trang Người dùng hiện tên hồ sơ.
+- [x] **T015: Gắn tài khoản admin với hồ sơ**
+  - Trong hồ sơ (cần `users.manage` và `members.view`; xem D14 sau v1.5): chọn tài khoản chưa gắn, gỡ gắn. Hồ sơ hiện "có tài khoản admin"; trang Người dùng hiện tên hồ sơ.
   - **Hoàn thành khi**: e2e: System admin gắn tài khoản Leader với một hồ sơ là Trưởng nhóm → Leader thấy thành viên nhóm đó; một tài khoản không gắn được hai hồ sơ; Secretary không thấy nút gắn.
+  - Xong 2026-12-10. Migration `20261210180000_link_person_account.sql`: hàm `link_person_account(person, profile)` (`security definer`; gỡ khi `profile` null; tài khoản đã gắn hồ sơ khác báo 23505) và `unlinked_accounts()`. Phần **Tài khoản admin** trên hồ sơ (`AccountLink.tsx`: chọn tài khoản, gắn, gỡ có hộp xác nhận); mọi người có quyền xem hồ sơ thấy dòng "Tài khoản admin"; trang Người dùng hiện "Hồ sơ: <tên>". pgTAP 28; e2e `account-link.exclusive`.
 
 - [ ] **T016: Xuất và xóa hồ sơ theo yêu cầu**
   - `GET /admin/people/[id]/export` (plan D13). Nút "Xuất hồ sơ" và "Xóa theo yêu cầu" (hộp xác nhận gõ lại họ tên) cho `members.erase`. Trang Nhật ký hiển thị hành động `erase`.
@@ -120,6 +121,7 @@
   - `/admin/people/import` (`members.import`): tải mẫu, đọc file trong trình duyệt (T001), kiểm tra cột và từng dòng (`src/lib/validation/import.ts`), tìm trùng, bảng xem trước (bỏ chọn dòng, bỏ qua / vẫn tạo dòng trùng), ô đồng ý đánh dấu sẵn, xác nhận, tổng kết (plan 4.6). Tên cột theo file Excel thật. Namespace `MemberImport`.
   - **Hoàn thành khi**: unit test schema dòng import (lỗi kèm lý do bằng hai ngôn ngữ), giới hạn 2.000 dòng và 5 MB; e2e với file mẫu giả: xem trước có dòng lỗi và dòng trùng, xác nhận → đúng số đã thêm và bỏ qua, hồ sơ có ngày đồng ý; file sai định dạng → báo lỗi, không ghi gì.
   - **Cần**: tên cột file Excel thật.
+  - **Chờ** (2026-12-10): chủ dự án chưa có định dạng file Excel; làm khi có.
 
 ## D. Thay đổi theo spec v1.2 (2026-12-08; spec và plan mục 11 đã duyệt)
 
@@ -194,18 +196,20 @@ Thứ tự theo ưu tiên của chủ dự án: sơ đồ hình trước (T020, 
   - **Hoàn thành khi**: pgTAP cho `org_chart_blocks`; e2e: nhóm có màu của người nhận báo cáo, sơ đồ không có đường nối nào, mô tả hiện đúng ngôn ngữ, Thư ký sửa mô tả, Media không sửa được; `check:ui` hai ngôn ngữ, máy tính và điện thoại (tương phản màu qua axe).
   - Xong 2026-12-10. Bảng `org_chart_blocks` (RLS, chỉ sửa hai cột mô tả, nhật ký), mô tả giả ở `fake-data/seed/09-org-chart-blocks.sql`; `org_chart_graph()` thêm Quản trị hệ thống. Sơ đồ không còn đường nối, màu `--org-1`…`--org-6`; trang xem: sơ đồ và công việc từng khối (mô tả, người trong khối, ô màu); trang quản lý: sửa mô tả, lịch sử nhiệm kỳ. pgTAP 26; unit layout, token; e2e `org-chart.exclusive`.
 
-- [ ] **T034: Mọi thay đổi hồ sơ qua yêu cầu** (US2, US3, US11 v1.5, D31; gia đình cũng qua yêu cầu)
+- [x] **T034: Mọi thay đổi hồ sơ qua yêu cầu** (US2, US3, US11 v1.5, D31; gia đình cũng qua yêu cầu)
   - Migration: `member_changes.request`, `members.create`, phạm vi gửi và duyệt, không tự duyệt, mở rộng trường; bỏ quyền sửa `people` trực tiếp. Form sửa hồ sơ thành form gửi yêu cầu (dùng chung); Phó nhóm có nút gửi; trang Yêu cầu sửa hồ sơ chỉ hiện yêu cầu mình được duyệt. Sửa test T009, T024 theo.
   - **Hoàn thành khi**: pgTAP: ai gửi được cho ai, ai duyệt được yêu cầu nào, không tự duyệt, Thư ký và Quản trị hệ thống không sửa được `people`; e2e: Phó nhóm gửi, Chấp sự giám sát duyệt; Head Unit gửi, Core Team Leader duyệt; Thư ký thêm người mới được, không có nút sửa; gia đình mới và chuyển gia đình qua yêu cầu; `check:ui` hai ngôn ngữ.
+  - Xong 2026-12-10. Migration `20261210170000_all_changes_by_request.sql` (D31): quyền `member_changes.request`, `members.create`; bỏ quyền ghi thẳng `people` (UPDATE) và `households`; hàm phạm vi `member_change_scope`, `household_change_scope`, `can_review_member_change` (không tự duyệt); `request_member_change(person, values, version)` từ chối form đã cũ (40001), nhận mọi trường của form kể cả gia đình và gia đình mới; `request_household_change`; `households.version`. Form hồ sơ dùng chung cho trang `/admin/people/[id]/edit` và trang của Trưởng/Phó nhóm (`MemberChangeForm` bỏ); trang gia đình gửi yêu cầu (tạo mới bắt đầu từ một người, sửa tên/địa chỉ, thêm, bớt, đổi quan hệ). Trang Yêu cầu sửa hồ sơ chỉ hiện yêu cầu mình duyệt được, thêm phần "Yêu cầu bạn đã gửi". pgTAP 27 (sửa 01, 04, 12, 16, 17, 20, 22); e2e `people-edit`, `households`, `member-changes` viết lại.
 
 - [x] **T035: Cột mốc theo quyền mới** (US4 v1.5, D32)
   - Migration `milestones.manage`, `my_milestones()`; `milestone_types.manage` chỉ Quản trị hệ thống. Trang Cột mốc của tôi trong phần Cá nhân.
   - **Hoàn thành khi**: pgTAP và e2e: Chấp sự đánh dấu cột mốc, Thư ký không; mỗi người xem cột mốc của mình; Thư ký không vào trang loại cột mốc; `check:ui` hai ngôn ngữ.
   - Xong 2026-12-10. Quyền `milestones.manage` (Head Unit, Core Team Leader, Core Team), policy ghi cột mốc theo quyền mới; Thư ký bỏ `milestone_types.manage`; form hồ sơ chỉ đề nghị cột mốc Chuyển đi/Qua đời cho người có quyền; `my_milestones()` và trang `/admin/my-milestones` (phần Cá nhân, mọi người dùng). pgTAP 25 (sửa 01, 04, 12, 17, 20); e2e `people-profile`, `people-edit`, `admin-shell`.
 
-- [ ] **T036: Phiên bị thu hồi khi đổi ngôn ngữ** (phát hiện 2026-12-10, chủ dự án duyệt; làm cùng đợt T034, T015, T033)
+- [x] **T036: Phiên bị thu hồi khi đổi ngôn ngữ** (phát hiện 2026-12-10, chủ dự án duyệt; làm cùng đợt T034, T015, T033)
   - Token còn hạn nhưng phiên đã bị thu hồi (đăng xuất mọi thiết bị, database local bị reset): trang vẫn mở vì `getClaims()` chỉ kiểm chữ ký, nhưng `saveOwnProfile()` gọi `auth.updateUser()` thì Supabase báo phiên không còn (`AuthSessionMissingError`) và người dùng thấy trang lỗi; ngôn ngữ đã lưu vào hồ sơ mà cookie chưa đổi. Sửa: khi Supabase báo phiên không còn, đăng xuất ở trình duyệt này và chuyển về `/admin/login` (như `requireActiveUser()` làm với tài khoản bị vô hiệu hóa); không để lưu dở.
   - **Hoàn thành khi**: e2e: xóa phiên của tài khoản giả trong database, bấm đổi ngôn ngữ ở đầu trang (và lưu ở trang Tài khoản) thì về trang đăng nhập, không có trang lỗi; `check:ui` trang Tài khoản hai ngôn ngữ.
+  - Xong 2026-12-10. `saveOwnProfile()` (`src/lib/auth/account.ts`) hỏi Supabase phiên còn không trước khi ghi; khi đổi ngôn ngữ thì đổi trên tài khoản trước, hồ sơ sau, cookie cuối. Phiên không còn → đăng xuất ở trình duyệt này, về `/admin/login?error=session_ended` (lời nhắc hai ngôn ngữ). E2e `revoked-session`.
 
 - [ ] **T033: Thông tin cá nhân** (US14, D29; sau T015)
   - Hàm `update_my_person()` (pgTAP), trang `/admin/account` thành Thông tin cá nhân: sửa thông tin cơ bản của mình, cộng thiết lập tài khoản hiện có.

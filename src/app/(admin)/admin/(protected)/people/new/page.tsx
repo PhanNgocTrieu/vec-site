@@ -13,9 +13,9 @@ export async function generateMetadata(): Promise<Metadata> {
     return { title: t("addTitle") };
 }
 
-/** Add a person (members.manage, 004 US2). */
+/** Add a person (members.create: Secretary, System admin; 004 US2). */
 export default async function NewPersonPage() {
-    const user = await requirePermission("members.manage");
+    const user = await requirePermission("members.create");
     const t = await getTranslations("Members");
 
     return (

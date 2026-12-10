@@ -230,8 +230,9 @@ test("the Head Unit is offered the milestone when someone moves away (004 T035)"
         await expect(
             page.getByLabel("Also add the milestone “Moved away”"),
         ).toBeChecked();
-        await page.getByRole("button", { name: "Save changes" }).click();
-        await expect(page).toHaveURL(/done=saved/);
+        // Sent for approval (T034); the milestone needs none (plan D32).
+        await page.getByRole("button", { name: "Send for approval" }).click();
+        await expect(page).toHaveURL(/done=sent/);
         expect(
             queryLocal<{ type_code: string }>(
                 `select type_code from public.milestones where person_id = '${id}'`,
