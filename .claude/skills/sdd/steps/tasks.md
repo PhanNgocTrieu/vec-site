@@ -1,11 +1,6 @@
----
-name: sdd-tasks
-description: Break an approved plan into an ordered, testable task list (specs/NNN-name/tasks.md) in spec-driven development. Use when the user approves a plan and asks for tasks.
----
-
 # Write the task list
 
-Process reference: `spec-drv-dev/vec-site/README.md`. Template: `spec-drv-dev/vec-site/templates/tasks-template.md`. Review checklist: `spec-drv-dev/vec-site/checklists.md` (Tasks section).
+Process reference: `.claude/skills/sdd/process.md`. Template: `.claude/skills/sdd/templates/tasks-template.md`. Review checklist: `.claude/skills/sdd/checklists.md` (Tasks section).
 
 ## Preconditions
 
@@ -24,4 +19,4 @@ Process reference: `spec-drv-dev/vec-site/README.md`. Template: `spec-drv-dev/ve
 5. Add the "Chuẩn bị dịch vụ theo thời điểm" table so the user prepares each service only when its first task begins.
 6. Add the mapping table from user stories to tasks; every story must be covered.
 7. Self-check against the Tasks checklist.
-8. Reply with a short overview by group, the first tasks, and what the user needs to prepare first. Offer to start with `/sdd-implement`.
+8. Reply with a short overview by group, the first tasks, and what the user needs to prepare first. Offer to start with `/sdd implement`.

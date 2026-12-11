@@ -1,8 +1,3 @@
----
-name: sdd-report
-description: Write or update the daily work report (reports/YYYY-MM-DD.md, Vietnamese) summarizing what was done that day and the changes made. Use when the user asks for a report ("viết report", "báo cáo"), and after each task is ticked (sdd-implement step 5) to append it to today's report.
----
-
 # Daily work report
 
 One file per day: `reports/YYYY-MM-DD.md`, in Vietnamese. The day is the commit date in Vietnam time (`Asia/Ho_Chi_Minh`); work not yet committed goes into today's file. `reports/README.md` lists every day, newest first, with a one-line summary.
