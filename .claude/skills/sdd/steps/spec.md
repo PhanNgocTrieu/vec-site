@@ -1,11 +1,6 @@
----
-name: sdd-spec
-description: Start a new feature in spec-driven development by writing specs/NNN-name/spec.md (what and why, user stories, acceptance criteria). Use when the user wants to begin the next feature from the roadmap or add a new feature.
----
-
 # Write a feature spec
 
-Process reference: `spec-drv-dev/vec-site/README.md`. Template: `spec-drv-dev/vec-site/templates/spec-template.md`. Review checklist: `spec-drv-dev/vec-site/checklists.md` (Spec section).
+Process reference: `.claude/skills/sdd/process.md`. Template: `.claude/skills/sdd/templates/spec-template.md`. Review checklist: `.claude/skills/sdd/checklists.md` (Spec section).
 
 ## Steps
 

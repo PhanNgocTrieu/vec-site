@@ -4,7 +4,6 @@ pnpm-lock.yaml
 next-env.d.ts
 brand/
 specs/
-spec-drv-dev/
 .claude/
 *.md
 supabase/config.jsonc

@@ -1,15 +1,10 @@
----
-name: sdd-plan
-description: Write the technical plan (specs/NNN-name/plan.md) for a feature whose spec is approved, in spec-driven development. Use when the user approves a spec and asks for the plan, or asks how a feature will be built.
----
-
 # Write a feature plan
 
-Process reference: `spec-drv-dev/vec-site/README.md`. Template: `spec-drv-dev/vec-site/templates/plan-template.md`. Review checklist: `spec-drv-dev/vec-site/checklists.md` (Plan section).
+Process reference: `.claude/skills/sdd/process.md`. Template: `.claude/skills/sdd/templates/plan-template.md`. Review checklist: `.claude/skills/sdd/checklists.md` (Plan section).
 
 ## Preconditions
 
-- `specs/NNN-name/spec.md` has status **Đã duyệt**. If not, stop and ask the user to approve the spec (or run `/sdd-spec`).
+- `specs/NNN-name/spec.md` has status **Đã duyệt**. If not, stop and ask the user to approve the spec (or run `/sdd spec`).
 
 ## Steps
 
@@ -32,4 +27,4 @@ Process reference: `spec-drv-dev/vec-site/README.md`. Template: `spec-drv-dev/ve
 
 ## On approval
 
-Set status to `**Đã duyệt** (<date>)`, then offer `/sdd-tasks`.
+Set status to `**Đã duyệt** (<date>)`, then offer `/sdd tasks`.

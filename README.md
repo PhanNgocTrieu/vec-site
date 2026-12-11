@@ -3,7 +3,7 @@
 Trang công khai song ngữ (tiếng Anh mặc định, tiếng Việt ở `/vi`) và khu quản lý nội bộ (`/admin`) cho Hội Thánh Vision English Church. Next.js (App Router), Supabase (Postgres, Auth), triển khai trên Vercel.
 
 - Lộ trình và các quyết định: [`specs/000-roadmap.md`](specs/000-roadmap.md).
-- Mỗi feature có `spec.md`, `plan.md`, `tasks.md` trong `specs/NNN-tên/`. Quy trình: [`spec-drv-dev/`](spec-drv-dev/).
+- Mỗi feature có `spec.md`, `plan.md`, `tasks.md` trong `specs/NNN-tên/`. Quy trình: skill [`sdd`](.claude/skills/sdd/process.md).
 - Quy tắc cho người và AI agent làm việc trong repo: [`CLAUDE.md`](CLAUDE.md).
 - Báo cáo công việc hằng ngày: [`reports/`](reports/).
 

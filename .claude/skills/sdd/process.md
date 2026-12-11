@@ -2,7 +2,7 @@
 
 Tài liệu này mô tả cách **dự án vec-site** được xây dựng: **viết đặc tả trước, code sau**. Áp dụng cho mọi feature, dù người thực hiện là developer hay AI agent (Claude Code).
 
-> Đây là phần **áp dụng** SDD vào dự án này (đường dẫn, công cụ, quy ước cụ thể). Kiến thức chung về SDD, không phụ thuộc dự án, được giữ ở một kho riêng ngoài repo này.
+> Tài liệu này thuộc skill `sdd` (`.claude/skills/sdd/`). Kiến thức chung về SDD, không phụ thuộc dự án, được giữ ở một kho riêng ngoài repo này.
 
 ## 1. Ý tưởng chính
 
@@ -42,13 +42,6 @@ Tài liệu này mô tả cách **dự án vec-site** được xây dựng: **vi
 
 ```
 CLAUDE.md                      ← "hiến pháp": nguyên tắc chung, stack, quy ước, bảo mật (tiếng Anh, cho AI agent)
-spec-drv-dev/                  ← tài liệu về SDD
-  README.md                    ← mục lục
-  vec-site/                    ← quy trình áp dụng cho dự án này (thư mục này)
-    README.md                  ← quy trình
-    checklists.md              ← checklist duyệt từng bước
-    lessons-learned.md         ← bài học rút ra khi làm
-    templates/                 ← mẫu spec, plan, tasks của dự án
 specs/
   000-roadmap.md               ← kế hoạch tổng thể, quyết định đã chốt, câu hỏi mở
   001-foundation/
@@ -57,7 +50,14 @@ specs/
     tasks.md
   002-public-site/
   ...
-.claude/skills/                ← skills để AI agent làm từng bước theo đúng quy trình
+.claude/skills/sdd/            ← skill SDD: quy trình và cách làm từng bước
+  SKILL.md                     ← điểm vào, chọn bước
+  process.md                   ← quy trình (tệp này)
+  checklists.md                ← checklist duyệt từng bước
+  lessons-learned.md           ← bài học rút ra khi làm
+  steps/                       ← hướng dẫn cho agent: spec, plan, tasks, implement, change, report
+  templates/                   ← mẫu spec, plan, tasks
+reports/                       ← báo cáo công việc theo ngày
 ```
 
 Quy ước đặt tên feature: `NNN-ten-ngan-bang-tieng-anh` (ví dụ `004-members`), số tăng dần theo thứ tự trong roadmap.
@@ -147,17 +147,19 @@ Một feature hoàn thành khi:
 
 Xem [`lessons-learned.md`](lessons-learned.md). Bổ sung khi một feature xong hoặc khi gặp vấn đề đáng nhớ.
 
-## 10. Skills hỗ trợ
+## 10. Skill `sdd`
 
-Các skill trong `.claude/skills/` giúp AI agent làm đúng từng bước. Gọi bằng lệnh `/tên-skill` trong Claude Code:
+Mọi bước của quy trình gom trong một skill: `.claude/skills/sdd/`. Gọi bằng `/sdd <bước>` trong Claude Code, hoặc chỉ cần nói việc cần làm, agent tự chọn bước:
 
 | Lệnh | Dùng khi |
 |---|---|
-| `/sdd-spec` | Bắt đầu feature mới: viết `spec.md` |
-| `/sdd-plan` | Spec đã duyệt: viết `plan.md` |
-| `/sdd-tasks` | Plan đã duyệt: viết `tasks.md` |
-| `/sdd-implement` | Làm task tiếp theo trong `tasks.md` |
-| `/sdd-change` | Yêu cầu thay đổi: cập nhật tài liệu từ trên xuống |
-| `/code-style` | Quy tắc định dạng code: thụt lề 4 dấu cách, Prettier (agent tự dùng khi viết code) |
+| `/sdd spec` | Bắt đầu feature mới: viết `spec.md` |
+| `/sdd plan` | Spec đã duyệt: viết `plan.md` |
+| `/sdd tasks` | Plan đã duyệt: viết `tasks.md` |
+| `/sdd implement` | Làm task tiếp theo trong `tasks.md` |
+| `/sdd change` | Yêu cầu thay đổi: cập nhật tài liệu từ trên xuống |
+| `/sdd report` | Viết hoặc cập nhật báo cáo ngày `reports/YYYY-MM-DD.md` |
 
-Skills theo công nghệ cụ thể (thêm migration có RLS, thêm chuỗi i18n...) **chưa tạo**, vì chưa có code mẫu để dựa vào. Xem [`checklists.md`](checklists.md) mục "Skills sẽ tạo sau".
+Skill khác dùng kèm: `code-style` (định dạng code, Prettier), `ui-check` (kiểm tra trang bằng `pnpm check:ui`).
+
+Skills theo công nghệ cụ thể (thêm migration có RLS, thêm chuỗi i18n...) **chưa tạo**. Xem [`checklists.md`](checklists.md) mục "Skills sẽ tạo sau".

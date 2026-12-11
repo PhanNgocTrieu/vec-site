@@ -1,11 +1,6 @@
----
-name: sdd-implement
-description: Implement the next unchecked task from the current feature's tasks.md in spec-driven development, verify it against its completion criteria, and tick it. Use when the user says to start, continue, or do the next task (or a named task like T005).
----
-
 # Implement the next task
 
-Process reference: `spec-drv-dev/vec-site/README.md`. Checklist: `spec-drv-dev/vec-site/checklists.md` ("Trước khi đánh dấu một task là xong").
+Process reference: `.claude/skills/sdd/process.md`. Checklist: `.claude/skills/sdd/checklists.md` ("Trước khi đánh dấu một task là xong").
 
 ## Find the task
 
@@ -33,6 +28,6 @@ Process reference: `spec-drv-dev/vec-site/README.md`. Checklist: `spec-drv-dev/v
 2. Run the relevant checks: `pnpm format` then `pnpm format:check` (style rules: skill `code-style`), `pnpm lint`, `pnpm typecheck`, and the tests for this task (unit, `pnpm db:test`, e2e). Before T001 is done, these scripts may not exist yet: run what exists.
 3. Tick the task `[x]` in `tasks.md` only if the criteria pass. If something fails, report it with the output; do not tick.
 4. Update any affected docs (plan, README, `CLAUDE.md` Commands section).
-5. Add the task to today's report `reports/YYYY-MM-DD.md` (skill `sdd-report`).
+5. Add the task to today's report `reports/YYYY-MM-DD.md` (`.claude/skills/sdd/steps/report.md`).
 6. Do not commit or push unless the user asks.
 7. Reply: what was done, how it was verified, anything the user must do, and the next task.

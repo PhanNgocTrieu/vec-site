@@ -1,6 +1,6 @@
 # Báo cáo công việc
 
-Mỗi ngày một file, mới nhất ở trên. Cách viết: skill `/sdd-report`.
+Mỗi ngày một file, mới nhất ở trên. Cách viết: `/sdd report` (skill `sdd`).
 
 - [2026-12-10](2026-12-10.md): spec 004 v1.3 (Trưởng/Phó nhóm tra tên, xem nhóm); 004 T026; 004 T023 (Nhóm của tôi).
 - [2026-12-09](2026-12-09.md): 004 T022 (sơ đồ tổ chức dạng hình, đường báo cáo, ảnh trên điện thoại); 004 T019 (mô hình vai trò mới trong database); 004 T021 (màn hình theo quyền mới).
