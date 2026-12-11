@@ -4,7 +4,7 @@
 -- Team; Translation Team reports to them), leader …03, staff …04, treasurer …05,
 -- secretary …06, media …07. Dates are in 2024 so nothing else is in the period.
 begin;
-select plan(31);
+select plan(33);
 
 create function pg_temp.act_as(id text) returns void language sql as $$
     select set_config('request.jwt.claims', json_build_object('sub', id, 'role', 'authenticated')::text, true);
@@ -187,6 +187,16 @@ select lives_ok(
 update public.finance_report_comments set body = 'changed' where id = pg_temp.id('comment');
 select is((select body from public.finance_report_comments where id = pg_temp.id('comment')),
     'Why was rent paid twice?', 'nobody edits someone else''s comment');
+
+-- T013: a reviewer who wrote nothing is still named on the report (finance_actor_names()).
+select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000005');
+select is((select count(*)::int from public.finance_actor_names(array['aaaaaaaa-0000-4000-8000-000000000001'::uuid])),
+    0, 'the Head Unit has no name in finance before acting');
+select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000001');
+insert into public.finance_report_reviews (month) values ('2024-02-01');
+select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000005');
+select is((select full_name from public.finance_actor_names(array['aaaaaaaa-0000-4000-8000-000000000001'::uuid])),
+    'Fake Pastoral Team', 'a reviewer is named on the report, comment or not');
 
 select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000003');
 select throws_ok(

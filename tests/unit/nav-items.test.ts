@@ -38,6 +38,7 @@ describe("admin menu", () => {
             "offeringCounts",
             "ledger",
             "expenseRequests",
+            "financeReports",
             "accountingPeriods",
             "financeSettings",
             "account",

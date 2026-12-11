@@ -38,6 +38,7 @@ const FINANCE = "/admin/finance";
 const COUNTS = "/admin/finance/counts";
 const LEDGER = "/admin/finance/ledger";
 const REQUESTS = "/admin/finance/requests";
+const REPORTS = "/admin/finance/reports";
 const PERIODS = "/admin/finance/periods";
 const FINANCE_SETTINGS = "/admin/finance/settings";
 
@@ -59,6 +60,7 @@ const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
             COUNTS,
             LEDGER,
             REQUESTS,
+            REPORTS,
             PERIODS,
             FINANCE_SETTINGS,
             ACCOUNT,
@@ -79,6 +81,7 @@ const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
             COUNTS,
             LEDGER,
             REQUESTS,
+            REPORTS,
             PERIODS,
             FINANCE_SETTINGS,
             ACCOUNT,
@@ -102,6 +105,7 @@ const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
             COUNTS,
             LEDGER,
             REQUESTS,
+            REPORTS,
             PERIODS,
             FINANCE_SETTINGS,
             ACCOUNT,
@@ -146,6 +150,7 @@ const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
             COUNTS,
             LEDGER,
             REQUESTS,
+            REPORTS,
             PERIODS,
             FINANCE_SETTINGS,
             ACCOUNT,

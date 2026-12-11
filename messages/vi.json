@@ -264,6 +264,7 @@
             "offeringCounts": "Kiểm đếm",
             "ledger": "Sổ quỹ",
             "expenseRequests": "Đề nghị chi",
+            "financeReports": "Báo cáo",
             "accountingPeriods": "Kỳ kế toán",
             "financeSettings": "Cài đặt tài chính",
             "serving": "Phục vụ",
@@ -1822,6 +1823,152 @@
                 "paid": "Đã ghi khoản chi."
             }
         },
+        "reports": {
+            "title": "Báo cáo tài chính",
+            "intro": "Thu, chi và số dư của từng quỹ theo tháng, quý hoặc năm. Bút toán đã hủy được liệt kê riêng và không bao giờ tính vào tổng.",
+            "kindNav": "Kỳ báo cáo",
+            "kinds": {
+                "month": "Tháng",
+                "quarter": "Quý",
+                "year": "Năm"
+            },
+            "periodNav": "Chọn kỳ",
+            "previous": "Kỳ trước",
+            "next": "Kỳ sau",
+            "period": {
+                "month": "{month}",
+                "quarter": "Quý {quarter} năm {year}",
+                "year": "Năm {year}"
+            },
+            "actions": {
+                "label": "Tệp",
+                "excel": "Xuất Excel",
+                "print": "In / PDF",
+                "expensesExcel": "Chi tiêu quý (Excel)",
+                "expensesPrint": "Chi tiêu quý (bản in)"
+            },
+            "status": {
+                "open": "Đang mở",
+                "closed": "Đã khóa sổ",
+                "closedBy": "Khóa sổ lúc {time}, bởi {name}.",
+                "reopenedBy": "Đã mở lại lúc {time}, bởi {name}: {reason}",
+                "someone": "một người"
+            },
+            "funds": {
+                "title": "Các quỹ",
+                "caption": "Số dư đầu kỳ, thu, chi, chuyển quỹ và số dư cuối kỳ của từng quỹ",
+                "total": "Tất cả các quỹ",
+                "archived": "{name} (đã lưu trữ)",
+                "columns": {
+                    "fund": "Quỹ",
+                    "opening": "Số dư đầu kỳ (VND)",
+                    "openingEntries": "Số dư khai báo (VND)",
+                    "income": "Thu (VND)",
+                    "expense": "Chi (VND)",
+                    "transferIn": "Chuyển đến (VND)",
+                    "transferOut": "Chuyển đi (VND)",
+                    "transfers": "Chuyển quỹ (VND)",
+                    "closing": "Số dư cuối kỳ (VND)"
+                }
+            },
+            "categories": {
+                "incomeTitle": "Thu theo loại",
+                "expenseTitle": "Chi theo loại",
+                "incomeCaption": "Các khoản thu trong kỳ theo loại",
+                "expenseCaption": "Các khoản chi trong kỳ theo loại",
+                "category": "Loại",
+                "amount": "Số tiền (VND)",
+                "none": "Chưa phân loại",
+                "total": "Tổng",
+                "empty": "Không có khoản nào trong kỳ."
+            },
+            "months": {
+                "title": "Theo tháng",
+                "caption": "Thu và chi của từng tháng",
+                "month": "Tháng",
+                "income": "Thu (VND)",
+                "expense": "Chi (VND)",
+                "total": "Tổng",
+                "fundFilter": "Xem một quỹ",
+                "allFunds": "Tất cả các quỹ"
+            },
+            "chart": {
+                "title": "Thu và chi theo tháng",
+                "income": "Thu",
+                "expense": "Chi",
+                "note": "Số liệu chi tiết ở bảng “Theo tháng”."
+            },
+            "voided": {
+                "title": "Bút toán đã hủy",
+                "caption": "Các bút toán trong kỳ đã bị hủy, kèm lý do",
+                "intro": "Giữ lại để đối chiếu; không tính vào tổng nào.",
+                "empty": "Không có bút toán nào bị hủy trong kỳ.",
+                "columns": {
+                    "date": "Ngày",
+                    "fund": "Quỹ",
+                    "kind": "Loại",
+                    "amount": "Số tiền (VND)",
+                    "description": "Nội dung",
+                    "reason": "Lý do"
+                }
+            },
+            "expenses": {
+                "title": "Các khoản chi trong quý",
+                "caption": "Mọi khoản chi trong quý, theo ngày",
+                "empty": "Không có khoản chi nào trong quý.",
+                "total": "Tổng",
+                "columns": {
+                    "date": "Ngày",
+                    "fund": "Quỹ",
+                    "category": "Loại",
+                    "account": "Tài khoản tiền",
+                    "description": "Nội dung",
+                    "amount": "Số tiền (VND)"
+                }
+            },
+            "emptyTitle": "Chưa có quỹ nào",
+            "emptyBody": "Thủ quỹ thêm các quỹ của Hội Thánh trong Cài đặt tài chính.",
+            "file": {
+                "reportTitle": "Báo cáo tài chính: {period}",
+                "expensesTitle": "Chi tiêu: {period}",
+                "exportedAt": "Xuất lúc {time}",
+                "exportedBy": "Người xuất: {name}",
+                "amountsNote": "Số tiền tính bằng VND. Không tính các bút toán đã hủy.",
+                "reportSheet": "Báo cáo",
+                "expensesSheet": "Chi tiêu",
+                "reportName": "Báo cáo tài chính {key}",
+                "expensesName": "Chi tiêu {key}"
+            },
+            "print": {
+                "back": "Quay lại báo cáo",
+                "print": "In hoặc lưu PDF",
+                "hint": "Trong cửa sổ in, chọn “Lưu thành PDF” để có tệp PDF."
+            },
+            "comments": {
+                "title": "Bình luận",
+                "intro": "Hỏi và trả lời về báo cáo tháng này. Bình luận không bao giờ thay đổi số liệu; bạn sửa được bình luận của mình, và không bình luận nào bị xóa.",
+                "readOnly": "Thủ quỹ, Head Unit, Core Team Leader và người Core Team phụ trách Ban Thủ Quỹ bình luận được ở đây.",
+                "empty": "Chưa có bình luận nào.",
+                "write": "Viết bình luận",
+                "post": "Gửi bình luận",
+                "you": "(bạn)",
+                "formerUser": "Một người dùng cũ",
+                "edited": "đã sửa",
+                "edit": "Sửa",
+                "editLabel": "Sửa bình luận của bạn lúc {when}",
+                "editField": "Bình luận của bạn",
+                "save": "Lưu",
+                "cancel": "Hủy"
+            },
+            "review": {
+                "title": "Đối chiếu",
+                "none": "Chưa ai đánh dấu đã đối chiếu tháng này.",
+                "by": "{name} đã đối chiếu lúc {time}",
+                "formerUser": "Một người dùng cũ",
+                "button": "Đã đối chiếu",
+                "hint": "Bấm sau khi bạn đã xem báo cáo tháng này và các bút toán."
+            }
+        },
         "errors": {
             "invalid": "Có thông tin chưa hợp lệ. Kiểm tra lại rồi thử lại.",
             "notFound": "Mục này không còn nữa. Tải lại trang.",
@@ -1855,7 +2002,9 @@
             "fileWrongType": "Chỉ nhận file PDF, JPG hoặc PNG.",
             "fileEmpty": "Hãy chọn một file.",
             "earlierOpen": "Hãy khóa các tháng trước trước.",
-            "laterClosed": "Hãy mở lại các tháng sau trước."
+            "laterClosed": "Hãy mở lại các tháng sau trước.",
+            "commentRequired": "Hãy viết nội dung trước.",
+            "commentTooLong": "Bình luận dài tối đa 2.000 ký tự."
         }
     }
 }
