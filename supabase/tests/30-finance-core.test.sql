@@ -28,7 +28,8 @@ select results_eq(
              ('finance.reopen'), ('finance.summary'), ('finance.view'), ('offering_counts.enter')$$,
     'the ten finance permissions exist');
 select results_eq(
-    $$select permission_code from public.position_permissions where position_code = 'staff' order by 1$$,
+    $$select permission_code from public.position_permissions
+      where position_code = 'staff' and permission_code not like 'newcomers.%' order by 1$$,
     $$values ('admin.access'), ('expense_requests.create'), ('finance.summary')$$,
     'Personnel get exactly admin access, the finance summary and expense requests');
 select results_eq(

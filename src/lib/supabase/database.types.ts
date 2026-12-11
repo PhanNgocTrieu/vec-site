@@ -79,6 +79,116 @@ export type Database = {
                     },
                 ];
             };
+            attendance_marks: {
+                Row: {
+                    marked_at: string;
+                    marked_by: string | null;
+                    person_id: string;
+                    roll_id: string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    marked_at?: string;
+                    marked_by?: string | null;
+                    person_id: string;
+                    roll_id: string;
+                };
+                Update: {
+                    marked_at?: string;
+                    marked_by?: string | null;
+                    person_id?: string;
+                    roll_id?: string;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "attendance_marks_marked_by_fkey";
+                        columns: ["marked_by"];
+                        isOneToOne: false;
+                        referencedRelation: "profiles";
+                        referencedColumns: ["id"];
+                    },
+                    {
+                        foreignKeyName: "attendance_marks_person_id_fkey";
+                        columns: ["person_id"];
+                        isOneToOne: false;
+                        referencedRelation: "people";
+                        referencedColumns: ["id"];
+                    },
+                    {
+                        foreignKeyName: "attendance_marks_roll_id_fkey";
+                        columns: ["roll_id"];
+                        isOneToOne: false;
+                        referencedRelation: "attendance_rolls";
+                        referencedColumns: ["id"];
+                    },
+                ];
+            };
+            attendance_rolls: {
+                Row: {
+                    created_at: string;
+                    created_by: string | null;
+                    group_id: string;
+                    id: string;
+                    meeting_id: string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    created_at?: string;
+                    created_by?: string | null;
+                    group_id: string;
+                    id?: string;
+                    meeting_id: string;
+                };
+                Update: {
+                    created_at?: string;
+                    created_by?: string | null;
+                    group_id?: string;
+                    id?: string;
+                    meeting_id?: string;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "attendance_rolls_created_by_fkey";
+                        columns: ["created_by"];
+                        isOneToOne: false;
+                        referencedRelation: "profiles";
+                        referencedColumns: ["id"];
+                    },
+                    {
+                        foreignKeyName: "attendance_rolls_group_id_fkey";
+                        columns: ["group_id"];
+                        isOneToOne: false;
+                        referencedRelation: "groups";
+                        referencedColumns: ["id"];
+                    },
+                    {
+                        foreignKeyName: "attendance_rolls_meeting_id_fkey";
+                        columns: ["meeting_id"];
+                        isOneToOne: false;
+                        referencedRelation: "meetings";
+                        referencedColumns: ["id"];
+                    },
+                ];
+            };
+            attendance_settings: {
+                Row: {
+                    id: boolean;
+                    start_date: string;
+                    updated_at: string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    id?: boolean;
+                    start_date?: string;
+                    updated_at?: string;
+                };
+                Update: {
+                    id?: boolean;
+                    start_date?: string;
+                    updated_at?: string;
+                };
+                Relationships: [];
+            };
             board_roles: {
                 Row: {
                     archived_at: string | null;
@@ -805,6 +915,61 @@ export type Database = {
                 };
                 Relationships: [];
             };
+            meetings: {
+                Row: {
+                    anonymous_newcomers: number;
+                    created_at: string;
+                    created_by: string | null;
+                    group_id: string | null;
+                    head_count: number | null;
+                    id: string;
+                    kind: string;
+                    meeting_date: string;
+                    updated_at: string;
+                    version: number;
+                };
+                ComputedFields: never;
+                Insert: {
+                    anonymous_newcomers?: number;
+                    created_at?: string;
+                    created_by?: string | null;
+                    group_id?: string | null;
+                    head_count?: number | null;
+                    id?: string;
+                    kind: string;
+                    meeting_date: string;
+                    updated_at?: string;
+                    version?: number;
+                };
+                Update: {
+                    anonymous_newcomers?: number;
+                    created_at?: string;
+                    created_by?: string | null;
+                    group_id?: string | null;
+                    head_count?: number | null;
+                    id?: string;
+                    kind?: string;
+                    meeting_date?: string;
+                    updated_at?: string;
+                    version?: number;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "meetings_created_by_fkey";
+                        columns: ["created_by"];
+                        isOneToOne: false;
+                        referencedRelation: "profiles";
+                        referencedColumns: ["id"];
+                    },
+                    {
+                        foreignKeyName: "meetings_group_id_fkey";
+                        columns: ["group_id"];
+                        isOneToOne: false;
+                        referencedRelation: "groups";
+                        referencedColumns: ["id"];
+                    },
+                ];
+            };
             member_change_requests: {
                 Row: {
                     base_version: number;
@@ -993,6 +1158,98 @@ export type Database = {
                     updated_at?: string;
                 };
                 Relationships: [];
+            };
+            newcomer_visits: {
+                Row: {
+                    created_at: string;
+                    created_by: string | null;
+                    meeting_id: string;
+                    newcomer_id: string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    created_at?: string;
+                    created_by?: string | null;
+                    meeting_id: string;
+                    newcomer_id: string;
+                };
+                Update: {
+                    created_at?: string;
+                    created_by?: string | null;
+                    meeting_id?: string;
+                    newcomer_id?: string;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "newcomer_visits_created_by_fkey";
+                        columns: ["created_by"];
+                        isOneToOne: false;
+                        referencedRelation: "profiles";
+                        referencedColumns: ["id"];
+                    },
+                    {
+                        foreignKeyName: "newcomer_visits_meeting_id_fkey";
+                        columns: ["meeting_id"];
+                        isOneToOne: false;
+                        referencedRelation: "meetings";
+                        referencedColumns: ["id"];
+                    },
+                    {
+                        foreignKeyName: "newcomer_visits_newcomer_id_fkey";
+                        columns: ["newcomer_id"];
+                        isOneToOne: false;
+                        referencedRelation: "newcomers";
+                        referencedColumns: ["id"];
+                    },
+                ];
+            };
+            newcomers: {
+                Row: {
+                    consent_on: string;
+                    created_at: string;
+                    created_by: string | null;
+                    email: string | null;
+                    full_name: string;
+                    id: string;
+                    note: string | null;
+                    phone: string | null;
+                    updated_at: string;
+                    version: number;
+                };
+                ComputedFields: never;
+                Insert: {
+                    consent_on: string;
+                    created_at?: string;
+                    created_by?: string | null;
+                    email?: string | null;
+                    full_name: string;
+                    id?: string;
+                    note?: string | null;
+                    phone?: string | null;
+                    updated_at?: string;
+                    version?: number;
+                };
+                Update: {
+                    consent_on?: string;
+                    created_at?: string;
+                    created_by?: string | null;
+                    email?: string | null;
+                    full_name?: string;
+                    id?: string;
+                    note?: string | null;
+                    phone?: string | null;
+                    updated_at?: string;
+                    version?: number;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "newcomers_created_by_fkey";
+                        columns: ["created_by"];
+                        isOneToOne: false;
+                        referencedRelation: "profiles";
+                        referencedColumns: ["id"];
+                    },
+                ];
             };
             offering_count_lines: {
                 Row: {
@@ -1596,9 +1853,55 @@ export type Database = {
                 Args: Record<PropertyKey, never>;
                 Returns: number;
             };
+            add_newcomer_visit: {
+                Args: {
+                    p_date: string;
+                    p_email?: string;
+                    p_full_name?: string;
+                    p_newcomer_id: string;
+                    p_note?: string;
+                    p_phone?: string;
+                };
+                Returns: string;
+            };
             attach_expense_request_file: {
                 Args: { p_id: string; p_path: string; p_version: number };
                 Returns: undefined;
+            };
+            attendance_group_ids: {
+                Args: Record<PropertyKey, never>;
+                Returns: string[];
+            };
+            attendance_open: { Args: { p_date: string }; Returns: boolean };
+            attendance_roll: {
+                Args: { p_date: string; p_group_id: string; p_kind: string };
+                Returns: {
+                    editable: boolean;
+                    full_name: string;
+                    is_member: boolean;
+                    person_id: string;
+                    present: boolean;
+                    role: string;
+                    taken: boolean;
+                }[];
+            };
+            attendance_start_date: {
+                Args: Record<PropertyKey, never>;
+                Returns: string;
+            };
+            attendance_today: {
+                Args: Record<PropertyKey, never>;
+                Returns: string;
+            };
+            attendance_year_summary: {
+                Args: { p_kind: string; p_year: number };
+                Returns: {
+                    absent: number;
+                    full_name: string;
+                    groups: Json;
+                    person_id: string;
+                    present: number;
+                }[];
             };
             audit_log_actors: {
                 Args: Record<PropertyKey, never>;
@@ -1701,6 +2004,7 @@ export type Database = {
                 };
                 Returns: Json;
             };
+            erase_newcomer: { Args: { p_id: string }; Returns: undefined };
             erase_person: {
                 Args: { p_person_id: string; p_typed_name: string };
                 Returns: undefined;
@@ -1900,7 +2204,56 @@ export type Database = {
                 }[];
             };
             my_person_id: { Args: Record<PropertyKey, never>; Returns: string };
+            my_roll_groups: {
+                Args: Record<PropertyKey, never>;
+                Returns: {
+                    group_id: string;
+                    kind: string;
+                    name_en: string;
+                    name_vi: string;
+                    role: string;
+                }[];
+            };
+            newcomer_list: {
+                Args: Record<PropertyKey, never>;
+                Returns: {
+                    consent_on: string;
+                    email: string;
+                    first_visit: string;
+                    full_name: string;
+                    id: string;
+                    last_visit: string;
+                    note: string;
+                    phone: string;
+                    version: number;
+                    visits: number;
+                }[];
+            };
+            newcomer_matches: {
+                Args: { p_email: string; p_full_name: string; p_phone: string };
+                Returns: {
+                    email: string;
+                    full_name: string;
+                    id: string;
+                    last_visit: string;
+                    matches: string[];
+                    phone: string;
+                    visits: number;
+                }[];
+            };
             normalize_phone: { Args: { value: string }; Returns: string };
+            open_empty_roll: {
+                Args: { p_date: string; p_group_id: string; p_kind: string };
+                Returns: number;
+            };
+            open_roll_for_write: {
+                Args: { p_date: string; p_group_id: string; p_kind: string };
+                Returns: string;
+            };
+            open_sunday_for_secretary: {
+                Args: { p_date: string };
+                Returns: string;
+            };
             org_chart: {
                 Args: Record<PropertyKey, never>;
                 Returns: {
@@ -2039,6 +2392,10 @@ export type Database = {
                 };
                 Returns: string;
             };
+            remove_newcomer_visit: {
+                Args: { p_date: string; p_newcomer_id: string };
+                Returns: undefined;
+            };
             reopen_period: {
                 Args: { p_month: string; p_reason: string };
                 Returns: undefined;
@@ -2087,6 +2444,18 @@ export type Database = {
                 };
                 Returns: string;
             };
+            save_sunday_count: {
+                Args: {
+                    p_anonymous_newcomers: number;
+                    p_date: string;
+                    p_head_count: number;
+                    p_version: number;
+                };
+                Returns: {
+                    marked_total: number;
+                    version: number;
+                }[];
+            };
             search_people: {
                 Args: {
                     activity?: string;
@@ -2121,6 +2490,16 @@ export type Database = {
                 }[];
             };
             search_terms: { Args: { query: string }; Returns: string[] };
+            set_attendance: {
+                Args: {
+                    p_date: string;
+                    p_group_id: string;
+                    p_kind: string;
+                    p_person_id: string;
+                    p_present: boolean;
+                };
+                Returns: number;
+            };
             submit_expense_request: {
                 Args: {
                     p_amount_estimate: number;
@@ -2128,6 +2507,28 @@ export type Database = {
                     p_purpose: string;
                 };
                 Returns: string;
+            };
+            sunday_overview: {
+                Args: { p_date: string };
+                Returns: {
+                    anonymous_newcomers: number;
+                    group_id: string;
+                    head_count: number;
+                    meeting_version: number;
+                    name_en: string;
+                    name_vi: string;
+                    newcomers_recorded: number;
+                    present: number;
+                    roll_taken: boolean;
+                }[];
+            };
+            sunday_year_totals: {
+                Args: { p_year: number };
+                Returns: {
+                    head_count: number;
+                    newcomers: number;
+                    services: number;
+                }[];
             };
             title_holder_counts: {
                 Args: Record<PropertyKey, never>;
@@ -2146,6 +2547,17 @@ export type Database = {
             };
             update_my_person: {
                 Args: { p_values: Json; p_version: number };
+                Returns: number;
+            };
+            update_newcomer: {
+                Args: {
+                    p_email: string;
+                    p_full_name: string;
+                    p_id: string;
+                    p_note: string;
+                    p_phone: string;
+                    p_version: number;
+                };
                 Returns: number;
             };
             update_user_access: {
