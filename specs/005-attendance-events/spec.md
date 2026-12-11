@@ -1,6 +1,6 @@
 # 005: Điểm danh và sự kiện
 
-> Trạng thái: **Đã duyệt** v0.7 (2026-12-11): ngày bắt đầu điểm danh (mặc định 2027-01-01); thời gian trước đó hiện "-". v0.6: bỏ theo dõi vắng lâu (US3); thống kê chỉ còn tổng hiện diện, tổng vắng theo năm (US5). v0.5: ba loại điểm danh: Chúa Nhật, nhóm nhỏ (cell group), ban ngành (department); mỗi người một nhóm nhỏ, tối đa hai ban ngành (`004` v1.6). v0.4: người mới (thân hữu) chỉ để theo dõi, không chuyển thành hồ sơ; toàn thể ban điều hành xem thông tin người mới; chỉ một buổi nhóm chính (Chúa Nhật). v0.3 (2026-12-11): chốt mọi câu hỏi mở (sửa điểm danh trong 7 ngày, có danh sách chờ, không cần dùng khi mất mạng, tổng số không chia người lớn / thiếu nhi). v0.2 (2026-12-11): ai điểm danh buổi nhóm chính, cách điểm danh, giữ thông tin đăng ký 90 ngày. v0.1 (2026-12-10)
+> Trạng thái: **Đã duyệt** v0.8 (2026-12-12): người mới: chức vụ Nhân sự (Staff Team) xem như Trưởng/Phó nhóm, vì ngang cấp. v0.7 (2026-12-11): ngày bắt đầu điểm danh (mặc định 2027-01-01); thời gian trước đó hiện "-". v0.6: bỏ theo dõi vắng lâu (US3); thống kê chỉ còn tổng hiện diện, tổng vắng theo năm (US5). v0.5: ba loại điểm danh: Chúa Nhật, nhóm nhỏ (cell group), ban ngành (department); mỗi người một nhóm nhỏ, tối đa hai ban ngành (`004` v1.6). v0.4: người mới (thân hữu) chỉ để theo dõi, không chuyển thành hồ sơ; toàn thể ban điều hành xem thông tin người mới; chỉ một buổi nhóm chính (Chúa Nhật). v0.3 (2026-12-11): chốt mọi câu hỏi mở (sửa điểm danh trong 7 ngày, có danh sách chờ, không cần dùng khi mất mạng, tổng số không chia người lớn / thiếu nhi). v0.2 (2026-12-11): ai điểm danh buổi nhóm chính, cách điểm danh, giữ thông tin đăng ký 90 ngày. v0.1 (2026-12-10)
 > Phase 5 trong [000-roadmap.md](../000-roadmap.md) (trước Mốc B)
 
 ## Mục tiêu
@@ -32,7 +32,7 @@ Theo ma trận `001` (dòng "Điểm danh, sự kiện") và mô hình vai trò 
 | Điểm danh buổi nhóm nhỏ | Trưởng và Phó nhóm nhỏ đó |
 | Điểm danh buổi ban ngành | Trưởng và Phó ban ngành đó |
 | Buổi nhóm chính: ghi tổng số người và thông tin người mới | Thư ký |
-| Xem thông tin người mới | Toàn thể ban điều hành: Head Unit, Core Team Leader, Core Team, Trưởng và Phó mọi nhóm (Staff Team). Thư ký giữ quyền ghi, dù Thư ký thuộc Core Team hay Staff Team |
+| Xem thông tin người mới | Toàn thể ban điều hành: Head Unit, Core Team Leader, Core Team, Trưởng và Phó mọi nhóm, chức vụ Nhân sự (Staff Team, ngang cấp Trưởng/Phó nhóm). Thư ký giữ quyền ghi, dù Thư ký thuộc Core Team hay Staff Team |
 | Xem điểm danh và thống kê | Head Unit, Core Team Leader, Thư ký: tất cả; Core Team: các nhóm báo cáo cho mình; Trưởng/Phó nhóm: nhóm mình |
 | Quản lý sự kiện và danh sách đăng ký | Media (sự kiện công khai), Trưởng/Phó (sự kiện của nhóm mình), Thư ký |
 | Đăng ký sự kiện công khai | Bất kỳ khách nào, trên trang công khai |
@@ -125,4 +125,5 @@ Là người có quyền xem điểm danh của một nhóm, tôi muốn biết 
 - 2026-12-11: Không theo dõi vắng lâu; thống kê chỉ cần **một bảng tổng kết** hiện diện và vắng theo năm của mỗi người, cho từng loại điểm danh. Không biểu đồ, không tỉ lệ.
 - 2026-12-11: Số liệu điểm danh tính từ **ngày bắt đầu điểm danh** (dự kiến 2027-01-01, cấu hình được). Khoảng thời gian trước đó, kể cả từ lúc một người tham gia Hội Thánh đến ngày này, hiện "-" và không tính là vắng.
 - 2026-12-11: Ở buổi Chúa Nhật, ban ngành không điểm danh riêng: thành viên ban ngành cũng thuộc một nhóm nhỏ, và Chúa Nhật là sinh hoạt chung của Hội Thánh.
+- 2026-12-12: Chức vụ Nhân sự (Staff Team) ngang cấp Trưởng/Phó nhóm. Cấp dưới xem được gì thì cấp trên xem được hết: mọi chức vụ trong ban điều hành đều xem người mới.
 - 2026-12-11: Ba loại điểm danh: Chúa Nhật (mỗi nhóm nhỏ một bảng, cộng tổng số và người mới của Thư ký), buổi nhóm nhỏ, buổi ban ngành. Trưởng và Phó của nhóm nào điểm danh nhóm đó.

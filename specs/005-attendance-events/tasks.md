@@ -1,0 +1,184 @@
+# 005: Điểm danh và sự kiện: Tasks
+
+> Spec: [spec.md](spec.md) (đã duyệt v0.8) · Plan: [plan.md](plan.md) (đã duyệt 2026-12-12)
+> Cập nhật: 2026-12-12
+
+## Cách dùng
+
+- Làm theo thứ tự. Mỗi task là một PR nhỏ, hoặc gộp tối đa 3 task vào một PR.
+- Chỉ đánh dấu `[x]` khi tiêu chí hoàn thành đạt và test liên quan chạy qua.
+- Phát hiện spec hoặc plan sai: dừng lại, sửa tài liệu trước.
+- Sau mỗi migration: chạy `pnpm db:reset`, `pnpm db:test`, `pnpm db:types`. Sau khi merge, đẩy migration lên staging.
+- Mọi task có giao diện: chạy `pnpm check:ui` trên trang mới và một trang dùng chung khung.
+  - Tiếng Anh: `sysadmin`, `secretary` hoặc `leader`.
+  - Tiếng Việt: `deacon`, thêm `--mobile`.
+  - Chạy e2e đầy đủ trước khi merge.
+
+## Chuẩn bị dịch vụ theo thời điểm
+
+| Khi bắt đầu | Bạn cần chuẩn bị |
+|---|---|
+| T005 | Không cần gì. `pg_cron` là extension có sẵn của Supabase, bật bằng migration. Nếu staging không chạy được thì tôi hỏi bạn trước khi dùng phương án dự phòng (GitHub Actions) |
+| Trước khi dùng thật | Quản trị hệ thống kiểm tra **ngày bắt đầu điểm danh** trên production (mặc định 2027-01-01) |
+
+---
+
+## A. Database
+
+- [ ] **T001: Điểm danh: buổi, bảng điểm danh, dòng có mặt, quyền (D1–D6, D10, D17)**
+  - Migration `attendance`:
+    - quyền mới và gán theo plan 3.2;
+    - bảng `attendance_settings` (một dòng, `2027-01-01`), `meetings`, `attendance_rolls`, `attendance_marks`;
+    - trigger `guard_meeting`, `version`;
+    - hàm `attendance_today()`, `attendance_open()`, `set_attendance()`, `open_empty_roll()`, `attendance_roll()`, `my_roll_groups()`, `attendance_group_ids()`;
+    - RLS, nhật ký và `audit.table_permissions`.
+  - pgTAP `40-attendance.test.sql`:
+    - chỉ Trưởng/Phó hiện tại của nhóm điểm danh được, Thư ký và Core Team không điểm danh được;
+    - từ chối ngày quá 7 ngày, trước ngày bắt đầu, sau hôm nay; buổi Chúa Nhật phải là Chúa Nhật; nhóm lưu trữ không mở buổi mới;
+    - ở buổi Chúa Nhật, Trưởng/Phó chỉ thấy và ghi bảng của nhóm nhỏ mình;
+    - khách (người ngoài nhóm) được đánh dấu có mặt;
+    - quyền xem: Core Team chỉ thấy nhóm báo cáo cho mình (cả nhóm nhỏ và ban ngành); Head Unit, Core Team Leader, Thư ký thấy tất cả; Thủ quỹ, Media, Quản trị hệ thống không thấy gì;
+    - chỉ Quản trị hệ thống sửa được ngày bắt đầu.
+  - **Hoàn thành khi**: `pnpm db:test` xanh; e2e đầy đủ xanh (quyền mới không làm vỡ test cũ).
+
+- [ ] **T002: Người mới, buổi Chúa Nhật, xóa theo yêu cầu (D7–D9)**
+  - Migration `newcomers`: bảng `newcomers`, `newcomer_visits`; hàm `save_sunday_count()`, `sunday_overview()`, `add_newcomer_visit()`, `newcomer_matches()`, `erase_newcomer()`; RLS, nhật ký.
+  - Migration `erase_person_attendance`: `erase_person()` bỏ `person_id` khỏi nhật ký điểm danh.
+  - pgTAP `41-newcomers.test.sql`:
+    - chỉ Thư ký ghi tổng số và người mới;
+    - `newcomers.view` gồm cả Nhân sự (spec v0.8);
+    - người không đồng ý chỉ được cộng vào số;
+    - gợi ý trùng theo tên không dấu và số điện thoại;
+    - `erase_newcomer` giữ số người mới của buổi và bỏ dữ liệu khỏi nhật ký;
+    - `erase_person` xóa dòng có mặt, giữ bảng điểm danh và tổng số;
+    - tổng số nhỏ hơn số có mặt các nhóm vẫn lưu được (hàm trả số để cảnh báo).
+  - **Hoàn thành khi**: `pnpm db:test` xanh.
+
+- [ ] **T003: Tổng kết năm (D3)**
+  - Migration `attendance_summary`: hàm `attendance_year_summary(year, kind)` và `sunday_year_totals(year)`, theo quyền xem của D6.
+  - pgTAP `42-attendance-summary.test.sql`: vắng không tính khi
+    - buổi trước ngày người đó vào nhóm, hoặc sau khi họ rời nhóm;
+    - nhóm chưa điểm danh buổi đó;
+    - buổi trước ngày bắt đầu điểm danh;
+    - người đó là khách;
+    
+    và năm trước ngày bắt đầu trả `null`. Người xem chỉ nhận dòng của nhóm mình được xem.
+  - **Hoàn thành khi**: `pnpm db:test` xanh.
+
+- [ ] **T004: Sự kiện và đăng ký (D11–D13, D16)**
+  - Migration `events`:
+    - bảng `events`, `event_registrations`, `event_registration_attempts`;
+    - hàm `can_manage_event()`, `register_for_event()`, `promote_registration()`, `cancel_registration()`, `mark_registration_attended()`, `event_registration_attempt()`;
+    - RLS, nhật ký.
+  - pgTAP `43-events.test.sql`:
+    - giới hạn số chỗ, tính cả người đi cùng;
+    - hết chỗ thì vào danh sách chờ; đăng ký trùng email hoặc điện thoại thì báo trùng;
+    - không chuyển người chờ được khi hết chỗ, hoặc khi còn người chờ trước;
+    - quá hạn đăng ký thì từ chối;
+    - giới hạn số lần gửi theo nguồn và cho cả trang;
+    - quyền: Media chỉ sự kiện công khai, Trưởng/Phó chỉ sự kiện nội bộ của nhóm mình, Thư ký mọi sự kiện;
+    - sự kiện đã có đăng ký thì không xóa được.
+  - **Hoàn thành khi**: `pnpm db:test` xanh.
+
+- [ ] **T005: Spike `pg_cron`: tự xóa thông tin đăng ký sau 90 ngày (D15, S1)**
+  - Migration `event_purge`: bật `pg_cron`; hàm `purge_event_registrations()`; lịch chạy mỗi ngày.
+  - pgTAP `44-event-purge.test.sql`: đăng ký của sự kiện đã qua 90 ngày mất tên, email, điện thoại, câu trả lời, và nhật ký cũng bỏ các trường đó; trạng thái, số người đi cùng, đã đến vẫn còn; sự kiện chưa đủ 90 ngày không bị đụng tới.
+  - Sau khi merge: kiểm tra job có trong `cron.job` trên staging. Ghi kết quả S1 vào plan mục 8. Nếu không chạy được thì dừng và hỏi chủ dự án.
+  - **Hoàn thành khi**: pgTAP xanh; job chạy được trên staging.
+
+- [ ] **T006: Dữ liệu giả điểm danh và sự kiện**
+  - `fake-data/seed/11-attendance.sql`:
+    - ngày bắt đầu lùi về 2026-10-01;
+    - buổi Chúa Nhật, buổi nhóm nhỏ, buổi ban ngành theo ngày tương đối, có buổi trong hạn và buổi ngoài hạn 7 ngày;
+    - một nhóm bỏ một tuần không điểm danh;
+    - người mới giả, có người đến hai lần.
+  - `fake-data/seed/12-events.sql`: sự kiện công khai còn chỗ, sự kiện đã đầy có danh sách chờ, sự kiện nội bộ của một ban ngành, sự kiện đã qua 90 ngày.
+  - `check:no-fake-data` đếm thêm người mới và đăng ký có email giả. Cập nhật `fake-data/README.md`.
+  - **Hoàn thành khi**: `pnpm db:reset` chạy sạch; `pnpm db:test` và e2e đầy đủ xanh.
+
+## B. Giao diện
+
+- [ ] **T007: Menu "Điểm danh và sự kiện", cài đặt ngày bắt đầu (D10, D18)**
+  - Thêm phần menu mới trong `nav-items.ts` (mỗi mục theo quyền của nó) và chuỗi `en.json`, `vi.json`.
+  - Trang `/admin/settings/attendance` cho Quản trị hệ thống.
+  - Unit test cho nav. E2E: ai thấy mục nào; Thủ quỹ không thấy phần này; Quản trị hệ thống đổi được ngày bắt đầu.
+  - **Hoàn thành khi**: test xanh; `check:ui` hai ngôn ngữ.
+
+- [ ] **T008: Điểm danh trên điện thoại (US1; phần Trưởng/Phó của US2)**
+  - Trang `/admin/attendance`:
+    - chọn loại, nhóm (chọn sẵn nếu chỉ có một), ngày (mặc định hôm nay; loại Chúa Nhật thì là Chúa Nhật gần nhất);
+    - `RollList` chạm để đổi trạng thái, số có mặt dính ở đầu trang;
+    - thêm khách bằng tra tên; nút "Không ai có mặt";
+    - buổi quá 7 ngày chỉ xem; nhóm chưa có thành viên thì hiện `EmptyState`.
+  - Server action `toggleAttendance`: khi lỗi, trả lại trạng thái cũ và hiện lỗi ngay ở dòng đó.
+  - `src/lib/attendance/dates.ts` và unit test (giờ Việt Nam, Chúa Nhật gần nhất, hạn 7 ngày).
+  - E2E (điện thoại):
+    - Trưởng nhóm chạm, thấy số cập nhật, thêm khách;
+    - buổi cũ chỉ xem;
+    - ở buổi Chúa Nhật chỉ thấy bảng nhóm nhỏ mình;
+    - người không phải Trưởng/Phó không mở được bảng.
+  - **Hoàn thành khi**: test xanh; `check:ui --mobile` hai ngôn ngữ, không cuộn ngang.
+
+- [ ] **T009: Buổi Chúa Nhật của Thư ký, danh sách người mới (US2)**
+  - Trang `/admin/attendance/sunday`:
+    - nhập tổng số; xem số có mặt của từng nhóm nhỏ; cảnh báo khi tổng số nhỏ hơn;
+    - thêm người mới, có gợi ý trùng và ô đồng ý; nút "+1 người mới không lưu thông tin".
+  - Trang `/admin/newcomers`: danh sách (ngày đến, số lần đến, thông tin đã ghi), chỉ xem; Thư ký xóa theo yêu cầu, có hộp xác nhận.
+  - E2E:
+    - Thư ký nhập tổng số, thấy cảnh báo, thêm người mới, thấy gợi ý trùng khi người đó đến lần hai;
+    - Nhân sự và Trưởng nhóm xem được danh sách người mới, không sửa được;
+    - Thủ quỹ không mở được trang.
+  - **Hoàn thành khi**: test xanh; `check:ui` hai ngôn ngữ.
+
+- [ ] **T010: Tổng kết năm và xuất Excel (US5)**
+  - Trang `/admin/attendance/summary`:
+    - chọn năm và loại; `YearSummaryTable` hai cột hiện diện, vắng;
+    - năm chưa có dữ liệu thì hiện "-";
+    - loại Chúa Nhật thì có thêm tổng số người có mặt và tổng người mới.
+  - Route `summary/export/route.ts` xuất Excel, kiểm quyền như trang.
+  - Unit test: hiện "-", cột của file Excel. E2E: Core Team chỉ thấy người trong các nhóm báo cáo cho mình; năm 2026 hiện "-" khi ngày bắt đầu là 2027; tải được file.
+  - **Hoàn thành khi**: test xanh; `check:ui` hai ngôn ngữ.
+
+- [ ] **T011: Quản lý sự kiện và danh sách đăng ký (US4, phần admin)**
+  - Trang `/admin/events`, `new/`, `[id]/`:
+    - tạo, sửa sự kiện; bật đăng ký (số chỗ, hạn đăng ký, tối đa 5 câu hỏi thêm);
+    - danh sách đăng ký: tìm, lọc trạng thái, đánh dấu đã đến, hủy;
+    - chuyển người chờ đầu tiên (nút chỉ bật khi còn chỗ);
+    - thêm người tham dự bằng tay; xuất Excel.
+  - Lưu sự kiện xong thì gọi `revalidateTag('events')`.
+  - E2E: Media tạo sự kiện công khai; Trưởng nhóm chỉ tạo được sự kiện nội bộ cho nhóm mình; Media chuyển người chờ và xuất Excel.
+  - **Hoàn thành khi**: test xanh; `check:ui` hai ngôn ngữ.
+
+- [ ] **T012: Spike trang công khai tĩnh, trang sự kiện, form đăng ký (US4, D13, D14, S2)**
+  - Đọc hướng dẫn Cache Components trong `node_modules/next/dist/docs/`. Trang `/[locale]/events` và `/[locale]/events/[slug]` đọc sự kiện bằng `'use cache'` và `cacheTag('events')`.
+  - `RegistrationForm`: ô ẩn, thời gian điền tối thiểu, `submission_id`, ô đồng ý. Server action gọi bằng secret key.
+  - Chuỗi `PublicEvents` dịch đủ hai ngôn ngữ.
+  - Ghi kết quả S2 vào plan mục 8. Nếu cách này không ổn thì dùng phương án dự phòng (đọc lúc build) và báo chủ dự án.
+  - E2E, chạy cả với bản build production `CI=1`:
+    - khách đăng ký ở hai ngôn ngữ;
+    - sự kiện đầy thì vào danh sách chờ;
+    - đăng ký lại thì báo đã đăng ký;
+    - sửa sự kiện trong admin thì trang công khai hiện bản mới.
+  - **Hoàn thành khi**: test xanh; `pnpm build` vẫn báo trang sự kiện là tĩnh; `check:ui` trang công khai hai ngôn ngữ (cả `--mobile`).
+
+## C. Production và tài liệu
+
+- [ ] **T013: Production và tài liệu**
+  - README: các trang mới, quyền mới, tự xóa đăng ký. Roadmap: trạng thái `005`. `CLAUDE.md`: thêm dòng về điểm danh, nếu cần.
+  - Hướng dẫn ngắn bằng tiếng Việt cho Trưởng/Phó nhóm và Thư ký: `docs/attendance/huong-dan-diem-danh.md`.
+  - Production: workflow deploy chạy migration; `check:no-fake-data` qua; job `pg_cron` có trên production; ngày bắt đầu điểm danh đúng.
+  - **Hoàn thành khi**: các kiểm tra trên đạt; tài liệu khớp code.
+  - **Cần**: Supabase production (qua workflow deploy).
+
+---
+
+## Đối chiếu user story
+
+| User story | Tasks |
+|---|---|
+| US1 Điểm danh nhóm nhỏ, ban ngành | T001, T006, T008 |
+| US2 Buổi Chúa Nhật | T001, T002, T008, T009 |
+| US3 (bỏ ở v0.6) | Không làm |
+| US4 Sự kiện có đăng ký | T004, T005, T011, T012 |
+| US5 Tổng kết năm | T001 (ngày bắt đầu), T003, T007 (cài đặt), T010 |
+| Trường hợp biên | Cùng lúc, Chúa Nhật, 7 ngày: T001. Xóa hồ sơ: T002. Mất mạng: T008. Tổng số nhỏ hơn: T002, T009. Đăng ký trùng: T004 |
