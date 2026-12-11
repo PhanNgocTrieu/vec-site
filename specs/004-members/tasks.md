@@ -217,6 +217,18 @@ Thứ tự theo ưu tiên của chủ dự án: sơ đồ hình trước (T020, 
   - **Hoàn thành khi**: pgTAP: chỉ sửa được hồ sơ của mình, chỉ các trường cho phép, có nhật ký; e2e: Trưởng nhóm sửa điện thoại của mình, hồ sơ đổi ngay, không tạo yêu cầu; tài khoản chưa gắn hồ sơ thấy lời nhắc; `check:ui` hai ngôn ngữ.
   - Xong 2026-12-10. Migration `20261210190000_update_my_person.sql`: `update_my_person(values, version)` (`security definer`, chỉ hồ sơ `my_person_id()`, tài khoản đang hoạt động; họ tên, tên khác, giới tính, ngày sinh, điện thoại, email, địa chỉ; form cũ báo 40001) và `my_person()` (đọc hồ sơ của mình, kể cả khi không có `members.view`). Trang `/admin/account` thành **Thông tin cá nhân**: phần Thông tin của tôi (`MyDetailsForm.tsx`, lưu ngay) và Thiết lập tài khoản. Lời nhắc chưa gắn hồ sơ (ở đây, Cột mốc của tôi, Nhóm của tôi) đổi thành nhờ Quản trị hệ thống (người gắn từ T015). pgTAP 29; e2e `my-details.exclusive`.
 
+## F. Thay đổi theo spec v1.6 (2026-12-11; spec và plan D33, D34 đã duyệt)
+
+- [ ] **T037: Mỗi người một nhóm nhỏ, tối đa hai ban ngành, Trưởng/Phó một ban ngành** (US5 v1.6, D33)
+  - Trước khi viết migration: đếm trên production (chỉ đếm, không in tên) số người đang ở hơn một nhóm nhỏ hoặc hơn hai ban ngành, báo chủ dự án.
+  - Migration mới: trigger giới hạn trên `group_members` (khóa dòng người khi đếm), hàm `group_limit_violations()`. Server action thêm thành viên và đổi vai trò dịch mã lỗi thành thông báo song ngữ (`en.json`, `vi.json`). Trang Nhóm (Thư ký) hiện danh sách người vượt giới hạn nếu có. Import Excel (T017) dùng chung trigger này.
+  - **Hoàn thành khi**: pgTAP: thêm vào nhóm nhỏ thứ hai bị từ chối; ban ngành thứ ba bị từ chối; ban ngành thứ hai được; Trưởng/Phó ban ngành thứ hai bị từ chối nhưng làm Thành viên được; đổi vai trò trong cùng nhóm được; rời nhóm cũ rồi vào nhóm mới được; dòng đã kết thúc không tính; `group_limit_violations()` chỉ cho `groups.manage`. E2E: Thư ký thêm người đã có nhóm nhỏ vào nhóm nhỏ khác → thấy thông báo, không có dòng mới. `check:ui` trang Nhóm hai ngôn ngữ.
+  - **Cần**: số đếm trên production: tôi đưa câu truy vấn chỉ đếm, bạn chạy ở SQL Editor của Supabase production (hoặc tôi chạy nếu bạn cho phép dùng kết nối production).
+
+- [ ] **T038: Giờ sinh hoạt ban ngành, cảnh báo trùng giờ** (US5 v1.6, D34; sau T037)
+  - Migration: cột giờ sinh hoạt trên `groups` (kèm `check`), hàm `ministry_schedule_conflicts()`. Form sửa ban ngành có thứ, giờ bắt đầu, giờ kết thúc; trang nhóm hiện giờ sinh hoạt. Thêm thành viên vào ban ngành trùng giờ: cảnh báo kèm nút "Vẫn thêm". Chuỗi mới ở `en.json`, `vi.json`.
+  - **Hoàn thành khi**: pgTAP: `check` giờ (nhóm nhỏ không có giờ, thiếu một trong ba cột bị từ chối, giờ kết thúc phải sau giờ bắt đầu); hàm trả đúng ban trùng giờ, không trả khi khác thứ, khi giờ chỉ chạm nhau, khi ban chưa có giờ. Unit: so trùng giờ. E2E: thêm người vào ban thứ hai trùng giờ → thấy cảnh báo; "Vẫn thêm" → người vào ban; không trùng → không cảnh báo. `check:ui` trang sửa nhóm và trang nhóm, hai ngôn ngữ.
+
 ## C. Production và tài liệu
 
 - [ ] **T018: Production và tài liệu**
