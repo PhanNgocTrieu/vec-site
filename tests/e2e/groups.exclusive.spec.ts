@@ -187,3 +187,55 @@ test("Core Team edits the ministries reporting to them and only views other grou
         );
     }
 });
+
+test("one cell group per person: a second one is refused, and older rows are listed (T037)", async ({
+    page,
+    context,
+    baseURL,
+}) => {
+    const SON_TRA = "dddddddd-0000-4000-8000-000000000002";
+    const name = `Fake T037 Person ${tag}`;
+    const person = addPerson(name);
+    // Seeded straight into the database (no signed-in user): already in Sơn Trà.
+    queryLocal(
+        `insert into public.group_members (group_id, person_id, role) values ('${SON_TRA}', '${person}', 'member') returning id`,
+    );
+    try {
+        await signInAs(context, fakeUsers.secretary, baseURL!);
+        await page.goto(`/admin/groups/${HAI_CHAU}`);
+        const add = page.getByRole("region", { name: "Add a person" });
+        await add.getByLabel("Find a person by name").fill(name);
+        await add.getByRole("button", { name: "Find" }).click();
+        await add.getByRole("button", { name: `Choose ${name}` }).click();
+        await add.getByRole("button", { name: "Add to group" }).click();
+        await expect(add.getByRole("alert")).toHaveText(
+            "This person is already in the cell group Son Tra group (fake). Each person is in one cell group only: take them out of that group first.",
+        );
+        expect(
+            queryLocal<{ n: number }>(
+                `select count(*)::int as n from public.group_members where group_id = '${HAI_CHAU}' and person_id = '${person}'`,
+            )[0].n,
+        ).toBe(0);
+
+        // A row like those from before the limit (written with no signed-in user, so not
+        // checked) shows on Cell groups.
+        queryLocal(
+            `insert into public.group_members (group_id, person_id, role) values ('${HAI_CHAU}', '${person}', 'member') returning id`,
+        );
+        await page.goto("/admin/cell-groups");
+        const over = page.getByRole("region", {
+            name: "People over the group limits",
+        });
+        await expect(over.getByRole("listitem")).toContainText(
+            `${name}: In more than one cell group (Hai Chau group (fake), Son Tra group (fake))`,
+        );
+        await page.goto("/admin/departments");
+        await expect(
+            page.getByRole("region", { name: "People over the group limits" }),
+        ).toHaveCount(0);
+    } finally {
+        queryLocal(
+            `delete from public.people where id = '${person}' returning id`,
+        );
+    }
+});

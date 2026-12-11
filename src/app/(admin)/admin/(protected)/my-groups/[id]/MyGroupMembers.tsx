@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
+import { GroupLimitMessage } from "@/components/admin/groups/GroupLimitMessage";
 import { PersonPicker } from "@/components/admin/people/PersonPicker";
 import {
     AlertDialog,
@@ -221,7 +222,11 @@ function RemoveMember({
             </AlertDialog>
             {result && !result.ok && (
                 <p role="alert" className="text-destructive text-sm">
-                    {t(`errors.${result.error}`)}
+                    {result.limit ? (
+                        <GroupLimitMessage limit={result.limit} />
+                    ) : (
+                        t(`errors.${result.error}`)
+                    )}
                 </p>
             )}
         </div>
@@ -277,7 +282,11 @@ function AddChosen({
             </div>
             {result && !result.ok && (
                 <p role="alert" className="text-destructive text-sm">
-                    {t(`errors.${result.error}`)}
+                    {result.limit ? (
+                        <GroupLimitMessage limit={result.limit} />
+                    ) : (
+                        t(`errors.${result.error}`)
+                    )}
                 </p>
             )}
         </>

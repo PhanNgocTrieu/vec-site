@@ -871,13 +871,23 @@
             "forbidden": "Bạn không còn sửa được nhóm này. Có thể nhóm không còn báo cáo cho bạn.",
             "archived": "Nhóm này đã lưu trữ, không nhận thêm thành viên.",
             "hasMembers": "Gỡ hết thành viên trước khi lưu trữ nhóm.",
-            "failed": "Có lỗi xảy ra. Vui lòng thử lại."
+            "failed": "Có lỗi xảy ra. Vui lòng thử lại.",
+            "limit": "Thay đổi này vượt giới hạn nhóm."
         },
         "listTitle": {
             "small_group": "Nhóm nhỏ",
             "ministry": "Ban ngành"
         },
-        "showCurrent": "Đang hoạt động"
+        "showCurrent": "Đang hoạt động",
+        "limitViolations": {
+            "title": "Người vượt giới hạn nhóm",
+            "description": "Họ được thêm trước khi có giới hạn. Hãy cho họ rời các nhóm dư.",
+            "rule": {
+                "smallGroup": "Ở hơn một nhóm nhỏ",
+                "ministry": "Ở hơn hai ban ngành",
+                "ministryLead": "Trưởng hoặc Phó của hơn một ban ngành"
+            }
+        }
     },
     "OrgChart": {
         "title": "Sơ đồ tổ chức",
@@ -1047,7 +1057,8 @@
             "notFound": "Nhóm hoặc người này không còn.",
             "forbidden": "Bạn không còn đổi được nhóm này. Có thể bạn không còn là Trưởng nhóm.",
             "alreadyIn": "Người này đã ở trong nhóm.",
-            "failed": "Có lỗi xảy ra. Vui lòng thử lại."
+            "failed": "Có lỗi xảy ra. Vui lòng thử lại.",
+            "limit": "Thay đổi này vượt giới hạn nhóm."
         },
         "groupTitle": "Nhóm của tôi",
         "pic": "Đảm nhiệm (PIC)",
@@ -2006,5 +2017,10 @@
             "commentRequired": "Hãy viết nội dung trước.",
             "commentTooLong": "Bình luận dài tối đa 2.000 ký tự."
         }
+    },
+    "GroupLimits": {
+        "smallGroup": "Người này đã ở nhóm nhỏ {groups}. Mỗi người chỉ ở một nhóm nhỏ: hãy cho họ rời nhóm đó trước.",
+        "ministry": "Người này đã ở hai ban ngành: {groups}. Mỗi người tham gia tối đa hai ban ngành.",
+        "ministryLead": "Người này đã là Trưởng hoặc Phó của {groups}. Mỗi người chỉ làm Trưởng hoặc Phó một ban ngành; họ vẫn có thể vào ban này với vai trò Thành viên."
     }
 }

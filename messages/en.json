@@ -871,13 +871,23 @@
             "forbidden": "You can no longer edit this group. It may no longer report to you.",
             "archived": "This group is archived and takes no new members.",
             "hasMembers": "Remove everyone before archiving this group.",
-            "failed": "Something went wrong. Please try again."
+            "failed": "Something went wrong. Please try again.",
+            "limit": "This change goes over the group limits."
         },
         "listTitle": {
             "small_group": "Cell groups",
             "ministry": "Departments"
         },
-        "showCurrent": "Current"
+        "showCurrent": "Current",
+        "limitViolations": {
+            "title": "People over the group limits",
+            "description": "They were added before the limits applied. Take them out of the extra groups.",
+            "rule": {
+                "smallGroup": "In more than one cell group",
+                "ministry": "In more than two departments",
+                "ministryLead": "Lead or deputy of more than one department"
+            }
+        }
     },
     "OrgChart": {
         "title": "Org chart",
@@ -1047,7 +1057,8 @@
             "notFound": "This group or person no longer exists.",
             "forbidden": "You can no longer change this group. You may no longer be its lead.",
             "alreadyIn": "This person is already in the group.",
-            "failed": "Something went wrong. Please try again."
+            "failed": "Something went wrong. Please try again.",
+            "limit": "This change goes over the group limits."
         },
         "groupTitle": "My group",
         "pic": "In charge (PIC)",
@@ -2006,5 +2017,10 @@
             "commentRequired": "Write something first.",
             "commentTooLong": "A comment can be at most 2,000 characters."
         }
+    },
+    "GroupLimits": {
+        "smallGroup": "This person is already in the cell group {groups}. Each person is in one cell group only: take them out of that group first.",
+        "ministry": "This person is already in two departments: {groups}. Each person joins at most two departments.",
+        "ministryLead": "This person is already lead or deputy of {groups}. Each person leads one department only; they can still join this one as a member."
     }
 }
