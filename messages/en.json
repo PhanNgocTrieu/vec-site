@@ -872,7 +872,11 @@
             "archived": "This group is archived and takes no new members.",
             "hasMembers": "Remove everyone before archiving this group.",
             "failed": "Something went wrong. Please try again.",
-            "limit": "This change goes over the group limits."
+            "limit": "This change goes over the group limits.",
+            "meetingIncomplete": "Choose the day, start and end, or leave all three empty.",
+            "meetingEndBeforeStart": "The end must be after the start.",
+            "invalidTime": "Enter a time like 18:00.",
+            "scheduleConflict": "This department meets at the same time as another of theirs."
         },
         "listTitle": {
             "small_group": "Cell groups",
@@ -887,6 +891,28 @@
                 "ministry": "In more than two departments",
                 "ministryLead": "Lead or deputy of more than one department"
             }
+        },
+        "meeting": {
+            "legend": "Meeting time",
+            "hint": "When the department meets each week. Leave empty if it has no fixed time.",
+            "weekday": "Day",
+            "none": "Not set",
+            "meetingStart": "Starts at",
+            "meetingEnd": "Ends at",
+            "label": "Meets",
+            "when": "{day} {start}–{end}",
+            "weekdays": {
+                "1": "Monday",
+                "2": "Tuesday",
+                "3": "Wednesday",
+                "4": "Thursday",
+                "5": "Friday",
+                "6": "Saturday",
+                "7": "Sunday"
+            },
+            "conflictGroup": "{name} ({when})",
+            "conflict": "This person is in a department that meets at the same time: {groups}. Add them anyway?",
+            "addAnyway": "Add anyway"
         }
     },
     "OrgChart": {
@@ -1058,7 +1084,8 @@
             "forbidden": "You can no longer change this group. You may no longer be its lead.",
             "alreadyIn": "This person is already in the group.",
             "failed": "Something went wrong. Please try again.",
-            "limit": "This change goes over the group limits."
+            "limit": "This change goes over the group limits.",
+            "scheduleConflict": "This department meets at the same time as another of theirs."
         },
         "groupTitle": "My group",
         "pic": "In charge (PIC)",

@@ -39,7 +39,15 @@ export default async function NewGroupPage({
                 description={t("addIntro")}
             />
             <GroupForm
-                defaults={{ kind, nameEn: "", nameVi: "", description: "" }}
+                defaults={{
+                    kind,
+                    nameEn: "",
+                    nameVi: "",
+                    description: "",
+                    meetingWeekday: "",
+                    meetingStart: "",
+                    meetingEnd: "",
+                }}
             />
         </section>
     );

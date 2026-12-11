@@ -727,6 +727,9 @@ export type Database = {
                     description: string | null;
                     id: string;
                     kind: string;
+                    meeting_end: string | null;
+                    meeting_start: string | null;
+                    meeting_weekday: number | null;
                     name_en: string | null;
                     name_vi: string | null;
                     reports_to_person_id: string | null;
@@ -739,6 +742,9 @@ export type Database = {
                     description?: string | null;
                     id?: string;
                     kind: string;
+                    meeting_end?: string | null;
+                    meeting_start?: string | null;
+                    meeting_weekday?: number | null;
                     name_en?: string | null;
                     name_vi?: string | null;
                     reports_to_person_id?: string | null;
@@ -750,6 +756,9 @@ export type Database = {
                     description?: string | null;
                     id?: string;
                     kind?: string;
+                    meeting_end?: string | null;
+                    meeting_start?: string | null;
+                    meeting_weekday?: number | null;
                     name_en?: string | null;
                     name_vi?: string | null;
                     reports_to_person_id?: string | null;
@@ -1817,6 +1826,17 @@ export type Database = {
             member_change_scope: {
                 Args: { p_person_id: string };
                 Returns: boolean;
+            };
+            ministry_schedule_conflicts: {
+                Args: { p_group_id: string; p_person_id: string };
+                Returns: {
+                    group_id: string;
+                    meeting_end: string;
+                    meeting_start: string;
+                    meeting_weekday: number;
+                    name_en: string;
+                    name_vi: string;
+                }[];
             };
             move_title: {
                 Args: { direction: number; target_title_id: string };

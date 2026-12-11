@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { GroupLimitMessage } from "@/components/admin/groups/GroupLimitMessage";
+import { ScheduleConflictWarning } from "@/components/admin/groups/ScheduleConflictWarning";
 import { PersonPicker } from "@/components/admin/people/PersonPicker";
 import {
     AlertDialog,
@@ -249,9 +250,9 @@ function AddChosen({
     const [result, setResult] = useState<MyGroupActionResult | null>(null);
     const [pending, startTransition] = useTransition();
 
-    const add = () =>
+    const add = (confirmed = false) =>
         startTransition(async () => {
-            const res = await addToMyGroup(groupId, chosen.id);
+            const res = await addToMyGroup(groupId, chosen.id, confirmed);
             setResult(res);
             if (res.ok) {
                 done();
@@ -275,12 +276,19 @@ function AddChosen({
                     type="button"
                     className="h-10 px-4"
                     disabled={pending || alreadyIn}
-                    onClick={add}
+                    onClick={() => add()}
                 >
                     {t("addToGroup")}
                 </Button>
             </div>
-            {result && !result.ok && (
+            {result && !result.ok && result.conflicts && (
+                <ScheduleConflictWarning
+                    conflicts={result.conflicts}
+                    pending={pending}
+                    onConfirm={() => add(true)}
+                />
+            )}
+            {result && !result.ok && !result.conflicts && (
                 <p role="alert" className="text-destructive text-sm">
                     {result.limit ? (
                         <GroupLimitMessage limit={result.limit} />

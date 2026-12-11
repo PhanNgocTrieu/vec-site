@@ -3,16 +3,29 @@
 import { z } from "zod";
 import { requirePermission } from "@/lib/auth/permissions";
 import { parseGroupLimit, type GroupLimit } from "@/lib/members/group-limits";
+import type { ScheduleConflict } from "@/lib/members/group-schedule";
+import { scheduleConflicts } from "@/lib/members/schedule-conflicts";
 import { lookupPeople, type PersonChoice } from "@/lib/members/lookup";
 import { createClient } from "@/lib/supabase/server";
 import { todayIso } from "@/lib/validation/person";
 
 export type MyGroupActionError =
-    "notFound" | "forbidden" | "alreadyIn" | "limit" | "failed";
+    | "notFound"
+    | "forbidden"
+    | "alreadyIn"
+    | "limit"
+    | "scheduleConflict"
+    | "failed";
 export type MyGroupActionResult =
     | { ok: true }
-    // limit: the group limit the change would break (plan D33).
-    | { ok: false; error: MyGroupActionError; limit?: GroupLimit };
+    // limit: the group limit the change would break (plan D33); conflicts: departments
+    // meeting at the same time, a warning the lead may confirm (plan D34).
+    | {
+          ok: false;
+          error: MyGroupActionError;
+          limit?: GroupLimit;
+          conflicts?: ScheduleConflict[];
+      };
 
 const isUuid = (id: string) => z.uuid().safeParse(id).success;
 
@@ -54,6 +67,8 @@ export async function findPeopleForMyGroup(
 export async function addToMyGroup(
     groupId: string,
     personId: string,
+    // The lead saw the same-time warning and adds them anyway (plan D34).
+    confirmed = false,
 ): Promise<MyGroupActionResult> {
     const supabase = await leadOf(groupId);
     if (!supabase) return { ok: false, error: "forbidden" };
@@ -68,6 +83,11 @@ export async function addToMyGroup(
         .is("ended_on", null);
     if (readError) return failure(readError.code, "Read group member");
     if (current.length) return { ok: false, error: "alreadyIn" };
+    if (!confirmed) {
+        const conflicts = await scheduleConflicts(supabase, personId, groupId);
+        if (conflicts.length)
+            return { ok: false, error: "scheduleConflict", conflicts };
+    }
 
     const { error } = await supabase.rpc("change_group_role", {
         p_group_id: groupId,

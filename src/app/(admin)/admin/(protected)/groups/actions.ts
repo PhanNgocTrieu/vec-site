@@ -8,12 +8,15 @@ import {
 } from "@/lib/auth/permissions";
 import { GROUP_EDIT_PERMISSIONS } from "@/lib/members/access";
 import { parseGroupLimit, type GroupLimit } from "@/lib/members/group-limits";
+import type { ScheduleConflict } from "@/lib/members/group-schedule";
+import { scheduleConflicts } from "@/lib/members/schedule-conflicts";
 import { canEditGroup } from "@/lib/members/group-scope";
 import { lookupPeople, type PersonChoice } from "@/lib/members/lookup";
 import { createClient } from "@/lib/supabase/server";
 import {
     groupRoleSchema,
     groupSchema,
+    meetingColumns,
     type GroupInput,
     type GroupRole,
 } from "@/lib/validation/group";
@@ -26,11 +29,18 @@ export type GroupActionError =
     | "archived"
     | "hasMembers"
     | "limit"
+    | "scheduleConflict"
     | "failed";
 export type GroupActionResult =
     | { ok: true; id: string }
-    // limit: the group limit the change would break (plan D33).
-    | { ok: false; error: GroupActionError; limit?: GroupLimit };
+    // limit: the group limit the change would break (plan D33); conflicts: departments
+    // meeting at the same time, a warning the user may confirm (plan D34).
+    | {
+          ok: false;
+          error: GroupActionError;
+          limit?: GroupLimit;
+          conflicts?: ScheduleConflict[];
+      };
 
 const isUuid = (id: string) => z.uuid().safeParse(id).success;
 
@@ -48,6 +58,7 @@ const columns = (v: z.output<typeof groupSchema>) => ({
     name_en: v.nameEn || null,
     name_vi: v.nameVi || null,
     description: v.description || null,
+    ...meetingColumns(v),
 });
 
 /** Adds a ministry or small group (groups.manage). */
@@ -147,6 +158,8 @@ export async function setGroupRole(
     groupId: string,
     personId: string,
     role: GroupRole | null,
+    // The user saw the same-time warning and adds them anyway (plan D34).
+    confirmed = false,
 ): Promise<GroupActionResult> {
     const scope = await editScope(groupId);
     if (!scope.ok) return scope.result;
@@ -163,6 +176,11 @@ export async function setGroupRole(
     if (!group) return { ok: false, error: "notFound" };
     if (group.archived_at && role !== null)
         return { ok: false, error: "archived" };
+    if (role !== null && !confirmed) {
+        const conflicts = await scheduleConflicts(supabase, personId, groupId);
+        if (conflicts.length)
+            return { ok: false, error: "scheduleConflict", conflicts };
+    }
 
     const { error } = await supabase.rpc("change_group_role", {
         p_group_id: groupId,

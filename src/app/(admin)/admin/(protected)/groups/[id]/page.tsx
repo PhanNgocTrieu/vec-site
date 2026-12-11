@@ -14,6 +14,7 @@ import {
     type GroupRole,
 } from "@/lib/validation/group";
 import { GroupComments } from "@/components/admin/groups/GroupComments";
+import { meetingOf } from "@/lib/members/group-schedule";
 import { GroupForm } from "../GroupForm";
 import { GROUP_LIST_PATH } from "../GroupList";
 import { GroupArchive, GroupMembers } from "./GroupMembers";
@@ -48,7 +49,9 @@ export default async function GroupPage({
     const canManage = await canEditGroup(supabase, id);
     const { data: group, error } = await supabase
         .from("groups")
-        .select("id, kind, name_en, name_vi, description, archived_at")
+        .select(
+            "id, kind, name_en, name_vi, description, archived_at, meeting_weekday, meeting_start, meeting_end",
+        )
         .eq("id", id)
         .maybeSingle();
     if (error) throw error;
@@ -83,6 +86,7 @@ export default async function GroupPage({
         .filter((m) => m.ended_on !== null)
         .sort((a, b) => b.ended_on!.localeCompare(a.ended_on!));
     const hasLead = current.some((m) => m.role === "lead");
+    const meeting = meetingOf(group);
     const date = (value: string) =>
         // Noon UTC: the same calendar day in Vietnam whatever the server's zone.
         format.dateTime(new Date(`${value}T12:00:00Z`), {
@@ -102,6 +106,18 @@ export default async function GroupPage({
                     ]}
                     description={t(`kind.${group.kind as GroupKind}`)}
                 />
+                {meeting && (
+                    <p data-meeting className="text-sm">
+                        <span className="font-medium">
+                            {t("meeting.label")}:
+                        </span>{" "}
+                        {t("meeting.when", {
+                            day: t(`meeting.weekdays.${meeting.weekday}`),
+                            start: meeting.start,
+                            end: meeting.end,
+                        })}
+                    </p>
+                )}
                 {group.description && (
                     <p className="max-w-prose text-sm whitespace-pre-line">
                         {group.description}
@@ -196,6 +212,10 @@ export default async function GroupPage({
                             nameEn: group.name_en ?? "",
                             nameVi: group.name_vi ?? "",
                             description: group.description ?? "",
+                            meetingWeekday:
+                                meeting === null ? "" : String(meeting.weekday),
+                            meetingStart: meeting?.start ?? "",
+                            meetingEnd: meeting?.end ?? "",
                         }}
                     />
                     <GroupArchive

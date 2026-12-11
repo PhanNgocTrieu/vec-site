@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -13,6 +13,7 @@ import {
     GROUP_KINDS,
     GROUP_NAME_MAX,
     groupSchema,
+    WEEKDAYS,
     type GroupInput,
 } from "@/lib/validation/group";
 import { createGroup, updateGroup, type GroupActionResult } from "./actions";
@@ -26,7 +27,15 @@ const FIELD = `${NATIVE_FIELD} w-full`;
  */
 export function GroupForm({
     groupId,
-    defaults = { kind: "small_group", nameEn: "", nameVi: "", description: "" },
+    defaults = {
+        kind: "small_group",
+        nameEn: "",
+        nameVi: "",
+        description: "",
+        meetingWeekday: "",
+        meetingStart: "",
+        meetingEnd: "",
+    },
     canChangeKind = true,
 }: {
     groupId?: string;
@@ -41,6 +50,7 @@ export function GroupForm({
         register,
         handleSubmit,
         reset,
+        control,
         formState: { errors, isDirty },
     } = useForm<GroupInput>({
         resolver: zodResolver(groupSchema),
@@ -77,6 +87,9 @@ export function GroupForm({
                   "aria-describedby": `${name}-error`,
               }
             : {};
+
+    // Departments only (004 v1.6, plan D34).
+    const isMinistry = useWatch({ control, name: "kind" }) === "ministry";
 
     return (
         <form
@@ -145,6 +158,55 @@ export function GroupForm({
                 />
                 {error("description")}
             </div>
+            {isMinistry && (
+                <fieldset className="flex flex-col gap-3">
+                    <legend className="mb-2 text-sm font-medium">
+                        {t("meeting.legend")}
+                    </legend>
+                    <p className="text-muted-foreground -mt-1 text-sm">
+                        {t("meeting.hint")}
+                    </p>
+                    <div className="grid gap-3 sm:grid-cols-3">
+                        <div className="flex flex-col gap-2">
+                            <Label htmlFor="meetingWeekday">
+                                {t("meeting.weekday")}
+                            </Label>
+                            <select
+                                id="meetingWeekday"
+                                className={`${FIELD} h-10`}
+                                {...invalid("meetingWeekday")}
+                                {...register("meetingWeekday")}
+                            >
+                                <option value="">{t("meeting.none")}</option>
+                                {WEEKDAYS.map((d) => (
+                                    <option key={d} value={String(d)}>
+                                        {t(`meeting.weekdays.${d}`)}
+                                    </option>
+                                ))}
+                            </select>
+                        </div>
+                        {(["meetingStart", "meetingEnd"] as const).map(
+                            (name) => (
+                                <div key={name} className="flex flex-col gap-2">
+                                    <Label htmlFor={name}>
+                                        {t(`meeting.${name}`)}
+                                    </Label>
+                                    <Input
+                                        id={name}
+                                        type="time"
+                                        className="h-10"
+                                        {...invalid(name)}
+                                        {...register(name)}
+                                    />
+                                </div>
+                            ),
+                        )}
+                    </div>
+                    {error("meetingWeekday")}
+                    {error("meetingStart")}
+                    {error("meetingEnd")}
+                </fieldset>
+            )}
             <div>
                 <Button
                     type="submit"
