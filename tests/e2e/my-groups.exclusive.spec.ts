@@ -8,11 +8,12 @@ import { signInAs } from "./helpers/supabase-session";
 test.skip(!process.env.SUPABASE_SECRET_KEY, "needs Supabase local");
 
 // Seed: the fake Leader is Lê Hoàng Long (…03), lead of Hai Chau; Hoàng Gia Huy (…11) is
-// its deputy; Mary Smith (…08) is in Son Tra, not Hai Chau.
+// its deputy; Mary Smith (…08) is in Son Tra, not Hai Chau; Võ Văn Dũng (…06) is in
+// no cell group.
 const HAI_CHAU = "dddddddd-0000-4000-8000-000000000001";
 const LONG = "bbbbbbbb-0000-4000-8000-000000000003";
 const HUY = "bbbbbbbb-0000-4000-8000-000000000011";
-const MARY = "bbbbbbbb-0000-4000-8000-000000000008";
+const DUNG = "bbbbbbbb-0000-4000-8000-000000000006";
 
 test("the lead sees contact details, adds and removes a member, but not leads or deputies", async ({
     page,
@@ -58,37 +59,47 @@ test("the lead sees contact details, adds and removes a member, but not leads or
         ).toHaveCount(0);
         await expect(page.getByRole("combobox")).toHaveCount(0);
 
-        // Someone from another group, found in the church list.
+        // Someone already in another cell group cannot join (004 v1.6, T037).
         const add = page.getByRole("region", { name: "Add a person" });
-        await expect(async () => {
-            await add.getByLabel("Find a person by name").fill("mary smith");
-            await add.getByRole("button", { name: "Find" }).click();
-            await add
-                .getByRole("button", { name: "Choose Mary Smith" })
-                .click({ timeout: 2_000 });
-        }).toPass();
+        const choose = async (query: string, name: string) =>
+            expect(async () => {
+                await add.getByLabel("Find a person by name").fill(query);
+                await add.getByRole("button", { name: "Find" }).click();
+                await add
+                    .getByRole("button", { name: `Choose ${name}` })
+                    .click({ timeout: 2_000 });
+            }).toPass();
+        await choose("mary smith", "Mary Smith");
+        await add.getByRole("button", { name: "Add to group" }).click();
+        await expect(add.getByRole("alert")).toHaveText(
+            "This person is already in the cell group Son Tra group (fake). Each person is in one cell group only: take them out of that group first.",
+        );
+        await expect(members.locator("[data-member]")).toHaveCount(4);
+
+        // Someone in no cell group, found in the church list.
+        await choose("vo van dung", "Võ Văn Dũng");
         await add.getByRole("button", { name: "Add to group" }).click();
         await expect(members.locator("[data-member]")).toHaveCount(5);
-        await expect(members).toContainText("Mary Smith · Member");
+        await expect(members).toContainText("Võ Văn Dũng · Member");
 
         await members
-            .getByRole("button", { name: "Remove Mary Smith from the group" })
+            .getByRole("button", { name: "Remove Võ Văn Dũng from the group" })
             .click();
         await page
             .getByRole("alertdialog")
             .getByRole("button", { name: "Remove" })
             .click();
         await expect(members.locator("[data-member]")).toHaveCount(4);
-        await expect(members).not.toContainText("Mary Smith");
-        // History is kept: she joined and left today.
+        await expect(members).not.toContainText("Võ Văn Dũng");
+        // History is kept: he joined and left today.
         expect(
             queryLocal<{ n: number }>(
-                `select count(*)::int as n from public.group_members where group_id = '${HAI_CHAU}' and person_id = '${MARY}' and ended_on is not null`,
+                `select count(*)::int as n from public.group_members where group_id = '${HAI_CHAU}' and person_id = '${DUNG}' and ended_on is not null`,
             )[0].n,
         ).toBe(1);
     } finally {
         queryLocal(
-            `delete from public.group_members where group_id = '${HAI_CHAU}' and person_id = '${MARY}' and created_at >= '${now}' returning id`,
+            `delete from public.group_members where group_id = '${HAI_CHAU}' and person_id = '${DUNG}' and created_at >= '${now}' returning id`,
         );
     }
 });

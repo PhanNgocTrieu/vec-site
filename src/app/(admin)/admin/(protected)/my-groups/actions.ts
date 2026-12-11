@@ -2,14 +2,17 @@
 
 import { z } from "zod";
 import { requirePermission } from "@/lib/auth/permissions";
+import { parseGroupLimit, type GroupLimit } from "@/lib/members/group-limits";
 import { lookupPeople, type PersonChoice } from "@/lib/members/lookup";
 import { createClient } from "@/lib/supabase/server";
 import { todayIso } from "@/lib/validation/person";
 
 export type MyGroupActionError =
-    "notFound" | "forbidden" | "alreadyIn" | "failed";
+    "notFound" | "forbidden" | "alreadyIn" | "limit" | "failed";
 export type MyGroupActionResult =
-    { ok: true } | { ok: false; error: MyGroupActionError };
+    | { ok: true }
+    // limit: the group limit the change would break (plan D33).
+    | { ok: false; error: MyGroupActionError; limit?: GroupLimit };
 
 const isUuid = (id: string) => z.uuid().safeParse(id).success;
 
@@ -72,6 +75,8 @@ export async function addToMyGroup(
         p_role: "member",
         p_on: todayIso(),
     });
+    const limit = parseGroupLimit(error);
+    if (limit) return { ok: false, error: "limit", limit };
     return error ? failure(error.code, "Add to my group") : { ok: true };
 }
 

@@ -1662,6 +1662,14 @@ export type Database = {
                 };
                 Returns: undefined;
             };
+            check_group_limits: {
+                Args: {
+                    p_group_id: string;
+                    p_person_id: string;
+                    p_role: string;
+                };
+                Returns: undefined;
+            };
             close_period: { Args: { p_month: string }; Returns: undefined };
             confirm_offering_count: {
                 Args: { p_id: string; p_version: number };
@@ -1674,6 +1682,15 @@ export type Database = {
             contact_mark_sent: {
                 Args: { p_submission_id: string };
                 Returns: undefined;
+            };
+            current_groups_of_kind: {
+                Args: {
+                    p_except_group_id: string;
+                    p_kind: string;
+                    p_leads_only: boolean;
+                    p_person_id: string;
+                };
+                Returns: Json;
             };
             erase_person: {
                 Args: { p_person_id: string; p_typed_name: string };
@@ -1736,6 +1753,15 @@ export type Database = {
                     id: string;
                     mine: boolean;
                     updated_at: string;
+                }[];
+            };
+            group_limit_violations: {
+                Args: Record<PropertyKey, never>;
+                Returns: {
+                    full_name: string;
+                    groups: Json;
+                    person_id: string;
+                    rule: string;
                 }[];
             };
             group_roster: {

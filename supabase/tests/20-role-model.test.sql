@@ -165,7 +165,7 @@ select is(public.my_group_role('dddddddd-0000-4000-8000-000000000001'), 'lead', 
 select is(public.my_group_role('dddddddd-0000-4000-8000-000000000002'), null, 'leader: no role in Sơn Trà');
 select is_empty('select public.managed_group_ids()', 'leader: manages no group');
 select lives_ok(
-    $$select public.change_group_role((select hai_chau from ids), 'bbbbbbbb-0000-4000-8000-000000000015', 'member', '2026-12-01')$$,
+    $$select public.change_group_role((select hai_chau from ids), 'bbbbbbbb-0000-4000-8000-000000000014', 'member', '2026-12-01')$$,
     'lead adds a member to his group');
 select lives_ok(
     $$select public.change_group_role((select hai_chau from ids), 'bbbbbbbb-0000-4000-8000-000000000007', null, '2026-12-01')$$,
@@ -189,10 +189,10 @@ reset role;
 select results_eq(
     $$select person_id::text, role, ended_on from public.group_members
       where group_id = 'dddddddd-0000-4000-8000-000000000001'
-        and person_id in ('bbbbbbbb-0000-4000-8000-000000000015', 'bbbbbbbb-0000-4000-8000-000000000007')
+        and person_id in ('bbbbbbbb-0000-4000-8000-000000000014', 'bbbbbbbb-0000-4000-8000-000000000007')
       order by person_id$$,
     $$values ('bbbbbbbb-0000-4000-8000-000000000007', 'member'::text, '2026-12-01'::date),
-             ('bbbbbbbb-0000-4000-8000-000000000015', 'member'::text, null::date)$$,
+             ('bbbbbbbb-0000-4000-8000-000000000014', 'member'::text, null::date)$$,
     'the lead''s changes are saved with history');
 select is(
     (select actor_id from audit.log where table_name = 'public.group_members' order by id desc limit 1),
