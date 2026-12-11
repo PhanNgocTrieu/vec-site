@@ -872,7 +872,11 @@
             "archived": "Nhóm này đã lưu trữ, không nhận thêm thành viên.",
             "hasMembers": "Gỡ hết thành viên trước khi lưu trữ nhóm.",
             "failed": "Có lỗi xảy ra. Vui lòng thử lại.",
-            "limit": "Thay đổi này vượt giới hạn nhóm."
+            "limit": "Thay đổi này vượt giới hạn nhóm.",
+            "meetingIncomplete": "Chọn thứ, giờ bắt đầu và kết thúc, hoặc để trống cả ba.",
+            "meetingEndBeforeStart": "Giờ kết thúc phải sau giờ bắt đầu.",
+            "invalidTime": "Nhập giờ dạng 18:00.",
+            "scheduleConflict": "Ban này sinh hoạt cùng giờ với một ban khác của người này."
         },
         "listTitle": {
             "small_group": "Nhóm nhỏ",
@@ -887,6 +891,28 @@
                 "ministry": "Ở hơn hai ban ngành",
                 "ministryLead": "Trưởng hoặc Phó của hơn một ban ngành"
             }
+        },
+        "meeting": {
+            "legend": "Giờ sinh hoạt",
+            "hint": "Ban sinh hoạt vào lúc nào mỗi tuần. Để trống nếu không có giờ cố định.",
+            "weekday": "Thứ",
+            "none": "Chưa đặt",
+            "meetingStart": "Bắt đầu",
+            "meetingEnd": "Kết thúc",
+            "label": "Sinh hoạt",
+            "when": "{day} {start}–{end}",
+            "weekdays": {
+                "1": "Thứ Hai",
+                "2": "Thứ Ba",
+                "3": "Thứ Tư",
+                "4": "Thứ Năm",
+                "5": "Thứ Sáu",
+                "6": "Thứ Bảy",
+                "7": "Chủ Nhật"
+            },
+            "conflictGroup": "{name} ({when})",
+            "conflict": "Người này đang ở ban ngành sinh hoạt cùng giờ: {groups}. Vẫn thêm?",
+            "addAnyway": "Vẫn thêm"
         }
     },
     "OrgChart": {
@@ -1058,7 +1084,8 @@
             "forbidden": "Bạn không còn đổi được nhóm này. Có thể bạn không còn là Trưởng nhóm.",
             "alreadyIn": "Người này đã ở trong nhóm.",
             "failed": "Có lỗi xảy ra. Vui lòng thử lại.",
-            "limit": "Thay đổi này vượt giới hạn nhóm."
+            "limit": "Thay đổi này vượt giới hạn nhóm.",
+            "scheduleConflict": "Ban này sinh hoạt cùng giờ với một ban khác của người này."
         },
         "groupTitle": "Nhóm của tôi",
         "pic": "Đảm nhiệm (PIC)",

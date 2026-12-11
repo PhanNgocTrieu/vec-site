@@ -239,3 +239,84 @@ test("one cell group per person: a second one is refused, and older rows are lis
         );
     }
 });
+
+test("department meeting times: set on the form, and a same-time warning before adding someone (T038)", async ({
+    page,
+    context,
+    baseURL,
+}) => {
+    const id = (nameEn: string) =>
+        queryLocal<{ id: string }>(
+            `select id from public.groups where name_en = '${nameEn}'`,
+        )[0].id;
+    const media = id("Media Team");
+    const worship = id("Worship Team");
+    // Seed: Emily Fake (…14) is in Media, not in Worship.
+    const EMILY = "bbbbbbbb-0000-4000-8000-000000000014";
+    const [{ now }] = queryLocal<{ now: string }>("select now()::text as now");
+
+    async function setMeeting(
+        groupId: string,
+        day: string,
+        from: string,
+        to: string,
+    ) {
+        await page.goto(`/admin/groups/${groupId}`);
+        const form = page.getByRole("form", { name: "Group details" });
+        await form.getByLabel("Day").selectOption({ label: day });
+        await form.getByLabel("Starts at").fill(from);
+        await form.getByLabel("Ends at").fill(to);
+        await form.getByRole("button", { name: "Save" }).click();
+        await expect(form.getByText("Saved.")).toBeVisible();
+        await page.reload();
+        await expect(page.locator("[data-meeting]")).toHaveText(
+            `Meets: ${day} ${from}–${to}`,
+        );
+    }
+
+    try {
+        await signInAs(context, fakeUsers.secretary, baseURL!);
+        // An incomplete time is refused on the form.
+        await page.goto(`/admin/groups/${media}`);
+        const form = page.getByRole("form", { name: "Group details" });
+        await form.getByLabel("Day").selectOption({ label: "Saturday" });
+        await form.getByRole("button", { name: "Save" }).click();
+        await expect(
+            form.getByText(
+                "Choose the day, start and end, or leave all three empty.",
+            ),
+        ).toBeVisible();
+
+        await setMeeting(media, "Saturday", "18:00", "20:00");
+        await setMeeting(worship, "Saturday", "19:00", "21:00");
+
+        // Emily joins Worship: Media meets at the same time. A warning, then added.
+        await page.goto(`/admin/groups/${worship}`);
+        const add = page.getByRole("region", { name: "Add a person" });
+        await add.getByLabel("Find a person by name").fill("Emily Fake");
+        await add.getByRole("button", { name: "Find" }).click();
+        await add.getByRole("button", { name: "Choose Emily Fake" }).click();
+        await add.getByRole("button", { name: "Add to group" }).click();
+        await expect(add.getByRole("alert")).toHaveText(
+            /This person is in a department that meets at the same time: Media Team \(Saturday 18:00–20:00\)\. Add them anyway\?/,
+        );
+        expect(
+            queryLocal<{ n: number }>(
+                `select count(*)::int as n from public.group_members where group_id = '${worship}' and person_id = '${EMILY}' and ended_on is null`,
+            )[0].n,
+        ).toBe(0);
+        await add.getByRole("button", { name: "Add anyway" }).click();
+        await expect(
+            page
+                .getByRole("region", { name: "Members" })
+                .getByRole("link", { name: "Emily Fake" }),
+        ).toBeVisible();
+    } finally {
+        queryLocal(
+            `delete from public.group_members where group_id = '${worship}' and person_id = '${EMILY}' and created_at >= '${now}' returning id`,
+        );
+        queryLocal(
+            `update public.groups set meeting_weekday = null, meeting_start = null, meeting_end = null where id in ('${media}', '${worship}') returning id`,
+        );
+    }
+});
