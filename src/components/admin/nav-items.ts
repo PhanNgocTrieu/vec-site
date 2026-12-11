@@ -225,3 +225,24 @@ export function navSections(
         items: items.filter((i) => i.section === section),
     })).filter((s) => s.items.length > 0);
 }
+
+/**
+ * The entry to mark as the current page: the one whose link is the page itself or the
+ * longest one the page sits under, so /admin/finance/requests marks Expense requests and
+ * not also Finance overview (/admin/finance). The dashboard (/admin) only on itself.
+ */
+export function currentNavHref(
+    pathname: string,
+    items: readonly Pick<NavItem, "href">[],
+): string | null {
+    let best: string | null = null;
+    for (const { href } of items) {
+        const matches =
+            href === "/admin"
+                ? pathname === href
+                : pathname === href || pathname.startsWith(`${href}/`);
+        if (matches && (best === null || href.length > best.length))
+            best = href;
+    }
+    return best;
+}
