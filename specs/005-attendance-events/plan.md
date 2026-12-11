@@ -182,6 +182,7 @@ Bảng gắn `audit.log_change()`: như D17.
 ## 8. Rủi ro và điểm cần kiểm chứng sớm
 
 1. **S1: `pg_cron` trên Supabase local và staging.**
+   - **Kết quả (T005, 2026-12-12):** local đạt (extension bật bằng migration, job `purge-event-registrations` có trong `cron.job`, pgTAP 44). Staging: xem dòng dưới sau khi đẩy migration.
    - Kiểm chứng: bật extension trong migration, lên lịch một job, chạy thử trên staging.
    - Dự phòng: một workflow GitHub Actions chạy mỗi ngày, gọi hàm bằng một khóa chỉ dùng cho việc này. Cần bạn đồng ý vì là cách làm mới.
 2. **S2: trang công khai đọc Supabase mà vẫn tĩnh** (lần đầu): `'use cache'`, `cacheTag`, `revalidateTag` với Cache Components của Next 16, và bản build production.

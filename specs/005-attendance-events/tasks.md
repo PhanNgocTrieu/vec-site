@@ -68,7 +68,7 @@
   - **Hoàn thành khi**: `pnpm db:test` xanh.
   - Xong 2026-12-12. Migration `20261212130000_attendance_summary.sql`: `attendance_year_summary(year, kind)` (mỗi người một dòng, kèm các nhóm của họ trong năm) và `sunday_year_totals(year)`. pgTAP `42-attendance-summary` 16 ý.
 
-- [ ] **T004: Sự kiện và đăng ký (D11–D13, D16)**
+- [x] **T004: Sự kiện và đăng ký (D11–D13, D16)**
   - Migration `events`:
     - bảng `events`, `event_registrations`, `event_registration_attempts`;
     - hàm `can_manage_event()`, `register_for_event()`, `promote_registration()`, `cancel_registration()`, `mark_registration_attended()`, `event_registration_attempt()`;
@@ -82,14 +82,16 @@
     - quyền: Media chỉ sự kiện công khai, Trưởng/Phó chỉ sự kiện nội bộ của nhóm mình, Thư ký mọi sự kiện;
     - sự kiện đã có đăng ký thì không xóa được.
   - **Hoàn thành khi**: `pnpm db:test` xanh.
+  - Xong 2026-12-12. Migration `20261212140000_events.sql`: `events`, `event_registrations`, `event_registration_attempts`; `can_manage_event_as()`, `can_manage_event()`, `event_seats_taken()`, `register_for_event()` (đường công khai chỉ qua secret key; trả `registered`, `waitlisted`, `duplicate`, `closed`), `promote_registration()`, `cancel_registration()`, `mark_registration_attended()`, `event_registration_attempt()`. Thứ tự danh sách chờ theo `created_at` là `clock_timestamp()` (đúng thứ tự gửi kể cả trong một transaction). Khách (anon) đọc sự kiện công khai đã đăng (chỉ các cột công khai). pgTAP `43-events` 30 ý.
 
-- [ ] **T005: Spike `pg_cron`: tự xóa thông tin đăng ký sau 90 ngày (D15, S1)**
+- [x] **T005: Spike `pg_cron`: tự xóa thông tin đăng ký sau 90 ngày (D15, S1)**
   - Migration `event_purge`: bật `pg_cron`; hàm `purge_event_registrations()`; lịch chạy mỗi ngày.
   - pgTAP `44-event-purge.test.sql`: đăng ký của sự kiện đã qua 90 ngày mất tên, email, điện thoại, câu trả lời, và nhật ký cũng bỏ các trường đó; trạng thái, số người đi cùng, đã đến vẫn còn; sự kiện chưa đủ 90 ngày không bị đụng tới.
   - Sau khi merge: kiểm tra job có trong `cron.job` trên staging. Ghi kết quả S1 vào plan mục 8. Nếu không chạy được thì dừng và hỏi chủ dự án.
   - **Hoàn thành khi**: pgTAP xanh; job chạy được trên staging.
+  - Xong 2026-12-12. Migration `20261212150000_event_purge.sql`: `pg_cron`, `purge_event_registrations()`, lịch `17 19 * * *` (02:17 giờ Việt Nam). pgTAP `44-event-purge` 8 ý. S1 ở local đạt; staging kiểm sau khi merge (plan mục 8).
 
-- [ ] **T006: Dữ liệu giả điểm danh và sự kiện**
+- [x] **T006: Dữ liệu giả điểm danh và sự kiện**
   - `fake-data/seed/11-attendance.sql`:
     - ngày bắt đầu lùi về 2026-10-01;
     - buổi Chúa Nhật, buổi nhóm nhỏ, buổi ban ngành theo ngày tương đối, có buổi trong hạn và buổi ngoài hạn 7 ngày;
@@ -98,6 +100,7 @@
   - `fake-data/seed/12-events.sql`: sự kiện công khai còn chỗ, sự kiện đã đầy có danh sách chờ, sự kiện nội bộ của một ban ngành, sự kiện đã qua 90 ngày.
   - `check:no-fake-data` đếm thêm người mới và đăng ký có email giả. Cập nhật `fake-data/README.md`.
   - **Hoàn thành khi**: `pnpm db:reset` chạy sạch; `pnpm db:test` và e2e đầy đủ xanh.
+  - Xong 2026-12-12. `fake-data/seed/11-attendance.sql`, `12-events.sql` (ngày bắt đầu lùi 75 ngày theo hôm nay thay vì cố định 2026-10-01, để dữ liệu giả luôn dùng được). `check:no-fake-data` đếm thêm người mới, sự kiện, đăng ký giả (`FAKE_ATTENDANCE_IDS` trong `scripts/ops.mts`). Các test pgTAP 16, 40, 41, 43, 44 chỉ đếm dữ liệu của chính test.
 
 ## B. Giao diện
 
