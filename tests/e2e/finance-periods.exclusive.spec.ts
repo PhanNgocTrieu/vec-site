@@ -98,6 +98,17 @@ test("the Treasurer closes the month, nothing changes in it, then a Core Team me
             await expect(deaconRow).toContainText("Đang mở");
             await expect(deaconRow).toContainText("Fake Deacon mở lại");
             await expect(deaconRow).toContainText("Sửa khoản chi ghi nhầm");
+
+            // T013: the report of the month says it was reopened, by whom and why.
+            await deaconPage.goto(
+                `/admin/finance/reports?period=month&month=${month}`,
+            );
+            await expect(
+                deaconPage.locator("[data-period-status]"),
+            ).toContainText("Đang mở");
+            await expect(deaconPage.locator("[data-reopened]")).toContainText(
+                "Fake Deacon: Sửa khoản chi ghi nhầm",
+            );
         } finally {
             await deacon.close();
         }

@@ -47,6 +47,7 @@ Rules:
 - `supabase/migrations/`: all schema changes as migrations. Never change the schema by hand in the dashboard.
 - `fake-data/`: the **only** place for fake data (seed SQL, test accounts, test fixtures, sample Excel files for import). Do not put fake data anywhere else. Fake data must never be loaded into production.
 - `docs/church/`: church documents that are already public (vision, mission...), kept as sources for site content. Never confidential material.
+- `docs/finance/`: user guides for the finance pages (Vietnamese). No real figures or names.
 - `private/` (git-ignored, local only): confidential reference files that must never be committed.
 - `bugs/` (git-ignored except its README): screenshots the owner drops in when reporting a bug; delete them once fixed.
 - `brand/`: logo and brand assets. Chosen logo: `logo-b-multiplying-cross.svg` (navy #1B2A4E, gold #E0A326).
@@ -83,6 +84,7 @@ Religious affiliation is sensitive personal data under Vietnamese law. Treat all
 - Closed accounting periods are read-only.
 - Funds are configuration data, never hard-coded.
 - Money is stored as integer VND (`bigint`). Never use floating point for money.
+- Two levels of reading (006, `001` v0.8 matrix): `finance.view` (Treasurer, Head Unit, Core Team Leader, Core Team) reads entries, donors, receipts, reports and exports, through RLS; every other admin user has only `finance.summary`, which reads no finance table and gets totals from `finance_summary()` (`security definer`). The Personnel (Staff Team) position holds exactly `admin.access`, `finance.summary` and `expense_requests.create`. Comments and reviews on monthly reports follow `can_comment_finance()` (`finance.comment`, or the Core Team member the Treasury group reports to). Pages under `/admin/finance/`; guide for the Treasurer: `docs/finance/huong-dan-thu-quy.md`.
 
 ## UI
 

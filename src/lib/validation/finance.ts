@@ -196,3 +196,16 @@ export const payRequestSchema = z.object({
     note: name(NOTE_MAX),
 });
 export type PayRequestInput = z.input<typeof payRequestSchema>;
+
+// Matches the check on public.finance_report_comments (migration finance_reports).
+export const REPORT_COMMENT_MAX = 2000;
+
+/** A comment on a monthly report (US10): the text only; the month comes from the page. */
+export const reportCommentSchema = z.object({
+    body: z
+        .string()
+        .trim()
+        .min(1, "commentRequired")
+        .max(REPORT_COMMENT_MAX, "commentTooLong"),
+});
+export type ReportCommentInput = z.input<typeof reportCommentSchema>;

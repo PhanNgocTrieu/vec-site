@@ -83,14 +83,14 @@
   - Gửi, hủy, danh sách của tôi; chờ duyệt cho Core Team, Core Team Leader, Head Unit; Thủ quỹ chi.
   - **Hoàn thành khi**: e2e Trưởng nhóm gửi, Core Team duyệt, Thủ quỹ chi, người gửi thấy đã chi; không tự duyệt; `check:ui` sạch.
 
-- [ ] **T013: Báo cáo, xuất file, bình luận (US9, US10)**
+- [x] **T013: Báo cáo, xuất file, bình luận (US9, US10)**
   - Báo cáo tháng, quý, năm (biểu đồ CSS); Xuất Excel, file chi tiết chi tiêu quý; trang in; bình luận và đối chiếu.
   - Kiểm chứng S3, S4, ghi vào plan.
   - **Hoàn thành khi**: e2e báo cáo, tải Excel và đọc lại, trang in, bình luận; `check:ui` sạch.
 
 ## C. Tài liệu
 
-- [ ] **T014: Tài liệu**
+- [x] **T014: Tài liệu**
   - `CLAUDE.md` (Permissions: hai mức xem tài chính, Nhân sự), README nếu có lệnh mới, roadmap trạng thái `006`, hướng dẫn Thủ quỹ bắt đầu dùng ở production (`docs/`).
   - **Hoàn thành khi**: `pnpm format:check`, `check:i18n` sạch.
 

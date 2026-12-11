@@ -16,6 +16,7 @@ export type NavKey =
     | "offeringCounts"
     | "ledger"
     | "expenseRequests"
+    | "financeReports"
     | "accountingPeriods"
     | "financeSettings"
     | "account"
@@ -129,6 +130,12 @@ export const NAV_ITEMS: readonly (NavItem & {
             "expense_requests.review",
             "finance.view",
         ],
+    },
+    {
+        key: "financeReports",
+        href: "/admin/finance/reports",
+        section: "finance",
+        permission: "finance.view",
     },
     {
         key: "accountingPeriods",

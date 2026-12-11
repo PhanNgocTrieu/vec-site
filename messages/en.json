@@ -264,6 +264,7 @@
             "offeringCounts": "Offering counts",
             "ledger": "Ledger",
             "expenseRequests": "Expense requests",
+            "financeReports": "Reports",
             "accountingPeriods": "Accounting periods",
             "financeSettings": "Finance settings",
             "serving": "Serving",
@@ -1822,6 +1823,152 @@
                 "paid": "Payment recorded."
             }
         },
+        "reports": {
+            "title": "Finance reports",
+            "intro": "Income, spending and balances of each fund for a month, a quarter or a year. Voided entries are listed apart and never counted.",
+            "kindNav": "Report period",
+            "kinds": {
+                "month": "Month",
+                "quarter": "Quarter",
+                "year": "Year"
+            },
+            "periodNav": "Choose the period",
+            "previous": "Earlier period",
+            "next": "Later period",
+            "period": {
+                "month": "{month}",
+                "quarter": "Quarter {quarter}, {year}",
+                "year": "Year {year}"
+            },
+            "actions": {
+                "label": "Files",
+                "excel": "Export Excel",
+                "print": "Print / PDF",
+                "expensesExcel": "Quarter expenses (Excel)",
+                "expensesPrint": "Quarter expenses (print)"
+            },
+            "status": {
+                "open": "Open",
+                "closed": "Closed",
+                "closedBy": "Closed on {time} by {name}.",
+                "reopenedBy": "Reopened on {time} by {name}: {reason}",
+                "someone": "someone"
+            },
+            "funds": {
+                "title": "Funds",
+                "caption": "Opening balance, income, spending, transfers and closing balance of each fund",
+                "total": "All funds",
+                "archived": "{name} (archived)",
+                "columns": {
+                    "fund": "Fund",
+                    "opening": "Opening balance (VND)",
+                    "openingEntries": "Opening entries (VND)",
+                    "income": "Income (VND)",
+                    "expense": "Spending (VND)",
+                    "transferIn": "Transfers in (VND)",
+                    "transferOut": "Transfers out (VND)",
+                    "transfers": "Transfers (VND)",
+                    "closing": "Closing balance (VND)"
+                }
+            },
+            "categories": {
+                "incomeTitle": "Income by category",
+                "expenseTitle": "Spending by category",
+                "incomeCaption": "Income of the period by category",
+                "expenseCaption": "Spending of the period by category",
+                "category": "Category",
+                "amount": "Amount (VND)",
+                "none": "No category",
+                "total": "Total",
+                "empty": "Nothing in this period."
+            },
+            "months": {
+                "title": "By month",
+                "caption": "Income and spending of each month",
+                "month": "Month",
+                "income": "Income (VND)",
+                "expense": "Spending (VND)",
+                "total": "Total",
+                "fundFilter": "Show one fund",
+                "allFunds": "All funds"
+            },
+            "chart": {
+                "title": "Income and spending by month",
+                "income": "Income",
+                "expense": "Spending",
+                "note": "The same numbers are in the table “By month”."
+            },
+            "voided": {
+                "title": "Voided entries",
+                "caption": "Entries of the period that were voided, with the reason",
+                "intro": "Kept for the record; they do not count in any total.",
+                "empty": "No voided entries in this period.",
+                "columns": {
+                    "date": "Date",
+                    "fund": "Fund",
+                    "kind": "Kind",
+                    "amount": "Amount (VND)",
+                    "description": "Description",
+                    "reason": "Reason"
+                }
+            },
+            "expenses": {
+                "title": "Expenses of the quarter",
+                "caption": "Every expense of the quarter, by date",
+                "empty": "No expenses in this quarter.",
+                "total": "Total",
+                "columns": {
+                    "date": "Date",
+                    "fund": "Fund",
+                    "category": "Category",
+                    "account": "Money account",
+                    "description": "Description",
+                    "amount": "Amount (VND)"
+                }
+            },
+            "emptyTitle": "No funds yet",
+            "emptyBody": "The Treasurer adds the church's funds in Finance settings.",
+            "file": {
+                "reportTitle": "Finance report: {period}",
+                "expensesTitle": "Expenses: {period}",
+                "exportedAt": "Exported on {time}",
+                "exportedBy": "Exported by {name}",
+                "amountsNote": "Amounts in VND. Voided entries are not counted.",
+                "reportSheet": "Report",
+                "expensesSheet": "Expenses",
+                "reportName": "Finance report {key}",
+                "expensesName": "Expenses {key}"
+            },
+            "print": {
+                "back": "Back to the report",
+                "print": "Print or save as PDF",
+                "hint": "In the print window, choose “Save as PDF” to keep a PDF file."
+            },
+            "comments": {
+                "title": "Comments",
+                "intro": "Questions and answers on this month's report. Comments never change the numbers; you can edit what you wrote, and nothing is deleted.",
+                "readOnly": "The Treasurer, the Head Unit, the Core Team Leader and the Core Team member the Treasury team reports to can comment here.",
+                "empty": "No comments yet.",
+                "write": "Write a comment",
+                "post": "Post comment",
+                "you": "(you)",
+                "formerUser": "A former user",
+                "edited": "edited",
+                "edit": "Edit",
+                "editLabel": "Edit your comment from {when}",
+                "editField": "Your comment",
+                "save": "Save",
+                "cancel": "Cancel"
+            },
+            "review": {
+                "title": "Checked",
+                "none": "Nobody has marked this month as checked yet.",
+                "by": "Checked by {name} on {time}",
+                "formerUser": "a former user",
+                "button": "Mark as checked",
+                "hint": "After you have gone through this month's report and its entries."
+            }
+        },
         "errors": {
             "invalid": "Some details are not valid. Check them and try again.",
             "notFound": "This item no longer exists. Reload the page.",
@@ -1855,7 +2002,9 @@
             "fileWrongType": "Only PDF, JPG or PNG files.",
             "fileEmpty": "Choose a file.",
             "earlierOpen": "Close the earlier months first.",
-            "laterClosed": "Reopen the later months first."
+            "laterClosed": "Reopen the later months first.",
+            "commentRequired": "Write something first.",
+            "commentTooLong": "A comment can be at most 2,000 characters."
         }
     }
 }

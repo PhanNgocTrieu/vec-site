@@ -164,6 +164,12 @@ Ai làm được gì (chi tiết: `specs/004-members/spec.md`, `specs/001-founda
 
 **Import danh sách thật** (T017, chưa làm: chờ định dạng file Excel): trang `/admin/people/import` sẽ đọc file ngay trong trình duyệt, xem trước, báo lỗi từng dòng và người trùng trước khi ghi. File Excel thật chỉ để ở máy, không bao giờ đưa vào repo.
 
+## 8c. Tài chính (feature 006)
+
+Phần **Tài chính** của menu: Tổng quan tài chính, Kiểm đếm, Sổ quỹ, Đề nghị chi, Báo cáo, Kỳ kế toán, Cài đặt tài chính. Hướng dẫn từng bước cho Thủ quỹ, Người kiểm đếm và Core Team (cài đặt lần đầu, kiểm đếm, ghi sổ, đề nghị chi, khóa sổ, báo cáo, xuất Excel và PDF): [docs/finance/huong-dan-thu-quy.md](docs/finance/huong-dan-thu-quy.md).
+
+Trước khi dùng thật trên production: Quản trị hệ thống gắn nhiệm vụ Thủ quỹ và Người kiểm đếm (ít nhất hai người); Thủ quỹ nhập quỹ, tài khoản tiền, loại thu chi, số dư đầu kỳ và chọn Ban Thủ Quỹ (mục 2 của hướng dẫn). Không bao giờ xóa dữ liệu tài chính: hủy kèm lý do, hoặc lưu trữ.
+
 ## 9. Sửa nội dung trang công khai
 
 Nội dung trang công khai nằm trong repo và được sửa **qua PR** (cho đến khi có màn hình quản lý nội dung ở `003-cms`). Có hai loại:

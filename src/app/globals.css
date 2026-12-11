@@ -162,4 +162,25 @@
     body {
         background: var(--surface) !important;
     }
+    /* Long tables (006 finance reports, plan D17): whole width, the header row repeated on
+       each page, no row split across two pages. */
+    [data-slot="table-container"] {
+        overflow: visible !important;
+    }
+    [data-slot="table-head"] {
+        position: static !important;
+        white-space: normal !important;
+    }
+    /* Coloured marks that carry meaning (the year chart) print even without "background
+       graphics". */
+    [data-print="color"] {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+    thead {
+        display: table-header-group;
+    }
+    tr {
+        break-inside: avoid;
+    }
 }
