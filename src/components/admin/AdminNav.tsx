@@ -29,7 +29,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useId } from "react";
 import { cn } from "@/lib/utils";
-import { navSections, type NavItem, type NavKey } from "./nav-items";
+import {
+    currentNavHref,
+    navSections,
+    type NavItem,
+    type NavKey,
+} from "./nav-items";
 
 const ICONS: Record<NavKey, LucideIcon> = {
     dashboard: LayoutDashboard,
@@ -70,6 +75,8 @@ export function AdminNav({
 }) {
     const t = useTranslations("Admin.nav");
     const id = useId();
+    // One entry only, even when a page sits under several (finance pages).
+    const currentHref = currentNavHref(usePathname(), items);
 
     return (
         <nav aria-label={t("label")} className="flex flex-col gap-5">
@@ -98,6 +105,7 @@ export function AdminNav({
                                         <NavLink
                                             key={item.key}
                                             item={item}
+                                            current={item.href === currentHref}
                                             onNavigate={onNavigate}
                                         />
                                     );
@@ -119,6 +127,9 @@ export function AdminNav({
                                                 <NavLink
                                                     key={s.key}
                                                     item={s}
+                                                    current={
+                                                        s.href === currentHref
+                                                    }
                                                     onNavigate={onNavigate}
                                                 />
                                             ))}
@@ -136,18 +147,15 @@ export function AdminNav({
 
 function NavLink({
     item: { key, href, count },
+    current,
     onNavigate,
 }: {
     item: NavItem;
+    current: boolean;
     onNavigate?: () => void;
 }) {
     const t = useTranslations("Admin.nav");
-    const pathname = usePathname();
     const Icon = ICONS[key];
-    const current =
-        href === "/admin"
-            ? pathname === href
-            : pathname === href || pathname.startsWith(`${href}/`);
     return (
         <li>
             <Link

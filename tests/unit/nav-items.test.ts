@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+    currentNavHref,
     NAV_ITEMS,
     navSections,
     visibleNavItems,
@@ -176,5 +177,36 @@ describe("admin menu", () => {
         for (const { href } of NAV_ITEMS) {
             expect(href === "/admin" || href.startsWith("/admin/")).toBe(true);
         }
+    });
+});
+
+describe("currentNavHref", () => {
+    const items = NAV_ITEMS.map(({ href }) => ({ href }));
+
+    it("marks one entry on a finance page, not also Finance overview", () => {
+        expect(currentNavHref("/admin/finance/requests", items)).toBe(
+            "/admin/finance/requests",
+        );
+        expect(currentNavHref("/admin/finance/requests/abc", items)).toBe(
+            "/admin/finance/requests",
+        );
+        expect(currentNavHref("/admin/finance", items)).toBe("/admin/finance");
+    });
+
+    it("falls back to the closest entry for pages without their own", () => {
+        expect(currentNavHref("/admin/finance/somewhere-new", items)).toBe(
+            "/admin/finance",
+        );
+    });
+
+    it("marks the dashboard only on itself", () => {
+        expect(currentNavHref("/admin", items)).toBe("/admin");
+        expect(currentNavHref("/admin/nothing-here", items)).toBeNull();
+    });
+
+    it("does not match a link that is only a prefix of a word", () => {
+        expect(
+            currentNavHref("/admin/financeX", [{ href: "/admin/finance" }]),
+        ).toBeNull();
     });
 });
