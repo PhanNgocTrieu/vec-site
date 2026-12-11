@@ -108,6 +108,7 @@ tests/unit/attendance-*.test.ts, events-*.test.ts
 - `attendance_group_ids()` (D6). `my_roll_groups()`: các nhóm tôi điểm danh được, theo loại.
 - `save_sunday_count(...)` (D7), `sunday_overview(date)`: số có mặt từng nhóm nhỏ, tổng số, người mới.
 - `add_newcomer_visit(meeting_date, newcomer_id | dữ liệu mới, version)`, `newcomer_matches(...)`, `erase_newcomer(id)` (D8, D9).
+- (Thêm khi làm T002, 2026-12-12) `remove_newcomer_visit()`, `update_newcomer()` (sửa thông tin có nhật ký, spec US2), `newcomer_list()` (danh sách cho `newcomers.view`). Gợi ý trùng so tên không dấu trùng khớp, điện thoại, email, như `possible_duplicates()` thực tế; không dùng trigram, không cần cột `search_text`.
 - `attendance_year_summary(year, kind)`, `sunday_year_totals(year)` (D3).
 - `register_for_event(...)`, `promote_registration(id)`, `cancel_registration(id)`, `mark_registration_attended(id, attended)`, `can_manage_event(id)` (D12, D16).
 - `event_registration_attempt(submission_id, source_hash)` (D13), `purge_event_registrations()` (D15).

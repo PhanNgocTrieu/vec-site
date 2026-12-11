@@ -84,7 +84,7 @@ Religious affiliation is sensitive personal data under Vietnamese law. Treat all
 - Closed accounting periods are read-only.
 - Funds are configuration data, never hard-coded.
 - Money is stored as integer VND (`bigint`). Never use floating point for money.
-- Two levels of reading (006, `001` v0.8 matrix): `finance.view` (Treasurer, Head Unit, Core Team Leader, Core Team) reads entries, donors, receipts, reports and exports, through RLS; every other admin user has only `finance.summary`, which reads no finance table and gets totals from `finance_summary()` (`security definer`). The Personnel (Staff Team) position holds exactly `admin.access`, `finance.summary` and `expense_requests.create`. Comments and reviews on monthly reports follow `can_comment_finance()` (`finance.comment`, or the Core Team member the Treasury group reports to). Pages under `/admin/finance/`; guide for the Treasurer: `docs/finance/huong-dan-thu-quy.md`.
+- Two levels of reading (006, `001` v0.8 matrix): `finance.view` (Treasurer, Head Unit, Core Team Leader, Core Team) reads entries, donors, receipts, reports and exports, through RLS; every other admin user has only `finance.summary`, which reads no finance table and gets totals from `finance_summary()` (`security definer`). The Personnel (Staff Team) position holds exactly `admin.access`, `finance.summary`, `expense_requests.create` and, since 005 (spec v0.8: Personnel ranks with group leads), `newcomers.view`. Comments and reviews on monthly reports follow `can_comment_finance()` (`finance.comment`, or the Core Team member the Treasury group reports to). Pages under `/admin/finance/`; guide for the Treasurer: `docs/finance/huong-dan-thu-quy.md`.
 
 ## UI
 

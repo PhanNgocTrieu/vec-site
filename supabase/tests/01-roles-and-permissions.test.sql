@@ -41,8 +41,12 @@ select set_eq(
           -- 006 T001
           'finance.view', 'finance.summary', 'finance.record', 'finance.manage_funds',
           'finance.manage_categories', 'finance.reopen', 'offering_counts.enter',
-          'expense_requests.create', 'expense_requests.review', 'finance.comment'],
-    '33 permissions (001, 004, 006)'
+          'expense_requests.create', 'expense_requests.review', 'finance.comment',
+          -- 005 T001
+          'attendance.view_all', 'attendance.view_reporting', 'attendance.record_sunday',
+          'attendance.configure', 'newcomers.view', 'newcomers.manage',
+          'events.manage_all', 'events.manage_public'],
+    '41 permissions (001, 004, 006, 005)'
 );
 select is(
     (select count(*)::int from public.positions where name_en = '' or name_vi = ''),
@@ -97,14 +101,19 @@ select set_eq(
         'deacon:finance.reopen', 'deacon:expense_requests.create',
         'deacon:expense_requests.review',
         'leader:finance.summary', 'leader:expense_requests.create',
-        'staff:admin.access', 'staff:finance.summary', 'staff:expense_requests.create'
+        'staff:admin.access', 'staff:finance.summary', 'staff:expense_requests.create',
+        -- 005 T001 (plan 3.2; Personnel ranks with group leads, spec v0.8)
+        'pastoral_team:attendance.view_all', 'pastoral_team:newcomers.view',
+        'core_team_leader:attendance.view_all', 'core_team_leader:newcomers.view',
+        'deacon:attendance.view_reporting', 'deacon:newcomers.view',
+        'leader:newcomers.view', 'staff:newcomers.view'
     ],
     'position permissions match the plan'
 );
 select set_eq(
     $$select permission_code from public.position_permissions where position_code = 'staff'$$,
-    array['admin.access', 'finance.summary', 'expense_requests.create'],
-    'staff (Personnel) has only admin access, the finance summary and expense requests (006)'
+    array['admin.access', 'finance.summary', 'expense_requests.create', 'newcomers.view'],
+    'staff (Personnel) has only admin access, the finance summary, expense requests (006) and newcomers (005)'
 );
 select set_eq(
     'select responsibility_code || '':'' || permission_code from public.responsibility_permissions',
@@ -134,7 +143,11 @@ select set_eq(
         'offering_counter:expense_requests.create',
         'secretary:finance.summary', 'secretary:expense_requests.create',
         'media:finance.summary', 'media:expense_requests.create',
-        'system_admin:finance.summary', 'system_admin:expense_requests.create'
+        'system_admin:finance.summary', 'system_admin:expense_requests.create',
+        -- 005 T001 (plan 3.2)
+        'secretary:attendance.view_all', 'secretary:attendance.record_sunday',
+        'secretary:newcomers.view', 'secretary:newcomers.manage', 'secretary:events.manage_all',
+        'media:events.manage_public', 'system_admin:attendance.configure'
     ],
     'responsibility permissions match the plan'
 );
@@ -181,7 +194,7 @@ set local role authenticated;
 set local request.jwt.claims = '{"sub": "00000000-0000-0000-0000-000000000001", "role": "authenticated"}';
 
 select is((select count(*)::int from public.positions), 5, 'signed-in user reads positions');
-select is((select count(*)::int from public.responsibility_permissions), 45, 'signed-in user reads responsibility permissions');
+select is((select count(*)::int from public.responsibility_permissions), 52, 'signed-in user reads responsibility permissions');
 select throws_ok(
     $$insert into public.positions (code, name_en, name_vi, sort_order) values ('boss', 'Boss', 'Sếp', 99)$$,
     '42501',

@@ -11,7 +11,10 @@ $$;
 
 -- T024 adds public.member_change_requests (contact details in the changes).
 -- 006 T001 adds six finance tables, shown to finance.view.
-select is((select count(*)::int from audit.table_permissions where permission_code <> 'finance.view'), 7,
+-- 005 adds attendance and newcomer tables, shown to their own permissions.
+select is((select count(*)::int from audit.table_permissions
+           where permission_code <> 'finance.view'
+             and permission_code not like 'attendance.%' and permission_code not like 'newcomers.%'), 7,
     'seven member tables need an extra permission');
 
 -- Changes: a person edit logged under the Secretary (written as the owner: since plan D31

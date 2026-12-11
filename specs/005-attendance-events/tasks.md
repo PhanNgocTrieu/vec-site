@@ -25,7 +25,7 @@
 
 ## A. Database
 
-- [ ] **T001: Điểm danh: buổi, bảng điểm danh, dòng có mặt, quyền (D1–D6, D10, D17)**
+- [x] **T001: Điểm danh: buổi, bảng điểm danh, dòng có mặt, quyền (D1–D6, D10, D17)**
   - Migration `attendance`:
     - quyền mới và gán theo plan 3.2;
     - bảng `attendance_settings` (một dòng, `2027-01-01`), `meetings`, `attendance_rolls`, `attendance_marks`;
@@ -40,8 +40,9 @@
     - quyền xem: Core Team chỉ thấy nhóm báo cáo cho mình (cả nhóm nhỏ và ban ngành); Head Unit, Core Team Leader, Thư ký thấy tất cả; Thủ quỹ, Media, Quản trị hệ thống không thấy gì;
     - chỉ Quản trị hệ thống sửa được ngày bắt đầu.
   - **Hoàn thành khi**: `pnpm db:test` xanh; e2e đầy đủ xanh (quyền mới không làm vỡ test cũ).
+  - Xong 2026-12-12. Migration `20261212100000_attendance.sql`: 8 quyền mới (cả của T002, T004) và gán theo plan 3.2; `attendance_settings`, `meetings`, `attendance_rolls`, `attendance_marks`; trigger `guard_meeting`, `guard_attendance_roll`; `attendance_today()`, `attendance_start_date()`, `attendance_open()`, `attendance_group_ids()`, `my_roll_groups()`, `set_attendance()`, `open_empty_roll()`, `attendance_roll()` (thành viên vào ngày buổi, cộng khách đã đánh dấu); `open_roll_for_write()` là hàm nội bộ, API không gọi được. RLS chỉ đọc, ghi qua hàm; nhật ký. `src/lib/auth/permissions.ts` thêm 8 mã quyền; `CLAUDE.md`: Nhân sự thêm `newcomers.view`. Các test khóa ma trận quyền cũ (pgTAP 01, 04, 16, 30) cập nhật theo. pgTAP `40-attendance` 34 ý.
 
-- [ ] **T002: Người mới, buổi Chúa Nhật, xóa theo yêu cầu (D7–D9)**
+- [x] **T002: Người mới, buổi Chúa Nhật, xóa theo yêu cầu (D7–D9)**
   - Migration `newcomers`: bảng `newcomers`, `newcomer_visits`; hàm `save_sunday_count()`, `sunday_overview()`, `add_newcomer_visit()`, `newcomer_matches()`, `erase_newcomer()`; RLS, nhật ký.
   - Migration `erase_person_attendance`: `erase_person()` bỏ `person_id` khỏi nhật ký điểm danh.
   - pgTAP `41-newcomers.test.sql`:
@@ -53,8 +54,9 @@
     - `erase_person` xóa dòng có mặt, giữ bảng điểm danh và tổng số;
     - tổng số nhỏ hơn số có mặt các nhóm vẫn lưu được (hàm trả số để cảnh báo).
   - **Hoàn thành khi**: `pnpm db:test` xanh.
+  - Xong 2026-12-12. Migration `20261212110000_newcomers.sql`: `newcomers`, `newcomer_visits`; `save_sunday_count()` (trả version và tổng có mặt các bảng nhóm), `sunday_overview()`, `add_newcomer_visit()`, `remove_newcomer_visit()`, `update_newcomer()`, `newcomer_matches()`, `newcomer_list()`, `erase_newcomer()`. Migration `20261212120000_erase_person_attendance.sql`. Khác plan: gợi ý trùng so **tên không dấu trùng khớp**, điện thoại, email, đúng như `possible_duplicates()` của `004` thực tế làm (plan ghi nhầm là trigram); không cần cột `search_text`. pgTAP `41-newcomers` 24 ý.
 
-- [ ] **T003: Tổng kết năm (D3)**
+- [x] **T003: Tổng kết năm (D3)**
   - Migration `attendance_summary`: hàm `attendance_year_summary(year, kind)` và `sunday_year_totals(year)`, theo quyền xem của D6.
   - pgTAP `42-attendance-summary.test.sql`: vắng không tính khi
     - buổi trước ngày người đó vào nhóm, hoặc sau khi họ rời nhóm;
@@ -64,6 +66,7 @@
     
     và năm trước ngày bắt đầu trả `null`. Người xem chỉ nhận dòng của nhóm mình được xem.
   - **Hoàn thành khi**: `pnpm db:test` xanh.
+  - Xong 2026-12-12. Migration `20261212130000_attendance_summary.sql`: `attendance_year_summary(year, kind)` (mỗi người một dòng, kèm các nhóm của họ trong năm) và `sunday_year_totals(year)`. pgTAP `42-attendance-summary` 16 ý.
 
 - [ ] **T004: Sự kiện và đăng ký (D11–D13, D16)**
   - Migration `events`:

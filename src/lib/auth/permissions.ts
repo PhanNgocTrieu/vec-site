@@ -50,7 +50,16 @@ export type Permission =
     | "offering_counts.enter"
     | "expense_requests.create"
     | "expense_requests.review"
-    | "finance.comment";
+    | "finance.comment"
+    // 005-attendance-events (T001)
+    | "attendance.view_all"
+    | "attendance.view_reporting"
+    | "attendance.record_sunday"
+    | "attendance.configure"
+    | "newcomers.view"
+    | "newcomers.manage"
+    | "events.manage_all"
+    | "events.manage_public";
 
 export const LOGIN_PATH = "/admin/login";
 export const FORBIDDEN_PATH = "/admin/forbidden";
