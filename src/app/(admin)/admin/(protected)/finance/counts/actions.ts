@@ -2,6 +2,10 @@
 
 import { z } from "zod";
 import { requirePermission } from "@/lib/auth/permissions";
+import {
+    financeFailure as failure,
+    type FinanceResult,
+} from "@/lib/finance/action-errors";
 import { createClient } from "@/lib/supabase/server";
 import {
     mismatchSchema,
@@ -9,61 +13,9 @@ import {
     type OfferingCountInput,
 } from "@/lib/validation/finance";
 
-export type CountError =
-    | "invalid"
-    | "notFound"
-    | "stale"
-    | "ownCount"
-    | "notWaiting"
-    | "closedMonth"
-    | "archived"
-    | "forbidden"
-    | "failed";
-export type CountResult<T = undefined> =
-    | ({ ok: true } & (T extends undefined ? object : { value: T }))
-    | { ok: false; error: CountError };
+export type CountResult<T = undefined> = FinanceResult<T>;
 
 const isUuid = (id: string) => z.uuid().safeParse(id).success;
-
-/** Maps a database error to what the page shows; logs only the error code. */
-function failure(
-    code: string | undefined,
-    message: string | undefined,
-    context: string,
-): { ok: false; error: CountError } {
-    switch (code) {
-        case "40001":
-            return { ok: false, error: "stale" };
-        case "42501":
-            // Confirming or checking one's own count (plan D8).
-            return {
-                ok: false,
-                error: message?.includes("second person")
-                    ? "ownCount"
-                    : "forbidden",
-            };
-        case "55000":
-            return {
-                ok: false,
-                error: message?.includes("closed")
-                    ? "closedMonth"
-                    : "notWaiting",
-            };
-        case "22023":
-            return {
-                ok: false,
-                error: message?.includes("archived") ? "archived" : "invalid",
-            };
-        case "23514":
-        case "23505":
-            return { ok: false, error: "invalid" };
-        case "P0002":
-            return { ok: false, error: "notFound" };
-        default:
-            console.error(`${context} failed:`, code ?? "unknown");
-            return { ok: false, error: "failed" };
-    }
-}
 
 /**
  * Add a count (id null) or correct one's own open count (006 US2), with its lines, in one

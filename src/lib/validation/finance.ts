@@ -128,3 +128,71 @@ export const mismatchSchema = z.object({
         .min(1, "mismatchNoteRequired")
         .max(NOTE_MAX, "tooLong"),
 });
+
+const optionalUuid = z.union([z.uuid(), z.literal("")]);
+
+/** A reason (voiding, reopening a month, rejecting a request): required. */
+export const reasonSchema = z.object({
+    reason: z.string().trim().min(1, "reasonRequired").max(NOTE_MAX, "tooLong"),
+});
+
+/**
+ * An income or expense in the ledger (006 US4, US5). A donor only on income; the category
+ * must go the same way (the database checks it too).
+ */
+export const transactionSchema = z
+    .object({
+        kind: z.enum(["income", "expense"]),
+        occurredOn: isoDate,
+        fundId: z.uuid("fundRequired"),
+        accountId: z.uuid("accountRequired"),
+        amount: vndAmount,
+        categoryId: optionalUuid,
+        description: name(NOTE_MAX),
+        donorPersonId: optionalUuid,
+    })
+    .refine((v) => v.kind === "income" || v.donorPersonId === "", {
+        message: "donorIncomeOnly",
+        path: ["donorPersonId"],
+    });
+export type TransactionInput = z.input<typeof transactionSchema>;
+
+/** A move between two funds, two money accounts, or both (006 US4, plan D2). */
+export const transferSchema = z
+    .object({
+        occurredOn: isoDate,
+        fromFundId: z.uuid("fundRequired"),
+        fromAccountId: z.uuid("accountRequired"),
+        toFundId: z.uuid("fundRequired"),
+        toAccountId: z.uuid("accountRequired"),
+        amount: vndAmount,
+        description: name(NOTE_MAX),
+    })
+    .refine(
+        (v) => v.fromFundId !== v.toFundId || v.fromAccountId !== v.toAccountId,
+        { message: "transferSame", path: ["toFundId"] },
+    );
+export type TransferInput = z.input<typeof transferSchema>;
+
+/** An expense request (006 US7): what for, about how much, for which group. */
+export const expenseRequestSchema = z.object({
+    purpose: z
+        .string()
+        .trim()
+        .min(1, "purposeRequired")
+        .max(NOTE_MAX, "tooLong"),
+    amountEstimate: vndAmount,
+    groupId: optionalUuid,
+});
+export type ExpenseRequestInput = z.input<typeof expenseRequestSchema>;
+
+/** Paying an approved request: the real amount, from which fund and money account. */
+export const payRequestSchema = z.object({
+    fundId: z.uuid("fundRequired"),
+    accountId: z.uuid("accountRequired"),
+    amount: vndAmount,
+    occurredOn: isoDate,
+    categoryId: optionalUuid,
+    note: name(NOTE_MAX),
+});
+export type PayRequestInput = z.input<typeof payRequestSchema>;

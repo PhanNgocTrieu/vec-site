@@ -262,6 +262,9 @@
             "departments": "Ban ngành",
             "financeOverview": "Tổng quan tài chính",
             "offeringCounts": "Kiểm đếm",
+            "ledger": "Sổ quỹ",
+            "expenseRequests": "Đề nghị chi",
+            "accountingPeriods": "Kỳ kế toán",
             "financeSettings": "Cài đặt tài chính",
             "serving": "Phục vụ",
             "sections": {
@@ -1555,6 +1558,270 @@
                 "posted": "Đã ghi sổ biên bản."
             }
         },
+        "ledger": {
+            "title": "Sổ quỹ",
+            "intro": "Mọi khoản thu, chi và chuyển quỹ theo từng tháng. Bút toán đã hủy vẫn hiện, gạch ngang, và không tính vào số dư.",
+            "add": "Ghi thu chi",
+            "transfer": "Chuyển quỹ",
+            "newTitle": "Ghi thu chi",
+            "editTitle": "Sửa bút toán",
+            "entry": "Bút toán",
+            "transferTitle": "Chuyển tiền",
+            "transferIntro": "Giữa hai quỹ, hai tài khoản tiền, hoặc cả hai. Ví dụ: nộp tiền mặt vào ngân hàng.",
+            "balances": {
+                "funds": "Số dư theo quỹ",
+                "accounts": "Số dư theo tài khoản tiền"
+            },
+            "filters": {
+                "label": "Lọc sổ quỹ",
+                "month": "Tháng",
+                "fund": "Quỹ",
+                "account": "Tài khoản tiền",
+                "kind": "Loại bút toán",
+                "all": "Tất cả",
+                "apply": "Xem"
+            },
+            "rows": "Bút toán {month}",
+            "empty": "Không có bút toán nào trong tháng và bộ lọc này.",
+            "columns": {
+                "date": "Ngày",
+                "what": "Nội dung",
+                "fund": "Quỹ",
+                "account": "Tài khoản tiền",
+                "amount": "Số tiền",
+                "kind": "Loại bút toán",
+                "category": "Loại thu chi",
+                "donor": "Người dâng",
+                "from": "Từ",
+                "to": "Đến",
+                "source": "Nguồn",
+                "recordedBy": "Người ghi"
+            },
+            "kind": {
+                "income": "Thu",
+                "expense": "Chi",
+                "opening": "Số dư đầu kỳ",
+                "transfer_out": "Chuyển đi",
+                "transfer_in": "Chuyển đến"
+            },
+            "donor": "{name} dâng",
+            "voided": "Đã hủy",
+            "closedMonth": "Tháng đã khóa",
+            "edit": "Sửa",
+            "someone": "người dùng cũ",
+            "recordedAt": "{name}, {time}",
+            "voidedBy": "{name} hủy, {time}",
+            "fromCount": "Biên bản kiểm đếm",
+            "fromRequest": "Đề nghị chi: {purpose}",
+            "form": {
+                "kind": "Loại",
+                "kinds": {
+                    "income": "Thu",
+                    "expense": "Chi"
+                },
+                "date": "Ngày",
+                "fund": "Quỹ",
+                "account": "Tài khoản tiền",
+                "amount": "Số tiền (VND)",
+                "amountHint": "Số nguyên đồng, ví dụ 1.500.000.",
+                "category": "Loại thu chi",
+                "noCategory": "Không chọn loại",
+                "description": "Nội dung (không bắt buộc)",
+                "receipt": "Chứng từ (không bắt buộc)",
+                "receiptHint": "PDF, JPG hoặc PNG, tối đa 10 MB.",
+                "donor": "Người dâng (không bắt buộc)",
+                "donorHint": "Cho khoản dâng có tên, ví dụ chuyển khoản ghi tên. Để trống nếu dâng ẩn danh.",
+                "findDonor": "Tìm người dâng",
+                "useDonor": "Ghi {name} là người dâng",
+                "removeDonor": "Bỏ {name} khỏi người dâng",
+                "remove": "Bỏ",
+                "add": "Ghi",
+                "save": "Lưu",
+                "overBalance": {
+                    "title": "Vượt số dư quỹ",
+                    "body": "Khoản chi này lớn hơn số dư hiện tại của quỹ ({balance}). Vẫn ghi?",
+                    "cancel": "Quay lại",
+                    "confirm": "Vẫn ghi"
+                }
+            },
+            "transferForm": {
+                "date": "Ngày",
+                "from": "Từ",
+                "to": "Đến",
+                "fromFund": "Từ quỹ",
+                "fromAccount": "Từ tài khoản tiền",
+                "toFund": "Đến quỹ",
+                "toAccount": "Đến tài khoản tiền",
+                "amount": "Số tiền (VND)",
+                "amountHint": "Số nguyên đồng, ví dụ 1.500.000.",
+                "description": "Nội dung (không bắt buộc)",
+                "submit": "Ghi chuyển quỹ"
+            },
+            "void": {
+                "button": "Hủy bút toán",
+                "title": "Hủy bút toán này?",
+                "body": "Bút toán vẫn nằm trong sổ, gạch ngang kèm lý do của bạn, và không còn tính vào số dư. Không hoàn tác được.",
+                "bodyTransfer": "Cả hai bên của lần chuyển quỹ đều bị hủy. Chúng vẫn nằm trong sổ, gạch ngang kèm lý do của bạn. Không hoàn tác được.",
+                "reason": "Lý do",
+                "cancel": "Quay lại",
+                "confirm": "Hủy bút toán"
+            },
+            "receipt": {
+                "title": "Chứng từ",
+                "open": "Mở chứng từ",
+                "none": "Chưa có chứng từ.",
+                "add": "Thêm chứng từ",
+                "replace": "Thay chứng từ",
+                "hint": "PDF, JPG hoặc PNG, tối đa 10 MB. File cũ vẫn được giữ.",
+                "upload": "Tải lên"
+            },
+            "done": {
+                "added": "Đã ghi bút toán.",
+                "saved": "Đã lưu bút toán.",
+                "voided": "Đã hủy bút toán.",
+                "receipt": "Đã thêm chứng từ.",
+                "transferred": "Đã ghi chuyển quỹ.",
+                "savedNoFile": "Đã lưu bút toán, nhưng không đính kèm được chứng từ. Hãy kiểm tra loại và dung lượng file, rồi thêm ở bên dưới."
+            }
+        },
+        "periods": {
+            "title": "Kỳ kế toán",
+            "intro": "Khóa sổ một tháng sau khi đối chiếu xong: bút toán của tháng chỉ còn xem. Khóa theo thứ tự; tháng đã khóa mở lại được nếu có lý do.",
+            "months": "Các tháng",
+            "empty": "Chưa có bút toán nào.",
+            "open": "Đang mở",
+            "closed": "Đã khóa",
+            "someone": "người dùng cũ",
+            "unposted": "{count, plural, other {# biên bản đã xác nhận chưa ghi sổ}}",
+            "event": {
+                "close": "{name} khóa, {time}",
+                "reopen": "{name} mở lại, {time}"
+            },
+            "close": {
+                "button": "Khóa sổ",
+                "label": "Khóa sổ {month}",
+                "title": "Khóa sổ {month}?",
+                "body": "Bút toán của tháng chỉ còn xem: không thêm, sửa, hủy được cho tới khi mở lại.",
+                "unposted": "{count, plural, other {Còn # biên bản đã xác nhận của tháng này chưa ghi sổ. Hãy ghi sổ trước, nếu không phải ghi vào một tháng đang mở.}}",
+                "cancel": "Quay lại",
+                "confirm": "Khóa sổ"
+            },
+            "reopen": {
+                "button": "Mở lại",
+                "label": "Mở lại {month}",
+                "title": "Mở lại {month}?",
+                "body": "Bút toán của tháng sửa được trở lại cho tới khi khóa lần nữa. Việc mở lại và lý do được lưu, và hiện trên báo cáo tháng.",
+                "reason": "Lý do",
+                "cancel": "Quay lại",
+                "confirm": "Mở lại"
+            },
+            "done": {
+                "closed": "Đã khóa sổ tháng.",
+                "reopened": "Đã mở lại tháng."
+            }
+        },
+        "requests": {
+            "title": "Đề nghị chi",
+            "intro": "Đề nghị khoản tiền ban ngành hay nhóm nhỏ cần. Core Team, Core Team Leader hoặc Head Unit duyệt, rồi Thủ quỹ chi.",
+            "add": "Gửi đề nghị",
+            "newTitle": "Gửi đề nghị chi",
+            "newIntro": "Ghi số tiền dùng vào việc gì và khoảng bao nhiêu. Bạn sẽ thấy ở đây khi đề nghị được duyệt và được chi.",
+            "detailTitle": "Đề nghị chi",
+            "toReview": {
+                "title": "Chờ bạn duyệt",
+                "empty": "Không có đề nghị nào chờ duyệt."
+            },
+            "toPay": {
+                "title": "Đã duyệt, chờ chi",
+                "empty": "Không có đề nghị đã duyệt nào chờ chi."
+            },
+            "mine": {
+                "title": "Đề nghị của tôi",
+                "empty": "Bạn chưa gửi đề nghị nào."
+            },
+            "all": {
+                "title": "Tất cả đề nghị",
+                "empty": "Chưa có đề nghị nào."
+            },
+            "status": {
+                "pending": "Chờ duyệt",
+                "approved": "Đã duyệt, chờ chi",
+                "rejected": "Bị từ chối",
+                "cancelled": "Đã hủy",
+                "paid": "Đã chi"
+            },
+            "noGroup": "Không thuộc nhóm",
+            "someone": "người dùng cũ",
+            "by": "{name}, {time}",
+            "details": "Chi tiết",
+            "ledgerEntry": "Bút toán",
+            "openQuote": "Mở báo giá",
+            "noQuote": "Không có báo giá.",
+            "rejectReason": "Lý do từ chối",
+            "waiting": "Đang chờ người duyệt.",
+            "waitingYours": "Đang chờ người duyệt. Bạn hủy được cho tới lúc đó.",
+            "waitingPay": "Đã duyệt. Đang chờ Thủ quỹ chi.",
+            "fields": {
+                "amount": "Số tiền dự kiến",
+                "group": "Ban ngành hoặc nhóm",
+                "requested": "Người gửi",
+                "approved": "Người duyệt",
+                "rejected": "Người từ chối",
+                "paid": "Người chi",
+                "quote": "Báo giá"
+            },
+            "form": {
+                "purpose": "Số tiền dùng vào việc gì?",
+                "purposeHint": "Ví dụ: hai micro cho Ban Truyền Thông.",
+                "amount": "Số tiền dự kiến (VND)",
+                "amountHint": "Số nguyên đồng, ví dụ 1.500.000.",
+                "group": "Ban ngành hoặc nhóm nhỏ (không bắt buộc)",
+                "noGroup": "Không chọn",
+                "groupKinds": {
+                    "ministry": "Ban ngành",
+                    "small_group": "Nhóm nhỏ"
+                },
+                "quote": "Báo giá hoặc hóa đơn (không bắt buộc)",
+                "quoteHint": "PDF, JPG hoặc PNG, tối đa 10 MB.",
+                "submit": "Gửi đề nghị"
+            },
+            "cancel": {
+                "button": "Hủy đề nghị",
+                "title": "Hủy đề nghị này?",
+                "body": "Đề nghị vẫn nằm trong danh sách với trạng thái đã hủy. Muốn xin lại thì gửi đề nghị mới.",
+                "keep": "Giữ lại",
+                "confirm": "Hủy đề nghị"
+            },
+            "review": {
+                "title": "Duyệt",
+                "approve": "Duyệt",
+                "reject": "Từ chối",
+                "reason": "Vì sao từ chối?",
+                "reasonHint": "Người gửi sẽ thấy lý do này.",
+                "back": "Quay lại",
+                "sendReject": "Từ chối đề nghị"
+            },
+            "pay": {
+                "title": "Chi",
+                "hint": "Ghi một khoản chi vào sổ quỹ, liên kết với đề nghị này.",
+                "amount": "Số tiền chi (VND)",
+                "date": "Ngày",
+                "fund": "Từ quỹ",
+                "account": "Từ tài khoản tiền",
+                "category": "Loại thu chi",
+                "noCategory": "Không chọn loại",
+                "note": "Ghi chú (không bắt buộc)",
+                "submit": "Ghi khoản chi"
+            },
+            "done": {
+                "sent": "Đã gửi đề nghị.",
+                "sentNoFile": "Đã gửi đề nghị, nhưng không đính kèm được báo giá. Hãy kiểm tra loại và dung lượng file.",
+                "cancelled": "Đã hủy đề nghị.",
+                "approved": "Đã duyệt đề nghị.",
+                "rejected": "Đã từ chối đề nghị.",
+                "paid": "Đã ghi khoản chi."
+            }
+        },
         "errors": {
             "invalid": "Có thông tin chưa hợp lệ. Kiểm tra lại rồi thử lại.",
             "notFound": "Mục này không còn nữa. Tải lại trang.",
@@ -1578,7 +1845,17 @@
             "ownCount": "Cần người thứ hai xác nhận biên bản của bạn.",
             "notWaiting": "Biên bản này không còn chờ bước này. Hãy tải lại trang.",
             "forbidden": "Bạn không được làm việc này.",
-            "network": "Không kết nối được máy chủ. Dữ liệu bạn nhập vẫn còn: hãy kiểm tra kết nối rồi thử lại."
+            "network": "Không kết nối được máy chủ. Dữ liệu bạn nhập vẫn còn: hãy kiểm tra kết nối rồi thử lại.",
+            "reasonRequired": "Hãy ghi lý do.",
+            "donorIncomeOnly": "Chỉ khoản thu mới có người dâng.",
+            "transferSame": "Hãy chọn quỹ hoặc tài khoản tiền khác để chuyển đến.",
+            "purposeRequired": "Hãy ghi số tiền dùng vào việc gì.",
+            "ownRequest": "Cần người khác duyệt đề nghị của bạn.",
+            "fileTooLarge": "File lớn hơn 10 MB.",
+            "fileWrongType": "Chỉ nhận file PDF, JPG hoặc PNG.",
+            "fileEmpty": "Hãy chọn một file.",
+            "earlierOpen": "Hãy khóa các tháng trước trước.",
+            "laterClosed": "Hãy mở lại các tháng sau trước."
         }
     }
 }

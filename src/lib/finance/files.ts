@@ -56,3 +56,15 @@ export function transactionFilePath(
     }
     return `transactions/${transactionId}/${fileId}.${type}`;
 }
+
+/** expense-requests/<request id>/<new uuid>.<ext>: the path a request's quote takes. */
+export function expenseRequestFilePath(
+    requestId: string,
+    fileId: string,
+    type: FinanceFileType,
+): string {
+    if (!UUID.test(requestId) || !UUID.test(fileId)) {
+        throw new Error("Finance file paths are built from ids only");
+    }
+    return `expense-requests/${requestId}/${fileId}.${type}`;
+}

@@ -1,13 +1,12 @@
-import {
-    expect,
-    test,
-    type Browser,
-    type Page,
-    type TestInfo,
-} from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { fakeUsers } from "@fake-data/fixtures/users";
 import { queryLocal } from "./helpers/db";
-import { signInAs, signedInClient } from "./helpers/supabase-session";
+import { hydrated } from "./helpers/hydration";
+import {
+    personPage,
+    signInAs,
+    signedInClient,
+} from "./helpers/supabase-session";
 
 // 006 T009 (spec US2, US3): an offering count on a phone. One counter (Vietnamese) makes
 // it, a second (English) checks it, the Treasurer (Vietnamese) posts it. Services are
@@ -15,33 +14,16 @@ import { signInAs, signedInClient } from "./helpers/supabase-session";
 // never deleted, so the rows stay (fake data on Supabase local).
 test.skip(!process.env.SUPABASE_SECRET_KEY, "needs Supabase local");
 
+const GENERAL = "eeeeeeee-0000-4000-8000-000000000101";
+const MISSIONS = "eeeeeeee-0000-4000-8000-000000000102";
+const BUILDING = "eeeeeeee-0000-4000-8000-000000000103";
+
 const unique = (project: string) => `${project}-${Date.now()}`;
 
 // Next keeps pages visited earlier in the DOM, hidden (Cache Components): a label can
 // match a field of the form opened before. Only the visible one is this page's.
 const field = (page: Page, label: string, exact = false) =>
     page.getByLabel(label, { exact }).locator("visible=true");
-
-/** A second person's browser, on the same device as the project (phone or desktop). */
-async function personPage(
-    browser: Browser,
-    testInfo: TestInfo,
-    user: (typeof fakeUsers)[keyof typeof fakeUsers],
-    baseURL: string,
-) {
-    const { viewport, userAgent, deviceScaleFactor, isMobile, hasTouch } =
-        testInfo.project.use;
-    const context = await browser.newContext({
-        viewport,
-        userAgent,
-        deviceScaleFactor,
-        isMobile,
-        hasTouch,
-        baseURL,
-    });
-    await signInAs(context, user, baseURL);
-    return { context, page: await context.newPage() };
-}
 
 test("two people count: no self-confirm, a mismatch goes back, then confirmed and posted", async ({
     page,
@@ -55,13 +37,17 @@ test("two people count: no self-confirm, a mismatch goes back, then confirmed an
     await signInAs(context, fakeUsers.counter, baseURL!);
     await page.goto("/admin/finance/counts");
     await page.getByRole("link", { name: "Lập biên bản" }).click();
+    await hydrated(page, "main form");
     await field(page, "Buổi nhóm", true).fill(service);
     const amounts = field(page, "Tổng số tiền (VND)");
-    await expect(field(page, "Quỹ", true).first()).toHaveValue(
-        "eeeeeeee-0000-4000-8000-000000000101",
-    );
+    const funds = field(page, "Quỹ", true);
+    await expect(funds.first()).toHaveValue(GENERAL);
+    // Counted into Missions and Building: the overview test reads the General fund's
+    // balance while this one runs, so this test leaves General alone.
+    await funds.first().selectOption(MISSIONS);
     await amounts.first().fill("1.500.000");
     await page.getByRole("button", { name: "Thêm quỹ khác" }).click();
+    await funds.nth(1).selectOption(BUILDING);
     await amounts.nth(1).fill("200000");
     await expect(
         page.getByText("1.700.000 ₫").locator("visible=true"),
@@ -111,7 +97,7 @@ test("two people count: no self-confirm, a mismatch goes back, then confirmed an
             second.page.getByText("Say what does not match."),
         ).toBeVisible();
         await field(second.page, "What is different?").fill(
-            "I counted 1,450,000 for the General fund.",
+            "I counted 1,450,000 for the Missions fund.",
         );
         await sendBack.click();
         await expect(second.page.getByRole("status")).toContainText(

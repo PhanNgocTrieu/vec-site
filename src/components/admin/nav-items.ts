@@ -14,6 +14,9 @@ export type NavKey =
     | "departments"
     | "financeOverview"
     | "offeringCounts"
+    | "ledger"
+    | "expenseRequests"
+    | "accountingPeriods"
     | "financeSettings"
     | "account"
     | "myMilestones"
@@ -109,6 +112,29 @@ export const NAV_ITEMS: readonly (NavItem & {
         href: "/admin/finance/counts",
         section: "finance",
         permission: ["offering_counts.enter", "finance.view"],
+    },
+    {
+        key: "ledger",
+        href: "/admin/finance/ledger",
+        section: "finance",
+        permission: "finance.view",
+    },
+    // Every admin user may ask (006 US7); reviewers and finance viewers see them all.
+    {
+        key: "expenseRequests",
+        href: "/admin/finance/requests",
+        section: "finance",
+        permission: [
+            "expense_requests.create",
+            "expense_requests.review",
+            "finance.view",
+        ],
+    },
+    {
+        key: "accountingPeriods",
+        href: "/admin/finance/periods",
+        section: "finance",
+        permission: "finance.view",
     },
     {
         key: "financeSettings",

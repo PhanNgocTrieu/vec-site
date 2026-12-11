@@ -2,10 +2,12 @@ import "server-only";
 import type { createClient } from "@/lib/supabase/server";
 import {
     checkFinanceFile,
+    expenseRequestFilePath,
     FINANCE_FILE_MIME,
     FINANCE_FILES_BUCKET,
     transactionFilePath,
     type FinanceFileProblem,
+    type FinanceFileType,
 } from "./files";
 
 type Supabase = Awaited<ReturnType<typeof createClient>>;
@@ -14,24 +16,20 @@ type Supabase = Awaited<ReturnType<typeof createClient>>;
 export const FINANCE_FILE_URL_SECONDS = 60;
 
 /**
- * Uploads a receipt for a transaction with the user's own session, so the Storage
- * policies apply (finance.record). Returns the stored path, to be saved on the
- * transaction, or the reason the file was refused. Files are never replaced (upsert off).
+ * Uploads a finance file with the user's own session, so the Storage policies apply.
+ * Returns the stored path, or the reason the file was refused. Files are never replaced
+ * (upsert off).
  */
-export async function uploadTransactionFile(
+async function uploadFinanceFile(
     supabase: Supabase,
-    transactionId: string,
+    pathFor: (fileId: string, type: FinanceFileType) => string,
     file: Blob,
 ): Promise<{ path: string } | { problem: FinanceFileProblem | "denied" }> {
     const head = new Uint8Array(await file.slice(0, 8).arrayBuffer());
     const checked = checkFinanceFile(file.size, head);
     if ("problem" in checked) return checked;
 
-    const path = transactionFilePath(
-        transactionId,
-        crypto.randomUUID(),
-        checked.type,
-    );
+    const path = pathFor(crypto.randomUUID(), checked.type);
     const { error } = await supabase.storage
         .from(FINANCE_FILES_BUCKET)
         .upload(path, file, {
@@ -46,6 +44,32 @@ export async function uploadTransactionFile(
         throw error;
     }
     return { path };
+}
+
+/** A receipt for a transaction (finance.record), to be saved on the transaction. */
+export function uploadTransactionFile(
+    supabase: Supabase,
+    transactionId: string,
+    file: Blob,
+) {
+    return uploadFinanceFile(
+        supabase,
+        (fileId, type) => transactionFilePath(transactionId, fileId, type),
+        file,
+    );
+}
+
+/** A quote for one's own pending expense request, to be linked with attach_expense_request_file(). */
+export function uploadExpenseRequestFile(
+    supabase: Supabase,
+    requestId: string,
+    file: Blob,
+) {
+    return uploadFinanceFile(
+        supabase,
+        (fileId, type) => expenseRequestFilePath(requestId, fileId, type),
+        file,
+    );
 }
 
 /**

@@ -1,5 +1,5 @@
 import { createServerClient } from "@supabase/ssr";
-import type { BrowserContext } from "@playwright/test";
+import type { Browser, BrowserContext, TestInfo } from "@playwright/test";
 
 /**
  * Signs a user in on Supabase local and puts the session into the browser context,
@@ -84,4 +84,28 @@ export async function signedInClient(
     }
     if (error) throw error;
     return { supabase, jar };
+}
+
+/**
+ * A second person's browser, signed in, on the same device as the project (phone or
+ * desktop), for tests where two people take turns. Close its context when done.
+ */
+export async function personPage(
+    browser: Browser,
+    testInfo: TestInfo,
+    user: { email: string; id: string },
+    baseURL: string,
+) {
+    const { viewport, userAgent, deviceScaleFactor, isMobile, hasTouch } =
+        testInfo.project.use;
+    const context = await browser.newContext({
+        viewport,
+        userAgent,
+        deviceScaleFactor,
+        isMobile,
+        hasTouch,
+        baseURL,
+    });
+    await signInAs(context, user, baseURL);
+    return { context, page: await context.newPage() };
 }
