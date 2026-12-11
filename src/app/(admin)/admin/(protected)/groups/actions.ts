@@ -7,6 +7,7 @@ import {
     requirePermission,
 } from "@/lib/auth/permissions";
 import { GROUP_EDIT_PERMISSIONS } from "@/lib/members/access";
+import { parseGroupLimit, type GroupLimit } from "@/lib/members/group-limits";
 import { canEditGroup } from "@/lib/members/group-scope";
 import { lookupPeople, type PersonChoice } from "@/lib/members/lookup";
 import { createClient } from "@/lib/supabase/server";
@@ -19,9 +20,17 @@ import {
 import { todayIso } from "@/lib/validation/person";
 
 export type GroupActionError =
-    "invalid" | "notFound" | "forbidden" | "archived" | "hasMembers" | "failed";
+    | "invalid"
+    | "notFound"
+    | "forbidden"
+    | "archived"
+    | "hasMembers"
+    | "limit"
+    | "failed";
 export type GroupActionResult =
-    { ok: true; id: string } | { ok: false; error: GroupActionError };
+    | { ok: true; id: string }
+    // limit: the group limit the change would break (plan D33).
+    | { ok: false; error: GroupActionError; limit?: GroupLimit };
 
 const isUuid = (id: string) => z.uuid().safeParse(id).success;
 
@@ -164,6 +173,8 @@ export async function setGroupRole(
     });
     // 23503: the person does not exist.
     if (error?.code === "23503") return { ok: false, error: "notFound" };
+    const limit = parseGroupLimit(error);
+    if (limit) return { ok: false, error: "limit", limit };
     return error
         ? failure(error.code, "Change group role")
         : { ok: true, id: groupId };
