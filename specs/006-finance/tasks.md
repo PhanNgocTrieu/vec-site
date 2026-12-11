@@ -71,15 +71,15 @@
   - Trang kiểm đếm bố cục I: lập, xác nhận, không khớp, sửa; Thủ quỹ ghi sổ biên bản.
   - **Hoàn thành khi**: e2e hai người trên điện thoại (gồm tự xác nhận bị chặn, mất mạng giữ dữ liệu); `check:ui --mobile` sạch.
 
-- [ ] **T010: Sổ quỹ (US4, US5)**
+- [x] **T010: Sổ quỹ (US4, US5)**
   - Danh sách lọc, nhập thu chi (người dâng, chứng từ), sửa, hủy, chuyển quỹ, cảnh báo chi vượt số dư.
   - **Hoàn thành khi**: e2e Thủ quỹ nhập, sửa, hủy, chuyển; người dâng hiện với Head Unit, không với Thư ký; `check:ui` sạch.
 
-- [ ] **T011: Kỳ kế toán (US8)**
+- [x] **T011: Kỳ kế toán (US8)**
   - Khóa theo thứ tự, cảnh báo biên bản chưa ghi sổ, mở lại có lý do; báo cáo tháng ghi "đã mở lại".
   - **Hoàn thành khi**: e2e khóa rồi thử sửa, mở lại; `check:ui` sạch.
 
-- [ ] **T012: Đề nghị chi (US7)**
+- [x] **T012: Đề nghị chi (US7)**
   - Gửi, hủy, danh sách của tôi; chờ duyệt cho Core Team, Core Team Leader, Head Unit; Thủ quỹ chi.
   - **Hoàn thành khi**: e2e Trưởng nhóm gửi, Core Team duyệt, Thủ quỹ chi, người gửi thấy đã chi; không tự duyệt; `check:ui` sạch.
 

@@ -1,7 +1,9 @@
 "use client";
 
 import {
+    BookOpenText,
     Building2,
+    CalendarCheck,
     ClipboardCheck,
     Coins,
     Contact,
@@ -12,6 +14,7 @@ import {
     Network,
     Palette,
     PiggyBank,
+    ReceiptText,
     ScrollText,
     Settings2,
     Tags,
@@ -36,6 +39,9 @@ const ICONS: Record<NavKey, LucideIcon> = {
     departments: Building2,
     financeOverview: PiggyBank,
     offeringCounts: Coins,
+    ledger: BookOpenText,
+    expenseRequests: ReceiptText,
+    accountingPeriods: CalendarCheck,
     financeSettings: Settings2,
     account: UserRound,
     myMilestones: Milestone,

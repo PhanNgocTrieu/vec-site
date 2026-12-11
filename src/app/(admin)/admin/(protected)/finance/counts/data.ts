@@ -1,4 +1,5 @@
 import "server-only";
+import { formatDay, formatMoment } from "@/lib/finance/format";
 import { formatVnd } from "@/lib/finance/money";
 import { fundName } from "@/lib/finance/summary";
 import { createClient } from "@/lib/supabase/server";
@@ -52,19 +53,9 @@ export async function actorNames(
 }
 
 /** A service date as the reader's locale writes it. */
-export const formatServiceDate = (date: string, locale: string) =>
-    new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-GB", {
-        dateStyle: "medium",
-        timeZone: "UTC",
-    }).format(new Date(`${date}T00:00:00Z`));
+export const formatServiceDate = formatDay;
 
-/** A moment as the reader's locale writes it, in Vietnam's time. */
-export const formatMoment = (at: string, locale: string) =>
-    new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-GB", {
-        dateStyle: "medium",
-        timeStyle: "short",
-        timeZone: "Asia/Ho_Chi_Minh",
-    }).format(new Date(at));
+export { formatMoment };
 
 /**
  * Funds to count into: those in use, the offering fund first (plan D9), plus any fund

@@ -262,6 +262,9 @@
             "departments": "Departments",
             "financeOverview": "Finance overview",
             "offeringCounts": "Offering counts",
+            "ledger": "Ledger",
+            "expenseRequests": "Expense requests",
+            "accountingPeriods": "Accounting periods",
             "financeSettings": "Finance settings",
             "serving": "Serving",
             "sections": {
@@ -1555,6 +1558,270 @@
                 "posted": "Count posted to the ledger."
             }
         },
+        "ledger": {
+            "title": "Ledger",
+            "intro": "Every income, expense and transfer, month by month. Voided entries stay, struck through, and do not count.",
+            "add": "Record income or expense",
+            "transfer": "Transfer",
+            "newTitle": "Record income or expense",
+            "editTitle": "Correct the entry",
+            "entry": "Ledger entry",
+            "transferTitle": "Transfer money",
+            "transferIntro": "Between two funds, two money accounts, or both. For example, cash paid into the bank.",
+            "balances": {
+                "funds": "Balance by fund",
+                "accounts": "Balance by money account"
+            },
+            "filters": {
+                "label": "Filter the ledger",
+                "month": "Month",
+                "fund": "Fund",
+                "account": "Money account",
+                "kind": "Kind",
+                "all": "All",
+                "apply": "Show"
+            },
+            "rows": "Entries in {month}",
+            "empty": "No entry for this month and filter.",
+            "columns": {
+                "date": "Date",
+                "what": "Description",
+                "fund": "Fund",
+                "account": "Money account",
+                "amount": "Amount",
+                "kind": "Kind",
+                "category": "Category",
+                "donor": "Given by",
+                "from": "From",
+                "to": "To",
+                "source": "Comes from",
+                "recordedBy": "Recorded"
+            },
+            "kind": {
+                "income": "Income",
+                "expense": "Expense",
+                "opening": "Opening balance",
+                "transfer_out": "Transfer out",
+                "transfer_in": "Transfer in"
+            },
+            "donor": "Given by {name}",
+            "voided": "Voided",
+            "closedMonth": "Month closed",
+            "edit": "Correct",
+            "someone": "a former user",
+            "recordedAt": "By {name}, {time}",
+            "voidedBy": "Voided by {name}, {time}",
+            "fromCount": "An offering count",
+            "fromRequest": "Expense request: {purpose}",
+            "form": {
+                "kind": "Kind",
+                "kinds": {
+                    "income": "Income",
+                    "expense": "Expense"
+                },
+                "date": "Date",
+                "fund": "Fund",
+                "account": "Money account",
+                "amount": "Amount (VND)",
+                "amountHint": "Whole đồng, for example 1.500.000.",
+                "category": "Category",
+                "noCategory": "No category",
+                "description": "Description (optional)",
+                "receipt": "Receipt (optional)",
+                "receiptHint": "PDF, JPG or PNG, up to 10 MB.",
+                "donor": "Given by (optional)",
+                "donorHint": "For a named gift, such as a bank transfer with a name. Leave empty for an anonymous gift.",
+                "findDonor": "Find the giver",
+                "useDonor": "Record {name} as the giver",
+                "removeDonor": "Remove {name} as the giver",
+                "remove": "Remove",
+                "add": "Record",
+                "save": "Save",
+                "overBalance": {
+                    "title": "More than the fund holds",
+                    "body": "This expense is more than the fund holds now ({balance}). Record it anyway?",
+                    "cancel": "Go back",
+                    "confirm": "Record anyway"
+                }
+            },
+            "transferForm": {
+                "date": "Date",
+                "from": "From",
+                "to": "To",
+                "fromFund": "From fund",
+                "fromAccount": "From money account",
+                "toFund": "To fund",
+                "toAccount": "To money account",
+                "amount": "Amount (VND)",
+                "amountHint": "Whole đồng, for example 1.500.000.",
+                "description": "Description (optional)",
+                "submit": "Record transfer"
+            },
+            "void": {
+                "button": "Void",
+                "title": "Void this entry?",
+                "body": "It stays in the ledger, struck through with your reason, and stops counting. This cannot be undone.",
+                "bodyTransfer": "Both sides of the transfer are voided. They stay in the ledger, struck through with your reason. This cannot be undone.",
+                "reason": "Reason",
+                "cancel": "Cancel",
+                "confirm": "Void"
+            },
+            "receipt": {
+                "title": "Receipt",
+                "open": "Open the receipt",
+                "none": "No receipt.",
+                "add": "Add a receipt",
+                "replace": "Replace the receipt",
+                "hint": "PDF, JPG or PNG, up to 10 MB. The earlier file is kept.",
+                "upload": "Upload"
+            },
+            "done": {
+                "added": "Entry recorded.",
+                "saved": "Entry saved.",
+                "voided": "Entry voided.",
+                "receipt": "Receipt added.",
+                "transferred": "Transfer recorded.",
+                "savedNoFile": "Entry saved, but the receipt could not be attached. Check the file type and size, then add it below."
+            }
+        },
+        "periods": {
+            "title": "Accounting periods",
+            "intro": "Close a month once its ledger is checked: its entries become read-only. Months close in order; a closed month can be reopened with a reason.",
+            "months": "Months",
+            "empty": "No entry yet.",
+            "open": "Open",
+            "closed": "Closed",
+            "someone": "a former user",
+            "unposted": "{count, plural, one {# confirmed offering count not posted yet} other {# confirmed offering counts not posted yet}}",
+            "event": {
+                "close": "Closed by {name}, {time}",
+                "reopen": "Reopened by {name}, {time}"
+            },
+            "close": {
+                "button": "Close the month",
+                "label": "Close {month}",
+                "title": "Close {month}?",
+                "body": "Its entries become read-only: nothing can be added, corrected or voided until the month is reopened.",
+                "unposted": "{count, plural, one {# confirmed offering count of this month is not posted yet. Post it first, or it will have to go into an open month.} other {# confirmed offering counts of this month are not posted yet. Post them first, or they will have to go into an open month.}}",
+                "cancel": "Cancel",
+                "confirm": "Close the month"
+            },
+            "reopen": {
+                "button": "Reopen",
+                "label": "Reopen {month}",
+                "title": "Reopen {month}?",
+                "body": "Entries of the month can change again until it is closed again. The reopening and your reason are kept and shown on the monthly report.",
+                "reason": "Reason",
+                "cancel": "Cancel",
+                "confirm": "Reopen"
+            },
+            "done": {
+                "closed": "Month closed.",
+                "reopened": "Month reopened."
+            }
+        },
+        "requests": {
+            "title": "Expense requests",
+            "intro": "Ask for money a ministry or small group needs. A Core Team member, the Core Team Leader or the Head Unit approves it, then the Treasurer pays it.",
+            "add": "New request",
+            "newTitle": "New expense request",
+            "newIntro": "Say what the money is for and about how much. You will see here when it is approved and paid.",
+            "detailTitle": "Expense request",
+            "toReview": {
+                "title": "Waiting for your review",
+                "empty": "No request is waiting for review."
+            },
+            "toPay": {
+                "title": "Approved, to pay",
+                "empty": "No approved request is waiting to be paid."
+            },
+            "mine": {
+                "title": "My requests",
+                "empty": "You have not sent a request yet."
+            },
+            "all": {
+                "title": "All requests",
+                "empty": "No request yet."
+            },
+            "status": {
+                "pending": "Waiting for review",
+                "approved": "Approved, to pay",
+                "rejected": "Rejected",
+                "cancelled": "Cancelled",
+                "paid": "Paid"
+            },
+            "noGroup": "No group",
+            "someone": "a former user",
+            "by": "{name}, {time}",
+            "details": "Details",
+            "ledgerEntry": "Ledger entry",
+            "openQuote": "Open the quote",
+            "noQuote": "No quote.",
+            "rejectReason": "Why it was rejected",
+            "waiting": "Waiting for a reviewer.",
+            "waitingYours": "Waiting for a reviewer. You can cancel it until then.",
+            "waitingPay": "Approved. Waiting for the Treasurer to pay it.",
+            "fields": {
+                "amount": "About how much",
+                "group": "Ministry or group",
+                "requested": "Asked by",
+                "approved": "Approved by",
+                "rejected": "Rejected by",
+                "paid": "Paid by",
+                "quote": "Quote"
+            },
+            "form": {
+                "purpose": "What is the money for?",
+                "purposeHint": "For example: two microphones for the Media Team.",
+                "amount": "About how much (VND)",
+                "amountHint": "Whole đồng, for example 1.500.000.",
+                "group": "Ministry or small group (optional)",
+                "noGroup": "None",
+                "groupKinds": {
+                    "ministry": "Ministries",
+                    "small_group": "Small groups"
+                },
+                "quote": "Quote or receipt (optional)",
+                "quoteHint": "PDF, JPG or PNG, up to 10 MB.",
+                "submit": "Send the request"
+            },
+            "cancel": {
+                "button": "Cancel the request",
+                "title": "Cancel this request?",
+                "body": "It stays in the list as cancelled. To ask again, send a new request.",
+                "keep": "Keep it",
+                "confirm": "Cancel the request"
+            },
+            "review": {
+                "title": "Review",
+                "approve": "Approve",
+                "reject": "Reject",
+                "reason": "Why is it rejected?",
+                "reasonHint": "The person who asked will see this.",
+                "back": "Back",
+                "sendReject": "Reject the request"
+            },
+            "pay": {
+                "title": "Pay",
+                "hint": "Records an expense in the ledger, linked to this request.",
+                "amount": "Amount paid (VND)",
+                "date": "Date",
+                "fund": "From fund",
+                "account": "From money account",
+                "category": "Category",
+                "noCategory": "No category",
+                "note": "Note (optional)",
+                "submit": "Record the payment"
+            },
+            "done": {
+                "sent": "Request sent.",
+                "sentNoFile": "Request sent, but the quote could not be attached. Check the file type and size.",
+                "cancelled": "Request cancelled.",
+                "approved": "Request approved.",
+                "rejected": "Request rejected.",
+                "paid": "Payment recorded."
+            }
+        },
         "errors": {
             "invalid": "Some details are not valid. Check them and try again.",
             "notFound": "This item no longer exists. Reload the page.",
@@ -1578,7 +1845,17 @@
             "ownCount": "A second person must confirm your count.",
             "notWaiting": "This count is no longer waiting for this step. Reload the page.",
             "forbidden": "You cannot do this.",
-            "network": "Could not reach the server. Your entries are still here: check the connection and try again."
+            "network": "Could not reach the server. Your entries are still here: check the connection and try again.",
+            "reasonRequired": "Give a reason.",
+            "donorIncomeOnly": "Only income has a giver.",
+            "transferSame": "Choose a different fund or money account to move to.",
+            "purposeRequired": "Say what the money is for.",
+            "ownRequest": "Someone else must review your request.",
+            "fileTooLarge": "The file is larger than 10 MB.",
+            "fileWrongType": "Only PDF, JPG or PNG files.",
+            "fileEmpty": "Choose a file.",
+            "earlierOpen": "Close the earlier months first.",
+            "laterClosed": "Reopen the later months first."
         }
     }
 }

@@ -36,6 +36,9 @@ const STYLE_GUIDE = "/admin/style-guide";
 // 006 T007–T009: the Finance section, between Management and Self.
 const FINANCE = "/admin/finance";
 const COUNTS = "/admin/finance/counts";
+const LEDGER = "/admin/finance/ledger";
+const REQUESTS = "/admin/finance/requests";
+const PERIODS = "/admin/finance/periods";
 const FINANCE_SETTINGS = "/admin/finance/settings";
 
 // 004 T030 (US13, plan D27): menu order top, Management, Self, System; Households open
@@ -54,6 +57,9 @@ const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
             DEPARTMENTS,
             FINANCE,
             COUNTS,
+            LEDGER,
+            REQUESTS,
+            PERIODS,
             FINANCE_SETTINGS,
             ACCOUNT,
             MY_MILESTONES,
@@ -71,6 +77,9 @@ const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
             DEPARTMENTS,
             FINANCE,
             COUNTS,
+            LEDGER,
+            REQUESTS,
+            PERIODS,
             FINANCE_SETTINGS,
             ACCOUNT,
             MY_MILESTONES,
@@ -91,6 +100,9 @@ const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
             DEPARTMENTS,
             FINANCE,
             COUNTS,
+            LEDGER,
+            REQUESTS,
+            PERIODS,
             FINANCE_SETTINGS,
             ACCOUNT,
             MY_MILESTONES,
@@ -111,12 +123,16 @@ const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
             CELL_GROUPS,
             DEPARTMENTS,
             FINANCE,
+            REQUESTS,
             ACCOUNT,
             MY_MILESTONES,
             MY_CELL_GROUPS,
         ],
     ],
-    ["staffNoResponsibility", [DASHBOARD, FINANCE, ACCOUNT, MY_MILESTONES]],
+    [
+        "staffNoResponsibility",
+        [DASHBOARD, FINANCE, REQUESTS, ACCOUNT, MY_MILESTONES],
+    ],
     // The fake Treasurer has the group lead position but no person record: no "my" lists.
     [
         "treasurer",
@@ -128,6 +144,9 @@ const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
             DEPARTMENTS,
             FINANCE,
             COUNTS,
+            LEDGER,
+            REQUESTS,
+            PERIODS,
             FINANCE_SETTINGS,
             ACCOUNT,
             MY_MILESTONES,
@@ -142,6 +161,7 @@ const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
             CELL_GROUPS,
             DEPARTMENTS,
             FINANCE,
+            REQUESTS,
             ACCOUNT,
             MY_MILESTONES,
             // The fake Secretary's person leads Worship Team (PIC, T031). Milestone types:
@@ -149,10 +169,21 @@ const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
             MY_DEPARTMENTS,
         ],
     ],
-    ["media", [DASHBOARD, ORG_CHART, FINANCE, ACCOUNT, MY_MILESTONES]],
+    [
+        "media",
+        [DASHBOARD, ORG_CHART, FINANCE, REQUESTS, ACCOUNT, MY_MILESTONES],
+    ],
     [
         "counter",
-        [DASHBOARD, ORG_CHART, FINANCE, COUNTS, ACCOUNT, MY_MILESTONES],
+        [
+            DASHBOARD,
+            ORG_CHART,
+            FINANCE,
+            COUNTS,
+            REQUESTS,
+            ACCOUNT,
+            MY_MILESTONES,
+        ],
     ],
     [
         "sysadmin",
@@ -164,6 +195,7 @@ const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
             CELL_GROUPS,
             DEPARTMENTS,
             FINANCE,
+            REQUESTS,
             ACCOUNT,
             MY_MILESTONES,
             TITLES,
@@ -173,7 +205,18 @@ const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
             STYLE_GUIDE,
         ],
     ],
-    ["multi", [DASHBOARD, ORG_CHART, FINANCE, COUNTS, ACCOUNT, MY_MILESTONES]],
+    [
+        "multi",
+        [
+            DASHBOARD,
+            ORG_CHART,
+            FINANCE,
+            COUNTS,
+            REQUESTS,
+            ACCOUNT,
+            MY_MILESTONES,
+        ],
+    ],
 ];
 
 test("each fake account sees exactly its menu", async ({
@@ -364,10 +407,10 @@ test("the menu is a sidebar on desktop and a drawer on mobile", async ({
     await expect(page.locator("aside")).toBeHidden();
     await openMenu.click();
     const drawer = page.getByRole("dialog");
-    // Thirteen entries (004 T030: no Households entry, Groups split in two; T035: My
+    // Fourteen entries (004 T030: no Households entry, Groups split in two; T035: My
     // milestones; T034: no Change requests for System admin; 010 T004: Style guide;
-    // 006 T007: Finance overview).
-    await expect(drawer.getByRole("link")).toHaveCount(13);
+    // 006 T007: Finance overview; T012: Expense requests).
+    await expect(drawer.getByRole("link")).toHaveCount(14);
     await expect(
         drawer.getByRole("list", { name: "Management" }),
     ).toBeVisible();
