@@ -134,3 +134,26 @@ test("an account without admin access is sent away from the overview", async ({
     await page.goto("/admin/finance");
     await expect(page).not.toHaveURL(/\/admin\/finance$/);
 });
+
+test("from the overview to Expense requests, only Expense requests stays marked in the menu", async ({
+    page,
+    context,
+    baseURL,
+}, testInfo) => {
+    test.skip(
+        testInfo.project.name === "mobile",
+        "the phone menu is a drawer; the same component, checked on desktop",
+    );
+    await signInAs(context, fakeUsers.secretary, baseURL!);
+    await page.goto("/admin/finance");
+    const menu = page.getByRole("navigation", { name: "Admin menu" }).first();
+    await menu.getByRole("link", { name: "Expense requests" }).click();
+    await expect(page).toHaveURL(/\/admin\/finance\/requests$/);
+    await expect(menu.locator('[aria-current="page"]')).toHaveCount(1);
+    await expect(
+        menu.getByRole("link", { name: "Expense requests" }),
+    ).toHaveAttribute("aria-current", "page");
+    await expect(
+        menu.getByRole("link", { name: "Finance overview" }),
+    ).not.toHaveAttribute("aria-current", "page");
+});
