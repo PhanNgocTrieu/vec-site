@@ -62,7 +62,8 @@ select lives_ok(
     $$select public.add_newcomer_visit(pg_temp.sunday(), null, '  Đặng   Thu Trang ', '0900 000 101', null, 'Came with a friend')$$,
     'the Secretary records a newcomer who agreed');
 select is(
-    (select row(full_name, consent_on = public.attendance_today())::text from public.newcomers),
+    (select row(full_name, consent_on = public.attendance_today())::text from public.newcomers
+     where phone = '0900 000 101'),
     '("Đặng Thu Trang",t)', 'the name is tidied and the consent date set');
 select throws_ok(
     $$select public.add_newcomer_visit(pg_temp.sunday(), null, 'No Contact', null, null, null)$$,
@@ -70,10 +71,15 @@ select throws_ok(
 
 reset role;
 -- An earlier visit, on a Sunday now closed.
-insert into public.meetings (kind, meeting_date) values ('sunday', pg_temp.sunday() - 14);
+insert into public.meetings (kind, meeting_date) values ('sunday', pg_temp.sunday() - 14)
+on conflict on constraint meetings_one_per_day do nothing;
 insert into public.newcomer_visits (newcomer_id, meeting_id)
 select n.id, m.id from public.newcomers n, public.meetings m
-where m.kind = 'sunday' and m.meeting_date = pg_temp.sunday() - 14;
+where n.phone = '0900 000 101' and m.kind = 'sunday' and m.meeting_date = pg_temp.sunday() - 14;
+-- Anonymous newcomers before erasing (the seed has some too).
+create temporary table anon_before as
+select coalesce(sum(anonymous_newcomers), 0)::int as n from public.meetings where kind = 'sunday';
+grant select on anon_before to authenticated;
 set local role authenticated;
 
 select is(
@@ -85,31 +91,33 @@ select is(
 
 select is(
     (select row(visits, first_visit = pg_temp.sunday() - 14, last_visit = pg_temp.sunday())::text
-     from public.newcomer_list()),
+     from public.newcomer_list() where full_name = 'Đặng Thu Trang'),
     '(2,t,t)', 'the list gives first and last visit and how many');
 
 -- Who reads, who writes
 select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000004');
-select is((select count(*)::int from public.newcomers), 1, 'Personnel (Staff Team) reads newcomers');
+select ok((select count(*) > 0 from public.newcomers where phone = '0900 000 101'), 'Personnel (Staff Team) reads newcomers');
 select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000003');
-select is((select count(*)::int from public.newcomer_list()), 1, 'a group lead reads newcomers');
+select ok((select count(*) > 0 from public.newcomer_list() where full_name = 'Đặng Thu Trang'), 'a group lead reads newcomers');
 select throws_ok(
     $$select public.add_newcomer_visit(pg_temp.sunday(), null, 'Another One', '0900 000 102', null, null)$$,
     '42501', null, 'only the Secretary records newcomers');
 select throws_ok(
-    $$update public.newcomers set note = 'x'$$,
+    $$update public.newcomers set note = 'x' where phone = '0900 000 101'$$,
     '42501', null, 'no direct writes');
 
 -- Erasing a newcomer keeps the Sunday totals (D9)
 select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000006');
-select public.erase_newcomer((select id from public.newcomers));
+create temporary table erased as select id from public.newcomers where phone = '0900 000 101';
+select public.erase_newcomer((select id from erased));
 reset role;
 select is(
-    (select sum(anonymous_newcomers)::int from public.meetings where kind = 'sunday'),
-    4, 'each visit of the erased newcomer counts as an anonymous newcomer');
+    (select sum(anonymous_newcomers)::int from public.meetings where kind = 'sunday') - (select n from anon_before),
+    2, 'each visit of the erased newcomer counts as an anonymous newcomer');
 select is(
     (select count(*)::int from audit.log
-     where table_name in ('public.newcomers', 'public.newcomer_visits') and action <> 'erase'),
+     where table_name in ('public.newcomers', 'public.newcomer_visits') and action <> 'erase'
+       and (select id::text from erased) in (record_id, old_data ->> 'newcomer_id', new_data ->> 'newcomer_id')),
     0, 'their audit rows are gone');
 
 -- Erasing a person removes their presence, keeps the rolls (D9)
@@ -124,7 +132,8 @@ select is(
     (select count(*)::int from public.attendance_marks am
      join public.attendance_rolls r on r.id = am.roll_id
      join public.meetings m on m.id = r.meeting_id
-     where m.kind = 'sunday' and m.meeting_date = pg_temp.sunday()),
+     where m.kind = 'sunday' and m.meeting_date = pg_temp.sunday()
+       and r.group_id = 'dddddddd-0000-4000-8000-000000000001'),
     1, 'the roll stays with the other marks');
 select is(
     (select count(*)::int from audit.log

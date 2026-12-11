@@ -126,11 +126,13 @@ select throws_ok(
 
 -- Reading (D6)
 select is(
-    (select count(*)::int from public.attendance_rolls where group_id = 'dddddddd-0000-4000-8000-000000000001'),
+    (select count(*)::int from public.attendance_rolls
+     where group_id = 'dddddddd-0000-4000-8000-000000000001' and created_at = now()),
     4, 'the Secretary sees every roll');
 select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000013');
 select is(
-    (select count(*)::int from public.attendance_rolls where group_id = 'dddddddd-0000-4000-8000-000000000001'),
+    (select count(*)::int from public.attendance_rolls
+     where group_id = 'dddddddd-0000-4000-8000-000000000001' and created_at = now()),
     4, 'the Core Team Leader sees every roll');
 select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000002');
 select is(

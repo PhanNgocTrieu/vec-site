@@ -360,6 +360,192 @@ export type Database = {
                 };
                 Relationships: [];
             };
+            event_registration_attempts: {
+                Row: {
+                    created_at: string;
+                    id: number;
+                    source_hash: string;
+                    submission_id: string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    created_at?: string;
+                    id?: never;
+                    source_hash: string;
+                    submission_id: string;
+                };
+                Update: {
+                    created_at?: string;
+                    id?: never;
+                    source_hash?: string;
+                    submission_id?: string;
+                };
+                Relationships: [];
+            };
+            event_registrations: {
+                Row: {
+                    answers: NonNullable<Json>;
+                    attended_at: string | null;
+                    consent_on: string | null;
+                    created_at: string;
+                    created_by: string | null;
+                    email: string | null;
+                    event_id: string;
+                    full_name: string | null;
+                    guests: number;
+                    id: string;
+                    phone: string | null;
+                    purged_at: string | null;
+                    source: string;
+                    status: string;
+                    submission_id: string | null;
+                    updated_at: string;
+                    version: number;
+                };
+                ComputedFields: never;
+                Insert: {
+                    answers?: NonNullable<Json>;
+                    attended_at?: string | null;
+                    consent_on?: string | null;
+                    created_at?: string;
+                    created_by?: string | null;
+                    email?: string | null;
+                    event_id: string;
+                    full_name?: string | null;
+                    guests?: number;
+                    id?: string;
+                    phone?: string | null;
+                    purged_at?: string | null;
+                    source: string;
+                    status: string;
+                    submission_id?: string | null;
+                    updated_at?: string;
+                    version?: number;
+                };
+                Update: {
+                    answers?: NonNullable<Json>;
+                    attended_at?: string | null;
+                    consent_on?: string | null;
+                    created_at?: string;
+                    created_by?: string | null;
+                    email?: string | null;
+                    event_id?: string;
+                    full_name?: string | null;
+                    guests?: number;
+                    id?: string;
+                    phone?: string | null;
+                    purged_at?: string | null;
+                    source?: string;
+                    status?: string;
+                    submission_id?: string | null;
+                    updated_at?: string;
+                    version?: number;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "event_registrations_created_by_fkey";
+                        columns: ["created_by"];
+                        isOneToOne: false;
+                        referencedRelation: "profiles";
+                        referencedColumns: ["id"];
+                    },
+                    {
+                        foreignKeyName: "event_registrations_event_id_fkey";
+                        columns: ["event_id"];
+                        isOneToOne: false;
+                        referencedRelation: "events";
+                        referencedColumns: ["id"];
+                    },
+                ];
+            };
+            events: {
+                Row: {
+                    cancelled_at: string | null;
+                    capacity: number | null;
+                    created_at: string;
+                    created_by: string | null;
+                    description_en: string | null;
+                    description_vi: string | null;
+                    ends_at: string | null;
+                    group_id: string | null;
+                    id: string;
+                    is_public: boolean;
+                    location: string | null;
+                    published_at: string | null;
+                    questions: NonNullable<Json>;
+                    registration_deadline: string | null;
+                    registration_enabled: boolean;
+                    slug: string;
+                    starts_at: string;
+                    title_en: string | null;
+                    title_vi: string | null;
+                    updated_at: string;
+                    version: number;
+                };
+                ComputedFields: never;
+                Insert: {
+                    cancelled_at?: string | null;
+                    capacity?: number | null;
+                    created_at?: string;
+                    created_by?: string | null;
+                    description_en?: string | null;
+                    description_vi?: string | null;
+                    ends_at?: string | null;
+                    group_id?: string | null;
+                    id?: string;
+                    is_public?: boolean;
+                    location?: string | null;
+                    published_at?: string | null;
+                    questions?: NonNullable<Json>;
+                    registration_deadline?: string | null;
+                    registration_enabled?: boolean;
+                    slug: string;
+                    starts_at: string;
+                    title_en?: string | null;
+                    title_vi?: string | null;
+                    updated_at?: string;
+                    version?: number;
+                };
+                Update: {
+                    cancelled_at?: string | null;
+                    capacity?: number | null;
+                    created_at?: string;
+                    created_by?: string | null;
+                    description_en?: string | null;
+                    description_vi?: string | null;
+                    ends_at?: string | null;
+                    group_id?: string | null;
+                    id?: string;
+                    is_public?: boolean;
+                    location?: string | null;
+                    published_at?: string | null;
+                    questions?: NonNullable<Json>;
+                    registration_deadline?: string | null;
+                    registration_enabled?: boolean;
+                    slug?: string;
+                    starts_at?: string;
+                    title_en?: string | null;
+                    title_vi?: string | null;
+                    updated_at?: string;
+                    version?: number;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "events_created_by_fkey";
+                        columns: ["created_by"];
+                        isOneToOne: false;
+                        referencedRelation: "profiles";
+                        referencedColumns: ["id"];
+                    },
+                    {
+                        foreignKeyName: "events_group_id_fkey";
+                        columns: ["group_id"];
+                        isOneToOne: false;
+                        referencedRelation: "groups";
+                        referencedColumns: ["id"];
+                    },
+                ];
+            };
             expense_requests: {
                 Row: {
                     amount_estimate: number;
@@ -1947,6 +2133,14 @@ export type Database = {
                 Args: { p_group_id: string };
                 Returns: boolean;
             };
+            can_manage_event: {
+                Args: { p_event_id: string };
+                Returns: boolean;
+            };
+            can_manage_event_as: {
+                Args: { p_group_id: string; p_is_public: boolean };
+                Returns: boolean;
+            };
             can_review_member_change: {
                 Args: { p_request_id: string };
                 Returns: boolean;
@@ -1965,6 +2159,7 @@ export type Database = {
                 Args: { p_id: string; p_version: number };
                 Returns: undefined;
             };
+            cancel_registration: { Args: { p_id: string }; Returns: undefined };
             change_group_role: {
                 Args: {
                     p_group_id: string;
@@ -2008,6 +2203,14 @@ export type Database = {
             erase_person: {
                 Args: { p_person_id: string; p_typed_name: string };
                 Returns: undefined;
+            };
+            event_registration_attempt: {
+                Args: { p_source_hash: string; p_submission_id: string };
+                Returns: string;
+            };
+            event_seats_taken: {
+                Args: { p_event_id: string };
+                Returns: number;
             };
             finance_actor_names: {
                 Args: { p_ids: string[] };
@@ -2121,6 +2324,10 @@ export type Database = {
             };
             mark_count_mismatch: {
                 Args: { p_id: string; p_note: string; p_version: number };
+                Returns: undefined;
+            };
+            mark_registration_attended: {
+                Args: { p_attended: boolean; p_id: string };
                 Returns: undefined;
             };
             member_change_oversight: {
@@ -2380,6 +2587,14 @@ export type Database = {
                 Args: { p_account_id: string; p_id: string; p_version: number };
                 Returns: undefined;
             };
+            promote_registration: {
+                Args: { p_id: string };
+                Returns: undefined;
+            };
+            purge_event_registrations: {
+                Args: Record<PropertyKey, never>;
+                Returns: number;
+            };
             record_transfer: {
                 Args: {
                     p_amount: number;
@@ -2391,6 +2606,22 @@ export type Database = {
                     p_to_fund: string;
                 };
                 Returns: string;
+            };
+            register_for_event: {
+                Args: {
+                    p_answers: Json;
+                    p_email: string;
+                    p_event_id: string;
+                    p_full_name: string;
+                    p_guests: number;
+                    p_phone: string;
+                    p_source: string;
+                    p_submission_id: string;
+                };
+                Returns: {
+                    registration_id: string;
+                    status: string;
+                }[];
             };
             remove_newcomer_visit: {
                 Args: { p_date: string; p_newcomer_id: string };

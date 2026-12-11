@@ -27,6 +27,8 @@
 | `fixtures/users.ts` | Danh sách tài khoản thử (UUID, email, chức vụ, nhiệm vụ, trạng thái, ngôn ngữ) cho Vitest và Playwright. **Phải khớp** với `seed/01-users.sql` |
 | `seed/01-users.sql` | 13 tài khoản thử trong Supabase Auth và `profiles`, kèm nhiệm vụ (bảng bên dưới) |
 | `seed/02-titles.sql` | Gán chức danh cho tài khoản thử. Cố ý không khớp chức vụ (ví dụ Staff có chức danh Chấp sự) để test chứng minh chức danh không cấp quyền |
+| `seed/11-attendance.sql` | Điểm danh giả (`005`): ngày bắt đầu điểm danh lùi về 75 ngày trước; 8 buổi Chúa Nhật trước Chúa Nhật gần nhất (Chúa Nhật gần nhất để trống cho e2e), nhóm Sơn Trà bỏ một tuần; buổi nhóm Hải Châu (thứ Tư), Ban Thờ Phượng (thứ Bảy); hai người mới giả (`99999999-…-0000000001NN`), một người đến hai lần. Ngày tính theo hôm nay |
+| `seed/12-events.sql` | Sự kiện giả (`005`, id `99999999-…-0000000002NN`, đăng ký `…3NN`): hòa nhạc công khai còn chỗ, tĩnh tâm đã đầy có hai người chờ, sự kiện nội bộ của Ban Thờ Phượng, dã ngoại đã qua 100 ngày (đăng ký đến hạn xóa) |
 
 ## Tài khoản thử
 
