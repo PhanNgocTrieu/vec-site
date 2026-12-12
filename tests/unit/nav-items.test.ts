@@ -58,13 +58,16 @@ describe("admin menu", () => {
         ]);
     });
 
-    it("shows Take attendance only to a group lead or deputy, whatever their permissions (005 D5)", () => {
-        expect(keys(() => true)).not.toContain("attendance");
+    it("shows Take attendance to group leads and deputies, and to the Secretary for Sunday rolls (005 D5, D19)", () => {
+        expect(
+            keys(only("newcomers.view", "attendance.view_all")),
+        ).not.toContain("attendance");
         expect(
             visibleNavItems(() => false, [], { leadsGroup: true }).map(
                 (i) => i.key,
             ),
         ).toContain("attendance");
+        expect(keys(only("attendance.record_sunday"))).toContain("attendance");
     });
 
     it("gives the Secretary the Sunday service and newcomers, the System admin the start date (005 D18)", () => {

@@ -70,8 +70,12 @@ export const NAV_ITEMS: readonly (NavItem & {
     permission?: Permission | readonly Permission[];
     /** Shown only to users with at least one group of this kind (PIC or Care, D30). */
     myGroupKind?: GroupKind;
-    /** Shown only to users who lead or are deputy of a group (005 plan D5). */
+    /**
+     * Shown only to users who lead or are deputy of a group (005 plan D5), or who hold
+     * `leadsGroupOr` (the Secretary takes Sunday rolls, D19).
+     */
     leadsGroup?: true;
+    leadsGroupOr?: Permission;
 })[] = [
     { key: "dashboard", href: "/admin", section: "top" },
     {
@@ -115,6 +119,7 @@ export const NAV_ITEMS: readonly (NavItem & {
         href: "/admin/attendance",
         section: "attendance",
         leadsGroup: true,
+        leadsGroupOr: "attendance.record_sunday",
     },
     {
         key: "sundayService",
@@ -245,7 +250,9 @@ export function visibleNavItems(
     return NAV_ITEMS.filter(
         (i) =>
             (!i.myGroupKind || myGroupKinds.includes(i.myGroupKind)) &&
-            (!i.leadsGroup || leadsGroup) &&
+            (!i.leadsGroup ||
+                leadsGroup ||
+                (i.leadsGroupOr !== undefined && has(i.leadsGroupOr))) &&
             (!i.permission ||
                 (typeof i.permission === "string"
                     ? has(i.permission)

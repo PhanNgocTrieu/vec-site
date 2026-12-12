@@ -1,6 +1,6 @@
 # 005: Điểm danh và sự kiện
 
-> Trạng thái: **Đã duyệt** v0.8 (2026-12-12): người mới: chức vụ Nhân sự (Staff Team) xem như Trưởng/Phó nhóm, vì ngang cấp. v0.7 (2026-12-11): ngày bắt đầu điểm danh (mặc định 2027-01-01); thời gian trước đó hiện "-". v0.6: bỏ theo dõi vắng lâu (US3); thống kê chỉ còn tổng hiện diện, tổng vắng theo năm (US5). v0.5: ba loại điểm danh: Chúa Nhật, nhóm nhỏ (cell group), ban ngành (department); mỗi người một nhóm nhỏ, tối đa hai ban ngành (`004` v1.6). v0.4: người mới (thân hữu) chỉ để theo dõi, không chuyển thành hồ sơ; toàn thể ban điều hành xem thông tin người mới; chỉ một buổi nhóm chính (Chúa Nhật). v0.3 (2026-12-11): chốt mọi câu hỏi mở (sửa điểm danh trong 7 ngày, có danh sách chờ, không cần dùng khi mất mạng, tổng số không chia người lớn / thiếu nhi). v0.2 (2026-12-11): ai điểm danh buổi nhóm chính, cách điểm danh, giữ thông tin đăng ký 90 ngày. v0.1 (2026-12-10)
+> Trạng thái: **Đã duyệt** v0.9 (2026-12-12): Thư ký đánh dấu và sửa bảng Chúa Nhật của mọi nhóm nhỏ (cùng hạn 7 ngày), sửa thông tin người mới. v0.8 (2026-12-12): người mới: chức vụ Nhân sự (Staff Team) xem như Trưởng/Phó nhóm, vì ngang cấp. v0.7 (2026-12-11): ngày bắt đầu điểm danh (mặc định 2027-01-01); thời gian trước đó hiện "-". v0.6: bỏ theo dõi vắng lâu (US3); thống kê chỉ còn tổng hiện diện, tổng vắng theo năm (US5). v0.5: ba loại điểm danh: Chúa Nhật, nhóm nhỏ (cell group), ban ngành (department); mỗi người một nhóm nhỏ, tối đa hai ban ngành (`004` v1.6). v0.4: người mới (thân hữu) chỉ để theo dõi, không chuyển thành hồ sơ; toàn thể ban điều hành xem thông tin người mới; chỉ một buổi nhóm chính (Chúa Nhật). v0.3 (2026-12-11): chốt mọi câu hỏi mở (sửa điểm danh trong 7 ngày, có danh sách chờ, không cần dùng khi mất mạng, tổng số không chia người lớn / thiếu nhi). v0.2 (2026-12-11): ai điểm danh buổi nhóm chính, cách điểm danh, giữ thông tin đăng ký 90 ngày. v0.1 (2026-12-10)
 > Phase 5 trong [000-roadmap.md](../000-roadmap.md) (trước Mốc B)
 
 ## Mục tiêu
@@ -28,10 +28,10 @@ Theo ma trận `001` (dòng "Điểm danh, sự kiện") và mô hình vai trò 
 
 | Việc | Ai |
 |---|---|
-| Điểm danh Chúa Nhật: bảng của nhóm nhỏ mình | Trưởng và Phó nhóm nhỏ đó |
+| Điểm danh Chúa Nhật: bảng của nhóm nhỏ mình | Trưởng và Phó nhóm nhỏ đó; Thư ký: bảng của mọi nhóm nhỏ (quản lý, sửa được) |
 | Điểm danh buổi nhóm nhỏ | Trưởng và Phó nhóm nhỏ đó |
 | Điểm danh buổi ban ngành | Trưởng và Phó ban ngành đó |
-| Buổi nhóm chính: ghi tổng số người và thông tin người mới | Thư ký |
+| Buổi nhóm chính: ghi tổng số người, ghi và sửa thông tin người mới | Thư ký |
 | Xem thông tin người mới | Toàn thể ban điều hành: Head Unit, Core Team Leader, Core Team, Trưởng và Phó mọi nhóm, chức vụ Nhân sự (Staff Team, ngang cấp Trưởng/Phó nhóm). Thư ký giữ quyền ghi, dù Thư ký thuộc Core Team hay Staff Team |
 | Xem điểm danh và thống kê | Head Unit, Core Team Leader, Thư ký: tất cả; Core Team: các nhóm báo cáo cho mình; Trưởng/Phó nhóm: nhóm mình |
 | Quản lý sự kiện và danh sách đăng ký | Media (sự kiện công khai), Trưởng/Phó (sự kiện của nhóm mình), Thư ký |
@@ -56,10 +56,10 @@ Là Trưởng hoặc Phó một nhóm nhỏ hay một ban ngành, tôi muốn đ
 Một buổi nhóm chính được ghi nhận theo ba phần: mỗi Trưởng/Phó nhóm điểm danh thành viên nhóm mình; Thư ký ghi tổng số người và thông tin người mới.
 
 - **Given** tôi là Trưởng hoặc Phó nhóm, **when** tôi mở buổi nhóm chính hôm nay, **then** thấy **bảng điểm danh của nhóm nhỏ mình** (thành viên hiện tại) và đánh dấu có mặt như US1. Mỗi nhóm nhỏ có bảng riêng; tôi không thấy bảng của nhóm khác. Ban ngành không có bảng ở buổi Chúa Nhật.
-- **Given** tôi là Thư ký, **when** tôi mở buổi nhóm chính, **then** tôi nhập **tổng số người có mặt** (một con số, không chia người lớn / thiếu nhi) và thấy, chỉ để xem, số đã đánh dấu có mặt của từng nhóm nhỏ.
+- **Given** tôi là Thư ký, **when** tôi mở buổi nhóm chính, **then** tôi nhập **tổng số người có mặt** (một con số, không chia người lớn / thiếu nhi) và thấy số đã đánh dấu có mặt của từng nhóm nhỏ. Tôi mở được bảng của **mọi nhóm nhỏ** để đánh dấu thêm hoặc sửa (như US1, cùng hạn 7 ngày), vì Trưởng/Phó điểm danh còn Thư ký quản lý.
 - **Given** có người mới, **then** Thư ký ghi **thông tin người mới**: họ tên, cách liên hệ (điện thoại hoặc email), ghi chú, và ô đồng ý cho Hội Thánh lưu thông tin để chăm sóc. Không đồng ý thì chỉ được tính vào số người mới, không lưu tên và liên hệ.
 - **Given** người mới đến lần hai, **then** Thư ký được gợi ý người đã ghi lần trước để không tạo trùng.
-- **Given** tôi thuộc ban điều hành, **when** tôi mở danh sách người mới, **then** thấy những người mới đã đến (ngày đến, số lần đến, thông tin đã ghi) để theo dõi và chăm sóc; tôi không sửa được.
+- **Given** tôi thuộc ban điều hành, **when** tôi mở danh sách người mới, **then** thấy những người mới đã đến (ngày đến, số lần đến, thông tin đã ghi) để theo dõi và chăm sóc; chỉ Thư ký sửa được thông tin đã ghi (họ tên, liên hệ, ghi chú).
 - **Given** tổng số hoặc thông tin người mới được sửa, **then** có nhật ký.
 - Chỉ có một buổi nhóm chính mỗi Chúa Nhật; không cần quản lý danh sách buổi nhóm.
 
@@ -126,4 +126,5 @@ Là người có quyền xem điểm danh của một nhóm, tôi muốn biết 
 - 2026-12-11: Số liệu điểm danh tính từ **ngày bắt đầu điểm danh** (dự kiến 2027-01-01, cấu hình được). Khoảng thời gian trước đó, kể cả từ lúc một người tham gia Hội Thánh đến ngày này, hiện "-" và không tính là vắng.
 - 2026-12-11: Ở buổi Chúa Nhật, ban ngành không điểm danh riêng: thành viên ban ngành cũng thuộc một nhóm nhỏ, và Chúa Nhật là sinh hoạt chung của Hội Thánh.
 - 2026-12-12: Chức vụ Nhân sự (Staff Team) ngang cấp Trưởng/Phó nhóm. Cấp dưới xem được gì thì cấp trên xem được hết: mọi chức vụ trong ban điều hành đều xem người mới.
+- 2026-12-12: Ở buổi Chúa Nhật, Trưởng/Phó điểm danh nhóm nhỏ của mình; Thư ký quản lý và đánh dấu, sửa được bảng của mọi nhóm nhỏ, cùng hạn 7 ngày. Buổi nhóm nhỏ và buổi ban ngành vẫn chỉ Trưởng/Phó của nhóm đó. Thư ký sửa được thông tin người mới (có nhật ký).
 - 2026-12-11: Ba loại điểm danh: Chúa Nhật (mỗi nhóm nhỏ một bảng, cộng tổng số và người mới của Thư ký), buổi nhóm nhỏ, buổi ban ngành. Trưởng và Phó của nhóm nào điểm danh nhóm đó.

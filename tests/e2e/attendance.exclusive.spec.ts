@@ -7,6 +7,7 @@ import {
     vietnamToday,
 } from "@/lib/attendance/dates";
 import { queryLocal } from "./helpers/db";
+import { hydrated } from "./helpers/hydration";
 import { signInAs } from "./helpers/supabase-session";
 
 // 005 T007–T009: taking attendance, the Secretary's Sunday service, newcomers, the start
@@ -188,6 +189,7 @@ test("the Secretary records the Sunday head count and newcomers; newcomers are l
         );
 
         // A head count below the rolls: warned, still saved.
+        await hydrated(page, "main form");
         const counts = page.getByRole("form", { name: "Counts" });
         await counts.getByLabel("Everyone present").fill("1");
         await expect(
@@ -264,6 +266,8 @@ test("the System admin sets the attendance start date", async ({
     try {
         await signInAs(context, fakeUsers.sysadmin, baseURL!);
         await page.goto("/admin/settings/attendance");
+        // A controlled input: typing before hydration would be undone.
+        await hydrated(page, "main form");
         await page
             .getByRole("textbox", { name: "Attendance start date" })
             .fill("2027-01-01");
@@ -277,6 +281,98 @@ test("the System admin sets the attendance start date", async ({
     } finally {
         queryLocal(
             `update public.attendance_settings set start_date = '${before}' returning 1`,
+        );
+    }
+});
+
+test("the Secretary opens any cell group's Sunday roll and corrects it (spec v0.9, T014)", async ({
+    page,
+    context,
+    baseURL,
+}) => {
+    dropMeeting("sunday", null, lastSunday);
+    try {
+        await signInAs(context, fakeUsers.secretary, baseURL!);
+        await page.goto(`/admin/attendance/sunday?date=${lastSunday}`);
+        await page
+            .getByRole("link", {
+                name: "Open roll: Hai Chau group (fake)",
+            })
+            .click();
+        await expect(page).toHaveURL(
+            new RegExp(`kind=sunday&group=${HAI_CHAU}&date=${lastSunday}`),
+        );
+        await expect(
+            page.getByText("you can mark and correct every cell group's roll"),
+        ).toBeVisible();
+        // Every cell group to choose from; Sunday and their own department, not cell
+        // group meetings.
+        await expect(
+            page.getByLabel("Group", { exact: true }).getByRole("option"),
+        ).toContainText(["Hai Chau group (fake)", "Son Tra group (fake)"]);
+        const kinds = page.getByRole("navigation", { name: "Kind of meeting" });
+        await expect(kinds.getByRole("link")).toHaveText([
+            "Sunday service",
+            "Department meeting",
+        ]);
+
+        const hoa = page.getByRole("button", { name: /Phạm Thị Hoa/ });
+        await hoa.click();
+        await expect(hoa).toHaveAttribute("aria-pressed", "true");
+        await page.goto(`/admin/attendance/sunday?date=${lastSunday}`);
+        await expect(
+            page.locator(`[data-sunday-group="${HAI_CHAU}"]`),
+        ).toContainText("1 present");
+    } finally {
+        dropMeeting("sunday", null, lastSunday);
+    }
+});
+
+test("the Secretary corrects a newcomer's details; others cannot (spec v0.9, T015)", async ({
+    page,
+    context,
+    baseURL,
+}) => {
+    const name = `Fake Edit Newcomer ${tag}`;
+    const [{ id }] = queryLocal<{ id: string }>(
+        `insert into public.newcomers (full_name, email, consent_on) values ('${name}', 'edit.${tag}@vision-fake.test', current_date) returning id`,
+    );
+    try {
+        await signInAs(context, fakeUsers.secretary, baseURL!);
+        await page.goto("/admin/newcomers");
+        await page.getByRole("link", { name: `Edit ${name}` }).click();
+        await expect(page).toHaveURL(new RegExp(`/admin/newcomers/${id}$`));
+        await hydrated(page, "main form");
+        const form = page.getByRole("form", { name: "Edit newcomer" });
+        await form.getByLabel("Email").fill("");
+        await form.getByRole("button", { name: "Save" }).click();
+        await expect(
+            form.getByText("Give a phone number or an email."),
+        ).toBeVisible();
+        await form.getByLabel("Phone").fill("0900 000 888");
+        await form.getByLabel("Note").fill("Prefers a call");
+        await form.getByRole("button", { name: "Save" }).click();
+        await expect(page).toHaveURL(/\/admin\/newcomers$/);
+        await expect(page.getByText("Saved.")).toBeVisible();
+        const row = page.locator(`[data-newcomer="${id}"]`);
+        await expect(row).toContainText("0900 000 888");
+        await expect(row).toContainText("Prefers a call");
+        expect(
+            queryLocal<{ n: number }>(
+                `select count(*)::int as n from audit.log where table_name = 'public.newcomers' and record_id = '${id}' and action = 'update'`,
+            )[0].n,
+        ).toBe(1);
+
+        await signInAs(context, fakeUsers.staffNoResponsibility, baseURL!);
+        await page.goto("/admin/newcomers");
+        await expect(
+            page.getByRole("link", { name: `Edit ${name}` }),
+        ).toHaveCount(0);
+        await page.goto(`/admin/newcomers/${id}`);
+        await expect(page).toHaveURL(/\/admin\/forbidden$/);
+    } finally {
+        queryLocal(
+            `delete from public.newcomers where id = '${id}' returning id`,
         );
     }
 });

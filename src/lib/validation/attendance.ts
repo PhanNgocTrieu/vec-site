@@ -23,32 +23,38 @@ export const groupKindOf = (kind: MeetingKind) =>
 export const NEWCOMER_NAME_MAX = 120;
 export const NEWCOMER_NOTE_MAX = 1000;
 
+const newcomerFields = z.object({
+    fullName: z
+        .string()
+        .trim()
+        .min(2, "nameRequired")
+        .max(NEWCOMER_NAME_MAX, "nameTooLong"),
+    phone: z.string().trim().max(30, "phoneTooLong"),
+    email: z
+        .string()
+        .trim()
+        .refine(
+            (v) => v === "" || z.email().safeParse(v).success,
+            "emailInvalid",
+        ),
+    note: z.string().trim().max(NEWCOMER_NOTE_MAX, "noteTooLong"),
+});
+const hasContact = (v: { phone: string; email: string }) =>
+    v.phone !== "" || v.email !== "";
+
 /**
  * A newcomer the Secretary records (005 US2, plan D8). Kept only with their consent;
  * a phone or an email is needed to keep in touch.
  */
-export const newcomerSchema = z
-    .object({
-        fullName: z
-            .string()
-            .trim()
-            .min(2, "nameRequired")
-            .max(NEWCOMER_NAME_MAX, "nameTooLong"),
-        phone: z.string().trim().max(30, "phoneTooLong"),
-        email: z
-            .string()
-            .trim()
-            .refine(
-                (v) => v === "" || z.email().safeParse(v).success,
-                "emailInvalid",
-            ),
-        note: z.string().trim().max(NEWCOMER_NOTE_MAX, "noteTooLong"),
-        consent: z.literal(true, { error: "consentRequired" }),
-    })
-    .refine((v) => v.phone !== "" || v.email !== "", {
-        message: "contactRequired",
-        path: ["phone"],
-    });
+export const newcomerSchema = newcomerFields
+    .extend({ consent: z.literal(true, { error: "consentRequired" }) })
+    .refine(hasContact, { message: "contactRequired", path: ["phone"] });
+/** The Secretary corrects what was recorded (spec v0.9 US2, plan D19). */
+export const newcomerEditSchema = newcomerFields.refine(hasContact, {
+    message: "contactRequired",
+    path: ["phone"],
+});
+export type NewcomerEditInput = z.input<typeof newcomerEditSchema>;
 export type NewcomerInput = z.input<typeof newcomerSchema>;
 
 /** The Secretary's Sunday counts (D7). */

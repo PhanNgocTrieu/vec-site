@@ -1,6 +1,6 @@
 # 005: Điểm danh và sự kiện: Tasks
 
-> Spec: [spec.md](spec.md) (đã duyệt v0.8) · Plan: [plan.md](plan.md) (đã duyệt 2026-12-12)
+> Spec: [spec.md](spec.md) (đã duyệt v0.9) · Plan: [plan.md](plan.md) (đã duyệt 2026-12-12)
 > Cập nhật: 2026-12-12
 
 ## Cách dùng
@@ -109,7 +109,7 @@
   - Trang `/admin/settings/attendance` cho Quản trị hệ thống.
   - Unit test cho nav. E2E: ai thấy mục nào; Thủ quỹ không thấy phần này; Quản trị hệ thống đổi được ngày bắt đầu.
   - **Hoàn thành khi**: test xanh; `check:ui` hai ngôn ngữ.
-  - Xong 2026-12-12. Phần menu "Điểm danh và sự kiện" (`nav-items.ts`): Điểm danh (người là Trưởng/Phó của ít nhất một nhóm, `leadsGroup`), Buổi Chúa Nhật (`attendance.record_sunday`), Người mới (`newcomers.view`); "Cài đặt điểm danh" ở phần Hệ thống (`attendance.configure`). Tổng kết năm và Sự kiện thêm ở T010, T011. Khác tiêu chí cũ: Thủ quỹ (chức vụ Trưởng/Phó) **thấy** mục Người mới, theo spec v0.8 (Q1). Khác D18: Thư ký không thấy "Điểm danh" nếu không là Trưởng/Phó nhóm nào; Thư ký dùng "Buổi Chúa Nhật" (cần chủ dự án xác nhận). E2E `admin-shell.spec.ts` (menu từng tài khoản), `attendance.exclusive.spec.ts`.
+  - Xong 2026-12-12. Phần menu "Điểm danh và sự kiện" (`nav-items.ts`): Điểm danh (người là Trưởng/Phó của ít nhất một nhóm, `leadsGroup`), Buổi Chúa Nhật (`attendance.record_sunday`), Người mới (`newcomers.view`); "Cài đặt điểm danh" ở phần Hệ thống (`attendance.configure`). Tổng kết năm và Sự kiện thêm ở T010, T011. Khác tiêu chí cũ: Thủ quỹ (chức vụ Trưởng/Phó) **thấy** mục Người mới, theo spec v0.8 (Q1). Khác D18: Thư ký không thấy "Điểm danh" nếu không là Trưởng/Phó nhóm nào; chủ dự án chốt (spec v0.9): Thư ký ghi được bảng Chúa Nhật của mọi nhóm, làm ở T014. E2E `admin-shell.spec.ts` (menu từng tài khoản), `attendance.exclusive.spec.ts`.
 
 - [x] **T008: Điểm danh trên điện thoại (US1; phần Trưởng/Phó của US2)**
   - Trang `/admin/attendance`:
@@ -137,7 +137,7 @@
     - Nhân sự và Trưởng nhóm xem được danh sách người mới, không sửa được;
     - Thủ quỹ không mở được trang.
   - **Hoàn thành khi**: test xanh; `check:ui` hai ngôn ngữ.
-  - Xong 2026-12-12. `/admin/attendance/sunday` (`SundayCountForm`, `NewcomerForm`, `actions.ts`), `/admin/newcomers` (`EraseNewcomer`). Khác tiêu chí cũ: Thủ quỹ mở được danh sách người mới (chỉ xem), theo spec v0.8. Chưa có giao diện sửa thông tin người mới (hàm `update_newcomer()` đã có): hỏi chủ dự án.
+  - Xong 2026-12-12. `/admin/attendance/sunday` (`SundayCountForm`, `NewcomerForm`, `actions.ts`), `/admin/newcomers` (`EraseNewcomer`). Khác tiêu chí cũ: Thủ quỹ mở được danh sách người mới (chỉ xem), theo spec v0.8. Chưa có giao diện sửa thông tin người mới (hàm `update_newcomer()` đã có): chủ dự án chốt làm ngay, ở T015.
 
 - [ ] **T010: Tổng kết năm và xuất Excel (US5)**
   - Trang `/admin/attendance/summary`:
@@ -170,6 +170,20 @@
     - sửa sự kiện trong admin thì trang công khai hiện bản mới.
   - **Hoàn thành khi**: test xanh; `pnpm build` vẫn báo trang sự kiện là tĩnh; `check:ui` trang công khai hai ngôn ngữ (cả `--mobile`).
 
+- [x] **T014: Thư ký ghi bảng Chúa Nhật của mọi nhóm nhỏ (spec v0.9, D19)** (làm trước T010)
+  - Migration: `open_roll_for_write()`, `attendance_roll()` cho phép `attendance.record_sunday` ở loại `sunday` với mọi nhóm nhỏ; giữ kiểm tra ngày, Chúa Nhật, nhóm lưu trữ.
+  - pgTAP: Thư ký đánh dấu, bỏ đánh dấu bảng Chúa Nhật của nhóm không mình phụ trách; không ghi được buổi nhóm nhỏ, ban ngành; quá 7 ngày bị từ chối; người khác (Media, Core Team) vẫn bị từ chối.
+  - Giao diện: `/admin/attendance` cho Thư ký chọn mọi nhóm nhỏ ở loại Chúa Nhật (chỉ loại đó); menu "Điểm danh" hiện cho Thư ký; trang Buổi Chúa Nhật có link "Mở bảng" từng nhóm.
+  - E2E: Thư ký mở bảng Hai Châu từ trang Buổi Chúa Nhật, đánh dấu một người; không thấy loại nhóm nhỏ, ban ngành của nhóm khác.
+  - **Hoàn thành khi**: pgTAP, unit, e2e xanh; `check:ui` hai ngôn ngữ; migration lên staging sau merge.
+  - Xong 2026-12-12. Migration `20261212160000_secretary_sunday_rolls.sql`: `can_write_roll()`; `open_roll_for_write()`, `attendance_roll()` dùng hàm này. pgTAP `45-secretary-sunday-rolls` 13 ý. Menu: mục Điểm danh có `leadsGroupOr: "attendance.record_sunday"`. Nút "Mở bảng" có nhãn bắt đầu bằng chữ hiển thị (axe `label-content-name-mismatch`).
+
+- [x] **T015: Sửa thông tin người mới (spec v0.9 US2, D19)** (làm trước T010)
+  - Nút "Sửa" trên `/admin/newcomers` cho `newcomers.manage`: họ tên, điện thoại, email, ghi chú (zod `newcomerSchema` dùng chung, bỏ ô đồng ý); báo khi người khác vừa sửa (`40001`).
+  - E2E: Thư ký sửa ghi chú và điện thoại, danh sách cập nhật, nhật ký có dòng; Nhân sự không thấy nút.
+  - **Hoàn thành khi**: test xanh; `check:ui` hai ngôn ngữ.
+  - Xong 2026-12-12. Trang `/admin/newcomers/[id]` (`NewcomerEditForm`), action `updateNewcomer`; `newcomerEditSchema` dùng chung các trường với `newcomerSchema`. Theo mẫu sửa bằng trang riêng như `titles/[id]`.
+
 ## C. Production và tài liệu
 
 - [ ] **T013: Production và tài liệu**
@@ -186,7 +200,7 @@
 | User story | Tasks |
 |---|---|
 | US1 Điểm danh nhóm nhỏ, ban ngành | T001, T006, T008 |
-| US2 Buổi Chúa Nhật | T001, T002, T008, T009 |
+| US2 Buổi Chúa Nhật | T001, T002, T008, T009, T014, T015 |
 | US3 (bỏ ở v0.6) | Không làm |
 | US4 Sự kiện có đăng ký | T004, T005, T011, T012 |
 | US5 Tổng kết năm | T001 (ngày bắt đầu), T003, T007 (cài đặt), T010 |

@@ -2155,6 +2155,10 @@ export type Database = {
                 Returns: boolean;
             };
             can_view_person: { Args: { person: string }; Returns: boolean };
+            can_write_roll: {
+                Args: { p_group_id: string; p_kind: string };
+                Returns: boolean;
+            };
             cancel_expense_request: {
                 Args: { p_id: string; p_version: number };
                 Returns: undefined;
