@@ -89,7 +89,7 @@
   - pgTAP `44-event-purge.test.sql`: đăng ký của sự kiện đã qua 90 ngày mất tên, email, điện thoại, câu trả lời, và nhật ký cũng bỏ các trường đó; trạng thái, số người đi cùng, đã đến vẫn còn; sự kiện chưa đủ 90 ngày không bị đụng tới.
   - Sau khi merge: kiểm tra job có trong `cron.job` trên staging. Ghi kết quả S1 vào plan mục 8. Nếu không chạy được thì dừng và hỏi chủ dự án.
   - **Hoàn thành khi**: pgTAP xanh; job chạy được trên staging.
-  - Xong 2026-12-12. Migration `20261212150000_event_purge.sql`: `pg_cron`, `purge_event_registrations()`, lịch `17 19 * * *` (02:17 giờ Việt Nam). pgTAP `44-event-purge` 8 ý. S1 ở local đạt; staging kiểm sau khi merge (plan mục 8).
+  - Xong 2026-12-12. Migration `20261212150000_event_purge.sql`: `pg_cron`, `purge_event_registrations()`, lịch `17 19 * * *` (02:17 giờ Việt Nam). pgTAP `44-event-purge` 8 ý. S1 đạt ở local và staging (plan mục 8).
 
 - [x] **T006: Dữ liệu giả điểm danh và sự kiện**
   - `fake-data/seed/11-attendance.sql`:
@@ -104,13 +104,14 @@
 
 ## B. Giao diện
 
-- [ ] **T007: Menu "Điểm danh và sự kiện", cài đặt ngày bắt đầu (D10, D18)**
+- [x] **T007: Menu "Điểm danh và sự kiện", cài đặt ngày bắt đầu (D10, D18)**
   - Thêm phần menu mới trong `nav-items.ts` (mỗi mục theo quyền của nó) và chuỗi `en.json`, `vi.json`.
   - Trang `/admin/settings/attendance` cho Quản trị hệ thống.
   - Unit test cho nav. E2E: ai thấy mục nào; Thủ quỹ không thấy phần này; Quản trị hệ thống đổi được ngày bắt đầu.
   - **Hoàn thành khi**: test xanh; `check:ui` hai ngôn ngữ.
+  - Xong 2026-12-12. Phần menu "Điểm danh và sự kiện" (`nav-items.ts`): Điểm danh (người là Trưởng/Phó của ít nhất một nhóm, `leadsGroup`), Buổi Chúa Nhật (`attendance.record_sunday`), Người mới (`newcomers.view`); "Cài đặt điểm danh" ở phần Hệ thống (`attendance.configure`). Tổng kết năm và Sự kiện thêm ở T010, T011. Khác tiêu chí cũ: Thủ quỹ (chức vụ Trưởng/Phó) **thấy** mục Người mới, theo spec v0.8 (Q1). Khác D18: Thư ký không thấy "Điểm danh" nếu không là Trưởng/Phó nhóm nào; Thư ký dùng "Buổi Chúa Nhật" (cần chủ dự án xác nhận). E2E `admin-shell.spec.ts` (menu từng tài khoản), `attendance.exclusive.spec.ts`.
 
-- [ ] **T008: Điểm danh trên điện thoại (US1; phần Trưởng/Phó của US2)**
+- [x] **T008: Điểm danh trên điện thoại (US1; phần Trưởng/Phó của US2)**
   - Trang `/admin/attendance`:
     - chọn loại, nhóm (chọn sẵn nếu chỉ có một), ngày (mặc định hôm nay; loại Chúa Nhật thì là Chúa Nhật gần nhất);
     - `RollList` chạm để đổi trạng thái, số có mặt dính ở đầu trang;
@@ -124,8 +125,9 @@
     - ở buổi Chúa Nhật chỉ thấy bảng nhóm nhỏ mình;
     - người không phải Trưởng/Phó không mở được bảng.
   - **Hoàn thành khi**: test xanh; `check:ui --mobile` hai ngôn ngữ, không cuộn ngang.
+  - Xong 2026-12-12. `/admin/attendance` (`page.tsx`, `RollList.tsx`, `actions.ts`): đổi trạng thái lạc quan, lỗi thì trả lại và báo ở dòng đó; khách qua `PersonPicker`. `src/lib/attendance/dates.ts` và `tests/unit/attendance-dates.test.ts`. E2E `attendance.exclusive.spec.ts` (khổ điện thoại).
 
-- [ ] **T009: Buổi Chúa Nhật của Thư ký, danh sách người mới (US2)**
+- [x] **T009: Buổi Chúa Nhật của Thư ký, danh sách người mới (US2)**
   - Trang `/admin/attendance/sunday`:
     - nhập tổng số; xem số có mặt của từng nhóm nhỏ; cảnh báo khi tổng số nhỏ hơn;
     - thêm người mới, có gợi ý trùng và ô đồng ý; nút "+1 người mới không lưu thông tin".
@@ -135,6 +137,7 @@
     - Nhân sự và Trưởng nhóm xem được danh sách người mới, không sửa được;
     - Thủ quỹ không mở được trang.
   - **Hoàn thành khi**: test xanh; `check:ui` hai ngôn ngữ.
+  - Xong 2026-12-12. `/admin/attendance/sunday` (`SundayCountForm`, `NewcomerForm`, `actions.ts`), `/admin/newcomers` (`EraseNewcomer`). Khác tiêu chí cũ: Thủ quỹ mở được danh sách người mới (chỉ xem), theo spec v0.8. Chưa có giao diện sửa thông tin người mới (hàm `update_newcomer()` đã có): hỏi chủ dự án.
 
 - [ ] **T010: Tổng kết năm và xuất Excel (US5)**
   - Trang `/admin/attendance/summary`:

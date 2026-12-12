@@ -26,6 +26,8 @@ export default async function ProtectedLayout({
     const items = visibleNavItems(
         (p) => can(user, p),
         myGroups.map((g) => g.kind),
+        // Taking attendance: lead or deputy of a group (005 plan D5).
+        { leadsGroup: myGroups.some((g) => g.relation !== "care") },
     );
     if (can(user, "member_changes.review")) {
         const { data, error } = await supabase.rpc(

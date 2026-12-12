@@ -270,13 +270,18 @@
             "serving": "Serving",
             "sections": {
                 "management": "Management",
+                "attendance": "Attendance & events",
                 "finance": "Finance",
                 "self": "Self",
                 "system": "System"
             },
             "myCellGroups": "My cell groups",
             "myDepartments": "My departments",
-            "styleGuide": "Style guide"
+            "styleGuide": "Style guide",
+            "attendance": "Take attendance",
+            "sundayService": "Sunday service",
+            "newcomers": "Newcomers",
+            "attendanceSettings": "Attendance settings"
         },
         "breadcrumb": "Breadcrumb",
         "toastClose": "Close",
@@ -2049,5 +2054,152 @@
         "smallGroup": "This person is already in the cell group {groups}. Each person is in one cell group only: take them out of that group first.",
         "ministry": "This person is already in two departments: {groups}. Each person joins at most two departments.",
         "ministryLead": "This person is already lead or deputy of {groups}. Each person leads one department only; they can still join this one as a member."
+    },
+    "Attendance": {
+        "title": "Take attendance",
+        "intro": "Mark who came to your group's meeting. Each tap is saved at once.",
+        "kindLabel": "Kind of meeting",
+        "kinds": {
+            "sunday": "Sunday service",
+            "small_group": "Cell group meeting",
+            "ministry": "Department meeting"
+        },
+        "pickerLabel": "Choose the meeting",
+        "group": "Group",
+        "date": "Date",
+        "show": "Show",
+        "sundayHint": "you mark the members of your cell group",
+        "presentCount": "{count, plural, one {# present} other {# present}}",
+        "memberCount": "{count, plural, one {# member} other {# members}}",
+        "present": "Present",
+        "absent": "Absent",
+        "roles": {
+            "lead": "Lead",
+            "deputy": "Deputy",
+            "visitor": "Visitor"
+        },
+        "readOnly": {
+            "tooOld": "This meeting was more than 7 days ago. It can only be viewed.",
+            "beforeStart": "Attendance starts on {date}. Earlier meetings have no attendance.",
+            "future": "This day has not come yet."
+        },
+        "notTaken": "Not taken yet. Tap each person who came.",
+        "nobodyCame": "Nobody came",
+        "nobodyCameDone": "Taken: nobody came.",
+        "addVisitor": "Add someone from outside the group",
+        "markPresent": "Mark present",
+        "alreadyPresent": "Already marked present.",
+        "rowError": "Not saved.",
+        "errors": {
+            "closed": "This meeting can no longer be changed.",
+            "forbidden": "You do not take attendance for this group.",
+            "invalid": "Something in the request was not valid.",
+            "failed": "Check the connection and tap again."
+        },
+        "empty": {
+            "title": "No members in this group yet",
+            "body": "Add the members on the group page first.",
+            "action": "Open the group"
+        },
+        "settings": {
+            "title": "Attendance settings",
+            "intro": "Attendance is taken and counted from the start date on. Earlier meetings show \"-\", and nobody is counted absent before it.",
+            "formLabel": "Attendance start date",
+            "startDate": "Attendance start date",
+            "hint": "Usually the day the church starts using this site for attendance.",
+            "save": "Save",
+            "saved": "Saved.",
+            "errors": {
+                "invalid": "Give a valid date.",
+                "failed": "Could not save. Try again."
+            }
+        },
+        "sunday": {
+            "title": "Sunday service",
+            "intro": "Record the head count and the newcomers. Cell group leads mark their own members on Take attendance.",
+            "pickerLabel": "Choose the Sunday",
+            "date": "Sunday",
+            "show": "Show",
+            "readOnly": {
+                "tooOld": "This Sunday was more than 7 days ago. It can only be viewed.",
+                "beforeStart": "Attendance starts on {date}. Earlier Sundays have no attendance.",
+                "future": "This Sunday has not come yet."
+            },
+            "countsHeading": "Counts",
+            "headCount": "Everyone present",
+            "headCountHint": "One number for everyone in the service, guests included.",
+            "anonymousNewcomers": "Newcomers without details",
+            "addAnonymous": "Add one",
+            "removeAnonymous": "Take one off",
+            "anonymousHint": "Newcomers who did not want their details kept are only counted.",
+            "belowMarked": "The head count is smaller than the {count} people the cell groups marked present. Check it; you can still save.",
+            "saved": "Saved.",
+            "saveCounts": "Save counts",
+            "groupsHeading": "Cell group rolls",
+            "groupsIntro": "What each cell group marked on Take attendance.",
+            "rollTaken": "Taken",
+            "rollNotTaken": "Not taken",
+            "present": "{count} present",
+            "markedTotal": "Marked present in the cell groups: {count}",
+            "newcomersHeading": "Newcomers",
+            "noNewcomers": "No newcomers recorded for this Sunday.",
+            "removeVisit": "Remove",
+            "removeVisitLabel": "Remove {name} from this Sunday",
+            "addNewcomer": "Record a newcomer",
+            "fields": {
+                "fullName": "Full name",
+                "phone": "Phone",
+                "email": "Email",
+                "note": "Note",
+                "consent": "They agree that the church keeps these details to keep in touch."
+            },
+            "matchesHeading": "Recorded before? Check these people:",
+            "matchVisits": "({count, plural, one {# visit} other {# visits}}, last {date})",
+            "sameNewcomer": "Same person: add this visit",
+            "newcomerSaved": "Newcomer recorded.",
+            "saveNewcomer": "Record newcomer",
+            "noConsentHint": "If they do not agree, do not record them here: use \"Add one\" under Counts.",
+            "errors": {
+                "stale": "Someone else saved this Sunday meanwhile. Reload the page.",
+                "closed": "This Sunday can no longer be changed.",
+                "forbidden": "You cannot record the Sunday service.",
+                "invalid": "Something in the form was not valid.",
+                "failed": "Could not save. Try again.",
+                "countInvalid": "Give a whole number, or leave it empty.",
+                "nameRequired": "Give their name.",
+                "nameTooLong": "The name is too long.",
+                "phoneTooLong": "The phone number is too long.",
+                "emailInvalid": "This email does not look right.",
+                "noteTooLong": "The note is too long.",
+                "consentRequired": "Tick this box only when they agree; without it, just count them.",
+                "contactRequired": "Give a phone number or an email."
+            }
+        }
+    },
+    "Newcomers": {
+        "title": "Newcomers",
+        "intro": "Friends who visited the church, to follow up and care for. Only the Secretary records them, on the Sunday service page.",
+        "listTitle": "Newcomers who visited",
+        "empty": "No newcomers recorded yet.",
+        "columns": {
+            "name": "Name",
+            "contact": "Contact",
+            "firstVisit": "First visit",
+            "lastVisit": "Last visit",
+            "visits": "Visits",
+            "note": "Note",
+            "actions": "Actions"
+        },
+        "cardVisits": "{count, plural, one {# visit} other {# visits}}: first {first}, last {last}",
+        "erase": "Erase",
+        "eraseLabel": "Erase {name}",
+        "eraseTitle": "Erase this newcomer?",
+        "eraseBody": "Everything recorded about {name} is deleted, as they asked. Their visits still count in the Sunday totals, without a name. This cannot be undone.",
+        "eraseConfirm": "Erase",
+        "cancel": "Cancel",
+        "errors": {
+            "notFound": "This newcomer is no longer there.",
+            "failed": "Could not erase. Try again."
+        }
     }
 }

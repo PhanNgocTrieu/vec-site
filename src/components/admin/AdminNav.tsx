@@ -1,6 +1,10 @@
 "use client";
 
 import {
+    CalendarCog,
+    Church,
+    ClipboardList,
+    UserPlus,
     BookOpenText,
     Building2,
     CalendarCheck,
@@ -43,6 +47,9 @@ const ICONS: Record<NavKey, LucideIcon> = {
     people: Contact,
     cellGroups: UsersRound,
     departments: Building2,
+    attendance: ClipboardList,
+    sundayService: Church,
+    newcomers: UserPlus,
     financeOverview: PiggyBank,
     offeringCounts: Coins,
     ledger: BookOpenText,
@@ -57,6 +64,7 @@ const ICONS: Record<NavKey, LucideIcon> = {
     titles: Tags,
     users: Users,
     milestoneTypes: Flag,
+    attendanceSettings: CalendarCog,
     auditLog: ScrollText,
     styleGuide: Palette,
 };

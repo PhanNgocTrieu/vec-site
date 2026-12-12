@@ -23,11 +23,11 @@ describe("admin menu", () => {
         ]);
     });
 
-    it("keeps the agreed order: top, management, finance, self, system (004 US13, 006 D21)", () => {
+    it("keeps the agreed order: top, management, attendance, finance, self, system (004 US13, 005 D18, 006 D21)", () => {
         expect(
-            visibleNavItems(() => true, ["small_group", "ministry"]).map(
-                (i) => i.key,
-            ),
+            visibleNavItems(() => true, ["small_group", "ministry"], {
+                leadsGroup: true,
+            }).map((i) => i.key),
         ).toEqual([
             "dashboard",
             "orgChart",
@@ -35,6 +35,9 @@ describe("admin menu", () => {
             "people",
             "cellGroups",
             "departments",
+            "attendance",
+            "sundayService",
+            "newcomers",
             "financeOverview",
             "offeringCounts",
             "ledger",
@@ -49,9 +52,29 @@ describe("admin menu", () => {
             "titles",
             "users",
             "milestoneTypes",
+            "attendanceSettings",
             "auditLog",
             "styleGuide",
         ]);
+    });
+
+    it("shows Take attendance only to a group lead or deputy, whatever their permissions (005 D5)", () => {
+        expect(keys(() => true)).not.toContain("attendance");
+        expect(
+            visibleNavItems(() => false, [], { leadsGroup: true }).map(
+                (i) => i.key,
+            ),
+        ).toContain("attendance");
+    });
+
+    it("gives the Secretary the Sunday service and newcomers, the System admin the start date (005 D18)", () => {
+        expect(
+            keys(only("attendance.record_sunday", "newcomers.view")),
+        ).toEqual(expect.arrayContaining(["sundayService", "newcomers"]));
+        expect(keys(only("newcomers.view"))).not.toContain("sundayService");
+        expect(keys(only("attendance.configure"))).toContain(
+            "attendanceSettings",
+        );
     });
 
     it("groups the entries by section and drops empty sections", () => {
@@ -168,7 +191,9 @@ describe("admin menu", () => {
     });
 
     it("shows everything with every permission, without the permission codes", () => {
-        const items = visibleNavItems(() => true, ["small_group", "ministry"]);
+        const items = visibleNavItems(() => true, ["small_group", "ministry"], {
+            leadsGroup: true,
+        });
         expect(items).toHaveLength(NAV_ITEMS.length);
         expect(items.every((i) => !("permission" in i))).toBe(true);
     });

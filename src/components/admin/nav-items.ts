@@ -12,6 +12,9 @@ export type NavKey =
     | "people"
     | "cellGroups"
     | "departments"
+    | "attendance"
+    | "sundayService"
+    | "newcomers"
     | "financeOverview"
     | "offeringCounts"
     | "ledger"
@@ -26,16 +29,19 @@ export type NavKey =
     | "titles"
     | "users"
     | "milestoneTypes"
+    | "attendanceSettings"
     | "auditLog"
     | "styleGuide";
 
 /**
- * Menu sections (004 US13, plan D27). `top` has no heading. Finance sits between
- * Management and Self (006 plan D21). The Ministries section comes with feature 009.
+ * Menu sections (004 US13, plan D27). `top` has no heading. Attendance and events sit
+ * between Management and Finance (005 plan D18), Finance between them and Self (006 plan
+ * D21). The Ministries section comes with feature 009.
  */
 export const NAV_SECTIONS = [
     "top",
     "management",
+    "attendance",
     "finance",
     "self",
     "system",
@@ -64,6 +70,8 @@ export const NAV_ITEMS: readonly (NavItem & {
     permission?: Permission | readonly Permission[];
     /** Shown only to users with at least one group of this kind (PIC or Care, D30). */
     myGroupKind?: GroupKind;
+    /** Shown only to users who lead or are deputy of a group (005 plan D5). */
+    leadsGroup?: true;
 })[] = [
     { key: "dashboard", href: "/admin", section: "top" },
     {
@@ -99,6 +107,26 @@ export const NAV_ITEMS: readonly (NavItem & {
         section: "management",
         group: "serving",
         permission: GROUP_PAGE_PERMISSIONS,
+    },
+    // Attendance and events (005 plan D18). Taking attendance needs no permission code:
+    // the lead or deputy of a group takes its roll (D5).
+    {
+        key: "attendance",
+        href: "/admin/attendance",
+        section: "attendance",
+        leadsGroup: true,
+    },
+    {
+        key: "sundayService",
+        href: "/admin/attendance/sunday",
+        section: "attendance",
+        permission: "attendance.record_sunday",
+    },
+    {
+        key: "newcomers",
+        href: "/admin/newcomers",
+        section: "attendance",
+        permission: "newcomers.view",
     },
     // Finance (006 plan D21). The overview is the totals level every admin user sees; its
     // count is the finance work waiting for this user (pending_finance_work_count()).
@@ -184,6 +212,12 @@ export const NAV_ITEMS: readonly (NavItem & {
         permission: "milestone_types.manage",
     },
     {
+        key: "attendanceSettings",
+        href: "/admin/settings/attendance",
+        section: "system",
+        permission: "attendance.configure",
+    },
+    {
         key: "auditLog",
         href: "/admin/audit-log",
         section: "system",
@@ -201,14 +235,17 @@ export const NAV_ITEMS: readonly (NavItem & {
 /**
  * The menu entries this user may see, in display order. `myGroupKinds`: the kinds of
  * group the user has in My cell groups / My departments (my_group_overview()).
+ * `leadsGroup`: the user is lead or deputy of a group (takes its attendance, 005).
  */
 export function visibleNavItems(
     has: (permission: Permission) => boolean,
     myGroupKinds: readonly GroupKind[] = [],
+    { leadsGroup = false }: { leadsGroup?: boolean } = {},
 ): NavItem[] {
     return NAV_ITEMS.filter(
         (i) =>
             (!i.myGroupKind || myGroupKinds.includes(i.myGroupKind)) &&
+            (!i.leadsGroup || leadsGroup) &&
             (!i.permission ||
                 (typeof i.permission === "string"
                     ? has(i.permission)
