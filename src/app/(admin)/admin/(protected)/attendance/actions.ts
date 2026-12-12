@@ -1,7 +1,7 @@
 "use server";
 
 import { z } from "zod";
-import { requireActiveUser } from "@/lib/auth/permissions";
+import { can, requireActiveUser } from "@/lib/auth/permissions";
 import { lookupPeople, type PersonChoice } from "@/lib/members/lookup";
 import { createClient } from "@/lib/supabase/server";
 import { rollRef, type RollRef } from "@/lib/validation/attendance";
@@ -60,13 +60,18 @@ export async function markNobodyCame(roll: RollRef): Promise<AttendanceResult> {
     return { ok: true, present: data };
 }
 
-/** Visitors to add to a roll: people in the church list by name (D4). Leads only. */
+/**
+ * Visitors to add to a roll: people in the church list by name (D4). Leads, and the
+ * Secretary for Sunday rolls (D19).
+ */
 export async function findPeopleForAttendance(
     query: string,
 ): Promise<PersonChoice[]> {
-    await requireActiveUser();
+    const user = await requireActiveUser();
     const supabase = await createClient();
-    const { data, error } = await supabase.rpc("my_roll_groups");
-    if (error || !data.length) return [];
+    if (!can(user, "attendance.record_sunday")) {
+        const { data, error } = await supabase.rpc("my_roll_groups");
+        if (error || !data.length) return [];
+    }
     return lookupPeople(supabase, query);
 }

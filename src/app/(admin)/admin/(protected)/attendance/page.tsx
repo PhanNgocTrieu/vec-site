@@ -14,7 +14,7 @@ import {
     sundayOnOrBefore,
     vietnamToday,
 } from "@/lib/attendance/dates";
-import { FORBIDDEN_PATH, requireActiveUser } from "@/lib/auth/permissions";
+import { can, FORBIDDEN_PATH, requireActiveUser } from "@/lib/auth/permissions";
 import { formatDay } from "@/lib/finance/format";
 import { createClient } from "@/lib/supabase/server";
 import { cn } from "@/lib/utils";
@@ -39,24 +39,40 @@ const one = (v: string | string[] | undefined) =>
 /**
  * Taking attendance, phone first (005 US1; the lead's part of US2). The lead or deputy
  * picks the kind of meeting, their group and the day, then taps who came. Only groups
- * they lead are offered; the database checks every tap (plan D5).
+ * they lead are offered; the database checks every tap (plan D5). The Secretary
+ * (attendance.record_sunday) also marks and corrects every cell group's Sunday roll
+ * (spec v0.9, plan D19).
  */
 export default async function AttendancePage({
     searchParams,
 }: PageProps<"/admin/attendance">) {
-    await requireActiveUser();
+    const user = await requireActiveUser();
     const t = await getTranslations("Attendance");
     const locale = await getLocale();
     const params = await searchParams;
     const supabase = await createClient();
+    const recordsSunday = can(user, "attendance.record_sunday");
 
-    const { data: groups, error } = await supabase.rpc("my_roll_groups");
+    const [{ data: groups, error }, { data: cellGroups, error: cellError }] =
+        await Promise.all([
+            supabase.rpc("my_roll_groups"),
+            recordsSunday
+                ? supabase
+                      .from("groups")
+                      .select("id, name_en, name_vi")
+                      .eq("kind", "small_group")
+                      .is("archived_at", null)
+                : Promise.resolve({ data: [], error: null }),
+        ]);
     if (error) throw error;
-    if (!groups.length) redirect(FORBIDDEN_PATH);
+    if (cellError) throw cellError;
+    if (!groups.length && !cellGroups.length) redirect(FORBIDDEN_PATH);
 
     const today = vietnamToday();
-    const kinds = MEETING_KINDS.filter((k) =>
-        groups.some((g) => g.kind === groupKindOf(k)),
+    const kinds = MEETING_KINDS.filter(
+        (k) =>
+            (k === "sunday" && cellGroups.length > 0) ||
+            groups.some((g) => g.kind === groupKindOf(k)),
     );
     const askedKind = one(params.kind) as MeetingKind | undefined;
     const kind: MeetingKind =
@@ -65,7 +81,22 @@ export default async function AttendancePage({
             : kinds.includes("sunday") && sundayOnOrBefore(today) === today
               ? "sunday"
               : (kinds.find((k) => k !== "sunday") ?? kinds[0]);
-    const choices = groups.filter((g) => g.kind === groupKindOf(kind));
+    const led = groups.filter((g) => g.kind === groupKindOf(kind));
+    const byName = (
+        a: { name_en: string | null },
+        b: { name_en: string | null },
+    ) => (a.name_en ?? "").localeCompare(b.name_en ?? "");
+    // The Secretary's Sunday: every cell group, the ones they lead included.
+    const choices =
+        kind === "sunday" && recordsSunday
+            ? cellGroups
+                  .map((g) => ({
+                      group_id: g.id,
+                      name_en: g.name_en,
+                      name_vi: g.name_vi,
+                  }))
+                  .sort(byName)
+            : led;
     const group =
         choices.find((g) => g.group_id === one(params.group)) ?? choices[0];
     const askedDate = one(params.date);
@@ -172,7 +203,8 @@ export default async function AttendancePage({
                     </h2>
                     <p className="text-muted-foreground text-sm">
                         {t(`kinds.${kind}`)} · {formatDay(date, locale)}
-                        {kind === "sunday" && ` · ${t("sundayHint")}`}
+                        {kind === "sunday" &&
+                            ` · ${t(recordsSunday ? "sundayHintSecretary" : "sundayHint")}`}
                     </p>
                 </div>
                 {roll.length === 0 ? (
@@ -184,7 +216,14 @@ export default async function AttendancePage({
                         action={
                             <Button asChild variant="outline">
                                 <Link
-                                    href={`/admin/my-groups/${group.group_id}`}
+                                    href={
+                                        groups.some(
+                                            (g) =>
+                                                g.group_id === group.group_id,
+                                        )
+                                            ? `/admin/my-groups/${group.group_id}`
+                                            : `/admin/groups/${group.group_id}`
+                                    }
                                 >
                                     {t("empty.action")}
                                 </Link>

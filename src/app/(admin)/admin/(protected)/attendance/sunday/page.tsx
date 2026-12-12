@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { StatusBadge } from "@/components/ui/status-badge";
@@ -171,6 +172,20 @@ export default async function SundayServicePage({
                                 <span className="tabular min-w-20 text-right text-sm">
                                     {t("present", { count: g.present })}
                                 </span>
+                                <Button
+                                    asChild
+                                    variant="outline"
+                                    className="h-11 px-4"
+                                >
+                                    <Link
+                                        href={`/admin/attendance?kind=sunday&group=${g.group_id}&date=${date}`}
+                                        aria-label={t("openRollLabel", {
+                                            name: groupName(g),
+                                        })}
+                                    >
+                                        {t("openRoll")}
+                                    </Link>
+                                </Button>
                             </span>
                         </li>
                     ))}

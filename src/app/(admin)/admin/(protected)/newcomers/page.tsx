@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { Suspense } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { UserPlus } from "lucide-react";
 import {
@@ -6,8 +8,10 @@ import {
     RowCard,
     RowCards,
 } from "@/components/admin/DataTableCard";
+import { DoneToast } from "@/components/admin/DoneToast";
 import { EmptyState } from "@/components/admin/EmptyState";
 import { PageHeader } from "@/components/admin/PageHeader";
+import { Button } from "@/components/ui/button";
 import {
     Table,
     TableBody,
@@ -31,7 +35,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /**
  * Newcomers who visited (005 US2, plan D8): the whole leadership follows them up; only
- * the Secretary records them (on the Sunday service page) and erases one on request.
+ * the Secretary records them (on the Sunday service page), corrects them (spec v0.9) and
+ * erases one on request.
  */
 export default async function NewcomersPage() {
     const user = await requirePermission("newcomers.view");
@@ -49,6 +54,9 @@ export default async function NewcomersPage() {
     return (
         <div className="flex flex-col gap-6">
             <PageHeader title={t("title")} description={t("intro")} />
+            <Suspense>
+                <DoneToast messages={{ saved: t("saved") }} />
+            </Suspense>
             <DataTableCard
                 headingId="newcomers-list"
                 title={t("listTitle")}
@@ -102,10 +110,19 @@ export default async function NewcomersPage() {
                                     </TableCell>
                                     {manage && (
                                         <TableCell className="text-right">
-                                            <EraseNewcomer
-                                                id={n.id}
-                                                name={n.full_name}
-                                            />
+                                            <span className="flex items-start justify-end gap-2">
+                                                <EditLink
+                                                    id={n.id}
+                                                    label={t("edit")}
+                                                    aria={t("editLabel", {
+                                                        name: n.full_name,
+                                                    })}
+                                                />
+                                                <EraseNewcomer
+                                                    id={n.id}
+                                                    name={n.full_name}
+                                                />
+                                            </span>
                                         </TableCell>
                                     )}
                                 </TableRow>
@@ -136,10 +153,19 @@ export default async function NewcomersPage() {
                                     </p>
                                 )}
                                 {manage && (
-                                    <EraseNewcomer
-                                        id={n.id}
-                                        name={n.full_name}
-                                    />
+                                    <span className="flex items-start justify-end gap-2">
+                                        <EditLink
+                                            id={n.id}
+                                            label={t("edit")}
+                                            aria={t("editLabel", {
+                                                name: n.full_name,
+                                            })}
+                                        />
+                                        <EraseNewcomer
+                                            id={n.id}
+                                            name={n.full_name}
+                                        />
+                                    </span>
                                 )}
                             </RowCard>
                         ))}
@@ -147,5 +173,23 @@ export default async function NewcomersPage() {
                 }
             />
         </div>
+    );
+}
+
+function EditLink({
+    id,
+    label,
+    aria,
+}: {
+    id: string;
+    label: string;
+    aria: string;
+}) {
+    return (
+        <Button asChild variant="outline" size="sm">
+            <Link href={`/admin/newcomers/${id}`} aria-label={aria}>
+                {label}
+            </Link>
+        </Button>
     );
 }
