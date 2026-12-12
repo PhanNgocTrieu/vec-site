@@ -41,6 +41,13 @@ const REQUESTS = "/admin/finance/requests";
 const REPORTS = "/admin/finance/reports";
 const PERIODS = "/admin/finance/periods";
 const FINANCE_SETTINGS = "/admin/finance/settings";
+// 005 T007: the Attendance & events section, between Management and Finance. Take
+// attendance only for group leads and deputies; every admin position reads newcomers
+// (spec v0.8); the start date is System admin's.
+const ATTENDANCE = "/admin/attendance";
+const SUNDAY = "/admin/attendance/sunday";
+const NEWCOMERS = "/admin/newcomers";
+const ATTENDANCE_SETTINGS = "/admin/settings/attendance";
 
 // 004 T030 (US13, plan D27): menu order top, Management, Self, System; Households open
 // from the Members page; Groups split into Cell groups and Departments.
@@ -56,6 +63,7 @@ const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
             PEOPLE,
             CELL_GROUPS,
             DEPARTMENTS,
+            NEWCOMERS,
             FINANCE,
             COUNTS,
             LEDGER,
@@ -77,6 +85,7 @@ const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
             PEOPLE,
             CELL_GROUPS,
             DEPARTMENTS,
+            NEWCOMERS,
             FINANCE,
             COUNTS,
             LEDGER,
@@ -101,6 +110,8 @@ const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
             PEOPLE,
             CELL_GROUPS,
             DEPARTMENTS,
+            ATTENDANCE,
+            NEWCOMERS,
             FINANCE,
             COUNTS,
             LEDGER,
@@ -126,6 +137,8 @@ const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
             PEOPLE,
             CELL_GROUPS,
             DEPARTMENTS,
+            ATTENDANCE,
+            NEWCOMERS,
             FINANCE,
             REQUESTS,
             ACCOUNT,
@@ -135,7 +148,7 @@ const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
     ],
     [
         "staffNoResponsibility",
-        [DASHBOARD, FINANCE, REQUESTS, ACCOUNT, MY_MILESTONES],
+        [DASHBOARD, NEWCOMERS, FINANCE, REQUESTS, ACCOUNT, MY_MILESTONES],
     ],
     // The fake Treasurer has the group lead position but no person record: no "my" lists.
     [
@@ -146,6 +159,7 @@ const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
             PEOPLE,
             CELL_GROUPS,
             DEPARTMENTS,
+            NEWCOMERS,
             FINANCE,
             COUNTS,
             LEDGER,
@@ -165,6 +179,9 @@ const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
             PEOPLE,
             CELL_GROUPS,
             DEPARTMENTS,
+            ATTENDANCE,
+            SUNDAY,
+            NEWCOMERS,
             FINANCE,
             REQUESTS,
             ACCOUNT,
@@ -176,13 +193,22 @@ const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
     ],
     [
         "media",
-        [DASHBOARD, ORG_CHART, FINANCE, REQUESTS, ACCOUNT, MY_MILESTONES],
+        [
+            DASHBOARD,
+            ORG_CHART,
+            NEWCOMERS,
+            FINANCE,
+            REQUESTS,
+            ACCOUNT,
+            MY_MILESTONES,
+        ],
     ],
     [
         "counter",
         [
             DASHBOARD,
             ORG_CHART,
+            NEWCOMERS,
             FINANCE,
             COUNTS,
             REQUESTS,
@@ -199,6 +225,7 @@ const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
             PEOPLE,
             CELL_GROUPS,
             DEPARTMENTS,
+            NEWCOMERS,
             FINANCE,
             REQUESTS,
             ACCOUNT,
@@ -206,6 +233,7 @@ const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
             TITLES,
             USERS,
             MILESTONE_TYPES,
+            ATTENDANCE_SETTINGS,
             AUDIT,
             STYLE_GUIDE,
         ],
@@ -215,6 +243,7 @@ const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
         [
             DASHBOARD,
             ORG_CHART,
+            NEWCOMERS,
             FINANCE,
             COUNTS,
             REQUESTS,
@@ -393,6 +422,7 @@ test("the menu is a sidebar on desktop and a drawer on mobile", async ({
             "Titles",
             "Users",
             "Milestone types",
+            "Attendance settings",
             "Audit log",
             "Style guide",
         ]);
@@ -412,10 +442,11 @@ test("the menu is a sidebar on desktop and a drawer on mobile", async ({
     await expect(page.locator("aside")).toBeHidden();
     await openMenu.click();
     const drawer = page.getByRole("dialog");
-    // Fourteen entries (004 T030: no Households entry, Groups split in two; T035: My
+    // Sixteen entries (004 T030: no Households entry, Groups split in two; T035: My
     // milestones; T034: no Change requests for System admin; 010 T004: Style guide;
-    // 006 T007: Finance overview; T012: Expense requests).
-    await expect(drawer.getByRole("link")).toHaveCount(14);
+    // 006 T007: Finance overview; T012: Expense requests; 005 T007: Newcomers and
+    // Attendance settings).
+    await expect(drawer.getByRole("link")).toHaveCount(16);
     await expect(
         drawer.getByRole("list", { name: "Management" }),
     ).toBeVisible();

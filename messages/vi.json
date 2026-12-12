@@ -270,13 +270,18 @@
             "serving": "Phục vụ",
             "sections": {
                 "management": "Quản lý",
+                "attendance": "Điểm danh và sự kiện",
                 "finance": "Tài chính",
                 "self": "Cá nhân",
                 "system": "Hệ thống"
             },
             "myCellGroups": "Nhóm nhỏ của tôi",
             "myDepartments": "Ban ngành của tôi",
-            "styleGuide": "Mẫu giao diện"
+            "styleGuide": "Mẫu giao diện",
+            "attendance": "Điểm danh",
+            "sundayService": "Buổi Chúa Nhật",
+            "newcomers": "Người mới",
+            "attendanceSettings": "Cài đặt điểm danh"
         },
         "breadcrumb": "Đường dẫn",
         "toastClose": "Đóng",
@@ -2049,5 +2054,152 @@
         "smallGroup": "Người này đã ở nhóm nhỏ {groups}. Mỗi người chỉ ở một nhóm nhỏ: hãy cho họ rời nhóm đó trước.",
         "ministry": "Người này đã ở hai ban ngành: {groups}. Mỗi người tham gia tối đa hai ban ngành.",
         "ministryLead": "Người này đã là Trưởng hoặc Phó của {groups}. Mỗi người chỉ làm Trưởng hoặc Phó một ban ngành; họ vẫn có thể vào ban này với vai trò Thành viên."
+    },
+    "Attendance": {
+        "title": "Điểm danh",
+        "intro": "Đánh dấu những người đã đến buổi sinh hoạt của nhóm. Mỗi lần chạm được lưu ngay.",
+        "kindLabel": "Loại buổi",
+        "kinds": {
+            "sunday": "Buổi Chúa Nhật",
+            "small_group": "Buổi nhóm nhỏ",
+            "ministry": "Buổi ban ngành"
+        },
+        "pickerLabel": "Chọn buổi",
+        "group": "Nhóm",
+        "date": "Ngày",
+        "show": "Xem",
+        "sundayHint": "bạn đánh dấu thành viên nhóm nhỏ của mình",
+        "presentCount": "{count} có mặt",
+        "memberCount": "{count} thành viên",
+        "present": "Có mặt",
+        "absent": "Vắng",
+        "roles": {
+            "lead": "Trưởng nhóm",
+            "deputy": "Phó nhóm",
+            "visitor": "Khách"
+        },
+        "readOnly": {
+            "tooOld": "Buổi này đã quá 7 ngày. Chỉ xem được.",
+            "beforeStart": "Điểm danh bắt đầu từ {date}. Các buổi trước đó không có điểm danh.",
+            "future": "Ngày này chưa đến."
+        },
+        "notTaken": "Chưa điểm danh. Chạm vào từng người đã đến.",
+        "nobodyCame": "Không ai có mặt",
+        "nobodyCameDone": "Đã điểm danh: không ai có mặt.",
+        "addVisitor": "Thêm người ngoài nhóm",
+        "markPresent": "Đánh dấu có mặt",
+        "alreadyPresent": "Người này đã được đánh dấu có mặt.",
+        "rowError": "Chưa lưu được.",
+        "errors": {
+            "closed": "Buổi này không sửa được nữa.",
+            "forbidden": "Bạn không điểm danh cho nhóm này.",
+            "invalid": "Yêu cầu có thông tin không hợp lệ.",
+            "failed": "Kiểm tra kết nối rồi chạm lại."
+        },
+        "empty": {
+            "title": "Nhóm chưa có thành viên",
+            "body": "Hãy thêm thành viên ở trang nhóm trước.",
+            "action": "Mở trang nhóm"
+        },
+        "settings": {
+            "title": "Cài đặt điểm danh",
+            "intro": "Điểm danh được ghi và tính từ ngày bắt đầu trở đi. Các buổi trước đó hiện \"-\", không ai bị tính vắng.",
+            "formLabel": "Ngày bắt đầu điểm danh",
+            "startDate": "Ngày bắt đầu điểm danh",
+            "hint": "Thường là ngày Hội Thánh bắt đầu dùng website để điểm danh.",
+            "save": "Lưu",
+            "saved": "Đã lưu.",
+            "errors": {
+                "invalid": "Hãy nhập một ngày hợp lệ.",
+                "failed": "Chưa lưu được. Hãy thử lại."
+            }
+        },
+        "sunday": {
+            "title": "Buổi Chúa Nhật",
+            "intro": "Ghi tổng số người có mặt và người mới. Trưởng/Phó nhóm nhỏ đánh dấu thành viên của mình ở trang Điểm danh.",
+            "pickerLabel": "Chọn Chúa Nhật",
+            "date": "Chúa Nhật",
+            "show": "Xem",
+            "readOnly": {
+                "tooOld": "Chúa Nhật này đã quá 7 ngày. Chỉ xem được.",
+                "beforeStart": "Điểm danh bắt đầu từ {date}. Các Chúa Nhật trước đó không có điểm danh.",
+                "future": "Chúa Nhật này chưa đến."
+            },
+            "countsHeading": "Số người",
+            "headCount": "Tổng số người có mặt",
+            "headCountHint": "Một con số cho mọi người có mặt, gồm cả khách.",
+            "anonymousNewcomers": "Người mới không để lại thông tin",
+            "addAnonymous": "Thêm một",
+            "removeAnonymous": "Bớt một",
+            "anonymousHint": "Người mới không muốn lưu thông tin thì chỉ được đếm.",
+            "belowMarked": "Tổng số nhỏ hơn {count} người các nhóm nhỏ đã đánh dấu có mặt. Hãy kiểm tra lại; bạn vẫn lưu được.",
+            "saved": "Đã lưu.",
+            "saveCounts": "Lưu số người",
+            "groupsHeading": "Điểm danh các nhóm nhỏ",
+            "groupsIntro": "Số mà mỗi nhóm nhỏ đã đánh dấu ở trang Điểm danh.",
+            "rollTaken": "Đã điểm danh",
+            "rollNotTaken": "Chưa điểm danh",
+            "present": "{count} có mặt",
+            "markedTotal": "Có mặt theo các nhóm nhỏ: {count}",
+            "newcomersHeading": "Người mới",
+            "noNewcomers": "Chưa ghi người mới nào cho Chúa Nhật này.",
+            "removeVisit": "Bỏ",
+            "removeVisitLabel": "Bỏ {name} khỏi Chúa Nhật này",
+            "addNewcomer": "Ghi người mới",
+            "fields": {
+                "fullName": "Họ tên",
+                "phone": "Điện thoại",
+                "email": "Email",
+                "note": "Ghi chú",
+                "consent": "Người này đồng ý cho Hội Thánh lưu thông tin để liên lạc, chăm sóc."
+            },
+            "matchesHeading": "Đã ghi trước đây? Kiểm tra những người này:",
+            "matchVisits": "({count} lần đến, lần gần nhất {date})",
+            "sameNewcomer": "Đúng người này: thêm lần đến",
+            "newcomerSaved": "Đã ghi người mới.",
+            "saveNewcomer": "Ghi người mới",
+            "noConsentHint": "Nếu người mới không đồng ý thì đừng ghi ở đây: bấm \"Thêm một\" ở phần Số người.",
+            "errors": {
+                "stale": "Người khác vừa lưu Chúa Nhật này. Hãy tải lại trang.",
+                "closed": "Chúa Nhật này không sửa được nữa.",
+                "forbidden": "Bạn không ghi được buổi Chúa Nhật.",
+                "invalid": "Form có thông tin không hợp lệ.",
+                "failed": "Chưa lưu được. Hãy thử lại.",
+                "countInvalid": "Hãy nhập một số nguyên, hoặc để trống.",
+                "nameRequired": "Hãy nhập họ tên.",
+                "nameTooLong": "Họ tên quá dài.",
+                "phoneTooLong": "Số điện thoại quá dài.",
+                "emailInvalid": "Email này có vẻ chưa đúng.",
+                "noteTooLong": "Ghi chú quá dài.",
+                "consentRequired": "Chỉ đánh dấu ô này khi người mới đồng ý; nếu không, chỉ đếm số.",
+                "contactRequired": "Hãy nhập số điện thoại hoặc email."
+            }
+        }
+    },
+    "Newcomers": {
+        "title": "Người mới",
+        "intro": "Thân hữu đã đến Hội Thánh, để theo dõi và chăm sóc. Chỉ Thư ký ghi người mới, ở trang Buổi Chúa Nhật.",
+        "listTitle": "Người mới đã đến",
+        "empty": "Chưa ghi người mới nào.",
+        "columns": {
+            "name": "Họ tên",
+            "contact": "Liên hệ",
+            "firstVisit": "Lần đầu",
+            "lastVisit": "Lần gần nhất",
+            "visits": "Số lần",
+            "note": "Ghi chú",
+            "actions": "Thao tác"
+        },
+        "cardVisits": "{count} lần đến: lần đầu {first}, gần nhất {last}",
+        "erase": "Xóa",
+        "eraseLabel": "Xóa {name}",
+        "eraseTitle": "Xóa người mới này?",
+        "eraseBody": "Mọi thông tin đã ghi về {name} sẽ bị xóa theo yêu cầu của họ. Các lần đến vẫn được tính trong tổng số Chúa Nhật, không có tên. Không hoàn tác được.",
+        "eraseConfirm": "Xóa",
+        "cancel": "Hủy",
+        "errors": {
+            "notFound": "Người mới này không còn nữa.",
+            "failed": "Chưa xóa được. Hãy thử lại."
+        }
     }
 }
