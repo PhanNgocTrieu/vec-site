@@ -2141,7 +2141,7 @@
             "rollTaken": "Đã điểm danh",
             "rollNotTaken": "Chưa điểm danh",
             "openRoll": "Mở bảng",
-            "openRollLabel": "Mở bảng điểm danh của {name}",
+            "openRollLabel": "Mở bảng: {name}",
             "present": "{count} có mặt",
             "markedTotal": "Có mặt theo các nhóm nhỏ: {count}",
             "newcomersHeading": "Người mới",

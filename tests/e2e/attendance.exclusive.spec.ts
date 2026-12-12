@@ -296,7 +296,7 @@ test("the Secretary opens any cell group's Sunday roll and corrects it (spec v0.
         await page.goto(`/admin/attendance/sunday?date=${lastSunday}`);
         await page
             .getByRole("link", {
-                name: "Open the roll of Hai Chau group (fake)",
+                name: "Open roll: Hai Chau group (fake)",
             })
             .click();
         await expect(page).toHaveURL(

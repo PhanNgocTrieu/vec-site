@@ -170,17 +170,19 @@
     - sửa sự kiện trong admin thì trang công khai hiện bản mới.
   - **Hoàn thành khi**: test xanh; `pnpm build` vẫn báo trang sự kiện là tĩnh; `check:ui` trang công khai hai ngôn ngữ (cả `--mobile`).
 
-- [ ] **T014: Thư ký ghi bảng Chúa Nhật của mọi nhóm nhỏ (spec v0.9, D19)** (làm trước T010)
+- [x] **T014: Thư ký ghi bảng Chúa Nhật của mọi nhóm nhỏ (spec v0.9, D19)** (làm trước T010)
   - Migration: `open_roll_for_write()`, `attendance_roll()` cho phép `attendance.record_sunday` ở loại `sunday` với mọi nhóm nhỏ; giữ kiểm tra ngày, Chúa Nhật, nhóm lưu trữ.
   - pgTAP: Thư ký đánh dấu, bỏ đánh dấu bảng Chúa Nhật của nhóm không mình phụ trách; không ghi được buổi nhóm nhỏ, ban ngành; quá 7 ngày bị từ chối; người khác (Media, Core Team) vẫn bị từ chối.
   - Giao diện: `/admin/attendance` cho Thư ký chọn mọi nhóm nhỏ ở loại Chúa Nhật (chỉ loại đó); menu "Điểm danh" hiện cho Thư ký; trang Buổi Chúa Nhật có link "Mở bảng" từng nhóm.
   - E2E: Thư ký mở bảng Hai Châu từ trang Buổi Chúa Nhật, đánh dấu một người; không thấy loại nhóm nhỏ, ban ngành của nhóm khác.
   - **Hoàn thành khi**: pgTAP, unit, e2e xanh; `check:ui` hai ngôn ngữ; migration lên staging sau merge.
+  - Xong 2026-12-12. Migration `20261212160000_secretary_sunday_rolls.sql`: `can_write_roll()`; `open_roll_for_write()`, `attendance_roll()` dùng hàm này. pgTAP `45-secretary-sunday-rolls` 13 ý. Menu: mục Điểm danh có `leadsGroupOr: "attendance.record_sunday"`. Nút "Mở bảng" có nhãn bắt đầu bằng chữ hiển thị (axe `label-content-name-mismatch`).
 
-- [ ] **T015: Sửa thông tin người mới (spec v0.9 US2, D19)** (làm trước T010)
+- [x] **T015: Sửa thông tin người mới (spec v0.9 US2, D19)** (làm trước T010)
   - Nút "Sửa" trên `/admin/newcomers` cho `newcomers.manage`: họ tên, điện thoại, email, ghi chú (zod `newcomerSchema` dùng chung, bỏ ô đồng ý); báo khi người khác vừa sửa (`40001`).
   - E2E: Thư ký sửa ghi chú và điện thoại, danh sách cập nhật, nhật ký có dòng; Nhân sự không thấy nút.
   - **Hoàn thành khi**: test xanh; `check:ui` hai ngôn ngữ.
+  - Xong 2026-12-12. Trang `/admin/newcomers/[id]` (`NewcomerEditForm`), action `updateNewcomer`; `newcomerEditSchema` dùng chung các trường với `newcomerSchema`. Theo mẫu sửa bằng trang riêng như `titles/[id]`.
 
 ## C. Production và tài liệu
 

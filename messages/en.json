@@ -2141,7 +2141,7 @@
             "rollTaken": "Taken",
             "rollNotTaken": "Not taken",
             "openRoll": "Open roll",
-            "openRollLabel": "Open the roll of {name}",
+            "openRollLabel": "Open roll: {name}",
             "present": "{count} present",
             "markedTotal": "Marked present in the cell groups: {count}",
             "newcomersHeading": "Newcomers",
