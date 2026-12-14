@@ -1,7 +1,7 @@
 # 005: Điểm danh và sự kiện: Tasks
 
 > Spec: [spec.md](spec.md) (đã duyệt v0.9) · Plan: [plan.md](plan.md) (đã duyệt 2026-12-12)
-> Cập nhật: 2026-12-12
+> Cập nhật: 2026-12-15
 
 ## Cách dùng
 
@@ -139,7 +139,7 @@
   - **Hoàn thành khi**: test xanh; `check:ui` hai ngôn ngữ.
   - Xong 2026-12-12. `/admin/attendance/sunday` (`SundayCountForm`, `NewcomerForm`, `actions.ts`), `/admin/newcomers` (`EraseNewcomer`). Khác tiêu chí cũ: Thủ quỹ mở được danh sách người mới (chỉ xem), theo spec v0.8. Chưa có giao diện sửa thông tin người mới (hàm `update_newcomer()` đã có): chủ dự án chốt làm ngay, ở T015.
 
-- [ ] **T010: Tổng kết năm và xuất Excel (US5)**
+- [x] **T010: Tổng kết năm và xuất Excel (US5)**
   - Trang `/admin/attendance/summary`:
     - chọn năm và loại; `YearSummaryTable` hai cột hiện diện, vắng;
     - năm chưa có dữ liệu thì hiện "-";
@@ -147,8 +147,9 @@
   - Route `summary/export/route.ts` xuất Excel, kiểm quyền như trang.
   - Unit test: hiện "-", cột của file Excel. E2E: Core Team chỉ thấy người trong các nhóm báo cáo cho mình; năm 2026 hiện "-" khi ngày bắt đầu là 2027; tải được file.
   - **Hoàn thành khi**: test xanh; `check:ui` hai ngôn ngữ.
+  - Xong 2026-12-15. `/admin/attendance/summary` (`page.tsx`, `data.ts`, `export/route.ts`); `src/lib/attendance/summary.ts`, `export.ts`, `access.ts` (`canSeeAttendance()`: `attendance.view_all`, `attendance.view_reporting` hoặc là Trưởng/Phó; database giới hạn dòng). Năm chọn được: từ năm trước ngày bắt đầu (tối đa 2 năm trước) đến năm nay. Menu "Tổng kết năm". Unit `attendance-summary.test.ts`; e2e `attendance-summary.exclusive.spec.ts`.
 
-- [ ] **T011: Quản lý sự kiện và danh sách đăng ký (US4, phần admin)**
+- [x] **T011: Quản lý sự kiện và danh sách đăng ký (US4, phần admin)**
   - Trang `/admin/events`, `new/`, `[id]/`:
     - tạo, sửa sự kiện; bật đăng ký (số chỗ, hạn đăng ký, tối đa 5 câu hỏi thêm);
     - danh sách đăng ký: tìm, lọc trạng thái, đánh dấu đã đến, hủy;
@@ -157,6 +158,7 @@
   - Lưu sự kiện xong thì gọi `revalidateTag('events')`.
   - E2E: Media tạo sự kiện công khai; Trưởng nhóm chỉ tạo được sự kiện nội bộ cho nhóm mình; Media chuyển người chờ và xuất Excel.
   - **Hoàn thành khi**: test xanh; `check:ui` hai ngôn ngữ.
+  - Xong 2026-12-15. `/admin/events`, `new/`, `[id]/` (`EventForm`, `Registrations`, `EventLifecycle`), `actions.ts`, `[id]/export/route.ts`; `src/lib/events/` (`time.ts` giờ Việt Nam và slug, `capacity.ts`, `export.ts`, `access.ts`), `src/lib/validation/events.ts`. Lưu sự kiện gọi `updateTag('events')` (Next 16: server action dùng `updateTag` để trang công khai thấy bản mới ngay; `revalidateTag` một tham số đã bỏ). Sự kiện có đăng ký thì chỉ hủy (khôi phục được), không xóa. Trạng thái sự kiện, đăng ký thêm vào `status-tones.ts`. Menu "Sự kiện". Unit `events.test.ts`; e2e `events-admin.spec.ts`.
 
 - [ ] **T012: Spike trang công khai tĩnh, trang sự kiện, form đăng ký (US4, D13, D14, S2)**
   - Đọc hướng dẫn Cache Components trong `node_modules/next/dist/docs/`. Trang `/[locale]/events` và `/[locale]/events/[slug]` đọc sự kiện bằng `'use cache'` và `cacheTag('events')`.

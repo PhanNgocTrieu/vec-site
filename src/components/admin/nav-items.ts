@@ -14,6 +14,8 @@ export type NavKey =
     | "departments"
     | "attendance"
     | "sundayService"
+    | "attendanceSummary"
+    | "events"
     | "newcomers"
     | "financeOverview"
     | "offeringCounts"
@@ -75,7 +77,7 @@ export const NAV_ITEMS: readonly (NavItem & {
      * `leadsGroupOr` (the Secretary takes Sunday rolls, D19).
      */
     leadsGroup?: true;
-    leadsGroupOr?: Permission;
+    leadsGroupOr?: Permission | readonly Permission[];
 })[] = [
     { key: "dashboard", href: "/admin", section: "top" },
     {
@@ -128,10 +130,24 @@ export const NAV_ITEMS: readonly (NavItem & {
         permission: "attendance.record_sunday",
     },
     {
+        key: "attendanceSummary",
+        href: "/admin/attendance/summary",
+        section: "attendance",
+        leadsGroup: true,
+        leadsGroupOr: ["attendance.view_all", "attendance.view_reporting"],
+    },
+    {
         key: "newcomers",
         href: "/admin/newcomers",
         section: "attendance",
         permission: "newcomers.view",
+    },
+    {
+        key: "events",
+        href: "/admin/events",
+        section: "attendance",
+        leadsGroup: true,
+        leadsGroupOr: ["events.manage_all", "events.manage_public"],
     },
     // Finance (006 plan D21). The overview is the totals level every admin user sees; its
     // count is the finance work waiting for this user (pending_finance_work_count()).
@@ -252,7 +268,10 @@ export function visibleNavItems(
             (!i.myGroupKind || myGroupKinds.includes(i.myGroupKind)) &&
             (!i.leadsGroup ||
                 leadsGroup ||
-                (i.leadsGroupOr !== undefined && has(i.leadsGroupOr))) &&
+                (i.leadsGroupOr !== undefined &&
+                    (typeof i.leadsGroupOr === "string"
+                        ? has(i.leadsGroupOr)
+                        : i.leadsGroupOr.some(has)))) &&
             (!i.permission ||
                 (typeof i.permission === "string"
                     ? has(i.permission)

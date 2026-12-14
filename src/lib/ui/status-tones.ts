@@ -50,6 +50,14 @@ export const STATUS_TONES = {
     },
     /** Finance funds, money accounts, categories (006 US1). */
     financeItem: { active: "success", archived: "neutral", voided: "danger" },
+    /** Events (005 US4). */
+    event: { draft: "neutral", published: "success", cancelled: "danger" },
+    /** Event registrations (005 US4). */
+    registration: {
+        registered: "success",
+        waitlisted: "warning",
+        cancelled: "neutral",
+    },
 } as const satisfies Record<string, Record<string, Tone>>;
 
 export type StatusDomain = keyof typeof STATUS_TONES;

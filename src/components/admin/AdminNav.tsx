@@ -2,8 +2,10 @@
 
 import {
     CalendarCog,
+    CalendarDays,
     Church,
     ClipboardList,
+    ListChecks,
     UserPlus,
     BookOpenText,
     Building2,
@@ -49,6 +51,8 @@ const ICONS: Record<NavKey, LucideIcon> = {
     departments: Building2,
     attendance: ClipboardList,
     sundayService: Church,
+    attendanceSummary: ListChecks,
+    events: CalendarDays,
     newcomers: UserPlus,
     financeOverview: PiggyBank,
     offeringCounts: Coins,

@@ -280,7 +280,9 @@
             "styleGuide": "Mẫu giao diện",
             "attendance": "Điểm danh",
             "sundayService": "Buổi Chúa Nhật",
+            "attendanceSummary": "Tổng kết năm",
             "newcomers": "Người mới",
+            "events": "Sự kiện",
             "attendanceSettings": "Cài đặt điểm danh"
         },
         "breadcrumb": "Đường dẫn",
@@ -2177,6 +2179,34 @@
                 "consentRequired": "Chỉ đánh dấu ô này khi người mới đồng ý; nếu không, chỉ đếm số.",
                 "contactRequired": "Hãy nhập số điện thoại hoặc email."
             }
+        },
+        "summary": {
+            "title": "Tổng kết điểm danh năm",
+            "intro": "Số lần có mặt và vắng của mỗi người trong năm. Bạn thấy các nhóm mình phụ trách.",
+            "kindLabel": "Loại buổi",
+            "pickerLabel": "Chọn năm",
+            "year": "Năm",
+            "show": "Xem",
+            "export": "Tải Excel",
+            "totalsLabel": "Tổng các buổi Chúa Nhật",
+            "services": "Số buổi Chúa Nhật đã ghi",
+            "headCount": "Tổng số người có mặt",
+            "newcomers": "Người mới",
+            "listTitle": "{kind}, năm {year}",
+            "empty": "Không có ai trong năm này.",
+            "columns": {
+                "name": "Họ tên",
+                "groups": "Nhóm",
+                "present": "Có mặt",
+                "absent": "Vắng"
+            },
+            "card": "Có mặt {present} · Vắng {absent}",
+            "file": {
+                "sheet": "Điểm danh",
+                "name": "Điểm danh {kind} {year}",
+                "exportedAt": "Xuất lúc {time}",
+                "exportedBy": "Người xuất: {name}"
+            }
         }
     },
     "Newcomers": {
@@ -2215,6 +2245,184 @@
         "errors": {
             "notFound": "Người mới này không còn nữa.",
             "failed": "Chưa xóa được. Hãy thử lại."
+        }
+    },
+    "Events": {
+        "title": "Sự kiện",
+        "intro": "Các sự kiện bạn quản lý và người đăng ký.",
+        "addButton": "Thêm sự kiện",
+        "listTitle": "Sự kiện của bạn",
+        "empty": {
+            "title": "Chưa có sự kiện",
+            "body": "Thêm sự kiện để giới thiệu và nhận đăng ký."
+        },
+        "columns": {
+            "title": "Sự kiện",
+            "when": "Thời gian",
+            "audience": "Dành cho",
+            "registrations": "Đăng ký",
+            "state": "Trạng thái"
+        },
+        "audiencePublic": "Công khai (trên website)",
+        "audienceGroup": "Một nhóm",
+        "state": {
+            "draft": "Bản nháp",
+            "published": "Đã đăng",
+            "cancelled": "Đã hủy"
+        },
+        "seats": "{taken}/{capacity} chỗ · {waiting} người chờ",
+        "noRegistration": "Không nhận đăng ký",
+        "done": {
+            "added": "Đã thêm sự kiện.",
+            "saved": "Đã lưu.",
+            "deleted": "Đã xóa sự kiện."
+        },
+        "newHeading": "Thêm sự kiện",
+        "newIntro": "Giờ theo giờ Việt Nam. Cần ít nhất một tên.",
+        "editHeading": "Sửa sự kiện",
+        "errors": {
+            "forbidden": "Bạn không quản lý sự kiện này.",
+            "invalid": "Có thông tin trong form chưa hợp lệ.",
+            "slugTaken": "Địa chỉ web này đã có sự kiện khác dùng. Hãy đổi.",
+            "stale": "Có người khác vừa lưu sự kiện này. Hãy tải lại trang.",
+            "notFound": "Sự kiện này không còn nữa.",
+            "hasRegistrations": "Đã có người đăng ký: hãy hủy sự kiện thay vì xóa.",
+            "closed": "Sự kiện này đã đóng đăng ký.",
+            "duplicate": "Người này đã đăng ký rồi.",
+            "noFreeSeats": "Chưa có chỗ trống.",
+            "notFirst": "Có người khác đứng đầu danh sách chờ.",
+            "failed": "Không lưu được. Hãy thử lại.",
+            "titleRequired": "Nhập tên bằng ít nhất một ngôn ngữ.",
+            "titleTooLong": "Tên quá dài.",
+            "descriptionTooLong": "Mô tả quá dài.",
+            "locationTooLong": "Địa điểm quá dài.",
+            "slugInvalid": "Chỉ dùng chữ thường không dấu, số và dấu gạch ngang.",
+            "timeRequired": "Nhập ngày và giờ.",
+            "timeInvalid": "Nhập ngày giờ hợp lệ.",
+            "endsBeforeStart": "Giờ kết thúc trước giờ bắt đầu.",
+            "audienceRequired": "Chọn sự kiện dành cho ai.",
+            "capacityInvalid": "Nhập số nguyên từ 1, hoặc để trống.",
+            "questionsInvalid": "Kiểm tra lại các câu hỏi.",
+            "labelRequired": "Nhập câu hỏi bằng ít nhất một ngôn ngữ.",
+            "labelTooLong": "Câu hỏi quá dài."
+        },
+        "fields": {
+            "titleEn": "Tên (tiếng Anh)",
+            "titleVi": "Tên (tiếng Việt)",
+            "descriptionEn": "Mô tả (tiếng Anh)",
+            "descriptionVi": "Mô tả (tiếng Việt)",
+            "location": "Địa điểm",
+            "slug": "Địa chỉ web",
+            "startsAt": "Bắt đầu",
+            "endsAt": "Kết thúc (không bắt buộc)",
+            "registrationDeadline": "Hạn đăng ký (không bắt buộc)",
+            "audience": "Dành cho",
+            "published": "Đã đăng",
+            "registrationEnabled": "Nhận đăng ký",
+            "capacity": "Số chỗ",
+            "labelEn": "Câu hỏi {n} (tiếng Anh)",
+            "labelVi": "Câu hỏi {n} (tiếng Việt)",
+            "required": "Bắt buộc trả lời"
+        },
+        "timeHint": "Giờ Việt Nam.",
+        "audienceChoose": "Chọn…",
+        "slugHint": "Phần cuối địa chỉ web của sự kiện, ví dụ phuc-sinh-2027.",
+        "publishedHint": "Sự kiện công khai hiện trên website khi đã đăng.",
+        "registrationHint": "Mọi người đăng ký trên trang sự kiện; khi hết chỗ thì vào danh sách chờ.",
+        "capacityHint": "Để trống nếu không giới hạn. Mỗi người đi cùng tính một chỗ.",
+        "questionsHeading": "Câu hỏi thêm",
+        "questionsHint": "Tối đa {max} câu hỏi cho người đăng ký.",
+        "removeQuestion": "Bỏ",
+        "removeQuestionLabel": "Bỏ câu hỏi {n}",
+        "addQuestion": "Thêm câu hỏi",
+        "save": "Lưu",
+        "add": "Thêm sự kiện",
+        "cancel": "Quay lại",
+        "lifecycleHeading": "Hủy hoặc xóa",
+        "restore": "Khôi phục sự kiện",
+        "restoreTitle": "Khôi phục sự kiện này?",
+        "restoreBody": "Sự kiện diễn ra như dự định, cùng các đăng ký.",
+        "cancelEvent": "Hủy sự kiện",
+        "cancelTitle": "Hủy sự kiện này?",
+        "cancelBody": "Sự kiện vẫn ở đây cùng các đăng ký, được đánh dấu đã hủy. Đóng đăng ký.",
+        "delete": "Xóa sự kiện",
+        "deleteTitle": "Xóa sự kiện này?",
+        "deleteBody": "Chưa ai đăng ký nên sự kiện sẽ bị xóa. Không thể hoàn tác.",
+        "deleteHint": "Đã có người đăng ký nên chỉ hủy được, không xóa được.",
+        "registrations": {
+            "heading": "Người đăng ký",
+            "seats": "Đã dùng {taken}/{capacity} chỗ",
+            "export": "Tải Excel",
+            "search": "Tìm theo tên, email hoặc điện thoại",
+            "statusFilter": "Hiện",
+            "status": {
+                "all": "Tất cả",
+                "registered": "Đã đăng ký",
+                "waitlisted": "Danh sách chờ",
+                "cancelled": "Đã hủy"
+            },
+            "none": "Không có ai.",
+            "purged": "(đã xóa thông tin sau 90 ngày)",
+            "guests": "{count} người đi cùng",
+            "attendedLabel": "Đã đến: {name}",
+            "attended": "Đã đến",
+            "promoteLabel": "Chuyển sang đã đăng ký: {name}",
+            "promote": "Chuyển sang đã đăng ký",
+            "cancelLabel": "Hủy đăng ký: {name}",
+            "cancel": "Hủy đăng ký",
+            "cancelTitle": "Hủy đăng ký này?",
+            "cancelBody": "{name} không còn giữ chỗ. Đăng ký vẫn nằm trong danh sách, ở trạng thái đã hủy.",
+            "keep": "Giữ lại",
+            "noSeatHint": "Chưa có chỗ trống cho người này.",
+            "errors": {
+                "forbidden": "Bạn không quản lý sự kiện này.",
+                "invalid": "Có thông tin trong form chưa hợp lệ.",
+                "slugTaken": "Địa chỉ web này đã có sự kiện khác dùng. Hãy đổi.",
+                "stale": "Có người khác vừa lưu sự kiện này. Hãy tải lại trang.",
+                "notFound": "Sự kiện này không còn nữa.",
+                "hasRegistrations": "Đã có người đăng ký: hãy hủy sự kiện thay vì xóa.",
+                "closed": "Sự kiện này đã đóng đăng ký.",
+                "duplicate": "Người này đã đăng ký rồi.",
+                "noFreeSeats": "Chưa có chỗ trống.",
+                "notFirst": "Có người khác đứng đầu danh sách chờ.",
+                "failed": "Không lưu được. Hãy thử lại.",
+                "nameRequired": "Nhập họ tên.",
+                "nameTooLong": "Họ tên quá dài.",
+                "emailInvalid": "Email chưa đúng.",
+                "phoneTooLong": "Số điện thoại quá dài.",
+                "guestsInvalid": "Từ 0 đến 20 người đi cùng.",
+                "contactRequired": "Nhập số điện thoại hoặc email."
+            },
+            "addHeading": "Thêm người bằng tay",
+            "fields": {
+                "fullName": "Họ tên",
+                "email": "Email",
+                "phone": "Điện thoại",
+                "guests": "Người đi cùng"
+            },
+            "added": {
+                "registered": "Đã đăng ký.",
+                "waitlisted": "Sự kiện đã đầy: đã thêm vào danh sách chờ."
+            },
+            "add": "Thêm",
+            "columns": {
+                "name": "Họ tên",
+                "email": "Email",
+                "phone": "Điện thoại",
+                "guests": "Người đi cùng",
+                "status": "Trạng thái",
+                "attended": "Đã đến",
+                "registeredAt": "Ngày đăng ký"
+            },
+            "yes": "Có",
+            "no": "Không",
+            "file": {
+                "title": "{title} ({when})",
+                "exportedAt": "Xuất lúc {time}",
+                "exportedBy": "Người xuất: {name}",
+                "sheet": "Đăng ký",
+                "name": "Dang ky {slug}"
+            }
         }
     }
 }
