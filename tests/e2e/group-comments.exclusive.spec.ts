@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { fakeUsers } from "@fake-data/fixtures/users";
 import { queryLocal } from "./helpers/db";
+import { hydrated } from "./helpers/hydration";
 import { signInAs } from "./helpers/supabase-session";
 
 // 004 T025: group comments (spec US12, plan D21). Exclusive: it adds comments and links
@@ -97,6 +98,8 @@ test("a deputy comments on their group", async ({ page, context, baseURL }) => {
     try {
         await signInAs(context, fakeUsers.treasurer, baseURL!);
         await page.goto(`/admin/my-groups/${HAI_CHAU}`);
+        // Typing before hydration is lost (the form then says the comment is empty).
+        await hydrated(page, "main form");
         const comments = page.getByRole("region", { name: "Bình luận" });
         await comments
             .getByRole("textbox", { name: "Viết bình luận" })

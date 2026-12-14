@@ -280,7 +280,9 @@
             "styleGuide": "Style guide",
             "attendance": "Take attendance",
             "sundayService": "Sunday service",
+            "attendanceSummary": "Yearly totals",
             "newcomers": "Newcomers",
+            "events": "Events",
             "attendanceSettings": "Attendance settings"
         },
         "breadcrumb": "Breadcrumb",
@@ -2177,6 +2179,34 @@
                 "consentRequired": "Tick this box only when they agree; without it, just count them.",
                 "contactRequired": "Give a phone number or an email."
             }
+        },
+        "summary": {
+            "title": "Yearly attendance totals",
+            "intro": "For each person, how many times they were present and absent in a year. You see the groups you look after.",
+            "kindLabel": "Kind of meeting",
+            "pickerLabel": "Choose the year",
+            "year": "Year",
+            "show": "Show",
+            "export": "Download Excel",
+            "totalsLabel": "Sunday totals",
+            "services": "Sunday services recorded",
+            "headCount": "Total head count",
+            "newcomers": "Newcomers",
+            "listTitle": "{kind}, {year}",
+            "empty": "No one to show for this year.",
+            "columns": {
+                "name": "Name",
+                "groups": "Groups",
+                "present": "Present",
+                "absent": "Absent"
+            },
+            "card": "Present {present} · Absent {absent}",
+            "file": {
+                "sheet": "Attendance",
+                "name": "Attendance {kind} {year}",
+                "exportedAt": "Exported {time}",
+                "exportedBy": "By {name}"
+            }
         }
     },
     "Newcomers": {
@@ -2215,6 +2245,184 @@
         "errors": {
             "notFound": "This newcomer is no longer there.",
             "failed": "Could not erase. Try again."
+        }
+    },
+    "Events": {
+        "title": "Events",
+        "intro": "Events you manage, and who registered for them.",
+        "addButton": "Add event",
+        "listTitle": "Your events",
+        "empty": {
+            "title": "No events yet",
+            "body": "Add an event to share it and take registrations."
+        },
+        "columns": {
+            "title": "Event",
+            "when": "When",
+            "audience": "For",
+            "registrations": "Registrations",
+            "state": "State"
+        },
+        "audiencePublic": "Public (on the website)",
+        "audienceGroup": "A group",
+        "state": {
+            "draft": "Draft",
+            "published": "Published",
+            "cancelled": "Cancelled"
+        },
+        "seats": "{taken} of {capacity} seats · {waiting} waiting",
+        "noRegistration": "No registration",
+        "done": {
+            "added": "Event added.",
+            "saved": "Saved.",
+            "deleted": "Event deleted."
+        },
+        "newHeading": "Add event",
+        "newIntro": "Times are in Vietnam time. Give at least one title.",
+        "editHeading": "Edit event",
+        "errors": {
+            "forbidden": "You cannot manage this event.",
+            "invalid": "Something in the form was not valid.",
+            "slugTaken": "Another event already uses this web address. Change it.",
+            "stale": "Someone else saved this event meanwhile. Reload the page.",
+            "notFound": "This event is no longer there.",
+            "hasRegistrations": "People registered for this event: cancel it instead.",
+            "closed": "Registration is closed for this event.",
+            "duplicate": "This person is already registered.",
+            "noFreeSeats": "No seat is free yet.",
+            "notFirst": "Someone else is first on the waiting list.",
+            "failed": "Could not save. Try again.",
+            "titleRequired": "Give a title in at least one language.",
+            "titleTooLong": "The title is too long.",
+            "descriptionTooLong": "The description is too long.",
+            "locationTooLong": "The place is too long.",
+            "slugInvalid": "Use lowercase letters, numbers and dashes only.",
+            "timeRequired": "Give the date and time.",
+            "timeInvalid": "Give a valid date and time.",
+            "endsBeforeStart": "The end is before the start.",
+            "audienceRequired": "Choose who the event is for.",
+            "capacityInvalid": "Give a whole number from 1, or leave it empty.",
+            "questionsInvalid": "Check the questions.",
+            "labelRequired": "Give the question in at least one language.",
+            "labelTooLong": "The question is too long."
+        },
+        "fields": {
+            "titleEn": "Title (English)",
+            "titleVi": "Title (Vietnamese)",
+            "descriptionEn": "Description (English)",
+            "descriptionVi": "Description (Vietnamese)",
+            "location": "Place",
+            "slug": "Web address",
+            "startsAt": "Starts",
+            "endsAt": "Ends (optional)",
+            "registrationDeadline": "Registration closes (optional)",
+            "audience": "Who it is for",
+            "published": "Published",
+            "registrationEnabled": "Take registrations",
+            "capacity": "Seats",
+            "labelEn": "Question {n} (English)",
+            "labelVi": "Question {n} (Vietnamese)",
+            "required": "An answer is needed"
+        },
+        "timeHint": "Vietnam time.",
+        "audienceChoose": "Choose…",
+        "slugHint": "The end of the event's web address, for example easter-2027.",
+        "publishedHint": "Public events show on the website once published.",
+        "registrationHint": "People register on the event page; when it is full they go on a waiting list.",
+        "capacityHint": "Leave empty for no limit. Guests take a seat each.",
+        "questionsHeading": "Extra questions",
+        "questionsHint": "Up to {max} questions for people who register.",
+        "removeQuestion": "Remove",
+        "removeQuestionLabel": "Remove question {n}",
+        "addQuestion": "Add a question",
+        "save": "Save",
+        "add": "Add event",
+        "cancel": "Go back",
+        "lifecycleHeading": "Cancel or delete",
+        "restore": "Bring back the event",
+        "restoreTitle": "Bring back this event?",
+        "restoreBody": "It shows again as planned, with its registrations.",
+        "cancelEvent": "Cancel the event",
+        "cancelTitle": "Cancel this event?",
+        "cancelBody": "It stays here with its registrations, marked cancelled. Registration closes.",
+        "delete": "Delete the event",
+        "deleteTitle": "Delete this event?",
+        "deleteBody": "Nobody registered, so the event is deleted. This cannot be undone.",
+        "deleteHint": "People registered, so the event can be cancelled but not deleted.",
+        "registrations": {
+            "heading": "Registrations",
+            "seats": "{taken} of {capacity} seats taken",
+            "export": "Download Excel",
+            "search": "Find by name, email or phone",
+            "statusFilter": "Show",
+            "status": {
+                "all": "Everyone",
+                "registered": "Registered",
+                "waitlisted": "Waiting list",
+                "cancelled": "Cancelled"
+            },
+            "none": "No one to show.",
+            "purged": "(details removed after 90 days)",
+            "guests": "{count, plural, one {# guest} other {# guests}}",
+            "attendedLabel": "Came: {name}",
+            "attended": "Came",
+            "promoteLabel": "Move to registered: {name}",
+            "promote": "Move to registered",
+            "cancelLabel": "Cancel registration: {name}",
+            "cancel": "Cancel registration",
+            "cancelTitle": "Cancel this registration?",
+            "cancelBody": "{name} keeps no seat. The registration stays in the list, cancelled.",
+            "keep": "Keep it",
+            "noSeatHint": "No seat is free for them yet.",
+            "errors": {
+                "forbidden": "You cannot manage this event.",
+                "invalid": "Something in the form was not valid.",
+                "slugTaken": "Another event already uses this web address. Change it.",
+                "stale": "Someone else saved this event meanwhile. Reload the page.",
+                "notFound": "This event is no longer there.",
+                "hasRegistrations": "People registered for this event: cancel it instead.",
+                "closed": "Registration is closed for this event.",
+                "duplicate": "This person is already registered.",
+                "noFreeSeats": "No seat is free yet.",
+                "notFirst": "Someone else is first on the waiting list.",
+                "failed": "Could not save. Try again.",
+                "nameRequired": "Give their name.",
+                "nameTooLong": "The name is too long.",
+                "emailInvalid": "This email does not look right.",
+                "phoneTooLong": "The phone number is too long.",
+                "guestsInvalid": "From 0 to 20 guests.",
+                "contactRequired": "Give a phone number or an email."
+            },
+            "addHeading": "Add someone by hand",
+            "fields": {
+                "fullName": "Full name",
+                "email": "Email",
+                "phone": "Phone",
+                "guests": "Guests"
+            },
+            "added": {
+                "registered": "Registered.",
+                "waitlisted": "The event is full: added to the waiting list."
+            },
+            "add": "Add",
+            "columns": {
+                "name": "Name",
+                "email": "Email",
+                "phone": "Phone",
+                "guests": "Guests",
+                "status": "Status",
+                "attended": "Came",
+                "registeredAt": "Registered"
+            },
+            "yes": "Yes",
+            "no": "No",
+            "file": {
+                "title": "{title} ({when})",
+                "exportedAt": "Exported {time}",
+                "exportedBy": "By {name}",
+                "sheet": "Registrations",
+                "name": "Registrations {slug}"
+            }
         }
     }
 }

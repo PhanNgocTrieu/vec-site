@@ -46,7 +46,9 @@ const FINANCE_SETTINGS = "/admin/finance/settings";
 // (spec v0.8); the start date is System admin's.
 const ATTENDANCE = "/admin/attendance";
 const SUNDAY = "/admin/attendance/sunday";
+const SUMMARY = "/admin/attendance/summary";
 const NEWCOMERS = "/admin/newcomers";
+const EVENTS = "/admin/events";
 const ATTENDANCE_SETTINGS = "/admin/settings/attendance";
 
 // 004 T030 (US13, plan D27): menu order top, Management, Self, System; Households open
@@ -63,6 +65,7 @@ const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
             PEOPLE,
             CELL_GROUPS,
             DEPARTMENTS,
+            SUMMARY,
             NEWCOMERS,
             FINANCE,
             COUNTS,
@@ -85,6 +88,7 @@ const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
             PEOPLE,
             CELL_GROUPS,
             DEPARTMENTS,
+            SUMMARY,
             NEWCOMERS,
             FINANCE,
             COUNTS,
@@ -111,7 +115,9 @@ const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
             CELL_GROUPS,
             DEPARTMENTS,
             ATTENDANCE,
+            SUMMARY,
             NEWCOMERS,
+            EVENTS,
             FINANCE,
             COUNTS,
             LEDGER,
@@ -138,7 +144,9 @@ const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
             CELL_GROUPS,
             DEPARTMENTS,
             ATTENDANCE,
+            SUMMARY,
             NEWCOMERS,
+            EVENTS,
             FINANCE,
             REQUESTS,
             ACCOUNT,
@@ -181,7 +189,9 @@ const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
             DEPARTMENTS,
             ATTENDANCE,
             SUNDAY,
+            SUMMARY,
             NEWCOMERS,
+            EVENTS,
             FINANCE,
             REQUESTS,
             ACCOUNT,
@@ -197,6 +207,7 @@ const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
             DASHBOARD,
             ORG_CHART,
             NEWCOMERS,
+            EVENTS,
             FINANCE,
             REQUESTS,
             ACCOUNT,
@@ -244,6 +255,7 @@ const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
             DASHBOARD,
             ORG_CHART,
             NEWCOMERS,
+            EVENTS,
             FINANCE,
             COUNTS,
             REQUESTS,

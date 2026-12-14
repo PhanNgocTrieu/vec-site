@@ -37,7 +37,9 @@ describe("admin menu", () => {
             "departments",
             "attendance",
             "sundayService",
+            "attendanceSummary",
             "newcomers",
+            "events",
             "financeOverview",
             "offeringCounts",
             "ledger",
@@ -68,6 +70,32 @@ describe("admin menu", () => {
             ),
         ).toContain("attendance");
         expect(keys(only("attendance.record_sunday"))).toContain("attendance");
+    });
+
+    it("shows Yearly totals to whoever reads attendance: leads, Core Team, the leadership (005 T010)", () => {
+        expect(keys(only("newcomers.view"))).not.toContain("attendanceSummary");
+        expect(
+            visibleNavItems(() => false, [], { leadsGroup: true }).map(
+                (i) => i.key,
+            ),
+        ).toContain("attendanceSummary");
+        expect(keys(only("attendance.view_reporting"))).toContain(
+            "attendanceSummary",
+        );
+        expect(keys(only("attendance.view_all"))).toContain(
+            "attendanceSummary",
+        );
+    });
+
+    it("shows Events to whoever manages events: the Secretary, Media, group leads (005 T011, D16)", () => {
+        expect(keys(only("newcomers.view"))).not.toContain("events");
+        expect(keys(only("events.manage_all"))).toContain("events");
+        expect(keys(only("events.manage_public"))).toContain("events");
+        expect(
+            visibleNavItems(() => false, [], { leadsGroup: true }).map(
+                (i) => i.key,
+            ),
+        ).toContain("events");
     });
 
     it("gives the Secretary the Sunday service and newcomers, the System admin the start date (005 D18)", () => {
