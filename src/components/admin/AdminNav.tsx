@@ -1,6 +1,7 @@
 "use client";
 
 import {
+    ClipboardPen,
     CalendarCog,
     CalendarDays,
     ChevronDown,
@@ -63,6 +64,7 @@ const ICONS: Record<NavKey, LucideIcon> = {
     attendanceSummary: ListChecks,
     events: CalendarDays,
     newcomers: UserPlus,
+    plans: ClipboardPen,
     financeOverview: PiggyBank,
     offeringCounts: Coins,
     ledger: BookOpenText,

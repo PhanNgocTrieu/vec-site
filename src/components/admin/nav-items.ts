@@ -17,6 +17,7 @@ export type NavKey =
     | "attendanceSummary"
     | "events"
     | "newcomers"
+    | "plans"
     | "financeOverview"
     | "offeringCounts"
     | "ledger"
@@ -38,8 +39,8 @@ export type NavKey =
 /**
  * Menu sections (004 US13, plan D27; 010 US7, plan D16). `top` has no heading and is
  * always open; the others fold. Church holds the former Management and Attendance &
- * events sections (010 US7), Finance comes next (006 plan D21). The Ministries section
- * comes with feature 009.
+ * events sections (010 US7), Finance comes next (006 plan D21). Ministries (009) is a
+ * group inside Church, not a section of its own (009 plan D14).
  */
 export const NAV_SECTIONS = [
     "top",
@@ -51,10 +52,10 @@ export const NAV_SECTIONS = [
 export type NavSection = (typeof NAV_SECTIONS)[number];
 
 /**
- * Entries shown together under a label inside a section: Serving (the two group lists)
- * and Attendance & events (005), both in Church (010 US7).
+ * Entries shown together under a label inside a section: Serving (the two group lists),
+ * Attendance & events (005) and Ministries (009), all in Church (010 US7, 009 plan D14).
  */
-export type NavGroup = "serving" | "attendance";
+export type NavGroup = "serving" | "attendance" | "ministries";
 
 /** `count`: a number shown next to the entry (requests waiting for this user). */
 export type NavItem = {
@@ -156,6 +157,14 @@ export const NAV_ITEMS: readonly (NavItem & {
         group: "attendance",
         leadsGroup: true,
         leadsGroupOr: ["events.manage_all", "events.manage_public"],
+    },
+    // Ministries (009 plan D14): every admin user may open Plans; each sees the plans of
+    // the groups they edit and those with a task of theirs (D3, D4).
+    {
+        key: "plans",
+        href: "/admin/plans",
+        section: "church",
+        group: "ministries",
     },
     // Finance (006 plan D21). The overview is the totals level every admin user sees; its
     // count is the finance work waiting for this user (pending_finance_work_count()).
