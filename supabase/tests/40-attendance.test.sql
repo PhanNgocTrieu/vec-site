@@ -125,15 +125,25 @@ select throws_ok(
     '55000', null, 'an archived group opens no meeting');
 
 -- Reading (D6)
+-- Every Hai Chau roll, counted without RLS: the seeded ones and the ones made above. Some
+-- dates above can fall on a seeded meeting (on Wednesdays, today - 7 is one), so the
+-- number made by this test alone depends on the weekday.
+reset role;
+create temp table hai_chau_rolls as
+select count(*)::int as n from public.attendance_rolls
+where group_id = 'dddddddd-0000-4000-8000-000000000001';
+grant select on hai_chau_rolls to authenticated;
+set local role authenticated;
+select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000006');
 select is(
     (select count(*)::int from public.attendance_rolls
-     where group_id = 'dddddddd-0000-4000-8000-000000000001' and created_at = now()),
-    4, 'the Secretary sees every roll');
+     where group_id = 'dddddddd-0000-4000-8000-000000000001'),
+    (select n from hai_chau_rolls), 'the Secretary sees every roll');
 select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000013');
 select is(
     (select count(*)::int from public.attendance_rolls
-     where group_id = 'dddddddd-0000-4000-8000-000000000001' and created_at = now()),
-    4, 'the Core Team Leader sees every roll');
+     where group_id = 'dddddddd-0000-4000-8000-000000000001'),
+    (select n from hai_chau_rolls), 'the Core Team Leader sees every roll');
 select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000002');
 select is(
     (select count(*)::int from public.attendance_rolls where group_id = 'dddddddd-0000-4000-8000-000000000001'),
