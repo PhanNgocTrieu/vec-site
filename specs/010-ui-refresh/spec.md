@@ -1,6 +1,6 @@
 # 010: Làm mới giao diện
 
-> Trạng thái: **Đã duyệt** v1.0 (2026-12-10; v1.0: chọn font Lora, chủ dự án yêu cầu viết plan; v0.2: chủ dự án trả lời câu hỏi 1–3; v0.4: đổi màu giao diện; v0.3: thêm hệ thống giao diện [`specs/ui-system/`](../ui-system/README.md))
+> Trạng thái: **v1.1 (2026-12-16) đã duyệt 2026-12-16**: menu gọn (US7): ít phần hơn, phần thu gọn được, nút ẩn menu trên màn hình rộng (chủ dự án: "sidebar quá dài và phức tạp… tự sửa spec"). **Đã duyệt** v1.0 (2026-12-10; v1.0: chọn font Lora, chủ dự án yêu cầu viết plan; v0.2: chủ dự án trả lời câu hỏi 1–3; v0.4: đổi màu giao diện; v0.3: thêm hệ thống giao diện [`specs/ui-system/`](../ui-system/README.md))
 > Phase 2b trong [000-roadmap.md](../000-roadmap.md): làm ngay sau `004-members`, trước `006-finance` (chủ dự án chọn 2026-12-10)
 
 ## Mục tiêu
@@ -79,6 +79,19 @@ Là chủ dự án, tôi muốn xem tất cả thành phần ở một chỗ đ�
 - **Given** Quản trị hệ thống mở trang mẫu giao diện, **then** thấy mọi thành phần của US2, US3 với các trạng thái, ở cả hai ngôn ngữ.
 - Người khác mở trang này bị từ chối như các trang Hệ thống khác.
 
+### US7: Menu gọn (P1, v1.1)
+
+Là người dùng khu quản trị, tôi muốn menu ngắn và đơn giản, và cất được menu đi khi cần chỗ, để tìm nhanh và đọc trang rộng hơn.
+
+- Menu có **ít phần hơn**: phần **Quản lý** và phần **Điểm danh và sự kiện** gộp thành một phần **Hội Thánh** (Church). Trong phần này vẫn có hai nhóm nhỏ có nhãn: **Phục vụ** (Nhóm nhỏ, Ban ngành) và **Điểm danh và sự kiện**. Các phần còn lại: **Tài chính**, **Cá nhân**, **Hệ thống**. Tổng quan và Sơ đồ tổ chức ở đầu, luôn hiện.
+- Mỗi phần có tiêu đề là **nút mở/thu gọn** (kèm mũi tên). Phần thu gọn chỉ còn tiêu đề.
+- **Given** tôi mở một trang, **then** phần chứa trang đó tự mở; các phần khác giữ như lần trước tôi để (lần đầu: thu gọn).
+- **Given** tôi mở hay thu gọn một phần, **when** tôi sang trang khác hoặc mở lại trình duyệt, **then** menu vẫn giữ như vậy (lưu trên máy).
+- Trên màn hình rộng (từ `lg`) có **nút ẩn menu** ở đầu thanh trên. Ẩn thì nội dung dùng hết bề rộng; nút đổi thành **hiện menu**. Lựa chọn được giữ khi sang trang khác và lần sau mở lại.
+- Dưới `lg` vẫn là ngăn kéo như cũ, với cùng các phần thu gọn được.
+- Bàn phím và trình đọc màn hình: nút phần và nút ẩn menu bấm được bằng Tab/Enter/Space, báo trạng thái mở/đóng (`aria-expanded`).
+- Không đổi quyền: mục nào hiện vẫn theo quyền như trước; phần không còn mục nào thì ẩn.
+
 ## Trường hợp biên
 
 - Tên rất dài (họ tên, tên nhóm, tiêu đề): xuống dòng hoặc cắt có dấu "…" kèm tên đầy đủ khi rê chuột; không làm vỡ bảng.
@@ -104,3 +117,4 @@ Là chủ dự án, tôi muốn xem tất cả thành phần ở một chỗ đ�
 - 2026-12-10: Chủ dự án gửi ảnh mẫu (`private/ui-design/`, không vào git). Màu, chữ, thành phần và bố cục được ghi trong [`specs/ui-system/`](../ui-system/README.md); feature này làm theo tài liệu đó.
 - 2026-12-10: **Font tiêu đề: Lora** (chọn trên trang mẫu font); thân bài, nút, bảng, form giữ Inter.
 - 2026-12-10: **Đổi màu giao diện** theo `colors.png`: navy `#23364D`, vàng dịu `#C2A477`, nền ngà (chi tiết ở [`ui-system/foundations.md`](../ui-system/foundations.md#màu)). Logo giữ màu cũ.
+- 2026-12-16: **Menu gọn** (US7): gộp Quản lý và Điểm danh và sự kiện thành **Hội Thánh**; phần thu gọn được, phần của trang đang mở tự mở; nút ẩn/hiện menu trên màn hình rộng. Chủ dự án giao tự sửa spec và tự kiểm thử. Cách gộp phần là cách hiểu của người làm, chủ dự án đổi được.

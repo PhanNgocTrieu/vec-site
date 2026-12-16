@@ -3,11 +3,13 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { setAdminLocale, signOut } from "@/app/(admin)/admin/actions";
 import { Button } from "@/components/ui/button";
 import { InitialsAvatar } from "@/components/ui/initials-avatar";
+import { SidebarToggle } from "./AdminShell";
 import { MobileNav } from "./MobileNav";
 import type { NavItem } from "./nav-items";
 
 /**
- * Top bar of the admin shell (specs/ui-system/patterns.md A): menu button below lg, the
+ * Top bar of the admin shell (specs/ui-system/patterns.md A): sidebar toggle from lg
+ * (010 US7), menu button below lg, the
  * signed-in person, language switch and sign-out.
  */
 export async function AdminHeader({
@@ -27,6 +29,7 @@ export async function AdminHeader({
             data-print="hide"
             className="bg-canvas border-line flex h-16 items-center gap-2 border-b px-2 md:px-8"
         >
+            <SidebarToggle />
             <MobileNav items={items} />
             <p className="flex min-w-0 flex-1 items-center gap-3 font-medium">
                 <InitialsAvatar id={userId} name={fullName} />

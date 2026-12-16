@@ -138,9 +138,9 @@ Làm sau mỗi lần đổi cấu hình đăng nhập, và trước khi mời ng
 
 ## 8b. Quản lý tín hữu (feature 004)
 
-Các trang trong khu quản trị, theo phần của menu:
+Các trang trong khu quản trị, theo phần của menu. Mỗi phần thu gọn được (bấm tên phần), phần của trang đang mở tự mở; trên máy tính có nút ẩn menu ở đầu thanh trên để trang rộng hơn.
 
-- **Quản lý**: Tín hữu (`/admin/people`), Gia đình, Nhóm nhỏ, Ban ngành, Sơ đồ tổ chức, Yêu cầu sửa hồ sơ (`/admin/member-changes`).
+- **Hội Thánh**: Tín hữu (`/admin/people`), Gia đình, Nhóm nhỏ, Ban ngành, Yêu cầu sửa hồ sơ (`/admin/member-changes`); Sơ đồ tổ chức ở đầu menu. Phần này cũng chứa nhóm **Điểm danh và sự kiện** (mục 8d).
 - **Cá nhân**: Thông tin cá nhân (`/admin/account`), Cột mốc của tôi, Nhóm nhỏ của tôi, Ban ngành của tôi.
 - **Hệ thống**: Người dùng, Chức danh, Loại cột mốc, Nhật ký.
 
@@ -169,6 +169,23 @@ Ai làm được gì (chi tiết: `specs/004-members/spec.md`, `specs/001-founda
 Phần **Tài chính** của menu: Tổng quan tài chính, Kiểm đếm, Sổ quỹ, Đề nghị chi, Báo cáo, Kỳ kế toán, Cài đặt tài chính. Hướng dẫn từng bước cho Thủ quỹ, Người kiểm đếm và Core Team (cài đặt lần đầu, kiểm đếm, ghi sổ, đề nghị chi, khóa sổ, báo cáo, xuất Excel và PDF): [docs/finance/huong-dan-thu-quy.md](docs/finance/huong-dan-thu-quy.md).
 
 Trước khi dùng thật trên production: Quản trị hệ thống gắn nhiệm vụ Thủ quỹ và Người kiểm đếm (ít nhất hai người); Thủ quỹ nhập quỹ, tài khoản tiền, loại thu chi, số dư đầu kỳ và chọn Ban Thủ Quỹ (mục 2 của hướng dẫn). Không bao giờ xóa dữ liệu tài chính: hủy kèm lý do, hoặc lưu trữ.
+
+## 8d. Điểm danh và sự kiện (feature 005)
+
+Nhóm **Điểm danh và sự kiện** trong phần **Hội Thánh** của menu: Điểm danh (`/admin/attendance`), Buổi Chúa Nhật, Tổng kết năm, Người mới, Sự kiện; ngày bắt đầu điểm danh ở **Hệ thống → Cài đặt điểm danh**. Hướng dẫn từng bước cho Trưởng/Phó nhóm và Thư ký: [docs/attendance/huong-dan-diem-danh.md](docs/attendance/huong-dan-diem-danh.md).
+
+| Việc | Ai |
+|---|---|
+| Điểm danh một nhóm (trong 7 ngày) | Trưởng và Phó của nhóm đó; Thư ký cho bảng Chúa Nhật của mọi nhóm nhỏ |
+| Ghi tổng số Chúa Nhật, người mới | Thư ký |
+| Xem người mới | Mọi chức vụ admin (Head Unit, Core Team Leader, Core Team, Trưởng/Phó nhóm, Nhân sự) |
+| Tổng kết năm, xuất Excel | Head Unit, Core Team Leader, Thư ký (mọi nhóm); Core Team (nhóm báo cáo cho mình); Trưởng/Phó (nhóm mình) |
+| Sự kiện | Thư ký (mọi sự kiện), Media (sự kiện công khai), Trưởng/Phó (sự kiện nội bộ của nhóm mình) |
+| Ngày bắt đầu điểm danh | Quản trị hệ thống |
+
+**Trang sự kiện công khai**: `/events` và `/vi/events`, mỗi sự kiện ở `/events/<địa-chỉ>`, có form đăng ký (chống spam như form liên hệ, dùng chung `CONTACT_RATE_SECRET`). Trang là trang tĩnh: lưu sự kiện trong admin thì trang cập nhật ngay; sự kiện đã qua tự rời danh sách trong vòng một giờ. Bước build đọc sự kiện từ Supabase, nên Supabase phải chạy khi build.
+
+**Tự xóa đăng ký**: job `pg_cron` `purge-event-registrations` chạy mỗi ngày, xóa họ tên, email, điện thoại, câu trả lời của đăng ký thuộc sự kiện đã qua 90 ngày; giữ số lượng và trạng thái đã đến.
 
 ## 9. Sửa nội dung trang công khai
 

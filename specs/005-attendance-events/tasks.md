@@ -160,7 +160,7 @@
   - **Hoàn thành khi**: test xanh; `check:ui` hai ngôn ngữ.
   - Xong 2026-12-15. `/admin/events`, `new/`, `[id]/` (`EventForm`, `Registrations`, `EventLifecycle`), `actions.ts`, `[id]/export/route.ts`; `src/lib/events/` (`time.ts` giờ Việt Nam và slug, `capacity.ts`, `export.ts`, `access.ts`), `src/lib/validation/events.ts`. Lưu sự kiện gọi `updateTag('events')` (Next 16: server action dùng `updateTag` để trang công khai thấy bản mới ngay; `revalidateTag` một tham số đã bỏ). Sự kiện có đăng ký thì chỉ hủy (khôi phục được), không xóa. Trạng thái sự kiện, đăng ký thêm vào `status-tones.ts`. Menu "Sự kiện". Unit `events.test.ts`; e2e `events-admin.spec.ts`.
 
-- [ ] **T012: Spike trang công khai tĩnh, trang sự kiện, form đăng ký (US4, D13, D14, S2)**
+- [x] **T012: Spike trang công khai tĩnh, trang sự kiện, form đăng ký (US4, D13, D14, S2)**
   - Đọc hướng dẫn Cache Components trong `node_modules/next/dist/docs/`. Trang `/[locale]/events` và `/[locale]/events/[slug]` đọc sự kiện bằng `'use cache'` và `cacheTag('events')`.
   - `RegistrationForm`: ô ẩn, thời gian điền tối thiểu, `submission_id`, ô đồng ý. Server action gọi bằng secret key.
   - Chuỗi `PublicEvents` dịch đủ hai ngôn ngữ.

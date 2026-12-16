@@ -2,6 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { fakeUsers } from "@fake-data/fixtures/users";
 import { queryLocal } from "./helpers/db";
 import { signInAs } from "./helpers/supabase-session";
+import { openMenuSection } from "./helpers/admin-menu";
 
 // 004 T010: the profile page, milestones and milestone types (spec US2, US4). Since T035
 // (plan D32) the Head Unit and Core Team mark milestones and only the System admin edits
@@ -251,11 +252,9 @@ test("each user reads their own milestones under My milestones (004 T035)", asyn
     // A group lead opens it from the menu and sees their own milestone, though not others'.
     await signInAs(context, fakeUsers.leader, baseURL!);
     await page.goto("/admin");
-    await page
-        .getByRole("navigation", { name: "Admin menu" })
-        .first()
-        .getByRole("link", { name: "My milestones" })
-        .click();
+    const menu = page.getByRole("navigation", { name: "Admin menu" }).first();
+    await openMenuSection(menu, "Self");
+    await menu.getByRole("link", { name: "My milestones" }).click();
     await expect(page).toHaveURL(/\/admin\/my-milestones$/);
     await expect(page.locator("[data-my-milestone]")).toHaveText([
         /^24\/12\/2018 · Baptism/,

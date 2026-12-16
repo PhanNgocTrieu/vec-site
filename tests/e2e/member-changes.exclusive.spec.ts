@@ -2,6 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { fakeUsers } from "@fake-data/fixtures/users";
 import { queryLocal } from "./helpers/db";
 import { signInAs } from "./helpers/supabase-session";
+import { openMenuSection } from "./helpers/admin-menu";
 
 // 004 T024: member change requests (spec US11, plan D20; since T034, plan D31: deputies
 // send too, the Core Team approves for the groups they supervise). Exclusive: it changes
@@ -93,9 +94,13 @@ test("a lead suggests a change; the record changes only when a Core Team Leader 
         await signInAs(reviewer, fakeUsers.coreLeader, baseURL!);
         await review.goto("/admin");
         const waiting = pendingCount();
-        const entry = review
-            .locator("aside nav")
-            .getByRole("link", { name: /^Change requests/ });
+        const menu = review.locator("aside nav");
+        // A folded section still shows the waiting count on its heading (010 US7).
+        await expect(
+            menu.getByRole("button", { name: /^Church/ }),
+        ).toContainText(`${waiting}`);
+        await openMenuSection(menu, "Church");
+        const entry = menu.getByRole("link", { name: /^Change requests/ });
         await expect(entry).toContainText(`${waiting} waiting`);
         await entry.click();
         await expect(review).toHaveURL(/\/admin\/member-changes$/);

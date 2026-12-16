@@ -1,6 +1,6 @@
 # 010: Làm mới giao diện: Plan kỹ thuật
 
-> Trạng thái: **Đã duyệt** (2026-12-10; chủ dự án: "tự chạy tự commit tự test hết")
+> Trạng thái: **v1.1 (2026-12-16) đã duyệt 2026-12-16**: D16, D17 cho menu gọn (spec US7). **Đã duyệt** (2026-12-10; chủ dự án: "tự chạy tự commit tự test hết")
 > Spec: [spec.md](spec.md) (đã duyệt v1.0)
 > Hệ thống giao diện: [`specs/ui-system/`](../ui-system/README.md) (đã duyệt v1.0). Plan này nói **cách làm**. Giá trị (màu, cỡ chữ, bóng, thời lượng) và hình dạng thành phần lấy từ `ui-system`, không chép lại ở đây.
 
@@ -23,6 +23,8 @@
 | D13 | **Trang mẫu giao diện** `/admin/style-guide`, mục menu ở phần Hệ thống, quyền **`users.manage`** (từ T019 chỉ Quản trị hệ thống có). Trang tĩnh trong khung admin, dùng dữ liệu mẫu viết sẵn (không đọc DB), chuỗi qua i18n | Spec: không có quyền mới, chỉ Quản trị hệ thống. `users.manage` đúng tập người đó | Quyền mới `style_guide.view`: spec nói không thêm quyền. Đặt ngoài khung admin: không thấy menu, đầu trang thật |
 | D14 | **Làm theo lớp, từng vùng một:** token và font → thành phần `ui/` → thành phần admin dùng chung → trang mẫu (để chủ dự án duyệt) → khung admin và Tổng quan → các trang danh sách → trang chi tiết và form → trang công khai. Mỗi task giữ mọi trang chạy được và `check:ui` sạch | Thay đổi lớn nhưng đi từng lát nhỏ kiểm tra được; chủ dự án thấy trang mẫu trước khi áp dụng rộng (US6) | Đổi hết một lần: khó xem lại, khó tìm lỗi |
 | D15 | **In ấn:** khối `@media print` trong `globals.css` ẩn menu bên, thanh trên, nút; bỏ bóng và nền màu | Trường hợp biên "In trang" | In riêng từng trang: chưa có báo cáo cần in |
+| D16 | **Phần thu gọn được:** `NAV_SECTIONS` còn `top`, `church`, `finance`, `self`, `system`; mục của `management` và `attendance` cũ chuyển vào `church`, với `group` (`serving`, `attendance`) để hiện nhãn nhóm trong phần. Tiêu đề phần là `<button aria-expanded aria-controls>`; danh sách phần thu gọn có thuộc tính `hidden` (link vẫn trong DOM). Trạng thái mở là một tập tên phần lưu ở `localStorage` (`vec.admin.nav.open`), đọc sau khi gắn (useEffect) nên lần vẽ đầu ở server khớp client: lần đầu chỉ phần của trang hiện tại mở. Phần của trang hiện tại luôn được thêm vào tập khi đường dẫn đổi. Hàm thuần `sectionOf(href, items)` trong `nav-items.ts` có unit test | Native, không thư viện; trình đọc màn hình báo đúng trạng thái. `localStorage` đủ vì chỉ là tiện lợi trên một máy, không cần server biết | `<details>/<summary>`: khó điều khiển tự mở theo trang và lưu trạng thái; hiệu ứng `Collapsible` của Radix: thêm thành phần cho việc đơn giản |
+| D17 | **Ẩn menu bên trên `lg`:** thành phần client `AdminShell` bọc khung (lưới 2 cột ↔ 1 cột), giữ trạng thái qua context; nút `SidebarToggle` (biểu tượng `PanelLeftClose`/`PanelLeftOpen`, `aria-expanded`, `aria-controls` tới `aside`) đặt đầu `AdminHeader`, chỉ hiện từ `lg`. Lựa chọn lưu trong **cookie** `vec_admin_sidebar=closed` (path `/admin`, 1 năm, `SameSite=Lax`); layout bảo vệ đọc cookie bằng `cookies()` (layout đã động vì đọc phiên) để server vẽ đúng ngay, không nháy | Cookie cho server biết trước khi vẽ, nên không có khung nhảy khi tải trang | `localStorage`: server không đọc được, menu hiện rồi mới ẩn (nháy). Thu thành dải biểu tượng: chủ dự án muốn đóng hẳn cho rộng chỗ |
 
 ## 2. Cấu trúc thư mục
 
@@ -130,6 +132,7 @@ Không thêm dữ liệu vào `fake-data/`. Trang mẫu giao diện dùng dữ l
 | US4 Khu quản trị | D10, D11; khung mới, biểu tượng menu, huy hiệu số chờ duyệt (đã có, đổi kiểu), `PageHeader` có đường dẫn, Tổng quan; `check:ui` mọi trang |
 | US5 Trang công khai | D12; hero, lưới lối vào, đầu và chân trang; Lighthouse ≥ 90; trang vẫn tĩnh |
 | US6 Trang mẫu giao diện | D13; `/admin/style-guide`; e2e quyền |
+| US7 Menu gọn | D16, D17; `AdminNav`, `AdminShell`, `SidebarToggle`; unit `nav-items.test.ts` (phần, `sectionOf`); e2e `admin-shell.spec.ts` (thu gọn, tự mở, giữ khi sang trang, ẩn menu giữ sau khi tải lại) |
 | Trường hợp biên | Tên dài (`truncate` kèm `title`, kiểm bằng dữ liệu mẫu tên dài ở trang mẫu); 320px và chữ 200% (e2e, kiểm tay); giảm chuyển động (D4); mạng chậm (`Skeleton`, nút `pending`); bàn phím (e2e); in (D15) |
 
 ## 10. Cần chuẩn bị

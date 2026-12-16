@@ -267,10 +267,8 @@
             "financeReports": "Báo cáo",
             "accountingPeriods": "Kỳ kế toán",
             "financeSettings": "Cài đặt tài chính",
-            "serving": "Phục vụ",
             "sections": {
-                "management": "Quản lý",
-                "attendance": "Điểm danh và sự kiện",
+                "church": "Hội Thánh",
                 "finance": "Tài chính",
                 "self": "Cá nhân",
                 "system": "Hệ thống"
@@ -283,11 +281,17 @@
             "attendanceSummary": "Tổng kết năm",
             "newcomers": "Người mới",
             "events": "Sự kiện",
-            "attendanceSettings": "Cài đặt điểm danh"
+            "attendanceSettings": "Cài đặt điểm danh",
+            "groups": {
+                "serving": "Phục vụ",
+                "attendance": "Điểm danh và sự kiện"
+            }
         },
         "breadcrumb": "Đường dẫn",
         "toastClose": "Đóng",
-        "listTitle": "Danh sách"
+        "listTitle": "Danh sách",
+        "hideSidebar": "Ẩn menu",
+        "showSidebar": "Hiện menu"
     },
     "Login": {
         "intro": "Dành cho người đã được Hội thánh mời vào trang quản lý.",
@@ -2423,6 +2427,54 @@
                 "sheet": "Đăng ký",
                 "name": "Dang ky {slug}"
             }
+        }
+    },
+    "PublicEvents": {
+        "title": "Sự kiện",
+        "description": "Các sự kiện sắp tới của Hội Thánh Vision English Church và cách đăng ký.",
+        "intro": "Các sự kiện sắp tới. Mọi người đều được chào đón.",
+        "empty": "Hiện chưa có sự kiện nào. Mời bạn quay lại sau.",
+        "when": "Thời gian",
+        "where": "Địa điểm",
+        "details": "Chi tiết và đăng ký",
+        "allEvents": "Tất cả sự kiện",
+        "cancelled": "Sự kiện này đã hủy.",
+        "over": "Sự kiện này đã kết thúc.",
+        "registerTitle": "Đăng ký",
+        "closed": "Sự kiện này đã hết hạn đăng ký.",
+        "noRegistration": "Không cần đăng ký, mời bạn cứ đến.",
+        "fullName": "Họ tên",
+        "email": "Email",
+        "phone": "Điện thoại",
+        "contactHint": "Cho chúng tôi email hoặc số điện thoại (hoặc cả hai) để liên hệ về sự kiện này.",
+        "guests": "Số người đi cùng",
+        "guestsHint": "Không tính bạn.",
+        "optional": "(không bắt buộc)",
+        "consent": "Tôi đồng ý để Hội Thánh lưu thông tin này để liên hệ với tôi về sự kiện. Thông tin được xóa 90 ngày sau sự kiện. Xem <link>chính sách quyền riêng tư</link>.",
+        "website": "Để trống ô này",
+        "submit": "Đăng ký",
+        "sending": "Đang gửi…",
+        "registeredTitle": "Bạn đã đăng ký",
+        "registeredBody": "Cảm ơn bạn. Hẹn gặp bạn tại sự kiện.",
+        "waitlistedTitle": "Bạn đang trong danh sách chờ",
+        "waitlistedBody": "Sự kiện đã đủ người. Nếu có chỗ trống, chúng tôi sẽ liên hệ với bạn.",
+        "duplicateTitle": "Bạn đã đăng ký rồi",
+        "duplicateBody": "Sự kiện này đã có đăng ký với email hoặc số điện thoại này.",
+        "registerAnother": "Đăng ký cho người khác",
+        "errors": {
+            "nameRequired": "Vui lòng nhập họ tên.",
+            "nameTooLong": "Họ tên quá dài.",
+            "emailInvalid": "Vui lòng nhập địa chỉ email hợp lệ.",
+            "phoneTooLong": "Số điện thoại quá dài.",
+            "contactRequired": "Vui lòng nhập email hoặc số điện thoại.",
+            "guestsInvalid": "Vui lòng nhập số từ 0 đến 20.",
+            "answerRequired": "Vui lòng trả lời câu hỏi này.",
+            "answerTooLong": "Câu trả lời quá dài (tối đa 500 ký tự).",
+            "consentRequired": "Vui lòng đồng ý để chúng tôi lưu thông tin của bạn.",
+            "invalid": "Vui lòng kiểm tra lại form và thử lại.",
+            "closed": "Sự kiện này vừa hết hạn đăng ký.",
+            "limited": "Đã có quá nhiều lượt đăng ký từ đây. Vui lòng thử lại sau.",
+            "failed": "Chưa gửi được đăng ký. Vui lòng thử lại, hoặc liên hệ với chúng tôi."
         }
     }
 }

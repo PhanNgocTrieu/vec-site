@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { fakeEmail } from "@fake-data/fixtures/emails";
 import { fakeUsers, type FakeUser } from "@fake-data/fixtures/users";
+import { openMenuSection } from "./helpers/admin-menu";
 import { signInAs } from "./helpers/supabase-session";
 import {
     createTestUser,
@@ -421,13 +422,13 @@ test("the menu is a sidebar on desktop and a drawer on mobile", async ({
     if (testInfo.project.name === "desktop") {
         await expect(page.locator("aside")).toBeVisible();
         await expect(openMenu).toBeHidden();
-        await page
-            .locator("aside")
-            .getByRole("link", { name: "Titles" })
-            .click();
-        await expect(page).toHaveURL(/\/admin\/titles$/);
-        // Sections and the Serving group (004 T030, US13).
         const aside = page.locator("aside");
+        // Sections fold (010 US7): open System before its entries can be used.
+        await openMenuSection(aside, "System");
+        await aside.getByRole("link", { name: "Titles" }).click();
+        await expect(page).toHaveURL(/\/admin\/titles$/);
+        // Sections and the Serving group (004 T030, US13; Church since 010 US7).
+        await openMenuSection(aside, "Church");
         await expect(
             aside.getByRole("list", { name: "System" }).getByRole("link"),
         ).toHaveText([
@@ -457,17 +458,115 @@ test("the menu is a sidebar on desktop and a drawer on mobile", async ({
     // Sixteen entries (004 T030: no Households entry, Groups split in two; T035: My
     // milestones; T034: no Change requests for System admin; 010 T004: Style guide;
     // 006 T007: Finance overview; T012: Expense requests; 005 T007: Newcomers and
-    // Attendance settings).
-    await expect(drawer.getByRole("link")).toHaveCount(16);
+    // Attendance settings), most of them in folded sections (010 US7).
+    await expect(drawer.locator("a")).toHaveCount(16);
+    await expect(drawer.getByRole("link")).toHaveText([
+        "Dashboard",
+        "Org chart",
+    ]);
     await expect(
-        drawer.getByRole("list", { name: "Management" }),
-    ).toBeVisible();
+        drawer.getByRole("button", { name: "Church" }),
+    ).toHaveAttribute("aria-expanded", "false");
+    await openMenuSection(drawer, "Self");
     await drawer.getByRole("link", { name: "Personal information" }).click();
     await expect(page).toHaveURL(/\/admin\/account$/);
     await expect(drawer).toBeHidden();
     await expect(
         page.getByRole("heading", { name: "Personal information" }),
     ).toBeVisible();
+});
+
+test("menu sections fold, open with the current page and stay as left (010 US7)", async ({
+    page,
+    context,
+    baseURL,
+}, testInfo) => {
+    test.skip(testInfo.project.name !== "desktop", "desktop sidebar");
+    await signInAs(context, fakeUsers.pastoral, baseURL!);
+    // A page in Finance: only its section is open the first time.
+    await page.goto("/admin/finance/ledger");
+    const aside = page.locator("aside");
+    const heading = (name: string) =>
+        aside.getByRole("button", { name: new RegExp(`^${name}`) });
+    await expect(heading("Finance")).toHaveAttribute("aria-expanded", "true");
+    await expect(heading("Church")).toHaveAttribute("aria-expanded", "false");
+    await expect(heading("Self")).toHaveAttribute("aria-expanded", "false");
+    await expect(aside.getByRole("link", { name: "Ledger" })).toHaveAttribute(
+        "aria-current",
+        "page",
+    );
+    await expect(aside.getByRole("link", { name: "Members" })).toBeHidden();
+
+    // Opening Church and going to one of its pages: both stay open.
+    await openMenuSection(aside, "Church");
+    await aside.getByRole("link", { name: "Members" }).click();
+    await expect(page).toHaveURL(/\/admin\/people$/);
+    await expect(heading("Church")).toHaveAttribute("aria-expanded", "true");
+    await expect(heading("Finance")).toHaveAttribute("aria-expanded", "true");
+
+    // Folding Finance is remembered across a reload.
+    await heading("Finance").click();
+    await expect(heading("Finance")).toHaveAttribute("aria-expanded", "false");
+    await page.reload();
+    await expect(heading("Finance")).toHaveAttribute("aria-expanded", "false");
+    await expect(heading("Church")).toHaveAttribute("aria-expanded", "true");
+
+    // Reaching a page of a folded section from elsewhere opens it.
+    await page.goto("/admin/account");
+    await expect(heading("Self")).toHaveAttribute("aria-expanded", "true");
+
+    // Keyboard: the heading folds with Enter.
+    await heading("Self").focus();
+    await page.keyboard.press("Enter");
+    await expect(heading("Self")).toHaveAttribute("aria-expanded", "false");
+});
+
+test("the sidebar hides on wide screens and stays hidden (010 US7)", async ({
+    page,
+    context,
+    baseURL,
+}, testInfo) => {
+    test.skip(testInfo.project.name !== "desktop", "desktop sidebar");
+    await signInAs(context, fakeUsers.sysadmin, baseURL!);
+    await page.goto("/admin/people");
+    const aside = page.locator("aside");
+    const hide = page.getByRole("button", { name: "Hide menu" });
+    await expect(aside).toBeVisible();
+    await expect(hide).toHaveAttribute("aria-expanded", "true");
+    const mainWidth = async () =>
+        (await page.locator("main").boundingBox())!.width;
+    const before = await mainWidth();
+
+    await expect(async () => {
+        await hide.click({ timeout: 1_000 });
+        await expect(aside).toBeHidden({ timeout: 1_000 });
+    }).toPass();
+    const show = page.getByRole("button", { name: "Show menu" });
+    await expect(show).toHaveAttribute("aria-expanded", "false");
+    expect(await mainWidth()).toBeGreaterThan(before);
+
+    // Kept on the next page and after a reload, drawn hidden by the server.
+    await page.goto("/admin");
+    await expect(aside).toBeHidden();
+    await page.reload();
+    await expect(aside).toBeHidden();
+
+    await show.click();
+    await expect(aside).toBeVisible();
+    await page.reload();
+    await expect(aside).toBeVisible();
+});
+
+test("the sidebar toggle is not shown on phones (010 US7)", async ({
+    page,
+    context,
+    baseURL,
+}, testInfo) => {
+    test.skip(testInfo.project.name === "desktop", "mobile only");
+    await signInAs(context, fakeUsers.sysadmin, baseURL!);
+    await page.goto("/admin");
+    await expect(page.getByRole("button", { name: "Hide menu" })).toBeHidden();
+    await expect(page.getByRole("button", { name: "Open menu" })).toBeVisible();
 });
 
 test("the header shows the name, switches language and signs out", async ({
@@ -523,14 +622,17 @@ test("an account disabled while signed in is signed out on its next step", async
         status: "disabled",
         disabled_at: new Date().toISOString(),
     });
-    // Next step: a click in the menu (client-side navigation).
+    // Next step: a click in the menu (client-side navigation), in the Self section
+    // (folded, 010 US7).
     if (testInfo.project.name === "mobile") {
         await page.getByRole("button", { name: "Open menu" }).click();
     }
-    // Exact: the dashboard also has a "Personal information" shortcut (010 T005).
-    await page
-        .getByRole("link", { name: "Personal information", exact: true })
-        .click();
+    const menu =
+        testInfo.project.name === "mobile"
+            ? page.getByRole("dialog")
+            : page.locator("aside");
+    await openMenuSection(menu, "Self");
+    await menu.getByRole("link", { name: "Personal information" }).click();
     await expect(page).toHaveURL(/\/admin\/login\?error=disabled$/);
     await expect(page.getByRole("main").getByRole("alert")).toHaveText(
         "This account has been disabled. Contact the church administrator.",

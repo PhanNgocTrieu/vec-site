@@ -267,10 +267,8 @@
             "financeReports": "Reports",
             "accountingPeriods": "Accounting periods",
             "financeSettings": "Finance settings",
-            "serving": "Serving",
             "sections": {
-                "management": "Management",
-                "attendance": "Attendance & events",
+                "church": "Church",
                 "finance": "Finance",
                 "self": "Self",
                 "system": "System"
@@ -283,11 +281,17 @@
             "attendanceSummary": "Yearly totals",
             "newcomers": "Newcomers",
             "events": "Events",
-            "attendanceSettings": "Attendance settings"
+            "attendanceSettings": "Attendance settings",
+            "groups": {
+                "serving": "Serving",
+                "attendance": "Attendance & events"
+            }
         },
         "breadcrumb": "Breadcrumb",
         "toastClose": "Close",
-        "listTitle": "List"
+        "listTitle": "List",
+        "hideSidebar": "Hide menu",
+        "showSidebar": "Show menu"
     },
     "Login": {
         "intro": "For people the church has invited to the admin area.",
@@ -2423,6 +2427,54 @@
                 "sheet": "Registrations",
                 "name": "Registrations {slug}"
             }
+        }
+    },
+    "PublicEvents": {
+        "title": "Events",
+        "description": "Upcoming events at Vision English Church, and how to sign up.",
+        "intro": "Upcoming events. Everyone is welcome.",
+        "empty": "No events are planned right now. Please check back soon.",
+        "when": "When",
+        "where": "Where",
+        "details": "Details and sign-up",
+        "allEvents": "All events",
+        "cancelled": "This event has been cancelled.",
+        "over": "This event is over.",
+        "registerTitle": "Sign up",
+        "closed": "Sign-up for this event is closed.",
+        "noRegistration": "No sign-up is needed. Just come.",
+        "fullName": "Full name",
+        "email": "Email",
+        "phone": "Phone",
+        "contactHint": "Give an email or a phone number (or both), so we can reach you about this event.",
+        "guests": "People coming with you",
+        "guestsHint": "Not counting yourself.",
+        "optional": "(optional)",
+        "consent": "I agree that the church keeps these details to contact me about this event. They are deleted 90 days after the event. See the <link>privacy policy</link>.",
+        "website": "Leave this field empty",
+        "submit": "Sign up",
+        "sending": "Sending…",
+        "registeredTitle": "You are signed up",
+        "registeredBody": "Thank you. We look forward to seeing you.",
+        "waitlistedTitle": "You are on the waiting list",
+        "waitlistedBody": "The event is full. If a place opens up, we will contact you.",
+        "duplicateTitle": "You have already signed up",
+        "duplicateBody": "We already have a sign-up with this email or phone for this event.",
+        "registerAnother": "Sign up someone else",
+        "errors": {
+            "nameRequired": "Please enter your full name.",
+            "nameTooLong": "The name is too long.",
+            "emailInvalid": "Please enter a valid email address.",
+            "phoneTooLong": "The phone number is too long.",
+            "contactRequired": "Please give an email or a phone number.",
+            "guestsInvalid": "Please enter a number from 0 to 20.",
+            "answerRequired": "Please answer this question.",
+            "answerTooLong": "The answer is too long (at most 500 characters).",
+            "consentRequired": "Please agree so that we can keep your details.",
+            "invalid": "Please check the form and try again.",
+            "closed": "Sign-up for this event has just closed.",
+            "limited": "Too many sign-ups were sent from here. Please try again later.",
+            "failed": "Your sign-up could not be sent. Please try again, or contact us."
         }
     }
 }

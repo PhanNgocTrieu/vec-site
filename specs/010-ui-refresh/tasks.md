@@ -1,7 +1,7 @@
 # 010: Làm mới giao diện: Tasks
 
 > Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md) (cả hai đã duyệt) · Hệ thống giao diện: [`specs/ui-system/`](../ui-system/README.md)
-> Cập nhật: 2026-12-10
+> Cập nhật: 2026-12-16 (thêm T010, menu gọn, spec v1.1)
 
 ## Cách dùng
 
@@ -78,6 +78,13 @@
 
 ---
 
+## E. Menu gọn (v1.1)
+
+- [x] **T010: Phần menu thu gọn được, nút ẩn menu (US7, D16, D17)**
+  - `nav-items.ts`: phần `church` thay `management` và `attendance`, nhóm `serving` và `attendance` trong phần; `sectionOf()`. `AdminNav`: tiêu đề phần là nút mở/thu gọn, tự mở phần của trang hiện tại, lưu `localStorage`. `AdminShell` và `SidebarToggle`: ẩn/hiện menu từ `lg`, lưu cookie, layout đọc cookie. Chuỗi `Admin.nav` hai ngôn ngữ.
+  - Sửa bộ chọn ở các e2e đang bấm link trong menu (mở phần trước khi bấm), không đổi điều kiểm tra.
+  - **Hoàn thành khi**: unit `nav-items.test.ts` (phần mới, `sectionOf`); e2e `admin-shell.spec.ts`: phần thu gọn và tự mở theo trang, giữ trạng thái khi sang trang, nút ẩn menu giữ sau khi tải lại, ngăn kéo điện thoại có phần thu gọn; `check:ui` một trang mỗi phần, `sysadmin` (en) và `deacon` (vi, `--mobile`); e2e đầy đủ xanh.
+
 ## Đối chiếu user story
 
 | User story | Tasks |
@@ -88,3 +95,4 @@
 | US4 Khu quản trị | T005, T006, T007 |
 | US5 Trang công khai | T008 |
 | US6 Trang mẫu giao diện | T004 |
+| US7 Menu gọn | T010 |
