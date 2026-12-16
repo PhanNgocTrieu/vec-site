@@ -2,6 +2,7 @@
 
 Mỗi ngày một file, mới nhất ở trên. Cách viết: `/sdd report` (skill `sdd`).
 
+- [2026-12-16](2026-12-16.md): menu gọn (010 v1.1 US7, T010: phần Hội Thánh, phần thu gọn được, nút ẩn menu); 005 T012 (trang sự kiện công khai, form đăng ký); 005 T013 phần tài liệu.
 - [2026-12-10](2026-12-10.md): spec 004 v1.3 (Trưởng/Phó nhóm tra tên, xem nhóm); 004 T026; 004 T023 (Nhóm của tôi).
 - [2026-12-09](2026-12-09.md): 004 T022 (sơ đồ tổ chức dạng hình, đường báo cáo, ảnh trên điện thoại); 004 T019 (mô hình vai trò mới trong database); 004 T021 (màn hình theo quyền mới).
 - [2026-12-08](2026-12-08.md): 004 T006–T007 merge (database); 004 T008 (menu và danh sách Tín hữu, trang tra tên cho Thủ quỹ); 004 T009 (thêm và sửa hồ sơ); 004 T010 (trang hồ sơ, cột mốc, loại cột mốc); 004 T011 (gia đình); 004 T012 (ban ngành và nhóm nhỏ); 004 T013 (sơ đồ tổ chức); kiểm tra lỗi ở cả hai ngôn ngữ; sửa độ tương phản màu; thư mục `docs/church/`; gỡ kiến thức SDD chung khỏi repo; quy tắc Change discipline và lệnh `pnpm check:ui`.

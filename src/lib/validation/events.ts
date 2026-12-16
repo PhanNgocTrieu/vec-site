@@ -106,3 +106,51 @@ export const manualRegistrationSchema = z
         path: ["phone"],
     });
 export type ManualRegistrationInput = z.input<typeof manualRegistrationSchema>;
+
+/** Less than this between opening the public form and sending it: a bot (as 002). */
+export const REGISTRATION_MIN_FILL_MS = 3000;
+
+/**
+ * The public registration form (005 US4, plan D13), shared by the event page and its
+ * server action. Error messages are keys under `PublicEvents.errors`.
+ */
+export const publicRegistrationSchema = z
+    .object({
+        eventId: z.uuid(),
+        fullName: z
+            .string()
+            .trim()
+            .min(2, "nameRequired")
+            .max(REGISTRATION_NAME_MAX, "nameTooLong"),
+        email: z
+            .string()
+            .trim()
+            .toLowerCase()
+            .refine(
+                (v) => v === "" || z.email().safeParse(v).success,
+                "emailInvalid",
+            ),
+        phone: z.string().trim().max(30, "phoneTooLong"),
+        guests: z.coerce
+            .number()
+            .int("guestsInvalid")
+            .min(0, "guestsInvalid")
+            .max(GUESTS_MAX, "guestsInvalid"),
+        /** Answers by question id; the database keeps only the event's own questions. */
+        answers: z.record(
+            z.string().regex(/^[a-z0-9_]{1,20}$/),
+            z.string().trim().max(ANSWER_MAX, "answerTooLong"),
+        ),
+        consent: z.literal(true, "consentRequired"),
+        /** One per opened form: a second submit with the same id adds nothing. */
+        submissionId: z.uuid(),
+        /** When the form was opened (ms since epoch), set in the browser. */
+        startedAt: z.coerce.number().int().nonnegative(),
+        /** Honeypot: hidden from people, filled in by bots. */
+        website: z.string().max(500).optional().default(""),
+    })
+    .refine((v) => v.email !== "" || v.phone !== "", {
+        message: "contactRequired",
+        path: ["email"],
+    });
+export type PublicRegistrationInput = z.input<typeof publicRegistrationSchema>;

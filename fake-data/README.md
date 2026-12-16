@@ -23,6 +23,7 @@
 
 | File | Mô tả |
 |---|---|
+| `tai-khoan-thu.md` | Danh sách tài khoản thử để đăng nhập trang quản trị ở máy local, cách lấy mã đăng nhập, mỗi tài khoản dùng để thử gì |
 | `fixtures/emails.ts` | Hàm `fakeEmail()` tạo email giả đuôi `@vision-fake.test`; dùng cho mọi email trong test |
 | `fixtures/users.ts` | Danh sách tài khoản thử (UUID, email, chức vụ, nhiệm vụ, trạng thái, ngôn ngữ) cho Vitest và Playwright. **Phải khớp** với `seed/01-users.sql` |
 | `seed/01-users.sql` | 13 tài khoản thử trong Supabase Auth và `profiles`, kèm nhiệm vụ (bảng bên dưới) |

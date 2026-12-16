@@ -25,7 +25,8 @@ Mỗi trang dùng **một** bố cục dưới đây. Feature mới ghi rõ tron
 **Menu bên**
 - Rộng 260px, nền navy, cố định khi cuộn.
 - Logo và tên Hội Thánh ở trên, chữ trắng.
-- Các mục chia theo nhóm như hiện nay (004 US13: top, management, self, system). Tên nhóm viết hoa, chữ 12/600, màu trắng 60%.
+- Các mục chia theo phần (010 US7: top, Hội Thánh, Tài chính, Cá nhân, Hệ thống). Tên phần viết hoa, chữ 12/600, màu trắng 60%, là **nút mở/thu gọn** có mũi tên ở bên phải; phần của trang hiện tại tự mở, các phần khác giữ như người dùng để lần trước.
+- Nút **ẩn menu** (biểu tượng khung có thanh bên) ở đầu thanh trên, từ `lg`; ẩn thì nội dung chiếm hết bề rộng và nút thành **hiện menu**.
 - Mỗi mục có biểu tượng và chữ 15/500, cao 44px, bo `md`.
 - Mục đang chọn: nền vàng dịu, chữ navy, kèm `aria-current="page"`. Khi di chuột: nền trắng 10%.
 - Giữa các nhóm có đường kẻ trắng 15%.

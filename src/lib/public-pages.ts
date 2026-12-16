@@ -5,6 +5,7 @@ export const PUBLIC_PAGES = [
     "/about",
     "/visit",
     "/give",
+    "/events",
     "/contact",
     "/privacy",
 ] as const;

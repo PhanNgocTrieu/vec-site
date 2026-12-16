@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 import { fakeUsers } from "@fake-data/fixtures/users";
 import { queryLocal } from "./helpers/db";
 import { signInAs } from "./helpers/supabase-session";
+import { openMenuSection } from "./helpers/admin-menu";
 
 // 004 T023: My groups (spec US10, plan D18, D19). Exclusive: it changes the Hai Chau
 // group and links the fake Treasurer account to a person record. Everything is put back.
@@ -24,11 +25,11 @@ test("the lead sees contact details, adds and removes a member, but not leads or
     try {
         await signInAs(context, fakeUsers.leader, baseURL!);
         await page.goto("/admin");
-        await page
+        const menu = page
             .getByRole("navigation", { name: "Admin menu" })
-            .first()
-            .getByRole("link", { name: "My cell groups" })
-            .click();
+            .first();
+        await openMenuSection(menu, "Self");
+        await menu.getByRole("link", { name: "My cell groups" }).click();
         await expect(page).toHaveURL(/\/admin\/my-cell-groups$/);
         const item = page.locator("[data-my-group]");
         await expect(item).toHaveCount(1);

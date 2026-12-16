@@ -1,7 +1,10 @@
+import { cookies } from "next/headers";
 import { Logo } from "@/components/brand/Logo";
+import { AdminShell } from "@/components/admin/AdminShell";
 import { AdminHeader } from "@/components/admin/AdminHeader";
 import { AdminNav } from "@/components/admin/AdminNav";
 import { visibleNavItems } from "@/components/admin/nav-items";
+import { SIDEBAR_COOKIE } from "@/components/admin/nav-state";
 import { myGroupOverview } from "@/lib/members/my-groups";
 import { can, requireActiveUser } from "@/lib/auth/permissions";
 import { createClient } from "@/lib/supabase/server";
@@ -57,26 +60,28 @@ export default async function ProtectedLayout({
         if (item && data) item.count = data;
     }
 
+    // The desktop sidebar stays hidden when the user hid it (010 US7, plan D17).
+    const sidebarClosed =
+        (await cookies()).get(SIDEBAR_COOKIE)?.value === "closed";
+
     return (
-        <div className="bg-canvas min-h-dvh lg:grid lg:grid-cols-[16.25rem_1fr]">
-            {/* Sidebar from lg up (010 plan D10); below, the same menu opens as a drawer. */}
-            <aside
-                data-print="hide"
-                className="bg-sidebar text-sidebar-foreground hidden flex-col gap-8 overflow-y-auto px-3 py-6 lg:sticky lg:top-0 lg:flex lg:h-dvh"
-            >
-                <Logo tone="dark" withName size={36} className="px-3" />
-                <AdminNav items={items} />
-            </aside>
-            <div className="flex min-w-0 flex-col">
+        <AdminShell
+            initialClosed={sidebarClosed}
+            sidebar={
+                <>
+                    <Logo tone="dark" withName size={36} className="px-3" />
+                    <AdminNav items={items} />
+                </>
+            }
+            header={
                 <AdminHeader
                     userId={user.id}
                     fullName={user.profile.full_name}
                     items={items}
                 />
-                <main className="mx-auto w-full max-w-[90rem] flex-1 px-4 py-6 md:px-8 md:py-8">
-                    {children}
-                </main>
-            </div>
-        </div>
+            }
+        >
+            {children}
+        </AdminShell>
     );
 }

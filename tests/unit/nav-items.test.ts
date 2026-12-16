@@ -3,8 +3,10 @@ import {
     currentNavHref,
     NAV_ITEMS,
     navSections,
+    sectionOf,
     visibleNavItems,
 } from "@/components/admin/nav-items";
+import { parseOpenSections } from "@/components/admin/nav-state";
 import type { Permission } from "@/lib/auth/permissions";
 
 const keys = (has: (p: Permission) => boolean) =>
@@ -124,12 +126,30 @@ describe("admin menu", () => {
         ]);
     });
 
-    it("puts the two group lists under Serving, in Management", () => {
+    it("puts the two group lists under Serving, in Church (010 US7)", () => {
         const items = visibleNavItems(only("groups.view"));
         const serving = items.filter((i) => i.group === "serving");
         expect(serving.map((i) => [i.key, i.href, i.section])).toEqual([
-            ["cellGroups", "/admin/cell-groups", "management"],
-            ["departments", "/admin/departments", "management"],
+            ["cellGroups", "/admin/cell-groups", "church"],
+            ["departments", "/admin/departments", "church"],
+        ]);
+    });
+
+    it("folds Management and Attendance & events into Church (010 US7)", () => {
+        expect(new Set(NAV_ITEMS.map((i) => i.section))).toEqual(
+            new Set(["top", "church", "finance", "self", "system"]),
+        );
+        expect(
+            NAV_ITEMS.filter((i) => i.group === "attendance").map((i) => [
+                i.key,
+                i.section,
+            ]),
+        ).toEqual([
+            ["attendance", "church"],
+            ["sundayService", "church"],
+            ["attendanceSummary", "church"],
+            ["newcomers", "church"],
+            ["events", "church"],
         ]);
     });
 
@@ -264,5 +284,38 @@ describe("currentNavHref", () => {
         expect(
             currentNavHref("/admin/financeX", [{ href: "/admin/finance" }]),
         ).toBeNull();
+    });
+});
+
+describe("sectionOf (010 US7)", () => {
+    const items = NAV_ITEMS;
+
+    it("gives the section of the entry marked as current", () => {
+        expect(sectionOf("/admin", items)).toBe("top");
+        expect(sectionOf("/admin/people/abc", items)).toBe("church");
+        expect(sectionOf("/admin/attendance/summary", items)).toBe("church");
+        expect(sectionOf("/admin/finance/requests/abc", items)).toBe("finance");
+        expect(sectionOf("/admin/settings/attendance", items)).toBe("system");
+    });
+
+    it("is null for a page with no entry", () => {
+        expect(sectionOf("/admin/nothing-here", items)).toBeNull();
+    });
+});
+
+describe("parseOpenSections (010 US7)", () => {
+    it("keeps known foldable sections only", () => {
+        expect(parseOpenSections('["church","finance"]')).toEqual(
+            new Set(["church", "finance"]),
+        );
+        expect(parseOpenSections('["top","nope","system"]')).toEqual(
+            new Set(["system"]),
+        );
+    });
+
+    it("ignores nothing stored, bad JSON and other shapes", () => {
+        expect(parseOpenSections(null)).toEqual(new Set());
+        expect(parseOpenSections("{")).toEqual(new Set());
+        expect(parseOpenSections('{"church":true}')).toEqual(new Set());
     });
 });

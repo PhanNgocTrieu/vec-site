@@ -36,22 +36,25 @@ export type NavKey =
     | "styleGuide";
 
 /**
- * Menu sections (004 US13, plan D27). `top` has no heading. Attendance and events sit
- * between Management and Finance (005 plan D18), Finance between them and Self (006 plan
- * D21). The Ministries section comes with feature 009.
+ * Menu sections (004 US13, plan D27; 010 US7, plan D16). `top` has no heading and is
+ * always open; the others fold. Church holds the former Management and Attendance &
+ * events sections (010 US7), Finance comes next (006 plan D21). The Ministries section
+ * comes with feature 009.
  */
 export const NAV_SECTIONS = [
     "top",
-    "management",
-    "attendance",
+    "church",
     "finance",
     "self",
     "system",
 ] as const;
 export type NavSection = (typeof NAV_SECTIONS)[number];
 
-/** Entries shown together under a label inside a section (Serving: the two group lists). */
-export type NavGroup = "serving";
+/**
+ * Entries shown together under a label inside a section: Serving (the two group lists)
+ * and Attendance & events (005), both in Church (010 US7).
+ */
+export type NavGroup = "serving" | "attendance";
 
 /** `count`: a number shown next to the entry (requests waiting for this user). */
 export type NavItem = {
@@ -90,62 +93,67 @@ export const NAV_ITEMS: readonly (NavItem & {
     {
         key: "memberChanges",
         href: "/admin/member-changes",
-        section: "management",
+        section: "church",
         permission: "member_changes.review",
     },
     // Households open from the Members page (plan D27).
     {
         key: "people",
         href: "/admin/people",
-        section: "management",
+        section: "church",
         permission: PEOPLE_PAGE_PERMISSIONS,
     },
     {
         key: "cellGroups",
         href: "/admin/cell-groups",
-        section: "management",
+        section: "church",
         group: "serving",
         permission: GROUP_PAGE_PERMISSIONS,
     },
     {
         key: "departments",
         href: "/admin/departments",
-        section: "management",
+        section: "church",
         group: "serving",
         permission: GROUP_PAGE_PERMISSIONS,
     },
-    // Attendance and events (005 plan D18). Taking attendance needs no permission code:
+    // Attendance and events (005 plan D18), a group inside Church (010 US7). Taking attendance needs no permission code:
     // the lead or deputy of a group takes its roll (D5).
     {
         key: "attendance",
         href: "/admin/attendance",
-        section: "attendance",
+        section: "church",
+        group: "attendance",
         leadsGroup: true,
         leadsGroupOr: "attendance.record_sunday",
     },
     {
         key: "sundayService",
         href: "/admin/attendance/sunday",
-        section: "attendance",
+        section: "church",
+        group: "attendance",
         permission: "attendance.record_sunday",
     },
     {
         key: "attendanceSummary",
         href: "/admin/attendance/summary",
-        section: "attendance",
+        section: "church",
+        group: "attendance",
         leadsGroup: true,
         leadsGroupOr: ["attendance.view_all", "attendance.view_reporting"],
     },
     {
         key: "newcomers",
         href: "/admin/newcomers",
-        section: "attendance",
+        section: "church",
+        group: "attendance",
         permission: "newcomers.view",
     },
     {
         key: "events",
         href: "/admin/events",
-        section: "attendance",
+        section: "church",
+        group: "attendance",
         leadsGroup: true,
         leadsGroupOr: ["events.manage_all", "events.manage_public"],
     },
@@ -308,4 +316,16 @@ export function currentNavHref(
             best = href;
     }
     return best;
+}
+
+/**
+ * The section of the entry marked as the current page (currentNavHref), so the menu can
+ * open it (010 US7, plan D16). Null when no entry matches.
+ */
+export function sectionOf(
+    pathname: string,
+    items: readonly Pick<NavItem, "href" | "section">[],
+): NavSection | null {
+    const href = currentNavHref(pathname, items);
+    return items.find((i) => i.href === href)?.section ?? null;
 }
