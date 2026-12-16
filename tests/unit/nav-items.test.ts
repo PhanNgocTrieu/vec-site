@@ -20,6 +20,7 @@ describe("admin menu", () => {
     it("shows only the dashboard and the personal pages without permissions", () => {
         expect(keys(() => false)).toEqual([
             "dashboard",
+            "plans",
             "account",
             "myMilestones",
         ]);
@@ -42,6 +43,7 @@ describe("admin menu", () => {
             "attendanceSummary",
             "newcomers",
             "events",
+            "plans",
             "financeOverview",
             "offeringCounts",
             "ledger",
@@ -113,7 +115,7 @@ describe("admin menu", () => {
     it("groups the entries by section and drops empty sections", () => {
         expect(
             navSections(visibleNavItems(() => false)).map((s) => s.section),
-        ).toEqual(["top", "self"]);
+        ).toEqual(["top", "church", "self"]);
         expect(
             navSections(visibleNavItems(only("users.manage"))).map((s) => [
                 s.section,
@@ -121,6 +123,7 @@ describe("admin menu", () => {
             ]),
         ).toEqual([
             ["top", ["dashboard"]],
+            ["church", ["plans"]],
             ["self", ["account", "myMilestones"]],
             ["system", ["users", "styleGuide"]],
         ]);
@@ -157,18 +160,21 @@ describe("admin menu", () => {
         expect(keys(only("members.view"))).toEqual([
             "dashboard",
             "people",
+            "plans",
             "account",
             "myMilestones",
         ]);
         // Group leads and deputies use "My groups" instead (004 T021, plan D18).
         expect(keys(only("members.view_led"))).toEqual([
             "dashboard",
+            "plans",
             "account",
             "myMilestones",
         ]);
         expect(keys(only("members.lookup"))).toEqual([
             "dashboard",
             "people",
+            "plans",
             "account",
             "myMilestones",
         ]);
@@ -180,6 +186,7 @@ describe("admin menu", () => {
                 "dashboard",
                 "cellGroups",
                 "departments",
+                "plans",
                 "account",
                 "myMilestones",
             ]);
@@ -190,11 +197,13 @@ describe("admin menu", () => {
         expect(keys(only("org_chart.view"))).toEqual([
             "dashboard",
             "orgChart",
+            "plans",
             "account",
             "myMilestones",
         ]);
         expect(keys(only("org_chart.manage"))).toEqual([
             "dashboard",
+            "plans",
             "account",
             "myMilestones",
         ]);
@@ -203,12 +212,14 @@ describe("admin menu", () => {
     it("shows milestone types to configuration managers only, under System (004 T019)", () => {
         expect(keys(only("milestone_types.manage"))).toEqual([
             "dashboard",
+            "plans",
             "account",
             "myMilestones",
             "milestoneTypes",
         ]);
         expect(keys(only("members.manage"))).toEqual([
             "dashboard",
+            "plans",
             "account",
             "myMilestones",
         ]);
@@ -218,27 +229,50 @@ describe("admin menu", () => {
         // Not a permission: the kinds of group the user leads, deputizes or supervises.
         expect(keys(only("my_groups.access"))).toEqual([
             "dashboard",
+            "plans",
             "account",
             "myMilestones",
         ]);
         expect(
             visibleNavItems(() => false, ["small_group"]).map((i) => i.key),
-        ).toEqual(["dashboard", "account", "myMilestones", "myCellGroups"]);
+        ).toEqual([
+            "dashboard",
+            "plans",
+            "account",
+            "myMilestones",
+            "myCellGroups",
+        ]);
         expect(
             visibleNavItems(() => false, ["ministry", "ministry"]).map(
                 (i) => i.key,
             ),
-        ).toEqual(["dashboard", "account", "myMilestones", "myDepartments"]);
+        ).toEqual([
+            "dashboard",
+            "plans",
+            "account",
+            "myMilestones",
+            "myDepartments",
+        ]);
     });
 
     it("shows change requests to reviewers only (004 T024)", () => {
         expect(keys(only("member_changes.review"))).toEqual([
             "dashboard",
             "memberChanges",
+            "plans",
             "account",
             "myMilestones",
         ]);
         expect(keys(only("members.manage"))).not.toContain("memberChanges");
+    });
+
+    it("shows Plans to every admin user, under Ministries in Church (009 plan D14)", () => {
+        expect(keys(() => false)).toContain("plans");
+        expect(NAV_ITEMS.find((i) => i.key === "plans")).toMatchObject({
+            href: "/admin/plans",
+            section: "church",
+            group: "ministries",
+        });
     });
 
     it("shows everything with every permission, without the permission codes", () => {

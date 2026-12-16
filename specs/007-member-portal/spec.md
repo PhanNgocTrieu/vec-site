@@ -1,62 +1,69 @@
 # 007: Cổng tín hữu
 
-> Trạng thái: Bản nháp v0.1, chờ duyệt (2026-12-10)
+> Trạng thái: **Đã duyệt** v0.2 (2026-12-16). v0.2: chốt câu hỏi mở 1–4 theo trả lời của chủ dự án: mời từng người (Thư ký, Quản trị hệ thống); người dùng quản trị xem phần của mình trong trang quản trị; **bỏ mọi phần gia đình**, cổng chỉ quản lý cá nhân; dâng hiến chỉ của chính mình. v0.1 (2026-12-10): bản nháp đầu.
 > Phase 6 trong [000-roadmap.md](../000-roadmap.md) (sau Mốc B)
 
 ## Mục tiêu
 
-Cho **tín hữu** (Hội chúng, không phải người dùng admin) một trang riêng để tự xem và cập nhật thông tin của mình và gia đình, xem lịch sử dâng hiến của mình, và đăng ký sự kiện. Giảm việc cho Thư ký và người phụ trách, đồng thời để mỗi người kiểm soát dữ liệu cá nhân của mình.
+Cho **tín hữu** (Hội chúng, không phải người dùng quản trị) một trang riêng để tự xem và cập nhật **thông tin của chính mình**, xem lịch sử dâng hiến của mình, và đăng ký sự kiện cho mình. Giảm việc cho Thư ký và để mỗi người kiểm soát dữ liệu cá nhân của mình.
+
+Phạm vi chỉ là **cá nhân**: không có phần gia đình (xem, sửa, đăng ký thay người trong gia đình) ở feature này.
 
 ## Khái niệm
 
 | Khái niệm | Tiếng Anh | Định nghĩa |
 |---|---|---|
-| Tín hữu | Member | Người trong danh sách Hội Thánh có tài khoản cổng tín hữu (khác tài khoản admin) |
-| Cổng tín hữu | Member portal | Khu riêng cho tín hữu, tách khỏi khu quản trị; giao diện hai ngôn ngữ như admin |
-| Lời mời vào cổng | Portal invite | Email mời một người trong danh sách Hội Thánh tạo đăng nhập vào cổng |
-| Người trong gia đình | Household member | Những người cùng gia đình (theo `004`) |
+| Tín hữu | Member | Người trong danh sách Hội Thánh có tài khoản cổng tín hữu (khác tài khoản quản trị) |
+| Cổng tín hữu | Member portal | Khu riêng cho tín hữu, tách khỏi khu quản trị; giao diện hai ngôn ngữ như trang quản trị |
+| Lời mời vào cổng | Portal invite | Email mời một người trong danh sách Hội Thánh đăng nhập vào cổng bằng email trong hồ sơ của họ |
 
 ## Quyền
 
-- Tín hữu chỉ thấy **hồ sơ của mình và gia đình mình**; không thấy người khác, danh sách nhóm, ghi chú thăm viếng, tài chính chung.
-- Tín hữu **không** vào được khu quản trị. Người dùng admin có hồ sơ gắn tài khoản thì dùng trang Thông tin cá nhân của admin như hiện nay (câu hỏi mở 2: có cần vào cổng nữa không).
-- Mời tín hữu vào cổng: Thư ký, Quản trị hệ thống (câu hỏi mở 1).
+- Tín hữu chỉ thấy **hồ sơ của mình**: thông tin cơ bản, cột mốc của mình, dâng hiến đứng tên mình, đăng ký sự kiện của mình. Không thấy người khác, gia đình, danh sách nhóm, ghi chú thăm viếng, tài chính chung.
+- Tín hữu **không** vào được khu quản trị.
+- Người dùng quản trị có hồ sơ gắn tài khoản **không** dùng cổng: phần của mình (Thông tin cá nhân đã có từ `004` T033, thêm Dâng hiến của tôi và Đăng ký của tôi) nằm trong phần **Cá nhân** của trang quản trị, cùng nội dung với cổng.
+- Mời tín hữu vào cổng, thu hồi lời mời, khóa tài khoản cổng: **Thư ký, Quản trị hệ thống**.
 - Quyền mới (tên chốt ở plan): mời vào cổng.
 
 ## User stories & tiêu chí chấp nhận
 
-### US1: Vào cổng tín hữu (P1)
+### US1: Mời và vào cổng tín hữu (P1)
 
-Là tín hữu, tôi muốn đăng nhập bằng email như người dùng admin.
+Là Thư ký, tôi muốn mời một tín hữu vào cổng khi họ cần; là tín hữu, tôi muốn đăng nhập bằng email như người dùng quản trị.
 
-- **Given** Thư ký gửi lời mời tới email trong hồ sơ của tôi, **when** tôi nhập mã đăng nhập (OTP) hoặc dùng Google với email đó, **then** tôi vào cổng tín hữu, ngôn ngữ theo lựa chọn của tôi.
+- **Given** tôi là Thư ký hoặc Quản trị hệ thống, **when** tôi mở hồ sơ một người có email và bấm **Mời vào cổng**, **then** email mời được gửi theo ngôn ngữ của người đó, hồ sơ hiện trạng thái "Đã mời".
+- Mời từng người; không có mời hàng loạt.
+- **Given** người đó không có email, đã có tài khoản quản trị, hoặc email đã dùng cho một tài khoản khác, **then** không mời được và có lý do rõ.
+- **Given** đã được mời, **when** tôi nhập mã đăng nhập (OTP) hoặc dùng Google với email đó, **then** tôi vào cổng tín hữu, ngôn ngữ theo lựa chọn của tôi.
 - **Given** email chưa được mời, **then** không đăng nhập được (không có đăng ký công khai), thông báo chung không lộ email nào có trong danh sách.
-- **Given** tôi là tín hữu, **when** tôi mở một trang admin, **then** bị từ chối.
-- Hồ sơ bị xóa theo yêu cầu hoặc chuyển "Đã chuyển đi": tài khoản cổng bị khóa.
+- **Given** tôi là tín hữu, **when** tôi mở một trang quản trị, **then** bị từ chối.
+- Hồ sơ bị xóa theo yêu cầu hoặc chuyển "Đã chuyển đi", hoặc Thư ký khóa: tài khoản cổng bị khóa.
 
-### US2: Thông tin của tôi và gia đình (P1)
+### US2: Thông tin của tôi (P1)
 
-Là tín hữu, tôi muốn cập nhật số điện thoại, địa chỉ của tôi và con tôi.
+Là tín hữu, tôi muốn tự cập nhật số điện thoại, địa chỉ của tôi.
 
-- **Given** tôi mở trang Gia đình của tôi, **then** thấy thông tin cơ bản của mọi người trong gia đình (họ tên, ngày sinh, điện thoại, email, quan hệ), cột mốc của từng người.
-- **Given** tôi sửa thông tin cơ bản của **chính mình**, **then** lưu ngay, có nhật ký (giống trang Thông tin cá nhân của admin).
-- **Given** tôi sửa thông tin của **người khác trong gia đình** hoặc thêm người (ví dụ con mới sinh), **then** thành **yêu cầu chờ duyệt** của `004` (câu hỏi mở 3: hay chủ hộ được sửa thẳng con chưa thành niên).
-- Đức tin, sinh hoạt, ghi chú, nhóm không sửa được ở đây.
+- **Given** tôi mở trang Thông tin của tôi, **then** thấy thông tin cơ bản của mình (họ tên, ngày sinh, điện thoại, email, địa chỉ, ngôn ngữ) và các cột mốc của mình (chỉ xem).
+- **Given** tôi sửa thông tin cơ bản của **chính mình**, **then** lưu ngay, có nhật ký (cùng quy tắc với trang Thông tin cá nhân của trang quản trị, `004` T033).
+- Đức tin, sinh hoạt, ghi chú, nhóm, gia đình không sửa được ở đây.
 
 ### US3: Lịch sử dâng hiến của tôi (P2)
 
 Là tín hữu, tôi muốn xem tôi đã dâng những gì trong năm.
 
 - **Given** có khoản dâng hiến đứng tên tôi (`006` US5), **then** tôi thấy danh sách theo ngày, quỹ, số tiền, tổng theo năm; tải được bản PDF.
-- Tôi **không** thấy dâng hiến của người khác, kể cả người trong gia đình (câu hỏi mở 4).
-- Chỉ có nếu `006` bật dâng hiến đứng tên.
+- Tôi **chỉ** thấy dâng hiến đứng tên mình, không thấy của ai khác (kể cả vợ/chồng).
+- Khoản đã hủy (void) không tính vào tổng.
+- Người dùng quản trị có hồ sơ thấy cùng nội dung ở **Dâng hiến của tôi** trong phần Cá nhân.
 
-### US4: Đăng ký sự kiện (P2)
+### US4: Đăng ký sự kiện cho tôi (P2)
 
-Là tín hữu, tôi muốn đăng ký sự kiện cho cả gia đình mà không phải gõ lại thông tin.
+Là tín hữu, tôi muốn đăng ký sự kiện mà không phải gõ lại thông tin.
 
-- **Given** một sự kiện có đăng ký (`005`), **when** tôi chọn những người trong gia đình đi cùng, **then** đăng ký được tạo, thông tin lấy từ hồ sơ.
+- **Given** một sự kiện có đăng ký và mở cho tín hữu (`005`), **when** tôi bấm Đăng ký, **then** đăng ký được tạo cho tôi, họ tên và liên hệ lấy từ hồ sơ; vẫn trả lời câu hỏi thêm của sự kiện nếu có.
+- Hết chỗ thì vào danh sách chờ, như form công khai.
 - Tôi thấy và hủy đăng ký của mình.
+- Người dùng quản trị có hồ sơ thấy cùng nội dung ở **Đăng ký của tôi** trong phần Cá nhân.
 
 ### US5: Quyền riêng tư của tôi (P2)
 
@@ -66,14 +73,17 @@ Là tín hữu, tôi muốn biết Hội Thánh lưu gì về tôi.
 
 ## Trường hợp biên
 
-- Hai gia đình dùng chung một email: không mời được email đã dùng cho một hồ sơ khác; Thư ký phải sửa email trước.
-- Trẻ em không có email: không có tài khoản; cha mẹ thấy qua trang gia đình.
-- Người rời gia đình (ly hôn, lập gia đình riêng): chỉ thấy gia đình hiện tại; thay đổi gia đình qua yêu cầu của `004`.
-- Tài khoản admin cũng là tín hữu: xem câu hỏi mở 2.
+- Hai người dùng chung một email: không mời được email đã dùng cho một tài khoản khác; Thư ký phải sửa email trước.
+- Người không có email (ví dụ trẻ em): không mời được.
+- Tín hữu sau đó trở thành người dùng quản trị: tài khoản cổng chuyển thành tài khoản quản trị (cùng email, cùng hồ sơ); không còn vào cổng.
+- Email trong hồ sơ đổi sau khi đã mời: lời mời cũ hết hiệu lực; Thư ký mời lại.
 - Đăng nhập trên máy dùng chung: phiên tự hết hạn hợp lý, có nút đăng xuất rõ.
+- Chưa có tên miền đã xác minh: email mời chỉ gửi được trong môi trường thử (Mailpit); dùng thật khi có tên miền (roadmap câu hỏi mở 1).
 
 ## Ngoài phạm vi
 
+- **Mọi phần gia đình**: xem hoặc sửa người trong gia đình, thêm người, chủ hộ, đăng ký sự kiện cho cả gia đình, xem dâng hiến của vợ/chồng (chủ dự án 2026-12-16: chưa cần, chỉ quản lý cá nhân).
+- Mời hàng loạt.
 - Danh bạ tín hữu (xem số điện thoại của người khác): không làm vì quyền riêng tư.
 - Dâng hiến trực tuyến qua cổng thanh toán (backlog).
 - App điện thoại native.
@@ -81,12 +91,8 @@ Là tín hữu, tôi muốn biết Hội Thánh lưu gì về tôi.
 
 ## Quyết định đã chốt
 
-- 2026-12-03: Tín hữu (phase 5–6) xem và sửa hồ sơ gia đình mình, đăng ký sự kiện, xem lịch sử dâng hiến của mình.
+- 2026-12-03: Tín hữu (phase 5–6) xem và sửa hồ sơ của mình, đăng ký sự kiện, xem lịch sử dâng hiến của mình.
 - 2026-12-10: Mỗi người sửa thông tin cơ bản của mình không cần duyệt; sửa thông tin người khác luôn qua yêu cầu (`004` v1.5).
-
-## Câu hỏi mở
-
-1. **Ai mời tín hữu vào cổng**, và mời tất cả một lần hay từng người khi họ muốn? (cần trước plan; email mời cần tên miền đã xác minh, roadmap câu hỏi mở 1)
-2. Người dùng admin có hồ sơ: dùng cổng tín hữu cho phần gia đình, hay thêm phần gia đình vào trang Thông tin cá nhân của admin? (cần trước plan)
-3. **Chủ hộ** có được sửa thẳng thông tin của con chưa thành niên không, hay mọi thay đổi người khác đều qua yêu cầu? (cần trước plan)
-4. Vợ chồng có được xem lịch sử dâng hiến của nhau không? (cần trước plan, nếu làm US3)
+- 2026-12-16 (câu 1): **mời từng người**, do **Thư ký và Quản trị hệ thống**; không mời hàng loạt.
+- 2026-12-16 (câu 2): người dùng quản trị có hồ sơ xem phần của mình **trong trang quản trị** (phần Cá nhân), không vào cổng.
+- 2026-12-16 (câu 3, 4): **bỏ mọi phần gia đình**; cổng chỉ quản lý cá nhân; dâng hiến chỉ thấy của chính mình.

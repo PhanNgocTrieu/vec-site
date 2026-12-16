@@ -58,6 +58,18 @@ export const STATUS_TONES = {
         waitlisted: "warning",
         cancelled: "neutral",
     },
+    /** Plans (009 US1). */
+    plan: { active: "info", done: "success", cancelled: "neutral" },
+    /** Tasks (009 US2): blocked stands out (D5). */
+    task: {
+        todo: "neutral",
+        doing: "info",
+        blocked: "warning",
+        done: "success",
+        cancelled: "neutral",
+    },
+    /** Visits (009 US5). */
+    visit: { to_visit: "info", waiting: "warning", visited: "success" },
 } as const satisfies Record<string, Record<string, Tone>>;
 
 export type StatusDomain = keyof typeof STATUS_TONES;

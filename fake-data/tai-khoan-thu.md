@@ -35,6 +35,8 @@ Không có mật khẩu. Đăng nhập Google không dùng được với các e
 
 ## Ghi chú
 
+- Mục vụ (`009`): `media` có việc (một việc quá hạn) và một lần thăm trong Việc của tôi; `secretary` có việc Đang chờ; `leader` có lần thăm quá hạn; `deacon` lập kế hoạch và thăm viếng cho Ban Truyền Thông và nhóm Sơn Trà.
+
 - Trên máy local, nên thử mỗi trang bằng một tài khoản tiếng Anh (`sysadmin`) và một tài khoản tiếng Việt (`deacon`).
 - `pnpm check:ui <đường dẫn> --as <tên>` đăng nhập sẵn, không cần lấy mã. Tên dùng sau `--as` là phần trước `@`, trừ hai tài khoản: `staffNoResponsibility` (cho `staff`) và `coreLeader` (cho `coreleader`).
 - Chi tiết (UUID, chức danh, hồ sơ giả được gắn): `README.md` trong thư mục này. Danh sách phải khớp với `seed/01-users.sql` và `fixtures/users.ts`.

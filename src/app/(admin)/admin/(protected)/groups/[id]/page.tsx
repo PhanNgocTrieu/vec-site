@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { ClipboardPen } from "lucide-react";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -13,8 +15,10 @@ import {
     type GroupKind,
     type GroupRole,
 } from "@/lib/validation/group";
+import { Button } from "@/components/ui/button";
 import { GroupComments } from "@/components/admin/groups/GroupComments";
 import { meetingOf } from "@/lib/members/group-schedule";
+import { planGroups } from "@/lib/ministries/data";
 import { GroupForm } from "../GroupForm";
 import { GROUP_LIST_PATH } from "../GroupList";
 import { GroupArchive, GroupMembers } from "./GroupMembers";
@@ -64,6 +68,11 @@ export default async function GroupPage({
     );
     if (rosterError) throw rosterError;
     const comments = await groupComments(supabase, id);
+    // The Plans link shows where the user reads this group's plans (009 US3).
+    const seesPlans = (await planGroups(supabase, locale)).some(
+        (g) => g.id === id,
+    );
+    const tp = await getTranslations("Plans");
     const name =
         (locale === "vi"
             ? (group.name_vi ?? group.name_en)
@@ -105,6 +114,16 @@ export default async function GroupPage({
                         },
                     ]}
                     description={t(`kind.${group.kind as GroupKind}`)}
+                    actions={
+                        seesPlans && (
+                            <Button asChild variant="outline">
+                                <Link href={`/admin/plans?group=${group.id}`}>
+                                    <ClipboardPen aria-hidden />
+                                    {tp("groupLink")}
+                                </Link>
+                            </Button>
+                        )
+                    }
                 />
                 {meeting && (
                     <p data-meeting className="text-sm">
