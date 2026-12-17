@@ -7,7 +7,6 @@ import type { Database } from "../src/lib/supabase/database.types.ts";
 import {
     FAKE_EMAIL_DOMAIN,
     FAKE_ATTENDANCE_IDS,
-    FAKE_MINISTRY_IDS,
     FAKE_FINANCE_IDS,
     FAKE_PERSON_IDS,
     isFakeEmail,
@@ -76,19 +75,6 @@ for (const table of ["newcomers", "events", "event_registrations"] as const) {
     attendance += count ?? 0;
 }
 
-// Ministries (009): the fake plans and visits of fake-data/seed/13-ministries.sql. Their
-// activities, tasks and notes go with the plans; visits of fake people go with the people.
-let ministries = 0;
-for (const table of ["ministry_plans", "visits"] as const) {
-    const { count, error } = await admin
-        .from(table)
-        .select("id", { count: "exact", head: true })
-        .gte("id", FAKE_MINISTRY_IDS.first)
-        .lte("id", FAKE_MINISTRY_IDS.last);
-    if (error) fail(`Could not read ${table}: ${error.code}`);
-    ministries += count ?? 0;
-}
-
 // Auth users too: an Auth account can exist without a profile.
 let authUsers = 0;
 for (let page = 1; ; page++) {
@@ -103,9 +89,9 @@ for (let page = 1; ; page++) {
     if (data.users.length < 1000) break;
 }
 
-if (profiles || authUsers || people || finance || attendance || ministries) {
+if (profiles || authUsers || people || finance || attendance) {
     fail(
-        `FAIL ${target.host}: fake data found (${profiles ?? 0} profiles, ${authUsers} Auth users, ${people ?? 0} people, ${finance} funds or money accounts, ${attendance} newcomers, events or registrations, ${ministries} plans or visits). Fake data must never reach this database.`,
+        `FAIL ${target.host}: fake data found (${profiles ?? 0} profiles, ${authUsers} Auth users, ${people ?? 0} people, ${finance} funds or money accounts, ${attendance} newcomers, events or registrations). Fake data must never reach this database.`,
     );
 }
 console.log(

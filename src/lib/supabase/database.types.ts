@@ -1308,74 +1308,6 @@ export type Database = {
                     },
                 ];
             };
-            ministry_plans: {
-                Row: {
-                    created_at: string;
-                    created_by: string | null;
-                    description: string | null;
-                    ends_on: string;
-                    group_id: string;
-                    id: string;
-                    owner_id: string | null;
-                    starts_on: string;
-                    status: string;
-                    title: string;
-                    updated_at: string;
-                    version: number;
-                };
-                ComputedFields: never;
-                Insert: {
-                    created_at?: string;
-                    created_by?: string | null;
-                    description?: string | null;
-                    ends_on: string;
-                    group_id: string;
-                    id?: string;
-                    owner_id?: string | null;
-                    starts_on: string;
-                    status?: string;
-                    title: string;
-                    updated_at?: string;
-                    version?: number;
-                };
-                Update: {
-                    created_at?: string;
-                    created_by?: string | null;
-                    description?: string | null;
-                    ends_on?: string;
-                    group_id?: string;
-                    id?: string;
-                    owner_id?: string | null;
-                    starts_on?: string;
-                    status?: string;
-                    title?: string;
-                    updated_at?: string;
-                    version?: number;
-                };
-                Relationships: [
-                    {
-                        foreignKeyName: "ministry_plans_created_by_fkey";
-                        columns: ["created_by"];
-                        isOneToOne: false;
-                        referencedRelation: "profiles";
-                        referencedColumns: ["id"];
-                    },
-                    {
-                        foreignKeyName: "ministry_plans_group_id_fkey";
-                        columns: ["group_id"];
-                        isOneToOne: false;
-                        referencedRelation: "groups";
-                        referencedColumns: ["id"];
-                    },
-                    {
-                        foreignKeyName: "ministry_plans_owner_id_fkey";
-                        columns: ["owner_id"];
-                        isOneToOne: false;
-                        referencedRelation: "profiles";
-                        referencedColumns: ["id"];
-                    },
-                ];
-            };
             money_accounts: {
                 Row: {
                     account_last4: string | null;
@@ -1792,177 +1724,6 @@ export type Database = {
                 };
                 Relationships: [];
             };
-            plan_activities: {
-                Row: {
-                    created_at: string;
-                    due_on: string | null;
-                    id: string;
-                    plan_id: string;
-                    title: string;
-                    updated_at: string;
-                    version: number;
-                };
-                ComputedFields: never;
-                Insert: {
-                    created_at?: string;
-                    due_on?: string | null;
-                    id?: string;
-                    plan_id: string;
-                    title: string;
-                    updated_at?: string;
-                    version?: number;
-                };
-                Update: {
-                    created_at?: string;
-                    due_on?: string | null;
-                    id?: string;
-                    plan_id?: string;
-                    title?: string;
-                    updated_at?: string;
-                    version?: number;
-                };
-                Relationships: [
-                    {
-                        foreignKeyName: "plan_activities_plan_id_fkey";
-                        columns: ["plan_id"];
-                        isOneToOne: false;
-                        referencedRelation: "ministry_plans";
-                        referencedColumns: ["id"];
-                    },
-                ];
-            };
-            plan_task_assignees: {
-                Row: {
-                    created_at: string;
-                    profile_id: string;
-                    task_id: string;
-                };
-                ComputedFields: never;
-                Insert: {
-                    created_at?: string;
-                    profile_id: string;
-                    task_id: string;
-                };
-                Update: {
-                    created_at?: string;
-                    profile_id?: string;
-                    task_id?: string;
-                };
-                Relationships: [
-                    {
-                        foreignKeyName: "plan_task_assignees_profile_id_fkey";
-                        columns: ["profile_id"];
-                        isOneToOne: false;
-                        referencedRelation: "profiles";
-                        referencedColumns: ["id"];
-                    },
-                    {
-                        foreignKeyName: "plan_task_assignees_task_id_fkey";
-                        columns: ["task_id"];
-                        isOneToOne: false;
-                        referencedRelation: "plan_tasks";
-                        referencedColumns: ["id"];
-                    },
-                ];
-            };
-            plan_task_notes: {
-                Row: {
-                    author_id: string;
-                    body: string;
-                    created_at: string;
-                    id: string;
-                    task_id: string;
-                };
-                ComputedFields: never;
-                Insert: {
-                    author_id?: string;
-                    body: string;
-                    created_at?: string;
-                    id?: string;
-                    task_id: string;
-                };
-                Update: {
-                    author_id?: string;
-                    body?: string;
-                    created_at?: string;
-                    id?: string;
-                    task_id?: string;
-                };
-                Relationships: [
-                    {
-                        foreignKeyName: "plan_task_notes_author_id_fkey";
-                        columns: ["author_id"];
-                        isOneToOne: false;
-                        referencedRelation: "profiles";
-                        referencedColumns: ["id"];
-                    },
-                    {
-                        foreignKeyName: "plan_task_notes_task_id_fkey";
-                        columns: ["task_id"];
-                        isOneToOne: false;
-                        referencedRelation: "plan_tasks";
-                        referencedColumns: ["id"];
-                    },
-                ];
-            };
-            plan_tasks: {
-                Row: {
-                    activity_id: string;
-                    created_at: string;
-                    description: string | null;
-                    done_at: string | null;
-                    due_on: string | null;
-                    id: string;
-                    plan_id: string;
-                    status: string;
-                    title: string;
-                    updated_at: string;
-                    version: number;
-                };
-                ComputedFields: never;
-                Insert: {
-                    activity_id: string;
-                    created_at?: string;
-                    description?: string | null;
-                    done_at?: string | null;
-                    due_on?: string | null;
-                    id?: string;
-                    plan_id: string;
-                    status?: string;
-                    title: string;
-                    updated_at?: string;
-                    version?: number;
-                };
-                Update: {
-                    activity_id?: string;
-                    created_at?: string;
-                    description?: string | null;
-                    done_at?: string | null;
-                    due_on?: string | null;
-                    id?: string;
-                    plan_id?: string;
-                    status?: string;
-                    title?: string;
-                    updated_at?: string;
-                    version?: number;
-                };
-                Relationships: [
-                    {
-                        foreignKeyName: "plan_tasks_activity_id_fkey";
-                        columns: ["activity_id"];
-                        isOneToOne: false;
-                        referencedRelation: "plan_activities";
-                        referencedColumns: ["id"];
-                    },
-                    {
-                        foreignKeyName: "plan_tasks_plan_id_fkey";
-                        columns: ["plan_id"];
-                        isOneToOne: false;
-                        referencedRelation: "ministry_plans";
-                        referencedColumns: ["id"];
-                    },
-                ];
-            };
             position_permissions: {
                 Row: {
                     created_at: string;
@@ -2265,74 +2026,6 @@ export type Database = {
                     },
                 ];
             };
-            visits: {
-                Row: {
-                    created_at: string;
-                    created_by: string | null;
-                    follow_up: string | null;
-                    id: string;
-                    method: string;
-                    person_id: string;
-                    planned_on: string;
-                    status: string;
-                    updated_at: string;
-                    version: number;
-                    visited_on: string | null;
-                    visitor_id: string;
-                };
-                ComputedFields: never;
-                Insert: {
-                    created_at?: string;
-                    created_by?: string | null;
-                    follow_up?: string | null;
-                    id?: string;
-                    method?: string;
-                    person_id: string;
-                    planned_on: string;
-                    status?: string;
-                    updated_at?: string;
-                    version?: number;
-                    visited_on?: string | null;
-                    visitor_id: string;
-                };
-                Update: {
-                    created_at?: string;
-                    created_by?: string | null;
-                    follow_up?: string | null;
-                    id?: string;
-                    method?: string;
-                    person_id?: string;
-                    planned_on?: string;
-                    status?: string;
-                    updated_at?: string;
-                    version?: number;
-                    visited_on?: string | null;
-                    visitor_id?: string;
-                };
-                Relationships: [
-                    {
-                        foreignKeyName: "visits_created_by_fkey";
-                        columns: ["created_by"];
-                        isOneToOne: false;
-                        referencedRelation: "profiles";
-                        referencedColumns: ["id"];
-                    },
-                    {
-                        foreignKeyName: "visits_person_id_fkey";
-                        columns: ["person_id"];
-                        isOneToOne: false;
-                        referencedRelation: "people";
-                        referencedColumns: ["id"];
-                    },
-                    {
-                        foreignKeyName: "visits_visitor_id_fkey";
-                        columns: ["visitor_id"];
-                        isOneToOne: false;
-                        referencedRelation: "profiles";
-                        referencedColumns: ["id"];
-                    },
-                ];
-            };
         };
         Views: {
             [_ in never]: never;
@@ -2356,21 +2049,6 @@ export type Database = {
                     p_phone?: string;
                 };
                 Returns: string;
-            };
-            add_task_note: {
-                Args: { p_body: string; p_task_id: string };
-                Returns: string;
-            };
-            assignable_profiles: {
-                Args: Record<PropertyKey, never>;
-                Returns: {
-                    full_name: string;
-                    id: string;
-                }[];
-            };
-            assignee_not_responsible: {
-                Args: { p_plan_id: string; p_profile_id: string };
-                Returns: boolean;
             };
             attach_expense_request_file: {
                 Args: { p_id: string; p_path: string; p_version: number };
@@ -2455,7 +2133,6 @@ export type Database = {
                 Args: { p_group_id: string };
                 Returns: boolean;
             };
-            can_edit_plan: { Args: { p_plan_id: string }; Returns: boolean };
             can_manage_event: {
                 Args: { p_event_id: string };
                 Returns: boolean;
@@ -2478,7 +2155,6 @@ export type Database = {
                 Returns: boolean;
             };
             can_view_person: { Args: { person: string }; Returns: boolean };
-            can_view_plan: { Args: { p_plan_id: string }; Returns: boolean };
             can_write_roll: {
                 Args: { p_group_id: string; p_kind: string };
                 Returns: boolean;
@@ -2634,15 +2310,6 @@ export type Database = {
             };
             immutable_unaccent: { Args: { value: string }; Returns: string };
             import_people: { Args: { rows: Json }; Returns: number };
-            insert_task_note: {
-                Args: { p_body: string; p_task_id: string };
-                Returns: string;
-            };
-            is_admin_profile: {
-                Args: { p_profile_id: string };
-                Returns: boolean;
-            };
-            is_task_assignee: { Args: { p_task_id: string }; Returns: boolean };
             led_group_ids: {
                 Args: Record<PropertyKey, never>;
                 Returns: string[];
@@ -2729,10 +2396,6 @@ export type Database = {
                     type_code: string;
                 }[];
             };
-            my_overdue_count: {
-                Args: Record<PropertyKey, never>;
-                Returns: number;
-            };
             my_permissions: {
                 Args: Record<PropertyKey, never>;
                 Returns: string[];
@@ -2752,10 +2415,6 @@ export type Database = {
                 }[];
             };
             my_person_id: { Args: Record<PropertyKey, never>; Returns: string };
-            my_plan_ids: {
-                Args: Record<PropertyKey, never>;
-                Returns: string[];
-            };
             my_roll_groups: {
                 Args: Record<PropertyKey, never>;
                 Returns: {
@@ -2764,23 +2423,6 @@ export type Database = {
                     name_en: string;
                     name_vi: string;
                     role: string;
-                }[];
-            };
-            my_work: {
-                Args: Record<PropertyKey, never>;
-                Returns: {
-                    due_on: string;
-                    group_name_en: string;
-                    group_name_vi: string;
-                    id: string;
-                    kind: string;
-                    method: string;
-                    overdue: boolean;
-                    plan_id: string;
-                    plan_title: string;
-                    status: string;
-                    title: string;
-                    version: number;
                 }[];
             };
             newcomer_list: {
@@ -2919,92 +2561,6 @@ export type Database = {
                     full_name: string;
                     household_name: string;
                     id: string;
-                }[];
-            };
-            plan_calendar: {
-                Args: { p_from: string; p_to: string };
-                Returns: {
-                    ends_on: string;
-                    group_id: string;
-                    group_name_en: string;
-                    group_name_vi: string;
-                    id: string;
-                    owner_name: string;
-                    owner_overlap: boolean;
-                    starts_on: string;
-                    status: string;
-                    title: string;
-                }[];
-            };
-            plan_group_ids: {
-                Args: Record<PropertyKey, never>;
-                Returns: string[];
-            };
-            plan_group_is_open: {
-                Args: { p_plan_id: string };
-                Returns: boolean;
-            };
-            plan_group_plan_ids: {
-                Args: Record<PropertyKey, never>;
-                Returns: string[];
-            };
-            plan_groups: {
-                Args: Record<PropertyKey, never>;
-                Returns: {
-                    archived: boolean;
-                    can_edit: boolean;
-                    id: string;
-                    kind: string;
-                    name_en: string;
-                    name_vi: string;
-                }[];
-            };
-            plan_overview: {
-                Args: { p_group_id?: string };
-                Returns: {
-                    blocked_tasks: number;
-                    can_edit: boolean;
-                    done_tasks: number;
-                    ends_on: string;
-                    group_id: string;
-                    group_name_en: string;
-                    group_name_vi: string;
-                    id: string;
-                    overdue_tasks: number;
-                    owner_id: string;
-                    owner_name: string;
-                    starts_on: string;
-                    status: string;
-                    title: string;
-                    total_tasks: number;
-                }[];
-            };
-            plan_progress: {
-                Args: { p_plan_id: string };
-                Returns: {
-                    blocked: number;
-                    done: number;
-                    full_name: string;
-                    not_responsible: boolean;
-                    overdue: number;
-                    profile_id: string;
-                    total: number;
-                }[];
-            };
-            plan_task_list: {
-                Args: { p_plan_id: string };
-                Returns: {
-                    activity_id: string;
-                    assignees: Json;
-                    description: string;
-                    due_on: string;
-                    id: string;
-                    mine: boolean;
-                    note_count: number;
-                    overdue: boolean;
-                    status: string;
-                    title: string;
-                    version: number;
                 }[];
             };
             possible_duplicates: {
@@ -3179,15 +2735,6 @@ export type Database = {
                 };
                 Returns: number;
             };
-            set_task_status: {
-                Args: {
-                    p_note?: string;
-                    p_status: string;
-                    p_task_id: string;
-                    p_version: number;
-                };
-                Returns: number;
-            };
             submit_expense_request: {
                 Args: {
                     p_amount_estimate: number;
@@ -3216,16 +2763,6 @@ export type Database = {
                     head_count: number;
                     newcomers: number;
                     services: number;
-                }[];
-            };
-            task_note_thread: {
-                Args: { p_task_id: string };
-                Returns: {
-                    author_name: string;
-                    body: string;
-                    created_at: string;
-                    id: string;
-                    mine: boolean;
                 }[];
             };
             title_holder_counts: {
@@ -3267,53 +2804,6 @@ export type Database = {
                     target_user_id: string;
                 };
                 Returns: undefined;
-            };
-            visible_plan_ids: {
-                Args: Record<PropertyKey, never>;
-                Returns: string[];
-            };
-            visit_candidates: {
-                Args: { p_query?: string };
-                Returns: {
-                    full_name: string;
-                    id: string;
-                }[];
-            };
-            visit_list: {
-                Args: {
-                    p_group_id?: string;
-                    p_method?: string;
-                    p_status?: string;
-                };
-                Returns: {
-                    can_plan: boolean;
-                    follow_up: string;
-                    id: string;
-                    method: string;
-                    mine: boolean;
-                    person_id: string;
-                    person_name: string;
-                    planned_on: string;
-                    status: string;
-                    version: number;
-                    visited_on: string;
-                    visitor_id: string;
-                    visitor_name: string;
-                }[];
-            };
-            visit_overview: {
-                Args: { p_group_id?: string };
-                Returns: {
-                    last_visited_on: string;
-                    next_planned_on: string;
-                    open_visits: number;
-                    person_id: string;
-                    person_name: string;
-                }[];
-            };
-            visit_person_ids: {
-                Args: Record<PropertyKey, never>;
-                Returns: string[];
             };
             void_transaction: {
                 Args: { p_id: string; p_reason: string; p_version: number };

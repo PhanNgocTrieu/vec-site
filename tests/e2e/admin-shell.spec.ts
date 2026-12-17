@@ -50,8 +50,6 @@ const SUNDAY = "/admin/attendance/sunday";
 const SUMMARY = "/admin/attendance/summary";
 const NEWCOMERS = "/admin/newcomers";
 const EVENTS = "/admin/events";
-// 009 plan D14: every admin user has Plans, under Ministries in Church.
-const PLANS = "/admin/plans";
 const ATTENDANCE_SETTINGS = "/admin/settings/attendance";
 
 // 004 T030 (US13, plan D27): menu order top, Management, Self, System; Households open
@@ -70,7 +68,6 @@ const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
             DEPARTMENTS,
             SUMMARY,
             NEWCOMERS,
-            PLANS,
             FINANCE,
             COUNTS,
             LEDGER,
@@ -94,7 +91,6 @@ const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
             DEPARTMENTS,
             SUMMARY,
             NEWCOMERS,
-            PLANS,
             FINANCE,
             COUNTS,
             LEDGER,
@@ -123,7 +119,6 @@ const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
             SUMMARY,
             NEWCOMERS,
             EVENTS,
-            PLANS,
             FINANCE,
             COUNTS,
             LEDGER,
@@ -153,7 +148,6 @@ const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
             SUMMARY,
             NEWCOMERS,
             EVENTS,
-            PLANS,
             FINANCE,
             REQUESTS,
             ACCOUNT,
@@ -163,15 +157,7 @@ const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
     ],
     [
         "staffNoResponsibility",
-        [
-            DASHBOARD,
-            NEWCOMERS,
-            PLANS,
-            FINANCE,
-            REQUESTS,
-            ACCOUNT,
-            MY_MILESTONES,
-        ],
+        [DASHBOARD, NEWCOMERS, FINANCE, REQUESTS, ACCOUNT, MY_MILESTONES],
     ],
     // The fake Treasurer has the group lead position but no person record: no "my" lists.
     [
@@ -183,7 +169,6 @@ const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
             CELL_GROUPS,
             DEPARTMENTS,
             NEWCOMERS,
-            PLANS,
             FINANCE,
             COUNTS,
             LEDGER,
@@ -208,7 +193,6 @@ const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
             SUMMARY,
             NEWCOMERS,
             EVENTS,
-            PLANS,
             FINANCE,
             REQUESTS,
             ACCOUNT,
@@ -225,7 +209,6 @@ const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
             ORG_CHART,
             NEWCOMERS,
             EVENTS,
-            PLANS,
             FINANCE,
             REQUESTS,
             ACCOUNT,
@@ -238,7 +221,6 @@ const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
             DASHBOARD,
             ORG_CHART,
             NEWCOMERS,
-            PLANS,
             FINANCE,
             COUNTS,
             REQUESTS,
@@ -256,7 +238,6 @@ const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
             CELL_GROUPS,
             DEPARTMENTS,
             NEWCOMERS,
-            PLANS,
             FINANCE,
             REQUESTS,
             ACCOUNT,
@@ -276,7 +257,6 @@ const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
             ORG_CHART,
             NEWCOMERS,
             EVENTS,
-            PLANS,
             FINANCE,
             COUNTS,
             REQUESTS,
@@ -475,11 +455,11 @@ test("the menu is a sidebar on desktop and a drawer on mobile", async ({
     await expect(page.locator("aside")).toBeHidden();
     await openMenu.click();
     const drawer = page.getByRole("dialog");
-    // Seventeen entries (009 T004: Plans; 004 T030: no Households entry, Groups split in two; T035: My
+    // Sixteen entries (004 T030: no Households entry, Groups split in two; T035: My
     // milestones; T034: no Change requests for System admin; 010 T004: Style guide;
     // 006 T007: Finance overview; T012: Expense requests; 005 T007: Newcomers and
     // Attendance settings), most of them in folded sections (010 US7).
-    await expect(drawer.locator("a")).toHaveCount(17);
+    await expect(drawer.locator("a")).toHaveCount(16);
     await expect(drawer.getByRole("link")).toHaveText([
         "Dashboard",
         "Org chart",

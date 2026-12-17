@@ -7,19 +7,19 @@ select plan(31);
 -- pastoral
 set local role authenticated;
 set local request.jwt.claims = '{"sub": "aaaaaaaa-0000-4000-8000-000000000001", "role": "authenticated"}';
-select set_eq('select public.my_permissions()', array['admin.access', 'audit.view', 'members.view', 'groups.view', 'org_chart.view', 'pastoral_notes.access', 'members.manage', 'groups.manage', 'org_chart.manage', 'member_changes.review', 'groups.comment_all', 'milestones.manage', 'member_changes.request', 'finance.view', 'finance.summary', 'finance.manage_funds', 'finance.reopen', 'expense_requests.create', 'expense_requests.review', 'finance.comment', 'attendance.view_all', 'newcomers.view', 'ministries.manage_all', 'visits.manage_all']::text[], 'pastoral (Head Unit): permissions, no users.manage');
+select set_eq('select public.my_permissions()', array['admin.access', 'audit.view', 'members.view', 'groups.view', 'org_chart.view', 'pastoral_notes.access', 'members.manage', 'groups.manage', 'org_chart.manage', 'member_changes.review', 'groups.comment_all', 'milestones.manage', 'member_changes.request', 'finance.view', 'finance.summary', 'finance.manage_funds', 'finance.reopen', 'expense_requests.create', 'expense_requests.review', 'finance.comment', 'attendance.view_all', 'newcomers.view']::text[], 'pastoral (Head Unit): permissions, no users.manage');
 reset role;
 
 -- Core Team Leader
 set local role authenticated;
 set local request.jwt.claims = '{"sub": "aaaaaaaa-0000-4000-8000-000000000013", "role": "authenticated"}';
-select set_eq('select public.my_permissions()', array['admin.access', 'audit.view', 'members.view', 'groups.view', 'org_chart.view', 'pastoral_notes.access', 'members.manage', 'groups.manage', 'org_chart.manage', 'member_changes.review', 'groups.comment_all', 'milestones.manage', 'member_changes.request', 'finance.view', 'finance.summary', 'finance.manage_funds', 'finance.reopen', 'expense_requests.create', 'expense_requests.review', 'finance.comment', 'attendance.view_all', 'newcomers.view', 'ministries.manage_all', 'visits.manage_all']::text[], 'core team leader: permissions');
+select set_eq('select public.my_permissions()', array['admin.access', 'audit.view', 'members.view', 'groups.view', 'org_chart.view', 'pastoral_notes.access', 'members.manage', 'groups.manage', 'org_chart.manage', 'member_changes.review', 'groups.comment_all', 'milestones.manage', 'member_changes.request', 'finance.view', 'finance.summary', 'finance.manage_funds', 'finance.reopen', 'expense_requests.create', 'expense_requests.review', 'finance.comment', 'attendance.view_all', 'newcomers.view']::text[], 'core team leader: permissions');
 reset role;
 
 -- deacon
 set local role authenticated;
 set local request.jwt.claims = '{"sub": "aaaaaaaa-0000-4000-8000-000000000002", "role": "authenticated"}';
-select set_eq('select public.my_permissions()', array['admin.access', 'audit.view', 'members.view', 'groups.view', 'org_chart.view', 'pastoral_notes.access', 'groups.manage_reporting', 'milestones.manage', 'member_changes.request', 'member_changes.review', 'finance.view', 'finance.summary', 'finance.manage_funds', 'finance.reopen', 'expense_requests.create', 'expense_requests.review', 'attendance.view_reporting', 'newcomers.view', 'ministries.manage_reporting', 'visits.manage_reporting']::text[], 'deacon (Core Team): permissions');
+select set_eq('select public.my_permissions()', array['admin.access', 'audit.view', 'members.view', 'groups.view', 'org_chart.view', 'pastoral_notes.access', 'groups.manage_reporting', 'milestones.manage', 'member_changes.request', 'member_changes.review', 'finance.view', 'finance.summary', 'finance.manage_funds', 'finance.reopen', 'expense_requests.create', 'expense_requests.review', 'attendance.view_reporting', 'newcomers.view']::text[], 'deacon (Core Team): permissions');
 reset role;
 
 -- leader

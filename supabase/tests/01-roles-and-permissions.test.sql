@@ -45,11 +45,8 @@ select set_eq(
           -- 005 T001
           'attendance.view_all', 'attendance.view_reporting', 'attendance.record_sunday',
           'attendance.configure', 'newcomers.view', 'newcomers.manage',
-          'events.manage_all', 'events.manage_public',
-          -- 009 T001
-          'ministries.manage_all', 'ministries.manage_reporting',
-          'visits.manage_all', 'visits.manage_reporting'],
-    '45 permissions (001, 004, 006, 005, 009)'
+          'events.manage_all', 'events.manage_public'],
+    '41 permissions (001, 004, 006, 005)'
 );
 select is(
     (select count(*)::int from public.positions where name_en = '' or name_vi = ''),
@@ -109,11 +106,7 @@ select set_eq(
         'pastoral_team:attendance.view_all', 'pastoral_team:newcomers.view',
         'core_team_leader:attendance.view_all', 'core_team_leader:newcomers.view',
         'deacon:attendance.view_reporting', 'deacon:newcomers.view',
-        'leader:newcomers.view', 'staff:newcomers.view',
-        -- 009 T001 (plan 3.2)
-        'pastoral_team:ministries.manage_all', 'pastoral_team:visits.manage_all',
-        'core_team_leader:ministries.manage_all', 'core_team_leader:visits.manage_all',
-        'deacon:ministries.manage_reporting', 'deacon:visits.manage_reporting'
+        'leader:newcomers.view', 'staff:newcomers.view'
     ],
     'position permissions match the plan'
 );
