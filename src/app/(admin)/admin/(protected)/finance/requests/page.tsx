@@ -36,7 +36,7 @@ const DONE = ["sent", "cancelled"] as const;
 
 /**
  * Expense requests (006 US7). Everyone sees their own; reviewers (Core Team, Core Team
- * Leader, Head Unit) see those waiting for them; the Treasurer sees the approved ones to
+ * Leader, Head Unit) see those waiting for them; finance.record sees the approved ones to
  * pay; finance viewers and reviewers see them all. RLS shows requesters only their own.
  */
 export default async function ExpenseRequestsPage() {

@@ -249,49 +249,30 @@
             "label": "Admin menu",
             "dashboard": "Dashboard",
             "people": "Members",
-            "memberChanges": "Change requests",
-            "orgChart": "Org chart",
             "users": "Users",
-            "titles": "Titles",
-            "auditLog": "Audit log",
-            "account": "Personal information",
-            "myMilestones": "My milestones",
-            "milestoneTypes": "Milestone types",
             "waiting": "{count} waiting",
             "cellGroups": "Cell groups",
             "departments": "Departments",
             "financeOverview": "Finance overview",
-            "offeringCounts": "Offering counts",
             "ledger": "Ledger",
             "expenseRequests": "Expense requests",
             "financeReports": "Reports",
-            "accountingPeriods": "Accounting periods",
             "financeSettings": "Finance settings",
             "sections": {
-                "church": "Church",
-                "finance": "Finance",
-                "self": "Self",
-                "system": "System"
+                "management": "Management",
+                "operation": "Operation",
+                "invoice": "Invoice",
+                "functions": "Functions",
+                "settings": "Settings"
             },
-            "myCellGroups": "My cell groups",
-            "myDepartments": "My departments",
-            "styleGuide": "Style guide",
-            "attendance": "Take attendance",
-            "sundayService": "Sunday service",
-            "attendanceSummary": "Yearly totals",
-            "newcomers": "Newcomers",
-            "events": "Events",
-            "attendanceSettings": "Attendance settings",
-            "groups": {
-                "serving": "Serving",
-                "attendance": "Attendance & events"
-            }
+            "events": "Events"
         },
         "breadcrumb": "Breadcrumb",
         "toastClose": "Close",
         "listTitle": "List",
         "hideSidebar": "Hide menu",
-        "showSidebar": "Show menu"
+        "showSidebar": "Show menu",
+        "accountLink": "(personal information)"
     },
     "Login": {
         "intro": "For people the church has invited to the admin area.",
@@ -327,7 +308,6 @@
         "email": "Email",
         "position": "Position",
         "responsibilities": "Responsibilities",
-        "titles": "Titles",
         "none": "None",
         "managedByAdmin": "Your email, position, responsibilities and titles are changed by the church administrator.",
         "errors": {
@@ -338,7 +318,7 @@
     },
     "MyDetails": {
         "title": "My details",
-        "intro": "Your details in the church list. Changes are saved at once; the church can see who changed what. Faith, activity and household are kept by the people who care for you: ask them if something there is wrong.",
+        "intro": "Your details in the church list. Changes are saved at once; the church can see who changed what. Faith and activity are kept by the church leaders: ask them if something there is wrong.",
         "save": "Save my details",
         "saved": "Saved.",
         "reload": "Open the page again",
@@ -356,11 +336,9 @@
         "all": "All",
         "apply": "Filter",
         "clear": "Clear filters",
-        "hiddenTitle": "{name} (hidden)",
         "empty": "No users yet.",
         "emptyFiltered": "No users match these filters.",
         "filters": {
-            "title": "Title",
             "position": "Position",
             "responsibility": "Responsibility",
             "status": "Status"
@@ -368,7 +346,6 @@
         "columns": {
             "name": "Name",
             "email": "Email",
-            "titles": "Titles",
             "position": "Position",
             "responsibilities": "Responsibilities",
             "status": "Status"
@@ -391,8 +368,6 @@
         "choosePosition": "Choose a position",
         "positionHint": "Decides what they can do, together with responsibilities. Always chosen here, never taken from the titles.",
         "responsibilities": "Responsibilities",
-        "titles": "Titles",
-        "titlesHint": "Shown with the name. Titles do not give any access.",
         "submit": "Send invitation",
         "sending": "Sending…",
         "sent": "Invitation sent to {email}.",
@@ -413,13 +388,11 @@
         "invitedAt": "Invited",
         "activatedAt": "First sign-in",
         "disabledAt": "Disabled",
-        "editHeading": "Access and titles",
+        "editHeading": "Access",
         "fullName": "Full name",
         "position": "Position",
         "positionHint": "Decides what they can do, together with responsibilities. Changing the position keeps the responsibilities.",
         "responsibilities": "Responsibilities",
-        "titles": "Titles",
-        "titlesHint": "Shown with the name. Titles do not give any access.",
         "save": "Save changes",
         "saving": "Saving…",
         "saved": "Saved. The new access applies from their next page load.",
@@ -441,106 +414,8 @@
             "invalid": "Some fields are not valid. Check the form and try again.",
             "notFound": "This user no longer exists.",
             "lastManager": "Not saved: nobody else would be able to manage users. First give another active person the System admin responsibility.",
-            "hiddenTitle": "A hidden title cannot be given to someone new. Reload the page and try again.",
             "failed": "Could not save. Nothing was changed. Please try again."
         }
-    },
-    "Titles": {
-        "title": "Titles",
-        "intro": "Titles are shown with people's names. They do not give any access. A title someone holds cannot be deleted: hide it instead, and it stays with the people who hold it.",
-        "addButton": "Add a title",
-        "newTitle": "Add a title",
-        "editTitle": "Edit {name}",
-        "noAccess": "Titles do not give any access; positions and responsibilities do.",
-        "renameHint": "The new name shows everywhere straight away, also for the people who hold this title.",
-        "fields": {
-            "nameEn": "Name in English",
-            "nameVi": "Name in Vietnamese",
-            "abbreviationVi": "Vietnamese abbreviation (optional)"
-        },
-        "abbreviationHint": "For example MSQN.",
-        "add": "Add title",
-        "save": "Save changes",
-        "saving": "Saving…",
-        "done": {
-            "added": "Title added at the end of the list.",
-            "saved": "Title saved."
-        },
-        "empty": "No titles yet.",
-        "hidden": "Hidden",
-        "holders": "{count, plural, =0 {Nobody holds it} one {Held by # person} other {Held by # people}}",
-        "moveUp": "Move {name} up",
-        "moveDown": "Move {name} down",
-        "edit": "Edit",
-        "editLabel": "Edit {name}",
-        "hide": "Hide",
-        "hideLabel": "Hide {name}",
-        "show": "Show",
-        "showLabel": "Show {name}",
-        "delete": "Delete",
-        "deleteLabel": "Delete {name}",
-        "confirmDeleteTitle": "Delete {name}?",
-        "confirmDeleteText": "Nobody holds this title. Deleting it cannot be undone; the audit log keeps a record.",
-        "confirmDelete": "Delete",
-        "cancel": "Cancel",
-        "errors": {
-            "nameEnRequired": "Enter the English name.",
-            "nameViRequired": "Enter the Vietnamese name.",
-            "nameTooLong": "The name is too long (at most 80 characters).",
-            "abbreviationTooLong": "The abbreviation is too long (at most 20 characters).",
-            "invalid": "Some fields are not valid. Check the form and try again.",
-            "notFound": "This title no longer exists. Reload the page.",
-            "inUse": "Someone holds this title, so it cannot be deleted. Hide it instead.",
-            "failed": "Could not save. Please try again."
-        }
-    },
-    "AuditLog": {
-        "title": "Audit log",
-        "intro": "Every change to users, members and the church's organisation, newest first. You see only the entries about data you may view. Nobody can change or delete these entries. Times are in Vietnam time.",
-        "all": "All",
-        "apply": "Filter",
-        "clear": "Clear filters",
-        "filters": {
-            "actor": "Done by",
-            "action": "Action",
-            "table": "Data",
-            "from": "From",
-            "to": "To"
-        },
-        "actions": {
-            "insert": "Added",
-            "update": "Changed",
-            "delete": "Removed",
-            "erase": "Erased on request"
-        },
-        "tables": {
-            "public_profiles": "User",
-            "public_user_responsibilities": "Responsibility",
-            "public_user_titles": "Title of a user",
-            "public_titles": "Title list",
-            "public_people": "Person",
-            "public_households": "Household",
-            "public_milestones": "Milestone",
-            "public_milestone_types": "Milestone type",
-            "public_groups": "Group",
-            "public_group_members": "Group member",
-            "public_boards": "Board",
-            "public_board_roles": "Board role",
-            "public_board_terms": "Board term",
-            "public_pastoral_notes": "Pastoral note (text not logged)"
-        },
-        "system": "System",
-        "deletedTitle": "(deleted title)",
-        "erasedPerson": "(record erased on request; no details are kept)",
-        "details": "{count, plural, one {Show # field} other {Show # fields}}",
-        "field": "Field",
-        "before": "Before",
-        "after": "After",
-        "empty": "Nothing has been logged yet.",
-        "emptyFiltered": "No entries match these filters.",
-        "paging": "Pages",
-        "newest": "← Newest entries",
-        "older": "Older entries →"
     },
     "Members": {
         "title": "Members",
@@ -557,10 +432,6 @@
             "activity": "Status",
             "gender": "Gender",
             "group": "Group",
-            "baptizedFrom": "Baptized from",
-            "baptizedTo": "Baptized until",
-            "joinedFrom": "Joined from",
-            "joinedTo": "Joined until",
             "unconfirmed": "Only people whose consent is not confirmed"
         },
         "faith": {
@@ -587,7 +458,6 @@
             "name": "Name",
             "phone": "Phone",
             "email": "Email",
-            "household": "Household",
             "groups": "Groups"
         },
         "empty": "No one is in this list yet.",
@@ -596,13 +466,6 @@
         "previous": "← Previous",
         "next": "Next →",
         "pageOf": "Page {page} of {pages}",
-        "lookupTitle": "Find a person",
-        "lookupIntro": "Look up a person in the church list by name. Only names and households are shown.",
-        "lookupPlaceholder": "Name (accents optional)",
-        "lookupButton": "Find",
-        "lookupEmpty": "No one found with this name.",
-        "lookupResults": "People found",
-        "noHousehold": "No household",
         "addButton": "Add person",
         "addTitle": "Add a person",
         "requiredHint": "Fields marked * are required.",
@@ -611,10 +474,9 @@
         "add": "Add person",
         "saving": "Saving…",
         "reload": "Reload to see the latest version",
-        "boardRole": "{role}, {board}",
         "done": {
             "added": "Person added.",
-            "erased": "Record erased. One line in the audit log says it was erased on request."
+            "saved": "Saved."
         },
         "fields": {
             "fullName": "Full name",
@@ -628,16 +490,11 @@
             "address": "Address",
             "note": "Note",
             "consent": "This person agreed to give their details to the church.",
-            "milestoneOn": "Date",
-            "consentOn": "Consent",
-            "household": "Household",
-            "householdRelation": "Relation in household",
-            "newHousehold": "New household",
-            "householdName": "Household name"
+            "consentOn": "Consent"
         },
         "hints": {
             "otherName": "A nickname or English name, if they use one.",
-            "note": "A general note. Pastoral visits go in pastoral notes, not here."
+            "note": "A general note."
         },
         "errors": {
             "fullNameRequired": "Enter the full name (at least 2 characters).",
@@ -646,15 +503,10 @@
             "phoneInvalid": "Enter a phone number with at least 8 digits.",
             "emailInvalid": "Enter a valid email address.",
             "faithRequired": "Choose believer or non-believer.",
-            "milestoneDateInvalid": "Enter a date that is not in the future.",
             "invalid": "Some details are not valid. Check the form and try again.",
             "notFound": "This person no longer exists.",
-            "stale": "Someone else changed this profile after you opened it. Nothing was sent; your changes are still in the form.",
-            "milestoneFailed": "The request was sent, but the milestone could not be added. Add it from the profile later.",
-            "failed": "Something went wrong. Please try again.",
-            "forbidden": "You are not responsible for this person, so you cannot suggest changes for them.",
-            "noChanges": "Nothing has changed. Edit a field before sending.",
-            "alreadyHere": "This person is already in this household."
+            "stale": "Someone else changed this profile after you opened it. Nothing was saved; your changes are still in the form.",
+            "failed": "Something went wrong. Please try again."
         },
         "duplicates": {
             "title": "This person may already be in the list:",
@@ -667,150 +519,24 @@
             }
         },
         "leaving": {
-            "addMilestone": "Also add the milestone “{milestone}”",
-            "milestone": {
-                "moved_out": "Moved away",
-                "died": "Passed away"
-            },
-            "stillIn": "Still listed in: {list}. Remove them on the group or org chart page if needed."
+            "stillIn": "Still listed in: {list}. Remove them on the group page if needed."
         },
         "profileTitle": "Profile",
         "sections": {
             "info": "Details",
-            "household": "Household",
             "groups": "Groups",
-            "milestones": "Milestones",
-            "account": "Admin account",
-            "dataRequest": "Data request"
+            "account": "Admin account"
         },
         "consent": "Consent",
         "consentOn": "Confirmed on {date}",
-        "relation": {
-            "head": "Head",
-            "spouse": "Spouse",
-            "child": "Child",
-            "parent": "Parent",
-            "other": "Other"
-        },
         "noGroups": "Not in any group.",
-        "householdOthers": "Others in the household",
-        "householdsLink": "Households",
-        "sendRequest": "Send for approval",
-        "requestTitle": "Suggest changes",
-        "requestHeading": "Suggest changes for {name}",
-        "requestIntro": "Nobody edits someone else's record directly. Your changes are sent for approval to the Core Team member who supervises this person's group, or the Core Team Leader or Head Unit; the record changes once they approve. A milestone you add here is recorded at once.",
-        "pendingForPerson": "{count, plural, one {You already sent a request for this person that is waiting for approval.} other {You already sent # requests for this person that are waiting for approval.}}",
-        "requestButton": "Suggest changes",
-        "requestLabel": "Suggest changes for {name}",
-        "requestSent": "Sent for approval. The record changes once it is approved.",
         "adminAccount": "Admin account",
-        "hasAdminAccount": "Has an admin account"
-    },
-    "Milestones": {
-        "empty": "No milestones yet.",
-        "add": "Add milestone",
-        "edit": "Edit",
-        "editLabel": "Edit milestone {name}",
-        "delete": "Delete",
-        "deleteLabel": "Delete milestone {name}",
-        "deleteTitle": "Delete this milestone?",
-        "deleteBody": "“{milestone}” will be removed from the profile. The audit log keeps a record.",
-        "deleteConfirm": "Delete milestone",
-        "cancel": "Cancel",
-        "save": "Save milestone",
-        "saving": "Saving…",
-        "choose": "Choose…",
-        "unknown": "Not known",
-        "archivedType": "{name} (archived)",
-        "addForm": "Add milestone",
-        "editForm": "Edit milestone",
-        "dateHint": "Only the year is required. Leave month or day as “Not known” if you are not sure.",
-        "fields": {
-            "type": "Milestone",
-            "date": "Date",
-            "year": "Year",
-            "month": "Month",
-            "day": "Day",
-            "note": "Note"
-        },
-        "errors": {
-            "typeRequired": "Choose a milestone.",
-            "yearRequired": "Enter the year.",
-            "dateInvalid": "This date does not exist. Check the year, month and day.",
-            "dateFuture": "The date cannot be in the future.",
-            "tooLong": "This is too long.",
-            "invalid": "Some details are not valid. Check and try again.",
-            "archivedType": "This milestone type is archived. Choose another.",
-            "notFound": "This milestone no longer exists.",
-            "failed": "Something went wrong. Please try again."
-        }
-    },
-    "MilestoneTypes": {
-        "title": "Milestone types",
-        "intro": "The kinds of milestones offered on profiles. Archive a type you no longer use: it is not offered for new milestones, but milestones that have it keep it.",
-        "addHeading": "Add a type",
-        "add": "Add type",
-        "save": "Save",
-        "cancel": "Cancel",
-        "rename": "Rename",
-        "renameLabel": "Rename {name}",
-        "archive": "Archive",
-        "archiveLabel": "Archive {name}",
-        "restore": "Use again",
-        "restoreLabel": "Use {name} again",
-        "archived": "archived",
-        "addForm": "Add a milestone type",
-        "renameForm": "Rename milestone type",
-        "fields": {
-            "nameEn": "Name in English",
-            "nameVi": "Name in Vietnamese"
-        },
-        "errors": {
-            "nameEnRequired": "Enter the English name.",
-            "nameViRequired": "Enter the Vietnamese name.",
-            "tooLong": "This is too long.",
-            "invalid": "These names are not valid.",
-            "notFound": "This type no longer exists.",
-            "failed": "Something went wrong. Please try again."
-        }
-    },
-    "Households": {
-        "title": "Households",
-        "detailTitle": "Household",
-        "count": "{count, plural, =0 {No households} one {# household} other {# households}}",
-        "addButton": "Suggest a household",
-        "addTitle": "Suggest a new household",
-        "addIntro": "A household starts with one person: find them, choose their relation and name the household. It is created once the request is approved; then you can suggest adding the others.",
-        "empty": "No households yet.",
-        "fields": {
-            "name": "Household name",
-            "address": "Shared address"
-        },
-        "nameHint": "For example: The Nguyen family.",
-        "addressHint": "Used for everyone in the household who has no address of their own.",
-        "editForm": "Suggest new household details",
-        "details": "Details",
-        "members": "People",
-        "noMembers": "No one is in this household. Add someone to use it again.",
-        "archivedNotice": "Nobody is in this household any more, so it is archived and hidden from the list. Adding someone brings it back.",
-        "addMember": "Add a person",
-        "willMove": "(now in {household}: they will leave it)",
-        "relation": "Relation",
-        "addToHousehold": "Suggest adding",
-        "relationOf": "Relation of {name}",
-        "remove": "Remove",
-        "removeLabel": "Remove {name} from the household",
-        "removeTitle": "Suggest removing from the household?",
-        "removeBody": "A request to take {name} out of {household} is sent for approval. Their profile stays.",
-        "removeConfirm": "Send for approval",
-        "cancel": "Cancel",
-        "errors": {
-            "nameRequired": "Enter the household name.",
-            "tooLong": "This is too long."
-        },
-        "firstPerson": "First person in the household",
-        "suggestRelationLabel": "Suggest this relation for {name}",
-        "requestSent": "Sent for approval. The household is created once it is approved."
+        "hasAdminAccount": "Has an admin account",
+        "editTitle": "Edit person",
+        "editHeading": "Edit {name}",
+        "editButton": "Edit",
+        "editLabel": "Edit {name}",
+        "save": "Save"
     },
     "PersonPicker": {
         "findPerson": "Find a person by name",
@@ -820,8 +546,7 @@
         "results": "People found",
         "choose": "Choose",
         "chooseLabel": "Choose {name}",
-        "chooseAnother": "Choose someone else",
-        "noHousehold": "No household"
+        "chooseAnother": "Choose someone else"
     },
     "Groups": {
         "title": "Groups",
@@ -883,29 +608,18 @@
             "archived": "This group is archived and takes no new members.",
             "hasMembers": "Remove everyone before archiving this group.",
             "failed": "Something went wrong. Please try again.",
-            "limit": "This change goes over the group limits.",
             "meetingIncomplete": "Choose the day, start and end, or leave all three empty.",
             "meetingEndBeforeStart": "The end must be after the start.",
-            "invalidTime": "Enter a time like 18:00.",
-            "scheduleConflict": "This department meets at the same time as another of theirs."
+            "invalidTime": "Enter a time like 18:00."
         },
         "listTitle": {
             "small_group": "Cell groups",
             "ministry": "Departments"
         },
         "showCurrent": "Current",
-        "limitViolations": {
-            "title": "People over the group limits",
-            "description": "They were added before the limits applied. Take them out of the extra groups.",
-            "rule": {
-                "smallGroup": "In more than one cell group",
-                "ministry": "In more than two departments",
-                "ministryLead": "Lead or deputy of more than one department"
-            }
-        },
         "meeting": {
             "legend": "Meeting time",
-            "hint": "When the department meets each week. Leave empty if it has no fixed time.",
+            "hint": "When the group meets each week. Leave empty if it has no fixed time.",
             "weekday": "Day",
             "none": "Not set",
             "meetingStart": "Starts at",
@@ -920,301 +634,7 @@
                 "5": "Friday",
                 "6": "Saturday",
                 "7": "Sunday"
-            },
-            "conflictGroup": "{name} ({when})",
-            "conflict": "This person is in a department that meets at the same time: {groups}. Add them anyway?",
-            "addAnyway": "Add anyway"
-        }
-    },
-    "OrgChart": {
-        "title": "Org chart",
-        "intro": "The church's leadership and what each part does. Group leads and deputies follow the Groups page.",
-        "manageButton": "Edit org chart",
-        "empty": "The org chart is empty.",
-        "groupLead": "Lead, {group}",
-        "groupDeputy": "Deputy, {group}",
-        "since": "since {date}",
-        "period": "{from} – {to}",
-        "history": "Term history",
-        "historyOf": "Term history of {board}",
-        "manageTitle": "Edit org chart",
-        "manageIntro": "Boards, their roles and who holds them. A place in the org chart never changes anyone's sign-in permissions: that is done on the Users page.",
-        "archivedBoard": "Archived: not shown in the org chart.",
-        "archivedRole": "archived",
-        "autoIntro": "Also shows automatically:",
-        "auto": {
-            "leads": "the lead of every group",
-            "deputies": "the deputy of every group",
-            "board": "everyone in {board}"
-        },
-        "noHolders": "Nobody holds this role.",
-        "addHolder": "Give the role {role} to a person",
-        "startDate": "Start date",
-        "giveRole": "Give role",
-        "endDateOf": "End date of {name}'s term",
-        "endTerm": "End term",
-        "endTermLabel": "End term of {name}",
-        "endTermTitle": "End this term?",
-        "endTermBody": "{name} will no longer show as {role} in the org chart. The term stays in the history.",
-        "endTermConfirm": "End term",
-        "cancel": "Cancel",
-        "editRoleSummary": "Edit role {role}",
-        "editRole": "Edit role",
-        "addRole": "Add a role",
-        "createRole": "Add role",
-        "roleAdded": "Role added.",
-        "editBoardSummary": "Edit board {board}",
-        "editBoard": "Edit board",
-        "addBoard": "Add a board",
-        "createBoard": "Add board",
-        "boardAdded": "Board added.",
-        "save": "Save",
-        "saved": "Saved.",
-        "fields": {
-            "nameVi": "Name in Vietnamese",
-            "nameEn": "Name in English",
-            "sortOrder": "Display order (smaller comes first)",
-            "automatic": "Automatic members",
-            "includeGroupLeads": "Include the lead of every group",
-            "includeGroupDeputies": "Include the deputy of every group",
-            "includeBoardId": "Include everyone in another board",
-            "descriptionVi": "Description in Vietnamese",
-            "descriptionEn": "Description in English"
-        },
-        "noBoard": "No other board",
-        "nameHint": "At least one name is needed; the other language shows it when one is missing.",
-        "archive": {
-            "board": "Archive board",
-            "role": "Archive role"
-        },
-        "restore": {
-            "board": "Show board again",
-            "role": "Use role again"
-        },
-        "archiveHint": {
-            "board": "An archived board leaves the org chart; its records stay.",
-            "role": "An archived role leaves the org chart; its history stays."
-        },
-        "archiveNeedsNoHolders": "End everyone's term first: a role someone holds cannot be archived.",
-        "restoreHint": "It will show in the org chart again.",
-        "errors": {
-            "nameRequired": "Enter at least one name.",
-            "tooLong": "This is too long.",
-            "sortOrder": "Enter a whole number from 0 to 9999.",
-            "invalid": "Some details are not valid. Check and try again.",
-            "notFound": "This board, role or person no longer exists.",
-            "cycle": "A board cannot include itself, directly or through other boards.",
-            "alreadyHolds": "This person already holds this role.",
-            "endBeforeStart": "The end date cannot be before the start date.",
-            "hasHolders": "End everyone's term before archiving this role.",
-            "failed": "Something went wrong. Please try again.",
-            "selfReport": "Nobody can report to themselves.",
-            "forbidden": "You do not have permission to do this."
-        },
-        "chart": {
-            "ministries": "Ministries",
-            "smallGroups": "Small groups",
-            "leads": "Lead: {names}",
-            "deputies": "Deputy: {names}",
-            "noLead": "No lead yet",
-            "assembly": "The Assembly · {count, plural, one {# active person} other {# active people}}",
-            "description": "The church's leadership from the top: Head Unit, Core Team, then the ministries and small groups with their leads and deputies, then the assembly; the System admin block on the right. Each person in the leadership has a colour, and each group has the colour of the person it reports to.",
-            "imageAlt": "Org chart of the church (the same information is listed below)",
-            "tapToOpen": "Tap the chart to open it full size and zoom.",
-            "textBelow": "The same information is listed below as text, with what each block does.",
-            "nobody": "Nobody yet"
-        },
-        "reportsTo": "Reports to",
-        "reportsToOf": "Reports to, {name}",
-        "reportsToNobody": "Nobody",
-        "saveReportsToOf": "Save who {name} reports to",
-        "groupLines": "Reporting lines of ministries and small groups",
-        "groupLinesIntro": "Who each group reports to: the group takes that person's colour in the chart. This also decides which groups a Core Team member may edit.",
-        "blocksTitle": "What each block does",
-        "blocksIntro": "The job description of each block of the chart, shown under it in the reader's language.",
-        "noDescription": "No description yet.",
-        "descriptionOf": "Description of {block}",
-        "editDescriptionOf": "Edit the description of {block}",
-        "saveDescriptionOf": "Save the description of {block}",
-        "noHistory": "No terms yet.",
-        "blocks": {
-            "head_unit": "Head Unit",
-            "core_team": "Core Team",
-            "departments": "Ministries",
-            "cell_groups": "Small groups",
-            "assembly": "The Assembly",
-            "system_admin": "System admin"
-        }
-    },
-    "MyGroups": {
-        "title": {
-            "small_group": "My cell groups",
-            "ministry": "My departments"
-        },
-        "intro": "The groups you serve in and the groups you supervise. Only you and the church's administrators see this page.",
-        "empty": {
-            "small_group": "You do not lead, help lead or supervise any cell group right now.",
-            "ministry": "You do not lead, help lead or supervise any department right now."
-        },
-        "notLinked": "Your account is not linked to a person in the church list yet, so no group can be shown. Ask the System admin to link it.",
-        "yourRole": "Your role: {role}",
-        "memberCount": "{count, plural, =0 {No members} one {# member} other {# members}}",
-        "members": "Members",
-        "noMembers": "No one is in this group yet.",
-        "phone": "Phone",
-        "email": "Email",
-        "noContact": "No phone or email",
-        "deputyNote": "As a deputy you can see the group and suggest changes to its members' details. Adding and removing people is done by the group lead.",
-        "addMember": "Add a person",
-        "addHint": "Search the church list by name. New people join as members; the Secretary or Core Team changes who is lead or deputy.",
-        "addToGroup": "Add to group",
-        "alreadyIn": "(already in this group)",
-        "remove": "Remove",
-        "removeLabel": "Remove {name} from the group",
-        "removeTitle": "Remove from group?",
-        "removeBody": "{name} will leave {group} from today. The group keeps a record.",
-        "removeConfirm": "Remove",
-        "cancel": "Cancel",
-        "suggestChange": "Suggest changes",
-        "suggestChangeLabel": "Suggest changes to {name}",
-        "changeTitle": "Suggest changes for {name}",
-        "changeIntro": "The church list changes only after the Core Team member who supervises the person's group, the Core Team Leader or the Head Unit approves. You can follow your requests on My cell groups or My departments.",
-        "pendingForPerson": "{count, plural, one {You already sent a request for this person that is waiting for approval.} other {You already sent # requests for this person that are waiting for approval.}}",
-        "sent": "Sent for approval. The record changes once it is approved.",
-        "myRequests": "Change requests you sent",
-        "sentOn": "Sent on {date}",
-        "changedFields": "Changes: {list}",
-        "reason": "Reason: {reason}",
-        "requestStatus": {
-            "pending": "Waiting for approval",
-            "approved": "Approved",
-            "rejected": "Rejected"
-        },
-        "errors": {
-            "notFound": "This group or person no longer exists.",
-            "forbidden": "You can no longer change this group. You may no longer be its lead.",
-            "alreadyIn": "This person is already in the group.",
-            "failed": "Something went wrong. Please try again.",
-            "limit": "This change goes over the group limits.",
-            "scheduleConflict": "This department meets at the same time as another of theirs."
-        },
-        "groupTitle": "My group",
-        "pic": "In charge (PIC)",
-        "picIntro": "Groups where you are the lead or the deputy.",
-        "care": "Supervising (Care)",
-        "careIntro": "Groups that report to you."
-    },
-    "MyMilestones": {
-        "title": "My milestones",
-        "intro": "The milestones in your faith journey recorded by the church, oldest first. The Head Unit and Core Team record them; ask them if something is missing or wrong.",
-        "empty": "No milestones are recorded for you yet.",
-        "notLinked": "Your account is not linked to a person in the church list yet, so no milestones can be shown. Ask the System admin to link it."
-    },
-    "MemberChanges": {
-        "title": "Change requests",
-        "intro": "Requests about the people you supervise: the Core Team sees the groups that report to them, the Core Team Leader and Head Unit see everyone. A record changes only when one of you approves; one approval is enough, and nobody approves their own request.",
-        "empty": "No requests are waiting.",
-        "sentBy": "Sent by {name} on {date}",
-        "formerUser": "a former user",
-        "field": "Field",
-        "old": "When sent",
-        "new": "Requested",
-        "current": "Now",
-        "emptyValue": "(empty)",
-        "stale": "This was changed after the request was sent. Check the current values before approving.",
-        "approve": "Approve",
-        "approveLabel": "Approve the changes for {name}",
-        "approveTitle": "Approve these changes?",
-        "approveBody": "{name} changes at once. The audit log keeps who asked and who approved.",
-        "reject": "Reject",
-        "rejectLabel": "Reject the changes for {name}",
-        "rejectTitle": "Reject these changes?",
-        "rejectBody": "{name} stays as it is. The person who sent the request sees your reason.",
-        "reasonLabel": "Reason",
-        "cancel": "Cancel",
-        "done": {
-            "approved": "Approved. The record is updated.",
-            "rejected": "Rejected. The record is unchanged."
-        },
-        "errors": {
-            "notFound": "This request no longer exists. Reload the page.",
-            "alreadyReviewed": "Someone already reviewed this request. Reload the page.",
-            "reasonRequired": "Enter a reason.",
-            "invalid": "A requested value no longer fits. Reject it and ask for it to be sent again.",
-            "forbidden": "You cannot review this request.",
-            "failed": "Something went wrong. Please try again."
-        },
-        "householdPrefix": "Household:",
-        "unknownHousehold": "(a household that no longer exists)",
-        "newHouseholdValue": "{name}, {address}",
-        "sentTitle": "Requests you sent",
-        "sentOn": "Sent on {date} · Changes: {list}",
-        "reason": "Reason: {reason}",
-        "status": {
-            "pending": "Waiting for approval",
-            "approved": "Approved",
-            "rejected": "Rejected"
-        }
-    },
-    "GroupComments": {
-        "title": "Comments",
-        "intro": "Seen only by the group's lead and deputy, the Core Team member it reports to, the Head Unit, the Core Team Leader, the Secretary and the System admin. You can edit what you wrote; comments are not deleted.",
-        "empty": "No comments yet.",
-        "closed": "This group is archived: its comments are kept, but no new ones can be added.",
-        "write": "Write a comment",
-        "post": "Post comment",
-        "you": "(you)",
-        "formerUser": "A former user",
-        "edited": "edited",
-        "edit": "Edit",
-        "editLabel": "Edit your comment from {when}",
-        "editField": "Your comment",
-        "save": "Save",
-        "cancel": "Cancel",
-        "errors": {
-            "empty": "Write something first.",
-            "tooLong": "A comment can be at most 2,000 characters.",
-            "invalid": "Write something first.",
-            "forbidden": "You can no longer comment on this group, or edit this comment.",
-            "notFound": "This group no longer exists.",
-            "failed": "Something went wrong. Please try again."
-        }
-    },
-    "PastoralNotes": {
-        "title": "Pastoral notes",
-        "intro": "Private notes about visits and care. Seen only by the Head Unit, the Core Team Leader and the Core Team. You can edit what you wrote; notes are not deleted. The activity log never keeps the text.",
-        "empty": "No pastoral notes about {name} yet.",
-        "add": "Add a note",
-        "visitedOn": "Visit date",
-        "body": "Note",
-        "save": "Save note",
-        "cancel": "Cancel",
-        "edit": "Edit",
-        "editLabel": "Edit your note from {date}",
-        "you": "(you)",
-        "formerUser": "A former user",
-        "edited": "edited",
-        "errors": {
-            "dateInvalid": "Choose the visit date (today or earlier).",
-            "empty": "Write the note first.",
-            "tooLong": "A note can be at most 5,000 characters.",
-            "invalid": "Check the date and the note.",
-            "forbidden": "You can no longer add or edit notes about this person.",
-            "notFound": "This person or note no longer exists.",
-            "failed": "Something went wrong. Please try again."
-        }
-    },
-    "ChangeRequests": {
-        "send": "Send for approval",
-        "sent": "Sent for approval. Nothing changes until it is approved.",
-        "errors": {
-            "notFound": "This person or household no longer exists.",
-            "forbidden": "You are not responsible for this person or household, so you cannot suggest changes for them.",
-            "noChanges": "Nothing has changed.",
-            "stale": "Someone else changed this after you opened the page. Reload it and try again.",
-            "invalid": "Some details are not valid. Check and try again.",
-            "alreadyHere": "This person is already in this household.",
-            "failed": "Something went wrong. Please try again."
+            }
         }
     },
     "AccountLink": {
@@ -1234,135 +654,6 @@
             "failed": "Something went wrong. Please try again."
         }
     },
-    "DataRequest": {
-        "intro": "When someone asks for their data or asks to be removed: download their record first (JSON: details, household, groups, milestones, board terms; no pastoral notes), then erase it. Erasing removes the record, its groups, milestones and history for good.",
-        "export": "Download record",
-        "erase": "Erase on request",
-        "eraseTitle": "Erase {name}?",
-        "eraseBody": "This cannot be undone. The record, its group memberships, milestones, board terms and pastoral notes are deleted, with their history. The audit log keeps only a line saying a record was erased on request.",
-        "typeName": "Type the full name to confirm: {name}",
-        "eraseConfirm": "Erase for good",
-        "cancel": "Cancel",
-        "unlinkFirst": "This person is linked to an admin account. Unlink it (Admin account section) before erasing.",
-        "errors": {
-            "nameMismatch": "The name does not match. Nothing was erased.",
-            "linked": "This person is linked to an admin account. Unlink it first. Nothing was erased.",
-            "notFound": "This record no longer exists.",
-            "forbidden": "You cannot erase records.",
-            "failed": "Could not erase. Nothing was changed. Please try again."
-        }
-    },
-    "StyleGuide": {
-        "title": "Style guide",
-        "description": "Every shared component with its states, to check the look before it is used on the pages.",
-        "sections": {
-            "colours": "Colours",
-            "type": "Type",
-            "buttons": "Buttons",
-            "fields": "Form fields",
-            "badges": "Status badges and tags",
-            "people": "People",
-            "stats": "Figures",
-            "table": "Table",
-            "feedback": "Feedback",
-            "navigation": "Tabs and menus"
-        },
-        "colours": {
-            "navy": "Navy · primary",
-            "gold": "Muted gold · accent",
-            "goldSoft": "Soft gold",
-            "canvas": "Ivory · page",
-            "surface": "White · cards",
-            "surfaceMuted": "Ivory · blocks",
-            "ink": "Text",
-            "inkMuted": "Secondary text"
-        },
-        "type": {
-            "display": "Good evening, An",
-            "h1": "Page title",
-            "h2": "Card title",
-            "h3": "Small heading",
-            "body": "Body text in Inter, 15 pixels, for forms, tables and every label. Vietnamese keeps every mark: Hội Thánh, Quỹ Truyền giáo, Nhóm tế bào.",
-            "small": "Secondary text and notes",
-            "number": "1,248"
-        },
-        "buttons": {
-            "primary": "Save",
-            "outline": "Export",
-            "secondary": "Filter",
-            "ghost": "Show all",
-            "destructive": "Delete",
-            "link": "View all",
-            "pending": "Saving…",
-            "disabled": "Not allowed",
-            "small": "Small",
-            "large": "Large",
-            "icon": "Settings"
-        },
-        "fields": {
-            "name": "Full name",
-            "namePlaceholder": "For example: An Nguyễn",
-            "nameHint": "As written on official papers.",
-            "email": "Email",
-            "emailError": "Enter a valid email address.",
-            "group": "Small group",
-            "groupPlaceholder": "Choose a group",
-            "groupA": "Sample group A",
-            "groupB": "Sample group B",
-            "note": "Note",
-            "agree": "Has agreed to be contacted",
-            "notify": "Email notifications",
-            "required": "required"
-        },
-        "badges": {
-            "success": "Active",
-            "warning": "Waiting for approval",
-            "danger": "Rejected",
-            "info": "Updated",
-            "neutral": "Moved away",
-            "tag": "Deacon"
-        },
-        "people": {
-            "short": "Sample member",
-            "long": "Sample member with a very long name that must wrap instead of widening the table",
-            "sub": "Sample group A"
-        },
-        "stats": {
-            "members": "Members",
-            "membersNote": "active in the church",
-            "groups": "Groups",
-            "groupsNote": "cell groups and ministries",
-            "pending": "Waiting for approval",
-            "pendingNote": "change requests"
-        },
-        "table": {
-            "title": "Members",
-            "colName": "Name",
-            "colGroup": "Group",
-            "colStatus": "Status",
-            "rowActions": "Actions for {name}",
-            "open": "Open",
-            "edit": "Edit",
-            "remove": "Remove",
-            "empty": "No members match this filter",
-            "emptyBody": "Change the filter, or add a person.",
-            "add": "Add a person"
-        },
-        "feedback": {
-            "toast": "Changes saved.",
-            "loading": "Loading…",
-            "inline": "This account is not linked to a member record yet. Ask the System admin."
-        },
-        "navigation": {
-            "tabInfo": "Details",
-            "tabGroups": "Groups",
-            "tabMilestones": "Milestones",
-            "tabInfoBody": "Details of the person.",
-            "tabGroupsBody": "Groups this person belongs to.",
-            "tabMilestonesBody": "Baptism, membership and other milestones.",
-            "menu": "More actions"
-        }
-    },
     "Dashboard": {
         "greeting": {
             "morning": "Good morning, {name}",
@@ -1374,18 +665,12 @@
             "members": "Members",
             "membersNote": "active in the church",
             "groups": "Groups",
-            "groupsNote": "cell groups and ministries",
-            "pending": "Waiting for review",
-            "pendingNote": "member record changes",
-            "myGroups": "My groups",
-            "myGroupsNote": "you lead or look after"
+            "groupsNote": "cell groups and ministries"
         },
         "quick": {
             "title": "Quick actions",
             "addPerson": "Add a person",
             "addPersonNote": "A new member or visitor",
-            "review": "Review changes",
-            "reviewNote": "Requests waiting for you",
             "invite": "Invite a user",
             "inviteNote": "Give someone access to the admin area",
             "account": "Personal information",
@@ -1395,7 +680,7 @@
     "Finance": {
         "overview": {
             "title": "Finance overview",
-            "intro": "Income, spending and balances of each fund. Totals only: entries, donors and receipts stay with the treasury.",
+            "intro": "Income, spending and balances of each fund. Each entry, its donor and its receipts are in the Ledger.",
             "yearNav": "Choose a year",
             "previousYear": "Previous year",
             "nextYear": "Next year",
@@ -1422,7 +707,7 @@
             "amountsNote": "Income and spending since the start of the year.",
             "summaryOnly": "Transfers between funds change balances but are not counted as income or spending.",
             "emptyTitle": "No funds yet",
-            "emptyBody": "The Treasurer adds the church's funds in Finance settings."
+            "emptyBody": "The Head Unit or the Core Team adds the church's funds in Finance settings."
         },
         "settings": {
             "title": "Finance settings",
@@ -1458,13 +743,6 @@
                 "intro": "What each fund holds in each money account on the day the church starts using this ledger.",
                 "line": "{date} · {amount}"
             },
-            "treasury": {
-                "title": "Treasury group",
-                "intro": "The Core Team member this ministry reports to on the org chart may comment on and check the monthly reports.",
-                "label": "Treasury group",
-                "none": "Not chosen",
-                "save": "Save"
-            },
             "archive": {
                 "archive": "Stop using",
                 "archiveLabel": "Stop using {name}",
@@ -1481,8 +759,7 @@
                 "accountSaved": "Money account saved.",
                 "categoryAdded": "Category added.",
                 "categorySaved": "Category saved.",
-                "openingAdded": "Opening balance added.",
-                "treasurySaved": "Treasury group saved."
+                "openingAdded": "Opening balance added."
             },
             "form": {
                 "newFund": "Add a fund",
@@ -1524,88 +801,6 @@
                 "add": "Add",
                 "save": "Save",
                 "saving": "Saving…"
-            }
-        },
-        "counts": {
-            "title": "Offering counts",
-            "intro": "Count the offering after a service and ask a second person to check it. The Treasurer posts confirmed counts to the ledger.",
-            "add": "New count",
-            "newTitle": "New offering count",
-            "editTitle": "Correct the count",
-            "detailTitle": "{service}, {date}",
-            "waiting": {
-                "title": "Waiting for a second person",
-                "empty": "No count is waiting."
-            },
-            "mine": {
-                "title": "My recent counts",
-                "empty": "You have not made a count yet."
-            },
-            "toPost": {
-                "title": "Confirmed, to post",
-                "empty": "No confirmed count is waiting to be posted."
-            },
-            "all": {
-                "title": "All counts",
-                "empty": "No count yet."
-            },
-            "status": {
-                "pending": "Waiting to be checked",
-                "mismatch": "Does not match",
-                "confirmed": "Confirmed",
-                "posted": "Posted"
-            },
-            "madeBy": "Counted by {name}",
-            "form": {
-                "serviceDate": "Service date",
-                "serviceName": "Service",
-                "serviceNameHint": "For example: Sunday service, 9am.",
-                "amounts": "Amounts by fund",
-                "fund": "Fund",
-                "amount": "Total amount (VND)",
-                "amountHint": "Whole đồng, for example 1.500.000.",
-                "removeLine": "Remove amount {n}",
-                "addLine": "Add another fund",
-                "note": "Note (optional)",
-                "total": "Total",
-                "send": "Send for checking",
-                "save": "Save",
-                "saving": "Saving…"
-            },
-            "detail": {
-                "amounts": "Amounts",
-                "total": "Total",
-                "note": "Note",
-                "people": "Who did what",
-                "madeAt": "Counted by {name}, {time}",
-                "confirmedAt": "Confirmed by {name}, {time}",
-                "postedAt": "Posted by {name}, {time}",
-                "someone": "a former user",
-                "mismatchNote": "What did not match",
-                "edit": "Correct the count",
-                "ownWaiting": "A second person must count again and confirm. You cannot confirm your own count.",
-                "ownMismatch": "The second person found a different amount. Correct the count, then it waits for checking again.",
-                "checkHint": "Count the offering again. If your total is the same, confirm it.",
-                "confirm": "Confirm the amounts",
-                "mismatch": "It does not match",
-                "mismatchLabel": "What is different?",
-                "mismatchHint": "For example: I counted 1.450.000 for the General fund.",
-                "sendMismatch": "Send back to {name}",
-                "cancel": "Cancel",
-                "postTitle": "Post to the ledger",
-                "postHint": "Each fund becomes one income entry dated the service day.",
-                "account": "Money account received into",
-                "post": "Post",
-                "noAccount": "Add a money account in finance settings first.",
-                "waitingConfirm": "Waiting for a second person to confirm.",
-                "waitingPost": "Confirmed. Waiting for the Treasurer to post it."
-            },
-            "done": {
-                "added": "Count sent for checking.",
-                "saved": "Count saved. It waits for checking again.",
-                "confirmed": "Count confirmed.",
-                "mismatch": "Sent back to the person who counted.",
-                "posted": "Count posted to the ledger."
             }
         },
         "ledger": {
@@ -1656,12 +851,10 @@
             },
             "donor": "Given by {name}",
             "voided": "Voided",
-            "closedMonth": "Month closed",
             "edit": "Correct",
             "someone": "a former user",
             "recordedAt": "By {name}, {time}",
             "voidedBy": "Voided by {name}, {time}",
-            "fromCount": "An offering count",
             "fromRequest": "Expense request: {purpose}",
             "form": {
                 "kind": "Kind",
@@ -1734,45 +927,9 @@
                 "savedNoFile": "Entry saved, but the receipt could not be attached. Check the file type and size, then add it below."
             }
         },
-        "periods": {
-            "title": "Accounting periods",
-            "intro": "Close a month once its ledger is checked: its entries become read-only. Months close in order; a closed month can be reopened with a reason.",
-            "months": "Months",
-            "empty": "No entry yet.",
-            "open": "Open",
-            "closed": "Closed",
-            "someone": "a former user",
-            "unposted": "{count, plural, one {# confirmed offering count not posted yet} other {# confirmed offering counts not posted yet}}",
-            "event": {
-                "close": "Closed by {name}, {time}",
-                "reopen": "Reopened by {name}, {time}"
-            },
-            "close": {
-                "button": "Close the month",
-                "label": "Close {month}",
-                "title": "Close {month}?",
-                "body": "Its entries become read-only: nothing can be added, corrected or voided until the month is reopened.",
-                "unposted": "{count, plural, one {# confirmed offering count of this month is not posted yet. Post it first, or it will have to go into an open month.} other {# confirmed offering counts of this month are not posted yet. Post them first, or they will have to go into an open month.}}",
-                "cancel": "Cancel",
-                "confirm": "Close the month"
-            },
-            "reopen": {
-                "button": "Reopen",
-                "label": "Reopen {month}",
-                "title": "Reopen {month}?",
-                "body": "Entries of the month can change again until it is closed again. The reopening and your reason are kept and shown on the monthly report.",
-                "reason": "Reason",
-                "cancel": "Cancel",
-                "confirm": "Reopen"
-            },
-            "done": {
-                "closed": "Month closed.",
-                "reopened": "Month reopened."
-            }
-        },
         "requests": {
             "title": "Expense requests",
-            "intro": "Ask for money a ministry or small group needs. A Core Team member, the Core Team Leader or the Head Unit approves it, then the Treasurer pays it.",
+            "intro": "Ask for money a ministry or small group needs. A Core Team member, the Core Team Leader or the Head Unit approves it, then it is paid from a fund.",
             "add": "New request",
             "newTitle": "New expense request",
             "newIntro": "Say what the money is for and about how much. You will see here when it is approved and paid.",
@@ -1810,7 +967,7 @@
             "rejectReason": "Why it was rejected",
             "waiting": "Waiting for a reviewer.",
             "waitingYours": "Waiting for a reviewer. You can cancel it until then.",
-            "waitingPay": "Approved. Waiting for the Treasurer to pay it.",
+            "waitingPay": "Approved. Waiting to be paid.",
             "fields": {
                 "amount": "About how much",
                 "group": "Ministry or group",
@@ -1976,7 +1133,7 @@
                 }
             },
             "emptyTitle": "No funds yet",
-            "emptyBody": "The Treasurer adds the church's funds in Finance settings.",
+            "emptyBody": "The Head Unit or the Core Team adds the church's funds in Finance settings.",
             "file": {
                 "reportTitle": "Finance report: {period}",
                 "expensesTitle": "Expenses: {period}",
@@ -1992,30 +1149,6 @@
                 "back": "Back to the report",
                 "print": "Print or save as PDF",
                 "hint": "In the print window, choose “Save as PDF” to keep a PDF file."
-            },
-            "comments": {
-                "title": "Comments",
-                "intro": "Questions and answers on this month's report. Comments never change the numbers; you can edit what you wrote, and nothing is deleted.",
-                "readOnly": "The Treasurer, the Head Unit, the Core Team Leader and the Core Team member the Treasury team reports to can comment here.",
-                "empty": "No comments yet.",
-                "write": "Write a comment",
-                "post": "Post comment",
-                "you": "(you)",
-                "formerUser": "A former user",
-                "edited": "edited",
-                "edit": "Edit",
-                "editLabel": "Edit your comment from {when}",
-                "editField": "Your comment",
-                "save": "Save",
-                "cancel": "Cancel"
-            },
-            "review": {
-                "title": "Checked",
-                "none": "Nobody has marked this month as checked yet.",
-                "by": "Checked by {name} on {time}",
-                "formerUser": "a former user",
-                "button": "Mark as checked",
-                "hint": "After you have gone through this month's report and its entries."
             }
         },
         "errors": {
@@ -2023,7 +1156,6 @@
             "notFound": "This item no longer exists. Reload the page.",
             "offeringFundTaken": "Another fund already receives offerings. Untick it on that fund first.",
             "archived": "That fund, money account or category is no longer in use.",
-            "closedMonth": "That month is closed. Ask someone who may reopen it.",
             "failed": "Something went wrong. Try again in a moment.",
             "nameRequired": "Enter a name.",
             "tooLong": "This is too long.",
@@ -2038,7 +1170,6 @@
             "fundTwice": "Each fund appears once.",
             "mismatchNoteRequired": "Say what does not match.",
             "stale": "Someone changed this count meanwhile. Reload the page and check the amounts again.",
-            "ownCount": "A second person must confirm your count.",
             "notWaiting": "This count is no longer waiting for this step. Reload the page.",
             "forbidden": "You cannot do this.",
             "network": "Could not reach the server. Your entries are still here: check the connection and try again.",
@@ -2050,221 +1181,23 @@
             "fileTooLarge": "The file is larger than 10 MB.",
             "fileWrongType": "Only PDF, JPG or PNG files.",
             "fileEmpty": "Choose a file.",
-            "earlierOpen": "Close the earlier months first.",
-            "laterClosed": "Reopen the later months first.",
             "commentRequired": "Write something first.",
             "commentTooLong": "A comment can be at most 2,000 characters."
         }
     },
-    "GroupLimits": {
-        "smallGroup": "This person is already in the cell group {groups}. Each person is in one cell group only: take them out of that group first.",
-        "ministry": "This person is already in two departments: {groups}. Each person joins at most two departments.",
-        "ministryLead": "This person is already lead or deputy of {groups}. Each person leads one department only; they can still join this one as a member."
-    },
-    "Attendance": {
-        "title": "Take attendance",
-        "intro": "Mark who came to your group's meeting. Each tap is saved at once.",
-        "kindLabel": "Kind of meeting",
-        "kinds": {
-            "sunday": "Sunday service",
-            "small_group": "Cell group meeting",
-            "ministry": "Department meeting"
-        },
-        "pickerLabel": "Choose the meeting",
-        "group": "Group",
-        "date": "Date",
-        "show": "Show",
-        "sundayHint": "you mark the members of your cell group",
-        "sundayHintSecretary": "you can mark and correct every cell group's roll",
-        "presentCount": "{count, plural, one {# present} other {# present}}",
-        "memberCount": "{count, plural, one {# member} other {# members}}",
-        "present": "Present",
-        "absent": "Absent",
-        "roles": {
-            "lead": "Lead",
-            "deputy": "Deputy",
-            "visitor": "Visitor"
-        },
-        "readOnly": {
-            "tooOld": "This meeting was more than 7 days ago. It can only be viewed.",
-            "beforeStart": "Attendance starts on {date}. Earlier meetings have no attendance.",
-            "future": "This day has not come yet."
-        },
-        "notTaken": "Not taken yet. Tap each person who came.",
-        "nobodyCame": "Nobody came",
-        "nobodyCameDone": "Taken: nobody came.",
-        "addVisitor": "Add someone from outside the group",
-        "markPresent": "Mark present",
-        "alreadyPresent": "Already marked present.",
-        "rowError": "Not saved.",
-        "errors": {
-            "closed": "This meeting can no longer be changed.",
-            "forbidden": "You do not take attendance for this group.",
-            "invalid": "Something in the request was not valid.",
-            "failed": "Check the connection and tap again."
-        },
-        "empty": {
-            "title": "No members in this group yet",
-            "body": "Add the members on the group page first.",
-            "action": "Open the group"
-        },
-        "settings": {
-            "title": "Attendance settings",
-            "intro": "Attendance is taken and counted from the start date on. Earlier meetings show \"-\", and nobody is counted absent before it.",
-            "formLabel": "Attendance start date",
-            "startDate": "Attendance start date",
-            "hint": "Usually the day the church starts using this site for attendance.",
-            "save": "Save",
-            "saved": "Saved.",
-            "errors": {
-                "invalid": "Give a valid date.",
-                "failed": "Could not save. Try again."
-            }
-        },
-        "sunday": {
-            "title": "Sunday service",
-            "intro": "Record the head count and the newcomers. Cell group leads mark their own members on Take attendance.",
-            "pickerLabel": "Choose the Sunday",
-            "date": "Sunday",
-            "show": "Show",
-            "readOnly": {
-                "tooOld": "This Sunday was more than 7 days ago. It can only be viewed.",
-                "beforeStart": "Attendance starts on {date}. Earlier Sundays have no attendance.",
-                "future": "This Sunday has not come yet."
-            },
-            "countsHeading": "Counts",
-            "headCount": "Everyone present",
-            "headCountHint": "One number for everyone in the service, guests included.",
-            "anonymousNewcomers": "Newcomers without details",
-            "addAnonymous": "Add one",
-            "removeAnonymous": "Take one off",
-            "anonymousHint": "Newcomers who did not want their details kept are only counted.",
-            "belowMarked": "The head count is smaller than the {count} people the cell groups marked present. Check it; you can still save.",
-            "saved": "Saved.",
-            "saveCounts": "Save counts",
-            "groupsHeading": "Cell group rolls",
-            "groupsIntro": "What each cell group marked on Take attendance. Open a roll to mark or correct it.",
-            "rollTaken": "Taken",
-            "rollNotTaken": "Not taken",
-            "openRoll": "Open roll",
-            "openRollLabel": "Open roll: {name}",
-            "present": "{count} present",
-            "markedTotal": "Marked present in the cell groups: {count}",
-            "newcomersHeading": "Newcomers",
-            "noNewcomers": "No newcomers recorded for this Sunday.",
-            "removeVisit": "Remove",
-            "removeVisitLabel": "Remove {name} from this Sunday",
-            "addNewcomer": "Record a newcomer",
-            "fields": {
-                "fullName": "Full name",
-                "phone": "Phone",
-                "email": "Email",
-                "note": "Note",
-                "consent": "They agree that the church keeps these details to keep in touch."
-            },
-            "matchesHeading": "Recorded before? Check these people:",
-            "matchVisits": "({count, plural, one {# visit} other {# visits}}, last {date})",
-            "sameNewcomer": "Same person: add this visit",
-            "newcomerSaved": "Newcomer recorded.",
-            "saveNewcomer": "Record newcomer",
-            "noConsentHint": "If they do not agree, do not record them here: use \"Add one\" under Counts.",
-            "errors": {
-                "stale": "Someone else saved this Sunday meanwhile. Reload the page.",
-                "closed": "This Sunday can no longer be changed.",
-                "forbidden": "You cannot record the Sunday service.",
-                "invalid": "Something in the form was not valid.",
-                "failed": "Could not save. Try again.",
-                "countInvalid": "Give a whole number, or leave it empty.",
-                "nameRequired": "Give their name.",
-                "nameTooLong": "The name is too long.",
-                "phoneTooLong": "The phone number is too long.",
-                "emailInvalid": "This email does not look right.",
-                "noteTooLong": "The note is too long.",
-                "consentRequired": "Tick this box only when they agree; without it, just count them.",
-                "contactRequired": "Give a phone number or an email."
-            }
-        },
-        "summary": {
-            "title": "Yearly attendance totals",
-            "intro": "For each person, how many times they were present and absent in a year. You see the groups you look after.",
-            "kindLabel": "Kind of meeting",
-            "pickerLabel": "Choose the year",
-            "year": "Year",
-            "show": "Show",
-            "export": "Download Excel",
-            "totalsLabel": "Sunday totals",
-            "services": "Sunday services recorded",
-            "headCount": "Total head count",
-            "newcomers": "Newcomers",
-            "listTitle": "{kind}, {year}",
-            "empty": "No one to show for this year.",
-            "columns": {
-                "name": "Name",
-                "groups": "Groups",
-                "present": "Present",
-                "absent": "Absent"
-            },
-            "card": "Present {present} · Absent {absent}",
-            "file": {
-                "sheet": "Attendance",
-                "name": "Attendance {kind} {year}",
-                "exportedAt": "Exported {time}",
-                "exportedBy": "By {name}"
-            }
-        }
-    },
-    "Newcomers": {
-        "title": "Newcomers",
-        "intro": "Friends who visited the church, to follow up and care for. Only the Secretary records them, on the Sunday service page.",
-        "listTitle": "Newcomers who visited",
-        "empty": "No newcomers recorded yet.",
-        "columns": {
-            "name": "Name",
-            "contact": "Contact",
-            "firstVisit": "First visit",
-            "lastVisit": "Last visit",
-            "visits": "Visits",
-            "note": "Note",
-            "actions": "Actions"
-        },
-        "cardVisits": "{count, plural, one {# visit} other {# visits}}: first {first}, last {last}",
-        "edit": "Edit",
-        "editLabel": "Edit {name}",
-        "editHeading": "Edit newcomer",
-        "editTitle": "Edit {name}",
-        "save": "Save",
-        "saved": "Saved.",
-        "editErrors": {
-            "notFound": "This newcomer is no longer there.",
-            "stale": "Someone else changed this newcomer meanwhile. Reload the page.",
-            "invalid": "Something in the form was not valid.",
-            "failed": "Could not save. Try again."
-        },
-        "erase": "Erase",
-        "eraseLabel": "Erase {name}",
-        "eraseTitle": "Erase this newcomer?",
-        "eraseBody": "Everything recorded about {name} is deleted, as they asked. Their visits still count in the Sunday totals, without a name. This cannot be undone.",
-        "eraseConfirm": "Erase",
-        "cancel": "Cancel",
-        "errors": {
-            "notFound": "This newcomer is no longer there.",
-            "failed": "Could not erase. Try again."
-        }
-    },
     "Events": {
         "title": "Events",
-        "intro": "Events you manage, and who registered for them.",
+        "intro": "Church events: add, edit, publish or cancel them.",
         "addButton": "Add event",
-        "listTitle": "Your events",
+        "listTitle": "Events",
         "empty": {
             "title": "No events yet",
-            "body": "Add an event to share it and take registrations."
+            "body": "Add an event to share it with the church."
         },
         "columns": {
             "title": "Event",
             "when": "When",
             "audience": "For",
-            "registrations": "Registrations",
             "state": "State"
         },
         "audiencePublic": "Public (on the website)",
@@ -2274,8 +1207,6 @@
             "published": "Published",
             "cancelled": "Cancelled"
         },
-        "seats": "{taken} of {capacity} seats · {waiting} waiting",
-        "noRegistration": "No registration",
         "done": {
             "added": "Event added.",
             "saved": "Saved.",
@@ -2283,6 +1214,7 @@
         },
         "newHeading": "Add event",
         "newIntro": "Times are in Vietnam time. Give at least one title.",
+        "detailTitle": "Event",
         "editHeading": "Edit event",
         "errors": {
             "forbidden": "You cannot manage this event.",
@@ -2290,11 +1222,6 @@
             "slugTaken": "Another event already uses this web address. Change it.",
             "stale": "Someone else saved this event meanwhile. Reload the page.",
             "notFound": "This event is no longer there.",
-            "hasRegistrations": "People registered for this event: cancel it instead.",
-            "closed": "Registration is closed for this event.",
-            "duplicate": "This person is already registered.",
-            "noFreeSeats": "No seat is free yet.",
-            "notFirst": "Someone else is first on the waiting list.",
             "failed": "Could not save. Try again.",
             "titleRequired": "Give a title in at least one language.",
             "titleTooLong": "The title is too long.",
@@ -2304,11 +1231,7 @@
             "timeRequired": "Give the date and time.",
             "timeInvalid": "Give a valid date and time.",
             "endsBeforeStart": "The end is before the start.",
-            "audienceRequired": "Choose who the event is for.",
-            "capacityInvalid": "Give a whole number from 1, or leave it empty.",
-            "questionsInvalid": "Check the questions.",
-            "labelRequired": "Give the question in at least one language.",
-            "labelTooLong": "The question is too long."
+            "audienceRequired": "Choose who the event is for."
         },
         "fields": {
             "titleEn": "Title (English)",
@@ -2319,162 +1242,38 @@
             "slug": "Web address",
             "startsAt": "Starts",
             "endsAt": "Ends (optional)",
-            "registrationDeadline": "Registration closes (optional)",
             "audience": "Who it is for",
             "published": "Published",
-            "registrationEnabled": "Take registrations",
-            "capacity": "Seats",
-            "labelEn": "Question {n} (English)",
-            "labelVi": "Question {n} (Vietnamese)",
-            "required": "An answer is needed"
+            "description": "Description"
         },
         "timeHint": "Vietnam time.",
         "audienceChoose": "Choose…",
         "slugHint": "The end of the event's web address, for example easter-2027.",
         "publishedHint": "Public events show on the website once published.",
-        "registrationHint": "People register on the event page; when it is full they go on a waiting list.",
-        "capacityHint": "Leave empty for no limit. Guests take a seat each.",
-        "questionsHeading": "Extra questions",
-        "questionsHint": "Up to {max} questions for people who register.",
-        "removeQuestion": "Remove",
-        "removeQuestionLabel": "Remove question {n}",
-        "addQuestion": "Add a question",
         "save": "Save",
         "add": "Add event",
         "cancel": "Go back",
         "lifecycleHeading": "Cancel or delete",
         "restore": "Bring back the event",
         "restoreTitle": "Bring back this event?",
-        "restoreBody": "It shows again as planned, with its registrations.",
+        "restoreBody": "It shows again as planned.",
         "cancelEvent": "Cancel the event",
         "cancelTitle": "Cancel this event?",
-        "cancelBody": "It stays here with its registrations, marked cancelled. Registration closes.",
+        "cancelBody": "It stays here, marked cancelled.",
         "delete": "Delete the event",
         "deleteTitle": "Delete this event?",
-        "deleteBody": "Nobody registered, so the event is deleted. This cannot be undone.",
-        "deleteHint": "People registered, so the event can be cancelled but not deleted.",
-        "registrations": {
-            "heading": "Registrations",
-            "seats": "{taken} of {capacity} seats taken",
-            "export": "Download Excel",
-            "search": "Find by name, email or phone",
-            "statusFilter": "Show",
-            "status": {
-                "all": "Everyone",
-                "registered": "Registered",
-                "waitlisted": "Waiting list",
-                "cancelled": "Cancelled"
-            },
-            "none": "No one to show.",
-            "purged": "(details removed after 90 days)",
-            "guests": "{count, plural, one {# guest} other {# guests}}",
-            "attendedLabel": "Came: {name}",
-            "attended": "Came",
-            "promoteLabel": "Move to registered: {name}",
-            "promote": "Move to registered",
-            "cancelLabel": "Cancel registration: {name}",
-            "cancel": "Cancel registration",
-            "cancelTitle": "Cancel this registration?",
-            "cancelBody": "{name} keeps no seat. The registration stays in the list, cancelled.",
-            "keep": "Keep it",
-            "noSeatHint": "No seat is free for them yet.",
-            "errors": {
-                "forbidden": "You cannot manage this event.",
-                "invalid": "Something in the form was not valid.",
-                "slugTaken": "Another event already uses this web address. Change it.",
-                "stale": "Someone else saved this event meanwhile. Reload the page.",
-                "notFound": "This event is no longer there.",
-                "hasRegistrations": "People registered for this event: cancel it instead.",
-                "closed": "Registration is closed for this event.",
-                "duplicate": "This person is already registered.",
-                "noFreeSeats": "No seat is free yet.",
-                "notFirst": "Someone else is first on the waiting list.",
-                "failed": "Could not save. Try again.",
-                "nameRequired": "Give their name.",
-                "nameTooLong": "The name is too long.",
-                "emailInvalid": "This email does not look right.",
-                "phoneTooLong": "The phone number is too long.",
-                "guestsInvalid": "From 0 to 20 guests.",
-                "contactRequired": "Give a phone number or an email."
-            },
-            "addHeading": "Add someone by hand",
-            "fields": {
-                "fullName": "Full name",
-                "email": "Email",
-                "phone": "Phone",
-                "guests": "Guests"
-            },
-            "added": {
-                "registered": "Registered.",
-                "waitlisted": "The event is full: added to the waiting list."
-            },
-            "add": "Add",
-            "columns": {
-                "name": "Name",
-                "email": "Email",
-                "phone": "Phone",
-                "guests": "Guests",
-                "status": "Status",
-                "attended": "Came",
-                "registeredAt": "Registered"
-            },
-            "yes": "Yes",
-            "no": "No",
-            "file": {
-                "title": "{title} ({when})",
-                "exportedAt": "Exported {time}",
-                "exportedBy": "By {name}",
-                "sheet": "Registrations",
-                "name": "Registrations {slug}"
-            }
-        }
+        "deleteBody": "The event is deleted. This cannot be undone."
     },
     "PublicEvents": {
         "title": "Events",
-        "description": "Upcoming events at Vision English Church, and how to sign up.",
+        "description": "Upcoming events at Vision English Church.",
         "intro": "Upcoming events. Everyone is welcome.",
         "empty": "No events are planned right now. Please check back soon.",
         "when": "When",
         "where": "Where",
-        "details": "Details and sign-up",
+        "details": "Details",
         "allEvents": "All events",
         "cancelled": "This event has been cancelled.",
-        "over": "This event is over.",
-        "registerTitle": "Sign up",
-        "closed": "Sign-up for this event is closed.",
-        "noRegistration": "No sign-up is needed. Just come.",
-        "fullName": "Full name",
-        "email": "Email",
-        "phone": "Phone",
-        "contactHint": "Give an email or a phone number (or both), so we can reach you about this event.",
-        "guests": "People coming with you",
-        "guestsHint": "Not counting yourself.",
-        "optional": "(optional)",
-        "consent": "I agree that the church keeps these details to contact me about this event. They are deleted 90 days after the event. See the <link>privacy policy</link>.",
-        "website": "Leave this field empty",
-        "submit": "Sign up",
-        "sending": "Sending…",
-        "registeredTitle": "You are signed up",
-        "registeredBody": "Thank you. We look forward to seeing you.",
-        "waitlistedTitle": "You are on the waiting list",
-        "waitlistedBody": "The event is full. If a place opens up, we will contact you.",
-        "duplicateTitle": "You have already signed up",
-        "duplicateBody": "We already have a sign-up with this email or phone for this event.",
-        "registerAnother": "Sign up someone else",
-        "errors": {
-            "nameRequired": "Please enter your full name.",
-            "nameTooLong": "The name is too long.",
-            "emailInvalid": "Please enter a valid email address.",
-            "phoneTooLong": "The phone number is too long.",
-            "contactRequired": "Please give an email or a phone number.",
-            "guestsInvalid": "Please enter a number from 0 to 20.",
-            "answerRequired": "Please answer this question.",
-            "answerTooLong": "The answer is too long (at most 500 characters).",
-            "consentRequired": "Please agree so that we can keep your details.",
-            "invalid": "Please check the form and try again.",
-            "closed": "Sign-up for this event has just closed.",
-            "limited": "Too many sign-ups were sent from here. Please try again later.",
-            "failed": "Your sign-up could not be sent. Please try again, or contact us."
-        }
+        "over": "This event is over."
     }
 }

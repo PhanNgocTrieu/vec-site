@@ -4,7 +4,7 @@ import { queryLocal } from "./helpers/db";
 import { hydrated } from "./helpers/hydration";
 import { signInAs, signedInClient } from "./helpers/supabase-session";
 
-// 006 T010 (spec US4, US5): the ledger. The Treasurer (Vietnamese) records income with a
+// The ledger. A Core Team member (Vietnamese, finance.record) records income with a
 // donor, an expense above the fund's balance (after a warning), corrects and voids it,
 // and records a transfer. Each run uses its own fund, so the totals other tests check
 // do not move. Nothing is deleted, so the rows stay (fake data on Supabase local).
@@ -18,7 +18,7 @@ const BANK = "eeeeeeee-0000-4000-8000-000000000202";
 const field = (page: Page, label: string, exact = false) =>
     page.getByLabel(label, { exact }).locator("visible=true");
 
-test("the Treasurer records income with a donor, an expense over the balance, corrects, voids and transfers", async ({
+test("a Core Team member records income with a donor, an expense over the balance, corrects, voids and transfers", async ({
     page,
     context,
     baseURL,
@@ -28,7 +28,7 @@ test("the Treasurer records income with a donor, an expense over the balance, co
     const [{ id: fund }] = queryLocal<{ id: string }>(
         `insert into public.funds (name_vi, sort_order) values ('${fundName}', 90) returning id`,
     );
-    await signInAs(context, fakeUsers.treasurer, baseURL!);
+    await signInAs(context, fakeUsers.deacon, baseURL!);
 
     // Income with a named donor, looked up by name.
     await page.goto("/admin/finance/ledger");
@@ -115,7 +115,7 @@ test("the Treasurer records income with a donor, an expense over the balance, co
     expect(Number(balance)).toBe(500000);
 });
 
-test("donors show to the Head Unit, never to the Secretary", async ({
+test("Staff read the ledger and its donors but record nothing", async ({
     page,
     context,
     baseURL,
@@ -124,27 +124,31 @@ test("donors show to the Head Unit, never to the Secretary", async ({
         `select id from public.finance_transactions
          where description = 'Bank transfer gift (fake)'`,
     );
-    await signInAs(context, fakeUsers.pastoral, baseURL!);
+    await signInAs(context, fakeUsers.secretary, baseURL!);
     await page.goto(`/admin/finance/ledger/${id}`);
     await expect(page.getByRole("main")).toContainText("Trần Thị Bích");
+    await expect(
+        page.getByRole("link", { name: "Correct", exact: true }),
+    ).toHaveCount(0);
+
+    await page.goto("/admin/finance/ledger");
+    await expect(
+        page.getByRole("heading", { level: 1, name: "Ledger" }),
+    ).toBeVisible();
+    await expect(
+        page.getByRole("link", { name: "Record income or expense" }),
+    ).toHaveCount(0);
+
+    await page.goto("/admin/finance/ledger/new");
+    await expect(page).toHaveURL(/\/admin\/forbidden$/);
 
     const { supabase } = await signedInClient(fakeUsers.secretary);
-    const { data } = await supabase
-        .from("finance_transactions")
-        .select("donor_person_id");
-    expect(data).toEqual([]);
-    const names = await supabase.rpc("finance_donor_names", {
-        p_ids: ["bbbbbbbb-0000-4000-8000-000000000002"],
+    const { error } = await supabase.from("finance_transactions").insert({
+        fund_id: "eeeeeeee-0000-4000-8000-000000000101",
+        account_id: CASH,
+        kind: "income",
+        amount: 1000,
+        occurred_on: "2026-01-01",
     });
-    expect(names.error?.code).toBe("42501");
-});
-
-test("the Secretary cannot open the ledger", async ({
-    page,
-    context,
-    baseURL,
-}) => {
-    await signInAs(context, fakeUsers.secretary, baseURL!);
-    await page.goto("/admin/finance/ledger");
-    await expect(page).toHaveURL(/\/admin\/forbidden$/);
+    expect(error).not.toBeNull();
 });

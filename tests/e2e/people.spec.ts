@@ -3,8 +3,8 @@ import { expect, test, type Page } from "@playwright/test";
 import { fakeUsers } from "@fake-data/fixtures/users";
 import { signInAs } from "./helpers/supabase-session";
 
-// 004 T008: the people list (spec US1). Seed: fake-data/seed/03-members.sql (13 active
-// people) and 04-groups.sql (the Leader leads the Hải Châu group: 4 people).
+// The people list (spec-structure.md 3.2): everyone with members.view reads it, Staff
+// included. Seed: fake-data/seed/03-members.sql (13 active people) and 04-groups.sql.
 test.skip(!process.env.SUPABASE_SECRET_KEY, "needs Supabase local");
 
 const names = (page: Page) =>
@@ -19,7 +19,7 @@ async function seriousViolations(page: Page) {
         .map((v) => ({ rule: v.id, targets: v.nodes.map((n) => n.target) }));
 }
 
-test("the Secretary searches without accents and filters", async ({
+test("Staff search without accents and filter", async ({
     page,
     context,
     baseURL,
@@ -33,7 +33,7 @@ test("the Secretary searches without accents and filters", async ({
     await page.getByLabel("Search").fill("nguyen van");
     await expect(page).toHaveURL(/\?q=nguyen\+van$/);
     await expect(names(page)).toHaveText(["Nguyễn Văn An", "Nguyễn Văn Bình"]);
-    // The household and groups show with each person.
+    // The groups show with each person.
     await expect(
         page
             .locator("[data-person]:visible")
@@ -60,58 +60,16 @@ test("the Secretary searches without accents and filters", async ({
     await expect(page).toHaveURL(/\/admin\/people$/);
 });
 
-test("a group lead looks up names across the church, without contact details (004 T026)", async ({
-    page,
-    context,
-    baseURL,
-}) => {
-    await signInAs(context, fakeUsers.leader, baseURL!);
-    await page.goto("/admin/people");
-    await expect(
-        page.getByRole("heading", { name: "Find a person" }),
-    ).toBeVisible();
-    // Nobody named Nguyễn is in the fake Leader's group.
-    await page.getByLabel("Search").fill("nguyen");
-    await page.getByRole("button", { name: "Find" }).click();
-    await expect(names(page)).toHaveText([
-        "Nguyễn Minh Khang",
-        "Nguyễn Văn An",
-        "Nguyễn Văn Bình",
-    ]);
-    await expect(page.getByRole("main")).not.toContainText("0900");
-    await expect(page.getByRole("main")).not.toContainText("@vision-fake.test");
-    await expect(page.getByRole("main").getByRole("link")).toHaveCount(0);
-});
-
-test("the Treasurer looks up names without contact details", async ({
+test("the list follows the reader's language", async ({
     page,
     context,
     baseURL,
 }) => {
     await signInAs(context, fakeUsers.treasurer, baseURL!);
     await page.goto("/admin/people");
-    await expect(page.getByRole("heading", { name: "Tra tên" })).toBeVisible();
-    await page.getByLabel("Tìm").fill("nguyen");
-    await page.getByRole("button", { name: "Tra" }).click();
-    await expect(names(page)).toHaveText([
-        "Nguyễn Minh Khang",
-        "Nguyễn Văn An",
-        "Nguyễn Văn Bình",
-    ]);
-    await expect(page.getByRole("main")).toContainText("Gia đình anh An (giả)");
-    await expect(page.getByRole("main")).not.toContainText("0900");
-    await expect(page.getByRole("main")).not.toContainText("@vision-fake.test");
+    await expect(page.getByRole("heading", { name: "Tín hữu" })).toBeVisible();
+    await expect(page.getByRole("status")).toHaveText("13 người");
     expect(await seriousViolations(page)).toEqual([]);
-});
-
-test("Media cannot open the people page", async ({
-    page,
-    context,
-    baseURL,
-}) => {
-    await signInAs(context, fakeUsers.media, baseURL!);
-    await page.goto("/admin/people");
-    await expect(page).toHaveURL(/\/admin\/forbidden$/);
 });
 
 test("the list has no serious accessibility problems and fits a 360px phone", async ({

@@ -14,54 +14,37 @@ import {
     ADDRESS_MAX,
     EMAIL_MAX,
     FULL_NAME_MAX,
-    MILESTONE_FOR_ACTIVITY,
     NOTE_MAX,
     OTHER_NAME_MAX,
     PHONE_MAX,
     personSchema,
-    todayIso,
     type PersonInput,
 } from "@/lib/validation/person";
-import {
-    createPerson,
-    requestPersonChange,
-    type PersonActionResult,
-} from "./actions";
+import { createPerson, updatePerson, type PersonActionResult } from "./actions";
 import { NATIVE_FIELD } from "@/components/ui/native-field";
 
 const FIELD = `${NATIVE_FIELD} w-full`;
 
 type TextField = Exclude<
     keyof PersonInput,
-    "gender" | "faith" | "activity" | "consent" | "addMilestone"
+    "gender" | "faith" | "activity" | "consent"
 >;
 
 /**
- * Add a person (no personId: back to the list when added) or ask for changes to one
- * (004 US2, US11, plan 4.1–4.3, D31): the same form, sent as a change request that
- * someone who oversees the person approves; then on to `doneHref`. Used on the people
- * pages and on My groups. `memberships`: the person's current groups and board roles,
- * named in the reminder shown when they stop being active.
+ * Add a person (no personId: back to the list when added) or edit one (back to the
+ * profile). `memberships`: the person's current groups, named in the reminder shown when
+ * they stop being active.
  */
 export function PersonForm({
     personId,
     version,
     defaults,
     memberships = [],
-    canMarkMilestones = false,
-    doneHref,
-    reloadHref,
 }: {
     personId?: string;
     version?: number;
     defaults: PersonInput;
     memberships?: string[];
-    /** milestones.manage (plan D32): offer the milestone that goes with leaving. */
-    canMarkMilestones?: boolean;
-    /** Where to go once a change request is sent. */
-    doneHref?: string;
-    /** This page, opened again with the current record (after a "stale" error). */
-    reloadHref?: string;
 }) {
     const t = useTranslations("Members");
     const router = useRouter();
@@ -74,15 +57,11 @@ export function PersonForm({
         formState: { errors },
     } = useForm<PersonInput>({
         resolver: zodResolver(personSchema),
-        defaultValues: {
-            ...defaults,
-            addMilestone: canMarkMilestones && defaults.addMilestone,
-        },
+        defaultValues: defaults,
     });
 
     const activity = watch("activity");
-    const addMilestone = watch("addMilestone");
-    // Only when the activity changes to inactive in this form (plan 4.3).
+    // Only when the activity changes to inactive in this form.
     const leaving = activity !== "active" && activity !== defaults.activity;
 
     const save = (confirmDuplicate: boolean) =>
@@ -91,14 +70,13 @@ export function PersonForm({
             startTransition(async () => {
                 const res =
                     personId && version !== undefined
-                        ? await requestPersonChange(personId, version, values)
+                        ? await updatePerson(personId, version, values)
                         : await createPerson(values, { confirmDuplicate });
                 setResult(res);
                 if (res.ok)
                     router.push(
                         personId
-                            ? (doneHref ??
-                                  `/admin/people/${personId}?done=sent`)
+                            ? `/admin/people/${personId}?done=saved`
                             : "/admin/people?done=added",
                     );
             });
@@ -196,9 +174,7 @@ export function PersonForm({
                     <p>{t(`errors.${result.error}`)}</p>
                     {result.error === "stale" && personId && (
                         <a
-                            href={
-                                reloadHref ?? `/admin/people/${personId}/edit`
-                            }
+                            href={`/admin/people/${personId}/edit`}
                             className="font-medium underline underline-offset-4"
                         >
                             {t("reload")}
@@ -223,8 +199,6 @@ export function PersonForm({
                                     {d.fullName}
                                 </Link>
                                 <span className="text-muted-foreground">
-                                    {" · "}
-                                    {d.householdName ?? t("noHousehold")}
                                     {" · "}
                                     {d.matches
                                         .map((m) =>
@@ -266,49 +240,13 @@ export function PersonForm({
                 {text("email", EMAIL_MAX, { type: "email" })}
             </div>
 
-            {leaving && (canMarkMilestones || memberships.length > 0) && (
-                <div
+            {leaving && memberships.length > 0 && (
+                <p
                     data-leaving
-                    className="border-line bg-surface-muted flex flex-col gap-3 rounded-md border p-3 text-sm"
+                    className="border-line bg-surface-muted rounded-md border p-3 text-sm"
                 >
-                    {canMarkMilestones && (
-                        <label className="flex items-center gap-2">
-                            <input
-                                type="checkbox"
-                                className="size-4"
-                                {...register("addMilestone")}
-                            />
-                            {t("leaving.addMilestone", {
-                                milestone: t(
-                                    `leaving.milestone.${MILESTONE_FOR_ACTIVITY[activity as "moved_away" | "deceased"]}`,
-                                ),
-                            })}
-                        </label>
-                    )}
-                    {canMarkMilestones && addMilestone && (
-                        <div className="flex max-w-xs flex-col gap-2">
-                            <Label htmlFor="milestoneOn">
-                                {t("fields.milestoneOn")}
-                            </Label>
-                            <Input
-                                id="milestoneOn"
-                                type="date"
-                                max={todayIso()}
-                                className="h-10"
-                                {...describe("milestoneOn")}
-                                {...register("milestoneOn")}
-                            />
-                            {error("milestoneOn")}
-                        </div>
-                    )}
-                    {memberships.length > 0 && (
-                        <p>
-                            {t("leaving.stillIn", {
-                                list: memberships.join(", "),
-                            })}
-                        </p>
-                    )}
-                </div>
+                    {t("leaving.stillIn", { list: memberships.join(", ") })}
+                </p>
             )}
 
             <div className="flex flex-col gap-2">
@@ -355,11 +293,7 @@ export function PersonForm({
                     className="h-10 px-4"
                     pending={pending}
                 >
-                    {pending
-                        ? t("saving")
-                        : personId
-                          ? t("sendRequest")
-                          : t("add")}
+                    {pending ? t("saving") : personId ? t("save") : t("add")}
                 </Button>
             </div>
         </form>

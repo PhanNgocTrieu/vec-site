@@ -1,17 +1,7 @@
-/**
- * Department meeting times (004 spec v1.6, plan D34): one weekly slot, and a warning
- * before someone joins a second department that meets at the same time.
- */
+/** Group meeting times (departments and cell groups): one weekly slot. */
 
 /** ISO weekday (1 = Monday … 7 = Sunday) and "HH:MM" times. */
 export type MeetingTime = { weekday: number; start: string; end: string };
-
-/** A department in the way of a new member's time. */
-export type ScheduleConflict = {
-    nameEn: string | null;
-    nameVi: string | null;
-    meeting: MeetingTime;
-};
 
 type MeetingColumns = {
     meeting_weekday: number | null;
@@ -37,19 +27,4 @@ export function meetingOf(row: MeetingColumns): MeetingTime | null {
         start: hhmm(row.meeting_start),
         end: hhmm(row.meeting_end),
     };
-}
-
-/** Rows of ministry_schedule_conflicts() as conflicts. */
-export function conflictsOf(
-    rows: (MeetingColumns & {
-        name_en: string | null;
-        name_vi: string | null;
-    })[],
-): ScheduleConflict[] {
-    return rows.flatMap((r) => {
-        const meeting = meetingOf(r);
-        return meeting
-            ? [{ nameEn: r.name_en, nameVi: r.name_vi, meeting }]
-            : [];
-    });
 }

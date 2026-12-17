@@ -1,5 +1,7 @@
 -- FAKE DATA ONLY. Loaded by `pnpm db:reset` (local) and on staging. Never on production.
--- Test accounts for 001-foundation: one per position, one per responsibility, plus edge cases.
+-- Test accounts: one per position, a System admin, plus edge cases (disabled, invited).
+-- Some keep the names of former responsibilities (treasurer, secretary...): they now
+-- hold only their position.
 -- Every email ends in @vision-fake.test; UUIDs are fixed so tests can reference them
 -- (mirrored in fake-data/fixtures/users.ts: keep both in sync).
 
@@ -26,7 +28,7 @@ insert into fake_users (id, email, full_name, position_code, status, locale) val
     ('aaaaaaaa-0000-4000-8000-000000000010', 'multi@vision-fake.test', 'Fake Media And Counter', 'staff', 'active', 'en'),
     ('aaaaaaaa-0000-4000-8000-000000000011', 'disabled@vision-fake.test', 'Fake Disabled Deacon', 'deacon', 'disabled', 'en'),
     ('aaaaaaaa-0000-4000-8000-000000000012', 'invited@vision-fake.test', 'Fake Invited Leader', 'leader', 'invited', 'en'),
-    -- 004 T019 (spec 004 v1.2): linked to Võ Văn Dũng, the Core Team Leader in 05-org-chart.sql.
+    -- Linked to Võ Văn Dũng (03-members.sql).
     ('aaaaaaaa-0000-4000-8000-000000000013', 'coreleader@vision-fake.test', 'Fake Core Team Leader', 'core_team_leader', 'active', 'en');
 
 -- Supabase Auth users (email sign-in by code works for active accounts in Mailpit).
@@ -67,10 +69,4 @@ select
 from fake_users;
 
 insert into public.user_responsibilities (user_id, responsibility_code) values
-    ('aaaaaaaa-0000-4000-8000-000000000005', 'treasurer'),
-    ('aaaaaaaa-0000-4000-8000-000000000006', 'secretary'),
-    ('aaaaaaaa-0000-4000-8000-000000000007', 'media'),
-    ('aaaaaaaa-0000-4000-8000-000000000008', 'offering_counter'),
-    ('aaaaaaaa-0000-4000-8000-000000000009', 'system_admin'),
-    ('aaaaaaaa-0000-4000-8000-000000000010', 'media'),
-    ('aaaaaaaa-0000-4000-8000-000000000010', 'offering_counter');
+    ('aaaaaaaa-0000-4000-8000-000000000009', 'system_admin');

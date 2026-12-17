@@ -19,7 +19,6 @@ const EMPTY: InviteInput = {
     email: "",
     locale: "en",
     positionCode: "",
-    titleIds: [],
     responsibilityCodes: [],
 };
 
@@ -32,11 +31,9 @@ const LANGUAGES = [
 export function InviteForm({
     positions,
     responsibilities,
-    titles,
 }: {
     positions: Option[];
     responsibilities: Option[];
-    titles: Option[];
 }) {
     const t = useTranslations("Invite");
     const [pending, startTransition] = useTransition();
@@ -73,10 +70,7 @@ export function InviteForm({
             ? { "aria-invalid": true, "aria-describedby": `${name}-error` }
             : {};
 
-    const checkboxes = (
-        name: "titleIds" | "responsibilityCodes",
-        options: Option[],
-    ) => (
+    const checkboxes = (name: "responsibilityCodes", options: Option[]) => (
         <div className="grid gap-2 sm:grid-cols-2">
             {options.map((o) => (
                 <label
@@ -201,16 +195,6 @@ export function InviteForm({
                     {t("responsibilities")}
                 </legend>
                 {checkboxes("responsibilityCodes", responsibilities)}
-            </fieldset>
-
-            <fieldset className="flex flex-col gap-2">
-                <legend className="mb-2 text-sm font-medium">
-                    {t("titles")}
-                </legend>
-                {checkboxes("titleIds", titles)}
-                <p className="text-muted-foreground text-sm">
-                    {t("titlesHint")}
-                </p>
             </fieldset>
 
             <div>

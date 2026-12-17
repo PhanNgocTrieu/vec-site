@@ -1,5 +1,6 @@
 import { LogOut } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
+import Link from "next/link";
 import { setAdminLocale, signOut } from "@/app/(admin)/admin/actions";
 import { Button } from "@/components/ui/button";
 import { InitialsAvatar } from "@/components/ui/initials-avatar";
@@ -10,7 +11,7 @@ import type { NavItem } from "./nav-items";
 /**
  * Top bar of the admin shell (specs/ui-system/patterns.md A): sidebar toggle from lg
  * (010 US7), menu button below lg, the
- * signed-in person, language switch and sign-out.
+ * signed-in person (opens their personal information), language switch and sign-out.
  */
 export async function AdminHeader({
     userId,
@@ -31,10 +32,16 @@ export async function AdminHeader({
         >
             <SidebarToggle />
             <MobileNav items={items} />
-            <p className="flex min-w-0 flex-1 items-center gap-3 font-medium">
-                <InitialsAvatar id={userId} name={fullName} />
-                <span className="truncate">{fullName}</span>
-            </p>
+            <div className="flex min-w-0 flex-1">
+                <Link
+                    href="/admin/account"
+                    className="hover:bg-surface-muted focus-visible:ring-ring flex min-h-11 min-w-0 items-center gap-3 rounded-md px-2 font-medium outline-none focus-visible:ring-2"
+                >
+                    <InitialsAvatar id={userId} name={fullName} />
+                    <span className="truncate">{fullName}</span>
+                    <span className="sr-only">{t("accountLink")}</span>
+                </Link>
+            </div>
             <form action={setAdminLocale}>
                 <input
                     type="hidden"

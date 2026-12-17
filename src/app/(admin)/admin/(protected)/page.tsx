@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import { getFormatter, getTranslations } from "next-intl/server";
 import {
-    ClipboardCheck,
     Contact,
-    HeartHandshake,
     UserPlus,
     UserRound,
     UsersRound,
@@ -16,7 +14,6 @@ import {
 } from "@/components/admin/QuickActions";
 import { StatCard } from "@/components/admin/StatCard";
 import { can, requireActiveUser } from "@/lib/auth/permissions";
-import { myGroupOverview } from "@/lib/members/my-groups";
 import { createClient } from "@/lib/supabase/server";
 
 // Admin pages render per request (see the admin layout).
@@ -56,8 +53,8 @@ async function count(
 }
 
 /**
- * Dashboard (010 US4, plan D11): a greeting, figures the user may see (each read through
- * the same RLS as its list page) and shortcuts filtered by permission.
+ * Dashboard: a greeting, figures the user may see (each read through the same RLS as its
+ * list page) and shortcuts filtered by permission.
  */
 export default async function AdminHome() {
     const user = await requireActiveUser();
@@ -65,7 +62,7 @@ export default async function AdminHome() {
     const tAdmin = await getTranslations("Admin");
     const format = await getFormatter();
 
-    // Signed in, but no position or responsibility that opens the admin (Staff with none: US3).
+    // Signed in, but no position or responsibility that opens the admin.
     if (!can(user, "admin.access")) {
         return (
             <EmptyState
@@ -79,7 +76,7 @@ export default async function AdminHome() {
     }
 
     const supabase = await createClient();
-    const [members, groups, pending, myGroups] = await Promise.all([
+    const [members, groups] = await Promise.all([
         can(user, "members.view")
             ? count(
                   "members",
@@ -98,44 +95,15 @@ export default async function AdminHome() {
                       .is("archived_at", null),
               )
             : null,
-        can(user, "member_changes.review")
-            ? supabase
-                  .rpc("pending_member_change_count")
-                  .then(({ data, error }) => {
-                      if (error) {
-                          console.error(
-                              "Dashboard pending count failed:",
-                              error.code,
-                          );
-                          return null;
-                      }
-                      return data;
-                  })
-            : null,
-        // Groups the user leads or looks after, as in the menu (004 D30).
-        myGroupOverview(supabase).then(
-            (g) => g,
-            (error: { code?: string }) => {
-                console.error("Dashboard my groups failed:", error.code);
-                return null;
-            },
-        ),
     ]);
 
     const quick: (QuickAction & { show: boolean })[] = [
         {
-            show: can(user, "members.create"),
+            show: can(user, "members.manage"),
             href: "/admin/people/new",
             icon: UserPlus,
             label: t("quick.addPerson"),
             description: t("quick.addPersonNote"),
-        },
-        {
-            show: can(user, "member_changes.review"),
-            href: "/admin/member-changes",
-            icon: ClipboardCheck,
-            label: t("quick.review"),
-            description: t("quick.reviewNote"),
         },
         {
             show: can(user, "users.manage"),
@@ -187,28 +155,6 @@ export default async function AdminHome() {
                         value={format.number(groups)}
                         note={t("stats.groupsNote")}
                         href="/admin/cell-groups"
-                    />
-                )}
-                {pending !== null && (
-                    <StatCard
-                        icon={ClipboardCheck}
-                        label={t("stats.pending")}
-                        value={format.number(pending)}
-                        note={t("stats.pendingNote")}
-                        href="/admin/member-changes"
-                    />
-                )}
-                {myGroups && myGroups.length > 0 && (
-                    <StatCard
-                        icon={HeartHandshake}
-                        label={t("stats.myGroups")}
-                        value={format.number(myGroups.length)}
-                        note={t("stats.myGroupsNote")}
-                        href={
-                            myGroups.some((g) => g.kind === "small_group")
-                                ? "/admin/my-cell-groups"
-                                : "/admin/my-departments"
-                        }
                     />
                 )}
             </section>

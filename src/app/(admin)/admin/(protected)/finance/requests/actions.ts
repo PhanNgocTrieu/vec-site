@@ -118,7 +118,7 @@ export async function reviewRequest(
         : { ok: true };
 }
 
-/** The Treasurer pays an approved request: an expense in the ledger, linked to it. */
+/** Someone with finance.record pays an approved request: an expense in the ledger, linked to it. */
 export async function payRequest(
     id: string,
     input: PayRequestInput,

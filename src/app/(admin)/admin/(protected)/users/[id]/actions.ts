@@ -6,8 +6,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 import { userEditSchema, type UserEditInput } from "@/lib/validation/user-edit";
 
-export type UserActionError =
-    "invalid" | "notFound" | "lastManager" | "hiddenTitle" | "failed";
+export type UserActionError = "invalid" | "notFound" | "lastManager" | "failed";
 export type UserActionResult =
     { ok: true } | { ok: false; error: UserActionError };
 
@@ -24,10 +23,7 @@ function failure(code: string | undefined, context: string): UserActionResult {
             return { ok: false, error: "lastManager" };
         case "P0002":
             return { ok: false, error: "notFound" };
-        // update_user_access(): a hidden title cannot be newly assigned.
-        case "22023":
-            return { ok: false, error: "hiddenTitle" };
-        // Unknown position, responsibility or title.
+        // Unknown position or responsibility.
         case "23503":
             return { ok: false, error: "invalid" };
         default:
@@ -37,8 +33,8 @@ function failure(code: string | undefined, context: string): UserActionResult {
 }
 
 /**
- * Changes a user's name, position, responsibilities and titles (users.manage), in one
- * transaction through update_user_access() (plan section 4.2). The new rights apply from
+ * Changes a user's name, position and responsibilities (users.manage), in one
+ * transaction through update_user_access(). The new rights apply from
  * the user's next page load: every page reads them again.
  */
 export async function updateUser(
@@ -57,7 +53,6 @@ export async function updateUser(
         new_full_name: v.fullName,
         new_position_code: v.positionCode,
         new_responsibility_codes: v.responsibilityCodes,
-        new_title_ids: v.titleIds,
     });
     return error ? failure(error.code, "Update user") : { ok: true };
 }

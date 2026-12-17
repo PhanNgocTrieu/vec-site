@@ -2,11 +2,10 @@ import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 import { readSheet } from "read-excel-file/node";
 import { fakeUsers } from "@fake-data/fixtures/users";
-import { hydrated } from "./helpers/hydration";
-import { personPage, signInAs } from "./helpers/supabase-session";
+import { signInAs } from "./helpers/supabase-session";
 
-// 006 T013 (spec US9, US10; plan D16–D18): finance reports. November 2026 of the fake
-// seed is closed, so its numbers never move while other tests write into December.
+// Finance reports. Other tests write only into their own funds or into the current month,
+// so the numbers of November 2026 in the fake seed never move.
 // General fund in November: opening entries 25,000,000; income 5,500,000; spending
 // 3,800,000; 1,000,000 moved to Missions; closing 25,700,000; one gift voided.
 test.skip(!process.env.SUPABASE_SECRET_KEY, "needs Supabase local");
@@ -24,7 +23,7 @@ async function download(page: Page, link: string) {
     return { name: file.suggestedFilename(), rows };
 }
 
-test("the Treasurer reads a closed month: funds, categories, voided entries, comments", async ({
+test("Staff read a month: funds, categories, voided entries", async ({
     page,
     context,
     baseURL,
@@ -39,12 +38,6 @@ test("the Treasurer reads a closed month: funds, categories, voided entries, com
     ).toHaveAttribute("aria-current", "true");
 
     await page.goto(NOVEMBER);
-    await expect(page.locator("[data-period-status]")).toContainText(
-        "Đã khóa sổ",
-    );
-    await expect(page.locator("[data-period-status]")).toContainText(
-        "Fake Treasurer",
-    );
     const funds = page.getByRole("region", { name: /Các quỹ/ });
     const general = funds
         .locator(`[data-fund="${GENERAL}"]`)
@@ -65,97 +58,6 @@ test("the Treasurer reads a closed month: funds, categories, voided entries, com
     await expect(
         page.getByRole("region", { name: /Bút toán đã hủy/ }),
     ).toContainText("Nhập trùng với khoản ngày 10/11.");
-    const comments = page.getByRole("region", { name: "Bình luận" });
-    await expect(comments).toContainText("Fake reply: yes");
-    await expect(comments).toContainText("Fake Core Team Leader");
-    await expect(comments).toContainText("Fake Treasurer (bạn)");
-});
-
-test("comments and checking: the Core Team Leader asks and checks, the Treasurer answers, Core Team reads", async ({
-    page,
-    context,
-    browser,
-    baseURL,
-}, testInfo) => {
-    // A month of its own for each run and project: each person checks a month once.
-    const run = `${testInfo.project.name}-${Date.now()}`;
-    const year = 2000 + Math.floor(Math.random() * 25);
-    const month = `${year}-${String(1 + Math.floor(Math.random() * 12)).padStart(2, "0")}`;
-    const url = `/admin/finance/reports?period=month&month=${month}`;
-
-    await signInAs(context, fakeUsers.coreLeader, baseURL!);
-    await page.goto(url);
-    const comments = page.getByRole("region", { name: "Comments" });
-    await expect(comments).toContainText("No comments yet.");
-    await hydrated(page, "#report-comments");
-    await comments.getByRole("button", { name: "Post comment" }).click();
-    await expect(comments.getByRole("alert")).toHaveText(
-        "Write something first.",
-    );
-    await comments
-        .getByLabel("Write a comment")
-        .fill(`Why is rent higher? (fake ${run})`);
-    await comments.getByRole("button", { name: "Post comment" }).click();
-    await expect(comments.locator("[data-comment]")).toHaveCount(1);
-    await expect(comments).toContainText(`Why is rent higher? (fake ${run})`);
-    await expect(comments).toContainText("Fake Core Team Leader (you)");
-
-    const review = page.getByRole("region", { name: "Checked" });
-    await expect(review).toContainText(
-        "Nobody has marked this month as checked yet.",
-    );
-    await review.getByRole("button", { name: "Mark as checked" }).click();
-    await expect(review).toContainText("Checked by Fake Core Team Leader");
-    await expect(
-        review.getByRole("button", { name: "Mark as checked" }),
-    ).toHaveCount(0);
-
-    // The Treasurer answers.
-    const treasurer = await personPage(
-        browser,
-        testInfo,
-        fakeUsers.treasurer,
-        baseURL!,
-    );
-    try {
-        await treasurer.page.goto(url);
-        await hydrated(treasurer.page, "#report-comments");
-        const thread = treasurer.page.getByRole("region", {
-            name: "Bình luận",
-        });
-        await expect(thread).toContainText(`Why is rent higher? (fake ${run})`);
-        await thread
-            .getByLabel("Viết bình luận")
-            .fill(`Trả lời giả: thêm tiền điện ${run}`);
-        await thread.getByRole("button", { name: "Gửi bình luận" }).click();
-        await expect(thread.locator("[data-comment]")).toHaveCount(2);
-    } finally {
-        await treasurer.context.close();
-    }
-
-    // A Core Team member the Treasury team does not report to reads, but does not write.
-    const deacon = await personPage(
-        browser,
-        testInfo,
-        fakeUsers.deacon,
-        baseURL!,
-    );
-    try {
-        await deacon.page.goto(url);
-        const thread = deacon.page.getByRole("region", { name: "Bình luận" });
-        await expect(thread).toContainText(
-            `Trả lời giả: thêm tiền điện ${run}`,
-        );
-        await expect(thread).toContainText("Thủ quỹ, Head Unit");
-        await expect(thread.getByLabel("Viết bình luận")).toHaveCount(0);
-        const checked = deacon.page.getByRole("region", { name: "Đối chiếu" });
-        await expect(checked).toContainText(
-            "Fake Core Team Leader đã đối chiếu",
-        );
-        await expect(checked.getByRole("button")).toHaveCount(0);
-    } finally {
-        await deacon.context.close();
-    }
 });
 
 test("Excel files: the monthly report and the expenses of a quarter, with numbers that add up", async ({
@@ -318,20 +220,25 @@ test("the year: a chart, twelve months and one fund at a time", async ({
     await expect(page).toHaveURL(/period=quarter&year=2026&quarter=4/);
 });
 
-test("people without the full finance view get neither the reports nor the files", async ({
+test("an account without admin access gets neither the reports nor the files", async ({
     page,
     context,
     baseURL,
 }) => {
-    await signInAs(context, fakeUsers.secretary, baseURL!);
+    await signInAs(
+        context,
+        `reports-noaccess-${Date.now()}@vision-fake.test`,
+        baseURL!,
+    );
     await page.goto(NOVEMBER);
-    await expect(page).toHaveURL(/\/admin\/forbidden/);
+    await expect(page).not.toHaveURL(/\/admin\/finance\/reports/);
     const file = await page.request.get(
         "/admin/finance/reports/export?kind=report&period=month&month=2026-11",
     );
-    expect(file.status()).toBe(403);
+    // Refused, or sent to the sign-in page: never the file.
+    expect(file.headers()["content-type"] ?? "").not.toContain("spreadsheetml");
     await page.goto(
         "/admin/finance/reports/print?kind=expenses&period=quarter&year=2026&quarter=4",
     );
-    await expect(page).toHaveURL(/\/admin\/forbidden/);
+    await expect(page).not.toHaveURL(/\/admin\/finance\/reports/);
 });

@@ -16,17 +16,14 @@ import { todayInVietnam } from "@/lib/finance/periods";
 import {
     isFuture,
     periodQuery,
-    periodRange,
     reportPeriod,
     shiftPeriod,
     switchKind,
     type ReportPeriod,
 } from "@/lib/finance/report";
 import { cn } from "@/lib/utils";
-import { loadMonthNotes, loadReport } from "./data";
+import { loadReport } from "./data";
 import { periodTitle } from "./labels";
-import { PeriodStatus } from "./PeriodStatus";
-import { MonthReview, ReportComments } from "./ReportComments";
 import { ReportView } from "./ReportView";
 
 // Admin pages render per request (see the admin layout).
@@ -40,25 +37,21 @@ export async function generateMetadata(): Promise<Metadata> {
 const KINDS = ["month", "quarter", "year"] as const;
 
 /**
- * Finance reports (006 US9, US10; plan D16–D18): a month, a quarter or a year, by fund
- * and category, voided entries apart; Excel and a print page for PDF; on a month, whether
- * it is closed or was reopened, who checked it, and the comments. finance.view only:
- * everyone else has the totals on the finance overview.
+ * Finance reports: a month, a quarter or a year, by fund and category, voided entries
+ * apart; Excel and a print page for PDF (finance.view).
  */
 export default async function FinanceReportsPage({
     searchParams,
 }: PageProps<"/admin/finance/reports">) {
-    const user = await requirePermission("finance.view");
+    await requirePermission("finance.view");
     const t = await getTranslations("Finance.reports");
     const locale = await getLocale();
     const params = await searchParams;
     const today = todayInVietnam();
     const period = reportPeriod(params, today);
-    const month = period.kind === "month" ? periodRange(period).from : null;
 
-    const [report, notes, title] = await Promise.all([
+    const [report, title] = await Promise.all([
         loadReport(period, locale),
-        month ? loadMonthNotes(month, user.id) : null,
         periodTitle(period),
     ]);
 
@@ -175,7 +168,6 @@ export default async function FinanceReportsPage({
                 actions={files}
             />
             {periodNav}
-            {notes && <PeriodStatus notes={notes} />}
             {report.funds.length === 0 ? (
                 <div className="border-line bg-surface rounded-card border">
                     <EmptyState
@@ -194,20 +186,6 @@ export default async function FinanceReportsPage({
                         fundHref={(fund) => href(period, fund)}
                     />
                 </>
-            )}
-            {notes && month && (
-                <div className="grid gap-6 lg:grid-cols-[1fr_2fr]">
-                    <MonthReview
-                        month={month.slice(0, 7)}
-                        reviews={notes.reviews}
-                        canReview={notes.canComment}
-                    />
-                    <ReportComments
-                        month={month.slice(0, 7)}
-                        comments={notes.comments}
-                        canComment={notes.canComment}
-                    />
-                </div>
             )}
         </div>
     );

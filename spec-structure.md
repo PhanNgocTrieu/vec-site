@@ -24,7 +24,8 @@ Ký hiệu trong tài liệu:
 |---|---|
 | Public page | **Coming soon**: trang chủ là trang "Coming soon"; ẩn các trang khác (about, visit, give, contact) |
 | Admin | Trọng tâm. Menu theo 6 nhóm: Dashboard, Management, Operation, Invoice, Functions, Settings. **Chỉ có các tính năng ở mục 3** |
-| Tính năng cũ không có ở mục 3 | **Xóa hẳn** code, bảng dữ liệu, test: plans, visits, my-tasks, điểm danh, người mới, gia đình, cột mốc, yêu cầu sửa hồ sơ, sơ đồ tổ chức, chức danh, trang nhật ký, các trang "my-*", đếm tiền dâng, kỳ kế toán, style guide, member portal |
+| Tính năng cũ không có ở mục 3 | **Xóa hẳn** code, bảng dữ liệu, test: plans, visits, my-tasks, điểm danh, người mới, gia đình, cột mốc, yêu cầu sửa hồ sơ, sơ đồ tổ chức, chức danh, trang nhật ký, các trang "my-*", đếm tiền dâng, kỳ kế toán, style guide, member portal, ghi chú mục vụ, bình luận nhóm, giới hạn số nhóm, xuất/xóa hồ sơ theo yêu cầu, bình luận và duyệt báo cáo quỹ, đăng ký tham dự sự kiện |
+| Database | **Làm lại từ đầu**: gộp các migration cũ thành một migration nền chỉ có phần được giữ, quyền theo mục 4. Production xóa schema cũ rồi áp migration mới, tạo lại System admin bằng `pnpm bootstrap:admin` |
 | Unit test (Vitest) | **Loại bỏ** (tốn thời gian). Xem mục 7 |
 | Song ngữ, key, đăng nhập và email, bảo mật | **Giữ nguyên** (mục 2) |
 
@@ -130,10 +131,10 @@ Chỉ gồm các mục dưới đây. Mỗi mục ghi trạng thái so với cod
 |---|---|---|
 | **Members** | Tất cả thành viên trong Hội Thánh | [có sẵn] `/admin/people` |
 | **Ban lãnh đạo (Leader Team)** | Quản lý thông tin ban lãnh đạo: Head Unit, Core Team và Staffs; là thành viên được bổ nhiệm vai trò khác (phần Roles); quản lý danh sách thông tin về vai trò của các staff | [mới] |
-| **Quỹ** | Quỹ tự trị, Quỹ truyền giáo, Quỹ kêu gọi; nhập xuất In/Out theo từng quỹ; xuất báo cáo quỹ kèm diagram/chart | [một phần] `/admin/finance` (sổ thu chi, báo cáo); biểu đồ: [mới] |
-| **Departments** | Quản trị thành viên ban ngành: Worship Team, Media Team, Translating Team, Treasurer Team (thông tin và kế hoạch của từng ban); ban mới được thêm vào khi tạo ở Functions → Departments | [một phần] `/admin/departments`; kế hoạch của ban: [mới] |
-| **Events** | Quản lý sự kiện diễn ra (thêm, xóa, sửa): tạo nội dung, quản lý danh sách | [có sẵn] `/admin/events` |
-| **Cell groups** | Quản lý danh sách nhóm nhỏ | [có sẵn] `/admin/cell-groups` |
+| **Quỹ** | Quỹ tự trị, Quỹ truyền giáo, Quỹ kêu gọi; nhập xuất In/Out theo từng quỹ, có **người dâng** và **biên nhận** (chứng từ); xuất báo cáo quỹ kèm diagram/chart. Không có bình luận, duyệt báo cáo | [một phần] `/admin/finance` (sổ thu chi, báo cáo); biểu đồ: [mới] |
+| **Departments** | Quản trị thành viên ban ngành: Worship Team, Media Team, Translating Team, Treasurer Team (thông tin, **giờ nhóm** và kế hoạch của từng ban); ban mới được thêm vào khi tạo ở Functions → Departments. Một người tham gia bao nhiêu ban cũng được | [một phần] `/admin/departments`; kế hoạch của ban: [mới] |
+| **Events** | Quản lý sự kiện diễn ra (thêm, xóa, sửa): tạo nội dung, quản lý danh sách. Không có đăng ký tham dự | [có sẵn] `/admin/events` |
+| **Cell groups** | Quản lý danh sách nhóm nhỏ, **giờ nhóm** của từng nhóm. Một người tham gia bao nhiêu nhóm cũng được | [có sẵn] `/admin/cell-groups` |
 | **Documents** | Tạo, quản lý, phân loại, xuất tài liệu. Gồm hai phần: (1) **các văn bản của Hội Thánh** (Programs, Appeal...); (2) **các bản ghi được tạo**: Meeting notes, Department notes, Cell group notes... (ghi nội dung, lưu được, xuất PDF để lưu hoặc gửi; thay cho mục Meetings) | [mới] |
 
 ### 3.3 Operation
@@ -331,6 +332,14 @@ tests/unit/                           # [bỏ]
 8. Thay đổi chưa commit của nhánh `feat/009-calendar`: **bỏ hết** (kể cả chế độ sáng/tối; sáng/tối làm lại sau).
 9. Meetings gộp vào **Documents** (phần "các bản ghi được tạo").
 10. Events chỉ có ở **Management** (bỏ Events trong Operation).
+
+### Chốt 2026-12-18
+
+11. Database **làm lại từ đầu** bằng một migration nền (xem mục 1).
+12. Bỏ: ghi chú mục vụ, bình luận nhóm, xuất/xóa hồ sơ theo yêu cầu (hồ sơ chỉ có thông tin cơ bản), bình luận và duyệt báo cáo quỹ, đăng ký tham dự sự kiện.
+13. Không giới hạn số nhóm / ban ngành mỗi người.
+14. Giờ nhóm: giữ, sửa ở trang quản trị của từng ban ngành / nhóm nhỏ.
+15. Quỹ: giữ người dâng và biên nhận (chứng từ).
 
 Lưu ý thêm mục Documents bao gồm 2 cái:
 - các văn bản của Hội Thánh

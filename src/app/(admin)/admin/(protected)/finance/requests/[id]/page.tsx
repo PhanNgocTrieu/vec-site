@@ -42,7 +42,7 @@ const DONE = [
 /**
  * One expense request (006 US7): what it is for, who asked, who reviewed and paid. The
  * requester cancels it while pending; a reviewer who is not the requester approves or
- * rejects it; the Treasurer pays an approved one. The database checks each step again.
+ * rejects it; finance.record pays an approved one. The database checks each step again.
  */
 export default async function ExpenseRequestPage({
     params,

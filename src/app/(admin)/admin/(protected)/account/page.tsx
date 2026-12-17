@@ -17,10 +17,9 @@ export async function generateMetadata(): Promise<Metadata> {
 type Named = { name_en: string; name_vi: string; sort_order: number };
 
 /**
- * Personal information (004 US14, plan D29): the basic details of my own person record,
- * saved without approval (or a reminder when my account is not linked to one), then my
- * account settings: name and language (editable), email, position, responsibilities,
- * titles.
+ * Personal information: the basic details of my own person record (or a reminder when
+ * my account is not linked to one), then my account settings: name and language
+ * (editable), email, position, responsibilities.
  */
 export default async function AccountPage() {
     const user = await requireActiveUser();
@@ -32,7 +31,7 @@ export default async function AccountPage() {
 
     // Acting as the user: RLS lets everyone read their own assignments and the lookup tables.
     const supabase = await createClient();
-    const [position, responsibilities, titles, me] = await Promise.all([
+    const [position, responsibilities, me] = await Promise.all([
         supabase
             .from("positions")
             .select("name_en, name_vi, sort_order")
@@ -42,15 +41,10 @@ export default async function AccountPage() {
             .from("user_responsibilities")
             .select("responsibilities(name_en, name_vi, sort_order)")
             .eq("user_id", user.id),
-        supabase
-            .from("user_titles")
-            .select("titles(name_en, name_vi, sort_order)")
-            .eq("user_id", user.id),
         supabase.rpc("my_person").maybeSingle(),
     ]);
     if (position.error) throw position.error;
     if (responsibilities.error) throw responsibilities.error;
-    if (titles.error) throw titles.error;
     if (me.error) throw me.error;
     const person = me.data;
 
@@ -64,7 +58,6 @@ export default async function AccountPage() {
             t("responsibilities"),
             list(responsibilities.data.map((r) => r.responsibilities)),
         ],
-        [t("titles"), list(titles.data.map((r) => r.titles))],
     ];
 
     return (

@@ -1,32 +1,16 @@
 "use client";
 
 import {
-    CalendarCog,
-    CalendarDays,
-    ChevronDown,
-    Church,
-    ClipboardList,
-    ListChecks,
-    UserPlus,
     BookOpenText,
     Building2,
-    CalendarCheck,
+    CalendarDays,
     ChartColumn,
-    ClipboardCheck,
-    Coins,
+    ChevronDown,
     Contact,
-    Flag,
-    HeartHandshake,
     LayoutDashboard,
-    Milestone,
-    Network,
-    Palette,
     PiggyBank,
     ReceiptText,
-    ScrollText,
     Settings2,
-    Tags,
-    UserRound,
     Users,
     UsersRound,
     type LucideIcon,
@@ -53,41 +37,23 @@ import {
 
 const ICONS: Record<NavKey, LucideIcon> = {
     dashboard: LayoutDashboard,
-    orgChart: Network,
-    memberChanges: ClipboardCheck,
     people: Contact,
-    cellGroups: UsersRound,
-    departments: Building2,
-    attendance: ClipboardList,
-    sundayService: Church,
-    attendanceSummary: ListChecks,
-    events: CalendarDays,
-    newcomers: UserPlus,
     financeOverview: PiggyBank,
-    offeringCounts: Coins,
     ledger: BookOpenText,
-    expenseRequests: ReceiptText,
     financeReports: ChartColumn,
-    accountingPeriods: CalendarCheck,
     financeSettings: Settings2,
-    account: UserRound,
-    myMilestones: Milestone,
-    myCellGroups: HeartHandshake,
-    myDepartments: Building2,
-    titles: Tags,
+    departments: Building2,
+    events: CalendarDays,
+    cellGroups: UsersRound,
+    expenseRequests: ReceiptText,
     users: Users,
-    milestoneTypes: Flag,
-    attendanceSettings: CalendarCog,
-    auditLog: ScrollText,
-    styleGuide: Palette,
 };
 
 /**
- * Menu links by section (004 US13, plan D27; 010 US7, plan D16). Each section after the
- * first has a heading that opens or folds it; the section of the current page opens by
- * itself, the others stay as the user left them on this device. Serving and Attendance
- * & events are labelled groups inside Church. The current page is marked for screen
- * readers and highlighted.
+ * Menu links by section (spec-structure.md section 3). Each section after the first has a
+ * heading that opens or folds it; the section of the current page opens by itself, the
+ * others stay as the user left them on this device. The current page is marked for
+ * screen readers and highlighted.
  */
 export function AdminNav({
     items,
@@ -159,48 +125,14 @@ export function AdminNav({
                             aria-labelledby={folds ? headingId : undefined}
                             className="flex flex-col gap-1"
                         >
-                            {entries.map((item) => {
-                                if (!item.group)
-                                    return (
-                                        <NavLink
-                                            key={item.key}
-                                            item={item}
-                                            current={item.href === currentHref}
-                                            onNavigate={onNavigate}
-                                        />
-                                    );
-                                // A group's label comes once, before its entries.
-                                const members = entries.filter(
-                                    (e) => e.group === item.group,
-                                );
-                                if (item !== members[0]) return null;
-                                const groupId = `${id}-${item.group}`;
-                                return (
-                                    <li key={item.group}>
-                                        <p
-                                            id={groupId}
-                                            className="px-3 pt-1 pb-0.5 text-sm font-medium"
-                                        >
-                                            {t(`groups.${item.group}`)}
-                                        </p>
-                                        <ul
-                                            aria-labelledby={groupId}
-                                            className="flex flex-col gap-1 pl-4"
-                                        >
-                                            {members.map((m) => (
-                                                <NavLink
-                                                    key={m.key}
-                                                    item={m}
-                                                    current={
-                                                        m.href === currentHref
-                                                    }
-                                                    onNavigate={onNavigate}
-                                                />
-                                            ))}
-                                        </ul>
-                                    </li>
-                                );
-                            })}
+                            {entries.map((item) => (
+                                <NavLink
+                                    key={item.key}
+                                    item={item}
+                                    current={item.href === currentHref}
+                                    onNavigate={onNavigate}
+                                />
+                            ))}
                         </ul>
                     </div>
                 );

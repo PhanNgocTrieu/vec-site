@@ -8,7 +8,7 @@ import { Label } from "@/components/ui/label";
 import type { PersonChoice } from "@/lib/members/lookup";
 
 /**
- * Find a person by name and choose one (adding to a household or a group). `children`
+ * Find a person by name and choose one (adding to a group, naming a donor). `children`
  * renders what comes after the choice (relation or role, the add button); call `done`
  * once added to start over.
  */
@@ -85,13 +85,7 @@ export function PersonPicker({
                             key={p.id}
                             className="flex flex-wrap items-center justify-between gap-2 text-sm"
                         >
-                            <span>
-                                {p.fullName}
-                                <span className="text-muted-foreground">
-                                    {" · "}
-                                    {p.householdName ?? t("noHousehold")}
-                                </span>
-                            </span>
+                            <span>{p.fullName}</span>
                             <Button
                                 type="button"
                                 variant="outline"

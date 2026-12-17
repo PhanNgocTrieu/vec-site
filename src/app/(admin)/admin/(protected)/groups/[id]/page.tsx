@@ -3,17 +3,13 @@ import { PageHeader } from "@/components/admin/PageHeader";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { z } from "zod";
-import { can, requireAnyPermission } from "@/lib/auth/permissions";
-import { GROUP_PAGE_PERMISSIONS } from "@/lib/members/access";
-import { groupComments } from "@/lib/members/group-comments";
-import { canEditGroup } from "@/lib/members/group-scope";
+import { can, requirePermission } from "@/lib/auth/permissions";
 import { createClient } from "@/lib/supabase/server";
 import {
     GROUP_ROLES,
     type GroupKind,
     type GroupRole,
 } from "@/lib/validation/group";
-import { GroupComments } from "@/components/admin/groups/GroupComments";
 import { meetingOf } from "@/lib/members/group-schedule";
 import { GroupForm } from "../GroupForm";
 import { GROUP_LIST_PATH } from "../GroupList";
@@ -28,16 +24,14 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * One group (004 US5): its current members by role, a warning without a lead, past
- * members. Whoever may edit it (plan D17: groups.manage, or Core Team for the ministries
- * reporting to them) adds people, changes roles, takes people out, edits and archives;
- * only groups.manage changes its kind. Group leads view it read-only (plan D24). Its
- * commenters (D21) see the comment thread.
+ * One group: its meeting time, current members by role, a warning without a lead, past
+ * members. groups.manage adds people, changes roles, takes people out, edits the details
+ * and meeting time, and archives; groups.view reads.
  */
 export default async function GroupPage({
     params,
 }: PageProps<"/admin/groups/[id]">) {
-    const user = await requireAnyPermission(GROUP_PAGE_PERMISSIONS);
+    const user = await requirePermission("groups.view");
     const { id } = await params;
     if (!z.uuid().safeParse(id).success) notFound();
     const t = await getTranslations("Groups");
@@ -46,7 +40,7 @@ export default async function GroupPage({
     const format = await getFormatter();
 
     const supabase = await createClient();
-    const canManage = await canEditGroup(supabase, id);
+    const canManage = can(user, "groups.manage");
     const { data: group, error } = await supabase
         .from("groups")
         .select(
@@ -56,14 +50,12 @@ export default async function GroupPage({
         .maybeSingle();
     if (error) throw error;
     if (!group) notFound();
-    // Names and roles through group_roster(): group leads may not read other groups'
-    // people records (plan D24).
+    // Names and roles through group_roster().
     const { data: roster, error: rosterError } = await supabase.rpc(
         "group_roster",
         { p_group_id: id },
     );
     if (rosterError) throw rosterError;
-    const comments = await groupComments(supabase, id);
     const name =
         (locale === "vi"
             ? (group.name_vi ?? group.name_en)
@@ -185,14 +177,6 @@ export default async function GroupPage({
                 </section>
             )}
 
-            {comments && (
-                <GroupComments
-                    groupId={group.id}
-                    comments={comments}
-                    closed={group.archived_at !== null}
-                />
-            )}
-
             {canManage && (
                 <section
                     aria-labelledby="details"
@@ -206,7 +190,6 @@ export default async function GroupPage({
                     </h2>
                     <GroupForm
                         groupId={group.id}
-                        canChangeKind={can(user, "groups.manage")}
                         defaults={{
                             kind: group.kind as GroupKind,
                             nameEn: group.name_en ?? "",

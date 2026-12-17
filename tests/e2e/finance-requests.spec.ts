@@ -8,9 +8,9 @@ import {
     signedInClient,
 } from "./helpers/supabase-session";
 
-// 006 T012 (spec US7): expense requests. A group lead (English) asks, a Core Team member
-// (Vietnamese) approves, the Treasurer (Vietnamese) pays from the Building fund, and the
-// lead sees it paid. Nobody reviews their own request. Purposes are unique per run and
+// Expense requests. A group lead (English) asks, a Core Team member (Vietnamese)
+// approves, the Head Unit (English) pays from the Building fund, and the lead sees it
+// paid. Nobody reviews their own request. Purposes are unique per run and
 // project; requests are never deleted (fake data on Supabase local).
 test.skip(!process.env.SUPABASE_SECRET_KEY, "needs Supabase local");
 
@@ -20,7 +20,7 @@ const MEDIA_TEAM_NAME = "Media Team";
 const field = (page: Page, label: string, exact = false) =>
     page.getByLabel(label, { exact }).locator("visible=true");
 
-test("a lead asks, a Core Team member approves, the Treasurer pays, the lead sees it paid", async ({
+test("a lead asks, a Core Team member approves, the Head Unit pays, the lead sees it paid", async ({
     page,
     context,
     browser,
@@ -69,31 +69,31 @@ test("a lead asks, a Core Team member approves, the Treasurer pays, the lead see
         await reviewer.context.close();
     }
 
-    const treasurer = await personPage(
+    const payer = await personPage(
         browser,
         testInfo,
-        fakeUsers.treasurer,
+        fakeUsers.pastoral,
         baseURL!,
     );
     try {
-        await treasurer.page.goto(`/admin/finance/requests/${id}`);
-        await hydrated(treasurer.page, "#request-pay");
-        await expect(field(treasurer.page, "Số tiền chi (VND)")).toHaveValue(
-            "1.200.000",
+        await payer.page.goto(`/admin/finance/requests/${id}`);
+        await hydrated(payer.page, "#request-pay");
+        await expect(field(payer.page, "Amount paid (VND)")).toHaveValue(
+            "1,200,000",
         );
-        await field(treasurer.page, "Số tiền chi (VND)").fill("1.150.000");
-        await field(treasurer.page, "Từ quỹ").selectOption(BUILDING);
-        await treasurer.page
-            .getByRole("button", { name: "Ghi khoản chi" })
+        await field(payer.page, "Amount paid (VND)").fill("1,150,000");
+        await field(payer.page, "From fund").selectOption(BUILDING);
+        await payer.page
+            .getByRole("button", { name: "Record the payment" })
             .click();
-        await expect(treasurer.page.getByRole("status")).toContainText(
-            "Đã ghi khoản chi.",
+        await expect(payer.page.getByRole("status")).toContainText(
+            "Payment recorded.",
         );
         await expect(
-            treasurer.page.getByRole("link", { name: "Bút toán" }),
+            payer.page.getByRole("link", { name: "Ledger entry" }),
         ).toBeVisible();
     } finally {
-        await treasurer.context.close();
+        await payer.context.close();
     }
     const [paid] = queryLocal<{
         amount: number;
@@ -110,13 +110,13 @@ test("a lead asks, a Core Team member approves, the Treasurer pays, the lead see
         fund_id: BUILDING,
     });
 
-    // The lead sees it paid, but not the ledger.
+    // The lead sees it paid, with its ledger entry (every admin user reads finance).
     await page.goto(`/admin/finance/requests/${id}`);
     await expect(page.getByRole("main")).toContainText("Paid");
     await expect(page.getByRole("main")).toContainText("Paid by");
-    await expect(page.getByRole("link", { name: "Ledger entry" })).toHaveCount(
-        0,
-    );
+    await expect(
+        page.getByRole("link", { name: "Ledger entry" }),
+    ).toBeVisible();
 });
 
 test("a rejected request shows its reason to the person who asked", async ({

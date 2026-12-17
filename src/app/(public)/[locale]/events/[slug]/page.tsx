@@ -10,7 +10,6 @@ import {
 } from "@/lib/events/public";
 import { formatEventTime } from "@/lib/events/time";
 import { localeAlternates } from "@/lib/site";
-import { RegistrationForm } from "./RegistrationForm";
 
 /**
  * An event added after the build renders on its first visit, waiting for its data rather
@@ -42,7 +41,7 @@ export async function generateMetadata({
     };
 }
 
-/** 005 US4, plan D14: one public event and its sign-up form. Static, like the list. */
+/** One public event. Static, like the list. Events take no registrations. */
 export default async function EventPage({
     params,
 }: PageProps<"/[locale]/events/[slug]">) {
@@ -98,31 +97,11 @@ export default async function EventPage({
                 <p className="whitespace-pre-line">{event.description}</p>
             )}
 
-            <section
-                aria-labelledby="register"
-                className="border-line bg-surface shadow-card rounded-card flex flex-col gap-5 border p-5 md:p-6"
-            >
-                <h2
-                    id="register"
-                    className="font-heading text-heading text-2xl font-semibold"
-                >
-                    {t("registerTitle")}
-                </h2>
-                {event.cancelled ? (
-                    <p>{t("cancelled")}</p>
-                ) : event.over ? (
-                    <p>{t("over")}</p>
-                ) : !event.registrationEnabled ? (
-                    <p>{t("noRegistration")}</p>
-                ) : event.registrationOpen ? (
-                    <RegistrationForm
-                        eventId={event.id}
-                        questions={event.questions}
-                    />
-                ) : (
-                    <p>{t("closed")}</p>
-                )}
-            </section>
+            {(event.cancelled || event.over) && (
+                <p className="bg-surface-muted rounded-md p-4">
+                    {event.cancelled ? t("cancelled") : t("over")}
+                </p>
+            )}
         </article>
     );
 }

@@ -77,15 +77,6 @@ export async function inviteUser(input: InviteInput): Promise<InviteResult> {
                 );
             if (error) return error;
         }
-        if (v.titleIds.length) {
-            const { error } = await supabase.from("user_titles").insert(
-                v.titleIds.map((titleId) => ({
-                    user_id: id,
-                    title_id: titleId,
-                })),
-            );
-            if (error) return error;
-        }
         return null;
     })();
 

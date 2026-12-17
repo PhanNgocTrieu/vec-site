@@ -82,24 +82,28 @@ test("changing my name shows it in the header; an empty name is refused", async 
     await deleteTestUser(email);
 });
 
-test("shows my email, position, responsibilities and titles in my language", async ({
+test("shows my email, position and responsibilities in my language", async ({
     page,
     context,
     baseURL,
 }) => {
-    // Staff with no responsibility, and titles that grant nothing (fake-data/seed).
+    // Personnel with no responsibility (fake-data/seed).
     await signInAs(context, fakeUsers.staffNoResponsibility, baseURL!);
     await page.goto("/admin/account");
     const details = page.locator("dl");
     await expect(details).toContainText(fakeUsers.staffNoResponsibility.email);
-    await expect(details).toContainText("Staff");
+    await expect(details).toContainText("Personnel");
     await expect(details).toContainText("None");
-    await expect(details).toContainText("Deacon, Full-time Staff");
 
     // A Vietnamese-speaking account sees the Vietnamese names.
     await context.clearCookies();
     await signInAs(context, fakeUsers.counter, baseURL!);
     await page.goto("/admin/account");
-    await expect(page.locator("dl")).toContainText("Người kiểm đếm");
     await expect(page.locator("dl")).toContainText("Nhân sự");
+
+    // The System admin sees their responsibility.
+    await context.clearCookies();
+    await signInAs(context, fakeUsers.sysadmin, baseURL!);
+    await page.goto("/admin/account");
+    await expect(page.locator("dl")).toContainText("System admin");
 });

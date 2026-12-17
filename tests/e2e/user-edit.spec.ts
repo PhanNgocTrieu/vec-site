@@ -9,7 +9,7 @@ import {
     profileStatus,
 } from "./helpers/test-users";
 
-// 001 T023: edit and disable users (spec US2; plan section 4.2). Each test changes its own
+// Edit and disable users (Settings → Users, System admin only). Each test changes its own
 // throwaway Leader account, so desktop and mobile run in parallel. The "last user manager"
 // rule needs the seeded managers changed: see last-manager.exclusive.spec.ts.
 test.skip(!process.env.SUPABASE_SECRET_KEY, "needs Supabase local");
@@ -59,7 +59,6 @@ test("a new responsibility changes the person's menu at their next page load", a
     // Personnel (code staff), not Deacon: users.spec.ts checks the exact list of Deacons.
     await page.getByLabel("Position").selectOption({ label: "Personnel" });
     await page.getByLabel("System admin").check();
-    await page.getByLabel("Evangelist").check();
     await page.getByRole("button", { name: "Save changes" }).click();
     await expect(page.getByRole("main").getByRole("status")).toHaveText(
         /^Saved\./,
@@ -94,7 +93,6 @@ test("a new responsibility changes the person's menu at their next page load", a
     expect(rows.map((r) => r.table_name)).toEqual([
         "public.profiles",
         "public.user_responsibilities",
-        "public.user_titles",
         "public.user_responsibilities",
     ]);
 
@@ -218,12 +216,9 @@ test("the list opens the edit page, which shows the current assignments", async 
     ).toBeVisible();
     // Next keeps the previous page (the list, with its own "Position" filter) hidden in
     // the document after a client-side navigation: look inside the edit form only.
-    const form = page.getByRole("form", { name: "Access and titles" });
+    const form = page.getByRole("form", { name: "Access" });
     await expect(form.getByLabel("Position")).toHaveValue("staff");
-    await expect(form.getByLabel("Deacon")).toBeChecked();
-    await expect(form.getByLabel("Full-time Staff")).toBeChecked();
-    await expect(form.getByLabel("Ordained Pastor")).not.toBeChecked();
-    await expect(form.getByLabel("Media")).not.toBeChecked();
+    await expect(form.getByLabel("System admin")).not.toBeChecked();
 });
 
 test("validation and unknown users", async ({ page, context, baseURL }) => {
@@ -249,7 +244,7 @@ test("validation and unknown users", async ({ page, context, baseURL }) => {
     }
 });
 
-for (const key of ["deacon", "secretary"] as const) {
+for (const key of ["pastoral", "deacon"] as const) {
     test(`${key} cannot open the edit page`, async ({
         page,
         context,

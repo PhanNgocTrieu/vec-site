@@ -10,7 +10,7 @@ Public website (bilingual, English default) and internal management system for a
 - Admin menu in 6 sections: Dashboard, Management, Operation, Invoice, Functions, Settings (System admin only). Only the features in `spec-structure.md` section 3; permissions per role in section 4.
 - Features not in section 3 are **deleted** (code, tables, tests), not hidden: section 9.
 - No spec-driven process any more (no `spec.md`/`plan.md`/`tasks.md`, no `/sdd`): work straight from `spec-structure.md`. If something is missing, unclear or contradicts it, ask the owner; never add features it does not list.
-- No unit tests (Vitest is being removed). Checks: skill `verify`.
+- No unit tests (Vitest removed). Checks: skill `verify`.
 
 Skills for this work (`.claude/skills/`):
 
@@ -55,7 +55,7 @@ Skills for this work (`.claude/skills/`):
 
 ## Permissions
 
-Admin access is for authorized people only. A user's permissions = their one **position** (Pastoral Team, Deacon, Leader, Staff) plus any number of **responsibilities** (Treasurer, Secretary, Media, Offering counter, System admin). Leaders are scoped to the groups they lead. **Titles** (Senior Pastor, Evangelist, Small Group Leader...) are configurable display data and never grant permissions. Member records were edited only by System admin and Secretary (replaced by the 2026-12-10 rule below). Definitions and the permission matrix: `specs/001-foundation/spec.md`. **Approved 2026-12-08, being implemented (`004` tasks T019–T025):** a new position model (Head Unit, Core Team Leader, Core Team = current Deacon, group Lead/Deputy with only "My groups", Staff renamed Personnel; user management only by System admin), where org chart reporting lines set which groups a Core Team member may edit and group leads send member-record changes for approval: `001` spec v0.4, `004` spec v1.2. The database permission matrix follows it since T019 (Head Unit no longer manages users; Core Team edits the ministries reporting to them) and the admin screens since T021 (group leads open no member pages; group edit rights follow `managed_group_ids()` via `src/lib/members/group-scope.ts`); "My groups" (`/admin/my-groups`) since T023; member change requests since T024 (a lead suggests, `/admin/member-changes` approves through `review_member_change()`; the record changes only on approval); group comments since T025 (`group_comments`, `can_comment_group()`; audit without the text). **Approved 2026-12-10 (004 spec v1.5, `001` v0.7; tasks T014, T029–T035):** no pastoral notes for group leads or deputies (only Head Unit, Core Team Leader, Core Team); Secretary and System admin read and write every group's comments (`groups.comment_all`); **nobody edits someone else's member record or household directly**: the people responsible (group lead/deputy for their group's members, Core Team for the groups reporting to them, Core Team Leader and Head Unit for everyone) send a change request, and the Core Team supervising that group (or the Core Team Leader / Head Unit) approves it, never their own; Secretary and System admin only add people and import; everyone edits their own basic details without approval; milestones are marked by Head Unit and Core Team, milestone types managed by System admin only; admin menu grouped into sections; org chart without connecting lines (colours). Landed: T014, T029–T032, T034 (every change to someone else's record or household goes through `request_member_change()` / `request_household_change()`; Secretary and System admin hold `members.create`, not `members.manage`), T035, T033 (everyone edits the basic details of their own record through `update_my_person()`, on `/admin/account`).
+Admin access is for authorized people only. A user's permissions = their one **position** plus any number of **responsibilities**; the matrix is `spec-structure.md` section 4 and the database (`position_permissions`, `responsibility_permissions`, `has_permission()`). Since the 2026-12-18 restructuring there are 14 codes: `admin.access`, `users.manage`, `members.view`/`.manage`, `groups.view`/`.manage`, `events.view`/`.manage`, `finance.view`/`.record`/`.manage_funds`/`.manage_categories`, `expense_requests.create`/`.review`. Head Unit (`pastoral_team`), Core Team Leader and Core Team (`deacon`) hold all of them except `users.manage`; Leader and Staff (Personnel) hold `admin.access` and the `.view` codes plus `expense_requests.create`; the only responsibility left is System admin (everything). Members, groups and events are edited directly by whoever holds `.manage` (no change requests, households, milestones, titles, org chart, pastoral notes or group comments: removed). Everyone edits the basic details of their own linked record through `update_my_person()`, on `/admin/account`.
 
 ## Languages
 
@@ -73,25 +73,23 @@ Religious affiliation is sensitive personal data under Vietnamese law. Treat all
 - The Supabase service-role key is used only in server code. It must never reach the browser or a `NEXT_PUBLIC_` variable.
 - Write to `audit_log` for every create, update and delete on member, pastoral and finance data.
 - Never expose member lists, contact details or pastoral notes on public pages.
-- Least privilege: each role sees only what it needs (for example, the Treasurer does not see pastoral notes).
+- Least privilege: each role sees only what it needs (for example, only System admin manages users).
 - No real personal data in seed files, tests, fixtures, screenshots or logs.
 - Sign-in by email (OTP or link) or Google, for invited emails only. No public sign-up.
 
 ## Finance rules
 
 - Never hard-delete a financial record. Void it with a reason; the record stays visible in reports.
-- Offering counts need two distinct confirming users before they post to a fund.
-- Closed accounting periods are read-only.
 - Funds are configuration data, never hard-coded.
 - Money is stored as integer VND (`bigint`). Never use floating point for money.
-- Two levels of reading (006, `001` v0.8 matrix): `finance.view` (Treasurer, Head Unit, Core Team Leader, Core Team) reads entries, donors, receipts, reports and exports, through RLS; every other admin user has only `finance.summary`, which reads no finance table and gets totals from `finance_summary()` (`security definer`). The Personnel (Staff Team) position holds exactly `admin.access`, `finance.summary`, `expense_requests.create` and, since 005 (spec v0.8: Personnel ranks with group leads), `newcomers.view`. Comments and reviews on monthly reports follow `can_comment_finance()` (`finance.comment`, or the Core Team member the Treasury group reports to). Pages under `/admin/finance/`; guide for the Treasurer: `docs/finance/huong-dan-thu-quy.md`.
+- Every admin user holds `finance.view` and reads entries, donors, receipts, reports and exports through RLS; `finance.record` (Head Unit, Core Team Leader, Core Team, System admin) writes the ledger and pays approved expense requests; `expense_requests.review` approves or rejects them, never one's own. No closed periods, offering counts or report comments (removed). Pages under `/admin/finance/`; guide: `docs/finance/huong-dan-thu-quy.md`.
 
 ## UI
 
 - Colors, fonts and radii come from design tokens (CSS variables in one place). No raw hex values in components.
 - Design system: `specs/ui-system/` (tokens in `src/styles/tokens.css`). Build pages from the shared components (`src/components/ui/`, `src/components/admin/`: `PageHeader`, `DataTableCard`, `PersonCell`, `StatusBadge`, `EmptyState`, `DoneToast`, `StatCard`); see them live on `/admin/style-guide` (System admin). Headings use Lora (`font-heading`), text Inter.
 - The admin area is used by non-technical volunteers: clear labels, confirmations for destructive actions, helpful empty states.
-- Mobile-first for attendance and offering-count screens.
+- Mobile-first for screens used on a phone (for example recording a ledger entry).
 - Accessibility: semantic HTML, labelled form fields, keyboard navigation, sufficient contrast.
 
 ## Commands
@@ -108,7 +106,6 @@ Package manager: pnpm 12 (version in `packageManager`; Node 26 ships without cor
 - `pnpm db:reset`: re-apply migrations and seed from `fake-data/seed/`
 - `pnpm db:test`: pgTAP tests in `supabase/tests/`
 - `pnpm db:types`: regenerate `src/lib/supabase/database.types.ts` from Supabase local; run after every migration
-- `pnpm test`: old Vitest unit tests in `tests/unit/`, being removed; do not add to them
 - `pnpm bootstrap:admin <email> "<full name>" --position <code> [--locale en|vi] [--env-file <file>]`: create the first System admin. The email is typed at run time, never written in the repo. Target: `--env-file` (e.g. a git-ignored `.env.production.local`), else the environment, else `.env.local`; a hosted target asks you to type its host name first
 - `pnpm check:no-fake-data [--env-file <file>]`: fail if the target database has `@vision-fake.test` accounts or fake people (fake email or a `fake-data/seed` id; counts only). Fails on Supabase local by design
 - `pnpm check:i18n`: compare `messages/*.json` with `en.json` (error on keys missing from English and on untranslated public-site keys, warning on other untranslated keys)

@@ -4,8 +4,6 @@ import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useId, useState, useTransition } from "react";
-import { GroupLimitMessage } from "@/components/admin/groups/GroupLimitMessage";
-import { ScheduleConflictWarning } from "@/components/admin/groups/ScheduleConflictWarning";
 import { PersonPicker } from "@/components/admin/people/PersonPicker";
 import {
     AlertDialog,
@@ -210,11 +208,7 @@ function MemberControls({
             </AlertDialog>
             {result && !result.ok && (
                 <p role="alert" className="text-destructive w-full text-sm">
-                    {result.limit ? (
-                        <GroupLimitMessage limit={result.limit} />
-                    ) : (
-                        t(`errors.${result.error}`)
-                    )}
+                    {t(`errors.${result.error}`)}
                 </p>
             )}
         </div>
@@ -239,9 +233,9 @@ function AddChosen({
     const [result, setResult] = useState<GroupActionResult | null>(null);
     const [pending, startTransition] = useTransition();
 
-    const add = (confirmed = false) =>
+    const add = () =>
         startTransition(async () => {
-            const res = await setGroupRole(groupId, chosen.id, role, confirmed);
+            const res = await setGroupRole(groupId, chosen.id, role);
             setResult(res);
             if (res.ok) {
                 done();
@@ -280,25 +274,14 @@ function AddChosen({
                     type="button"
                     className="h-10 px-4"
                     pending={pending}
-                    onClick={() => add()}
+                    onClick={add}
                 >
                     {t("addToGroup")}
                 </Button>
             </div>
-            {result && !result.ok && result.conflicts && (
-                <ScheduleConflictWarning
-                    conflicts={result.conflicts}
-                    pending={pending}
-                    onConfirm={() => add(true)}
-                />
-            )}
-            {result && !result.ok && !result.conflicts && (
+            {result && !result.ok && (
                 <p role="alert" className="text-destructive text-sm">
-                    {result.limit ? (
-                        <GroupLimitMessage limit={result.limit} />
-                    ) : (
-                        t(`errors.${result.error}`)
-                    )}
+                    {t(`errors.${result.error}`)}
                 </p>
             )}
         </>
@@ -352,11 +335,7 @@ export function GroupArchive({
             </p>
             {result && !result.ok && (
                 <p role="alert" className="text-destructive text-sm">
-                    {result.limit ? (
-                        <GroupLimitMessage limit={result.limit} />
-                    ) : (
-                        t(`errors.${result.error}`)
-                    )}
+                    {t(`errors.${result.error}`)}
                 </p>
             )}
         </div>

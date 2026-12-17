@@ -249,49 +249,30 @@
             "label": "Menu quản lý",
             "dashboard": "Tổng quan",
             "people": "Tín hữu",
-            "memberChanges": "Yêu cầu sửa hồ sơ",
-            "orgChart": "Sơ đồ tổ chức",
             "users": "Người dùng",
-            "titles": "Chức danh",
-            "auditLog": "Nhật ký thao tác",
-            "account": "Thông tin cá nhân",
-            "myMilestones": "Cột mốc của tôi",
-            "milestoneTypes": "Loại cột mốc",
             "waiting": "{count} đang chờ",
             "cellGroups": "Nhóm nhỏ",
             "departments": "Ban ngành",
             "financeOverview": "Tổng quan tài chính",
-            "offeringCounts": "Kiểm đếm",
             "ledger": "Sổ quỹ",
             "expenseRequests": "Đề nghị chi",
             "financeReports": "Báo cáo",
-            "accountingPeriods": "Kỳ kế toán",
             "financeSettings": "Cài đặt tài chính",
             "sections": {
-                "church": "Hội Thánh",
-                "finance": "Tài chính",
-                "self": "Cá nhân",
-                "system": "Hệ thống"
+                "management": "Quản lý",
+                "operation": "Vận hành",
+                "invoice": "Đề nghị chi",
+                "functions": "Chức năng",
+                "settings": "Cài đặt"
             },
-            "myCellGroups": "Nhóm nhỏ của tôi",
-            "myDepartments": "Ban ngành của tôi",
-            "styleGuide": "Mẫu giao diện",
-            "attendance": "Điểm danh",
-            "sundayService": "Buổi Chúa Nhật",
-            "attendanceSummary": "Tổng kết năm",
-            "newcomers": "Người mới",
-            "events": "Sự kiện",
-            "attendanceSettings": "Cài đặt điểm danh",
-            "groups": {
-                "serving": "Phục vụ",
-                "attendance": "Điểm danh và sự kiện"
-            }
+            "events": "Sự kiện"
         },
         "breadcrumb": "Đường dẫn",
         "toastClose": "Đóng",
         "listTitle": "Danh sách",
         "hideSidebar": "Ẩn menu",
-        "showSidebar": "Hiện menu"
+        "showSidebar": "Hiện menu",
+        "accountLink": "(thông tin cá nhân)"
     },
     "Login": {
         "intro": "Dành cho người đã được Hội thánh mời vào trang quản lý.",
@@ -327,7 +308,6 @@
         "email": "Email",
         "position": "Chức vụ",
         "responsibilities": "Nhiệm vụ",
-        "titles": "Chức danh",
         "none": "Không có",
         "managedByAdmin": "Email, chức vụ, nhiệm vụ và chức danh do người quản trị của Hội thánh thay đổi.",
         "errors": {
@@ -338,7 +318,7 @@
     },
     "MyDetails": {
         "title": "Thông tin của tôi",
-        "intro": "Thông tin của bạn trong danh sách Hội Thánh. Thay đổi được lưu ngay; Hội Thánh xem được ai đã sửa gì. Đức tin, sinh hoạt và gia đình do những người chăm sóc bạn cập nhật: hãy báo họ nếu có gì chưa đúng.",
+        "intro": "Thông tin của bạn trong danh sách Hội Thánh. Thay đổi được lưu ngay; Hội Thánh xem được ai đã sửa gì. Đức tin và sinh hoạt do ban lãnh đạo cập nhật: hãy báo họ nếu có gì chưa đúng.",
         "save": "Lưu thông tin của tôi",
         "saved": "Đã lưu.",
         "reload": "Mở lại trang",
@@ -356,11 +336,9 @@
         "all": "Tất cả",
         "apply": "Lọc",
         "clear": "Bỏ lọc",
-        "hiddenTitle": "{name} (đã ẩn)",
         "empty": "Chưa có người dùng.",
         "emptyFiltered": "Không có người dùng nào khớp bộ lọc.",
         "filters": {
-            "title": "Chức danh",
             "position": "Chức vụ",
             "responsibility": "Nhiệm vụ",
             "status": "Trạng thái"
@@ -368,7 +346,6 @@
         "columns": {
             "name": "Họ tên",
             "email": "Email",
-            "titles": "Chức danh",
             "position": "Chức vụ",
             "responsibilities": "Nhiệm vụ",
             "status": "Trạng thái"
@@ -391,8 +368,6 @@
         "choosePosition": "Chọn chức vụ",
         "positionHint": "Cùng với nhiệm vụ, quyết định người đó làm được gì. Luôn chọn ở đây, không suy ra từ chức danh.",
         "responsibilities": "Nhiệm vụ",
-        "titles": "Chức danh",
-        "titlesHint": "Hiển thị cùng tên. Chức danh không cấp quyền nào.",
         "submit": "Gửi lời mời",
         "sending": "Đang gửi…",
         "sent": "Đã gửi lời mời tới {email}.",
@@ -413,13 +388,11 @@
         "invitedAt": "Được mời",
         "activatedAt": "Đăng nhập lần đầu",
         "disabledAt": "Vô hiệu hóa",
-        "editHeading": "Quyền và chức danh",
+        "editHeading": "Quyền truy cập",
         "fullName": "Họ tên",
         "position": "Chức vụ",
         "positionHint": "Cùng với nhiệm vụ, quyết định người đó làm được gì. Đổi chức vụ không làm mất các nhiệm vụ đang giao.",
         "responsibilities": "Nhiệm vụ",
-        "titles": "Chức danh",
-        "titlesHint": "Hiển thị cùng tên. Chức danh không cấp quyền nào.",
         "save": "Lưu thay đổi",
         "saving": "Đang lưu…",
         "saved": "Đã lưu. Quyền mới có hiệu lực từ lần tải trang tiếp theo của người đó.",
@@ -441,106 +414,8 @@
             "invalid": "Có trường chưa hợp lệ. Hãy kiểm tra lại form.",
             "notFound": "Người dùng này không còn tồn tại.",
             "lastManager": "Chưa lưu: sẽ không còn ai quản lý được người dùng. Hãy giao nhiệm vụ Quản trị hệ thống cho một người khác đang hoạt động trước.",
-            "hiddenTitle": "Chức danh đã ẩn không gán mới được. Hãy tải lại trang rồi thử lại.",
             "failed": "Không lưu được. Chưa có gì thay đổi. Hãy thử lại."
         }
-    },
-    "Titles": {
-        "title": "Chức danh",
-        "intro": "Chức danh hiển thị cùng tên người và không cấp quyền nào. Chức danh đang có người giữ thì không xóa được: hãy ẩn nó, người đang giữ vẫn giữ nguyên.",
-        "addButton": "Thêm chức danh",
-        "newTitle": "Thêm chức danh",
-        "editTitle": "Sửa {name}",
-        "noAccess": "Chức danh không cấp quyền; quyền đến từ chức vụ và nhiệm vụ.",
-        "renameHint": "Tên mới hiển thị ngay ở mọi nơi, kể cả với người đang giữ chức danh này.",
-        "fields": {
-            "nameEn": "Tên tiếng Anh",
-            "nameVi": "Tên tiếng Việt",
-            "abbreviationVi": "Viết tắt tiếng Việt (không bắt buộc)"
-        },
-        "abbreviationHint": "Ví dụ MSQN.",
-        "add": "Thêm chức danh",
-        "save": "Lưu thay đổi",
-        "saving": "Đang lưu…",
-        "done": {
-            "added": "Đã thêm chức danh vào cuối danh sách.",
-            "saved": "Đã lưu chức danh."
-        },
-        "empty": "Chưa có chức danh nào.",
-        "hidden": "Đã ẩn",
-        "holders": "{count, plural, =0 {Chưa ai giữ} other {# người đang giữ}}",
-        "moveUp": "Đưa {name} lên",
-        "moveDown": "Đưa {name} xuống",
-        "edit": "Sửa",
-        "editLabel": "Sửa {name}",
-        "hide": "Ẩn",
-        "hideLabel": "Ẩn {name}",
-        "show": "Hiện",
-        "showLabel": "Hiện {name}",
-        "delete": "Xóa",
-        "deleteLabel": "Xóa {name}",
-        "confirmDeleteTitle": "Xóa {name}?",
-        "confirmDeleteText": "Chưa ai giữ chức danh này. Không hoàn tác được; nhật ký thao tác vẫn lưu lại.",
-        "confirmDelete": "Xóa",
-        "cancel": "Hủy",
-        "errors": {
-            "nameEnRequired": "Hãy nhập tên tiếng Anh.",
-            "nameViRequired": "Hãy nhập tên tiếng Việt.",
-            "nameTooLong": "Tên quá dài (tối đa 80 ký tự).",
-            "abbreviationTooLong": "Viết tắt quá dài (tối đa 20 ký tự).",
-            "invalid": "Có trường chưa hợp lệ. Hãy kiểm tra lại form.",
-            "notFound": "Chức danh này không còn tồn tại. Hãy tải lại trang.",
-            "inUse": "Đang có người giữ chức danh này nên không xóa được. Hãy ẩn nó.",
-            "failed": "Không lưu được. Hãy thử lại."
-        }
-    },
-    "AuditLog": {
-        "title": "Nhật ký thao tác",
-        "intro": "Mọi thay đổi về người dùng, tín hữu và bộ máy Hội Thánh, mới nhất ở trên. Bạn chỉ thấy các dòng về dữ liệu bạn được xem. Không ai sửa hoặc xóa được nhật ký. Giờ theo giờ Việt Nam.",
-        "all": "Tất cả",
-        "apply": "Lọc",
-        "clear": "Bỏ lọc",
-        "filters": {
-            "actor": "Người thực hiện",
-            "action": "Hành động",
-            "table": "Dữ liệu",
-            "from": "Từ ngày",
-            "to": "Đến ngày"
-        },
-        "actions": {
-            "insert": "Thêm",
-            "update": "Sửa",
-            "delete": "Xóa",
-            "erase": "Xóa theo yêu cầu"
-        },
-        "tables": {
-            "public_profiles": "Người dùng",
-            "public_user_responsibilities": "Nhiệm vụ",
-            "public_user_titles": "Chức danh của người dùng",
-            "public_titles": "Danh sách chức danh",
-            "public_people": "Hồ sơ người",
-            "public_households": "Gia đình",
-            "public_milestones": "Cột mốc",
-            "public_milestone_types": "Loại cột mốc",
-            "public_groups": "Nhóm",
-            "public_group_members": "Thành viên nhóm",
-            "public_boards": "Ban điều hành",
-            "public_board_roles": "Vai trò trong ban",
-            "public_board_terms": "Nhiệm kỳ",
-            "public_pastoral_notes": "Ghi chú thăm viếng (không lưu nội dung)"
-        },
-        "system": "Hệ thống",
-        "deletedTitle": "(chức danh đã xóa)",
-        "erasedPerson": "(hồ sơ đã xóa theo yêu cầu; không giữ thông tin)",
-        "details": "{count, plural, other {Xem # trường}}",
-        "field": "Trường",
-        "before": "Trước",
-        "after": "Sau",
-        "empty": "Chưa có gì trong nhật ký.",
-        "emptyFiltered": "Không có mục nào khớp bộ lọc.",
-        "paging": "Trang",
-        "newest": "← Mục mới nhất",
-        "older": "Mục cũ hơn →"
     },
     "Members": {
         "title": "Tín hữu",
@@ -557,10 +432,6 @@
             "activity": "Sinh hoạt",
             "gender": "Giới tính",
             "group": "Nhóm",
-            "baptizedFrom": "Báp-têm từ ngày",
-            "baptizedTo": "Báp-têm đến ngày",
-            "joinedFrom": "Gia nhập từ ngày",
-            "joinedTo": "Gia nhập đến ngày",
             "unconfirmed": "Chỉ người chưa xác nhận đồng ý"
         },
         "faith": {
@@ -587,7 +458,6 @@
             "name": "Họ tên",
             "phone": "Điện thoại",
             "email": "Email",
-            "household": "Gia đình",
             "groups": "Nhóm"
         },
         "empty": "Danh sách chưa có ai.",
@@ -596,13 +466,6 @@
         "previous": "← Trước",
         "next": "Sau →",
         "pageOf": "Trang {page}/{pages}",
-        "lookupTitle": "Tra tên",
-        "lookupIntro": "Tra tên trong danh sách Hội Thánh. Chỉ hiện họ tên và gia đình.",
-        "lookupPlaceholder": "Họ tên (gõ không dấu cũng được)",
-        "lookupButton": "Tra",
-        "lookupEmpty": "Không tìm thấy ai với tên này.",
-        "lookupResults": "Kết quả",
-        "noHousehold": "Chưa có gia đình",
         "addButton": "Thêm người",
         "addTitle": "Thêm người",
         "requiredHint": "Ô có dấu * là bắt buộc.",
@@ -611,10 +474,9 @@
         "add": "Thêm người",
         "saving": "Đang lưu…",
         "reload": "Tải lại để xem bản mới nhất",
-        "boardRole": "{role}, {board}",
         "done": {
             "added": "Đã thêm người.",
-            "erased": "Đã xóa hồ sơ. Nhật ký chỉ còn một dòng ghi đã xóa theo yêu cầu."
+            "saved": "Đã lưu."
         },
         "fields": {
             "fullName": "Họ tên",
@@ -628,16 +490,11 @@
             "address": "Địa chỉ",
             "note": "Ghi chú",
             "consent": "Người này đã đồng ý cung cấp thông tin cho Hội Thánh.",
-            "milestoneOn": "Ngày",
-            "consentOn": "Đồng ý",
-            "household": "Gia đình",
-            "householdRelation": "Quan hệ trong gia đình",
-            "newHousehold": "Gia đình mới",
-            "householdName": "Tên gia đình"
+            "consentOn": "Đồng ý"
         },
         "hints": {
             "otherName": "Tên thường gọi hoặc tên tiếng Anh, nếu có.",
-            "note": "Ghi chú chung. Việc thăm viếng ghi ở ghi chú thăm viếng, không ghi ở đây."
+            "note": "Ghi chú chung."
         },
         "errors": {
             "fullNameRequired": "Nhập họ tên (ít nhất 2 ký tự).",
@@ -646,15 +503,10 @@
             "phoneInvalid": "Nhập số điện thoại có ít nhất 8 chữ số.",
             "emailInvalid": "Nhập email hợp lệ.",
             "faithRequired": "Chọn Tín hữu hoặc Thân hữu.",
-            "milestoneDateInvalid": "Nhập ngày không ở tương lai.",
             "invalid": "Có thông tin chưa hợp lệ. Kiểm tra lại rồi thử lần nữa.",
             "notFound": "Hồ sơ này không còn.",
-            "stale": "Có người khác đã sửa hồ sơ này sau khi bạn mở. Chưa có gì được gửi; nội dung bạn nhập vẫn còn trong form.",
-            "milestoneFailed": "Yêu cầu đã được gửi nhưng không thêm được cột mốc. Hãy thêm sau ở trang hồ sơ.",
-            "failed": "Có lỗi xảy ra. Vui lòng thử lại.",
-            "forbidden": "Bạn không phụ trách người này nên không thể đề nghị sửa hồ sơ của họ.",
-            "noChanges": "Chưa có gì thay đổi. Hãy sửa một mục trước khi gửi.",
-            "alreadyHere": "Người này đã ở trong gia đình này."
+            "stale": "Có người khác đã sửa hồ sơ này sau khi bạn mở. Chưa có gì được lưu; nội dung bạn nhập vẫn còn trong form.",
+            "failed": "Có lỗi xảy ra. Vui lòng thử lại."
         },
         "duplicates": {
             "title": "Người này có thể đã có trong danh sách:",
@@ -667,150 +519,24 @@
             }
         },
         "leaving": {
-            "addMilestone": "Thêm cột mốc “{milestone}”",
-            "milestone": {
-                "moved_out": "Chuyển đi",
-                "died": "Qua đời"
-            },
-            "stillIn": "Vẫn còn trong: {list}. Gỡ ở trang nhóm hoặc sơ đồ tổ chức nếu cần."
+            "stillIn": "Vẫn còn trong: {list}. Gỡ ở trang nhóm nếu cần."
         },
         "profileTitle": "Hồ sơ",
         "sections": {
             "info": "Thông tin",
-            "household": "Gia đình",
             "groups": "Nhóm",
-            "milestones": "Cột mốc",
-            "account": "Tài khoản admin",
-            "dataRequest": "Yêu cầu về dữ liệu"
+            "account": "Tài khoản admin"
         },
         "consent": "Đồng ý",
         "consentOn": "Đã xác nhận ngày {date}",
-        "relation": {
-            "head": "Chủ hộ",
-            "spouse": "Vợ/Chồng",
-            "child": "Con",
-            "parent": "Cha/Mẹ",
-            "other": "Khác"
-        },
         "noGroups": "Chưa ở nhóm nào.",
-        "householdOthers": "Những người khác trong gia đình",
-        "householdsLink": "Gia đình",
-        "sendRequest": "Gửi để duyệt",
-        "requestTitle": "Đề nghị sửa hồ sơ",
-        "requestHeading": "Đề nghị sửa hồ sơ của {name}",
-        "requestIntro": "Không ai sửa thẳng hồ sơ của người khác. Thay đổi của bạn được gửi cho Core Team giám sát nhóm của người này, hoặc Core Team Leader, Head Unit duyệt; hồ sơ chỉ đổi khi được duyệt. Cột mốc bạn thêm ở đây được ghi ngay.",
-        "pendingForPerson": "{count, plural, other {Bạn đã gửi # yêu cầu cho người này đang chờ duyệt.}}",
-        "requestButton": "Đề nghị sửa",
-        "requestLabel": "Đề nghị sửa hồ sơ của {name}",
-        "requestSent": "Đã gửi để duyệt. Hồ sơ sẽ đổi khi yêu cầu được duyệt.",
         "adminAccount": "Tài khoản admin",
-        "hasAdminAccount": "Có tài khoản admin"
-    },
-    "Milestones": {
-        "empty": "Chưa có cột mốc.",
-        "add": "Thêm cột mốc",
-        "edit": "Sửa",
-        "editLabel": "Sửa cột mốc {name}",
-        "delete": "Xóa",
-        "deleteLabel": "Xóa cột mốc {name}",
-        "deleteTitle": "Xóa cột mốc này?",
-        "deleteBody": "“{milestone}” sẽ bị gỡ khỏi hồ sơ. Nhật ký vẫn lưu lại.",
-        "deleteConfirm": "Xóa cột mốc",
-        "cancel": "Hủy",
-        "save": "Lưu cột mốc",
-        "saving": "Đang lưu…",
-        "choose": "Chọn…",
-        "unknown": "Không rõ",
-        "archivedType": "{name} (đã lưu trữ)",
-        "addForm": "Thêm cột mốc",
-        "editForm": "Sửa cột mốc",
-        "dateHint": "Chỉ bắt buộc năm. Để tháng hoặc ngày là “Không rõ” nếu không chắc.",
-        "fields": {
-            "type": "Cột mốc",
-            "date": "Ngày",
-            "year": "Năm",
-            "month": "Tháng",
-            "day": "Ngày",
-            "note": "Ghi chú"
-        },
-        "errors": {
-            "typeRequired": "Chọn cột mốc.",
-            "yearRequired": "Nhập năm.",
-            "dateInvalid": "Ngày này không có thật. Kiểm tra lại năm, tháng, ngày.",
-            "dateFuture": "Ngày không được ở tương lai.",
-            "tooLong": "Nội dung quá dài.",
-            "invalid": "Có thông tin chưa hợp lệ. Kiểm tra rồi thử lại.",
-            "archivedType": "Loại cột mốc này đã lưu trữ. Chọn loại khác.",
-            "notFound": "Cột mốc này không còn.",
-            "failed": "Có lỗi xảy ra. Vui lòng thử lại."
-        }
-    },
-    "MilestoneTypes": {
-        "title": "Loại cột mốc",
-        "intro": "Các loại cột mốc dùng trong hồ sơ. Lưu trữ loại không còn dùng: loại đó không còn trong lựa chọn khi thêm cột mốc mới, nhưng các cột mốc cũ vẫn giữ.",
-        "addHeading": "Thêm loại",
-        "add": "Thêm loại",
-        "save": "Lưu",
-        "cancel": "Hủy",
-        "rename": "Đổi tên",
-        "renameLabel": "Đổi tên {name}",
-        "archive": "Lưu trữ",
-        "archiveLabel": "Lưu trữ {name}",
-        "restore": "Dùng lại",
-        "restoreLabel": "Dùng lại {name}",
-        "archived": "đã lưu trữ",
-        "addForm": "Thêm loại cột mốc",
-        "renameForm": "Đổi tên loại cột mốc",
-        "fields": {
-            "nameEn": "Tên tiếng Anh",
-            "nameVi": "Tên tiếng Việt"
-        },
-        "errors": {
-            "nameEnRequired": "Nhập tên tiếng Anh.",
-            "nameViRequired": "Nhập tên tiếng Việt.",
-            "tooLong": "Nội dung quá dài.",
-            "invalid": "Tên chưa hợp lệ.",
-            "notFound": "Loại này không còn.",
-            "failed": "Có lỗi xảy ra. Vui lòng thử lại."
-        }
-    },
-    "Households": {
-        "title": "Gia đình",
-        "detailTitle": "Gia đình",
-        "count": "{count, plural, =0 {Chưa có gia đình} other {# gia đình}}",
-        "addButton": "Đề nghị gia đình mới",
-        "addTitle": "Đề nghị tạo gia đình mới",
-        "addIntro": "Một gia đình bắt đầu với một người: tìm người đó, chọn quan hệ và đặt tên gia đình. Gia đình được tạo khi yêu cầu được duyệt; sau đó bạn đề nghị thêm những người còn lại.",
-        "empty": "Chưa có gia đình nào.",
-        "fields": {
-            "name": "Tên gia đình",
-            "address": "Địa chỉ chung"
-        },
-        "nameHint": "Ví dụ: Gia đình anh An.",
-        "addressHint": "Dùng cho những người trong gia đình không có địa chỉ riêng.",
-        "editForm": "Đề nghị sửa thông tin gia đình",
-        "details": "Thông tin",
-        "members": "Thành viên",
-        "noMembers": "Gia đình này không còn ai. Thêm người để dùng lại.",
-        "archivedNotice": "Gia đình này không còn ai nên đã được lưu trữ và không hiện trong danh sách. Thêm người vào thì gia đình hiện lại.",
-        "addMember": "Thêm người",
-        "willMove": "(đang ở {household}: sẽ rời gia đình đó)",
-        "relation": "Quan hệ",
-        "addToHousehold": "Đề nghị thêm",
-        "relationOf": "Quan hệ của {name}",
-        "remove": "Gỡ",
-        "removeLabel": "Gỡ {name} khỏi gia đình",
-        "removeTitle": "Đề nghị đưa ra khỏi gia đình?",
-        "removeBody": "Một yêu cầu đưa {name} ra khỏi {household} sẽ được gửi để duyệt. Hồ sơ của họ vẫn còn.",
-        "removeConfirm": "Gửi để duyệt",
-        "cancel": "Hủy",
-        "errors": {
-            "nameRequired": "Nhập tên gia đình.",
-            "tooLong": "Nội dung quá dài."
-        },
-        "firstPerson": "Người đầu tiên trong gia đình",
-        "suggestRelationLabel": "Đề nghị quan hệ này cho {name}",
-        "requestSent": "Đã gửi để duyệt. Gia đình sẽ được tạo khi yêu cầu được duyệt."
+        "hasAdminAccount": "Có tài khoản admin",
+        "editTitle": "Sửa thông tin",
+        "editHeading": "Sửa thông tin {name}",
+        "editButton": "Sửa",
+        "editLabel": "Sửa thông tin {name}",
+        "save": "Lưu"
     },
     "PersonPicker": {
         "findPerson": "Tìm người theo tên",
@@ -820,8 +546,7 @@
         "results": "Kết quả tìm",
         "choose": "Chọn",
         "chooseLabel": "Chọn {name}",
-        "chooseAnother": "Chọn người khác",
-        "noHousehold": "Chưa có gia đình"
+        "chooseAnother": "Chọn người khác"
     },
     "Groups": {
         "title": "Ban ngành và nhóm nhỏ",
@@ -883,29 +608,18 @@
             "archived": "Nhóm này đã lưu trữ, không nhận thêm thành viên.",
             "hasMembers": "Gỡ hết thành viên trước khi lưu trữ nhóm.",
             "failed": "Có lỗi xảy ra. Vui lòng thử lại.",
-            "limit": "Thay đổi này vượt giới hạn nhóm.",
             "meetingIncomplete": "Chọn thứ, giờ bắt đầu và kết thúc, hoặc để trống cả ba.",
             "meetingEndBeforeStart": "Giờ kết thúc phải sau giờ bắt đầu.",
-            "invalidTime": "Nhập giờ dạng 18:00.",
-            "scheduleConflict": "Ban này sinh hoạt cùng giờ với một ban khác của người này."
+            "invalidTime": "Nhập giờ dạng 18:00."
         },
         "listTitle": {
             "small_group": "Nhóm nhỏ",
             "ministry": "Ban ngành"
         },
         "showCurrent": "Đang hoạt động",
-        "limitViolations": {
-            "title": "Người vượt giới hạn nhóm",
-            "description": "Họ được thêm trước khi có giới hạn. Hãy cho họ rời các nhóm dư.",
-            "rule": {
-                "smallGroup": "Ở hơn một nhóm nhỏ",
-                "ministry": "Ở hơn hai ban ngành",
-                "ministryLead": "Trưởng hoặc Phó của hơn một ban ngành"
-            }
-        },
         "meeting": {
             "legend": "Giờ sinh hoạt",
-            "hint": "Ban sinh hoạt vào lúc nào mỗi tuần. Để trống nếu không có giờ cố định.",
+            "hint": "Nhóm sinh hoạt vào lúc nào mỗi tuần. Để trống nếu không có giờ cố định.",
             "weekday": "Thứ",
             "none": "Chưa đặt",
             "meetingStart": "Bắt đầu",
@@ -920,301 +634,7 @@
                 "5": "Thứ Sáu",
                 "6": "Thứ Bảy",
                 "7": "Chủ Nhật"
-            },
-            "conflictGroup": "{name} ({when})",
-            "conflict": "Người này đang ở ban ngành sinh hoạt cùng giờ: {groups}. Vẫn thêm?",
-            "addAnyway": "Vẫn thêm"
-        }
-    },
-    "OrgChart": {
-        "title": "Sơ đồ tổ chức",
-        "intro": "Bộ máy Hội Thánh và công việc của từng khối. Trưởng và Phó các nhóm lấy theo trang Nhóm.",
-        "manageButton": "Sửa sơ đồ",
-        "empty": "Sơ đồ tổ chức chưa có ai.",
-        "groupLead": "Trưởng {group}",
-        "groupDeputy": "Phó {group}",
-        "since": "từ {date}",
-        "period": "{from} – {to}",
-        "history": "Lịch sử nhiệm kỳ",
-        "historyOf": "Lịch sử nhiệm kỳ của {board}",
-        "manageTitle": "Sửa sơ đồ tổ chức",
-        "manageIntro": "Các ban, vai trò trong ban và người giữ vai trò. Vị trí trong sơ đồ không bao giờ đổi quyền đăng nhập của ai: việc đó làm ở trang Người dùng.",
-        "archivedBoard": "Đã lưu trữ: không hiện trong sơ đồ.",
-        "archivedRole": "đã lưu trữ",
-        "autoIntro": "Tự động hiện thêm:",
-        "auto": {
-            "leads": "Trưởng các nhóm",
-            "deputies": "Phó các nhóm",
-            "board": "mọi người của {board}"
-        },
-        "noHolders": "Chưa có ai giữ vai trò này.",
-        "addHolder": "Giao vai trò {role} cho một người",
-        "startDate": "Ngày bắt đầu",
-        "giveRole": "Giao vai trò",
-        "endDateOf": "Ngày kết thúc nhiệm kỳ của {name}",
-        "endTerm": "Kết thúc nhiệm kỳ",
-        "endTermLabel": "Kết thúc nhiệm kỳ của {name}",
-        "endTermTitle": "Kết thúc nhiệm kỳ?",
-        "endTermBody": "{name} sẽ không còn hiện là {role} trong sơ đồ. Nhiệm kỳ vẫn lưu trong lịch sử.",
-        "endTermConfirm": "Kết thúc",
-        "cancel": "Hủy",
-        "editRoleSummary": "Sửa vai trò {role}",
-        "editRole": "Sửa vai trò",
-        "addRole": "Thêm vai trò",
-        "createRole": "Thêm vai trò",
-        "roleAdded": "Đã thêm vai trò.",
-        "editBoardSummary": "Sửa ban {board}",
-        "editBoard": "Sửa ban",
-        "addBoard": "Thêm ban",
-        "createBoard": "Thêm ban",
-        "boardAdded": "Đã thêm ban.",
-        "save": "Lưu",
-        "saved": "Đã lưu.",
-        "fields": {
-            "nameVi": "Tên tiếng Việt",
-            "nameEn": "Tên tiếng Anh",
-            "sortOrder": "Thứ tự hiển thị (nhỏ hơn hiện trước)",
-            "automatic": "Thành viên tự động",
-            "includeGroupLeads": "Gồm Trưởng các nhóm",
-            "includeGroupDeputies": "Gồm Phó các nhóm",
-            "includeBoardId": "Gồm mọi người của ban khác",
-            "descriptionVi": "Mô tả tiếng Việt",
-            "descriptionEn": "Mô tả tiếng Anh"
-        },
-        "noBoard": "Không gồm ban nào",
-        "nameHint": "Cần ít nhất một tên; thiếu tên ngôn ngữ nào thì hiện tên còn lại.",
-        "archive": {
-            "board": "Lưu trữ ban",
-            "role": "Lưu trữ vai trò"
-        },
-        "restore": {
-            "board": "Hiện lại ban",
-            "role": "Dùng lại vai trò"
-        },
-        "archiveHint": {
-            "board": "Ban lưu trữ không hiện trong sơ đồ; dữ liệu vẫn giữ.",
-            "role": "Vai trò lưu trữ không hiện trong sơ đồ; lịch sử vẫn giữ."
-        },
-        "archiveNeedsNoHolders": "Kết thúc nhiệm kỳ của mọi người trước: vai trò còn người giữ thì không lưu trữ được.",
-        "restoreHint": "Sẽ hiện lại trong sơ đồ.",
-        "errors": {
-            "nameRequired": "Nhập ít nhất một tên.",
-            "tooLong": "Nội dung quá dài.",
-            "sortOrder": "Nhập số nguyên từ 0 đến 9999.",
-            "invalid": "Có thông tin chưa hợp lệ. Kiểm tra rồi thử lại.",
-            "notFound": "Ban, vai trò hoặc người này không còn.",
-            "cycle": "Một ban không thể gồm chính nó, trực tiếp hay qua ban khác.",
-            "alreadyHolds": "Người này đang giữ vai trò này rồi.",
-            "endBeforeStart": "Ngày kết thúc không được trước ngày bắt đầu.",
-            "hasHolders": "Kết thúc nhiệm kỳ của mọi người trước khi lưu trữ vai trò.",
-            "failed": "Có lỗi xảy ra. Vui lòng thử lại.",
-            "selfReport": "Không ai được báo cáo cho chính mình.",
-            "forbidden": "Bạn không có quyền làm việc này."
-        },
-        "chart": {
-            "ministries": "Ban ngành",
-            "smallGroups": "Nhóm nhỏ",
-            "leads": "Trưởng: {names}",
-            "deputies": "Phó: {names}",
-            "noLead": "Chưa có Trưởng",
-            "assembly": "Hội chúng · {count} người đang sinh hoạt",
-            "description": "Bộ máy Hội Thánh từ trên xuống: Head Unit, Core Team, rồi các ban ngành và nhóm nhỏ với Trưởng và Phó, rồi hội chúng; khối Quản trị hệ thống ở bên phải. Mỗi người trong Ban quản trị có một màu, mỗi nhóm mang màu của người nhóm báo cáo cho.",
-            "imageAlt": "Sơ đồ tổ chức Hội Thánh (cùng thông tin có ở danh sách bên dưới)",
-            "tapToOpen": "Bấm vào sơ đồ để mở lớn và phóng to.",
-            "textBelow": "Cùng thông tin được liệt kê bên dưới, kèm công việc của từng khối.",
-            "nobody": "Chưa có ai"
-        },
-        "reportsTo": "Báo cáo cho",
-        "reportsToOf": "Báo cáo cho, {name}",
-        "reportsToNobody": "Không ai",
-        "saveReportsToOf": "Lưu người mà {name} báo cáo cho",
-        "groupLines": "Đường báo cáo của ban ngành và nhóm nhỏ",
-        "groupLinesIntro": "Mỗi nhóm báo cáo cho ai: nhóm mang màu của người đó trên sơ đồ. Việc này cũng quyết định thành viên Core Team được sửa những nhóm nào.",
-        "blocksTitle": "Công việc của từng khối",
-        "blocksIntro": "Mô tả công việc của từng khối trong sơ đồ, hiện bên dưới sơ đồ theo ngôn ngữ của người xem.",
-        "noDescription": "Chưa có mô tả.",
-        "descriptionOf": "Mô tả của {block}",
-        "editDescriptionOf": "Sửa mô tả của {block}",
-        "saveDescriptionOf": "Lưu mô tả của {block}",
-        "noHistory": "Chưa có nhiệm kỳ nào.",
-        "blocks": {
-            "head_unit": "Head Unit",
-            "core_team": "Core Team",
-            "departments": "Ban ngành",
-            "cell_groups": "Nhóm nhỏ",
-            "assembly": "Hội chúng",
-            "system_admin": "Quản trị hệ thống"
-        }
-    },
-    "MyGroups": {
-        "title": {
-            "small_group": "Nhóm nhỏ của tôi",
-            "ministry": "Ban ngành của tôi"
-        },
-        "intro": "Các nhóm bạn đang phục vụ và các nhóm bạn giám sát. Chỉ bạn và người quản trị của Hội Thánh xem được trang này.",
-        "empty": {
-            "small_group": "Hiện bạn không là Trưởng, Phó hay người giám sát nhóm nhỏ nào.",
-            "ministry": "Hiện bạn không là Trưởng, Phó hay người giám sát ban ngành nào."
-        },
-        "notLinked": "Tài khoản của bạn chưa gắn với một người trong danh sách Hội Thánh nên chưa hiện được nhóm nào. Nhờ Quản trị hệ thống gắn giúp.",
-        "yourRole": "Vai trò của bạn: {role}",
-        "memberCount": "{count, plural, =0 {Chưa có thành viên} other {# thành viên}}",
-        "members": "Thành viên",
-        "noMembers": "Nhóm chưa có ai.",
-        "phone": "Điện thoại",
-        "email": "Email",
-        "noContact": "Chưa có điện thoại hay email",
-        "deputyNote": "Là Phó nhóm, bạn xem được nhóm và đề nghị sửa thông tin của thành viên. Thêm và bớt người do Trưởng nhóm làm.",
-        "addMember": "Thêm người",
-        "addHint": "Tìm theo tên trong danh sách Hội Thánh. Người mới vào nhóm với vai trò thành viên; Thư ký hoặc Core Team đổi ai làm Trưởng, Phó.",
-        "addToGroup": "Thêm vào nhóm",
-        "alreadyIn": "(đã ở trong nhóm)",
-        "remove": "Gỡ",
-        "removeLabel": "Gỡ {name} khỏi nhóm",
-        "removeTitle": "Gỡ khỏi nhóm?",
-        "removeBody": "{name} sẽ rời {group} từ hôm nay. Nhóm vẫn giữ lại lịch sử.",
-        "removeConfirm": "Gỡ",
-        "cancel": "Hủy",
-        "suggestChange": "Đề nghị sửa",
-        "suggestChangeLabel": "Đề nghị sửa thông tin của {name}",
-        "changeTitle": "Đề nghị sửa thông tin của {name}",
-        "changeIntro": "Danh sách Hội Thánh chỉ đổi khi Core Team giám sát nhóm của người này, Core Team Leader hoặc Head Unit duyệt. Bạn theo dõi các yêu cầu của mình ở trang Nhóm nhỏ của tôi hoặc Ban ngành của tôi.",
-        "pendingForPerson": "{count, plural, other {Bạn đã gửi # yêu cầu cho người này, đang chờ duyệt.}}",
-        "sent": "Đã gửi để duyệt. Hồ sơ sẽ đổi khi được duyệt.",
-        "myRequests": "Yêu cầu sửa hồ sơ bạn đã gửi",
-        "sentOn": "Gửi ngày {date}",
-        "changedFields": "Thay đổi: {list}",
-        "reason": "Lý do: {reason}",
-        "requestStatus": {
-            "pending": "Chờ duyệt",
-            "approved": "Đã duyệt",
-            "rejected": "Bị từ chối"
-        },
-        "errors": {
-            "notFound": "Nhóm hoặc người này không còn.",
-            "forbidden": "Bạn không còn đổi được nhóm này. Có thể bạn không còn là Trưởng nhóm.",
-            "alreadyIn": "Người này đã ở trong nhóm.",
-            "failed": "Có lỗi xảy ra. Vui lòng thử lại.",
-            "limit": "Thay đổi này vượt giới hạn nhóm.",
-            "scheduleConflict": "Ban này sinh hoạt cùng giờ với một ban khác của người này."
-        },
-        "groupTitle": "Nhóm của tôi",
-        "pic": "Đảm nhiệm (PIC)",
-        "picIntro": "Nhóm bạn là Trưởng hoặc Phó.",
-        "care": "Giám sát (Care)",
-        "careIntro": "Nhóm báo cáo cho bạn."
-    },
-    "MyMilestones": {
-        "title": "Cột mốc của tôi",
-        "intro": "Các cột mốc trong hành trình đức tin của bạn mà Hội Thánh đã ghi lại, cũ nhất trước. Head Unit và Core Team ghi các cột mốc này; nếu thiếu hoặc sai, hãy báo họ.",
-        "empty": "Chưa có cột mốc nào được ghi cho bạn.",
-        "notLinked": "Tài khoản của bạn chưa được gắn với một người trong danh sách Hội Thánh nên chưa có cột mốc nào để hiện. Hãy nhờ Quản trị hệ thống gắn tài khoản."
-    },
-    "MemberChanges": {
-        "title": "Yêu cầu sửa hồ sơ",
-        "intro": "Yêu cầu về những người bạn giám sát: Core Team thấy các nhóm báo cáo cho mình, Core Team Leader và Head Unit thấy mọi người. Hồ sơ chỉ đổi khi một trong các bạn duyệt; một người duyệt là đủ, và không ai duyệt yêu cầu của chính mình.",
-        "empty": "Không có yêu cầu nào đang chờ.",
-        "sentBy": "{name} gửi ngày {date}",
-        "formerUser": "một người dùng cũ",
-        "field": "Thông tin",
-        "old": "Lúc gửi",
-        "new": "Đề nghị",
-        "current": "Hiện tại",
-        "emptyValue": "(trống)",
-        "stale": "Đã có thay đổi sau khi yêu cầu được gửi. Hãy xem giá trị hiện tại trước khi duyệt.",
-        "approve": "Duyệt",
-        "approveLabel": "Duyệt thay đổi cho {name}",
-        "approveTitle": "Duyệt các thay đổi này?",
-        "approveBody": "{name} sẽ đổi ngay. Nhật ký giữ lại ai gửi và ai duyệt.",
-        "reject": "Từ chối",
-        "rejectLabel": "Từ chối thay đổi cho {name}",
-        "rejectTitle": "Từ chối các thay đổi này?",
-        "rejectBody": "{name} giữ nguyên. Người gửi yêu cầu sẽ thấy lý do của bạn.",
-        "reasonLabel": "Lý do",
-        "cancel": "Hủy",
-        "done": {
-            "approved": "Đã duyệt. Hồ sơ đã được cập nhật.",
-            "rejected": "Đã từ chối. Hồ sơ giữ nguyên."
-        },
-        "errors": {
-            "notFound": "Yêu cầu này không còn. Hãy tải lại trang.",
-            "alreadyReviewed": "Yêu cầu này đã được người khác xử lý. Hãy tải lại trang.",
-            "reasonRequired": "Hãy nhập lý do.",
-            "invalid": "Một giá trị được yêu cầu không còn hợp lệ. Hãy từ chối và đề nghị gửi lại.",
-            "forbidden": "Bạn không duyệt được yêu cầu này.",
-            "failed": "Có lỗi xảy ra. Vui lòng thử lại."
-        },
-        "householdPrefix": "Gia đình:",
-        "unknownHousehold": "(một gia đình không còn nữa)",
-        "newHouseholdValue": "{name}, {address}",
-        "sentTitle": "Yêu cầu bạn đã gửi",
-        "sentOn": "Gửi ngày {date} · Thay đổi: {list}",
-        "reason": "Lý do: {reason}",
-        "status": {
-            "pending": "Chờ duyệt",
-            "approved": "Đã duyệt",
-            "rejected": "Bị từ chối"
-        }
-    },
-    "GroupComments": {
-        "title": "Bình luận",
-        "intro": "Chỉ Trưởng, Phó nhóm, người Core Team mà nhóm báo cáo, Head Unit, Core Team Leader, Thư ký và Quản trị hệ thống thấy. Bạn sửa được bình luận của mình; bình luận không bị xóa.",
-        "empty": "Chưa có bình luận nào.",
-        "closed": "Nhóm đã lưu trữ: bình luận được giữ lại nhưng không thêm mới được.",
-        "write": "Viết bình luận",
-        "post": "Gửi bình luận",
-        "you": "(bạn)",
-        "formerUser": "Một người dùng cũ",
-        "edited": "đã sửa",
-        "edit": "Sửa",
-        "editLabel": "Sửa bình luận của bạn lúc {when}",
-        "editField": "Bình luận của bạn",
-        "save": "Lưu",
-        "cancel": "Hủy",
-        "errors": {
-            "empty": "Hãy viết nội dung trước.",
-            "tooLong": "Bình luận dài tối đa 2.000 ký tự.",
-            "invalid": "Hãy viết nội dung trước.",
-            "forbidden": "Bạn không còn bình luận được ở nhóm này, hoặc không sửa được bình luận này.",
-            "notFound": "Nhóm này không còn.",
-            "failed": "Có lỗi xảy ra. Vui lòng thử lại."
-        }
-    },
-    "PastoralNotes": {
-        "title": "Ghi chú thăm viếng",
-        "intro": "Ghi chú riêng tư về việc thăm viếng, chăm sóc. Chỉ Head Unit, Core Team Leader và Core Team xem được. Bạn sửa được ghi chú mình viết; ghi chú không bị xóa. Nhật ký thao tác không lưu nội dung.",
-        "empty": "Chưa có ghi chú thăm viếng nào về {name}.",
-        "add": "Thêm ghi chú",
-        "visitedOn": "Ngày thăm",
-        "body": "Ghi chú",
-        "save": "Lưu ghi chú",
-        "cancel": "Hủy",
-        "edit": "Sửa",
-        "editLabel": "Sửa ghi chú của bạn ngày {date}",
-        "you": "(bạn)",
-        "formerUser": "Một người dùng cũ",
-        "edited": "đã sửa",
-        "errors": {
-            "dateInvalid": "Chọn ngày thăm (hôm nay hoặc trước đó).",
-            "empty": "Hãy viết ghi chú trước.",
-            "tooLong": "Ghi chú dài tối đa 5.000 ký tự.",
-            "invalid": "Kiểm tra lại ngày và nội dung ghi chú.",
-            "forbidden": "Bạn không còn thêm hoặc sửa ghi chú về người này được nữa.",
-            "notFound": "Người này hoặc ghi chú này không còn nữa.",
-            "failed": "Có lỗi xảy ra. Vui lòng thử lại."
-        }
-    },
-    "ChangeRequests": {
-        "send": "Gửi để duyệt",
-        "sent": "Đã gửi để duyệt. Chưa có gì thay đổi cho tới khi được duyệt.",
-        "errors": {
-            "notFound": "Người hoặc gia đình này không còn nữa.",
-            "forbidden": "Bạn không phụ trách người hoặc gia đình này nên không thể đề nghị sửa.",
-            "noChanges": "Chưa có gì thay đổi.",
-            "stale": "Có người khác đã sửa sau khi bạn mở trang. Hãy tải lại trang rồi thử lại.",
-            "invalid": "Một số thông tin không hợp lệ. Hãy kiểm tra và thử lại.",
-            "alreadyHere": "Người này đã ở trong gia đình này.",
-            "failed": "Có lỗi xảy ra. Vui lòng thử lại."
+            }
         }
     },
     "AccountLink": {
@@ -1234,135 +654,6 @@
             "failed": "Có lỗi xảy ra. Vui lòng thử lại."
         }
     },
-    "DataRequest": {
-        "intro": "Khi một người yêu cầu xem dữ liệu của mình hoặc yêu cầu xóa: tải hồ sơ trước (JSON: thông tin, gia đình, nhóm, cột mốc, nhiệm kỳ; không có ghi chú thăm viếng), rồi xóa. Xóa là xóa hẳn hồ sơ, nhóm, cột mốc và lịch sử của người đó.",
-        "export": "Tải hồ sơ",
-        "erase": "Xóa theo yêu cầu",
-        "eraseTitle": "Xóa {name}?",
-        "eraseBody": "Không hoàn tác được. Hồ sơ, việc tham gia nhóm, cột mốc, nhiệm kỳ và ghi chú thăm viếng bị xóa cùng lịch sử. Nhật ký chỉ giữ một dòng ghi đã xóa một hồ sơ theo yêu cầu.",
-        "typeName": "Gõ lại họ tên để xác nhận: {name}",
-        "eraseConfirm": "Xóa hẳn",
-        "cancel": "Hủy",
-        "unlinkFirst": "Người này đang gắn với một tài khoản admin. Gỡ tài khoản (phần Tài khoản admin) trước khi xóa.",
-        "errors": {
-            "nameMismatch": "Họ tên không khớp. Chưa xóa gì.",
-            "linked": "Người này đang gắn với một tài khoản admin. Hãy gỡ trước. Chưa xóa gì.",
-            "notFound": "Hồ sơ này không còn.",
-            "forbidden": "Bạn không có quyền xóa hồ sơ.",
-            "failed": "Chưa xóa được. Không có gì thay đổi. Hãy thử lại."
-        }
-    },
-    "StyleGuide": {
-        "title": "Mẫu giao diện",
-        "description": "Mọi thành phần dùng chung cùng các trạng thái, để duyệt giao diện trước khi áp dụng cho các trang.",
-        "sections": {
-            "colours": "Màu",
-            "type": "Chữ",
-            "buttons": "Nút",
-            "fields": "Ô nhập",
-            "badges": "Huy hiệu trạng thái và nhãn",
-            "people": "Người",
-            "stats": "Số liệu",
-            "table": "Bảng",
-            "feedback": "Phản hồi",
-            "navigation": "Tab và menu"
-        },
-        "colours": {
-            "navy": "Navy · màu chính",
-            "gold": "Vàng dịu · màu nhấn",
-            "goldSoft": "Vàng nhạt",
-            "canvas": "Ngà · nền trang",
-            "surface": "Trắng · thẻ",
-            "surfaceMuted": "Ngà · khối phụ",
-            "ink": "Chữ",
-            "inkMuted": "Chữ phụ"
-        },
-        "type": {
-            "display": "Chào buổi tối, An",
-            "h1": "Tiêu đề trang",
-            "h2": "Tiêu đề thẻ",
-            "h3": "Tiêu đề nhỏ",
-            "body": "Thân bài dùng Inter, 15 pixel, cho form, bảng và mọi nhãn. Tiếng Việt giữ đủ dấu: Hội Thánh, Quỹ Truyền giáo, Nhóm tế bào.",
-            "small": "Chữ phụ và ghi chú",
-            "number": "1.248"
-        },
-        "buttons": {
-            "primary": "Lưu",
-            "outline": "Xuất file",
-            "secondary": "Lọc",
-            "ghost": "Xem tất cả",
-            "destructive": "Xóa",
-            "link": "Xem tất cả",
-            "pending": "Đang lưu…",
-            "disabled": "Không được phép",
-            "small": "Nhỏ",
-            "large": "Lớn",
-            "icon": "Cài đặt"
-        },
-        "fields": {
-            "name": "Họ và tên",
-            "namePlaceholder": "Ví dụ: Nguyễn An",
-            "nameHint": "Như trên giấy tờ.",
-            "email": "Email",
-            "emailError": "Nhập địa chỉ email hợp lệ.",
-            "group": "Nhóm nhỏ",
-            "groupPlaceholder": "Chọn nhóm",
-            "groupA": "Nhóm mẫu A",
-            "groupB": "Nhóm mẫu B",
-            "note": "Ghi chú",
-            "agree": "Đã đồng ý được liên hệ",
-            "notify": "Thông báo qua email",
-            "required": "bắt buộc"
-        },
-        "badges": {
-            "success": "Đang sinh hoạt",
-            "warning": "Chờ duyệt",
-            "danger": "Từ chối",
-            "info": "Đã cập nhật",
-            "neutral": "Đã chuyển đi",
-            "tag": "Chấp sự"
-        },
-        "people": {
-            "short": "Tín hữu mẫu",
-            "long": "Tín hữu mẫu có họ tên rất dài cần xuống dòng chứ không làm bảng rộng ra",
-            "sub": "Nhóm mẫu A"
-        },
-        "stats": {
-            "members": "Tín hữu",
-            "membersNote": "đang sinh hoạt",
-            "groups": "Nhóm",
-            "groupsNote": "nhóm nhỏ và ban ngành",
-            "pending": "Chờ duyệt",
-            "pendingNote": "yêu cầu sửa hồ sơ"
-        },
-        "table": {
-            "title": "Tín hữu",
-            "colName": "Họ tên",
-            "colGroup": "Nhóm",
-            "colStatus": "Trạng thái",
-            "rowActions": "Thao tác cho {name}",
-            "open": "Mở",
-            "edit": "Sửa",
-            "remove": "Gỡ",
-            "empty": "Không có tín hữu nào khớp bộ lọc",
-            "emptyBody": "Đổi bộ lọc, hoặc thêm người.",
-            "add": "Thêm người"
-        },
-        "feedback": {
-            "toast": "Đã lưu thay đổi.",
-            "loading": "Đang tải…",
-            "inline": "Tài khoản này chưa liên kết với hồ sơ tín hữu. Hãy nhờ Quản trị hệ thống."
-        },
-        "navigation": {
-            "tabInfo": "Thông tin",
-            "tabGroups": "Nhóm",
-            "tabMilestones": "Cột mốc",
-            "tabInfoBody": "Thông tin của người này.",
-            "tabGroupsBody": "Các nhóm người này tham gia.",
-            "tabMilestonesBody": "Báp-têm, tín hữu chính thức và các cột mốc khác.",
-            "menu": "Thao tác khác"
-        }
-    },
     "Dashboard": {
         "greeting": {
             "morning": "Chào buổi sáng, {name}",
@@ -1374,18 +665,12 @@
             "members": "Tín hữu",
             "membersNote": "đang sinh hoạt",
             "groups": "Nhóm",
-            "groupsNote": "nhóm nhỏ và ban ngành",
-            "pending": "Chờ duyệt",
-            "pendingNote": "yêu cầu sửa hồ sơ",
-            "myGroups": "Nhóm của tôi",
-            "myGroupsNote": "bạn phụ trách hoặc chăm sóc"
+            "groupsNote": "nhóm nhỏ và ban ngành"
         },
         "quick": {
             "title": "Thao tác nhanh",
             "addPerson": "Thêm người",
             "addPersonNote": "Tín hữu hoặc khách mới",
-            "review": "Duyệt yêu cầu",
-            "reviewNote": "Các yêu cầu đang chờ bạn",
             "invite": "Mời người dùng",
             "inviteNote": "Cho một người vào khu quản trị",
             "account": "Thông tin cá nhân",
@@ -1395,7 +680,7 @@
     "Finance": {
         "overview": {
             "title": "Tổng quan tài chính",
-            "intro": "Thu, chi và số dư của từng quỹ. Chỉ có số tổng: từng khoản, người dâng và chứng từ do ban thủ quỹ giữ.",
+            "intro": "Thu, chi và số dư của từng quỹ. Từng khoản, người dâng và chứng từ có trong Sổ quỹ.",
             "yearNav": "Chọn năm",
             "previousYear": "Năm trước",
             "nextYear": "Năm sau",
@@ -1422,7 +707,7 @@
             "amountsNote": "Thu và chi từ đầu năm.",
             "summaryOnly": "Chuyển tiền giữa các quỹ làm đổi số dư nhưng không tính là thu hay chi.",
             "emptyTitle": "Chưa có quỹ nào",
-            "emptyBody": "Thủ quỹ thêm các quỹ của Hội Thánh ở Cài đặt tài chính."
+            "emptyBody": "Head Unit hoặc Core Team thêm các quỹ của Hội Thánh ở Cài đặt tài chính."
         },
         "settings": {
             "title": "Cài đặt tài chính",
@@ -1458,13 +743,6 @@
                 "intro": "Số tiền mỗi quỹ đang có ở mỗi tài khoản tiền vào ngày Hội Thánh bắt đầu dùng sổ quỹ này.",
                 "line": "{date} · {amount}"
             },
-            "treasury": {
-                "title": "Ban Thủ Quỹ",
-                "intro": "Thành viên Core Team mà ban này báo cáo lên trên sơ đồ tổ chức được bình luận và đối chiếu báo cáo tháng.",
-                "label": "Ban Thủ Quỹ",
-                "none": "Chưa chọn",
-                "save": "Lưu"
-            },
             "archive": {
                 "archive": "Ngưng dùng",
                 "archiveLabel": "Ngưng dùng {name}",
@@ -1481,8 +759,7 @@
                 "accountSaved": "Đã lưu tài khoản tiền.",
                 "categoryAdded": "Đã thêm loại.",
                 "categorySaved": "Đã lưu loại.",
-                "openingAdded": "Đã thêm số dư đầu kỳ.",
-                "treasurySaved": "Đã lưu Ban Thủ Quỹ."
+                "openingAdded": "Đã thêm số dư đầu kỳ."
             },
             "form": {
                 "newFund": "Thêm quỹ",
@@ -1524,88 +801,6 @@
                 "add": "Thêm",
                 "save": "Lưu",
                 "saving": "Đang lưu…"
-            }
-        },
-        "counts": {
-            "title": "Biên bản kiểm đếm",
-            "intro": "Lập biên bản tiền dâng sau buổi nhóm và nhờ người thứ hai kiểm lại. Thủ quỹ ghi sổ các biên bản đã xác nhận.",
-            "add": "Lập biên bản",
-            "newTitle": "Lập biên bản kiểm đếm",
-            "editTitle": "Sửa biên bản",
-            "detailTitle": "{service}, {date}",
-            "waiting": {
-                "title": "Chờ người thứ hai xác nhận",
-                "empty": "Không có biên bản nào đang chờ."
-            },
-            "mine": {
-                "title": "Biên bản gần đây của tôi",
-                "empty": "Bạn chưa lập biên bản nào."
-            },
-            "toPost": {
-                "title": "Đã xác nhận, chờ ghi sổ",
-                "empty": "Không có biên bản đã xác nhận nào chờ ghi sổ."
-            },
-            "all": {
-                "title": "Tất cả biên bản",
-                "empty": "Chưa có biên bản nào."
-            },
-            "status": {
-                "pending": "Chờ xác nhận",
-                "mismatch": "Không khớp",
-                "confirmed": "Đã xác nhận",
-                "posted": "Đã ghi sổ"
-            },
-            "madeBy": "{name} lập",
-            "form": {
-                "serviceDate": "Ngày buổi nhóm",
-                "serviceName": "Buổi nhóm",
-                "serviceNameHint": "Ví dụ: Thờ phượng Chúa nhật, 9 giờ.",
-                "amounts": "Số tiền theo quỹ",
-                "fund": "Quỹ",
-                "amount": "Tổng số tiền (VND)",
-                "amountHint": "Số nguyên đồng, ví dụ 1.500.000.",
-                "removeLine": "Bỏ số tiền {n}",
-                "addLine": "Thêm quỹ khác",
-                "note": "Ghi chú (không bắt buộc)",
-                "total": "Tổng cộng",
-                "send": "Gửi để xác nhận",
-                "save": "Lưu",
-                "saving": "Đang lưu…"
-            },
-            "detail": {
-                "amounts": "Số tiền",
-                "total": "Tổng cộng",
-                "note": "Ghi chú",
-                "people": "Người thực hiện",
-                "madeAt": "{name} lập, {time}",
-                "confirmedAt": "{name} xác nhận, {time}",
-                "postedAt": "{name} ghi sổ, {time}",
-                "someone": "người dùng cũ",
-                "mismatchNote": "Chỗ không khớp",
-                "edit": "Sửa biên bản",
-                "ownWaiting": "Cần người thứ hai đếm lại và xác nhận. Bạn không tự xác nhận biên bản của mình được.",
-                "ownMismatch": "Người thứ hai đếm ra số khác. Hãy sửa biên bản, sau đó biên bản lại chờ xác nhận.",
-                "checkHint": "Đếm lại tiền dâng. Nếu tổng của bạn giống, hãy xác nhận.",
-                "confirm": "Xác nhận số tiền",
-                "mismatch": "Không khớp",
-                "mismatchLabel": "Khác ở chỗ nào?",
-                "mismatchHint": "Ví dụ: tôi đếm được 1.450.000 cho quỹ Chung.",
-                "sendMismatch": "Gửi lại cho {name}",
-                "cancel": "Hủy",
-                "postTitle": "Ghi sổ",
-                "postHint": "Mỗi quỹ thành một khoản thu, ngày là ngày buổi nhóm.",
-                "account": "Tài khoản tiền nhận",
-                "post": "Ghi sổ",
-                "noAccount": "Hãy thêm tài khoản tiền trong cài đặt tài chính trước.",
-                "waitingConfirm": "Đang chờ người thứ hai xác nhận.",
-                "waitingPost": "Đã xác nhận. Đang chờ Thủ quỹ ghi sổ."
-            },
-            "done": {
-                "added": "Đã gửi biên bản để xác nhận.",
-                "saved": "Đã lưu biên bản. Biên bản lại chờ xác nhận.",
-                "confirmed": "Đã xác nhận biên bản.",
-                "mismatch": "Đã gửi lại cho người lập.",
-                "posted": "Đã ghi sổ biên bản."
             }
         },
         "ledger": {
@@ -1656,12 +851,10 @@
             },
             "donor": "{name} dâng",
             "voided": "Đã hủy",
-            "closedMonth": "Tháng đã khóa",
             "edit": "Sửa",
             "someone": "người dùng cũ",
             "recordedAt": "{name}, {time}",
             "voidedBy": "{name} hủy, {time}",
-            "fromCount": "Biên bản kiểm đếm",
             "fromRequest": "Đề nghị chi: {purpose}",
             "form": {
                 "kind": "Loại",
@@ -1734,45 +927,9 @@
                 "savedNoFile": "Đã lưu bút toán, nhưng không đính kèm được chứng từ. Hãy kiểm tra loại và dung lượng file, rồi thêm ở bên dưới."
             }
         },
-        "periods": {
-            "title": "Kỳ kế toán",
-            "intro": "Khóa sổ một tháng sau khi đối chiếu xong: bút toán của tháng chỉ còn xem. Khóa theo thứ tự; tháng đã khóa mở lại được nếu có lý do.",
-            "months": "Các tháng",
-            "empty": "Chưa có bút toán nào.",
-            "open": "Đang mở",
-            "closed": "Đã khóa",
-            "someone": "người dùng cũ",
-            "unposted": "{count, plural, other {# biên bản đã xác nhận chưa ghi sổ}}",
-            "event": {
-                "close": "{name} khóa, {time}",
-                "reopen": "{name} mở lại, {time}"
-            },
-            "close": {
-                "button": "Khóa sổ",
-                "label": "Khóa sổ {month}",
-                "title": "Khóa sổ {month}?",
-                "body": "Bút toán của tháng chỉ còn xem: không thêm, sửa, hủy được cho tới khi mở lại.",
-                "unposted": "{count, plural, other {Còn # biên bản đã xác nhận của tháng này chưa ghi sổ. Hãy ghi sổ trước, nếu không phải ghi vào một tháng đang mở.}}",
-                "cancel": "Quay lại",
-                "confirm": "Khóa sổ"
-            },
-            "reopen": {
-                "button": "Mở lại",
-                "label": "Mở lại {month}",
-                "title": "Mở lại {month}?",
-                "body": "Bút toán của tháng sửa được trở lại cho tới khi khóa lần nữa. Việc mở lại và lý do được lưu, và hiện trên báo cáo tháng.",
-                "reason": "Lý do",
-                "cancel": "Quay lại",
-                "confirm": "Mở lại"
-            },
-            "done": {
-                "closed": "Đã khóa sổ tháng.",
-                "reopened": "Đã mở lại tháng."
-            }
-        },
         "requests": {
             "title": "Đề nghị chi",
-            "intro": "Đề nghị khoản tiền ban ngành hay nhóm nhỏ cần. Core Team, Core Team Leader hoặc Head Unit duyệt, rồi Thủ quỹ chi.",
+            "intro": "Đề nghị khoản tiền ban ngành hay nhóm nhỏ cần. Core Team, Core Team Leader hoặc Head Unit duyệt, rồi khoản tiền được chi từ quỹ.",
             "add": "Gửi đề nghị",
             "newTitle": "Gửi đề nghị chi",
             "newIntro": "Ghi số tiền dùng vào việc gì và khoảng bao nhiêu. Bạn sẽ thấy ở đây khi đề nghị được duyệt và được chi.",
@@ -1810,7 +967,7 @@
             "rejectReason": "Lý do từ chối",
             "waiting": "Đang chờ người duyệt.",
             "waitingYours": "Đang chờ người duyệt. Bạn hủy được cho tới lúc đó.",
-            "waitingPay": "Đã duyệt. Đang chờ Thủ quỹ chi.",
+            "waitingPay": "Đã duyệt. Đang chờ chi.",
             "fields": {
                 "amount": "Số tiền dự kiến",
                 "group": "Ban ngành hoặc nhóm",
@@ -1976,7 +1133,7 @@
                 }
             },
             "emptyTitle": "Chưa có quỹ nào",
-            "emptyBody": "Thủ quỹ thêm các quỹ của Hội Thánh trong Cài đặt tài chính.",
+            "emptyBody": "Head Unit hoặc Core Team thêm các quỹ của Hội Thánh trong Cài đặt tài chính.",
             "file": {
                 "reportTitle": "Báo cáo tài chính: {period}",
                 "expensesTitle": "Chi tiêu: {period}",
@@ -1992,30 +1149,6 @@
                 "back": "Quay lại báo cáo",
                 "print": "In hoặc lưu PDF",
                 "hint": "Trong cửa sổ in, chọn “Lưu thành PDF” để có tệp PDF."
-            },
-            "comments": {
-                "title": "Bình luận",
-                "intro": "Hỏi và trả lời về báo cáo tháng này. Bình luận không bao giờ thay đổi số liệu; bạn sửa được bình luận của mình, và không bình luận nào bị xóa.",
-                "readOnly": "Thủ quỹ, Head Unit, Core Team Leader và người Core Team phụ trách Ban Thủ Quỹ bình luận được ở đây.",
-                "empty": "Chưa có bình luận nào.",
-                "write": "Viết bình luận",
-                "post": "Gửi bình luận",
-                "you": "(bạn)",
-                "formerUser": "Một người dùng cũ",
-                "edited": "đã sửa",
-                "edit": "Sửa",
-                "editLabel": "Sửa bình luận của bạn lúc {when}",
-                "editField": "Bình luận của bạn",
-                "save": "Lưu",
-                "cancel": "Hủy"
-            },
-            "review": {
-                "title": "Đối chiếu",
-                "none": "Chưa ai đánh dấu đã đối chiếu tháng này.",
-                "by": "{name} đã đối chiếu lúc {time}",
-                "formerUser": "Một người dùng cũ",
-                "button": "Đã đối chiếu",
-                "hint": "Bấm sau khi bạn đã xem báo cáo tháng này và các bút toán."
             }
         },
         "errors": {
@@ -2023,7 +1156,6 @@
             "notFound": "Mục này không còn nữa. Tải lại trang.",
             "offeringFundTaken": "Đã có quỹ khác nhận tiền dâng. Bỏ chọn ở quỹ đó trước.",
             "archived": "Quỹ, tài khoản tiền hoặc loại đó đã ngưng dùng.",
-            "closedMonth": "Tháng đó đã khóa sổ. Nhờ người có quyền mở lại.",
             "failed": "Có lỗi xảy ra. Thử lại sau giây lát.",
             "nameRequired": "Nhập tên.",
             "tooLong": "Quá dài.",
@@ -2038,7 +1170,6 @@
             "fundTwice": "Mỗi quỹ chỉ một dòng.",
             "mismatchNoteRequired": "Hãy ghi chỗ không khớp.",
             "stale": "Có người vừa thay đổi biên bản này. Hãy tải lại trang và kiểm lại số tiền.",
-            "ownCount": "Cần người thứ hai xác nhận biên bản của bạn.",
             "notWaiting": "Biên bản này không còn chờ bước này. Hãy tải lại trang.",
             "forbidden": "Bạn không được làm việc này.",
             "network": "Không kết nối được máy chủ. Dữ liệu bạn nhập vẫn còn: hãy kiểm tra kết nối rồi thử lại.",
@@ -2050,221 +1181,23 @@
             "fileTooLarge": "File lớn hơn 10 MB.",
             "fileWrongType": "Chỉ nhận file PDF, JPG hoặc PNG.",
             "fileEmpty": "Hãy chọn một file.",
-            "earlierOpen": "Hãy khóa các tháng trước trước.",
-            "laterClosed": "Hãy mở lại các tháng sau trước.",
             "commentRequired": "Hãy viết nội dung trước.",
             "commentTooLong": "Bình luận dài tối đa 2.000 ký tự."
         }
     },
-    "GroupLimits": {
-        "smallGroup": "Người này đã ở nhóm nhỏ {groups}. Mỗi người chỉ ở một nhóm nhỏ: hãy cho họ rời nhóm đó trước.",
-        "ministry": "Người này đã ở hai ban ngành: {groups}. Mỗi người tham gia tối đa hai ban ngành.",
-        "ministryLead": "Người này đã là Trưởng hoặc Phó của {groups}. Mỗi người chỉ làm Trưởng hoặc Phó một ban ngành; họ vẫn có thể vào ban này với vai trò Thành viên."
-    },
-    "Attendance": {
-        "title": "Điểm danh",
-        "intro": "Đánh dấu những người đã đến buổi sinh hoạt của nhóm. Mỗi lần chạm được lưu ngay.",
-        "kindLabel": "Loại buổi",
-        "kinds": {
-            "sunday": "Buổi Chúa Nhật",
-            "small_group": "Buổi nhóm nhỏ",
-            "ministry": "Buổi ban ngành"
-        },
-        "pickerLabel": "Chọn buổi",
-        "group": "Nhóm",
-        "date": "Ngày",
-        "show": "Xem",
-        "sundayHint": "bạn đánh dấu thành viên nhóm nhỏ của mình",
-        "sundayHintSecretary": "bạn đánh dấu và sửa được bảng của mọi nhóm nhỏ",
-        "presentCount": "{count} có mặt",
-        "memberCount": "{count} thành viên",
-        "present": "Có mặt",
-        "absent": "Vắng",
-        "roles": {
-            "lead": "Trưởng nhóm",
-            "deputy": "Phó nhóm",
-            "visitor": "Khách"
-        },
-        "readOnly": {
-            "tooOld": "Buổi này đã quá 7 ngày. Chỉ xem được.",
-            "beforeStart": "Điểm danh bắt đầu từ {date}. Các buổi trước đó không có điểm danh.",
-            "future": "Ngày này chưa đến."
-        },
-        "notTaken": "Chưa điểm danh. Chạm vào từng người đã đến.",
-        "nobodyCame": "Không ai có mặt",
-        "nobodyCameDone": "Đã điểm danh: không ai có mặt.",
-        "addVisitor": "Thêm người ngoài nhóm",
-        "markPresent": "Đánh dấu có mặt",
-        "alreadyPresent": "Người này đã được đánh dấu có mặt.",
-        "rowError": "Chưa lưu được.",
-        "errors": {
-            "closed": "Buổi này không sửa được nữa.",
-            "forbidden": "Bạn không điểm danh cho nhóm này.",
-            "invalid": "Yêu cầu có thông tin không hợp lệ.",
-            "failed": "Kiểm tra kết nối rồi chạm lại."
-        },
-        "empty": {
-            "title": "Nhóm chưa có thành viên",
-            "body": "Hãy thêm thành viên ở trang nhóm trước.",
-            "action": "Mở trang nhóm"
-        },
-        "settings": {
-            "title": "Cài đặt điểm danh",
-            "intro": "Điểm danh được ghi và tính từ ngày bắt đầu trở đi. Các buổi trước đó hiện \"-\", không ai bị tính vắng.",
-            "formLabel": "Ngày bắt đầu điểm danh",
-            "startDate": "Ngày bắt đầu điểm danh",
-            "hint": "Thường là ngày Hội Thánh bắt đầu dùng website để điểm danh.",
-            "save": "Lưu",
-            "saved": "Đã lưu.",
-            "errors": {
-                "invalid": "Hãy nhập một ngày hợp lệ.",
-                "failed": "Chưa lưu được. Hãy thử lại."
-            }
-        },
-        "sunday": {
-            "title": "Buổi Chúa Nhật",
-            "intro": "Ghi tổng số người có mặt và người mới. Trưởng/Phó nhóm nhỏ đánh dấu thành viên của mình ở trang Điểm danh.",
-            "pickerLabel": "Chọn Chúa Nhật",
-            "date": "Chúa Nhật",
-            "show": "Xem",
-            "readOnly": {
-                "tooOld": "Chúa Nhật này đã quá 7 ngày. Chỉ xem được.",
-                "beforeStart": "Điểm danh bắt đầu từ {date}. Các Chúa Nhật trước đó không có điểm danh.",
-                "future": "Chúa Nhật này chưa đến."
-            },
-            "countsHeading": "Số người",
-            "headCount": "Tổng số người có mặt",
-            "headCountHint": "Một con số cho mọi người có mặt, gồm cả khách.",
-            "anonymousNewcomers": "Người mới không để lại thông tin",
-            "addAnonymous": "Thêm một",
-            "removeAnonymous": "Bớt một",
-            "anonymousHint": "Người mới không muốn lưu thông tin thì chỉ được đếm.",
-            "belowMarked": "Tổng số nhỏ hơn {count} người các nhóm nhỏ đã đánh dấu có mặt. Hãy kiểm tra lại; bạn vẫn lưu được.",
-            "saved": "Đã lưu.",
-            "saveCounts": "Lưu số người",
-            "groupsHeading": "Điểm danh các nhóm nhỏ",
-            "groupsIntro": "Số mà mỗi nhóm nhỏ đã đánh dấu ở trang Điểm danh. Mở bảng để đánh dấu hoặc sửa.",
-            "rollTaken": "Đã điểm danh",
-            "rollNotTaken": "Chưa điểm danh",
-            "openRoll": "Mở bảng",
-            "openRollLabel": "Mở bảng: {name}",
-            "present": "{count} có mặt",
-            "markedTotal": "Có mặt theo các nhóm nhỏ: {count}",
-            "newcomersHeading": "Người mới",
-            "noNewcomers": "Chưa ghi người mới nào cho Chúa Nhật này.",
-            "removeVisit": "Bỏ",
-            "removeVisitLabel": "Bỏ {name} khỏi Chúa Nhật này",
-            "addNewcomer": "Ghi người mới",
-            "fields": {
-                "fullName": "Họ tên",
-                "phone": "Điện thoại",
-                "email": "Email",
-                "note": "Ghi chú",
-                "consent": "Người này đồng ý cho Hội Thánh lưu thông tin để liên lạc, chăm sóc."
-            },
-            "matchesHeading": "Đã ghi trước đây? Kiểm tra những người này:",
-            "matchVisits": "({count} lần đến, lần gần nhất {date})",
-            "sameNewcomer": "Đúng người này: thêm lần đến",
-            "newcomerSaved": "Đã ghi người mới.",
-            "saveNewcomer": "Ghi người mới",
-            "noConsentHint": "Nếu người mới không đồng ý thì đừng ghi ở đây: bấm \"Thêm một\" ở phần Số người.",
-            "errors": {
-                "stale": "Người khác vừa lưu Chúa Nhật này. Hãy tải lại trang.",
-                "closed": "Chúa Nhật này không sửa được nữa.",
-                "forbidden": "Bạn không ghi được buổi Chúa Nhật.",
-                "invalid": "Form có thông tin không hợp lệ.",
-                "failed": "Chưa lưu được. Hãy thử lại.",
-                "countInvalid": "Hãy nhập một số nguyên, hoặc để trống.",
-                "nameRequired": "Hãy nhập họ tên.",
-                "nameTooLong": "Họ tên quá dài.",
-                "phoneTooLong": "Số điện thoại quá dài.",
-                "emailInvalid": "Email này có vẻ chưa đúng.",
-                "noteTooLong": "Ghi chú quá dài.",
-                "consentRequired": "Chỉ đánh dấu ô này khi người mới đồng ý; nếu không, chỉ đếm số.",
-                "contactRequired": "Hãy nhập số điện thoại hoặc email."
-            }
-        },
-        "summary": {
-            "title": "Tổng kết điểm danh năm",
-            "intro": "Số lần có mặt và vắng của mỗi người trong năm. Bạn thấy các nhóm mình phụ trách.",
-            "kindLabel": "Loại buổi",
-            "pickerLabel": "Chọn năm",
-            "year": "Năm",
-            "show": "Xem",
-            "export": "Tải Excel",
-            "totalsLabel": "Tổng các buổi Chúa Nhật",
-            "services": "Số buổi Chúa Nhật đã ghi",
-            "headCount": "Tổng số người có mặt",
-            "newcomers": "Người mới",
-            "listTitle": "{kind}, năm {year}",
-            "empty": "Không có ai trong năm này.",
-            "columns": {
-                "name": "Họ tên",
-                "groups": "Nhóm",
-                "present": "Có mặt",
-                "absent": "Vắng"
-            },
-            "card": "Có mặt {present} · Vắng {absent}",
-            "file": {
-                "sheet": "Điểm danh",
-                "name": "Điểm danh {kind} {year}",
-                "exportedAt": "Xuất lúc {time}",
-                "exportedBy": "Người xuất: {name}"
-            }
-        }
-    },
-    "Newcomers": {
-        "title": "Người mới",
-        "intro": "Thân hữu đã đến Hội Thánh, để theo dõi và chăm sóc. Chỉ Thư ký ghi người mới, ở trang Buổi Chúa Nhật.",
-        "listTitle": "Người mới đã đến",
-        "empty": "Chưa ghi người mới nào.",
-        "columns": {
-            "name": "Họ tên",
-            "contact": "Liên hệ",
-            "firstVisit": "Lần đầu",
-            "lastVisit": "Lần gần nhất",
-            "visits": "Số lần",
-            "note": "Ghi chú",
-            "actions": "Thao tác"
-        },
-        "cardVisits": "{count} lần đến: lần đầu {first}, gần nhất {last}",
-        "edit": "Sửa",
-        "editLabel": "Sửa {name}",
-        "editHeading": "Sửa người mới",
-        "editTitle": "Sửa {name}",
-        "save": "Lưu",
-        "saved": "Đã lưu.",
-        "editErrors": {
-            "notFound": "Người mới này không còn nữa.",
-            "stale": "Có người khác vừa sửa người mới này. Hãy tải lại trang.",
-            "invalid": "Có thông tin trong form chưa hợp lệ.",
-            "failed": "Không lưu được. Hãy thử lại."
-        },
-        "erase": "Xóa",
-        "eraseLabel": "Xóa {name}",
-        "eraseTitle": "Xóa người mới này?",
-        "eraseBody": "Mọi thông tin đã ghi về {name} sẽ bị xóa theo yêu cầu của họ. Các lần đến vẫn được tính trong tổng số Chúa Nhật, không có tên. Không hoàn tác được.",
-        "eraseConfirm": "Xóa",
-        "cancel": "Hủy",
-        "errors": {
-            "notFound": "Người mới này không còn nữa.",
-            "failed": "Chưa xóa được. Hãy thử lại."
-        }
-    },
     "Events": {
         "title": "Sự kiện",
-        "intro": "Các sự kiện bạn quản lý và người đăng ký.",
+        "intro": "Sự kiện của Hội Thánh: thêm, sửa, đăng hoặc hủy.",
         "addButton": "Thêm sự kiện",
-        "listTitle": "Sự kiện của bạn",
+        "listTitle": "Sự kiện",
         "empty": {
             "title": "Chưa có sự kiện",
-            "body": "Thêm sự kiện để giới thiệu và nhận đăng ký."
+            "body": "Thêm sự kiện để giới thiệu với Hội Thánh."
         },
         "columns": {
             "title": "Sự kiện",
             "when": "Thời gian",
             "audience": "Dành cho",
-            "registrations": "Đăng ký",
             "state": "Trạng thái"
         },
         "audiencePublic": "Công khai (trên website)",
@@ -2274,8 +1207,6 @@
             "published": "Đã đăng",
             "cancelled": "Đã hủy"
         },
-        "seats": "{taken}/{capacity} chỗ · {waiting} người chờ",
-        "noRegistration": "Không nhận đăng ký",
         "done": {
             "added": "Đã thêm sự kiện.",
             "saved": "Đã lưu.",
@@ -2283,6 +1214,7 @@
         },
         "newHeading": "Thêm sự kiện",
         "newIntro": "Giờ theo giờ Việt Nam. Cần ít nhất một tên.",
+        "detailTitle": "Sự kiện",
         "editHeading": "Sửa sự kiện",
         "errors": {
             "forbidden": "Bạn không quản lý sự kiện này.",
@@ -2290,11 +1222,6 @@
             "slugTaken": "Địa chỉ web này đã có sự kiện khác dùng. Hãy đổi.",
             "stale": "Có người khác vừa lưu sự kiện này. Hãy tải lại trang.",
             "notFound": "Sự kiện này không còn nữa.",
-            "hasRegistrations": "Đã có người đăng ký: hãy hủy sự kiện thay vì xóa.",
-            "closed": "Sự kiện này đã đóng đăng ký.",
-            "duplicate": "Người này đã đăng ký rồi.",
-            "noFreeSeats": "Chưa có chỗ trống.",
-            "notFirst": "Có người khác đứng đầu danh sách chờ.",
             "failed": "Không lưu được. Hãy thử lại.",
             "titleRequired": "Nhập tên bằng ít nhất một ngôn ngữ.",
             "titleTooLong": "Tên quá dài.",
@@ -2304,11 +1231,7 @@
             "timeRequired": "Nhập ngày và giờ.",
             "timeInvalid": "Nhập ngày giờ hợp lệ.",
             "endsBeforeStart": "Giờ kết thúc trước giờ bắt đầu.",
-            "audienceRequired": "Chọn sự kiện dành cho ai.",
-            "capacityInvalid": "Nhập số nguyên từ 1, hoặc để trống.",
-            "questionsInvalid": "Kiểm tra lại các câu hỏi.",
-            "labelRequired": "Nhập câu hỏi bằng ít nhất một ngôn ngữ.",
-            "labelTooLong": "Câu hỏi quá dài."
+            "audienceRequired": "Chọn sự kiện dành cho ai."
         },
         "fields": {
             "titleEn": "Tên (tiếng Anh)",
@@ -2319,162 +1242,38 @@
             "slug": "Địa chỉ web",
             "startsAt": "Bắt đầu",
             "endsAt": "Kết thúc (không bắt buộc)",
-            "registrationDeadline": "Hạn đăng ký (không bắt buộc)",
             "audience": "Dành cho",
             "published": "Đã đăng",
-            "registrationEnabled": "Nhận đăng ký",
-            "capacity": "Số chỗ",
-            "labelEn": "Câu hỏi {n} (tiếng Anh)",
-            "labelVi": "Câu hỏi {n} (tiếng Việt)",
-            "required": "Bắt buộc trả lời"
+            "description": "Mô tả"
         },
         "timeHint": "Giờ Việt Nam.",
         "audienceChoose": "Chọn…",
         "slugHint": "Phần cuối địa chỉ web của sự kiện, ví dụ phuc-sinh-2027.",
         "publishedHint": "Sự kiện công khai hiện trên website khi đã đăng.",
-        "registrationHint": "Mọi người đăng ký trên trang sự kiện; khi hết chỗ thì vào danh sách chờ.",
-        "capacityHint": "Để trống nếu không giới hạn. Mỗi người đi cùng tính một chỗ.",
-        "questionsHeading": "Câu hỏi thêm",
-        "questionsHint": "Tối đa {max} câu hỏi cho người đăng ký.",
-        "removeQuestion": "Bỏ",
-        "removeQuestionLabel": "Bỏ câu hỏi {n}",
-        "addQuestion": "Thêm câu hỏi",
         "save": "Lưu",
         "add": "Thêm sự kiện",
         "cancel": "Quay lại",
         "lifecycleHeading": "Hủy hoặc xóa",
         "restore": "Khôi phục sự kiện",
         "restoreTitle": "Khôi phục sự kiện này?",
-        "restoreBody": "Sự kiện diễn ra như dự định, cùng các đăng ký.",
+        "restoreBody": "Sự kiện hiện lại như dự kiến.",
         "cancelEvent": "Hủy sự kiện",
         "cancelTitle": "Hủy sự kiện này?",
-        "cancelBody": "Sự kiện vẫn ở đây cùng các đăng ký, được đánh dấu đã hủy. Đóng đăng ký.",
+        "cancelBody": "Sự kiện vẫn ở đây, được đánh dấu đã hủy.",
         "delete": "Xóa sự kiện",
         "deleteTitle": "Xóa sự kiện này?",
-        "deleteBody": "Chưa ai đăng ký nên sự kiện sẽ bị xóa. Không thể hoàn tác.",
-        "deleteHint": "Đã có người đăng ký nên chỉ hủy được, không xóa được.",
-        "registrations": {
-            "heading": "Người đăng ký",
-            "seats": "Đã dùng {taken}/{capacity} chỗ",
-            "export": "Tải Excel",
-            "search": "Tìm theo tên, email hoặc điện thoại",
-            "statusFilter": "Hiện",
-            "status": {
-                "all": "Tất cả",
-                "registered": "Đã đăng ký",
-                "waitlisted": "Danh sách chờ",
-                "cancelled": "Đã hủy"
-            },
-            "none": "Không có ai.",
-            "purged": "(đã xóa thông tin sau 90 ngày)",
-            "guests": "{count} người đi cùng",
-            "attendedLabel": "Đã đến: {name}",
-            "attended": "Đã đến",
-            "promoteLabel": "Chuyển sang đã đăng ký: {name}",
-            "promote": "Chuyển sang đã đăng ký",
-            "cancelLabel": "Hủy đăng ký: {name}",
-            "cancel": "Hủy đăng ký",
-            "cancelTitle": "Hủy đăng ký này?",
-            "cancelBody": "{name} không còn giữ chỗ. Đăng ký vẫn nằm trong danh sách, ở trạng thái đã hủy.",
-            "keep": "Giữ lại",
-            "noSeatHint": "Chưa có chỗ trống cho người này.",
-            "errors": {
-                "forbidden": "Bạn không quản lý sự kiện này.",
-                "invalid": "Có thông tin trong form chưa hợp lệ.",
-                "slugTaken": "Địa chỉ web này đã có sự kiện khác dùng. Hãy đổi.",
-                "stale": "Có người khác vừa lưu sự kiện này. Hãy tải lại trang.",
-                "notFound": "Sự kiện này không còn nữa.",
-                "hasRegistrations": "Đã có người đăng ký: hãy hủy sự kiện thay vì xóa.",
-                "closed": "Sự kiện này đã đóng đăng ký.",
-                "duplicate": "Người này đã đăng ký rồi.",
-                "noFreeSeats": "Chưa có chỗ trống.",
-                "notFirst": "Có người khác đứng đầu danh sách chờ.",
-                "failed": "Không lưu được. Hãy thử lại.",
-                "nameRequired": "Nhập họ tên.",
-                "nameTooLong": "Họ tên quá dài.",
-                "emailInvalid": "Email chưa đúng.",
-                "phoneTooLong": "Số điện thoại quá dài.",
-                "guestsInvalid": "Từ 0 đến 20 người đi cùng.",
-                "contactRequired": "Nhập số điện thoại hoặc email."
-            },
-            "addHeading": "Thêm người bằng tay",
-            "fields": {
-                "fullName": "Họ tên",
-                "email": "Email",
-                "phone": "Điện thoại",
-                "guests": "Người đi cùng"
-            },
-            "added": {
-                "registered": "Đã đăng ký.",
-                "waitlisted": "Sự kiện đã đầy: đã thêm vào danh sách chờ."
-            },
-            "add": "Thêm",
-            "columns": {
-                "name": "Họ tên",
-                "email": "Email",
-                "phone": "Điện thoại",
-                "guests": "Người đi cùng",
-                "status": "Trạng thái",
-                "attended": "Đã đến",
-                "registeredAt": "Ngày đăng ký"
-            },
-            "yes": "Có",
-            "no": "Không",
-            "file": {
-                "title": "{title} ({when})",
-                "exportedAt": "Xuất lúc {time}",
-                "exportedBy": "Người xuất: {name}",
-                "sheet": "Đăng ký",
-                "name": "Dang ky {slug}"
-            }
-        }
+        "deleteBody": "Sự kiện sẽ bị xóa. Không thể hoàn tác."
     },
     "PublicEvents": {
         "title": "Sự kiện",
-        "description": "Các sự kiện sắp tới của Hội Thánh Vision English Church và cách đăng ký.",
+        "description": "Các sự kiện sắp tới của Hội Thánh Vision English Church.",
         "intro": "Các sự kiện sắp tới. Mọi người đều được chào đón.",
         "empty": "Hiện chưa có sự kiện nào. Mời bạn quay lại sau.",
         "when": "Thời gian",
         "where": "Địa điểm",
-        "details": "Chi tiết và đăng ký",
+        "details": "Chi tiết",
         "allEvents": "Tất cả sự kiện",
         "cancelled": "Sự kiện này đã hủy.",
-        "over": "Sự kiện này đã kết thúc.",
-        "registerTitle": "Đăng ký",
-        "closed": "Sự kiện này đã hết hạn đăng ký.",
-        "noRegistration": "Không cần đăng ký, mời bạn cứ đến.",
-        "fullName": "Họ tên",
-        "email": "Email",
-        "phone": "Điện thoại",
-        "contactHint": "Cho chúng tôi email hoặc số điện thoại (hoặc cả hai) để liên hệ về sự kiện này.",
-        "guests": "Số người đi cùng",
-        "guestsHint": "Không tính bạn.",
-        "optional": "(không bắt buộc)",
-        "consent": "Tôi đồng ý để Hội Thánh lưu thông tin này để liên hệ với tôi về sự kiện. Thông tin được xóa 90 ngày sau sự kiện. Xem <link>chính sách quyền riêng tư</link>.",
-        "website": "Để trống ô này",
-        "submit": "Đăng ký",
-        "sending": "Đang gửi…",
-        "registeredTitle": "Bạn đã đăng ký",
-        "registeredBody": "Cảm ơn bạn. Hẹn gặp bạn tại sự kiện.",
-        "waitlistedTitle": "Bạn đang trong danh sách chờ",
-        "waitlistedBody": "Sự kiện đã đủ người. Nếu có chỗ trống, chúng tôi sẽ liên hệ với bạn.",
-        "duplicateTitle": "Bạn đã đăng ký rồi",
-        "duplicateBody": "Sự kiện này đã có đăng ký với email hoặc số điện thoại này.",
-        "registerAnother": "Đăng ký cho người khác",
-        "errors": {
-            "nameRequired": "Vui lòng nhập họ tên.",
-            "nameTooLong": "Họ tên quá dài.",
-            "emailInvalid": "Vui lòng nhập địa chỉ email hợp lệ.",
-            "phoneTooLong": "Số điện thoại quá dài.",
-            "contactRequired": "Vui lòng nhập email hoặc số điện thoại.",
-            "guestsInvalid": "Vui lòng nhập số từ 0 đến 20.",
-            "answerRequired": "Vui lòng trả lời câu hỏi này.",
-            "answerTooLong": "Câu trả lời quá dài (tối đa 500 ký tự).",
-            "consentRequired": "Vui lòng đồng ý để chúng tôi lưu thông tin của bạn.",
-            "invalid": "Vui lòng kiểm tra lại form và thử lại.",
-            "closed": "Sự kiện này vừa hết hạn đăng ký.",
-            "limited": "Đã có quá nhiều lượt đăng ký từ đây. Vui lòng thử lại sau.",
-            "failed": "Chưa gửi được đăng ký. Vui lòng thử lại, hoặc liên hệ với chúng tôi."
-        }
+        "over": "Sự kiện này đã kết thúc."
     }
 }

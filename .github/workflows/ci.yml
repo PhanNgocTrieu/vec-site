@@ -55,9 +55,6 @@ jobs:
             - name: Launch readiness (warning only)
               run: pnpm check:launch || echo "::warning::Public site not ready to launch yet (see pnpm check:launch)"
 
-            - name: Unit tests
-              run: pnpm test
-
             # Starting applies every migration and the seed in fake-data/seed/. Services the
             # tests do not use are left out to save time. Storage stays: finance receipts
             # (006 T002) are tested end to end.

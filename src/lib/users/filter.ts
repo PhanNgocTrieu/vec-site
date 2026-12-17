@@ -1,14 +1,13 @@
 /**
- * Filters of the user list (/admin/users). They live in the URL (?title=&position=&
- * responsibility=&status=), so a filtered list can be bookmarked and the form works
- * without JavaScript. Pure functions: unit tested in tests/unit/user-filter.test.ts.
+ * Filters of the user list (/admin/users). They live in the URL (?position=&responsibility=
+ * &status=), so a filtered list can be bookmarked and the form works without
+ * JavaScript.
  */
 
 export const USER_STATUSES = ["invited", "active", "disabled"] as const;
 export type UserStatus = (typeof USER_STATUSES)[number];
 
 export type UserFilters = {
-    title?: string;
     position?: string;
     responsibility?: string;
     status?: UserStatus;
@@ -18,7 +17,6 @@ export type UserFilters = {
 export type FilterableUser = {
     positionCode: string;
     status: string;
-    titleIds: string[];
     responsibilityCodes: string[];
 };
 
@@ -28,7 +26,6 @@ type Params = Record<string, string | string[] | undefined>;
 export function parseUserFilters(
     params: Params,
     known: {
-        titles: string[];
         positions: string[];
         responsibilities: string[];
     },
@@ -42,7 +39,6 @@ export function parseUserFilters(
         return value && allowed.includes(value) ? value : undefined;
     };
     return {
-        title: pick("title", known.titles),
         position: pick("position", known.positions),
         responsibility: pick("responsibility", known.responsibilities),
         status: pick("status", USER_STATUSES) as UserStatus | undefined,
@@ -56,7 +52,6 @@ export function filterUsers<T extends FilterableUser>(
 ): T[] {
     return users.filter(
         (u) =>
-            (!filters.title || u.titleIds.includes(filters.title)) &&
             (!filters.position || u.positionCode === filters.position) &&
             (!filters.responsibility ||
                 u.responsibilityCodes.includes(filters.responsibility)) &&

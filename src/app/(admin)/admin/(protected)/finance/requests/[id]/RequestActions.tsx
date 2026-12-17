@@ -217,7 +217,7 @@ export function ReviewRequest({
 
 type Choice = { id: string; name: string };
 
-/** The Treasurer pays an approved request: the real amount, fund, money account. */
+/** Someone with finance.record pays an approved request: the real amount, fund, money account. */
 export function PayRequest({
     id,
     version,

@@ -17,253 +17,51 @@ import {
 test.skip(!process.env.SUPABASE_SECRET_KEY, "needs Supabase local");
 
 const DASHBOARD = "/admin";
-const MY_CELL_GROUPS = "/admin/my-cell-groups";
-const MY_DEPARTMENTS = "/admin/my-departments";
 const PEOPLE = "/admin/people";
-const MEMBER_CHANGES = "/admin/member-changes";
 const USERS = "/admin/users";
-const TITLES = "/admin/titles";
-const MILESTONE_TYPES = "/admin/settings/milestone-types";
-const HOUSEHOLDS = "/admin/households";
 const CELL_GROUPS = "/admin/cell-groups";
 const DEPARTMENTS = "/admin/departments";
-const ORG_CHART = "/admin/org-chart";
-const AUDIT = "/admin/audit-log";
-const ACCOUNT = "/admin/account";
-// Every user's own milestones (004 T035, plan D32).
-const MY_MILESTONES = "/admin/my-milestones";
-// Style guide (010 US6): System admin only, through users.manage (plan D13).
-const STYLE_GUIDE = "/admin/style-guide";
-// 006 T007–T009: the Finance section, between Management and Self.
+const EVENTS = "/admin/events";
 const FINANCE = "/admin/finance";
-const COUNTS = "/admin/finance/counts";
 const LEDGER = "/admin/finance/ledger";
 const REQUESTS = "/admin/finance/requests";
 const REPORTS = "/admin/finance/reports";
-const PERIODS = "/admin/finance/periods";
 const FINANCE_SETTINGS = "/admin/finance/settings";
-// 005 T007: the Attendance & events section, between Management and Finance. Take
-// attendance only for group leads and deputies; every admin position reads newcomers
-// (spec v0.8); the start date is System admin's.
-const ATTENDANCE = "/admin/attendance";
-const SUNDAY = "/admin/attendance/sunday";
-const SUMMARY = "/admin/attendance/summary";
-const NEWCOMERS = "/admin/newcomers";
-const EVENTS = "/admin/events";
-const ATTENDANCE_SETTINGS = "/admin/settings/attendance";
 
-// 004 T030 (US13, plan D27): menu order top, Management, Self, System; Households open
-// from the Members page; Groups split into Cell groups and Departments.
+// The menu in the sections of spec-structure.md 3: Dashboard, Management, Invoice,
+// Settings (Operation and Functions have no page yet). Head Unit and Core Team manage
+// everything but users; Staff read and send expense requests; System admin everything.
+const LEADERSHIP = [
+    DASHBOARD,
+    PEOPLE,
+    FINANCE,
+    LEDGER,
+    REPORTS,
+    FINANCE_SETTINGS,
+    DEPARTMENTS,
+    EVENTS,
+    CELL_GROUPS,
+    REQUESTS,
+];
+const STAFF = [
+    DASHBOARD,
+    PEOPLE,
+    FINANCE,
+    LEDGER,
+    REPORTS,
+    DEPARTMENTS,
+    EVENTS,
+    CELL_GROUPS,
+    REQUESTS,
+];
 const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
-    // Head Unit and Core Team Leader (004 T019): no Users page, no shared configuration;
-    // they review change requests (T024).
-    [
-        "pastoral",
-        [
-            DASHBOARD,
-            ORG_CHART,
-            MEMBER_CHANGES,
-            PEOPLE,
-            CELL_GROUPS,
-            DEPARTMENTS,
-            SUMMARY,
-            NEWCOMERS,
-            FINANCE,
-            COUNTS,
-            LEDGER,
-            REQUESTS,
-            REPORTS,
-            PERIODS,
-            FINANCE_SETTINGS,
-            ACCOUNT,
-            MY_MILESTONES,
-            AUDIT,
-        ],
-    ],
-    [
-        "coreLeader",
-        [
-            DASHBOARD,
-            ORG_CHART,
-            MEMBER_CHANGES,
-            PEOPLE,
-            CELL_GROUPS,
-            DEPARTMENTS,
-            SUMMARY,
-            NEWCOMERS,
-            FINANCE,
-            COUNTS,
-            LEDGER,
-            REQUESTS,
-            REPORTS,
-            PERIODS,
-            FINANCE_SETTINGS,
-            ACCOUNT,
-            MY_MILESTONES,
-            // Every cell group reports to the Core Team Leader (Care, T031).
-            MY_CELL_GROUPS,
-            AUDIT,
-        ],
-    ],
-    [
-        "deacon",
-        [
-            DASHBOARD,
-            ORG_CHART,
-            // Reviews requests about the groups reporting to him (T034, plan D31).
-            MEMBER_CHANGES,
-            PEOPLE,
-            CELL_GROUPS,
-            DEPARTMENTS,
-            ATTENDANCE,
-            SUMMARY,
-            NEWCOMERS,
-            EVENTS,
-            FINANCE,
-            COUNTS,
-            LEDGER,
-            REQUESTS,
-            REPORTS,
-            PERIODS,
-            FINANCE_SETTINGS,
-            ACCOUNT,
-            MY_MILESTONES,
-            // Leads Sơn Trà (PIC); Media and Translation report to him (Care).
-            MY_CELL_GROUPS,
-            MY_DEPARTMENTS,
-            AUDIT,
-        ],
-    ],
-    // Group leads and deputies: My cell groups / My departments by their own groups (004
-    // T031), the name lookup and groups read-only (T026, plan D24), no other member pages
-    // or org chart (T021, D18).
-    [
-        "leader",
-        [
-            DASHBOARD,
-            PEOPLE,
-            CELL_GROUPS,
-            DEPARTMENTS,
-            ATTENDANCE,
-            SUMMARY,
-            NEWCOMERS,
-            EVENTS,
-            FINANCE,
-            REQUESTS,
-            ACCOUNT,
-            MY_MILESTONES,
-            MY_CELL_GROUPS,
-        ],
-    ],
-    [
-        "staffNoResponsibility",
-        [DASHBOARD, NEWCOMERS, FINANCE, REQUESTS, ACCOUNT, MY_MILESTONES],
-    ],
-    // The fake Treasurer has the group lead position but no person record: no "my" lists.
-    [
-        "treasurer",
-        [
-            DASHBOARD,
-            ORG_CHART,
-            PEOPLE,
-            CELL_GROUPS,
-            DEPARTMENTS,
-            NEWCOMERS,
-            FINANCE,
-            COUNTS,
-            LEDGER,
-            REQUESTS,
-            REPORTS,
-            PERIODS,
-            FINANCE_SETTINGS,
-            ACCOUNT,
-            MY_MILESTONES,
-        ],
-    ],
-    [
-        "secretary",
-        [
-            DASHBOARD,
-            ORG_CHART,
-            PEOPLE,
-            CELL_GROUPS,
-            DEPARTMENTS,
-            ATTENDANCE,
-            SUNDAY,
-            SUMMARY,
-            NEWCOMERS,
-            EVENTS,
-            FINANCE,
-            REQUESTS,
-            ACCOUNT,
-            MY_MILESTONES,
-            // The fake Secretary's person leads Worship Team (PIC, T031). Milestone types:
-            // System admin only (T035).
-            MY_DEPARTMENTS,
-        ],
-    ],
-    [
-        "media",
-        [
-            DASHBOARD,
-            ORG_CHART,
-            NEWCOMERS,
-            EVENTS,
-            FINANCE,
-            REQUESTS,
-            ACCOUNT,
-            MY_MILESTONES,
-        ],
-    ],
-    [
-        "counter",
-        [
-            DASHBOARD,
-            ORG_CHART,
-            NEWCOMERS,
-            FINANCE,
-            COUNTS,
-            REQUESTS,
-            ACCOUNT,
-            MY_MILESTONES,
-        ],
-    ],
-    [
-        "sysadmin",
-        [
-            DASHBOARD,
-            ORG_CHART,
-            // No Change requests: System admin no longer reviews (T034, plan D31).
-            PEOPLE,
-            CELL_GROUPS,
-            DEPARTMENTS,
-            NEWCOMERS,
-            FINANCE,
-            REQUESTS,
-            ACCOUNT,
-            MY_MILESTONES,
-            TITLES,
-            USERS,
-            MILESTONE_TYPES,
-            ATTENDANCE_SETTINGS,
-            AUDIT,
-            STYLE_GUIDE,
-        ],
-    ],
-    [
-        "multi",
-        [
-            DASHBOARD,
-            ORG_CHART,
-            NEWCOMERS,
-            EVENTS,
-            FINANCE,
-            COUNTS,
-            REQUESTS,
-            ACCOUNT,
-            MY_MILESTONES,
-        ],
-    ],
+    ["pastoral", LEADERSHIP],
+    ["coreLeader", LEADERSHIP],
+    ["deacon", LEADERSHIP],
+    ["leader", STAFF],
+    ["staffNoResponsibility", STAFF],
+    ["treasurer", STAFF],
+    ["sysadmin", [...LEADERSHIP, USERS]],
 ];
 
 test("each fake account sees exactly its menu", async ({
@@ -295,17 +93,12 @@ test("typing a URL without the permission shows the forbidden page", async ({
     baseURL,
 }) => {
     await signInAs(context, fakeUsers.leader, baseURL!);
-    // Group leads open no profile, not even their own (004 T021; seed Lê Hoàng Long, the
-    // fake Leader), no households and no org chart. People and Groups: lookup and
-    // read-only view (T026).
+    // Staff read; adding people, events or funds and managing users need more.
     for (const path of [
         USERS,
-        TITLES,
-        AUDIT,
-        `${PEOPLE}/bbbbbbbb-0000-4000-8000-000000000003`,
-        HOUSEHOLDS,
-        ORG_CHART,
-        MEMBER_CHANGES,
+        `${PEOPLE}/new`,
+        `${EVENTS}/new`,
+        FINANCE_SETTINGS,
     ]) {
         await page.goto(path);
         await expect(page).toHaveURL(/\/admin\/forbidden$/);
@@ -358,7 +151,7 @@ test("a signed-out visitor to an unknown admin address goes to the login page", 
     await expect(page).toHaveURL(/\/admin\/login$/);
 });
 
-test("the Head Unit suggests changes to people but opens neither Users nor milestone types (004 T021, T034)", async ({
+test("the Head Unit edits people but does not open Users", async ({
     page,
     context,
     baseURL,
@@ -366,12 +159,10 @@ test("the Head Unit suggests changes to people but opens neither Users nor miles
     await signInAs(context, fakeUsers.pastoral, baseURL!);
     await page.goto(`${PEOPLE}/bbbbbbbb-0000-4000-8000-000000000003`);
     await expect(
-        page.getByRole("link", { name: "Suggest changes for Lê Hoàng Long" }),
+        page.getByRole("link", { name: "Edit Lê Hoàng Long" }),
     ).toBeVisible();
-    for (const path of [USERS, MILESTONE_TYPES]) {
-        await page.goto(path);
-        await expect(page).toHaveURL(/\/admin\/forbidden$/);
-    }
+    await page.goto(USERS);
+    await expect(page).toHaveURL(/\/admin\/forbidden$/);
 });
 
 test("the forbidden page follows the user's language", async ({
@@ -380,17 +171,17 @@ test("the forbidden page follows the user's language", async ({
     baseURL,
 }) => {
     await signInAs(context, fakeUsers.deacon, baseURL!);
-    await page.goto(TITLES);
+    await page.goto(USERS);
     await expect(
         page.getByRole("heading", { name: "Không có quyền truy cập" }),
     ).toBeVisible();
-    // Audit log is allowed for a Deacon.
-    await page.goto(AUDIT);
-    await expect(page).toHaveURL(/\/admin\/audit-log$/);
+    // Finance settings are allowed for Core Team.
+    await page.goto(FINANCE_SETTINGS);
+    await expect(page).toHaveURL(/\/admin\/finance\/settings$/);
 });
 
-// Since 006 (plan 3.2, decided 2026-12-11) Personnel open the admin without a
-// responsibility: the dashboard no longer says "contact the administrator".
+// Personnel open the admin without a responsibility: the dashboard does not say
+// "contact the administrator".
 test("Personnel without a responsibility open the dashboard but not other areas", async ({
     page,
     context,
@@ -423,31 +214,26 @@ test("the menu is a sidebar on desktop and a drawer on mobile", async ({
         await expect(page.locator("aside")).toBeVisible();
         await expect(openMenu).toBeHidden();
         const aside = page.locator("aside");
-        // Sections fold (010 US7): open System before its entries can be used.
-        await openMenuSection(aside, "System");
-        await aside.getByRole("link", { name: "Titles" }).click();
-        await expect(page).toHaveURL(/\/admin\/titles$/);
-        // Sections and the Serving group (004 T030, US13; Church since 010 US7).
-        await openMenuSection(aside, "Church");
-        await expect(
-            aside.getByRole("list", { name: "System" }).getByRole("link"),
-        ).toHaveText([
-            "Titles",
-            "Users",
-            "Milestone types",
-            "Attendance settings",
-            "Audit log",
-            "Style guide",
-        ]);
-        const serving = aside.getByRole("list", { name: "Serving" });
-        await expect(serving.getByRole("link")).toHaveText([
-            "Cell groups",
+        // Sections fold (010 US7): open Settings before its entries can be used.
+        await openMenuSection(aside, "Settings");
+        await aside.getByRole("link", { name: "Users" }).click();
+        await expect(page).toHaveURL(/\/admin\/users$/);
+        await openMenuSection(aside, "Management");
+        const management = aside.getByRole("list", { name: "Management" });
+        await expect(management.getByRole("link")).toHaveText([
+            "Members",
+            "Finance overview",
+            "Ledger",
+            "Reports",
+            "Finance settings",
             "Departments",
+            "Events",
+            "Cell groups",
         ]);
-        await serving.getByRole("link", { name: "Departments" }).click();
+        await management.getByRole("link", { name: "Departments" }).click();
         await expect(page).toHaveURL(/\/admin\/departments$/);
         await expect(
-            serving.getByRole("link", { name: "Departments" }),
+            management.getByRole("link", { name: "Departments" }),
         ).toHaveAttribute("aria-current", "page");
         return;
     }
@@ -455,25 +241,17 @@ test("the menu is a sidebar on desktop and a drawer on mobile", async ({
     await expect(page.locator("aside")).toBeHidden();
     await openMenu.click();
     const drawer = page.getByRole("dialog");
-    // Sixteen entries (004 T030: no Households entry, Groups split in two; T035: My
-    // milestones; T034: no Change requests for System admin; 010 T004: Style guide;
-    // 006 T007: Finance overview; T012: Expense requests; 005 T007: Newcomers and
-    // Attendance settings), most of them in folded sections (010 US7).
-    await expect(drawer.locator("a")).toHaveCount(16);
-    await expect(drawer.getByRole("link")).toHaveText([
-        "Dashboard",
-        "Org chart",
-    ]);
+    // Eleven entries, most of them in folded sections (010 US7).
+    await expect(drawer.locator("a")).toHaveCount(11);
+    await expect(drawer.getByRole("link")).toHaveText(["Dashboard"]);
     await expect(
-        drawer.getByRole("button", { name: "Church" }),
+        drawer.getByRole("button", { name: "Management" }),
     ).toHaveAttribute("aria-expanded", "false");
-    await openMenuSection(drawer, "Self");
-    await drawer.getByRole("link", { name: "Personal information" }).click();
-    await expect(page).toHaveURL(/\/admin\/account$/);
+    await openMenuSection(drawer, "Management");
+    await drawer.getByRole("link", { name: "Members" }).click();
+    await expect(page).toHaveURL(/\/admin\/people$/);
     await expect(drawer).toBeHidden();
-    await expect(
-        page.getByRole("heading", { name: "Personal information" }),
-    ).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Members" })).toBeVisible();
 });
 
 test("menu sections fold, open with the current page and stay as left (010 US7)", async ({
@@ -483,42 +261,58 @@ test("menu sections fold, open with the current page and stay as left (010 US7)"
 }, testInfo) => {
     test.skip(testInfo.project.name !== "desktop", "desktop sidebar");
     await signInAs(context, fakeUsers.pastoral, baseURL!);
-    // A page in Finance: only its section is open the first time.
-    await page.goto("/admin/finance/ledger");
+    // A page in Management: only its section is open the first time.
+    await page.goto(LEDGER);
     const aside = page.locator("aside");
     const heading = (name: string) =>
         aside.getByRole("button", { name: new RegExp(`^${name}`) });
-    await expect(heading("Finance")).toHaveAttribute("aria-expanded", "true");
-    await expect(heading("Church")).toHaveAttribute("aria-expanded", "false");
-    await expect(heading("Self")).toHaveAttribute("aria-expanded", "false");
+    await expect(heading("Management")).toHaveAttribute(
+        "aria-expanded",
+        "true",
+    );
+    await expect(heading("Invoice")).toHaveAttribute("aria-expanded", "false");
     await expect(aside.getByRole("link", { name: "Ledger" })).toHaveAttribute(
         "aria-current",
         "page",
     );
-    await expect(aside.getByRole("link", { name: "Members" })).toBeHidden();
+    await expect(
+        aside.getByRole("link", { name: "Expense requests" }),
+    ).toBeHidden();
 
-    // Opening Church and going to one of its pages: both stay open.
-    await openMenuSection(aside, "Church");
-    await aside.getByRole("link", { name: "Members" }).click();
-    await expect(page).toHaveURL(/\/admin\/people$/);
-    await expect(heading("Church")).toHaveAttribute("aria-expanded", "true");
-    await expect(heading("Finance")).toHaveAttribute("aria-expanded", "true");
+    // Opening Invoice and going to its page: both stay open.
+    await openMenuSection(aside, "Invoice");
+    await aside.getByRole("link", { name: "Expense requests" }).click();
+    await expect(page).toHaveURL(/\/admin\/finance\/requests$/);
+    await expect(heading("Invoice")).toHaveAttribute("aria-expanded", "true");
+    await expect(heading("Management")).toHaveAttribute(
+        "aria-expanded",
+        "true",
+    );
 
-    // Folding Finance is remembered across a reload.
-    await heading("Finance").click();
-    await expect(heading("Finance")).toHaveAttribute("aria-expanded", "false");
+    // Folding Management is remembered across a reload.
+    await heading("Management").click();
+    await expect(heading("Management")).toHaveAttribute(
+        "aria-expanded",
+        "false",
+    );
     await page.reload();
-    await expect(heading("Finance")).toHaveAttribute("aria-expanded", "false");
-    await expect(heading("Church")).toHaveAttribute("aria-expanded", "true");
+    await expect(heading("Management")).toHaveAttribute(
+        "aria-expanded",
+        "false",
+    );
+    await expect(heading("Invoice")).toHaveAttribute("aria-expanded", "true");
 
     // Reaching a page of a folded section from elsewhere opens it.
-    await page.goto("/admin/account");
-    await expect(heading("Self")).toHaveAttribute("aria-expanded", "true");
+    await page.goto(PEOPLE);
+    await expect(heading("Management")).toHaveAttribute(
+        "aria-expanded",
+        "true",
+    );
 
     // Keyboard: the heading folds with Enter.
-    await heading("Self").focus();
+    await heading("Invoice").focus();
     await page.keyboard.press("Enter");
-    await expect(heading("Self")).toHaveAttribute("aria-expanded", "false");
+    await expect(heading("Invoice")).toHaveAttribute("aria-expanded", "false");
 });
 
 test("the sidebar hides on wide screens and stays hidden (010 US7)", async ({
@@ -622,17 +416,11 @@ test("an account disabled while signed in is signed out on its next step", async
         status: "disabled",
         disabled_at: new Date().toISOString(),
     });
-    // Next step: a click in the menu (client-side navigation), in the Self section
-    // (folded, 010 US7).
-    if (testInfo.project.name === "mobile") {
-        await page.getByRole("button", { name: "Open menu" }).click();
-    }
-    const menu =
-        testInfo.project.name === "mobile"
-            ? page.getByRole("dialog")
-            : page.locator("aside");
-    await openMenuSection(menu, "Self");
-    await menu.getByRole("link", { name: "Personal information" }).click();
+    // Next step: the link to personal information in the header (client-side navigation).
+    await page
+        .getByRole("banner")
+        .getByRole("link", { name: /personal information/ })
+        .click();
     await expect(page).toHaveURL(/\/admin\/login\?error=disabled$/);
     await expect(page.getByRole("main").getByRole("alert")).toHaveText(
         "This account has been disabled. Contact the church administrator.",

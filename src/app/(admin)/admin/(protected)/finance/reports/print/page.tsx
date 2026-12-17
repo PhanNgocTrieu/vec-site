@@ -15,10 +15,9 @@ import { requirePermission } from "@/lib/auth/permissions";
 import { formatDay, formatMoment } from "@/lib/finance/format";
 import { formatVndNumber } from "@/lib/finance/money";
 import { todayInVietnam } from "@/lib/finance/periods";
-import { periodQuery, periodRange, reportPeriod } from "@/lib/finance/report";
-import { loadExpenses, loadMonthNotes, loadReport } from "../data";
+import { periodQuery, reportPeriod } from "@/lib/finance/report";
+import { loadExpenses, loadReport } from "../data";
 import { periodTitle } from "../labels";
-import { PeriodStatus } from "../PeriodStatus";
 import { PrintScroll, ReportView } from "../ReportView";
 import { PrintButton } from "./PrintButton";
 
@@ -31,8 +30,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * The print page of a report (006 US9, plan D17): the browser's "Save as PDF" makes the
- * PDF file. The admin menu, header and buttons are hidden when printing (010 D15). The
+ * The print page of a report: the browser's "Save as PDF" makes the
+ * PDF file. The admin menu, header and buttons are hidden when printing. The
  * top says the church, the period, when and by whom it was made. `kind=expenses` lists
  * every expense of the period instead (the quarterly file for the church).
  */
@@ -158,16 +157,11 @@ export default async function ReportPrintPage({
         );
     }
 
-    const month = period.kind === "month" ? periodRange(period).from : null;
-    const [report, notes] = await Promise.all([
-        loadReport(period, locale),
-        month ? loadMonthNotes(month, user.id) : null,
-    ]);
+    const report = await loadReport(period, locale);
     return (
         <div className="flex flex-col gap-6">
             {toolbar}
             {header}
-            {notes && <PeriodStatus notes={notes} print />}
             <ReportView report={report} kind={period.kind} print />
         </div>
     );

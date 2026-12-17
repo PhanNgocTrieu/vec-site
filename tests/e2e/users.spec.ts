@@ -2,9 +2,9 @@ import { expect, test, type Page } from "@playwright/test";
 import { fakeUsers } from "@fake-data/fixtures/users";
 import { signInAs } from "./helpers/supabase-session";
 
-// 001 T021: user list and filters (spec US2; plan 4.3). Other specs create throwaway
-// Leader accounts without titles or responsibilities while this runs, so exact lists are
-// checked only for filters those accounts cannot match.
+// User list and filters (Settings, System admin only). Other specs create throwaway
+// accounts without responsibilities while this runs, so exact lists are checked only for
+// filters those accounts cannot match.
 test.skip(!process.env.SUPABASE_SECRET_KEY, "needs Supabase local");
 
 // The list is a table on wide screens and cards on phones: look only at the visible one.
@@ -16,7 +16,7 @@ test.describe("as System admin", () => {
         await signInAs(context, fakeUsers.sysadmin, baseURL!);
     });
 
-    test("lists every fake account with titles, position, responsibilities and status", async ({
+    test("lists every fake account with position, responsibilities and status", async ({
         page,
     }) => {
         await page.goto("/admin/users");
@@ -37,26 +37,27 @@ test.describe("as System admin", () => {
         );
         await expect(row("Fake Deacon")).toContainText("Active");
         await expect(row("Fake Staff No Responsibility")).toContainText(
-            "Deacon, Full-time Staff",
+            "Personnel",
         );
-        await expect(row("Fake Media And Counter")).toContainText(
-            "Media, Offering counter",
-        );
+        await expect(row("Fake System Admin")).toContainText("System admin");
         await expect(row("Fake Disabled Deacon")).toContainText("Disabled");
         await expect(row("Fake Invited Leader")).toContainText("Invited");
     });
 
-    test("filters from the form, by title", async ({ page }) => {
+    test("filters from the form, by responsibility", async ({ page }) => {
         await page.goto("/admin/users");
-        await page.getByLabel("Title").selectOption({ label: "Deacon" });
+        await page
+            .getByLabel("Responsibility")
+            .selectOption({ label: "System admin" });
         await page.getByRole("button", { name: "Filter" }).click();
-        await expect(page).toHaveURL(/[?&]title=/);
-        await expect(page.getByRole("status")).toHaveText("2 users");
-        await expect(page.getByLabel("Title")).toHaveValue(/.+/);
-        await expect(listed(page)).toHaveText([
-            "Fake Deacon",
-            "Fake Staff No Responsibility",
-        ]);
+        await expect(page).toHaveURL(/[?&]responsibility=system_admin/);
+        // Other tests may add a System admin meanwhile (bootstrap-admin): no exact count.
+        await expect(
+            listed(page).filter({ hasText: "Fake System Admin" }),
+        ).toHaveCount(1);
+        await expect(
+            listed(page).filter({ hasText: "Fake Deacon" }),
+        ).toHaveCount(0);
 
         await page.getByRole("link", { name: "Clear filters" }).click();
         await expect(page).toHaveURL(/\/admin\/users$/);
@@ -65,14 +66,7 @@ test.describe("as System admin", () => {
 
     const cases: [string, string[]][] = [
         ["position=deacon", ["Fake Deacon", "Fake Disabled Deacon"]],
-        [
-            "responsibility=offering_counter",
-            ["Fake Media And Counter", "Fake Offering Counter"],
-        ],
-        [
-            "position=staff&responsibility=media",
-            ["Fake Media", "Fake Media And Counter"],
-        ],
+        ["position=staff&responsibility=system_admin", ["Fake System Admin"]],
         ["position=deacon&status=disabled", ["Fake Disabled Deacon"]],
         ["position=pastoral_team&status=active", ["Fake Pastoral Team"]],
     ];
@@ -100,14 +94,8 @@ test.describe("as System admin", () => {
     });
 });
 
-// Since 004 T019 only the System admin manages users: the Head Unit (pastoral) is refused too.
-for (const key of [
-    "pastoral",
-    "deacon",
-    "treasurer",
-    "secretary",
-    "media",
-] as const) {
+// Only the System admin manages users: the Head Unit and Core Team are refused too.
+for (const key of ["pastoral", "coreLeader", "deacon", "leader"] as const) {
     test(`${key} cannot open the list`, async ({ page, context, baseURL }) => {
         await signInAs(context, fakeUsers[key], baseURL!);
         await page.goto("/admin/users");

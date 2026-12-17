@@ -4,10 +4,9 @@ import { fakeUsers } from "@fake-data/fixtures/users";
 import { queryLocal } from "./helpers/db";
 import { signInAs } from "./helpers/supabase-session";
 
-// 004 T009: add and edit a person (spec US2). Since T034 (plan D31) the Secretary only
-// adds people, and every change goes through a request: the Head Unit sends, the Core Team
-// Leader approves. People made here are named "Fake T009 …" and removed afterwards
-// (directly in the database: the app never deletes people; their requests go with them).
+// Add and edit a person (spec-structure.md 3.2, 4): Head Unit, Core Team and System admin
+// add and edit people directly; Staff only read. People made here are named "Fake T009 …"
+// and removed afterwards (directly in the database: the app never deletes people).
 test.skip(!process.env.SUPABASE_SECRET_KEY, "needs Supabase local");
 
 const PREFIX = "Fake T009";
@@ -39,14 +38,14 @@ async function addPerson(page: Page, name: string, phone = "") {
     await page.getByRole("button", { name: "Add person" }).click();
 }
 
-test("the Secretary adds a person after a duplicate warning, and edits no one", async ({
+test("the Head Unit adds a person after a duplicate warning", async ({
     page,
     context,
     baseURL,
 }, info) => {
     const name = uniqueName(info.project.name);
     try {
-        await signInAs(context, fakeUsers.secretary, baseURL!);
+        await signInAs(context, fakeUsers.pastoral, baseURL!);
         // Form errors first.
         await page.goto("/admin/people");
         await page.getByRole("link", { name: "Add person" }).click();
@@ -88,92 +87,46 @@ test("the Secretary adds a person after a duplicate warning, and edits no one", 
                 `select consent_on is not null as confirmed from public.people where id = '${id}'`,
             )[0].confirmed,
         ).toBe(true);
-
-        // No edit link in the list or on the profile, and no form (plan D31).
-        await page.goto(`/admin/people?q=${encodeURIComponent(name)}`);
-        await expect(page.getByRole("status")).toHaveText("1 person");
-        await expect(page.getByRole("link", { name: /^Edit/ })).toHaveCount(0);
-        await page.goto(`/admin/people/${id}`);
-        await expect(
-            page.getByRole("link", { name: "Suggest changes" }),
-        ).toHaveCount(0);
-        await page.goto(`/admin/people/${id}/edit`);
-        await expect(page).toHaveURL(/\/admin\/forbidden$/);
     } finally {
         cleanUp(name);
     }
 });
 
-test("the Head Unit suggests changes; the record changes when the Core Team Leader approves", async ({
-    browser,
+test("the Head Unit edits a person; the audit log keeps who changed it", async ({
+    page,
+    context,
     baseURL,
 }, info) => {
     const name = uniqueName(info.project.name);
-    const sender = await browser.newContext();
-    const reviewer = await browser.newContext();
     try {
         const id = queryLocal<{ id: string }>(
             `insert into public.people (full_name, faith) values ('${name}', 'believer') returning id`,
         )[0].id;
-        const page = await sender.newPage();
-        await signInAs(sender, fakeUsers.pastoral, baseURL!);
+        await signInAs(context, fakeUsers.pastoral, baseURL!);
         await page.goto(`/admin/people/${id}`);
-        await page.getByRole("link", { name: "Suggest changes" }).click();
+        await page.getByRole("link", { name: `Edit ${name}` }).click();
         await expect(
-            page.getByRole("heading", { name: `Suggest changes for ${name}` }),
+            page.getByRole("heading", { name: `Edit ${name}` }),
         ).toBeVisible();
         await page.getByLabel("Other name").fill("Fake Nick");
-        // Moved away: the Head Unit marks milestones (plan D32), recorded at once.
         await page.getByLabel("Status").selectOption("moved_away");
-        await expect(
-            page.getByLabel("Also add the milestone “Moved away”"),
-        ).toBeChecked();
-        await page.getByRole("button", { name: "Send for approval" }).click();
+        await page.getByRole("button", { name: "Save" }).click();
         await expect(page).toHaveURL(
-            new RegExp(`/admin/people/${id}\\?done=sent$`),
+            new RegExp(`/admin/people/${id}\\?done=saved$`),
         );
         await expect(page.locator("main").getByRole("status")).toHaveText(
-            "Sent for approval. The record changes once it is approved.",
+            "Saved.",
         );
         expect(
             queryLocal<{ other_name: string | null; activity: string }>(
                 `select other_name, activity from public.people where id = '${id}'`,
             )[0],
-        ).toEqual({ other_name: null, activity: "active" });
+        ).toEqual({ other_name: "Fake Nick", activity: "moved_away" });
         expect(
-            queryLocal<{ type_code: string }>(
-                `select type_code from public.milestones where person_id = '${id}'`,
-            ).map((m) => m.type_code),
-        ).toEqual(["moved_out"]);
-
-        // The Head Unit does not review their own request.
-        await page.goto("/admin/member-changes");
-        await expect(page.getByRole("heading", { name })).toHaveCount(0);
-        const sent = page
-            .locator("[data-sent-request]")
-            .filter({ hasText: name });
-        await expect(sent).toContainText("Waiting for approval");
-        await expect(sent).toContainText("Changes: Other name, Status");
-
-        const review = await reviewer.newPage();
-        await signInAs(reviewer, fakeUsers.coreLeader, baseURL!);
-        await review.goto("/admin/member-changes");
-        const request = review.getByRole("listitem").filter({
-            has: review.getByRole("heading", { name }),
-        });
-        await expect(
-            request.locator('[data-field="activity"]').getByRole("cell"),
-        ).toHaveText(["Active", "Moved away"]);
-        await request
-            .getByRole("button", { name: `Approve the changes for ${name}` })
-            .click();
-        await review
-            .getByRole("alertdialog")
-            .getByRole("button", { name: "Approve" })
-            .click();
-        await expect(review.locator("main").getByRole("status")).toHaveText(
-            "Approved. The record is updated.",
-        );
+            queryLocal<{ actor_id: string }>(
+                `select actor_id from audit.log where table_name = 'public.people' and record_id = '${id}' and action = 'update'`,
+            ).map((r) => r.actor_id),
+        ).toEqual([fakeUsers.pastoral.id]);
 
         // Moved away: the person leaves the default list.
         await page.goto(`/admin/people?q=${encodeURIComponent(name)}`);
@@ -182,12 +135,8 @@ test("the Head Unit suggests changes; the record changes when the Core Team Lead
             `/admin/people?q=${encodeURIComponent(name)}&activity=all`,
         );
         await expect(page.getByRole("status")).toHaveText("1 person");
-        await page.goto("/admin/member-changes");
-        await expect(sent).toContainText("Approved");
     } finally {
         cleanUp(name);
-        await sender.close();
-        await reviewer.close();
     }
 });
 
@@ -203,12 +152,12 @@ test("a form opened before the record changed is told, and keeps what was typed"
         )[0].id;
         await signInAs(context, fakeUsers.pastoral, baseURL!);
         await page.goto(`/admin/people/${id}/edit`);
-        // Someone's approved change lands after the form was opened.
+        // Someone else's change lands after the form was opened.
         queryLocal(
-            `update public.people set note = 'Approved first' where id = '${id}' returning id`,
+            `update public.people set note = 'Saved first' where id = '${id}' returning id`,
         );
         await page.getByLabel("Note").fill("Typed in the old form");
-        await page.getByRole("button", { name: "Send for approval" }).click();
+        await page.getByRole("button", { name: "Save" }).click();
         await expect(page.getByRole("main").getByRole("alert")).toContainText(
             "Someone else changed this profile after you opened it",
         );
@@ -216,16 +165,16 @@ test("a form opened before the record changed is told, and keeps what was typed"
             "Typed in the old form",
         );
         expect(
-            queryLocal(
-                `select 1 from public.member_change_requests where person_id = '${id}'`,
-            ),
-        ).toHaveLength(0);
+            queryLocal<{ note: string }>(
+                `select note from public.people where id = '${id}'`,
+            )[0].note,
+        ).toBe("Saved first");
     } finally {
         cleanUp(name);
     }
 });
 
-test("Core Team suggests changes only for the people they are responsible for; the server refuses others", async ({
+test("Staff read people but cannot add or edit; the server refuses them", async ({
     page,
     context,
     baseURL,
@@ -235,48 +184,35 @@ test("Core Team suggests changes only for the people they are responsible for; t
         const id = queryLocal<{ id: string }>(
             `insert into public.people (full_name, faith) values ('${name}', 'believer') returning id`,
         )[0].id;
-        // The Head Unit opens the form, then the browser is signed in as the Secretary:
-        // submitting it calls the server action as the Secretary.
+        // The Head Unit opens the form, then the browser is signed in as Staff:
+        // submitting it calls the server action as Staff.
         await signInAs(context, fakeUsers.pastoral, baseURL!);
         await page.goto(`/admin/people/${id}/edit`);
         await context.clearCookies();
-        await signInAs(context, fakeUsers.secretary, baseURL!);
+        await signInAs(context, fakeUsers.leader, baseURL!);
         await page.getByLabel("Full name").fill(`${name} changed`);
-        await page.getByRole("button", { name: "Send for approval" }).click();
+        await page.getByRole("button", { name: "Save" }).click();
         await expect(page).toHaveURL(/\/admin\/forbidden$/);
         expect(
-            queryLocal(
-                `select 1 from public.member_change_requests where person_id = '${id}'`,
-            ),
-        ).toHaveLength(0);
+            queryLocal<{ full_name: string }>(
+                `select full_name from public.people where id = '${id}'`,
+            )[0].full_name,
+        ).toBe(name);
 
-        // The Deacon (Vietnamese): someone in no group they supervise has no button and no
-        // form; a member of a ministry reporting to them (Hoàng Gia Huy, Media) has.
-        await context.clearCookies();
-        await signInAs(context, fakeUsers.deacon, baseURL!);
+        // No add button, no edit link, no forms.
+        await page.goto("/admin/people");
+        await expect(
+            page.getByRole("link", { name: "Add person" }),
+        ).toHaveCount(0);
         await page.goto(`/admin/people/${id}`);
         await expect(
             page.getByRole("heading", { name, level: 1 }),
         ).toBeVisible();
-        await expect(
-            page.getByRole("link", { name: "Đề nghị sửa" }),
-        ).toHaveCount(0);
-        await page.goto(`/admin/people/${id}/edit`);
-        await expect(
-            page.getByRole("heading", {
-                level: 1,
-                name: "Không tìm thấy trang",
-            }),
-        ).toBeVisible();
-        await page.goto("/admin/people/bbbbbbbb-0000-4000-8000-000000000011");
-        await page.getByRole("link", { name: "Đề nghị sửa" }).click();
-        await expect(
-            page.getByRole("heading", {
-                name: "Đề nghị sửa hồ sơ của Hoàng Gia Huy",
-            }),
-        ).toBeVisible();
-        await page.goto("/admin/people/new");
-        await expect(page).toHaveURL(/\/admin\/forbidden$/);
+        await expect(page.getByRole("link", { name: /^Edit/ })).toHaveCount(0);
+        for (const path of [`/admin/people/${id}/edit`, "/admin/people/new"]) {
+            await page.goto(path);
+            await expect(page).toHaveURL(/\/admin\/forbidden$/);
+        }
     } finally {
         cleanUp(name);
     }

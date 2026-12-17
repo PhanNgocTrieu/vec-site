@@ -5,40 +5,24 @@ import { Plus, UsersRound } from "lucide-react";
 import { EmptyState } from "@/components/admin/EmptyState";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { can, requireAnyPermission } from "@/lib/auth/permissions";
-import { GROUP_PAGE_PERMISSIONS } from "@/lib/members/access";
+import { can, requirePermission } from "@/lib/auth/permissions";
 import { createClient } from "@/lib/supabase/server";
-import {
-    groupLimitNames,
-    type GroupLimitGroup,
-    type GroupLimitRule,
-} from "@/lib/members/group-limits";
 import type { GroupKind } from "@/lib/validation/group";
 import { cn } from "@/lib/utils";
 
 type Named = { name_en: string | null; name_vi: string | null };
 
-/** The database's rule names (group_limit_violations()) and the kinds they belong to. */
-const VIOLATION_RULES: Record<
-    string,
-    { rule: GroupLimitRule; kind: GroupKind }
-> = {
-    small_group: { rule: "smallGroup", kind: "small_group" },
-    ministry: { rule: "ministry", kind: "ministry" },
-    ministry_lead: { rule: "ministryLead", kind: "ministry" },
-};
-
-/** Where each kind of group is listed (plan D27). */
+/** Where each kind of group is listed. */
 export const GROUP_LIST_PATH: Record<GroupKind, string> = {
     small_group: "/admin/cell-groups",
     ministry: "/admin/departments",
 };
 
 /**
- * One kind of group (004 US5, US13): cell groups or departments, with member count, lead
- * names and a warning when a group has no lead. Everyone with groups.view or groups.manage
- * sees every group (group leads read-only, plan D24). Archived groups on request
- * (?archived=1). Used by /admin/cell-groups and /admin/departments.
+ * One kind of group: cell groups or departments, with member count, lead names and a
+ * warning when a group has no lead. Everyone with groups.view sees every group; groups.manage
+ * adds one. Archived groups on request (?archived=1). Used by /admin/cell-groups and
+ * /admin/departments.
  */
 export async function GroupList({
     kind,
@@ -47,7 +31,7 @@ export async function GroupList({
     kind: GroupKind;
     archived: boolean;
 }) {
-    const user = await requireAnyPermission(GROUP_PAGE_PERMISSIONS);
+    const user = await requirePermission("groups.view");
     const canManage = can(user, "groups.manage");
     const t = await getTranslations("Groups");
     const tm = await getTranslations("Members");
@@ -69,16 +53,11 @@ export async function GroupList({
         : query.is("archived_at", null);
     const [{ data, error }, roster] = await Promise.all([
         query,
-        // Names and roles through group_roster(): group leads may not read other groups'
-        // people records (plan D24).
+        // Names and roles through group_roster().
         supabase.rpc("group_roster"),
     ]);
     if (error) throw error;
     if (roster.error) throw roster.error;
-    // People over the group limits from before they applied (004 v1.6, plan D33), for
-    // those who manage every group.
-    const violations = canManage ? await limitViolations(kind) : [];
-    const linkProfiles = can(user, "members.view");
     const current = roster.data.filter((m) => m.ended_on === null);
     const groups = data
         .map((g) => {
@@ -136,39 +115,6 @@ export async function GroupList({
                 {pill(`${path}?archived=1`, showArchived, t("showArchived"))}
             </nav>
 
-            {violations.length > 0 && (
-                <section
-                    aria-labelledby="limit-violations"
-                    data-limit-violations
-                    className="bg-warning-bg text-warning-fg rounded-card flex flex-col gap-2 p-4 text-sm"
-                >
-                    <h2 id="limit-violations" className="font-semibold">
-                        {t("limitViolations.title")}
-                    </h2>
-                    <p>{t("limitViolations.description")}</p>
-                    <ul className="flex list-disc flex-col gap-1 pl-5">
-                        {violations.map((v) => (
-                            <li key={`${v.personId}-${v.rule}`}>
-                                {linkProfiles ? (
-                                    <Link
-                                        href={`/admin/people/${v.personId}`}
-                                        className="font-medium underline underline-offset-4"
-                                    >
-                                        {v.fullName}
-                                    </Link>
-                                ) : (
-                                    <span className="font-medium">
-                                        {v.fullName}
-                                    </span>
-                                )}
-                                : {t(`limitViolations.rule.${v.rule}`)} (
-                                {groupLimitNames(v.groups, locale)})
-                            </li>
-                        ))}
-                    </ul>
-                </section>
-            )}
-
             {groups.length === 0 ? (
                 <div className="border-line bg-surface rounded-card border">
                     <EmptyState icon={UsersRound} title={t("empty")} />
@@ -219,33 +165,4 @@ export async function GroupList({
             )}
         </section>
     );
-}
-
-type Violation = {
-    personId: string;
-    fullName: string;
-    rule: GroupLimitRule;
-    groups: GroupLimitGroup[];
-};
-
-/** People whose groups of this kind break the limits (group_limit_violations()). */
-async function limitViolations(kind: GroupKind): Promise<Violation[]> {
-    const supabase = await createClient();
-    const { data, error } = await supabase.rpc("group_limit_violations");
-    if (error) throw error;
-    return data.flatMap((row) => {
-        const known = VIOLATION_RULES[row.rule];
-        if (!known || known.kind !== kind) return [];
-        const groups = Array.isArray(row.groups)
-            ? (row.groups as GroupLimitGroup[])
-            : [];
-        return [
-            {
-                personId: row.person_id,
-                fullName: row.full_name,
-                rule: known.rule,
-                groups,
-            },
-        ];
-    });
 }

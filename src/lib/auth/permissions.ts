@@ -9,57 +9,25 @@ import {
 } from "./session";
 
 /**
- * Permission codes defined so far (rows of public.permissions). Each feature adds its own
- * here in the same PR as the migration that creates them.
+ * Permission codes (rows of public.permissions, supabase/migrations/*_baseline.sql), as
+ * spec-structure.md section 4 gives them to each role. A migration that adds a code adds it
+ * here too.
  */
 export type Permission =
     | "admin.access"
     | "users.manage"
-    | "titles.manage"
-    | "audit.view"
-    // 004-members
     | "members.view"
-    | "members.view_led"
-    | "members.lookup"
     | "members.manage"
-    | "members.import"
-    | "members.erase"
     | "groups.view"
     | "groups.manage"
-    | "org_chart.view"
-    | "org_chart.manage"
-    | "pastoral_notes.access"
-    // 004-members v1.2 (T019)
-    | "groups.manage_reporting"
-    | "my_groups.access"
-    | "member_changes.review"
-    | "groups.comment_all"
-    | "milestone_types.manage"
-    // 004-members v1.5 (T035)
-    | "milestones.manage"
-    // 004-members v1.5 (T034)
-    | "member_changes.request"
-    | "members.create"
-    // 006-finance (T001)
+    | "events.view"
+    | "events.manage"
     | "finance.view"
-    | "finance.summary"
     | "finance.record"
     | "finance.manage_funds"
     | "finance.manage_categories"
-    | "finance.reopen"
-    | "offering_counts.enter"
     | "expense_requests.create"
-    | "expense_requests.review"
-    | "finance.comment"
-    // 005-attendance-events (T001)
-    | "attendance.view_all"
-    | "attendance.view_reporting"
-    | "attendance.record_sunday"
-    | "attendance.configure"
-    | "newcomers.view"
-    | "newcomers.manage"
-    | "events.manage_all"
-    | "events.manage_public";
+    | "expense_requests.review";
 
 export const LOGIN_PATH = "/admin/login";
 export const FORBIDDEN_PATH = "/admin/forbidden";

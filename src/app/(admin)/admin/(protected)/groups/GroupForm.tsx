@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
-import { useForm, useWatch } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -22,8 +22,8 @@ import { NATIVE_FIELD } from "@/components/ui/native-field";
 const FIELD = `${NATIVE_FIELD} w-full`;
 
 /**
- * Add a group (no groupId: then opens it to add people) or change its details. Without
- * canChangeKind (Core Team, plan D17) the kind is not offered and stays as it is.
+ * Add a group (no groupId: then opens it to add people) or change its details and
+ * meeting time.
  */
 export function GroupForm({
     groupId,
@@ -36,11 +36,9 @@ export function GroupForm({
         meetingStart: "",
         meetingEnd: "",
     },
-    canChangeKind = true,
 }: {
     groupId?: string;
     defaults?: GroupInput;
-    canChangeKind?: boolean;
 }) {
     const t = useTranslations("Groups");
     const router = useRouter();
@@ -50,7 +48,6 @@ export function GroupForm({
         register,
         handleSubmit,
         reset,
-        control,
         formState: { errors, isDirty },
     } = useForm<GroupInput>({
         resolver: zodResolver(groupSchema),
@@ -89,8 +86,6 @@ export function GroupForm({
             : {};
 
     // Departments only (004 v1.6, plan D34).
-    const isMinistry = useWatch({ control, name: "kind" }) === "ministry";
-
     return (
         <form
             onSubmit={onSubmit}
@@ -114,22 +109,20 @@ export function GroupForm({
                     {t("saved")}
                 </p>
             )}
-            {canChangeKind && (
-                <div className="flex flex-col gap-2">
-                    <Label htmlFor="kind">{t("fields.kind")}</Label>
-                    <select
-                        id="kind"
-                        className={`${FIELD} h-10`}
-                        {...register("kind")}
-                    >
-                        {GROUP_KINDS.map((k) => (
-                            <option key={k} value={k}>
-                                {t(`kind.${k}`)}
-                            </option>
-                        ))}
-                    </select>
-                </div>
-            )}
+            <div className="flex flex-col gap-2">
+                <Label htmlFor="kind">{t("fields.kind")}</Label>
+                <select
+                    id="kind"
+                    className={`${FIELD} h-10`}
+                    {...register("kind")}
+                >
+                    {GROUP_KINDS.map((k) => (
+                        <option key={k} value={k}>
+                            {t(`kind.${k}`)}
+                        </option>
+                    ))}
+                </select>
+            </div>
             {(["nameVi", "nameEn"] as const).map((name) => (
                 <div key={name} className="flex flex-col gap-2">
                     <Label htmlFor={name}>{t(`fields.${name}`)}</Label>
@@ -158,55 +151,49 @@ export function GroupForm({
                 />
                 {error("description")}
             </div>
-            {isMinistry && (
-                <fieldset className="flex flex-col gap-3">
-                    <legend className="mb-2 text-sm font-medium">
-                        {t("meeting.legend")}
-                    </legend>
-                    <p className="text-muted-foreground -mt-1 text-sm">
-                        {t("meeting.hint")}
-                    </p>
-                    <div className="grid gap-3 sm:grid-cols-3">
-                        <div className="flex flex-col gap-2">
-                            <Label htmlFor="meetingWeekday">
-                                {t("meeting.weekday")}
-                            </Label>
-                            <select
-                                id="meetingWeekday"
-                                className={`${FIELD} h-10`}
-                                {...invalid("meetingWeekday")}
-                                {...register("meetingWeekday")}
-                            >
-                                <option value="">{t("meeting.none")}</option>
-                                {WEEKDAYS.map((d) => (
-                                    <option key={d} value={String(d)}>
-                                        {t(`meeting.weekdays.${d}`)}
-                                    </option>
-                                ))}
-                            </select>
-                        </div>
-                        {(["meetingStart", "meetingEnd"] as const).map(
-                            (name) => (
-                                <div key={name} className="flex flex-col gap-2">
-                                    <Label htmlFor={name}>
-                                        {t(`meeting.${name}`)}
-                                    </Label>
-                                    <Input
-                                        id={name}
-                                        type="time"
-                                        className="h-10"
-                                        {...invalid(name)}
-                                        {...register(name)}
-                                    />
-                                </div>
-                            ),
-                        )}
+            <fieldset className="flex flex-col gap-3">
+                <legend className="mb-2 text-sm font-medium">
+                    {t("meeting.legend")}
+                </legend>
+                <p className="text-muted-foreground -mt-1 text-sm">
+                    {t("meeting.hint")}
+                </p>
+                <div className="grid gap-3 sm:grid-cols-3">
+                    <div className="flex flex-col gap-2">
+                        <Label htmlFor="meetingWeekday">
+                            {t("meeting.weekday")}
+                        </Label>
+                        <select
+                            id="meetingWeekday"
+                            className={`${FIELD} h-10`}
+                            {...invalid("meetingWeekday")}
+                            {...register("meetingWeekday")}
+                        >
+                            <option value="">{t("meeting.none")}</option>
+                            {WEEKDAYS.map((d) => (
+                                <option key={d} value={String(d)}>
+                                    {t(`meeting.weekdays.${d}`)}
+                                </option>
+                            ))}
+                        </select>
                     </div>
-                    {error("meetingWeekday")}
-                    {error("meetingStart")}
-                    {error("meetingEnd")}
-                </fieldset>
-            )}
+                    {(["meetingStart", "meetingEnd"] as const).map((name) => (
+                        <div key={name} className="flex flex-col gap-2">
+                            <Label htmlFor={name}>{t(`meeting.${name}`)}</Label>
+                            <Input
+                                id={name}
+                                type="time"
+                                className="h-10"
+                                {...invalid(name)}
+                                {...register(name)}
+                            />
+                        </div>
+                    ))}
+                </div>
+                {error("meetingWeekday")}
+                {error("meetingStart")}
+                {error("meetingEnd")}
+            </fieldset>
             <div>
                 <Button
                     type="submit"

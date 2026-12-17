@@ -1,5 +1,5 @@
--- Fake small groups and group memberships for local development and tests (004 T003).
--- The five ministries come from the migration; only the small groups here are fake.
+-- Fake cell groups and group memberships for local development and tests.
+-- The four departments come from the migration; only the cell groups here are fake.
 -- Never load into production. Fixed UUIDs so tests can reference them:
 --   small groups dddddddd-0000-4000-8000-0000000000NN
 insert into public.groups (id, kind, name_en, name_vi) values
@@ -7,12 +7,12 @@ insert into public.groups (id, kind, name_en, name_vi) values
     ('dddddddd-0000-4000-8000-000000000002', 'small_group', 'Son Tra group (fake)', 'Nhóm Sơn Trà (giả)');
 
 insert into public.group_members (group_id, person_id, role, started_on, ended_on) values
-    -- Hải Châu: led by Lê Hoàng Long (leader@ account). The Leader scope in tests.
+    -- Hải Châu: led by Lê Hoàng Long (leader@ account).
     ('dddddddd-0000-4000-8000-000000000001', 'bbbbbbbb-0000-4000-8000-000000000003', 'lead', '2025-01-05', null),
     ('dddddddd-0000-4000-8000-000000000001', 'bbbbbbbb-0000-4000-8000-000000000011', 'deputy', '2025-06-01', null),
     ('dddddddd-0000-4000-8000-000000000001', 'bbbbbbbb-0000-4000-8000-000000000004', 'member', '2025-01-05', null),
     ('dddddddd-0000-4000-8000-000000000001', 'bbbbbbbb-0000-4000-8000-000000000007', 'member', '2026-02-01', null),
-    -- A past member: history only, outside the Leader scope.
+    -- A past member: history only.
     ('dddddddd-0000-4000-8000-000000000001', 'bbbbbbbb-0000-4000-8000-000000000013', 'member', '2025-01-05', '2026-03-01'),
     -- Sơn Trà: led by Nguyễn Văn An (deacon@ account; deacon and group lead at once).
     ('dddddddd-0000-4000-8000-000000000002', 'bbbbbbbb-0000-4000-8000-000000000001', 'lead', '2024-09-01', null),
@@ -20,7 +20,7 @@ insert into public.group_members (group_id, person_id, role, started_on, ended_o
     ('dddddddd-0000-4000-8000-000000000002', 'bbbbbbbb-0000-4000-8000-000000000009', 'member', '2024-09-01', null),
     ('dddddddd-0000-4000-8000-000000000002', 'bbbbbbbb-0000-4000-8000-000000000015', 'member', '2025-03-01', null);
 
--- Ministries (created by the migration, found by name).
+-- Departments (created by the migration, found by name).
 insert into public.group_members (group_id, person_id, role, started_on)
 select g.id, v.person_id::uuid, v.role, v.started_on::date
 from (values

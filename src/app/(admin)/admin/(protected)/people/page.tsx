@@ -22,8 +22,7 @@ import {
 } from "@/components/ui/table";
 import { SearchInput } from "@/components/admin/people/SearchInput";
 import { Button } from "@/components/ui/button";
-import { can, requireAnyPermission } from "@/lib/auth/permissions";
-import { PEOPLE_PAGE_PERMISSIONS, peoplePageMode } from "@/lib/members/access";
+import { can, requirePermission } from "@/lib/auth/permissions";
 import {
     ACTIVITY_FILTERS,
     FAITHS,
@@ -52,34 +51,23 @@ type GroupRef = Named & { id: string; role: "lead" | "deputy" | "member" };
 
 const FIELD = `${NATIVE_FIELD} h-10 w-full`;
 
-/**
- * People (004 US1). The list for members.view; the name lookup only for members.lookup
- * (Treasurer, group leads and deputies: plan D24).
- */
+/** Members: everyone in the church list (members.view); add for members.manage. */
 export default async function PeoplePage({
     searchParams,
 }: PageProps<"/admin/people">) {
-    const user = await requireAnyPermission(PEOPLE_PAGE_PERMISSIONS);
-    const mode = peoplePageMode((p) => can(user, p));
+    const user = await requirePermission("members.view");
     const params = await searchParams;
-    return mode === "list" ? (
-        <PeopleList params={params} canAdd={can(user, "members.create")} />
-    ) : (
-        <PeopleLookup params={params} />
-    );
+    return <PeopleList params={params} canAdd={can(user, "members.manage")} />;
 }
 
-const DONE = ["added", "erased"] as const;
+const DONE = ["added"] as const;
 
 async function PeopleList({
     params,
     canAdd,
 }: {
     params: Record<string, string | string[] | undefined>;
-    /**
-     * members.create: the add button (Secretary, System admin). Nobody edits from the
-     * list (plan D31): changes are suggested from the profile.
-     */
+    /** members.manage: the add button. Editing opens from the profile. */
     canAdd: boolean;
 }) {
     const t = await getTranslations("Members");
@@ -161,21 +149,6 @@ async function PeopleList({
             </select>
         </div>
     );
-    const dateInput = (id: keyof PeopleFilters, label: string) => (
-        <div className="flex flex-col gap-1.5">
-            <label htmlFor={id} className="text-sm font-medium">
-                {label}
-            </label>
-            <input
-                id={id}
-                name={id}
-                type="date"
-                defaultValue={(filters[id] as string | undefined) ?? ""}
-                className={FIELD}
-            />
-        </div>
-    );
-
     const nameSub = (p: (typeof people)[number]) =>
         [p.other_name && `(${p.other_name})`, status(p)]
             .filter(Boolean)
@@ -189,22 +162,14 @@ async function PeopleList({
                     <span role="status">{t("count", { count: total })}</span>
                 }
                 actions={
-                    <>
-                        {/* Households have no menu entry of their own (plan D27). */}
-                        <Button asChild variant="outline">
-                            <Link href="/admin/households">
-                                {t("householdsLink")}
+                    canAdd && (
+                        <Button asChild>
+                            <Link href="/admin/people/new">
+                                <UserPlus aria-hidden />
+                                {t("addButton")}
                             </Link>
                         </Button>
-                        {canAdd && (
-                            <Button asChild>
-                                <Link href="/admin/people/new">
-                                    <UserPlus aria-hidden />
-                                    {t("addButton")}
-                                </Link>
-                            </Button>
-                        )}
-                    </>
+                    )
                 }
             />
 
@@ -282,10 +247,6 @@ async function PeopleList({
                                 label: name(g),
                             })),
                         )}
-                        {dateInput("baptizedFrom", t("filters.baptizedFrom"))}
-                        {dateInput("baptizedTo", t("filters.baptizedTo"))}
-                        {dateInput("joinedFrom", t("filters.joinedFrom"))}
-                        {dateInput("joinedTo", t("filters.joinedTo"))}
                         <label className="flex items-center gap-2 text-sm sm:col-span-2">
                             <input
                                 type="checkbox"
@@ -334,7 +295,6 @@ async function PeopleList({
                                         "name",
                                         "phone",
                                         "email",
-                                        "household",
                                         "groups",
                                     ] as const
                                 ).map((col) => (
@@ -366,9 +326,6 @@ async function PeopleList({
                                     </TableCell>
                                     <TableCell className="break-all">
                                         {p.email ?? "—"}
-                                    </TableCell>
-                                    <TableCell>
-                                        {p.household_name ?? "—"}
                                     </TableCell>
                                     <TableCell>{groupsOf(p.groups)}</TableCell>
                                 </TableRow>
@@ -402,10 +359,6 @@ async function PeopleList({
                                         <dd className="break-all">
                                             {p.email ?? "—"}
                                         </dd>
-                                        <dt className="text-ink-muted">
-                                            {t("columns.household")}
-                                        </dt>
-                                        <dd>{p.household_name ?? "—"}</dd>
                                         <dt className="text-ink-muted">
                                             {t("columns.groups")}
                                         </dt>
@@ -470,82 +423,5 @@ function PageLink({
         >
             {children}
         </Link>
-    );
-}
-
-/**
- * Name lookup (members.lookup): the Treasurer finds a giver, a group lead finds someone in
- * the church list (plan D24). Name and household only.
- */
-async function PeopleLookup({
-    params,
-}: {
-    params: Record<string, string | string[] | undefined>;
-}) {
-    const t = await getTranslations("Members");
-    const raw = params.q;
-    const q = (Array.isArray(raw) ? raw[0] : raw)?.trim().slice(0, 100) ?? "";
-    const supabase = await createClient();
-    const result = q
-        ? await supabase.rpc("person_lookup", { query: q, max_results: 20 })
-        : null;
-    if (result?.error) throw result.error;
-    const found = result?.data ?? [];
-
-    return (
-        <div className="flex flex-col gap-6">
-            <PageHeader
-                title={t("lookupTitle")}
-                description={t("lookupIntro")}
-            />
-            <form
-                action="/admin/people"
-                className="border-line bg-surface shadow-card rounded-card flex items-end gap-3 border p-4 md:p-6"
-            >
-                <div className="flex flex-1 flex-col gap-1.5">
-                    <label htmlFor="q" className="text-sm font-medium">
-                        {t("search")}
-                    </label>
-                    <SearchInput
-                        id="q"
-                        name="q"
-                        defaultValue={q}
-                        placeholder={t("lookupPlaceholder")}
-                        autoComplete="off"
-                        className={FIELD}
-                    />
-                </div>
-                <Button type="submit">{t("lookupButton")}</Button>
-            </form>
-            {q &&
-                (found.length === 0 ? (
-                    <div
-                        role="status"
-                        className="border-line bg-surface rounded-card border"
-                    >
-                        <EmptyState
-                            icon={Contact}
-                            headingLevel="h2"
-                            title={t("lookupEmpty")}
-                        />
-                    </div>
-                ) : (
-                    <ul
-                        className="border-line bg-surface shadow-card rounded-card divide-line flex flex-col divide-y border"
-                        aria-label={t("lookupResults")}
-                    >
-                        {found.map((p) => (
-                            <li key={p.id} data-person className="px-4 py-3">
-                                <PersonCell
-                                    id={p.id}
-                                    name={p.full_name}
-                                    sub={p.household_name ?? t("noHousehold")}
-                                    nameProps={{ "data-person-name": true }}
-                                />
-                            </li>
-                        ))}
-                    </ul>
-                ))}
-        </div>
     );
 }

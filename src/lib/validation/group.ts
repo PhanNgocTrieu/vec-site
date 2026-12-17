@@ -10,11 +10,7 @@ export type GroupKind = (typeof GROUP_KINDS)[number];
 export const GROUP_ROLES = ["lead", "deputy", "member"] as const;
 export type GroupRole = (typeof GROUP_ROLES)[number];
 
-/**
- * A ministry or small group (004 US5), shared by the form and the server action. At
- * least one of the two names is needed. Error messages are keys under `Groups.errors`.
- */
-/** ISO weekdays: 1 = Monday … 7 = Sunday (plan D34). */
+/** ISO weekdays: 1 = Monday … 7 = Sunday. */
 export const WEEKDAYS = [1, 2, 3, 4, 5, 6, 7] as const;
 
 const time = z
@@ -22,13 +18,17 @@ const time = z
     .trim()
     .regex(/^$|^([01]\d|2[0-3]):[0-5]\d$/, "invalidTime");
 
+/**
+ * A department or cell group, shared by the form and the server action. At least one of
+ * the two names is needed. Error messages are keys under `Groups.errors`.
+ */
 export const groupSchema = z
     .object({
         kind: z.enum(GROUP_KINDS),
         nameEn: z.string().trim().max(GROUP_NAME_MAX, "tooLong"),
         nameVi: z.string().trim().max(GROUP_NAME_MAX, "tooLong"),
         description: z.string().trim().max(GROUP_DESCRIPTION_MAX, "tooLong"),
-        // Departments only (004 v1.6, plan D34): all three or none. "" = not set.
+        // Departments and cell groups: all three or none. "" = not set.
         meetingWeekday: z.enum(["", ...WEEKDAYS.map(String)] as [
             string,
             ...string[],
@@ -42,7 +42,6 @@ export const groupSchema = z
     })
     .refine(
         (v) =>
-            v.kind !== "ministry" ||
             [v.meetingWeekday, v.meetingStart, v.meetingEnd].every(
                 (x) => x === "",
             ) ||
@@ -53,20 +52,19 @@ export const groupSchema = z
     )
     .refine(
         (v) =>
-            v.kind !== "ministry" ||
             v.meetingStart === "" ||
             v.meetingEnd === "" ||
             v.meetingEnd > v.meetingStart,
         { message: "meetingEndBeforeStart", path: ["meetingEnd"] },
     );
 
-/** The meeting time columns for a group: none for cell groups or when not set. */
+/** The meeting time columns for a group: none when not set. */
 export function meetingColumns(v: z.output<typeof groupSchema>): {
     meeting_weekday: number | null;
     meeting_start: string | null;
     meeting_end: string | null;
 } {
-    const set = v.kind === "ministry" && v.meetingWeekday !== "";
+    const set = v.meetingWeekday !== "";
     return {
         meeting_weekday: set ? Number(v.meetingWeekday) : null,
         meeting_start: set ? v.meetingStart : null,

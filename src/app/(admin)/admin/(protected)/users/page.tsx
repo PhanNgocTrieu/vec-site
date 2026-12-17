@@ -35,7 +35,7 @@ export const instant = false;
 
 type Named = { name_en: string; name_vi: string; sort_order: number };
 
-/** User list with filters by title, position, responsibility and status (users.manage). */
+/** User list with filters by position, responsibility and status (users.manage). */
 export default async function UsersPage({
     searchParams,
 }: PageProps<"/admin/users">) {
@@ -49,35 +49,23 @@ export default async function UsersPage({
 
     // Acting as the signed-in manager: RLS returns every profile only with users.manage.
     const supabase = await createClient();
-    const [positions, responsibilities, titles, profiles, linked] =
-        await Promise.all([
-            supabase
-                .from("positions")
-                .select("code, name_en, name_vi, sort_order"),
-            supabase
-                .from("responsibilities")
-                .select("code, name_en, name_vi, sort_order"),
-            supabase
-                .from("titles")
-                .select("id, name_en, name_vi, sort_order, is_hidden"),
-            supabase
-                .from("profiles")
-                .select(
-                    "id, full_name, email, position_code, status, user_titles(title_id), user_responsibilities(responsibility_code)",
-                ),
-            // The person record each account is linked to (T015; RLS: members.view).
-            supabase
-                .from("people")
-                .select("id, full_name, profile_id")
-                .not("profile_id", "is", null),
-        ]);
-    for (const result of [
-        positions,
-        responsibilities,
-        titles,
-        profiles,
-        linked,
-    ]) {
+    const [positions, responsibilities, profiles, linked] = await Promise.all([
+        supabase.from("positions").select("code, name_en, name_vi, sort_order"),
+        supabase
+            .from("responsibilities")
+            .select("code, name_en, name_vi, sort_order"),
+        supabase
+            .from("profiles")
+            .select(
+                "id, full_name, email, position_code, status, user_responsibilities(responsibility_code)",
+            ),
+        // The person record each account is linked to (RLS: members.view).
+        supabase
+            .from("people")
+            .select("id, full_name, profile_id")
+            .not("profile_id", "is", null),
+    ]);
+    for (const result of [positions, responsibilities, profiles, linked]) {
         if (result.error) throw result.error;
     }
     const personOf = new Map(
@@ -88,15 +76,12 @@ export default async function UsersPage({
     );
     const positionList = positions.data!.sort(bySortOrder);
     const responsibilityList = responsibilities.data!.sort(bySortOrder);
-    const titleList = titles.data!.sort(bySortOrder);
     const positionName = new Map(positionList.map((p) => [p.code, name(p)]));
     const responsibilityByCode = new Map(
         responsibilityList.map((r) => [r.code, r]),
     );
-    const titleById = new Map(titleList.map((ti) => [ti.id, ti]));
 
     const filters = parseUserFilters(await searchParams, {
-        titles: titleList.map((ti) => ti.id),
         positions: positionList.map((p) => p.code),
         responsibilities: responsibilityList.map((r) => r.code),
     });
@@ -108,7 +93,6 @@ export default async function UsersPage({
         email: p.email,
         positionCode: p.position_code,
         status: p.status,
-        titleIds: p.user_titles.map((ut) => ut.title_id),
         responsibilityCodes: p.user_responsibilities.map(
             (ur) => ur.responsibility_code,
         ),
@@ -139,7 +123,7 @@ export default async function UsersPage({
             {u.fullName}
         </Link>
     );
-    // The person record the account is linked to (T015), shown below the name.
+    // The person record the account is linked to, shown below the name.
     const personLink = (u: (typeof users)[number]) => {
         const person = personOf.get(u.id);
         return (
@@ -154,8 +138,6 @@ export default async function UsersPage({
             )
         );
     };
-    const titlesOf = (u: (typeof users)[number]) =>
-        names(u.titleIds.map((id) => titleById.get(id)));
     const responsibilitiesOf = (u: (typeof users)[number]) =>
         names(u.responsibilityCodes.map((c) => responsibilityByCode.get(c)));
 
@@ -185,7 +167,7 @@ export default async function UsersPage({
         </div>
     );
 
-    // Name with initials, the linked person record below (T015).
+    // Name with initials, the linked person record below.
     const who = (u: (typeof users)[number]) => (
         <span className="flex min-w-0 items-center gap-3">
             <InitialsAvatar id={u.id} name={u.fullName} size="lg" />
@@ -220,19 +202,8 @@ export default async function UsersPage({
             {/* GET form: the filters live in the URL and work without JavaScript. */}
             <form
                 action="/admin/users"
-                className="border-line bg-surface shadow-card rounded-card grid gap-3 border p-4 sm:grid-cols-2 md:p-6 lg:grid-cols-[repeat(4,minmax(0,1fr))_auto]"
+                className="border-line bg-surface shadow-card rounded-card grid gap-3 border p-4 sm:grid-cols-2 md:p-6 lg:grid-cols-[repeat(3,minmax(0,1fr))_auto]"
             >
-                {select(
-                    "title",
-                    t("filters.title"),
-                    filters.title,
-                    titleList.map((ti) => ({
-                        value: ti.id,
-                        label: ti.is_hidden
-                            ? t("hiddenTitle", { name: name(ti) })
-                            : name(ti),
-                    })),
-                )}
                 {select(
                     "position",
                     t("filters.position"),
@@ -299,7 +270,6 @@ export default async function UsersPage({
                                     [
                                         "name",
                                         "email",
-                                        "titles",
                                         "position",
                                         "responsibilities",
                                         "status",
@@ -323,7 +293,6 @@ export default async function UsersPage({
                                     <TableCell className="break-all">
                                         {u.email}
                                     </TableCell>
-                                    <TableCell>{titlesOf(u)}</TableCell>
                                     <TableCell className="whitespace-nowrap">
                                         {positionName.get(u.positionCode)}
                                     </TableCell>
@@ -357,10 +326,6 @@ export default async function UsersPage({
                                         <dd>
                                             {positionName.get(u.positionCode)}
                                         </dd>
-                                        <dt className="text-ink-muted">
-                                            {t("columns.titles")}
-                                        </dt>
-                                        <dd>{titlesOf(u)}</dd>
                                         <dt className="text-ink-muted">
                                             {t("columns.responsibilities")}
                                         </dt>
