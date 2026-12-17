@@ -1,32 +1,32 @@
 # Vision English Church: website & church management
 
-Public website (bilingual, English default) and internal management system for a church of under 300 members. Built by one developer with an AI agent, using spec-driven development. Operated day to day by the church's Media team.
+Public website (bilingual, English default) and internal management system for a church of under 300 members. Built by one developer with an AI agent. Operated day to day by the church's Media team.
 
-Roadmap and decisions: `specs/000-roadmap.md` (Vietnamese). Read it before starting a feature.
+## Current work: admin restructuring (since 2026-12-17)
 
-**Resuming work in a new session:** read `specs/000-roadmap.md`, then the lowest-numbered `specs/NNN-*/tasks.md` with unchecked tasks; continue at its first unchecked task (`/sdd implement`). The process and every step (`/sdd spec`, `plan`, `tasks`, `implement`, `change`, `report`) live in one skill: `.claude/skills/sdd/` (process: `process.md`). Daily work reports (Vietnamese): `reports/YYYY-MM-DD.md`, written with `/sdd report` and updated after every finished task.
+**`spec-structure.md` (repo root, Vietnamese) is the single source of what to build.** It overrides older documents: `specs/` (including `000-roadmap.md`), and the feature descriptions further down this file, which describe code that is being removed or rebuilt.
 
-## Workflow: spec-driven development
+- Focus: finish the admin area. The public site becomes a "Coming soon" page.
+- Admin menu in 6 sections: Dashboard, Management, Operation, Invoice, Functions, Settings (System admin only). Only the features in `spec-structure.md` section 3; permissions per role in section 4.
+- Features not in section 3 are **deleted** (code, tables, tests), not hidden: section 9.
+- No spec-driven process any more (no `spec.md`/`plan.md`/`tasks.md`, no `/sdd`): work straight from `spec-structure.md`. If something is missing, unclear or contradicts it, ask the owner; never add features it does not list.
+- No unit tests (Vitest is being removed). Checks: skill `verify`.
 
-Every feature lives in `specs/NNN-feature-name/`:
+Skills for this work (`.claude/skills/`):
 
-1. `spec.md`: what and why (user stories, acceptance criteria, edge cases). No technical design here.
-2. `plan.md`: how (schema, RLS policies, routes, components, technical decisions).
-3. `tasks.md`: ordered checklist of small tasks, each testable on its own.
+- `admin-page`: build or move an admin page (route, permission check, shared components, en/vi messages, menu entry).
+- `db-table`: migration with RLS, grants, audit, pgTAP test, regenerated types.
+- `remove-feature`: delete an old feature end to end.
+- `verify`: checks before saying a change works.
+- `ui-check`, `code-style`: page checks without screenshots; Prettier rules.
 
-Rules:
-
-- Do not write code for a feature until its `spec.md` and `plan.md` are approved by the user.
-- Work through `tasks.md` in order. Tick a task only when its tests pass.
-- If a requirement changes, update `spec.md` first, then `plan.md` and `tasks.md`, then code.
-- If implementation reveals that the spec is wrong or incomplete, stop and raise it. Do not silently diverge.
-- New ideas outside the current feature go to the roadmap backlog, not into the current work.
+**Resuming work in a new session:** read `spec-structure.md`, then `git log` on the current branch to see what is done.
 
 ## Change discipline (agreed with the owner)
 
 - Change only what the current task needs. Never remove or rewrite features, files, tests or docs unrelated to it. If you think something else should change, ask first.
 - Any change to the agreed plan or approach (a different design, dropping a step, a new dependency or tool) needs the owner's approval before code. Raise it, do not decide alone.
-- Check for errors after every code change, before saying it works: `pnpm check:ui` on every page the change adds or touches **and** on a page that shares its layout or menu, in **both languages** (an English account such as `sysadmin` and a Vietnamese one such as `deacon`). Any problem it reports (untranslated key, console error, axe serious/critical, horizontal scroll, cut-off text, 4xx/5xx) is a bug to fix or raise, never to ignore. Then the task's tests and the full e2e run.
+- Check for errors after every code change, before saying it works: `pnpm check:ui` on every page the change adds or touches **and** on a page that shares its layout or menu, in **both languages** (an English account such as `sysadmin` and a Vietnamese one such as `deacon`). Any problem it reports (untranslated key, console error, axe serious/critical, horizontal scroll, cut-off text, 4xx/5xx) is a bug to fix or raise, never to ignore. Then the full e2e run once per PR (skill `verify`).
 - No shortcuts or patches "just to make it work". Follow the architecture already in the repo end to end (same helpers, patterns, layers); if the right fix is bigger than the task, stop and say so instead of working around it.
 
 ## Stack
@@ -35,7 +35,7 @@ Rules:
 - Supabase: Postgres, Auth, Storage. Region: Singapore
 - next-intl for the public site
 - react-hook-form + zod for forms; zod schemas shared between client and server
-- Vitest (unit), Playwright (end-to-end), SQL tests for RLS policies
+- Playwright (end-to-end), pgTAP SQL tests for RLS policies (no unit tests)
 - Hosting: Vercel (on `*.vercel.app` until a custom domain is bought)
 - CI: GitHub Actions running lint, typecheck and tests on every PR
 
@@ -89,7 +89,7 @@ Religious affiliation is sensitive personal data under Vietnamese law. Treat all
 ## UI
 
 - Colors, fonts and radii come from design tokens (CSS variables in one place). No raw hex values in components.
-- Design system: `specs/ui-system/` (tokens in `src/styles/tokens.css`, contrast checked by `tests/unit/design-tokens.test.ts`). Build pages from the shared components (`src/components/ui/`, `src/components/admin/`: `PageHeader`, `DataTableCard`, `PersonCell`, `StatusBadge`, `EmptyState`, `DoneToast`, `StatCard`); see them live on `/admin/style-guide` (System admin). Headings use Lora (`font-heading`), text Inter.
+- Design system: `specs/ui-system/` (tokens in `src/styles/tokens.css`). Build pages from the shared components (`src/components/ui/`, `src/components/admin/`: `PageHeader`, `DataTableCard`, `PersonCell`, `StatusBadge`, `EmptyState`, `DoneToast`, `StatCard`); see them live on `/admin/style-guide` (System admin). Headings use Lora (`font-heading`), text Inter.
 - The admin area is used by non-technical volunteers: clear labels, confirmations for destructive actions, helpful empty states.
 - Mobile-first for attendance and offering-count screens.
 - Accessibility: semantic HTML, labelled form fields, keyboard navigation, sufficient contrast.
@@ -108,7 +108,7 @@ Package manager: pnpm 12 (version in `packageManager`; Node 26 ships without cor
 - `pnpm db:reset`: re-apply migrations and seed from `fake-data/seed/`
 - `pnpm db:test`: pgTAP tests in `supabase/tests/`
 - `pnpm db:types`: regenerate `src/lib/supabase/database.types.ts` from Supabase local; run after every migration
-- `pnpm test`: Vitest unit tests in `tests/unit/`
+- `pnpm test`: old Vitest unit tests in `tests/unit/`, being removed; do not add to them
 - `pnpm bootstrap:admin <email> "<full name>" --position <code> [--locale en|vi] [--env-file <file>]`: create the first System admin. The email is typed at run time, never written in the repo. Target: `--env-file` (e.g. a git-ignored `.env.production.local`), else the environment, else `.env.local`; a hosted target asks you to type its host name first
 - `pnpm check:no-fake-data [--env-file <file>]`: fail if the target database has `@vision-fake.test` accounts or fake people (fake email or a `fake-data/seed` id; counts only). Fails on Supabase local by design
 - `pnpm check:i18n`: compare `messages/*.json` with `en.json` (error on keys missing from English and on untranslated public-site keys, warning on other untranslated keys)
@@ -121,4 +121,4 @@ Package manager: pnpm 12 (version in `packageManager`; Node 26 ships without cor
 
 CI (`.github/workflows/ci.yml`) runs every check above on each PR and runs e2e against a **production build**, which behaves differently from `pnpm dev` (see plan 001 section 9, S6). To reproduce it locally: `pnpm build && CI=1 E2E_PORT=3100 pnpm test:e2e`.
 
-Cache Components is on: the admin layout **and every admin page** export `instant = false` (enforced by a unit test); public pages must stay static (no session reads, no Supabase calls in `proxy.ts` for public paths). A public page that needs data reads it with the publishable key and no session inside `'use cache'` with `cacheTag`, and the admin action that changes it calls `updateTag` (005 plan S2: `src/lib/events/public.ts`, public `/events`). Server-side permission checks: `requirePermission()` / `requireActiveUser()` / `checkPermission()` in `src/lib/auth/permissions.ts` (every admin page and server action calls one; signed-in pages live under `src/app/(admin)/admin/(protected)/`, menu entries in `src/components/admin/nav-items.ts`; sections fold and the sidebar hides on wide screens, `010` US7); the secret-key client `src/lib/supabase/admin.ts` is server-only. Next.js 16 differs from older versions (for example `middleware.ts` is now `proxy.ts`). Read the guides in `node_modules/next/dist/docs/` before using a Next API you are unsure of (see `AGENTS.md`).
+Cache Components is on: the admin layout **and every admin page** export `instant = false` (required; skill `admin-page`); public pages must stay static (no session reads, no Supabase calls in `proxy.ts` for public paths). A public page that needs data reads it with the publishable key and no session inside `'use cache'` with `cacheTag`, and the admin action that changes it calls `updateTag` (005 plan S2: `src/lib/events/public.ts`, public `/events`). Server-side permission checks: `requirePermission()` / `requireActiveUser()` / `checkPermission()` in `src/lib/auth/permissions.ts` (every admin page and server action calls one; signed-in pages live under `src/app/(admin)/admin/(protected)/`, menu entries in `src/components/admin/nav-items.ts`; sections fold and the sidebar hides on wide screens, `010` US7); the secret-key client `src/lib/supabase/admin.ts` is server-only. Next.js 16 differs from older versions (for example `middleware.ts` is now `proxy.ts`). Read the guides in `node_modules/next/dist/docs/` before using a Next API you are unsure of (see `AGENTS.md`).

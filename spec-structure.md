@@ -1,0 +1,337 @@
+# Website cho Hội Thánh (Vision English Church)
+
+> Trạng thái: **bản nháp v0.3 (2026-12-17), chờ chủ dự án duyệt.** Nhánh: `Whole-restructuring`.
+> v0.4: chốt hết câu hỏi mục 9: Events chỉ ở Management; giữ `/admin/account`; nút vi/en ở thanh bên; Users chỉ xóa khỏi danh sách (không khóa).
+> v0.3: đưa các câu trả lời của chủ dự án (mục 9) vào thân tài liệu: xóa hẳn tính năng cũ, public "coming soon", bỏ Settings → Database, Users khóa và xóa, Meetings gộp vào Documents, Events tách hai vai trò.
+> v0.2: chỉ giữ các tính năng có trong bản gốc của chủ dự án; bỏ mọi tính năng thêm vào (plans, visits, điểm danh, gia đình, sơ đồ tổ chức...).
+> Mục đích: tái cấu trúc ("đập đi xây lại một chút"), **giai đoạn này chỉ tập trung hoàn thiện trang admin**.
+> Sau khi duyệt: tạo skills cho trang admin, rồi làm theo từng phần.
+
+Hội Thánh Vision dùng hệ thống này để quản trị Hội Thánh (dưới 300 tín hữu, một điểm nhóm), do Ban Media vận hành hằng ngày. Người dùng admin phần lớn là tình nguyện viên không biết code, có cả người nước ngoài.
+
+Ký hiệu trong tài liệu:
+
+- **[có sẵn]**: đã có trong code hiện tại, giữ lại hoặc sắp xếp lại.
+- **[một phần]**: có một phần, cần bổ sung.
+- **[mới]**: chưa có, phải làm.
+- **[?]**: cần chủ dự án quyết định (xem mục 9).
+
+---
+
+## 1. Phạm vi của đợt tái cấu trúc
+
+| Hạng mục | Quyết định |
+|---|---|
+| Public page | **Coming soon**: trang chủ là trang "Coming soon"; ẩn các trang khác (about, visit, give, contact) |
+| Admin | Trọng tâm. Menu theo 6 nhóm: Dashboard, Management, Operation, Invoice, Functions, Settings. **Chỉ có các tính năng ở mục 3** |
+| Tính năng cũ không có ở mục 3 | **Xóa hẳn** code, bảng dữ liệu, test: plans, visits, my-tasks, điểm danh, người mới, gia đình, cột mốc, yêu cầu sửa hồ sơ, sơ đồ tổ chức, chức danh, trang nhật ký, các trang "my-*", đếm tiền dâng, kỳ kế toán, style guide, member portal |
+| Unit test (Vitest) | **Loại bỏ** (tốn thời gian). Xem mục 7 |
+| Song ngữ, key, đăng nhập và email, bảo mật | **Giữ nguyên** (mục 2) |
+
+---
+
+## 2. Những phần phải giữ lại (không đập)
+
+Đây là nền móng đã chạy ổn, đổi lại sẽ tốn công và dễ sinh lỗi bảo mật.
+
+### 2.1 Song ngữ (bilanguages)
+
+- `next-intl`, hai ngôn ngữ `en` (mặc định) và `vi`. File dịch: `messages/en.json`, `messages/vi.json`.
+- Cấu hình: `src/i18n/` (`routing.ts`, `request.ts`, `config.ts`, `messages.ts`, `navigation.ts`).
+- **Admin**: mỗi người chọn ngôn ngữ, lưu ở `profiles.locale`; mặc định tiếng Anh. Đổi bằng nút **vi/en** ở góc dưới thanh bên (gần icon User). Trước khi đăng nhập dùng cookie `NEXT_LOCALE`.
+- Public: tiếng Anh ở `/`, tiếng Việt ở `/vi/...`; không tự đổi theo trình duyệt.
+- Múi giờ hiển thị luôn là `Asia/Ho_Chi_Minh`.
+- Quy tắc: **không có chuỗi hard-code trong giao diện**; mọi chữ đi qua next-intl. Kiểm tra bằng `pnpm check:i18n` (CI chạy).
+- Email hệ thống gửi theo ngôn ngữ của người nhận (xem 2.3).
+
+### 2.2 API key, secret và biến môi trường
+
+Không bao giờ commit secret (repo **public**). File `.env*` bị git bỏ qua, mẫu ở `.env.example` và `supabase/.env.example`.
+
+| Biến | Ở đâu | Dùng cho |
+|---|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` | `.env.local` (do `pnpm env:local` ghi); Vercel | Địa chỉ Supabase |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | `.env.local`; Vercel | Khóa công khai, RLS vẫn áp dụng |
+| `SUPABASE_SECRET_KEY` | `.env.local`; Vercel (Sensitive) | **Chỉ server** (`src/lib/supabase/admin.ts`, `server-only`). Không bao giờ có tiền tố `NEXT_PUBLIC_` |
+| `NEXT_PUBLIC_SITE_URL` | Chỉ `.env.local` | Trên Vercel lấy theo bản deploy (`src/lib/site-url.ts`) |
+| `RESEND_API_KEY` | Vercel (Sensitive) | Gửi email qua Resend (chỉ quyền gửi) |
+| `CONTACT_INBOX`, `CONTACT_FROM`, `CONTACT_RATE_SECRET` | `.env.local`; Vercel | Hộp thư nhận, địa chỉ gửi email, chuỗi bí mật chống spam |
+| `MAILPIT_URL` | Chỉ `.env.local` | Ở máy và CI, email đi vào Mailpit (hộp thư giả) |
+| `SUPABASE_AUTH_EXTERNAL_GOOGLE_*` | `supabase/.env` | Đăng nhập Google ở Supabase local |
+| `STAGING_DATABASE_URL`, `PROD_DATABASE_URL` | GitHub secrets; `.env.staging.local`, `.env.production.local` | `supabase db push`, script vận hành |
+| `ENABLE_EXPERIMENTAL_COREPACK=1` | Vercel | Dùng đúng phiên bản pnpm |
+
+Các file liên quan: `src/lib/supabase/{env,server,browser,admin,proxy}.ts`, `scripts/write-local-env.mts`.
+
+### 2.3 Đăng nhập và email xác nhận (email confirm)
+
+- **Chỉ email được mời** (có trong Settings → Users) mới vào được admin. Không có đăng ký công khai (`enable_signup = false`).
+- Cách đăng nhập: **mã OTP 6 số qua email** (hiệu lực 10 phút) hoặc **link trong email**, hoặc **Google**.
+- Luồng: `/admin/login` → Supabase Auth → `/admin/auth/callback` → `finishSignIn()` (`src/lib/auth/sign-in.ts`): gọi `activate_current_user()`, từ chối tài khoản chưa được mời hoặc bị khóa, đồng bộ ngôn ngữ email theo hồ sơ.
+- Lỗi đăng nhập có sẵn: `code_invalid`, `link_invalid`, `not_invited`, `disabled`, `google_failed`, `session_ended`.
+- **Mẫu email song ngữ**: `supabase/templates/invite.html` (thư mời) và `magic_link.html` (mã đăng nhập), đổi nội dung theo `user_metadata.locale`.
+- Gửi email từ server (`src/lib/email.ts`): Resend trên Vercel, Mailpit ở máy; thiếu khóa trên Vercel thì báo lỗi rõ.
+- Supabase cloud (staging, production) cài tay trong dashboard: tắt sign-up, bật Confirm email, OTP 6 số / 600 giây, SMTP Resend, dán mẫu email, Site URL và Redirect URLs (chi tiết: `README.md` mục 7).
+- Kết thúc phiên khi người dùng bị xóa khỏi danh sách: `src/lib/auth/session.ts` (phần cắt phiên ngay làm lại cùng Settings → Users).
+
+### 2.4 Phân quyền và bảo mật (bắt buộc giữ)
+
+- **RLS bật trên mọi bảng**, mỗi bảng mới có policy và test RLS (pgTAP) trong cùng migration/PR.
+- Kiểm tra quyền **ở cả server**: `requirePermission()`, `requireActiveUser()`, `checkPermission()` trong `src/lib/auth/permissions.ts`. Mọi trang admin và server action đều gọi một trong các hàm này; không chỉ ẩn giao diện.
+- Ghi `audit_log` (ở database) cho mọi thêm/sửa/xóa trên dữ liệu thành viên và quỹ.
+- Dữ liệu tôn giáo là dữ liệu nhạy cảm theo luật Việt Nam: không lộ danh sách, thông tin liên lạc ra trang công khai.
+- Không có dữ liệu thật trong repo; dữ liệu giả chỉ trong `fake-data/`, không bao giờ nạp vào production (`pnpm check:no-fake-data`).
+
+### 2.5 Quy tắc tiền (giữ)
+
+- Không xóa cứng giao dịch quỹ: **hủy (void) kèm lý do**, vẫn hiện trong báo cáo.
+- Quỹ là dữ liệu cấu hình, không hard-code.
+- Tiền lưu bằng số nguyên VND (`bigint`), không dùng số thực.
+
+### 2.6 Database và migration
+
+- Mọi thay đổi schema qua `supabase/migrations/`. Không sửa tay trên dashboard.
+- Sau mỗi migration: `pnpm db:types` để sinh lại `src/lib/supabase/database.types.ts`.
+- Migration phải chạy được với cả code cũ lẫn mới (Vercel deploy và `db push` chạy song song).
+
+### 2.7 Giao diện (design system)
+
+- Design token ở `src/styles/tokens.css`; không dùng mã màu thô trong component. Logo: `brand/logo-b-multiplying-cross.svg` (navy `#1B2A4E`, gold `#E0A326`).
+- Component dùng chung: `src/components/ui/` (shadcn) và `src/components/admin/` (`PageHeader`, `DataTableCard`, `PersonCell`, `StatusBadge`, `EmptyState`, `DoneToast`, `StatCard`, `RowActions`...).
+- Chế độ sáng/tối cho admin: **làm lại sau** (bản cũ chưa commit đã bỏ). Không dùng `bg-white`/`text-black` để sau này thêm được.
+- Nhãn rõ ràng, có xác nhận trước khi xóa, trạng thái rỗng có hướng dẫn; HTML ngữ nghĩa, điều hướng bằng bàn phím, đủ tương phản.
+
+### 2.8 Hạ tầng và quy trình
+
+- Hosting Vercel (region `sin1`), Supabase Singapore. Ba môi trường: local (dữ liệu giả), staging (preview mỗi PR, dữ liệu giả), production (dữ liệu thật).
+- `main` được bảo vệ: chỉ nhận PR đã qua CI. Merge vào `main` thì `deploy.yml` đẩy migration lên production (không seed) và kiểm tra không có dữ liệu giả.
+- Script vận hành giữ lại: `bootstrap:admin`, `check:no-fake-data`, `check:i18n`, `check:ui`, `env:local`.
+- Cache Components: layout admin và mọi trang admin export `instant = false`.
+
+---
+
+## 3. Tính năng trang admin
+
+Chỉ gồm các mục dưới đây. Mỗi mục ghi trạng thái so với code hiện tại.
+
+### 3.1 Dashboard  [một phần]
+
+Đề xuất nội dung, **hiển thị theo quyền của người xem**:
+
+- **Thẻ số liệu**: tổng số thành viên, số ban ngành, số nhóm nhỏ, số sự kiện sắp tới trong 30 ngày.
+- **Quỹ**: số dư từng quỹ (Quỹ tự trị, Quỹ truyền giáo, Quỹ kêu gọi), thu/chi tháng này.
+- **Cần xử lý**: Invoice chờ duyệt.
+- **Lịch 7 ngày tới**: sự kiện (lấy từ Calendar).
+- **Biểu đồ**: thu/chi theo quỹ trong 6 tháng gần nhất.
+
+### 3.2 Management
+
+| Mục | Mô tả | Trạng thái |
+|---|---|---|
+| **Members** | Tất cả thành viên trong Hội Thánh | [có sẵn] `/admin/people` |
+| **Ban lãnh đạo (Leader Team)** | Quản lý thông tin ban lãnh đạo: Head Unit, Core Team và Staffs; là thành viên được bổ nhiệm vai trò khác (phần Roles); quản lý danh sách thông tin về vai trò của các staff | [mới] |
+| **Quỹ** | Quỹ tự trị, Quỹ truyền giáo, Quỹ kêu gọi; nhập xuất In/Out theo từng quỹ; xuất báo cáo quỹ kèm diagram/chart | [một phần] `/admin/finance` (sổ thu chi, báo cáo); biểu đồ: [mới] |
+| **Departments** | Quản trị thành viên ban ngành: Worship Team, Media Team, Translating Team, Treasurer Team (thông tin và kế hoạch của từng ban); ban mới được thêm vào khi tạo ở Functions → Departments | [một phần] `/admin/departments`; kế hoạch của ban: [mới] |
+| **Events** | Quản lý sự kiện diễn ra (thêm, xóa, sửa): tạo nội dung, quản lý danh sách | [có sẵn] `/admin/events` |
+| **Cell groups** | Quản lý danh sách nhóm nhỏ | [có sẵn] `/admin/cell-groups` |
+| **Documents** | Tạo, quản lý, phân loại, xuất tài liệu. Gồm hai phần: (1) **các văn bản của Hội Thánh** (Programs, Appeal...); (2) **các bản ghi được tạo**: Meeting notes, Department notes, Cell group notes... (ghi nội dung, lưu được, xuất PDF để lưu hoặc gửi; thay cho mục Meetings) | [mới] |
+
+### 3.3 Operation
+
+| Mục | Mô tả | Trạng thái |
+|---|---|---|
+| **Post** | Bài viết đưa ra public page: danh sách bài viết, sắp xếp thời gian đăng, tạo nội dung (poster, bài giảng, nhạc...) | [mới] |
+| **Ministries** | Thông tin mục vụ; sự kiện, hoạt động của mục vụ; thêm/sửa/xóa nội dung; lịch đăng mục vụ lên public page; danh sách mục vụ của Hội Thánh | [mới] |
+| **Resources** | Sermons, Books, ... (liên quan public page) | [mới] |
+| **Calendar** | Xem các sự kiện theo lịch để tránh xung đột, nắm lịch trình của Hội Thánh | [mới] |
+
+### 3.4 Invoice  [một phần]
+
+- Ban ngành / nhóm nhỏ tạo nhu cầu, trình lên ban lãnh đạo; ban lãnh đạo duyệt hoặc từ chối.
+- Hiện có phần đề nghị chi trong `/admin/finance/requests`; tách ra thành mục menu riêng.
+
+### 3.5 Functions
+
+- **Roles**: quản lý danh mục và thông tin chức vụ trong Hội Thánh.
+  - Head Unit: Mục sư quản nhiệm (có thể có thêm mục sư phụ tá).
+  - Core Team (Deacon): lãnh đạo của ban nhân sự; 1 Core Team Leader, 2 Core Team.
+  - Nhân sự: nhân sự ban ngành, nhân sự nhóm nhỏ.
+- **Departments**: thêm/xóa/sửa ban ngành. [một phần] `/admin/groups`.
+- Định nghĩa vai trò (giữ của bản gốc):
+
+```cpp
+typedef enum {
+    HEAD_UNIT,
+    CORE_TEAM,
+    STAFF
+} TEAM_LEADER_TYPE; // Ban lãnh đạo
+
+typedef enum {
+    CORE_TEAM,
+    STAFF
+} OPERATION_TEAM; // Ban điều hành
+
+typedef enum {
+    CORE_LEADER,
+    CORE_SUB
+} CORE_TEAM_TYPE; // Ban Core Team
+
+typedef enum {
+    DEP_STAFF, // Lãnh đạo ban ngành
+    CG_STAFF   // Lãnh đạo nhóm nhỏ (cell group)
+} STAFF_TYPE; // Ban nhân sự
+```
+
+Ánh xạ sang database hiện tại:
+
+| Enum | Database hiện tại |
+|---|---|
+| `HEAD_UNIT` | position `pastoral_team` (hiển thị "Head Unit") |
+| `CORE_TEAM` / `CORE_LEADER` | position `core_team_leader` |
+| `CORE_TEAM` / `CORE_SUB` | position `deacon` (hiển thị "Deacon / Core Team") |
+| `STAFF` / `DEP_STAFF`, `CG_STAFF` | position `leader` (Trưởng/Phó ban ngành, nhóm nhỏ); position `staff` (hiển thị "Personnel") |
+| `SYS_ADMIN` | responsibility `system_admin` |
+
+### 3.6 Settings (chỉ System admin)
+
+- **Users**: quản lý danh sách người được mời vào admin. Email không có trong danh sách thì không vào được. Mời, sửa, **xóa khỏi danh sách**: người bị xóa không đăng nhập được nữa và phiên đang mở bị kết thúc ngay; muốn vào lại thì mời lại. [có sẵn] `/admin/users`; xóa: [mới].
+
+### 3.7 Tài khoản (mọi người dùng admin)
+
+- `/admin/account`: đổi email, ảnh đại diện, thông tin của mình... [có sẵn một phần]
+- Thanh bên, góc dưới (gần icon User): nút **vi/en**; nút **sáng/tối** thêm sau.
+
+---
+
+## 4. Role Authorities
+
+Ký hiệu: **a**: toàn quyền; **r**: chỉ đọc; **n**: không có quyền.
+
+| Role | Dashboard | Management | Operation | Invoice | Functions | Settings |
+|---|---|---|---|---|---|---|
+| HEAD UNIT | a | a | a | a (duyệt) | a | n |
+| CORE_TEAM | a | a | a | a (duyệt) | a | n |
+| STAFF | r | r | a | a (tạo) | r | n |
+| SYS_ADMIN | a | a | a | a | a | a |
+
+---
+
+## 5. Tech stack
+
+| Lớp | Công nghệ |
+|---|---|
+| Framework | Next.js 16 (App Router, Cache Components, `proxy.ts` thay `middleware.ts`), React 19 |
+| Ngôn ngữ | TypeScript (strict) |
+| Giao diện | Tailwind CSS 4, shadcn/ui (Radix), lucide-react, font Inter (admin) / Lora (public) |
+| Form | react-hook-form + zod 4 (schema dùng chung client/server, ở `src/lib/validation/`) |
+| Song ngữ | next-intl 4 |
+| Database | Supabase Postgres (Singapore), Row Level Security |
+| Auth | Supabase Auth: email OTP / magic link, Google OAuth; chỉ email được mời |
+| Storage | Supabase Storage (file tài liệu) |
+| Email | Resend (production), Mailpit (local/CI) |
+| Kiểm thử | pgTAP (RLS, `pnpm db:test`), Playwright + axe (e2e, `pnpm test:e2e`), `pnpm check:ui` |
+| Chất lượng code | ESLint, Prettier (4 dấu cách), `tsc --noEmit` |
+| Hosting / CI | Vercel (`sin1`), GitHub Actions (`ci.yml`, `deploy.yml`) |
+| Package manager | pnpm 12 |
+
+---
+
+## 6. Folder tree (admin)
+
+Quy ước: mỗi trang để code riêng cạnh `page.tsx` (`actions.ts`, `data.ts`, `*Form.tsx`); phần dùng chung của một lĩnh vực ở `src/lib/<lĩnh vực>/`; schema zod ở `src/lib/validation/`.
+
+```text
+src/
+├── proxy.ts                          # ngôn ngữ + kiểm tra phiên
+├── i18n/                             # [giữ] next-intl
+├── styles/tokens.css                 # [giữ] design token
+├── app/
+│   ├── (public)/[locale]/            # public: coming soon
+│   └── (admin)/admin/
+│       ├── login/, auth/callback/, auth/sign-out/     # [giữ] đăng nhập
+│       └── (protected)/
+│           ├── page.tsx              # Dashboard
+│           │
+│           │   ── Management ──
+│           ├── members/              # Members
+│           ├── leaders/              # Ban lãnh đạo
+│           ├── funds/                # Quỹ
+│           ├── departments/          # Departments
+│           ├── events/               # Events: create contents, manage list of content
+│           ├── cell-groups/          # Cell groups
+│           ├── documents/            # Documents (Meeting notes, Department notes, Cell group notes, ...)
+│           │
+│           │   ── Operation ──
+│           ├── posts/                # liên quan đến public page
+│           ├── ministries/           # liên quan đến public page
+│           ├── resources/            # liên quan đến public page
+│           ├── calendar/             # Xem xét các sự kiện theo lịch tránh xung đột & lịch trình của HT
+│           │
+│           │   ── Invoice ──
+│           ├── invoices/
+│           │
+│           │   ── Functions ──
+│           ├── roles/
+│           ├── function-departments/ # thêm/xóa/sửa ban ngành (tên thư mục chốt sau)
+│           │
+│           │   ── Settings (System admin) ──
+│           ├── users/
+|
+├── components/
+│   ├── ui/                           # [giữ] shadcn
+│   └── admin/                        # [giữ] AdminShell, nav-items.ts (menu 6 nhóm)...
+└── lib/
+    ├── auth/                         # [giữ] permissions.ts, sign-in.ts, session.ts
+    ├── supabase/                     # [giữ] client, admin (server-only), database.types.ts
+    ├── email.ts                      # [giữ] Resend / Mailpit
+    └── validation/                   # [giữ] zod
+
+supabase/
+├── config.jsonc                      # [giữ] auth, OTP, mẫu email
+├── templates/                        # [giữ] invite.html, magic_link.html (song ngữ)
+├── migrations/
+└── tests/                            # [giữ] pgTAP cho RLS
+
+messages/en.json, vi.json             # [giữ]
+fake-data/                            # [giữ] dữ liệu giả duy nhất
+tests/e2e/                            # [giữ]
+tests/unit/                           # [bỏ]
+```
+
+---
+
+## 7. Kiểm thử sau tái cấu trúc
+
+- **Bỏ** unit test Vitest (`tests/unit/`), `vitest.config.ts`, script `pnpm test`, bước "Unit tests" trong CI.
+- **Giữ** pgTAP (`pnpm db:test`): kiểm tra RLS, là yêu cầu bảo mật.
+- **Giữ** e2e Playwright nhưng gọn: chạy đầy đủ **một lần mỗi PR**.
+- **Giữ** `pnpm check:ui` (cả hai ngôn ngữ, sáng/tối), `pnpm lint`, `pnpm typecheck`, `pnpm check:i18n`.
+
+---
+
+## 8. Bước tiếp theo (sau khi duyệt tài liệu này)
+
+1. Chốt các câu hỏi ở mục 9.
+2. Tạo skills cho trang admin.
+3. Sắp xếp lại menu admin theo 6 nhóm.
+4. Làm lần lượt từng mục ở mục 3.
+5. Bỏ unit test và cập nhật CI, `CLAUDE.md`, `README.md`.
+
+---
+
+## 9. Quyết định (chốt 2026-12-17)
+
+1. Tính năng cũ không có ở mục 3: **xóa hẳn** (code, bảng, test). Production chưa có dữ liệu thật ngoài tài khoản System admin, nên xóa bảng không mất gì.
+2. Public page: **Coming soon**.
+3. Quyền STAFF: **giữ theo bảng mục 4** (STAFF đọc Management).
+4. Settings → Database: **bỏ**.
+5. Users: System admin quản lý danh sách người được vào admin; **xóa khỏi danh sách thì không đăng nhập được nữa** (phiên đang mở cũng bị kết thúc ngay); muốn vào lại thì mời lại. Không có "khóa" riêng.
+6. Trang `/admin/account`: **giữ**, để đổi email, ảnh đại diện...
+7. Ngôn ngữ: mặc định English; nút **vi/en** ở góc dưới thanh bên (gần icon User).
+8. Thay đổi chưa commit của nhánh `feat/009-calendar`: **bỏ hết** (kể cả chế độ sáng/tối; sáng/tối làm lại sau).
+9. Meetings gộp vào **Documents** (phần "các bản ghi được tạo").
+10. Events chỉ có ở **Management** (bỏ Events trong Operation).
+
+Lưu ý thêm mục Documents bao gồm 2 cái:
+- các văn bản của Hội Thánh
+- các bản ghi được tạo
