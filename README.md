@@ -116,10 +116,10 @@ pnpm bootstrap:admin <email> "<Họ tên>" --position pastoral_team --locale vi 
 
 | Mục | Cài đặt |
 |---|---|
-| Authentication → Sign In / Providers | Tắt **Allow new users to sign up**. Email: bật Confirm email, **OTP length 6** (mặc định trên cloud là 8: trang đăng nhập chỉ nhận 6 số), **OTP expiry 600** |
+| Authentication → Sign In / Providers | Tắt **Allow new users to sign up**. Email: bật Confirm email, **tắt Secure email change** (đổi email chỉ cần mã gửi tới địa chỉ mới), **OTP length 6** (mặc định trên cloud là 8: trang đăng nhập chỉ nhận 6 số), **OTP expiry 600** |
 | Providers → Google | Bật, Client ID và secret từ Google Cloud. Google Cloud: thêm redirect URI `https://<project>.supabase.co/auth/v1/callback` |
 | Authentication → SMTP | Resend: host `smtp.resend.com`, port `465`, user `resend`, password là API key Resend |
-| Authentication → Email Templates | Dán tiêu đề và nội dung **Invite user** và **Magic Link** từ [`supabase/templates/`](supabase/templates/); tiêu đề lấy trong `supabase/config.jsonc` (`auth.email.template`). Sửa file trong repo trước rồi dán lại |
+| Authentication → Email Templates | Dán tiêu đề và nội dung **Invite user**, **Magic Link** và **Change Email Address** từ [`supabase/templates/`](supabase/templates/); tiêu đề lấy trong `supabase/config.jsonc` (`auth.email.template`). Sửa file trong repo trước rồi dán lại |
 | Authentication → URL Configuration | Site URL là địa chỉ của môi trường (email mời dẫn tới `{Site URL}/admin/login`). Redirect URLs: production `<địa chỉ production>/**`; staging `https://vec-site-*-trieus-projects-e9bb4e96.vercel.app/**` (mọi bản preview) |
 
 ## 8. Checklist kiểm tra tay

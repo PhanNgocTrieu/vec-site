@@ -312,11 +312,34 @@
         "position": "Chức vụ",
         "responsibilities": "Nhiệm vụ",
         "none": "Không có",
-        "managedByAdmin": "Email, chức vụ, nhiệm vụ và chức danh do người quản trị của Hội thánh thay đổi.",
+        "managedByAdmin": "Chức vụ và nhiệm vụ của bạn do người quản trị của Hội Thánh thay đổi.",
         "errors": {
             "nameRequired": "Hãy nhập họ tên.",
             "nameTooLong": "Họ tên quá dài (tối đa 120 ký tự).",
             "failed": "Không lưu được. Hãy thử lại."
+        },
+        "emailChange": {
+            "heading": "Đổi email",
+            "intro": "Bạn đang đăng nhập bằng {email}. Muốn dùng địa chỉ khác thì nhập vào đây: hệ thống gửi một mã 6 số tới địa chỉ đó.",
+            "newEmail": "Email mới",
+            "send": "Gửi mã",
+            "sent": "Đã gửi mã tới {email}.",
+            "codeIntro": "Nhập mã 6 số đã gửi tới {email}. Email được đổi khi mã đúng.",
+            "code": "Mã",
+            "confirm": "Xác nhận email mới",
+            "resend": "Gửi mã mới",
+            "otherAddress": "Dùng địa chỉ khác",
+            "changed": "Email đã được đổi. Từ nay bạn đăng nhập bằng địa chỉ mới.",
+            "errors": {
+                "emailInvalid": "Hãy nhập đúng địa chỉ email.",
+                "same": "Đây đã là email của bạn.",
+                "taken": "Email này đã có tài khoản khác dùng.",
+                "tooSoon": "Hãy chờ một phút rồi xin mã mới.",
+                "codeFormat": "Mã gồm 6 chữ số.",
+                "codeInvalid": "Mã sai hoặc đã hết hạn. Hãy kiểm tra lại hoặc gửi mã mới.",
+                "noPending": "Không có yêu cầu đổi email nào đang chờ. Hãy nhập lại địa chỉ mới.",
+                "failed": "Có lỗi xảy ra. Chưa có gì thay đổi. Hãy thử lại."
+            }
         }
     },
     "MyDetails": {

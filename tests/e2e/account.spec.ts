@@ -2,15 +2,18 @@ import { expect, test } from "@playwright/test";
 import { fakeEmail } from "@fake-data/fixtures/emails";
 import { fakeUsers } from "@fake-data/fixtures/users";
 import { enterCode, requestCodeEmail, signInWithCode } from "./helpers/login";
+import { clearMailbox, extractOtp, waitForEmail } from "./helpers/mailpit";
+import { queryLocal } from "./helpers/db";
 import { signInAs } from "./helpers/supabase-session";
 import {
     createTestUser,
     deleteTestUser,
+    findUserId,
     profileLocale,
     userMetadata,
 } from "./helpers/test-users";
 
-// 001 T020: my account page (spec US5; plan sections 4.3 and 5).
+// My account page: name, language, email (spec 3.7).
 test.skip(!process.env.SUPABASE_SECRET_KEY, "needs Supabase local");
 
 test("switching to Vietnamese changes the whole admin and survives signing in again", async ({
@@ -106,4 +109,58 @@ test("shows my email, position and responsibilities in my language", async ({
     await signInAs(context, fakeUsers.sysadmin, baseURL!);
     await page.goto("/admin/account");
     await expect(page.locator("dl")).toContainText("System admin");
+});
+
+test("I change my email with the code sent to the new address", async ({
+    page,
+    context,
+    baseURL,
+}, testInfo) => {
+    const email = fakeEmail(`account-email-${testInfo.project.name}`);
+    const newEmail = fakeEmail(`account-email-new-${testInfo.project.name}`);
+    await deleteTestUser(newEmail);
+    const id = await createTestUser(email);
+    await signInAs(context, { email, id }, baseURL!);
+    await page.goto("/admin/account");
+    const change = page.getByRole("region", { name: "Change my email" });
+
+    // An address another account uses is refused.
+    await change.getByLabel("New email").fill(fakeUsers.deacon.email);
+    await change.getByRole("button", { name: "Send the code" }).click();
+    await expect(change.getByRole("alert")).toHaveText(
+        "Another account already uses this email.",
+    );
+
+    await clearMailbox(newEmail);
+    const since = new Date();
+    await change.getByLabel("New email").fill(newEmail);
+    await change.getByRole("button", { name: "Send the code" }).click();
+    await expect(change.getByRole("status")).toHaveText(
+        `We sent a code to ${newEmail}.`,
+    );
+    const message = await waitForEmail(newEmail, { since });
+    expect(message.Subject).toBe(
+        "Confirm your Vision English Church email change",
+    );
+
+    // Still waiting after a reload; a wrong code changes nothing.
+    await page.reload();
+    await change.getByLabel("Code").fill("000000");
+    await change.getByRole("button", { name: "Confirm the new email" }).click();
+    await expect(change.getByRole("alert")).toHaveText(
+        /This code is wrong or has expired/,
+    );
+
+    await change.getByLabel("Code").fill(extractOtp(message.Text));
+    await change.getByRole("button", { name: "Confirm the new email" }).click();
+    await expect(change.getByRole("status")).toHaveText(
+        "Your email has changed. From now on, sign in with the new address.",
+    );
+    await expect(page.locator("dl")).toContainText(newEmail);
+    expect(await findUserId(newEmail)).toBe(id);
+    const [profile] = queryLocal<{ email: string }>(
+        `select email from public.profiles where id = '${id}'`,
+    );
+    expect(profile.email).toBe(newEmail);
+    await deleteTestUser(newEmail);
 });

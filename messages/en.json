@@ -312,11 +312,34 @@
         "position": "Position",
         "responsibilities": "Responsibilities",
         "none": "None",
-        "managedByAdmin": "Your email, position, responsibilities and titles are changed by the church administrator.",
+        "managedByAdmin": "Your position and responsibilities are changed by the church administrator.",
         "errors": {
             "nameRequired": "Enter your name.",
             "nameTooLong": "The name is too long (at most 120 characters).",
             "failed": "Could not save. Please try again."
+        },
+        "emailChange": {
+            "heading": "Change my email",
+            "intro": "You sign in with {email}. To use another address, enter it: we send a 6-digit code to it.",
+            "newEmail": "New email",
+            "send": "Send the code",
+            "sent": "We sent a code to {email}.",
+            "codeIntro": "Enter the 6-digit code we sent to {email}. Your email changes once the code is accepted.",
+            "code": "Code",
+            "confirm": "Confirm the new email",
+            "resend": "Send a new code",
+            "otherAddress": "Use another address",
+            "changed": "Your email has changed. From now on, sign in with the new address.",
+            "errors": {
+                "emailInvalid": "Enter a valid email address.",
+                "same": "This is already your email.",
+                "taken": "Another account already uses this email.",
+                "tooSoon": "Please wait a minute before asking for another code.",
+                "codeFormat": "The code has 6 digits.",
+                "codeInvalid": "This code is wrong or has expired. Check it, or send a new code.",
+                "noPending": "There is no email change waiting. Enter the new address again.",
+                "failed": "Something went wrong. Nothing was changed. Please try again."
+            }
         }
     },
     "MyDetails": {

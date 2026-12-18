@@ -4,6 +4,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { requireActiveUser } from "@/lib/auth/permissions";
 import { createClient } from "@/lib/supabase/server";
 import { AccountForm } from "./AccountForm";
+import { EmailChangeForm } from "./EmailChangeForm";
 import { MyDetailsForm } from "./MyDetailsForm";
 
 // Admin pages render per request (see the admin layout).
@@ -19,7 +20,8 @@ type Named = { name_en: string; name_vi: string; sort_order: number };
 /**
  * Personal information: the basic details of my own person record (or a reminder when
  * my account is not linked to one), then my account settings: name and language
- * (editable), email, position, responsibilities.
+ * (editable), email (changed with a code sent to the new address), position,
+ * responsibilities.
  */
 export default async function AccountPage() {
     const user = await requireActiveUser();
@@ -31,7 +33,7 @@ export default async function AccountPage() {
 
     // Acting as the user: RLS lets everyone read their own assignments and the lookup tables.
     const supabase = await createClient();
-    const [position, responsibilities, me] = await Promise.all([
+    const [position, responsibilities, me, auth] = await Promise.all([
         supabase
             .from("positions")
             .select("name_en, name_vi, sort_order")
@@ -42,10 +44,13 @@ export default async function AccountPage() {
             .select("responsibilities(name_en, name_vi, sort_order)")
             .eq("user_id", user.id),
         supabase.rpc("my_person").maybeSingle(),
+        // A new email still waiting for its code (Supabase Auth keeps it as new_email).
+        supabase.auth.getUser(),
     ]);
     if (position.error) throw position.error;
     if (responsibilities.error) throw responsibilities.error;
     if (me.error) throw me.error;
+    const pendingEmail = auth.data.user?.new_email ?? null;
     const person = me.data;
 
     const list = (rows: Named[]) =>
@@ -138,6 +143,11 @@ export default async function AccountPage() {
                         {t("managedByAdmin")}
                     </p>
                 </div>
+
+                <EmailChangeForm
+                    currentEmail={user.profile.email}
+                    pendingEmail={pendingEmail}
+                />
             </section>
         </section>
     );

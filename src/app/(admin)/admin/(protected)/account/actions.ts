@@ -3,7 +3,14 @@
 import { saveOwnProfile } from "@/lib/auth/account";
 import { requireActiveUser } from "@/lib/auth/permissions";
 import { createClient } from "@/lib/supabase/server";
-import { accountSchema, type AccountInput } from "@/lib/validation/account";
+import {
+    accountSchema,
+    emailChangeSchema,
+    emailCodeSchema,
+    type AccountInput,
+    type EmailChangeInput,
+    type EmailCodeInput,
+} from "@/lib/validation/account";
 import {
     myDetailsSchema,
     myDetailsValues,
@@ -66,4 +73,84 @@ export async function updateMyDetails(
             console.error("update_my_person failed:", error.code ?? "unknown");
             return { ok: false, error: "failed" };
     }
+}
+
+/** Why an email change did not go through. Keys under `Account.emailChange.errors`. */
+export type EmailChangeError =
+    | "emailInvalid"
+    | "same"
+    | "taken"
+    | "tooSoon"
+    | "codeFormat"
+    | "codeInvalid"
+    | "noPending"
+    | "failed";
+export type EmailChangeResult =
+    { ok: true } | { ok: false; error: EmailChangeError };
+
+/** Maps a Supabase Auth error to what the form shows; logs only the code. */
+function emailChangeFailure(code: string | undefined): EmailChangeResult {
+    switch (code) {
+        case "email_exists":
+        case "user_already_exists":
+            return { ok: false, error: "taken" };
+        case "email_address_invalid":
+        case "validation_failed":
+            return { ok: false, error: "emailInvalid" };
+        case "over_email_send_rate_limit":
+        case "over_request_rate_limit":
+            return { ok: false, error: "tooSoon" };
+        case "otp_expired":
+            return { ok: false, error: "codeInvalid" };
+        default:
+            console.error("Email change failed:", code ?? "unknown");
+            return { ok: false, error: "failed" };
+    }
+}
+
+/**
+ * Step 1 of changing my sign-in email: Supabase Auth keeps the new address as pending and
+ * sends a 6-digit code to it (template email_change). Nothing changes until the code is
+ * entered. Asking again (another address, or a new code) replaces the pending one.
+ */
+export async function requestEmailChange(
+    input: EmailChangeInput,
+): Promise<EmailChangeResult> {
+    const user = await requireActiveUser();
+    const parsed = emailChangeSchema.safeParse(input);
+    if (!parsed.success) return { ok: false, error: "emailInvalid" };
+    if (parsed.data.email === user.profile.email.toLowerCase())
+        return { ok: false, error: "same" };
+
+    const supabase = await createClient();
+    const { error } = await supabase.auth.updateUser({
+        email: parsed.data.email,
+    });
+    return error ? emailChangeFailure(error.code) : { ok: true };
+}
+
+/**
+ * Step 2: the code sent to the new address. It is checked against that address only, so
+ * it proves the person can read it. Supabase then moves the sign-in email, and the
+ * database copies it to the profile (sync_profile_email, audited).
+ */
+export async function confirmEmailChange(
+    input: EmailCodeInput,
+): Promise<EmailChangeResult> {
+    await requireActiveUser();
+    const parsed = emailCodeSchema.safeParse(input);
+    if (!parsed.success) return { ok: false, error: "codeFormat" };
+
+    const supabase = await createClient();
+    const { data, error: userError } = await supabase.auth.getUser();
+    if (userError) return emailChangeFailure(userError.code);
+    const pending = data.user.new_email;
+    if (!pending) return { ok: false, error: "noPending" };
+
+    const { error } = await supabase.auth.verifyOtp({
+        email: pending,
+        token: parsed.data.code,
+        type: "email_change",
+    });
+    return error ? emailChangeFailure(error.code) : { ok: true };
 }

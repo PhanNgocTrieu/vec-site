@@ -1402,6 +1402,23 @@ ALTER FUNCTION "public"."remove_user"("p_user_id" "uuid") OWNER TO "postgres";
 
 COMMENT ON FUNCTION "public"."remove_user"("p_user_id" "uuid") IS 'Removes a user from the admin (users.manage): deletes the Auth account. To come back they are invited again.';
 
+CREATE OR REPLACE FUNCTION "public"."sync_profile_email"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+    -- A confirmed email change (Personal information) moves the sign-in address; the
+    -- profile keeps a copy of it (profiles.email). Audit: profiles has its own trigger.
+    update public.profiles p set email = new.email
+    where p.id = new.id and p.email is distinct from new.email;
+    return null;
+end;
+$$;
+
+ALTER FUNCTION "public"."sync_profile_email"() OWNER TO "postgres";
+
+COMMENT ON FUNCTION "public"."sync_profile_email"() IS 'AFTER UPDATE OF email ON auth.users: copies the confirmed new email to the profile.';
+
 CREATE OR REPLACE FUNCTION "public"."update_user_access"("target_user_id" "uuid", "new_full_name" "text", "new_position_code" "text", "new_responsibility_codes" "text"[]) RETURNS "void"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -1995,6 +2012,8 @@ CREATE OR REPLACE TRIGGER "prevent_truncate" BEFORE TRUNCATE ON "audit"."log" FO
 
 CREATE OR REPLACE TRIGGER "prevent_update_delete" BEFORE DELETE OR UPDATE ON "audit"."log" FOR EACH ROW EXECUTE FUNCTION "audit"."prevent_change"();
 
+CREATE OR REPLACE TRIGGER "sync_profile_email" AFTER UPDATE OF "email" ON "auth"."users" FOR EACH ROW EXECUTE FUNCTION "public"."sync_profile_email"();
+
 CREATE OR REPLACE TRIGGER "audit" AFTER INSERT OR DELETE OR UPDATE ON "public"."expense_requests" FOR EACH ROW EXECUTE FUNCTION "audit"."log_change"();
 
 CREATE OR REPLACE TRIGGER "audit" AFTER INSERT OR DELETE OR UPDATE ON "public"."finance_categories" FOR EACH ROW EXECUTE FUNCTION "audit"."log_change"();
@@ -2479,6 +2498,9 @@ GRANT ALL ON FUNCTION "public"."remove_user"("p_user_id" "uuid") TO "service_rol
 REVOKE ALL ON FUNCTION "public"."removing_user"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."removing_user"() TO "authenticated";
 GRANT ALL ON FUNCTION "public"."removing_user"() TO "service_role";
+
+REVOKE ALL ON FUNCTION "public"."sync_profile_email"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."sync_profile_email"() TO "service_role";
 
 REVOKE ALL ON FUNCTION "public"."update_user_access"("target_user_id" "uuid", "new_full_name" "text", "new_position_code" "text", "new_responsibility_codes" "text"[]) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."update_user_access"("target_user_id" "uuid", "new_full_name" "text", "new_position_code" "text", "new_responsibility_codes" "text"[]) TO "authenticated";
