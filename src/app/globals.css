@@ -134,6 +134,19 @@
     }
 }
 
+/* Admin: the bar across the top while the next page loads (NavigationProgress). */
+@theme {
+    --animate-top-progress: top-progress 1.1s ease-in-out infinite;
+    @keyframes top-progress {
+        from {
+            translate: -100% 0;
+        }
+        to {
+            translate: 300% 0;
+        }
+    }
+}
+
 @keyframes reveal {
     from {
         opacity: 0;

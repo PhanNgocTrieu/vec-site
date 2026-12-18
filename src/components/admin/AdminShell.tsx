@@ -2,9 +2,10 @@
 
 import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { createContext, use, useState, type ReactNode } from "react";
+import { createContext, Suspense, use, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { NavigationProgress } from "./NavigationProgress";
 import { SIDEBAR_COOKIE, SIDEBAR_ID } from "./nav-state";
 
 const ShellContext = createContext<{
@@ -37,6 +38,9 @@ export function AdminShell({
 
     return (
         <ShellContext value={{ closed, toggle }}>
+            <Suspense fallback={null}>
+                <NavigationProgress />
+            </Suspense>
             <div
                 className={cn(
                     "bg-canvas min-h-dvh",
@@ -56,7 +60,8 @@ export function AdminShell({
                 </aside>
                 <div className="flex min-w-0 flex-col">
                     {header}
-                    <main className="mx-auto w-full max-w-[90rem] flex-1 px-4 py-6 md:px-8 md:py-8">
+                    {/* A new page (or its loading placeholder) fades in. */}
+                    <main className="[&>*]:animate-in [&>*]:fade-in-0 [&>*]:animation-duration-200 mx-auto w-full max-w-[90rem] flex-1 px-4 py-6 md:px-8 md:py-8">
                         {children}
                     </main>
                 </div>

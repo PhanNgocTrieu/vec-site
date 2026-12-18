@@ -24,7 +24,7 @@ import {
     type LucideIcon,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
-import Link from "next/link";
+import Link, { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
 import { useId, useLayoutEffect, useSyncExternalStore } from "react";
 import { cn } from "@/lib/utils";
@@ -185,11 +185,12 @@ function NavLink({
                 onClick={onNavigate}
                 aria-current={current ? "page" : undefined}
                 className={cn(
-                    "hover:bg-sidebar-accent focus-visible:ring-sidebar-ring flex min-h-11 items-center gap-3 rounded-md px-3 py-2 text-[0.9375rem] font-medium transition-colors outline-none focus-visible:ring-2",
+                    "hover:bg-sidebar-accent focus-visible:ring-sidebar-ring relative isolate flex min-h-11 items-center gap-3 rounded-md px-3 py-2 text-[0.9375rem] font-medium transition-colors outline-none focus-visible:ring-2",
                     current &&
                         "bg-sidebar-primary text-sidebar-primary-foreground hover:bg-sidebar-primary",
                 )}
             >
+                <PendingHighlight />
                 <Icon className="size-5 shrink-0" aria-hidden />
                 {t(key)}
                 {count ? (
@@ -199,5 +200,19 @@ function NavLink({
                 ) : null}
             </Link>
         </li>
+    );
+}
+
+/** Colours the clicked menu entry at once, before its page has loaded. */
+function PendingHighlight() {
+    const { pending } = useLinkStatus();
+    return (
+        <span
+            aria-hidden="true"
+            className={cn(
+                "bg-sidebar-primary/45 pointer-events-none absolute inset-0 -z-10 rounded-md opacity-0 transition-opacity",
+                pending && "opacity-100",
+            )}
+        />
     );
 }
