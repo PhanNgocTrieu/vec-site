@@ -688,7 +688,24 @@
                 "7": "Chủ Nhật"
             }
         },
-        "addInFunctions": "Thêm hoặc xoá ban ngành ở <link>Functions → Danh mục ban ngành</link>."
+        "addInFunctions": "Thêm hoặc xoá ban ngành ở <link>Functions → Danh mục ban ngành</link>.",
+        "addMemberButton": "Thêm thành viên",
+        "addMemberIntro": "Tìm người theo tên, rồi chọn vai trò trong nhóm.",
+        "editInfo": "Sửa thông tin",
+        "archiveHeading": "Lưu trữ",
+        "noMembersHint": "Thêm người đầu tiên bằng nút “Thêm thành viên” ở trên.",
+        "sinceDate": "Từ {date}",
+        "columns": {
+            "member": "Thành viên",
+            "since": "Tham gia từ",
+            "actions": "Thao tác"
+        },
+        "info": {
+            "title": "Thông tin",
+            "memberCount": "Số thành viên",
+            "leads": "Trưởng nhóm",
+            "noDescription": "Chưa có mô tả."
+        }
     },
     "AccountLink": {
         "linkedTo": "Đã gắn với tài khoản {name}.",

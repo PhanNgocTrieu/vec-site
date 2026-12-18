@@ -64,7 +64,8 @@ export function GroupForm({
             if (!res.ok) return;
             if (groupId) {
                 reset(values);
-                router.refresh();
+                // Back to the group page, which shows the change (owner, 2026-12-18).
+                router.push(`/admin/groups/${groupId}?done=saved`);
             } else {
                 router.push(`/admin/groups/${res.id}`);
             }

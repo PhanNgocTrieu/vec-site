@@ -1,4 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { Suspense } from "react";
+import { Pencil } from "lucide-react";
+import { DoneToast } from "@/components/admin/DoneToast";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -11,9 +17,8 @@ import {
     type GroupRole,
 } from "@/lib/validation/group";
 import { meetingOf } from "@/lib/members/group-schedule";
-import { GroupForm } from "../GroupForm";
 import { GROUP_LIST_PATH } from "../GroupList";
-import { GroupArchive, GroupMembers } from "./GroupMembers";
+import { AddMemberButton, GroupMembers } from "./GroupMembers";
 
 // Admin pages render per request (see the admin layout).
 export const instant = false;
@@ -24,9 +29,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * One group: its meeting time, current members by role, a warning without a lead, past
- * members. groups.manage adds people, changes roles, takes people out, edits the details
- * and meeting time, and archives; groups.view reads.
+ * One group (owner, 2026-12-18): its information on top, the members table below, then
+ * past members. groups.manage adds people ("Add member", a side panel), changes roles,
+ * takes people out, and edits the details on their own page ("Edit information");
+ * groups.view reads.
  */
 export default async function GroupPage({
     params,
@@ -85,87 +91,153 @@ export default async function GroupPage({
             dateStyle: "medium",
         });
 
+    const leads = current.filter((m) => m.role === "lead");
+    const archived = group.archived_at !== null;
+    const info: { label: string; value: React.ReactNode; wide?: boolean }[] = [
+        {
+            label: t("fields.kind"),
+            value: t(`kind.${group.kind as GroupKind}`),
+        },
+        {
+            label: t("meeting.label"),
+            value: meeting
+                ? t("meeting.when", {
+                      day: t(`meeting.weekdays.${meeting.weekday}`),
+                      start: meeting.start,
+                      end: meeting.end,
+                  })
+                : t("meeting.none"),
+        },
+        {
+            label: t("info.memberCount"),
+            value: t("memberCount", { count: current.length }),
+        },
+        {
+            label: t("info.leads"),
+            value: leads.length
+                ? leads.map((m) => m.fullName).join(", ")
+                : t("noLead"),
+        },
+        {
+            label: t("fields.description"),
+            value: group.description || t("info.noDescription"),
+            wide: true,
+        },
+    ];
+
     return (
-        <section className="flex flex-col gap-8">
-            <div className="flex flex-col gap-3">
-                <PageHeader
-                    title={name}
-                    crumbs={[
-                        {
-                            label: t(`listTitle.${group.kind as GroupKind}`),
-                            href: GROUP_LIST_PATH[group.kind as GroupKind],
-                        },
-                    ]}
-                    description={t(`kind.${group.kind as GroupKind}`)}
-                />
-                {meeting && (
-                    <p data-meeting className="text-sm">
-                        <span className="font-medium">
-                            {t("meeting.label")}:
-                        </span>{" "}
-                        {t("meeting.when", {
-                            day: t(`meeting.weekdays.${meeting.weekday}`),
-                            start: meeting.start,
-                            end: meeting.end,
-                        })}
-                    </p>
-                )}
-                {group.description && (
-                    <p className="max-w-prose text-sm whitespace-pre-line">
-                        {group.description}
-                    </p>
-                )}
-                {group.archived_at && (
-                    <p className="bg-info-bg text-info-fg rounded-md p-3 text-sm">
-                        {t("archivedNotice")}
-                    </p>
-                )}
-                {!group.archived_at && !hasLead && (
-                    <p
-                        role="note"
-                        className="bg-danger-bg text-danger-fg rounded-md p-3 text-sm"
-                    >
-                        {t("noLeadWarning")}
-                    </p>
-                )}
-            </div>
+        <section className="flex flex-col gap-6">
+            <Suspense>
+                <DoneToast messages={{ saved: t("saved") }} />
+            </Suspense>
+            <PageHeader
+                title={name}
+                crumbs={[
+                    {
+                        label: t(`listTitle.${group.kind as GroupKind}`),
+                        href: GROUP_LIST_PATH[group.kind as GroupKind],
+                    },
+                ]}
+                description={t(`kind.${group.kind as GroupKind}`)}
+                actions={
+                    canManage && (
+                        <>
+                            {!archived && (
+                                <AddMemberButton
+                                    groupId={group.id}
+                                    members={current}
+                                />
+                            )}
+                            <Button asChild variant="outline">
+                                <Link href={`/admin/groups/${group.id}/edit`}>
+                                    <Pencil aria-hidden />
+                                    {t("editInfo")}
+                                </Link>
+                            </Button>
+                        </>
+                    )
+                }
+            />
+            {archived && (
+                <p className="bg-info-bg text-info-fg rounded-md p-3 text-sm">
+                    {t("archivedNotice")}
+                </p>
+            )}
+            {!archived && !hasLead && (
+                <p
+                    role="note"
+                    className="bg-danger-bg text-danger-fg rounded-md p-3 text-sm"
+                >
+                    {t("noLeadWarning")}
+                </p>
+            )}
 
             <section
-                aria-labelledby="members"
-                className="border-line bg-surface shadow-card rounded-card flex flex-col gap-4 border p-4 md:p-6"
+                aria-labelledby="information"
+                className="border-line bg-surface rounded-card flex flex-col gap-4 border p-4 md:p-6"
             >
-                <h2 id="members" className="text-heading text-xl font-semibold">
-                    {t("members")}
+                <h2
+                    id="information"
+                    className="font-heading text-heading text-xl font-semibold"
+                >
+                    {t("info.title")}
                 </h2>
-                <GroupMembers
-                    groupId={group.id}
-                    groupName={name}
-                    members={current}
-                    canManage={canManage}
-                    linkProfiles={can(user, "members.view")}
-                    archived={group.archived_at !== null}
-                />
+                <dl className="grid grid-cols-2 gap-x-6 gap-y-4 xl:grid-cols-4">
+                    {info.map((row) => (
+                        <div
+                            key={row.label}
+                            data-info={row.label}
+                            className={cn(
+                                "flex min-w-0 flex-col gap-1",
+                                row.wide && "col-span-2 xl:col-span-4",
+                            )}
+                        >
+                            <dt className="text-ink-muted text-xs font-semibold tracking-wide uppercase">
+                                {row.label}
+                            </dt>
+                            <dd className="text-ink break-words whitespace-pre-line">
+                                {row.value}
+                            </dd>
+                        </div>
+                    ))}
+                </dl>
             </section>
+
+            <GroupMembers
+                groupId={group.id}
+                groupName={name}
+                members={current}
+                canManage={canManage}
+                linkProfiles={can(user, "members.view")}
+            />
 
             {past.length > 0 && (
                 <section
                     aria-labelledby="history"
-                    className="border-line bg-surface shadow-card rounded-card flex flex-col gap-4 border p-4 md:p-6"
+                    className="border-line bg-surface rounded-card flex flex-col gap-4 border p-4 md:p-6"
                 >
                     <h2
                         id="history"
-                        className="text-heading text-xl font-semibold"
+                        className="font-heading text-heading text-xl font-semibold"
                     >
                         {t("history")}
                     </h2>
-                    <ul className="flex flex-col gap-1 text-sm">
+                    <ul className="divide-line flex flex-col divide-y text-sm">
                         {past.map((m, i) => (
-                            <li key={`${m.person_id}-${i}`}>
-                                {m.full_name}
-                                <span className="text-muted-foreground">
-                                    {" · "}
-                                    {tm(`groupRoles.${m.role as GroupRole}`)}
-                                    {" · "}
+                            <li
+                                key={`${m.person_id}-${i}`}
+                                className="flex flex-wrap justify-between gap-x-4 gap-y-1 py-2"
+                            >
+                                <span className="font-medium">
+                                    {m.full_name}
+                                    <span className="text-ink-muted font-normal">
+                                        {" · "}
+                                        {tm(
+                                            `groupRoles.${m.role as GroupRole}`,
+                                        )}
+                                    </span>
+                                </span>
+                                <span className="text-ink-muted tabular">
                                     {t("period", {
                                         from: date(m.started_on),
                                         to: date(m.ended_on!),
@@ -174,38 +246,6 @@ export default async function GroupPage({
                             </li>
                         ))}
                     </ul>
-                </section>
-            )}
-
-            {canManage && (
-                <section
-                    aria-labelledby="details"
-                    className="border-line bg-surface shadow-card rounded-card flex flex-col gap-4 border p-4 md:p-6"
-                >
-                    <h2
-                        id="details"
-                        className="text-heading text-xl font-semibold"
-                    >
-                        {t("details")}
-                    </h2>
-                    <GroupForm
-                        groupId={group.id}
-                        defaults={{
-                            kind: group.kind as GroupKind,
-                            nameEn: group.name_en ?? "",
-                            nameVi: group.name_vi ?? "",
-                            description: group.description ?? "",
-                            meetingWeekday:
-                                meeting === null ? "" : String(meeting.weekday),
-                            meetingStart: meeting?.start ?? "",
-                            meetingEnd: meeting?.end ?? "",
-                        }}
-                    />
-                    <GroupArchive
-                        groupId={group.id}
-                        archived={group.archived_at !== null}
-                        hasMembers={current.length > 0}
-                    />
                 </section>
             )}
         </section>

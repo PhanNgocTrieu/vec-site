@@ -19,15 +19,20 @@ function addPerson(name: string): string {
     )[0].id;
 }
 
+/** "Add member" opens a side panel to find the person and choose the role. */
 async function addToGroup(page: Page, name: string, role: string) {
-    const add = page.getByRole("region", { name: "Add a person" });
+    await page.getByRole("button", { name: "Add member" }).click();
+    const add = page
+        .getByRole("dialog")
+        .getByRole("region", { name: "Add a person" });
     await add.getByLabel("Find a person by name").fill(name);
     await add.getByRole("button", { name: "Find" }).click();
     await add.getByRole("button", { name: `Choose ${name}` }).click();
     await add.getByLabel("Role").selectOption({ label: role });
     await add.getByRole("button", { name: "Add to group" }).click();
+    await expect(page.getByRole("dialog")).toHaveCount(0);
     await expect(
-        page.getByRole("region", { name: "Members" }).getByRole("link", {
+        page.getByRole("region", { name: /^Members/ }).getByRole("link", {
             name,
         }),
     ).toBeVisible();
@@ -71,8 +76,14 @@ test("the Head Unit creates a cell group, adds a lead and a member, and archives
         await page.goto("/admin/cell-groups");
         await page.getByRole("link", { name: group }).click();
         await expect(
+            page.getByRole("heading", { level: 1, name: group }),
+        ).toBeVisible();
+        const groupPage = page.url();
+        await page.getByRole("link", { name: "Edit information" }).click();
+        await expect(
             page.getByRole("button", { name: "Archive group" }),
         ).toBeDisabled();
+        await page.goto(groupPage);
         for (const name of [
             `Fake T012 Lead ${tag}`,
             `Fake T012 Member ${tag}`,
@@ -85,7 +96,7 @@ test("the Head Unit creates a cell group, adds a lead and a member, and archives
                 .click();
             await expect(
                 page
-                    .getByRole("region", { name: "Members" })
+                    .getByRole("region", { name: /^Members/ })
                     .getByRole("link", { name }),
             ).toHaveCount(0);
         }
@@ -94,17 +105,19 @@ test("the Head Unit creates a cell group, adds a lead and a member, and archives
             page.getByRole("region", { name: "Past members" }),
         ).toContainText(`Fake T012 Lead ${tag} · Lead`);
 
+        await page.getByRole("link", { name: "Edit information" }).click();
         await page.getByRole("button", { name: "Archive group" }).click();
+        await expect(
+            page.getByRole("button", { name: "Use group again" }),
+        ).toBeVisible();
+        await page.goto(groupPage);
         await expect(
             page.getByText("This group is archived: it takes no new members."),
         ).toBeVisible();
         // Archived: nobody can be added, and it leaves the list.
         await expect(
-            page.getByRole("region", { name: "Add a person" }),
+            page.getByRole("button", { name: "Add member" }),
         ).toHaveCount(0);
-        await expect(
-            page.getByText("Use the group again to add people."),
-        ).toBeVisible();
         await page.goto("/admin/cell-groups");
         await expect(page.getByText(group)).toHaveCount(0);
         await page.goto("/admin/cell-groups?archived=1");
@@ -147,13 +160,16 @@ test("Staff view groups but do not change them", async ({
     for (const group of [media, HAI_CHAU]) {
         await page.goto(`/admin/groups/${group}`);
         await expect(
-            page.getByRole("region", { name: "Members", exact: true }),
+            page.getByRole("region", { name: /^Members/ }),
         ).toBeVisible();
         await expect(
-            page.getByRole("form", { name: "Group details" }),
+            page.getByRole("region", { name: "Information" }),
+        ).toBeVisible();
+        await expect(
+            page.getByRole("button", { name: "Add member" }),
         ).toHaveCount(0);
         await expect(
-            page.getByRole("region", { name: "Add a person", exact: true }),
+            page.getByRole("link", { name: "Edit information" }),
         ).toHaveCount(0);
         await expect(page.getByRole("combobox")).toHaveCount(0);
     }
@@ -203,23 +219,25 @@ test("meeting times for departments and cell groups", async ({
         from: string,
         to: string,
     ) {
-        await page.goto(`/admin/groups/${groupId}`);
+        await page.goto(`/admin/groups/${groupId}/edit`);
         const form = page.getByRole("form", { name: "Group details" });
         await form.getByLabel("Day").selectOption({ label: day });
         await form.getByLabel("Starts at").fill(from);
         await form.getByLabel("Ends at").fill(to);
         await form.getByRole("button", { name: "Save" }).click();
-        await expect(form.getByText("Saved.")).toBeVisible();
-        await page.reload();
-        await expect(page.locator("[data-meeting]")).toHaveText(
-            `Meets: ${day} ${from}–${to}`,
+        // Saving goes back to the group page, which shows the new time.
+        await expect(page).toHaveURL(
+            new RegExp(`/admin/groups/${groupId}(\\?done=saved)?$`),
+        );
+        await expect(page.locator('[data-info="Meets"] dd')).toHaveText(
+            `${day} ${from}–${to}`,
         );
     }
 
     try {
         await signInAs(context, fakeUsers.sysadmin, baseURL!);
         // An incomplete time is refused on the form.
-        await page.goto(`/admin/groups/${media}`);
+        await page.goto(`/admin/groups/${media}/edit`);
         const form = page.getByRole("form", { name: "Group details" });
         await form.getByLabel("Day").selectOption({ label: "Saturday" });
         await form.getByRole("button", { name: "Save" }).click();
