@@ -1,31 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" preserveAspectRatio="xMidYMid slice">
-  <!-- Sample illustration for the admin dashboard (flat, 2D): a church on a hill at sunset.
-       To be replaced by a real photo of the church (owner, 2026-12-18). -->
-  <rect width="640" height="320" fill="#4f46e5"/>
-  <rect y="70" width="640" height="60" fill="#7c3aed"/>
-  <rect y="120" width="640" height="50" fill="#db2777"/>
-  <rect y="160" width="640" height="40" fill="#f97316"/>
-  <rect y="190" width="640" height="130" fill="#fbbf24"/>
-  <circle cx="470" cy="200" r="58" fill="#fde68a"/>
-  <circle cx="120" cy="60" r="2" fill="#fff" opacity=".8"/>
-  <circle cx="200" cy="34" r="1.5" fill="#fff" opacity=".7"/>
-  <circle cx="300" cy="52" r="2" fill="#fff" opacity=".6"/>
-  <circle cx="560" cy="40" r="1.5" fill="#fff" opacity=".7"/>
-  <path d="M0 250 Q160 190 330 236 T640 220 V320 H0Z" fill="#312e81"/>
-  <path d="M0 280 Q200 236 400 270 T640 262 V320 H0Z" fill="#1e1b4b"/>
-  <!-- Church -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" preserveAspectRatio="xMaxYMid slice">
+  <!-- Sample background for the admin dashboard greeting (flat, 2D): a church on a hill at
+       sunset, on the right so the greeting on the left stays readable. To be replaced by a
+       real photo of the church (owner, 2026-12-18). -->
+  <rect width="1200" height="340" fill="#4f46e5"/>
+  <rect y="80" width="1200" height="60" fill="#7c3aed"/>
+  <rect y="130" width="1200" height="50" fill="#db2777"/>
+  <rect y="170" width="1200" height="40" fill="#f97316"/>
+  <rect y="200" width="1200" height="140" fill="#fbbf24"/>
+  <circle cx="1060" cy="210" r="64" fill="#fde68a"/>
+  <g fill="#fff">
+    <circle cx="640" cy="50" r="2" opacity=".7"/>
+    <circle cx="760" cy="30" r="1.5" opacity=".7"/>
+    <circle cx="880" cy="60" r="2" opacity=".6"/>
+    <circle cx="1120" cy="40" r="1.5" opacity=".7"/>
+    <circle cx="420" cy="36" r="1.5" opacity=".6"/>
+  </g>
+  <path d="M0 270 Q300 220 620 255 T1200 230 V340 H0Z" fill="#312e81"/>
+  <path d="M0 300 Q360 262 760 292 T1200 282 V340 H0Z" fill="#1e1b4b"/>
   <g fill="#1e1b4b">
-    <rect x="222" y="196" width="96" height="62"/>
-    <polygon points="214,200 270,160 326,200"/>
-    <rect x="300" y="150" width="30" height="108"/>
-    <polygon points="294,154 315,118 336,154"/>
-    <rect x="313" y="92" width="4" height="30"/>
-    <rect x="305" y="100" width="20" height="4"/>
+    <rect x="812" y="206" width="104" height="66"/>
+    <polygon points="804,210 864,168 924,210"/>
+    <rect x="898" y="158" width="32" height="114"/>
+    <polygon points="892,162 914,124 936,162"/>
+    <rect x="912" y="96" width="4" height="32"/>
+    <rect x="904" y="104" width="20" height="4"/>
   </g>
   <g fill="#fde68a">
-    <rect x="236" y="214" width="12" height="18" rx="6"/>
-    <rect x="292" y="214" width="12" height="18" rx="6"/>
-    <rect x="260" y="226" width="20" height="32" rx="10"/>
-    <rect x="309" y="170" width="12" height="16" rx="6"/>
+    <rect x="826" y="224" width="12" height="18" rx="6"/>
+    <rect x="886" y="224" width="12" height="18" rx="6"/>
+    <rect x="852" y="238" width="20" height="34" rx="10"/>
+    <rect x="908" y="178" width="12" height="16" rx="6"/>
   </g>
 </svg>
