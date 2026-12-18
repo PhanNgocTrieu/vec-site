@@ -4,4 +4,4 @@ Tài liệu gốc **đã công khai** của Hội Thánh, dùng làm nguồn khi
 
 - `vision-and-mission.docx`: Định hướng phát triển Hội Thánh Vision (2022): khải tượng, sứ mạng, giá trị cốt lõi, lộ trình đào tạo môn đồ.
 
-Repo này **public**. Không đặt ở đây tài liệu mật, dữ liệu tín hữu hay thông tin cá nhân. Tài liệu mật để trong `private/` (git bỏ qua, chỉ nằm trên máy bạn).
+Repo này **public**. Không đặt ở đây tài liệu mật, dữ liệu tín hữu hay thông tin cá nhân. Tài liệu mật không để trong repo này, kể cả ở thư mục git bỏ qua.

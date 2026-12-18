@@ -14,7 +14,13 @@ type LogoProps = {
 };
 
 /** Logo option B, "Multiplying Cross": a cross of circles multiplying outward. */
-export function Logo({ tone = "light", withName = false, short = false, size = 40, className }: LogoProps) {
+export function Logo({
+    tone = "light",
+    withName = false,
+    short = false,
+    size = 40,
+    className,
+}: LogoProps) {
     const t = useTranslations("Brand");
     const dots = tone === "dark" ? "var(--brand-on-dark)" : "var(--brand-navy)";
 
@@ -46,7 +52,9 @@ export function Logo({ tone = "light", withName = false, short = false, size = 4
                 <span
                     className={cn(
                         "font-heading text-lg leading-tight font-semibold",
-                        tone === "dark" ? "text-brand-on-dark" : "text-brand-navy",
+                        tone === "dark"
+                            ? "text-brand-on-dark"
+                            : "text-brand-navy",
                     )}
                 >
                     {short ? (

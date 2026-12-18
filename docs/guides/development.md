@@ -1,0 +1,50 @@
+# Phát triển
+
+Cho người viết code trong repo này. Cài đặt và chạy ở máy: [`README.md`](../../README.md#bắt-đầu). Quy tắc chi tiết cho người và AI agent: [`CLAUDE.md`](../../CLAUDE.md).
+
+## Mục lục
+
+1. [Lệnh](#1-lệnh)
+2. [Kiểm thử](#2-kiểm-thử)
+3. [Quy trình đóng góp](#3-quy-trình-đóng-góp)
+4. [Quy ước](#4-quy-ước)
+
+## 1. Lệnh
+
+Bảng lệnh thường dùng: [`README.md`](../../README.md#lệnh-thường-dùng). Danh sách đầy đủ, kể cả script vận hành: mục "Commands" trong [`CLAUDE.md`](../../CLAUDE.md). Script chạy trên staging và production: [`deployment.md`](deployment.md#4-script-vận-hành).
+
+## 2. Kiểm thử
+
+Dự án không có unit test. Trước khi mở PR:
+
+```bash
+pnpm format:check && pnpm lint && pnpm typecheck && pnpm check:i18n
+pnpm db:test     # pgTAP: quyền và RLS (supabase/tests)
+pnpm test:e2e    # Playwright (tests/e2e), tự chạy pnpm dev
+```
+
+Cả hai lệnh cuối cần Supabase local. CI chạy e2e trên **bản build**, khác chế độ dev ở vài chỗ. Chạy giống CI:
+
+```bash
+pnpm build && CI=1 E2E_PORT=3100 pnpm test:e2e
+```
+
+Xem một trang mà không cần chụp ảnh: `pnpm check:ui <đường dẫn> --as <tài khoản thử>` (báo lỗi console, axe, cuộn ngang, chữ bị cắt). Nên thử mỗi trang bằng một tài khoản tiếng Anh (`sysadmin`) và một tài khoản tiếng Việt (`deacon`).
+
+## 3. Quy trình đóng góp
+
+1. Tạo nhánh từ `main` mới nhất. `main` được bảo vệ: không commit thẳng, không force-push.
+2. Thay đổi schema chỉ qua migration trong `supabase/migrations/`, kèm RLS và test pgTAP; không sửa tay trên dashboard.
+3. Chạy các bước ở [Kiểm thử](#2-kiểm-thử).
+4. Mở PR. Mỗi PR có bản preview Vercel nối với Supabase **staging**.
+5. Merge khi job CI **"Lint, test and build"** xanh. Production tự deploy và tự áp migration; bản staging cho tester cũng tự cập nhật ([`deployment.md`](deployment.md#3-quy-trình-deploy)).
+6. Sau khi merge, cập nhật `main` ở máy trong một bước: `git fetch && git switch -C main origin/main`.
+
+## 4. Quy ước
+
+- Code, comment và commit message bằng tiếng Anh; spec và tài liệu cho Hội Thánh bằng tiếng Việt.
+- Mọi chuỗi giao diện qua next-intl, có đủ `messages/en.json` và `messages/vi.json`.
+- Màu, font, bo góc lấy từ design token (`src/styles/tokens.css`), không viết mã màu trong component.
+- Prettier với 4 dấu cách (`pnpm format`).
+- Dữ liệu giả chỉ nằm trong [`fake-data/`](../../fake-data/). Không bao giờ có dữ liệu thật hay email thật trong repo: repo công khai.
+- Ảnh báo lỗi thả vào [`assets/bugs/`](../../assets/bugs/) (git bỏ qua), xóa khi đã sửa xong.
