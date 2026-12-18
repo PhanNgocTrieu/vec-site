@@ -4,10 +4,13 @@ import { z } from "zod";
 import { requirePermission } from "@/lib/auth/permissions";
 import {
     financeFailure as failure,
-    type FinanceError,
     type FinanceResult,
 } from "@/lib/finance/action-errors";
-import { uploadTransactionFile } from "@/lib/finance/file-storage";
+import {
+    checkUploadedFinanceFile,
+    prepareTransactionUpload,
+} from "@/lib/finance/file-storage";
+import { fileError, type FinanceUpload } from "@/lib/finance/upload-errors";
 import { balancesBy } from "@/lib/finance/ledger";
 import { lookupPeople, type PersonChoice } from "@/lib/members/lookup";
 import { createClient } from "@/lib/supabase/server";
@@ -40,20 +43,20 @@ async function fundBalance(
 }
 
 export type SaveTransactionResult =
-    | FinanceResult<{ id: string; fileError?: FinanceError }>
+    | FinanceResult<{ id: string }>
     | { ok: false; error: "overBalance"; balance: number };
 
 /**
  * Add (id null) or change an income or expense (006 US4, US5), straight into the table:
  * RLS lets only finance.record write, the triggers refuse archived items. An expense
  * above what the fund holds needs `overBalanceOk` (spec: warn, then the recorder may
- * still save). The receipt, if any, is uploaded once the row exists.
+ * still save). The receipt, if any, is added afterwards (prepareReceiptUpload()), so a
+ * refused file never makes the user record the entry twice.
  */
 export async function saveTransaction(
     id: string | null,
     input: TransactionInput,
     options: { version?: number; overBalanceOk?: boolean },
-    upload?: FormData,
 ): Promise<SaveTransactionResult> {
     await requirePermission("finance.record");
     if (id !== null && !isUuid(id)) return { ok: false, error: "notFound" };
@@ -99,61 +102,52 @@ export async function saveTransaction(
         if (!data?.length) return { ok: false, error: "stale" };
     }
 
-    // The entry is saved: a refused receipt must not make the user record it twice.
-    const file = upload?.get("file");
-    if (file instanceof Blob && file.size > 0) {
-        const attached = await attach(supabase, txId!, file);
-        if (!attached.ok) {
-            return {
-                ok: true,
-                value: { id: txId!, fileError: attached.error },
-            };
-        }
-    }
     return { ok: true, value: { id: txId! } };
 }
 
-async function attach(
-    supabase: Supabase,
+/**
+ * Step 1 of adding or replacing a receipt (finance.record): a signed link for the browser
+ * to upload the file straight to Storage. Then attachReceipt() checks and links it.
+ */
+export async function prepareReceiptUpload(
     id: string,
-    file: Blob,
+    size: number,
+    mime: string,
+): Promise<FinanceResult<FinanceUpload>> {
+    await requirePermission("finance.record");
+    if (!isUuid(id)) return { ok: false, error: "notFound" };
+    const link = await prepareTransactionUpload(
+        await createClient(),
+        id,
+        size,
+        mime,
+    );
+    return "problem" in link
+        ? { ok: false, error: fileError(link.problem) }
+        : { ok: true, value: link };
+}
+
+/** Step 3: checks the uploaded receipt and links it (the old file stays in Storage, D4). */
+export async function attachReceipt(
+    id: string,
+    path: string,
 ): Promise<FinanceResult> {
-    const uploaded = await uploadTransactionFile(supabase, id, file);
-    if ("problem" in uploaded) {
-        const problem = uploaded.problem;
-        return {
-            ok: false,
-            error:
-                problem === "tooLarge"
-                    ? "fileTooLarge"
-                    : problem === "wrongType"
-                      ? "fileWrongType"
-                      : problem === "empty"
-                        ? "fileEmpty"
-                        : "forbidden",
-        };
-    }
+    await requirePermission("finance.record");
+    if (!isUuid(id)) return { ok: false, error: "notFound" };
+    const supabase = await createClient();
+    const checked = await checkUploadedFinanceFile(
+        supabase,
+        `transactions/${id}`,
+        path,
+    );
+    if (!checked.ok) return { ok: false, error: fileError(checked.problem) };
     const { error } = await supabase
         .from("finance_transactions")
-        .update({ attachment_path: uploaded.path })
+        .update({ attachment_path: path })
         .eq("id", id);
     return error
         ? failure(error.code, error.message, "Attach receipt")
         : { ok: true };
-}
-
-/** Add or replace the receipt of a transaction (the old file stays in Storage, D4). */
-export async function attachReceipt(
-    id: string,
-    form: FormData,
-): Promise<FinanceResult> {
-    await requirePermission("finance.record");
-    if (!isUuid(id)) return { ok: false, error: "notFound" };
-    const file = form.get("file");
-    if (!(file instanceof Blob) || file.size === 0) {
-        return { ok: false, error: "fileEmpty" };
-    }
-    return attach(await createClient(), id, file);
 }
 
 /** Void a transaction (and its transfer pair) with a reason; it stays visible (D4). */

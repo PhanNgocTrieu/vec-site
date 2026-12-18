@@ -71,7 +71,7 @@ test.describe("finance files (Storage)", () => {
         const upload = await leader.storage
             .from(BUCKET)
             .upload(newPath(), pdf, { contentType: "application/pdf" });
-        // uploadTransactionFile() reads this as "denied".
+        // prepareTransactionUpload() reads a refusal like this as "denied".
         expect(upload.error).toMatchObject({ statusCode: "403" });
     });
 

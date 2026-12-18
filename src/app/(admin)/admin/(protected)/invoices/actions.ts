@@ -4,10 +4,13 @@ import { z } from "zod";
 import { requirePermission } from "@/lib/auth/permissions";
 import {
     financeFailure as failure,
-    type FinanceError,
     type FinanceResult,
 } from "@/lib/finance/action-errors";
-import { uploadExpenseRequestFile } from "@/lib/finance/file-storage";
+import {
+    checkUploadedFinanceFile,
+    prepareExpenseRequestUpload,
+} from "@/lib/finance/file-storage";
+import { fileError, type FinanceUpload } from "@/lib/finance/upload-errors";
 import { createClient } from "@/lib/supabase/server";
 import {
     expenseRequestSchema,
@@ -19,22 +22,13 @@ import {
 
 const isUuid = (id: string) => z.uuid().safeParse(id).success;
 
-const FILE_ERRORS: Record<string, FinanceError> = {
-    tooLarge: "fileTooLarge",
-    wrongType: "fileWrongType",
-    empty: "fileEmpty",
-    denied: "forbidden",
-};
-
 /**
- * Send an expense request (006 US7) and, if given, attach its quote: the request is made
- * first, then the file goes to its folder and is linked. Returns the request's id; when
- * only the file failed, the request stays sent and `fileError` says why.
+ * Send an expense request (006 US7). Returns its id; a quote, if any, is added afterwards
+ * (prepareQuoteUpload(), then attachQuote()), so a refused file leaves the request sent.
  */
 export async function submitRequest(
     input: ExpenseRequestInput,
-    upload?: FormData,
-): Promise<FinanceResult<{ id: string; fileError?: FinanceError }>> {
+): Promise<FinanceResult<{ id: string }>> {
     await requirePermission("expense_requests.create");
     const parsed = expenseRequestSchema.safeParse(input);
     if (!parsed.success) return { ok: false, error: "invalid" };
@@ -47,31 +41,53 @@ export async function submitRequest(
         p_group_id: v.groupId || (null as unknown as string),
     });
     if (error) return failure(error.code, error.message, "Submit request");
-
-    const file = upload?.get("file");
-    if (file instanceof Blob && file.size > 0) {
-        const uploaded = await uploadExpenseRequestFile(supabase, id, file);
-        if ("problem" in uploaded) {
-            return {
-                ok: true,
-                value: { id, fileError: FILE_ERRORS[uploaded.problem] },
-            };
-        }
-        const linked = await supabase.rpc("attach_expense_request_file", {
-            p_id: id,
-            p_path: uploaded.path,
-            p_version: 1,
-        });
-        if (linked.error) {
-            const f = failure(
-                linked.error.code,
-                linked.error.message,
-                "Attach quote",
-            );
-            return { ok: true, value: { id, fileError: f.error } };
-        }
-    }
     return { ok: true, value: { id } };
+}
+
+/**
+ * Step 1 of a quote for one's own pending request: a signed link for the browser to
+ * upload the file straight to Storage (the Storage policy checks whose request it is).
+ */
+export async function prepareQuoteUpload(
+    id: string,
+    size: number,
+    mime: string,
+): Promise<FinanceResult<FinanceUpload>> {
+    await requirePermission("expense_requests.create");
+    if (!isUuid(id)) return { ok: false, error: "notFound" };
+    const link = await prepareExpenseRequestUpload(
+        await createClient(),
+        id,
+        size,
+        mime,
+    );
+    return "problem" in link
+        ? { ok: false, error: fileError(link.problem) }
+        : { ok: true, value: link };
+}
+
+/** Step 3: checks the uploaded quote and links it to the request (first version). */
+export async function attachQuote(
+    id: string,
+    path: string,
+): Promise<FinanceResult> {
+    await requirePermission("expense_requests.create");
+    if (!isUuid(id)) return { ok: false, error: "notFound" };
+    const supabase = await createClient();
+    const checked = await checkUploadedFinanceFile(
+        supabase,
+        `expense-requests/${id}`,
+        path,
+    );
+    if (!checked.ok) return { ok: false, error: fileError(checked.problem) };
+    const { error } = await supabase.rpc("attach_expense_request_file", {
+        p_id: id,
+        p_path: path,
+        p_version: 1,
+    });
+    return error
+        ? failure(error.code, error.message, "Attach quote")
+        : { ok: true };
 }
 
 /** The requester cancels their own pending request. */

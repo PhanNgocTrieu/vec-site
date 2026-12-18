@@ -20,7 +20,12 @@ import { FINANCE_FILE_ACCEPT } from "@/lib/finance/files";
 import { NOTE_MAX, reasonSchema } from "@/lib/validation/finance";
 import { cn } from "@/lib/utils";
 import { FormAlert } from "../../settings/fields";
-import { attachReceipt, voidTransaction } from "../actions";
+import { sendFinanceFile } from "@/lib/finance/upload-client";
+import {
+    attachReceipt,
+    prepareReceiptUpload,
+    voidTransaction,
+} from "../actions";
 
 /**
  * Void an entry with a reason, after a confirmation (006 US4). It stays in the ledger,
@@ -144,12 +149,14 @@ export function ReceiptUpload({
         e.preventDefault();
         const file = fileRef.current?.files?.[0];
         if (!file) return setError("fileEmpty");
-        const form = new FormData();
-        form.append("file", file);
         setError(null);
         startTransition(async () => {
             try {
-                const res = await attachReceipt(id, form);
+                const res = await sendFinanceFile(
+                    file,
+                    (size, mime) => prepareReceiptUpload(id, size, mime),
+                    (path) => attachReceipt(id, path),
+                );
                 if (!res.ok) return setError(res.error);
                 if (fileRef.current) fileRef.current.value = "";
                 router.replace(`/admin/finance/ledger/${id}?done=receipt`);

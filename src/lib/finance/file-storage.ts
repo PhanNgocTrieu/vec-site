@@ -1,10 +1,17 @@
 import "server-only";
 import type { createClient } from "@/lib/supabase/server";
 import {
+    readUploadedHead,
+    removeUploaded,
+    signedUpload,
+} from "@/lib/storage/signed-upload";
+import {
     checkFinanceFile,
     expenseRequestFilePath,
-    FINANCE_FILE_MIME,
+    financeFileTypeIn,
+    financeTypeOfMime,
     FINANCE_FILES_BUCKET,
+    MAX_FINANCE_FILE_BYTES,
     transactionFilePath,
     type FinanceFileProblem,
     type FinanceFileType,
@@ -15,61 +22,91 @@ type Supabase = Awaited<ReturnType<typeof createClient>>;
 /** How long a link to a receipt works: long enough to open it, too short to pass around. */
 export const FINANCE_FILE_URL_SECONDS = 60;
 
+export type FinanceUploadProblem = FinanceFileProblem | "denied" | "missing";
+
 /**
- * Uploads a finance file with the user's own session, so the Storage policies apply.
- * Returns the stored path, or the reason the file was refused. Files are never replaced
- * (upsert off).
+ * Finance files go from the browser straight to Storage (server actions and Vercel
+ * functions cap request bodies far below 10 MB): 1. a signed upload link for a new path,
+ * made with the user's own session, so the Storage policies decide (refused: "denied");
+ * 2. the browser uploads; 3. checkUploadedFinanceFile() reads the first bytes before
+ * anything points to the file. Files are never replaced: each upload gets a new path.
  */
-async function uploadFinanceFile(
+async function prepareFinanceUpload(
     supabase: Supabase,
     pathFor: (fileId: string, type: FinanceFileType) => string,
-    file: Blob,
-): Promise<{ path: string } | { problem: FinanceFileProblem | "denied" }> {
-    const head = new Uint8Array(await file.slice(0, 8).arrayBuffer());
-    const checked = checkFinanceFile(file.size, head);
-    if ("problem" in checked) return checked;
-
-    const path = pathFor(crypto.randomUUID(), checked.type);
-    const { error } = await supabase.storage
-        .from(FINANCE_FILES_BUCKET)
-        .upload(path, file, {
-            contentType: FINANCE_FILE_MIME[checked.type],
-            upsert: false,
-        });
-    if (error) {
-        // Storage answers 403 when a policy refuses the upload.
-        if ("statusCode" in error && String(error.statusCode) === "403") {
-            return { problem: "denied" };
-        }
-        throw error;
-    }
-    return { path };
+    size: number,
+    mime: string,
+): Promise<
+    { path: string; token: string } | { problem: FinanceUploadProblem }
+> {
+    if (!Number.isFinite(size) || size <= 0) return { problem: "empty" };
+    if (size > MAX_FINANCE_FILE_BYTES) return { problem: "tooLarge" };
+    const type = financeTypeOfMime(String(mime));
+    if (!type) return { problem: "wrongType" };
+    const link = await signedUpload(
+        supabase,
+        FINANCE_FILES_BUCKET,
+        pathFor(crypto.randomUUID(), type),
+    );
+    return link ?? { problem: "denied" };
 }
 
-/** A receipt for a transaction (finance.record), to be saved on the transaction. */
-export function uploadTransactionFile(
+/** Step 1 for a receipt of a transaction (finance.record). */
+export function prepareTransactionUpload(
     supabase: Supabase,
     transactionId: string,
-    file: Blob,
+    size: number,
+    mime: string,
 ) {
-    return uploadFinanceFile(
+    return prepareFinanceUpload(
         supabase,
         (fileId, type) => transactionFilePath(transactionId, fileId, type),
-        file,
+        size,
+        mime,
     );
 }
 
-/** A quote for one's own pending expense request, to be linked with attach_expense_request_file(). */
-export function uploadExpenseRequestFile(
+/** Step 1 for a quote of one's own pending expense request. */
+export function prepareExpenseRequestUpload(
     supabase: Supabase,
     requestId: string,
-    file: Blob,
+    size: number,
+    mime: string,
 ) {
-    return uploadFinanceFile(
+    return prepareFinanceUpload(
         supabase,
         (fileId, type) => expenseRequestFilePath(requestId, fileId, type),
-        file,
+        size,
+        mime,
     );
+}
+
+/**
+ * Step 3: the uploaded file must sit in `folder` (`transactions/<id>` or
+ * `expense-requests/<id>`), be at most 10 MB, and its first bytes must match its
+ * extension. A refused file is deleted again.
+ */
+export async function checkUploadedFinanceFile(
+    supabase: Supabase,
+    folder: string,
+    path: string,
+): Promise<{ ok: true } | { ok: false; problem: FinanceUploadProblem }> {
+    const type = financeFileTypeIn(folder, String(path));
+    if (!type) return { ok: false, problem: "denied" };
+    const file = await readUploadedHead(supabase, FINANCE_FILES_BUCKET, path);
+    if (!file) return { ok: false, problem: "missing" };
+    const checked = checkFinanceFile(file.size, file.head);
+    const problem =
+        "problem" in checked
+            ? checked.problem
+            : checked.type !== type
+              ? "wrongType"
+              : null;
+    if (problem) {
+        await removeUploaded(supabase, FINANCE_FILES_BUCKET, [path]);
+        return { ok: false, problem };
+    }
+    return { ok: true };
 }
 
 /**
