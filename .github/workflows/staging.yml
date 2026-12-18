@@ -1,0 +1,59 @@
+# After every merge into main, bring staging (the fixed address testers use) up to date:
+# first the staging database, then the `staging` branch, which Vercel deploys.
+#
+# - Migrations only: the staging database keeps the data testers made. To start again from
+#   the fake data, reset staging by hand (README section 5).
+# - The branch gets an empty commit on top of main: Vercel does not deploy again a commit it
+#   has already deployed for production. `staging` is only a copy of main, so the force push
+#   loses nothing.
+# - One secret, STAGING_DATABASE_URL (repository secret).
+name: Deploy staging
+
+on:
+    push:
+        branches: [main]
+    workflow_dispatch:
+
+permissions:
+    contents: write
+
+concurrency:
+    group: deploy-staging
+    cancel-in-progress: false
+
+jobs:
+    staging:
+        name: Update staging
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+        env:
+            STAGING_DATABASE_URL: ${{ secrets.STAGING_DATABASE_URL }}
+        steps:
+            - uses: actions/checkout@v5
+
+            - uses: pnpm/action-setup@v4
+
+            - uses: actions/setup-node@v5
+              with:
+                  node-version: 26
+                  cache: pnpm
+
+            - name: Install
+              run: pnpm install --frozen-lockfile
+
+            - name: Check the secret is set
+              run: |
+                  if [ -z "$STAGING_DATABASE_URL" ]; then
+                      echo "::error::STAGING_DATABASE_URL is missing in the repository secrets"
+                      exit 1
+                  fi
+
+            - name: Apply migrations to staging (no seed)
+              run: pnpm exec supabase db push --db-url "$STAGING_DATABASE_URL" --yes </dev/null
+
+            - name: Move the staging branch to this commit
+              run: |
+                  git config user.name "github-actions[bot]"
+                  git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+                  git commit --allow-empty -m "chore: deploy main (${GITHUB_SHA::7}) to staging"
+                  git push --force origin HEAD:refs/heads/staging
