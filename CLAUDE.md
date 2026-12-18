@@ -4,12 +4,12 @@ Public website (bilingual, English default) and internal management system for a
 
 ## Current work: admin restructuring (since 2026-12-17)
 
-**`specs/spec-structure.md` (Vietnamese) is the single source of what to build.** The older specs were deleted; it also overrides the feature descriptions further down this file, which describe code that is being removed or rebuilt.
+**`docs/specs/spec-structure.md` (Vietnamese) is the single source of what to build.** The older specs were deleted; it also overrides the feature descriptions further down this file, which describe code that is being removed or rebuilt.
 
 - Focus: finish the admin area. The public site becomes a "Coming soon" page.
-- Admin menu in 6 sections: Dashboard, Management, Operation, Invoice, Functions, Settings (System admin only). Only the features in `specs/spec-structure.md` section 3; permissions per role in section 4.
+- Admin menu in 6 sections: Dashboard, Management, Operation, Invoice, Functions, Settings (System admin only). Only the features in `docs/specs/spec-structure.md` section 3; permissions per role in section 4.
 - Features not in section 3 are **deleted** (code, tables, tests), not hidden: section 9.
-- No spec-driven process any more (no `spec.md`/`plan.md`/`tasks.md`, no `/sdd`): work straight from `specs/spec-structure.md`. If something is missing, unclear or contradicts it, ask the owner; never add features it does not list.
+- No spec-driven process any more (no `spec.md`/`plan.md`/`tasks.md`, no `/sdd`): work straight from `docs/specs/spec-structure.md`. If something is missing, unclear or contradicts it, ask the owner; never add features it does not list.
 - No unit tests (Vitest removed). Checks: skill `verify`.
 
 Skills for this work (`.claude/skills/`):
@@ -20,7 +20,7 @@ Skills for this work (`.claude/skills/`):
 - `verify`: checks before saying a change works.
 - `ui-check`, `code-style`: page checks without screenshots; Prettier rules.
 
-**Resuming work in a new session:** read `specs/spec-structure.md`, then `git log` on the current branch to see what is done.
+**Resuming work in a new session:** read `docs/specs/spec-structure.md`, then `git log` on the current branch to see what is done.
 
 ## Change discipline (agreed with the owner)
 
@@ -46,16 +46,18 @@ Skills for this work (`.claude/skills/`):
 - `src/app/(portal)/portal/`: member portal (phase 5).
 - `supabase/migrations/`: all schema changes as migrations. Never change the schema by hand in the dashboard.
 - `fake-data/`: the **only** place for fake data (seed SQL, test accounts, test fixtures, sample Excel files for import). Do not put fake data anywhere else. Fake data must never be loaded into production.
+- `docs/specs/`: the spec (`spec-structure.md`, Vietnamese).
+- `docs/guides/`: guides for people (Vietnamese): `development.md`, `deployment.md`, `staging-testing.md`, `public-content.md`, `finance/` (finance pages; no real figures or names). The root `README.md` only introduces the project and how to run it.
 - `docs/church/`: church documents that are already public (vision, mission...), kept as sources for site content. Never confidential material.
-- `docs/finance/`: user guides for the finance pages (Vietnamese). No real figures or names.
-- `private/` (git-ignored, local only): confidential reference files that must never be committed.
-- `bugs/` (git-ignored except its README): screenshots the owner drops in when reporting a bug; delete them once fixed.
-- `brand/`: logo and brand assets. Chosen logo: `logo-b-multiplying-cross.svg` (navy #1B2A4E, gold #E0A326).
+- `docs/reports/`: daily work reports (history: their paths are not updated when files move).
+- `assets/brand/`: logo and brand assets. Chosen logo: `logo-b-multiplying-cross.svg` (navy #1B2A4E, gold #E0A326).
+- `assets/bugs/` (git-ignored except its README): screenshots the owner drops in when reporting a bug; delete them once fixed.
+- Confidential files never go in the repo, not even git-ignored.
 - Never put real member data in the repo.
 
 ## Permissions
 
-Admin access is for authorized people only. A user's permissions = their one **position** plus any number of **responsibilities**; the matrix is `specs/spec-structure.md` section 4 and the database (`position_permissions`, `responsibility_permissions`, `has_permission()`). Since the 2026-12-18 restructuring there are 17 codes: `admin.access`, `users.manage`, `members.view`/`.manage`, `groups.view`/`.manage`, `events.view`/`.manage`, `finance.view`/`.record`/`.manage_funds`/`.manage_categories`, `expense_requests.create`/`.review`, `documents.view`/`.manage`, `content.manage` (posts, ministries, resources: every position). Head Unit (`pastoral_team`), Core Team Leader and Core Team (`deacon`) hold all of them except `users.manage`; Leader and Staff (Personnel) hold `admin.access` and the `.view` codes plus `expense_requests.create`; the only responsibility left is System admin (everything). Members, groups and events are edited directly by whoever holds `.manage` (no change requests, households, milestones, titles, org chart, pastoral notes or group comments: removed). Everyone edits the basic details of their own linked record through `update_my_person()`, on `/admin/account`.
+Admin access is for authorized people only. A user's permissions = their one **position** plus any number of **responsibilities**; the matrix is `docs/specs/spec-structure.md` section 4 and the database (`position_permissions`, `responsibility_permissions`, `has_permission()`). Since the 2026-12-18 restructuring there are 17 codes: `admin.access`, `users.manage`, `members.view`/`.manage`, `groups.view`/`.manage`, `events.view`/`.manage`, `finance.view`/`.record`/`.manage_funds`/`.manage_categories`, `expense_requests.create`/`.review`, `documents.view`/`.manage`, `content.manage` (posts, ministries, resources: every position). Head Unit (`pastoral_team`), Core Team Leader and Core Team (`deacon`) hold all of them except `users.manage`; Leader and Staff (Personnel) hold `admin.access` and the `.view` codes plus `expense_requests.create`; the only responsibility left is System admin (everything). Members, groups and events are edited directly by whoever holds `.manage` (no change requests, households, milestones, titles, org chart, pastoral notes or group comments: removed). Everyone edits the basic details of their own linked record through `update_my_person()`, on `/admin/account`.
 
 ## Languages
 
@@ -82,7 +84,7 @@ Religious affiliation is sensitive personal data under Vietnamese law. Treat all
 - Never hard-delete a financial record. Void it with a reason; the record stays visible in reports.
 - Funds are configuration data, never hard-coded.
 - Money is stored as integer VND (`bigint`). Never use floating point for money.
-- Every admin user holds `finance.view` and reads entries, donors, receipts, reports and exports through RLS; `finance.record` (Head Unit, Core Team Leader, Core Team, System admin) writes the ledger and pays approved expense requests; `expense_requests.review` approves or rejects them, never one's own. No closed periods, offering counts or report comments (removed). Pages under `/admin/finance/`; guide: `docs/finance/huong-dan-thu-quy.md`.
+- Every admin user holds `finance.view` and reads entries, donors, receipts, reports and exports through RLS; `finance.record` (Head Unit, Core Team Leader, Core Team, System admin) writes the ledger and pays approved expense requests; `expense_requests.review` approves or rejects them, never one's own. No closed periods, offering counts or report comments (removed). Pages under `/admin/finance/`; guide: `docs/guides/finance/huong-dan-thu-quy.md`.
 
 ## UI
 
@@ -94,7 +96,7 @@ Religious affiliation is sensitive personal data under Vietnamese law. Treat all
 
 ## Commands
 
-Package manager: pnpm 12 (version in `packageManager`; Node 26 ships without corepack). Setup, environments and deploy for people: `README.md`.
+Package manager: pnpm 12 (version in `packageManager`; Node 26 ships without corepack). Setup for people: `README.md`; development, deploy, staging and public content: `docs/guides/`.
 
 - `pnpm env:local`: write `.env.local` from Supabase local, including the contact-form settings (fake inbox, Mailpit) (`--force` to overwrite). Run after `pnpm db:start`
 - `pnpm dev`: run the app at http://localhost:3000
@@ -109,7 +111,6 @@ Package manager: pnpm 12 (version in `packageManager`; Node 26 ships without cor
 - `pnpm bootstrap:admin <email> "<full name>" --position <code> [--locale en|vi] [--env-file <file>]`: create the first System admin. The email is typed at run time, never written in the repo. Target: `--env-file` (e.g. a git-ignored `.env.production.local`), else the environment, else `.env.local`; a hosted target asks you to type its host name first
 - `pnpm check:no-fake-data [--env-file <file>]`: fail if the target database has `@vision-fake.test` accounts or fake people (fake email or a `fake-data/seed` id; counts only). Fails on Supabase local by design
 - `pnpm check:i18n`: compare `messages/*.json` with `en.json` (error on keys missing from English and on untranslated public-site keys, warning on other untranslated keys)
-- `pnpm check:vietqr-reference [image]`: on your machine only, compare our VietQR builder with a real bank-app QR kept in git-ignored `private/` (prints no account number); writes `private/vietqr-test-with-note.png` to scan
 - `pnpm check:launch`: list what still stops the public site from launching (placeholders `[Content needed]`/`[Cần nội dung]`, no service times, no giving fund). CI only warns; must pass before launch. Church facts live in `src/content/` (real public info only)
 - `pnpm check:ui <path>... [--as <fake user>] [--mobile] [--full] [--screenshot]`: text report of pages (status, redirect, horizontal scroll, cut-off text, axe, console errors, accessibility tree). Use it instead of reading screenshots (skill `ui-check`). Needs `pnpm db:start`
 - `pnpm test:e2e`: Playwright in `tests/e2e/` (desktop and mobile; `*.exclusive.spec.ts` change shared seeded accounts and run alone afterwards, in project `exclusive`). Starts `pnpm dev` itself; reads Supabase local keys from `supabase status`, so run `pnpm db:start` first. Emails are read from Mailpit via `tests/e2e/helpers/mailpit.ts`

@@ -26,7 +26,7 @@ Copy the shape of `supabase/migrations/20261212140000_events.sql`:
 ## 3. Permissions
 
 - New permission codes: `insert into public.permissions (code, description)`, then who holds them: `public.position_permissions (position_code, permission_code)` and/or `public.responsibility_permissions (responsibility_code, permission_code)`.
-- Position codes in the database: `pastoral_team` (Head Unit), `core_team_leader`, `deacon` (Core Team), `leader`, `staff` (Personnel); responsibility `system_admin`. Follow the matrix in `specs/spec-structure.md` section 4.
+- Position codes in the database: `pastoral_team` (Head Unit), `core_team_leader`, `deacon` (Core Team), `leader`, `staff` (Personnel); responsibility `system_admin`. Follow the matrix in `docs/specs/spec-structure.md` section 4.
 - Add each new code to the `Permission` type in `src/lib/auth/permissions.ts` in the same change.
 
 ## 4. RLS and grants

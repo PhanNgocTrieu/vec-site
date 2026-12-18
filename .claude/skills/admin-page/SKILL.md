@@ -1,15 +1,15 @@
 ---
 name: admin-page
-description: Build or rebuild one admin page from specs/spec-structure.md the standard way (route, server-side permission check, shared components, en/vi messages, menu entry in one of the 6 sections). Use whenever adding a new admin page, moving an existing one to a new route, or adding a form or server action to an admin page.
+description: Build or rebuild one admin page from docs/specs/spec-structure.md the standard way (route, server-side permission check, shared components, en/vi messages, menu entry in one of the 6 sections). Use whenever adding a new admin page, moving an existing one to a new route, or adding a form or server action to an admin page.
 ---
 
 # Build an admin page
 
-The source of what to build is `specs/spec-structure.md` (section 3 for features, section 4 for who may do what). Build only what it lists; if something is missing or unclear, ask the owner instead of inventing it.
+The source of what to build is `docs/specs/spec-structure.md` (section 3 for features, section 4 for who may do what). Build only what it lists; if something is missing or unclear, ask the owner instead of inventing it.
 
 ## 1. Before writing code
 
-- Find the entry in `specs/spec-structure.md` section 3 and its menu section: Dashboard, Management, Operation, Invoice, Functions, Settings (Settings: System admin only).
+- Find the entry in `docs/specs/spec-structure.md` section 3 and its menu section: Dashboard, Management, Operation, Invoice, Functions, Settings (Settings: System admin only).
 - Read the role row in section 4 (`a` full, `r` read only, `n` no access) and pick the permission code(s) that express it. A permission that does not exist yet means a migration: use skill `db-table`.
 - Check whether the data already has a table (`src/lib/supabase/database.types.ts`). New table → skill `db-table` first.
 - Look at a page of the same kind already in the repo and copy its shape (for a list + form + actions: `src/app/(admin)/admin/(protected)/events/`).

@@ -30,7 +30,7 @@ pnpm check:ui /admin/<page> --as sysadmin --mobile          # 412px
 ```
 
 - Check the page and one other page that shares its layout or menu (`/admin` is enough).
-- Check the roles from `specs/spec-structure.md` section 4: one with `a`, one with `r` (no edit buttons, actions refused), one with `n` (forbidden).
+- Check the roles from `docs/specs/spec-structure.md` section 4: one with `a`, one with `r` (no edit buttons, actions refused), one with `n` (forbidden).
 - Any untranslated key, console error, axe serious/critical violation, horizontal scroll, cut-off text or 4xx/5xx is a bug.
 - Fake accounts: `fake-data/fixtures/users.ts`.
 
