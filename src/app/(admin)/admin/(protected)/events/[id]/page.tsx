@@ -96,7 +96,7 @@ export default async function EventPage({
 
     // One width for the header and the card, so they line up (owner, 2026-12-18).
     return (
-        <div className="flex max-w-4xl flex-col gap-6">
+        <div className="flex flex-col gap-6">
             <PageHeader
                 title={title}
                 crumbs={[{ label: t("title"), href: "/admin/events" }]}

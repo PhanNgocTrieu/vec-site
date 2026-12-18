@@ -23,7 +23,7 @@ export default async function NewEventPage() {
     const audiences = audienceChoices(groups, locale, t("audiencePublic"));
 
     return (
-        <section className="flex max-w-4xl flex-col gap-6">
+        <section className="flex flex-col gap-6">
             <PageHeader
                 title={t("newHeading")}
                 crumbs={[{ label: t("title"), href: "/admin/events" }]}

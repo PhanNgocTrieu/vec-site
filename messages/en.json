@@ -1348,7 +1348,6 @@
         "save": "Save",
         "add": "Add event",
         "cancel": "Go back",
-        "lifecycleHeading": "Cancel or delete",
         "restore": "Bring back the event",
         "restoreTitle": "Bring back this event?",
         "restoreBody": "It shows again as planned.",
