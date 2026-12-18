@@ -58,7 +58,7 @@ Danh sách đầy đủ các lệnh: mục "Commands" trong [`CLAUDE.md`](CLAUDE
 | Môi trường | Supabase | App | Dữ liệu |
 |---|---|---|---|
 | Local | Supabase CLI trong Docker | `pnpm dev` | Giả (`fake-data/seed/`) |
-| Staging | project `ahrsviqufjcniwgrbfkh` | Bản preview Vercel của mỗi PR (chỉ người đăng nhập Vercel của dự án mở được) | Giả |
+| Staging | project `ahrsviqufjcniwgrbfkh` | Nhánh `staging` (địa chỉ cố định, cho tester) và bản preview Vercel của mỗi PR | Giả |
 | Production | project `cbrhzhtxvhdnzryzwtcr` | Vercel production | Thật |
 
 ### Biến môi trường và secret
@@ -84,6 +84,7 @@ File `.env*` (trừ `.env.example`) bị git bỏ qua. Mẫu: [`.env.example`](.
 
 - `main` được bảo vệ: mọi thay đổi đi qua PR, và PR phải qua job CI **"Lint, test and build"** mới merge được (áp dụng cả admin, không force-push).
 - Mỗi PR có một bản preview trên Vercel, nối với Supabase **staging**.
+- **Nhánh `staging`** là bản cho tester, địa chỉ cố định `https://vec-site-git-staging-trieus-projects-e9bb4e96.vercel.app`, nối với Supabase staging. CI và `deploy.yml` chỉ chạy trên `main`, nên đẩy lên `staging` không đụng tới production. Xem [mục 5.1](#51-đưa-bản-mới-lên-staging-cho-tester).
 - Merge vào `main`:
   1. Vercel tự deploy bản production.
   2. Cùng lúc, workflow [`deploy.yml`](.github/workflows/deploy.yml) chạy `supabase db push` lên database production (chỉ migration, **không bao giờ chạy seed**), rồi kiểm tra production không có tài khoản `@vision-fake.test`.
@@ -94,6 +95,26 @@ File `.env*` (trừ `.env.example`) bị git bỏ qua. Mẫu: [`.env.example`](.
   pnpm exec supabase db push --db-url "$STAGING_DATABASE_URL"
   ```
   `supabase db reset --db-url ...` thì xóa sạch staging rồi dựng lại kèm dữ liệu giả. **Không bao giờ chạy hai lệnh này với chuỗi kết nối production.**
+
+### 5.1. Đưa bản mới lên staging cho tester
+
+1. Đưa code của `main` sang nhánh `staging`, **kèm một commit mới**: Vercel không deploy lại một commit đã deploy cho production, nên chỉ đẩy cùng commit của `main` thì địa chỉ staging không đổi. Làm trong một worktree tạm để không đụng nhánh đang mở:
+   ```bash
+   git fetch origin
+   git worktree add /tmp/vec-staging -B staging origin/main
+   git -C /tmp/vec-staging commit --allow-empty -m "chore: deploy main to staging"
+   git -C /tmp/vec-staging push --force origin staging
+   git worktree remove /tmp/vec-staging
+   ```
+   `staging` chỉ là bản sao của `main`, không ai sửa code trực tiếp trên đó, nên `--force` không làm mất gì.
+2. Có migration mới thì đưa lên database staging như ở trên (`supabase db push`).
+3. Chờ Vercel deploy xong (vài phút), rồi gửi tester cùng địa chỉ cũ.
+
+Quyền vào và đăng nhập:
+
+- Bản preview chỉ người đăng nhập Vercel của dự án mở được. Để tester mở mà không cần tài khoản Vercel: Vercel → project **vec-site** → **Deployments** → bản mới nhất của nhánh `staging` → **Share**, rồi gửi link đó.
+- Tài khoản: System admin thêm email của tester ở Settings → Người dùng trên staging. Các tài khoản `@vision-fake.test` không đăng nhập được trên staging (không có hộp thư nhận mã).
+- Khi Resend còn ở chế độ thử (chưa có tên miền), email chỉ tới được chủ tài khoản Resend: tester đăng nhập bằng **Google** với đúng email đã được thêm.
 
 ## 6. Script vận hành
 
