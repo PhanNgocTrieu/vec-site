@@ -49,7 +49,7 @@ export function StatCard({
             href={href}
             className={cn(
                 classes,
-                "focus-visible:ring-ring transition-[box-shadow,transform] duration-(--motion-base) outline-none hover:-translate-y-0.5 hover:shadow-md focus-visible:ring-2 focus-visible:ring-offset-2",
+                "focus-visible:ring-ring hover:border-navy transition-colors duration-(--motion-base) outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
             )}
         >
             {body}

@@ -6,6 +6,11 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { ContentFileField } from "@/components/admin/content/ContentFileField";
+import {
+    EDITOR_GRID,
+    EDITOR_MAIN,
+    EDITOR_SIDE,
+} from "@/components/admin/content/editor-layout";
 import { PublishFields } from "@/components/admin/content/PublishFields";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -67,7 +72,7 @@ export function BookForm({
             onSubmit={onSubmit}
             noValidate
             aria-label={bookId ? t("editForm") : t("addTitle")}
-            className="flex max-w-2xl flex-col gap-4"
+            className="flex flex-col gap-4"
         >
             {formError && (
                 <p
@@ -85,91 +90,97 @@ export function BookForm({
                     {tc("saved")}
                 </p>
             )}
-            <div className="grid gap-4 sm:grid-cols-2">
-                <div className="flex flex-col gap-2">
-                    <Label htmlFor="title">{t("fields.title")}</Label>
-                    <Input
-                        id="title"
-                        maxLength={200}
-                        className="h-10"
-                        {...invalid("title")}
-                        {...register("title")}
-                    />
-                    {error("title")}
+            <div className={EDITOR_GRID}>
+                <div className={EDITOR_MAIN}>
+                    <div className="grid gap-4 sm:grid-cols-2">
+                        <div className="flex flex-col gap-2">
+                            <Label htmlFor="title">{t("fields.title")}</Label>
+                            <Input
+                                id="title"
+                                maxLength={200}
+                                className="h-10"
+                                {...invalid("title")}
+                                {...register("title")}
+                            />
+                            {error("title")}
+                        </div>
+                        <div className="flex flex-col gap-2">
+                            <Label htmlFor="author">{t("fields.author")}</Label>
+                            <Input
+                                id="author"
+                                maxLength={120}
+                                className="h-10"
+                                {...invalid("author")}
+                                {...register("author")}
+                            />
+                            {error("author")}
+                        </div>
+                    </div>
+                    {(["Vi", "En"] as const).map((lang) => (
+                        <div key={lang} className="flex flex-col gap-2">
+                            <Label htmlFor={`description${lang}`}>
+                                {t("fields.description", {
+                                    language: tc(`languages.${lang}`),
+                                })}
+                            </Label>
+                            <textarea
+                                id={`description${lang}`}
+                                rows={4}
+                                maxLength={5000}
+                                className={`${NATIVE_FIELD} w-full py-2`}
+                                {...invalid(`description${lang}`)}
+                                {...register(`description${lang}`)}
+                            />
+                            {error(`description${lang}`)}
+                        </div>
+                    ))}
+                    <div className="flex flex-col gap-2">
+                        <Label htmlFor="linkUrl">{t("fields.link")}</Label>
+                        <Input
+                            id="linkUrl"
+                            type="url"
+                            inputMode="url"
+                            placeholder="https://"
+                            maxLength={500}
+                            className="h-10"
+                            {...invalid("linkUrl")}
+                            {...register("linkUrl")}
+                        />
+                        {error("linkUrl")}
+                    </div>
                 </div>
-                <div className="flex flex-col gap-2">
-                    <Label htmlFor="author">{t("fields.author")}</Label>
-                    <Input
-                        id="author"
-                        maxLength={120}
-                        className="h-10"
-                        {...invalid("author")}
-                        {...register("author")}
+                <div className={EDITOR_SIDE}>
+                    <ContentFileField
+                        folder="books"
+                        label={t("fields.file")}
+                        hint={tc("bookHint")}
+                        value={filePath}
+                        fileName={fileName}
+                        onChange={(path, name) => {
+                            setValue("filePath", path, { shouldDirty: true });
+                            setValue("fileName", name, { shouldDirty: true });
+                        }}
                     />
-                    {error("author")}
-                </div>
-            </div>
-            {(["Vi", "En"] as const).map((lang) => (
-                <div key={lang} className="flex flex-col gap-2">
-                    <Label htmlFor={`description${lang}`}>
-                        {t("fields.description", {
-                            language: tc(`languages.${lang}`),
-                        })}
-                    </Label>
-                    <textarea
-                        id={`description${lang}`}
-                        rows={4}
-                        maxLength={5000}
-                        className={`${NATIVE_FIELD} w-full py-2`}
-                        {...invalid(`description${lang}`)}
-                        {...register(`description${lang}`)}
+                    <PublishFields
+                        mode={mode}
+                        modeField={register("publishMode")}
+                        atField={register("publishAt")}
+                        atError={
+                            errors.publishAt?.message &&
+                            tc(`errors.${errors.publishAt.message}`)
+                        }
                     />
-                    {error(`description${lang}`)}
+                    <div>
+                        <Button
+                            type="submit"
+                            size="lg"
+                            className="h-11 w-full px-4"
+                            pending={pending}
+                        >
+                            {bookId ? tc("save") : t("create")}
+                        </Button>
+                    </div>
                 </div>
-            ))}
-            <div className="flex flex-col gap-2">
-                <Label htmlFor="linkUrl">{t("fields.link")}</Label>
-                <Input
-                    id="linkUrl"
-                    type="url"
-                    inputMode="url"
-                    placeholder="https://"
-                    maxLength={500}
-                    className="h-10"
-                    {...invalid("linkUrl")}
-                    {...register("linkUrl")}
-                />
-                {error("linkUrl")}
-            </div>
-            <ContentFileField
-                folder="books"
-                label={t("fields.file")}
-                hint={tc("bookHint")}
-                value={filePath}
-                fileName={fileName}
-                onChange={(path, name) => {
-                    setValue("filePath", path, { shouldDirty: true });
-                    setValue("fileName", name, { shouldDirty: true });
-                }}
-            />
-            <PublishFields
-                mode={mode}
-                modeField={register("publishMode")}
-                atField={register("publishAt")}
-                atError={
-                    errors.publishAt?.message &&
-                    tc(`errors.${errors.publishAt.message}`)
-                }
-            />
-            <div>
-                <Button
-                    type="submit"
-                    size="lg"
-                    className="h-10 px-4"
-                    pending={pending}
-                >
-                    {bookId ? tc("save") : t("create")}
-                </Button>
             </div>
         </form>
     );

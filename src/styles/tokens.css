@@ -38,6 +38,10 @@
     --ink: #1f2733;
     --ink-muted: #6b6459;
     --line: #e6dfd2;
+    /* Heading colour and font families; the admin theme below changes them. */
+    --heading: var(--navy);
+    --heading-family: var(--font-lora), ui-serif, Georgia, serif;
+    --body-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
     /* Cross pattern on the navy hero of the public home page (010 plan D12). */
     --hero-pattern-opacity: 0.07;
 
@@ -103,6 +107,7 @@
 
     /* Shape */
     --radius: 0.875rem;
+    --button-radius: 9999px;
     --corner-sm: 6px;
     --corner-md: 10px;
     --corner-lg: 14px;
@@ -121,4 +126,79 @@
     --motion-base: 180ms;
     --motion-slow: 240ms;
     --motion-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/*
+ * Admin theme (owner, 2026-12-18): brighter, fresher and flat ("2D"). Vivid indigo as the
+ * main colour, warm amber as the accent, a cool light canvas, and no shadows: cards and
+ * controls are told apart by borders and solid fills. Set on <html> by the admin layout,
+ * so the public site keeps the colours above. The token names stay (navy = main colour,
+ * gold = accent) so components need no change. Text pairs keep WCAG AA (4.5:1); axe
+ * checks them on every page (pnpm check:ui, e2e a11y).
+ */
+:root.admin-theme {
+    --navy: #4f46e5; /* white text 6.3:1 */
+    --navy-strong: #4338ca;
+    --gold: #f59e0b; /* accent fill; dark text on it (8.3:1 with --heading) */
+    --gold-soft: #fef3c7;
+    --gold-text: #b45309; /* 5.0:1 on white */
+    --canvas: #f5f7ff;
+    --surface: #ffffff;
+    --surface-muted: #eef2ff;
+    --ink: #0f172a;
+    --ink-muted: #475569; /* 7.2:1 on the canvas */
+    --line: #e0e4f0;
+    --heading: #1e1b4b;
+    --heading-family:
+        var(--font-playfair), var(--font-be-vietnam), ui-serif, Georgia, serif;
+    --body-family:
+        var(--font-inter), var(--font-be-vietnam), ui-sans-serif, system-ui,
+        sans-serif;
+
+    --success-bg: #dcfce7;
+    --success-dot: #22c55e;
+    --success-fg: #166534;
+    --warning-bg: #fef3c7;
+    --warning-dot: #f59e0b;
+    --warning-fg: #92400e;
+    --danger-bg: #fee2e2;
+    --danger-dot: #ef4444;
+    --danger-fg: #b91c1c;
+    --info-bg: #e0f2fe;
+    --info-dot: #0ea5e9;
+    --info-fg: #075985;
+    --neutral-bg: #f1f5f9;
+    --neutral-dot: #94a3b8;
+    --neutral-fg: #475569;
+
+    /* Six bright colours for avatars, calendars and charts; white text on each (>= 4.5:1). */
+    --accent-1: #4f46e5;
+    --accent-2: #c2410c;
+    --accent-3: #047857;
+    --accent-4: #be185d;
+    --accent-5: #7c3aed;
+    --accent-6: #0e7490;
+
+    --chart-1: var(--navy);
+    --chart-2: var(--gold);
+    --chart-3: #10b981;
+    --chart-4: #ec4899;
+    --chart-5: #0ea5e9;
+
+    --secondary-foreground: var(--navy);
+    --accent-foreground: var(--navy);
+    --sidebar: #1e1b4b;
+    --sidebar-primary: var(--gold);
+    --sidebar-primary-foreground: var(--heading);
+    --sidebar-accent: rgb(255 255 255 / 12%);
+    --sidebar-muted: rgb(255 255 255 / 72%);
+    --sidebar-ring: var(--gold);
+
+    --button-radius: var(--corner-md);
+
+    /* Flat: no shadows, except a faint one under dialogs and menus that float. */
+    --elevation-xs: none;
+    --elevation-sm: none;
+    --elevation-md: none;
+    --elevation-lg: 0 8px 24px rgb(30 27 75 / 14%);
 }

@@ -5,12 +5,13 @@ import { LoaderCircle } from "lucide-react";
 import { Slot } from "radix-ui";
 
 /**
- * Buttons (specs/ui-system/components.md, "Nút"): pill shaped, one primary per block.
+ * Buttons (specs/ui-system/components.md, "Nút"): pill shaped on the public site, softly
+ * rounded and flat in the admin (--button-radius, tokens.css); one primary per block.
  * `pending` disables the button while an action runs, so it cannot be sent twice (010 plan
  * section 4), and keeps its width with a spinner in front of the label.
  */
 const buttonVariants = cva(
-    "group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-semibold whitespace-nowrap transition-[color,background-color,border-color,box-shadow,transform] duration-(--motion-fast) outline-none select-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-busy:cursor-progress aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+    "group/button inline-flex shrink-0 items-center justify-center rounded-(--button-radius) border border-transparent bg-clip-padding text-sm font-semibold whitespace-nowrap transition-[color,background-color,border-color,box-shadow,transform] duration-(--motion-fast) outline-none select-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-busy:cursor-progress aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
     {
         variants: {
             variant: {
