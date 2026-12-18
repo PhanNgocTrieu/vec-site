@@ -1,5 +1,7 @@
 # Bản staging cho tester
 
+> Tài liệu cho chính tester (đặc tả chức năng, cách test, bộ test case): [`docs/testing/`](../testing/README.md).
+
 Tester thử hệ thống trên **staging**: cùng code với production, nhưng database riêng với dữ liệu giả. Không tạo dữ liệu thử trên production.
 
 ## Địa chỉ

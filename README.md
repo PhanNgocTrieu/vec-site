@@ -29,6 +29,7 @@ Trang web công khai và hệ thống quản trị nội bộ cho Hội Thánh *
 | [`docs/guides/development.md`](docs/guides/development.md)                             | Lệnh, kiểm thử, quy trình đóng góp                                           |
 | [`docs/guides/deployment.md`](docs/guides/deployment.md)                               | Môi trường, biến môi trường, deploy, script vận hành, cấu hình Supabase      |
 | [`docs/guides/staging-testing.md`](docs/guides/staging-testing.md)                     | Bản staging cho tester: địa chỉ, quyền vào, đăng nhập                        |
+| [`docs/testing/`](docs/testing/)                                                       | Cho tester: đặc tả chức năng, hướng dẫn test, bộ test case Excel             |
 | [`docs/guides/public-content.md`](docs/guides/public-content.md)                       | Sửa nội dung trang công khai, checklist ra mắt                               |
 | [`docs/guides/finance/huong-dan-thu-quy.md`](docs/guides/finance/huong-dan-thu-quy.md) | Hướng dẫn thủ quỹ                                                            |
 | [`fake-data/README.md`](fake-data/README.md)                                           | Tài khoản thử và dữ liệu giả                                                 |
@@ -99,6 +100,7 @@ Dữ liệu tài chính **không bao giờ bị xóa**: hủy kèm lý do, hoặ
 ├── docs/
 │   ├── specs/                       # spec của dự án (nguồn chính)
 │   ├── guides/                      # phát triển, deploy, staging, nội dung, thủ quỹ
+│   ├── testing/                     # cho tester: đặc tả chức năng, test case Excel
 │   ├── church/                      # tài liệu công khai của Hội Thánh
 │   └── reports/                     # báo cáo công việc hằng ngày
 └── assets/

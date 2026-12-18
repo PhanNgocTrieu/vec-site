@@ -1,0 +1,212 @@
+# Đặc tả chức năng trang quản trị (dành cho tester)
+
+> Tài liệu này mô tả **hệ thống đang làm gì** để tester hiểu và kiểm thử trên staging. Nguồn quyết định vẫn là [`docs/specs/spec-structure.md`](../specs/spec-structure.md); khi hai tài liệu khác nhau, `spec-structure.md` đúng. Test case chi tiết: [`test-cases.xlsx`](test-cases.xlsx); cách test: [`README.md`](README.md).
+>
+> Cập nhật: 2026-12-19, theo code trên nhánh `main`.
+
+## 1. Hệ thống là gì
+
+Website và hệ thống quản trị của Hội Thánh Vision English Church (dưới 300 tín hữu). Có hai phần:
+
+| Phần | Trạng thái | Có test không |
+|---|---|---|
+| **Trang quản trị** (`/admin`): quản lý tín hữu, nhóm, sự kiện, quỹ, đề nghị chi, tài liệu, nội dung | Đang hoàn thiện, **là phần cần test** | Có |
+| **Trang công khai** (`/`, `/vi`) | Tạm dừng, sau này thành trang "Coming soon" | **Không**: không ghi lỗi trang công khai |
+
+Người dùng trang quản trị phần lớn là tình nguyện viên không rành máy tính, có cả người nước ngoài. Vì vậy hệ thống cần: chữ rõ ràng, có hỏi lại trước khi xoá, báo lỗi dễ hiểu, dùng được trên điện thoại, đủ hai ngôn ngữ Anh và Việt.
+
+### Những điều luôn đúng (áp dụng cho mọi màn hình)
+
+- **Chỉ người được mời** mới vào được. Không có trang đăng ký.
+- **Hai ngôn ngữ**: tiếng Anh (mặc định) và tiếng Việt. Mỗi người chọn ngôn ngữ của mình; mọi chữ trên màn hình phải đúng ngôn ngữ đã chọn, không lẫn tiếng Anh trong giao diện tiếng Việt và ngược lại.
+- **Giờ Việt Nam** (Asia/Ho_Chi_Minh) cho mọi ngày giờ.
+- **Tiền** là số nguyên đồng (VND), không có số lẻ. Nhập được `1.500.000` hoặc `1500000`.
+- **Quyền được kiểm tra ở máy chủ**: không có quyền thì gõ thẳng địa chỉ trang cũng chỉ thấy trang "Không có quyền truy cập".
+- **Thao tác xoá hoặc huỷ** luôn có hộp thoại hỏi lại.
+- **Mọi thay đổi trên dữ liệu tín hữu và tài chính được ghi nhật ký** (ai làm, lúc nào). Nhật ký chưa có màn hình xem; tester không test trực tiếp phần này.
+- **Không xoá tiền**: bút toán chỉ "huỷ" kèm lý do, vẫn còn trong sổ và báo cáo.
+
+## 2. Chức vụ và quyền
+
+Quyền của một người = **một chức vụ** + **nhiệm vụ** (hiện chỉ có một nhiệm vụ: Quản trị hệ thống). Chức vụ và nhiệm vụ do Quản trị hệ thống đặt ở **Cài đặt → Người dùng**.
+
+| Chức vụ (tên trên màn hình) | Nhóm quyền |
+|---|---|
+| Head Unit | Ban lãnh đạo |
+| Core Team Leader | Ban lãnh đạo |
+| Chấp sự / Core Team | Ban lãnh đạo |
+| Trưởng/Phó nhóm | Nhân sự |
+| Nhân sự | Nhân sự |
+| + nhiệm vụ **Quản trị hệ thống** (gắn thêm cho bất kỳ chức vụ nào) | Toàn quyền, kể cả Người dùng |
+
+### Ma trận quyền
+
+Ký hiệu: **Đủ** = xem, thêm, sửa, xoá; **Xem** = chỉ xem; **—** = không thấy trong menu, gõ địa chỉ thì bị chặn.
+
+| Mục | Ban lãnh đạo | Nhân sự | Quản trị hệ thống |
+|---|---|---|---|
+| Tổng quan (Dashboard) | Xem (có nút "Thêm người") | Xem (không có nút "Thêm người") | Xem (có thêm nút "Mời người dùng") |
+| Tín hữu | Đủ | Xem | Đủ + gắn tài khoản admin vào hồ sơ |
+| Ban lãnh đạo | Đủ | Xem | Đủ |
+| Tổng quan tài chính, Sổ quỹ, Báo cáo | Đủ (ghi sổ, huỷ, chuyển quỹ, chứng từ) | Xem, xuất Excel, in | Đủ |
+| Cài đặt tài chính | Đủ | — | Đủ |
+| Ban ngành, Nhóm nhỏ | Đủ | Xem | Đủ |
+| Sự kiện | Đủ | Xem | Đủ |
+| Tài liệu | Đủ | Xem, tải về | Đủ |
+| Bài viết, Mục vụ, Tài nguyên | Đủ | **Đủ** | Đủ |
+| Lịch | Xem | Xem | Xem |
+| Đề nghị chi | Gửi, duyệt/từ chối (không tự duyệt đề nghị của mình), chi | Gửi, huỷ đề nghị của mình, xem | Tất cả |
+| Vai trò, Danh mục ban ngành | Đủ | Xem | Đủ |
+| Cài đặt → Người dùng | — | — | Đủ |
+| Thông tin cá nhân (của chính mình) | Đủ | Đủ | Đủ |
+
+Đổi chức vụ hoặc nhiệm vụ của một người có hiệu lực **ở lần tải trang tiếp theo** của người đó (không cần đăng nhập lại).
+
+## 3. Khung trang quản trị
+
+- **Menu bên trái** chia nhóm: Tổng quan; **Quản lý**; **Vận hành**; **Đề nghị chi**; **Chức năng**; **Cài đặt** (chỉ Quản trị hệ thống). Nhóm gập/mở được, nhớ trạng thái; nhóm chứa trang đang mở luôn mở. Mục không có quyền thì không hiện.
+- Trên màn hình rộng có nút **Ẩn menu / Hiện menu**. Trên điện thoại, menu là ngăn kéo mở bằng nút "Mở menu".
+- **Cuối menu**: ảnh đại diện + họ tên người đang đăng nhập (bấm vào mở Thông tin cá nhân) và nút đổi ngôn ngữ **EN / VI**.
+- **Thanh trên cùng**: đường dẫn (breadcrumb), tên và ảnh, nút **Đăng xuất**.
+- Khi chuyển trang: thanh tiến trình mảnh ở trên cùng, mục menu được bấm sáng lên ngay.
+- Địa chỉ không tồn tại: trang "Không tìm thấy trang". Trang không có quyền: "Không có quyền truy cập". Chưa đăng nhập: chuyển về trang đăng nhập.
+- Sau khi lưu: thông báo nhỏ (ví dụ "Đã lưu.") tự ẩn.
+
+## 4. Chức năng
+
+### 4.1 Đăng nhập, đăng xuất
+
+- Trang `/admin/login`: nhập email → **Gửi mã đăng nhập** → nhập **mã 6 số** (hiệu lực 10 phút) → **Đăng nhập**. Email cũng có đường link đăng nhập thay cho mã. Hoặc **Đăng nhập bằng Google**.
+- Email chưa được mời: màn hình báo giống hệt email đã mời (để không lộ ai có tài khoản), nhưng không có email nào được gửi và không vào được.
+- Mã sai hoặc hết hạn: "Mã không đúng hoặc đã hết hạn…". Có **Gửi mã mới**, **Dùng email khác**.
+- Lần đăng nhập đầu tiên chuyển người dùng từ "Đã mời" sang "Đang hoạt động".
+- Trang đăng nhập có nút đổi ngôn ngữ.
+- **Đăng xuất** ở thanh trên cùng; sau đó mọi trang admin đòi đăng nhập lại.
+- Người bị xoá khỏi danh sách người dùng: bị đăng xuất ở lần tải trang tiếp theo và không đăng nhập lại được.
+
+> Trên staging, email chỉ gửi tới được hộp thư chủ dự án (dịch vụ email đang ở chế độ thử). Tester **đăng nhập bằng Google** với đúng email được mời; các test cần nhận email đánh dấu "Bị chặn" nếu không nhận được email.
+
+### 4.2 Tổng quan (Dashboard)
+
+- Lời chào theo buổi (sáng/chiều/tối) kèm tên.
+- Thẻ số liệu: **Tín hữu** (đang sinh hoạt), **Ban ngành**, **Nhóm nhỏ**, **Sự kiện sắp tới** (30 ngày).
+- **Thao tác nhanh**: Thêm người (ai sửa được tín hữu), Mời người dùng (Quản trị hệ thống), Thông tin cá nhân (mọi người).
+- **Chờ duyệt**: số đề nghị chi đang chờ, link tới Đề nghị chi.
+- **7 ngày tới**: sự kiện trong tuần; bấm mở sự kiện.
+- **Quỹ**: số dư từng quỹ, thu/chi tháng này, biểu đồ thu chi theo quỹ 6 tháng gần nhất.
+
+### 4.3 Thông tin cá nhân (`/admin/account`)
+
+Mọi người dùng, mở bằng tên ở cuối menu hoặc thao tác nhanh trên Dashboard.
+
+- **Thông tin của tôi**: nếu tài khoản đã được gắn với hồ sơ tín hữu, tự sửa thông tin cơ bản của mình (điện thoại, địa chỉ…). Chưa gắn thì có lời nhắc, không có form.
+- **Ảnh của tôi**: chọn ảnh JPEG/PNG (cắt vuông ở giữa), đổi ảnh, xoá ảnh (có hỏi lại). Ảnh hiện ở thanh trên cùng và cuối menu; không có ảnh thì hiện chữ cái đầu của tên.
+- **Thiết lập tài khoản**: **Họ tên** (bắt buộc, tối đa 120 ký tự; là tên hiện khắp trang quản trị) và **Ngôn ngữ** (dùng cho trang quản trị và email, trên mọi thiết bị). Xem chức vụ, nhiệm vụ (chỉ Quản trị hệ thống đổi được).
+- **Đổi email**: nhập email mới → mã 6 số gửi tới email mới → nhập mã → email đổi. Email đã có người dùng hoặc trùng email cũ thì báo lỗi; xin mã liên tục thì phải chờ một phút.
+
+### 4.4 Tín hữu (Quản lý)
+
+- Danh sách: Họ tên, Điện thoại, Email, Nhóm. **Tìm** theo tên, số điện thoại, email; **gõ không dấu cũng tìm được**. **Lọc thêm**: Đức tin (Tín hữu/Thân hữu), Sinh hoạt (Đang sinh hoạt/Đã chuyển đi/Đã qua đời), Giới tính, Nhóm, chỉ người chưa xác nhận đồng ý. Phân trang.
+- **Thêm người**: Họ tên (bắt buộc, ít nhất 2 ký tự), Tên gọi khác, Đức tin (bắt buộc), Sinh hoạt, Giới tính, Ngày sinh (không ở tương lai), Điện thoại (ít nhất 8 chữ số), Email, Địa chỉ, Ghi chú, ô xác nhận đồng ý cung cấp thông tin.
+- **Cảnh báo trùng**: tên, điện thoại hoặc email giống một hồ sơ có sẵn thì hiện danh sách có thể trùng; chọn **Vẫn tạo mới** hoặc mở hồ sơ cũ.
+- **Hồ sơ**: thông tin, các nhóm đang tham gia, ngày đồng ý. **Sửa** thông tin.
+- Hai người cùng sửa một hồ sơ: người lưu sau được báo "Có người khác đã sửa hồ sơ này…", nội dung đã nhập vẫn còn.
+- Quản trị hệ thống: mục **Tài khoản admin** trong hồ sơ để gắn/gỡ một tài khoản admin vào người này.
+- Không xoá hồ sơ trên giao diện.
+
+### 4.5 Ban lãnh đạo (Quản lý)
+
+- Danh sách tín hữu được **bổ nhiệm** vào một vai trò: vai trò, chức danh (ví dụ "Mục sư phụ tá"), ban/nhóm phụ trách, từ ngày.
+- **Bổ nhiệm**: tìm tín hữu → chọn vai trò (bắt buộc), chức danh, phụ trách, từ ngày.
+- **Sửa** bổ nhiệm; **Đưa ra khỏi Ban lãnh đạo** (có hỏi lại; hồ sơ tín hữu vẫn còn).
+- Ban lãnh đạo chỉ là thông tin tổ chức, **không cho quyền** vào trang quản trị.
+
+### 4.6 Tài chính (Quản lý)
+
+**Tổng quan tài chính**: số dư các quỹ (hôm nay), thu và chi trong năm, bảng từng quỹ, bảng theo tháng có tổng theo quý, xem một quỹ hoặc tất cả, đổi năm. Chuyển quỹ làm đổi số dư nhưng không tính là thu hay chi.
+
+**Sổ quỹ**:
+
+- Số dư theo quỹ và theo tài khoản tiền; danh sách bút toán theo **tháng**, lọc theo quỹ, tài khoản tiền, loại bút toán.
+- **Ghi thu chi**: Loại (Thu/Chi), Ngày, Quỹ, Tài khoản tiền, Số tiền (VND, số nguyên > 0), Loại thu chi, Nội dung, **Chứng từ** (PDF/JPG/PNG, tối đa 10 MB), **Người dâng** (chỉ với khoản thu; để trống nếu ẩn danh).
+- Khoản chi lớn hơn số dư quỹ: hỏi "Vượt số dư quỹ… Vẫn ghi?".
+- **Sửa** bút toán; **Thêm/Thay chứng từ** (file cũ vẫn giữ). File không phải ảnh/PDF thật (ví dụ đổi đuôi) bị từ chối.
+- **Huỷ bút toán**: bắt buộc ghi lý do; bút toán vẫn hiện, gạch ngang, không tính vào số dư; không hoàn tác.
+- **Chuyển quỹ**: từ quỹ/tài khoản này sang quỹ/tài khoản khác (ví dụ nộp tiền mặt vào ngân hàng); hai bên phải khác nhau. Huỷ một lần chuyển thì huỷ cả hai bên.
+
+**Báo cáo**: kỳ **Tháng / Quý / Năm**, kỳ trước/kỳ sau. Bảng các quỹ (đầu kỳ, thu, chi, chuyển quỹ, cuối kỳ), thu/chi theo loại, theo tháng, biểu đồ (năm: theo tháng; quý: theo từng quỹ), danh sách bút toán đã huỷ (không tính vào tổng). **Xuất Excel**, **In / PDF** (bản in ghi tên Hội Thánh, kỳ, người xuất, không có menu), với quý thêm **Chi tiêu quý** (Excel và bản in).
+
+**Cài đặt tài chính** (Ban lãnh đạo, Quản trị hệ thống):
+
+- **Quỹ**: thêm, sửa (tên Anh/Việt, mô tả), đánh dấu **nhận tiền dâng** (chỉ một quỹ một lúc), **Ngưng dùng / Dùng lại**. Không xoá.
+- **Tài khoản tiền**: tiền mặt hoặc ngân hàng; ngân hàng chỉ lưu tên ngân hàng và **đúng 4 số cuối**.
+- **Loại thu chi**: tên, dùng cho Thu hoặc Chi.
+- **Số dư đầu kỳ**: quỹ, tài khoản tiền, ngày, số tiền.
+- Mục đã ngưng dùng không chọn được cho bút toán mới, nhưng vẫn ở trong sổ và báo cáo.
+
+### 4.7 Ban ngành, Nhóm nhỏ (Quản lý)
+
+- **Ban ngành**: danh sách ban (Worship Team, Media Team…). Thêm, đổi tên, xoá ban ở **Chức năng → Danh mục ban ngành** (4.13).
+- **Nhóm nhỏ**: danh sách nhóm; **Thêm nhóm** (tên Việt/Anh, cần ít nhất một tên; mô tả).
+- Trang một nhóm/ban: thông tin, số thành viên, Trưởng nhóm, **giờ sinh hoạt** hằng tuần (thứ, giờ bắt đầu, kết thúc; để trống cả ba nếu không cố định; kết thúc phải sau bắt đầu).
+- **Thành viên**: Thêm thành viên (tìm người, chọn vai trò Trưởng/Phó/Thành viên; người đã ở trong nhóm thì đổi vai trò), **Gỡ** khỏi nhóm (có hỏi lại; lưu vào "Thành viên trước đây"). Một người ở bao nhiêu nhóm cũng được. Nhóm chưa có Trưởng có cảnh báo.
+- **Lưu trữ nhóm**: chỉ khi đã gỡ hết thành viên; nhóm lưu trữ không nhận thêm người, ẩn khỏi danh sách (xem ở bộ lọc "Đã lưu trữ"), **Dùng lại** được.
+
+### 4.8 Sự kiện (Quản lý)
+
+- Danh sách: tên, thời gian, dành cho, trạng thái (Bản nháp / Đã đăng / Đã huỷ).
+- **Thêm sự kiện**: Tên tiếng Anh/Việt (ít nhất một), Mô tả Anh/Việt, Địa điểm, Địa chỉ web (chữ thường không dấu, số, gạch ngang; không trùng), Bắt đầu (ngày + giờ, bắt buộc), Kết thúc (không bắt buộc, không trước giờ bắt đầu), **Dành cho**: Công khai hoặc Một nhóm, ô Đã đăng. Ngày giờ gõ tay hoặc chọn trên lịch, giờ theo bước 15 phút.
+- Trang sự kiện: xem, **Sửa**, **Huỷ sự kiện** (vẫn trong danh sách, ghi đã huỷ) / **Khôi phục**, **Xoá** (không hoàn tác). Đều có hỏi lại.
+- Không có đăng ký tham dự.
+
+### 4.9 Tài liệu (Quản lý)
+
+- Hai phần: **Văn bản Hội Thánh** (Chương trình, Thư kêu gọi, Thư, Báo cáo, Khác) và **Bản ghi** (Biên bản họp, Ghi chép ban ngành, Ghi chép nhóm nhỏ). Lọc theo phần và loại.
+- **Tải tài liệu lên**: File (PDF, Word, Excel, PowerPoint, JPEG, PNG; tối đa 20 MB), Phần, Loại, Tiêu đề (bắt buộc), Ngày, Liên quan đến (ban/nhóm), Ghi chú. Chỉ tải file, không soạn nội dung trong trang.
+- Trang tài liệu: **Tải về**, sửa thông tin, **Xoá** (xoá cả file, có hỏi lại).
+
+### 4.10 Bài viết, Mục vụ, Tài nguyên (Vận hành)
+
+Nội dung cho trang công khai sau này. Hiện **chỉ trang quản trị thấy**. Mọi chức vụ đều thêm/sửa/xoá được.
+
+- Chung: nội dung **song ngữ** (cần ít nhất tiêu đề/tên ở một ngôn ngữ); **Trang công khai**: Bản nháp / Đăng ngay / Hẹn giờ đăng (ngày giờ Việt Nam); trạng thái Bản nháp / Đã hẹn giờ / Đã đăng; xoá có hỏi lại và xoá cả ảnh/file.
+- **Bài viết**: Loại (Thông báo, Poster, Bài giảng, Nhạc), Tiêu đề, Nội dung, **Ảnh bìa** (JPEG/PNG/WebP, tối đa 10 MB). Danh sách: bản nháp ở trên, rồi theo thời gian đăng.
+- **Mục vụ**: Tên, Mô tả, Ban ngành phụ trách (sự kiện sắp tới của ban hiện ở trang mục vụ), Thứ tự trong danh sách (0–9999), Ảnh.
+- **Tài nguyên**: hai thẻ **Bài giảng** (Tiêu đề, Tóm tắt, Người giảng, Ngày giảng, Liên kết video/âm thanh phải bắt đầu bằng `https://`) và **Sách** (Tên sách, Tác giả, Mô tả, Liên kết đọc/mua, Tệp PDF tối đa 20 MB).
+
+### 4.11 Lịch (Vận hành)
+
+- Lịch tháng gồm **sự kiện** và **giờ nhóm hằng tuần** của ban ngành và nhóm nhỏ, phân biệt bằng loại. Tháng trước / Tháng sau / Tháng này; hôm nay được đánh dấu.
+- **Bấm một lần**: xem chi tiết mục. **Bấm đúp**: mở trang của mục đó (sự kiện, ban ngành, nhóm nhỏ) để sửa ở đó. Không sửa trên lịch.
+
+### 4.12 Đề nghị chi (Invoice)
+
+Luồng: **Gửi** → **Duyệt** hoặc **Từ chối** → **Chi** (ghi khoản chi vào Sổ quỹ).
+
+- **Gửi đề nghị**: Số tiền dùng vào việc gì (bắt buộc), Số tiền dự kiến, Ban ngành/nhóm (không bắt buộc), Báo giá/hoá đơn (PDF/JPG/PNG, tối đa 10 MB).
+- Trang Đề nghị chi chia khu: **Chờ bạn duyệt** (người duyệt), **Đã duyệt, chờ chi** (người ghi sổ), **Đề nghị của tôi**, **Tất cả đề nghị**.
+- Người gửi **huỷ** được đề nghị của mình khi còn chờ duyệt.
+- Người duyệt: **Duyệt**, hoặc **Từ chối** kèm lý do (người gửi thấy lý do). **Không ai duyệt đề nghị của chính mình.**
+- **Chi**: số tiền chi, ngày, từ quỹ, từ tài khoản tiền, loại thu chi, ghi chú → tạo bút toán chi trong Sổ quỹ, ghi "Đề nghị chi: …"; đề nghị thành **Đã chi**.
+- Trạng thái: Chờ duyệt, Đã duyệt chờ chi, Bị từ chối, Đã huỷ, Đã chi.
+
+### 4.13 Chức năng
+
+- **Vai trò**: danh mục vai trò dùng cho Ban lãnh đạo (tên Việt/Anh, mô tả, thứ tự). Thêm, sửa; **xoá chỉ khi chưa ai giữ** vai trò đó. Không liên quan quyền vào trang quản trị.
+- **Danh mục ban ngành**: thêm, đổi tên ban ngành; **xoá chỉ khi ban chưa từng có** thành viên, sự kiện hay đề nghị chi; nếu không thì lưu trữ ban.
+
+### 4.14 Cài đặt → Người dùng (chỉ Quản trị hệ thống)
+
+- Danh sách: Họ tên, Email, Chức vụ, Nhiệm vụ, Trạng thái (Đã mời / Đang hoạt động). Lọc theo chức vụ, nhiệm vụ, trạng thái.
+- **Mời người dùng**: Họ tên (bắt buộc, là tên hiện trong hệ thống và nhật ký), Email, Ngôn ngữ, **Chức vụ** (bắt buộc, chọn tay), Nhiệm vụ. Email đã có tài khoản (kể cả khác chữ hoa/thường) bị từ chối.
+- **Sửa người dùng**: họ tên, chức vụ, nhiệm vụ (hiệu lực ở lần tải trang tiếp theo của người đó).
+- **Xoá người dùng** (có hỏi lại): người đó không đăng nhập được nữa, phiên đang mở kết thúc; dữ liệu họ đã ghi vẫn còn. Không tự xoá chính mình. Không được bỏ người quản trị cuối cùng.
+
+## 5. Ngoài phạm vi test
+
+Không ghi lỗi cho các phần sau:
+
+- Trang công khai (trang chủ, giới thiệu, dâng hiến, liên hệ, sự kiện công khai).
+- Chế độ sáng/tối (làm sau).
+- Tốc độ tải trang (tối ưu sau), trừ khi một trang không mở được.
+- Các tính năng cũ đã bỏ: điểm danh, kế hoạch, thăm viếng, gia đình, cột mốc, sơ đồ tổ chức, ghi chú mục vụ, bình luận nhóm, đăng ký tham dự sự kiện, khoá sổ, kiểm đếm tiền dâng, member portal.
