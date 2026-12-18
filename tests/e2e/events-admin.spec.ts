@@ -68,7 +68,9 @@ test("the Head Unit adds a public event, edits it, cancels it and deletes it", a
         // Cancel from the ⋮ menu, with a confirmation.
         const more = page.getByRole("button", { name: /^More actions for / });
         await more.click();
-        await page.getByRole("menuitem", { name: "Cancel the event" }).click();
+        await page
+            .getByRole("menuitem", { name: "Cancel", exact: true })
+            .click();
         await page
             .getByRole("alertdialog")
             .getByRole("button", { name: "Cancel the event" })
@@ -76,11 +78,13 @@ test("the Head Unit adds a public event, edits it, cancels it and deletes it", a
         await expect(page.getByText("This event is cancelled.")).toBeVisible();
         await more.click();
         await expect(
-            page.getByRole("menuitem", { name: "Bring back the event" }),
+            page.getByRole("menuitem", { name: "Restore", exact: true }),
         ).toBeVisible();
 
         // Delete, with a confirmation.
-        await page.getByRole("menuitem", { name: "Delete the event" }).click();
+        await page
+            .getByRole("menuitem", { name: "Delete", exact: true })
+            .click();
         await page
             .getByRole("alertdialog")
             .getByRole("button", { name: "Delete the event" })

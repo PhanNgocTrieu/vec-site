@@ -1359,6 +1359,11 @@
         "deleteBody": "The event is deleted. This cannot be undone.",
         "edit": "Edit",
         "moreActions": "More actions for {title}",
+        "menu": {
+            "cancel": "Cancel",
+            "restore": "Restore",
+            "delete": "Delete"
+        },
         "infoTitle": "Details",
         "noDescription": "No description yet.",
         "cancelledNotice": "This event is cancelled. It stays in the lists, marked as cancelled."

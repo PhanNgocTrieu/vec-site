@@ -90,14 +90,14 @@ export function EventLifecycle({
                             disabled={pending}
                             onSelect={() => setAsk("restore")}
                         >
-                            {t("restore")}
+                            {t("menu.restore")}
                         </DropdownMenuItem>
                     ) : (
                         <DropdownMenuItem
                             disabled={pending}
                             onSelect={() => setAsk("cancel")}
                         >
-                            {t("cancelEvent")}
+                            {t("menu.cancel")}
                         </DropdownMenuItem>
                     )}
                     <DropdownMenuItem
@@ -105,7 +105,7 @@ export function EventLifecycle({
                         disabled={pending}
                         onSelect={() => setAsk("delete")}
                     >
-                        {t("delete")}
+                        {t("menu.delete")}
                     </DropdownMenuItem>
                 </RowActions>
             </div>

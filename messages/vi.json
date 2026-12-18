@@ -1359,6 +1359,7 @@
         "deleteBody": "Sự kiện sẽ bị xóa. Không thể hoàn tác.",
         "edit": "Sửa",
         "moreActions": "Thao tác khác cho {title}",
+        "menu": { "cancel": "Hủy", "restore": "Khôi phục", "delete": "Xóa" },
         "infoTitle": "Thông tin",
         "noDescription": "Chưa có mô tả.",
         "cancelledNotice": "Sự kiện này đã huỷ. Sự kiện vẫn ở trong danh sách, có ghi đã huỷ."
