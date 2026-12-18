@@ -14,7 +14,7 @@ export type FakeUser = {
     fullName: string;
     position: Position;
     responsibilities: Responsibility[];
-    status: "invited" | "active" | "disabled";
+    status: "invited" | "active";
     locale: "en" | "vi";
 };
 
@@ -73,14 +73,6 @@ export const fakeUsers = {
         "system_admin",
     ]),
     multi: user(10, "multi", "Fake Media And Counter", "staff"),
-    disabled: user(
-        11,
-        "disabled",
-        "Fake Disabled Deacon",
-        "deacon",
-        [],
-        "disabled",
-    ),
     invited: user(
         12,
         "invited",

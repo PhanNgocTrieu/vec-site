@@ -6,12 +6,10 @@
  */
 
 type TestUserOptions = {
-    status?: "invited" | "active" | "disabled";
+    status?: "invited" | "active";
     locale?: "en" | "vi";
     /** user_metadata.locale (email language), when it should differ from the profile. */
     metadataLocale?: "en" | "vi";
-    /** Also ban the account in Supabase Auth, as disabling does in the app (T023). */
-    banned?: boolean;
     /** Create the Auth user only, without a profile. */
     withoutProfile?: boolean;
 };
@@ -59,7 +57,6 @@ export async function createTestUser(
         status = "active",
         locale = "en",
         metadataLocale = locale,
-        banned = false,
         withoutProfile = false,
     }: TestUserOptions = {},
 ): Promise<string> {
@@ -73,7 +70,6 @@ export async function createTestUser(
             email,
             email_confirm: true,
             user_metadata: { locale: metadataLocale },
-            ...(banned ? { ban_duration: "87600h" } : {}),
         }),
     });
     if (!res.ok) throw new Error(`Could not create ${email}: ${res.status}`);
@@ -92,7 +88,6 @@ export async function createTestUser(
                 locale,
                 status,
                 activated_at: status === "invited" ? null : now,
-                disabled_at: status === "disabled" ? now : null,
             }),
         });
         if (!profile.ok) {

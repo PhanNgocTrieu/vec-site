@@ -1,5 +1,6 @@
 import { InitialsAvatar } from "@/components/ui/initials-avatar";
 import { PageHeader } from "@/components/admin/PageHeader";
+import type { Metadata } from "next";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { z } from "zod";
@@ -7,15 +8,20 @@ import { StatusBadge } from "@/components/ui/status-badge";
 import { requirePermission } from "@/lib/auth/permissions";
 import { createClient } from "@/lib/supabase/server";
 import { UserEditForm } from "./UserEditForm";
-import { UserStatus } from "./UserStatus";
+import { RemoveUser } from "./RemoveUser";
 
 // Admin pages render per request (see the admin layout).
 export const instant = false;
 
 type Named = { name_en: string; name_vi: string; sort_order: number };
-type Status = "invited" | "active" | "disabled";
+type Status = "invited" | "active";
 
-/** Edit one user: name, position, responsibilities; disable or enable (users.manage). */
+export async function generateMetadata(): Promise<Metadata> {
+    const t = await getTranslations("UserEdit");
+    return { title: t("title") };
+}
+
+/** Edit one user: name, position, responsibilities; remove them (users.manage). */
 export default async function UserPage({
     params,
 }: PageProps<"/admin/users/[id]">) {
@@ -35,7 +41,7 @@ export default async function UserPage({
         supabase
             .from("profiles")
             .select(
-                "id, full_name, email, position_code, status, invited_at, activated_at, disabled_at, user_responsibilities(responsibility_code)",
+                "id, full_name, email, position_code, status, invited_at, activated_at, user_responsibilities(responsibility_code)",
             )
             .eq("id", id)
             .maybeSingle(),
@@ -58,7 +64,6 @@ export default async function UserPage({
     const history = [
         ["invitedAt", date(user.invited_at)],
         ["activatedAt", date(user.activated_at)],
-        ["disabledAt", status === "disabled" ? date(user.disabled_at) : null],
     ] as const;
 
     return (
@@ -118,12 +123,9 @@ export default async function UserPage({
                     .map((r) => ({ value: r.code, label: name(r) }))}
             />
 
-            <UserStatus
-                userId={user.id}
-                fullName={user.full_name}
-                disabled={status === "disabled"}
-                isSelf={user.id === manager.id}
-            />
+            {user.id !== manager.id && (
+                <RemoveUser userId={user.id} fullName={user.full_name} />
+            )}
         </section>
     );
 }

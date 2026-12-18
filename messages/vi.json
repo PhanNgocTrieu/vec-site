@@ -292,7 +292,6 @@
             "code_invalid": "Mã không đúng hoặc đã hết hạn. Hãy kiểm tra lại, hoặc gửi mã mới.",
             "link_invalid": "Đường dẫn đăng nhập không hợp lệ hoặc đã hết hạn. Hãy nhập email để nhận mã mới.",
             "not_invited": "Tài khoản này không đăng nhập được. Hãy nhờ người quản trị của Hội thánh gửi lời mời.",
-            "disabled": "Tài khoản này đã bị vô hiệu hóa. Hãy liên hệ người quản trị của Hội thánh.",
             "google_failed": "Không mở được đăng nhập Google. Hãy thử lại, hoặc đăng nhập bằng email.",
             "session_ended": "Phiên đăng nhập đã kết thúc, ví dụ vì bạn đã đăng xuất trên mọi thiết bị. Hãy đăng nhập lại."
         }
@@ -352,10 +351,12 @@
         },
         "statuses": {
             "invited": "Đã mời",
-            "active": "Đang hoạt động",
-            "disabled": "Đã vô hiệu hóa"
+            "active": "Đang hoạt động"
         },
-        "personRecord": "Hồ sơ: {name}"
+        "personRecord": "Hồ sơ: {name}",
+        "done": {
+            "removed": "Đã xóa người dùng."
+        }
     },
     "Invite": {
         "title": "Mời người dùng",
@@ -384,10 +385,10 @@
         }
     },
     "UserEdit": {
+        "title": "Sửa người dùng",
         "you": "Đây là bạn",
         "invitedAt": "Được mời",
         "activatedAt": "Đăng nhập lần đầu",
-        "disabledAt": "Vô hiệu hóa",
         "editHeading": "Quyền truy cập",
         "fullName": "Họ tên",
         "position": "Chức vụ",
@@ -397,25 +398,23 @@
         "saving": "Đang lưu…",
         "saved": "Đã lưu. Quyền mới có hiệu lực từ lần tải trang tiếp theo của người đó.",
         "appliesNextLoad": "Thay đổi có hiệu lực từ lần tải trang tiếp theo của người đó.",
-        "statusHeading": "Tài khoản",
-        "disableHint": "Người bị vô hiệu hóa không đăng nhập được và bị đăng xuất ở thao tác tiếp theo. Tên của họ vẫn còn trong lịch sử.",
-        "enableHint": "Tài khoản này đang bị vô hiệu hóa. Kích hoạt lại thì người đó đăng nhập được với quyền như cũ.",
-        "disable": "Vô hiệu hóa tài khoản",
-        "enable": "Kích hoạt lại tài khoản",
-        "confirmTitle": "Vô hiệu hóa {name}?",
-        "confirmText": "Người này sẽ bị đăng xuất ở thao tác tiếp theo và không đăng nhập được cho đến khi tài khoản được kích hoạt lại. Không có gì bị xóa.",
-        "confirmSelf": "Đây là tài khoản của bạn. Bạn sẽ bị đăng xuất và không đăng nhập được cho đến khi một người quản lý người dùng khác kích hoạt lại.",
-        "confirmDisable": "Vô hiệu hóa",
+        "confirmTitle": "Xóa {name} khỏi trang quản trị?",
+        "confirmText": "Tài khoản bị xóa: người này không đăng nhập được nữa. Các bản ghi họ đã tạo vẫn còn, không ghi tên họ. Không hoàn tác được; muốn cho vào lại thì mời lại.",
         "cancel": "Hủy",
         "errors": {
             "nameRequired": "Hãy nhập họ tên.",
             "nameTooLong": "Họ tên quá dài (tối đa 120 ký tự).",
             "positionRequired": "Hãy chọn chức vụ.",
             "invalid": "Có trường chưa hợp lệ. Hãy kiểm tra lại form.",
-            "notFound": "Người dùng này không còn tồn tại.",
+            "notFound": "Người dùng này không còn trong danh sách.",
             "lastManager": "Chưa lưu: sẽ không còn ai quản lý được người dùng. Hãy giao nhiệm vụ Quản trị hệ thống cho một người khác đang hoạt động trước.",
-            "failed": "Không lưu được. Chưa có gì thay đổi. Hãy thử lại."
-        }
+            "failed": "Không lưu được. Chưa có gì thay đổi. Hãy thử lại.",
+            "self": "Bạn không thể xóa tài khoản của chính mình."
+        },
+        "removeHeading": "Xóa khỏi trang quản trị",
+        "removeHint": "Người này không đăng nhập được nữa, phiên đang mở kết thúc ở lần tải trang tiếp theo. Những gì họ đã ghi vẫn còn. Muốn cho vào lại thì mời lại.",
+        "remove": "Xóa người dùng",
+        "confirmRemove": "Xóa"
     },
     "Members": {
         "title": "Tín hữu",

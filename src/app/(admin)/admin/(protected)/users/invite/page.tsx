@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { getLocale, getTranslations } from "next-intl/server";
 import { requirePermission } from "@/lib/auth/permissions";
@@ -8,6 +9,11 @@ import { InviteForm } from "./InviteForm";
 export const instant = false;
 
 type Named = { name_en: string; name_vi: string; sort_order: number };
+
+export async function generateMetadata(): Promise<Metadata> {
+    const t = await getTranslations("Invite");
+    return { title: t("title") };
+}
 
 export default async function InvitePage() {
     await requirePermission("users.manage");

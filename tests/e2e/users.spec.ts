@@ -40,7 +40,6 @@ test.describe("as System admin", () => {
             "Personnel",
         );
         await expect(row("Fake System Admin")).toContainText("System admin");
-        await expect(row("Fake Disabled Deacon")).toContainText("Disabled");
         await expect(row("Fake Invited Leader")).toContainText("Invited");
     });
 
@@ -65,9 +64,9 @@ test.describe("as System admin", () => {
     });
 
     const cases: [string, string[]][] = [
-        ["position=deacon", ["Fake Deacon", "Fake Disabled Deacon"]],
+        ["position=deacon", ["Fake Deacon"]],
         ["position=staff&responsibility=system_admin", ["Fake System Admin"]],
-        ["position=deacon&status=disabled", ["Fake Disabled Deacon"]],
+        ["position=leader&status=invited", ["Fake Invited Leader"]],
         ["position=pastoral_team&status=active", ["Fake Pastoral Team"]],
     ];
     for (const [query, expected] of cases) {

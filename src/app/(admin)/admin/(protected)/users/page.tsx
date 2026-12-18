@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { Suspense } from "react";
 import { UserPlus } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
@@ -8,6 +10,7 @@ import {
     RowCard,
     RowCards,
 } from "@/components/admin/DataTableCard";
+import { DoneToast } from "@/components/admin/DoneToast";
 import { EmptyState } from "@/components/admin/EmptyState";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { InitialsAvatar } from "@/components/ui/initials-avatar";
@@ -34,6 +37,11 @@ import {
 export const instant = false;
 
 type Named = { name_en: string; name_vi: string; sort_order: number };
+
+export async function generateMetadata(): Promise<Metadata> {
+    const t = await getTranslations("Users");
+    return { title: t("title") };
+}
 
 /** User list with filters by position, responsibility and status (users.manage). */
 export default async function UsersPage({
@@ -199,10 +207,14 @@ export default async function UsersPage({
                 }
             />
 
+            <Suspense>
+                <DoneToast messages={{ removed: t("done.removed") }} />
+            </Suspense>
+
             {/* GET form: the filters live in the URL and work without JavaScript. */}
             <form
                 action="/admin/users"
-                className="border-line bg-surface shadow-card rounded-card grid gap-3 border p-4 sm:grid-cols-2 md:p-6 lg:grid-cols-[repeat(3,minmax(0,1fr))_auto]"
+                className="border-line bg-surface shadow-card rounded-card grid grid-cols-1 gap-3 border p-4 sm:grid-cols-2 md:p-6 lg:grid-cols-[repeat(3,minmax(0,1fr))_auto]"
             >
                 {select(
                     "position",

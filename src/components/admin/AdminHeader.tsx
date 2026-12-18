@@ -9,7 +9,7 @@ import { MobileNav } from "./MobileNav";
 import type { NavItem } from "./nav-items";
 
 /**
- * Top bar of the admin shell (specs/ui-system/patterns.md A): sidebar toggle from lg
+ * Top bar of the admin shell: sidebar toggle from lg
  * (010 US7), menu button below lg, the
  * signed-in person (opens their personal information), language switch and sign-out.
  */
@@ -35,10 +35,12 @@ export async function AdminHeader({
             <div className="flex min-w-0 flex-1">
                 <Link
                     href="/admin/account"
-                    className="hover:bg-surface-muted focus-visible:ring-ring flex min-h-11 min-w-0 items-center gap-3 rounded-md px-2 font-medium outline-none focus-visible:ring-2"
+                    className="hover:bg-surface-muted focus-visible:ring-ring flex min-h-11 min-w-0 items-center gap-2 rounded-md px-1 font-medium outline-none focus-visible:ring-2 sm:gap-3 sm:px-2"
                 >
                     <InitialsAvatar id={userId} name={fullName} />
-                    <span className="truncate">{fullName}</span>
+                    <span className="line-clamp-2 text-sm leading-tight sm:text-base">
+                        {fullName}
+                    </span>
                     <span className="sr-only">{t("accountLink")}</span>
                 </Link>
             </div>

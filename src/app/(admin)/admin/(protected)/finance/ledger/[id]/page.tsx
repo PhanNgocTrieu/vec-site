@@ -117,7 +117,7 @@ export default async function LedgerEntryPage({
             t("columns.source"),
             <Link
                 key="request"
-                href={`/admin/finance/requests/${request.data.id}`}
+                href={`/admin/invoices/${request.data.id}`}
                 className="underline underline-offset-4"
             >
                 {t("fromRequest", { purpose: request.data.purpose })}

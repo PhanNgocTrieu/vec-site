@@ -674,7 +674,6 @@ export type Database = {
                 Row: {
                     activated_at: string | null;
                     created_at: string;
-                    disabled_at: string | null;
                     email: string;
                     full_name: string;
                     id: string;
@@ -689,7 +688,6 @@ export type Database = {
                 Insert: {
                     activated_at?: string | null;
                     created_at?: string;
-                    disabled_at?: string | null;
                     email: string;
                     full_name: string;
                     id: string;
@@ -703,7 +701,6 @@ export type Database = {
                 Update: {
                     activated_at?: string | null;
                     created_at?: string;
-                    disabled_at?: string | null;
                     email?: string;
                     full_name?: string;
                     id?: string;
@@ -1016,6 +1013,11 @@ export type Database = {
                     p_to_fund: string;
                 };
                 Returns: string;
+            };
+            remove_user: { Args: { p_user_id: string }; Returns: undefined };
+            removing_user: {
+                Args: Record<PropertyKey, never>;
+                Returns: boolean;
             };
             review_expense_request: {
                 Args: {

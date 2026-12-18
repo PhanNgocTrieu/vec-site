@@ -151,7 +151,7 @@ test("from the overview to Expense requests, only Expense requests stays marked 
     const menu = page.getByRole("navigation", { name: "Admin menu" }).first();
     await openMenuSection(menu, "Invoice");
     await menu.getByRole("link", { name: "Expense requests" }).click();
-    await expect(page).toHaveURL(/\/admin\/finance\/requests$/);
+    await expect(page).toHaveURL(/\/admin\/invoices$/);
     await expect(menu.locator('[aria-current="page"]')).toHaveCount(1);
     await expect(
         menu.getByRole("link", { name: "Expense requests" }),

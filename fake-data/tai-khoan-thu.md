@@ -28,7 +28,6 @@ Không có mật khẩu. Đăng nhập Google không dùng được với các e
 
 | Email | Trạng thái | Dùng để thử |
 | --- | --- | --- |
-| `disabled@vision-fake.test` | Bị vô hiệu hóa | Bị chặn khi đăng nhập |
 | `invited@vision-fake.test` | Đã mời, chưa kích hoạt | Lần đăng nhập đầu tiên sau khi được mời. Đăng nhập xong tài khoản thành đã kích hoạt; chạy `pnpm db:reset` để trả lại như cũ (test e2e cần nó ở trạng thái đã mời) |
 
 ## Ghi chú

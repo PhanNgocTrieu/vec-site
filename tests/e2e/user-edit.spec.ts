@@ -6,10 +6,11 @@ import { signInAs } from "./helpers/supabase-session";
 import {
     createTestUser,
     deleteTestUser,
+    findUserId,
     profileStatus,
 } from "./helpers/test-users";
 
-// Edit and disable users (Settings → Users, System admin only). Each test changes its own
+// Edit and remove users (Settings → Users, System admin only). Each test changes its own
 // throwaway Leader account, so desktop and mobile run in parallel. The "last user manager"
 // rule needs the seeded managers changed: see last-manager.exclusive.spec.ts.
 test.skip(!process.env.SUPABASE_SECRET_KEY, "needs Supabase local");
@@ -17,20 +18,6 @@ test.skip(!process.env.SUPABASE_SECRET_KEY, "needs Supabase local");
 /** The menu link to the user list: present in the sidebar markup on every screen size. */
 const usersMenuLink = (page: Page) =>
     page.locator("aside nav a[href='/admin/users']");
-
-async function bannedUntil(id: string): Promise<string | null> {
-    const res = await fetch(
-        `${process.env.SUPABASE_URL}/auth/v1/admin/users/${id}`,
-        {
-            headers: {
-                apikey: process.env.SUPABASE_SECRET_KEY!,
-                Authorization: `Bearer ${process.env.SUPABASE_SECRET_KEY}`,
-            },
-        },
-    );
-    const user = (await res.json()) as { banned_until?: string | null };
-    return user.banned_until ?? null;
-}
 
 test("a new responsibility changes the person's menu at their next page load", async ({
     page,
@@ -100,13 +87,13 @@ test("a new responsibility changes the person's menu at their next page load", a
     await deleteTestUser(email);
 });
 
-test("disabling signs the person out at their next action; enabling lets them back in", async ({
+test("removing a user ends their session; they can no longer sign in", async ({
     page,
     browser,
     context,
     baseURL,
 }, testInfo) => {
-    const email = fakeEmail(`edit-disable-${testInfo.project.name}`);
+    const email = fakeEmail(`edit-remove-${testInfo.project.name}`);
     const id = await createTestUser(email);
 
     const theirs = await browser.newContext();
@@ -121,74 +108,37 @@ test("disabling signs the person out at their next action; enabling lets them ba
     await page.goto(`/admin/users/${id}`);
 
     // Cancelling the confirmation changes nothing.
-    await page.getByRole("button", { name: "Disable account" }).click();
+    await page.getByRole("button", { name: "Remove user" }).click();
     const dialog = page.getByRole("alertdialog");
-    await expect(dialog).toContainText("Disable Test Person?");
+    await expect(dialog).toContainText("Remove Test Person from the admin?");
     await dialog.getByRole("button", { name: "Cancel" }).click();
     await expect(dialog).toHaveCount(0);
     expect(await profileStatus(id)).toBe("active");
 
-    await page.getByRole("button", { name: "Disable account" }).click();
-    await dialog.getByRole("button", { name: "Disable" }).click();
-    await expect(
-        page.getByRole("button", { name: "Enable account" }),
-    ).toBeVisible();
-    await expect(page.getByRole("main")).toContainText("Disabled");
-    expect(await profileStatus(id)).toBe("disabled");
-    expect(await bannedUntil(id)).not.toBeNull();
+    await page.getByRole("button", { name: "Remove user" }).click();
+    await dialog.getByRole("button", { name: "Remove", exact: true }).click();
+    await expect(page).toHaveURL(/\/admin\/users$/);
+    await expect(page.getByText("User removed.")).toBeVisible();
+    // Other tests' throwaway accounts share the name: look for this one's link.
+    await expect(page.locator(`a[href="/admin/users/${id}"]`)).toHaveCount(0);
+    expect(await profileStatus(id)).toBeUndefined();
+    expect(await findUserId(email)).toBeUndefined();
 
     // Their next action signs them out.
     await theirPage.getByLabel("Full name").fill("Should Not Save");
     await theirPage.getByRole("button", { name: "Save" }).click();
-    await expect(theirPage).toHaveURL(/\/admin\/login\?error=disabled$/);
+    await expect(theirPage).toHaveURL(/\/admin\/login\?error=not_invited$/);
     await theirPage.goto("/admin");
     await expect(theirPage).toHaveURL(/\/admin\/login$/);
 
-    // Enabling returns them to active and lifts the ban: they can sign in again.
-    await page.getByRole("button", { name: "Enable account" }).click();
-    await expect(
-        page.getByRole("button", { name: "Disable account" }),
-    ).toBeVisible();
-    expect(await profileStatus(id)).toBe("active");
-    expect(await bannedUntil(id)).toBeNull();
-    await signInAs(theirs, { email, id }, baseURL!);
-    await theirPage.goto("/admin");
-    await expect(
-        theirPage.getByRole("heading", { name: "Dashboard" }),
-    ).toBeVisible();
-
-    const actions = queryLocal<{ status: string }>(
-        `select new_data->>'status' as status from audit.log
+    // The audit log keeps who removed them.
+    const removed = queryLocal<{ actor_id: string }>(
+        `select actor_id from audit.log
          where table_name = 'public.profiles' and record_id = '${id}'
-           and actor_id = '${fakeUsers.sysadmin.id}'
-         order by id`,
+           and action = 'delete'`,
     );
-    expect(actions.map((a) => a.status)).toEqual(["disabled", "active"]);
-
+    expect(removed).toEqual([{ actor_id: fakeUsers.sysadmin.id }]);
     await theirs.close();
-    await deleteTestUser(email);
-});
-
-test("an invited account that is enabled again goes back to Invited", async ({
-    page,
-    context,
-    baseURL,
-}, testInfo) => {
-    const email = fakeEmail(`edit-invited-${testInfo.project.name}`);
-    const id = await createTestUser(email, { status: "invited" });
-    await signInAs(context, fakeUsers.sysadmin, baseURL!);
-    await page.goto(`/admin/users/${id}`);
-    await page.getByRole("button", { name: "Disable account" }).click();
-    await page
-        .getByRole("alertdialog")
-        .getByRole("button", { name: "Disable" })
-        .click();
-    await page.getByRole("button", { name: "Enable account" }).click();
-    await expect(
-        page.getByRole("button", { name: "Disable account" }),
-    ).toBeVisible();
-    expect(await profileStatus(id)).toBe("invited");
-    await deleteTestUser(email);
 });
 
 test("the list opens the edit page, which shows the current assignments", async ({

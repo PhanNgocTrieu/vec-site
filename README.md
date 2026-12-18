@@ -139,9 +139,9 @@ Làm sau mỗi lần đổi cấu hình đăng nhập, và trước khi mời ng
 Nội dung cần làm: `specs/spec-structure.md`. Menu có 6 phần, mỗi phần thu gọn được (bấm tên phần), phần của trang đang mở tự mở; trên máy tính có nút ẩn menu ở đầu thanh trên. Phần không có mục nào với người đang đăng nhập thì ẩn.
 
 - **Dashboard** (`/admin`).
-- **Management**: Tín hữu (`/admin/people`), Tổng quan tài chính, Sổ quỹ, Báo cáo tài chính, Cài đặt tài chính.
-- **Operation**: Ban ngành (`/admin/departments`), Sự kiện (`/admin/events`), Nhóm nhỏ (`/admin/cell-groups`).
-- **Invoice**: Đề nghị chi (`/admin/finance/requests`).
+- **Management**: Tín hữu (`/admin/people`), Tổng quan tài chính, Sổ quỹ, Báo cáo tài chính, Cài đặt tài chính, Ban ngành (`/admin/departments`), Sự kiện (`/admin/events`), Nhóm nhỏ (`/admin/cell-groups`).
+- **Operation** (chưa có trang): Post, Ministries, Resources, Calendar.
+- **Invoice**: Đề nghị chi (`/admin/invoices`).
 - **Settings** (chỉ Quản trị hệ thống): Người dùng (`/admin/users`).
 
 Tên người dùng trên thanh trên dẫn tới Thông tin cá nhân (`/admin/account`): ai có tài khoản gắn hồ sơ cũng tự sửa được thông tin cơ bản của mình.
@@ -151,7 +151,7 @@ Tên người dùng trên thanh trên dẫn tới Thông tin cá nhân (`/admin/
 | Xem tín hữu, nhóm, sự kiện, tài chính; gửi đề nghị chi | Mọi người dùng trang quản trị |
 | Thêm, sửa hồ sơ tín hữu; quản lý ban ngành, nhóm nhỏ (kể cả giờ nhóm) và thành viên; quản lý sự kiện | Head Unit, Core Team Leader, Core Team, Quản trị hệ thống |
 | Ghi sổ, cài đặt quỹ, duyệt và chi đề nghị | Head Unit, Core Team Leader, Core Team, Quản trị hệ thống (hướng dẫn: [docs/finance/huong-dan-thu-quy.md](docs/finance/huong-dan-thu-quy.md)) |
-| Mời, sửa quyền, vô hiệu hóa người dùng; gắn tài khoản với hồ sơ | Quản trị hệ thống |
+| Mời, sửa quyền, xóa người dùng (người bị xóa không đăng nhập được nữa; muốn vào lại thì mời lại); gắn tài khoản với hồ sơ | Quản trị hệ thống |
 
 Không bao giờ xóa dữ liệu tài chính: hủy kèm lý do, hoặc ngưng dùng. Một người tham gia bao nhiêu ban ngành, nhóm nhỏ cũng được.
 

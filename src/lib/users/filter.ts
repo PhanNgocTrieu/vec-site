@@ -4,7 +4,7 @@
  * JavaScript.
  */
 
-export const USER_STATUSES = ["invited", "active", "disabled"] as const;
+export const USER_STATUSES = ["invited", "active"] as const;
 export type UserStatus = (typeof USER_STATUSES)[number];
 
 export type UserFilters = {

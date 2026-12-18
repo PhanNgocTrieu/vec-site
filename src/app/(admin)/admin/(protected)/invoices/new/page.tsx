@@ -24,9 +24,7 @@ export default async function NewRequestPage() {
             <PageHeader
                 title={t("newTitle")}
                 description={t("newIntro")}
-                crumbs={[
-                    { label: t("title"), href: "/admin/finance/requests" },
-                ]}
+                crumbs={[{ label: t("title"), href: "/admin/invoices" }]}
             />
             <RequestForm groups={options} />
         </section>

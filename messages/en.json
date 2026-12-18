@@ -292,7 +292,6 @@
             "code_invalid": "This code is wrong or has expired. Check it, or send a new code.",
             "link_invalid": "This sign-in link is invalid or has expired. Enter your email to get a new code.",
             "not_invited": "This account cannot sign in. Ask the church administrator for an invitation.",
-            "disabled": "This account has been disabled. Contact the church administrator.",
             "google_failed": "Google sign-in could not start. Try again, or sign in with your email.",
             "session_ended": "Your session has ended, for example because you signed out on every device. Sign in again."
         }
@@ -352,10 +351,12 @@
         },
         "statuses": {
             "invited": "Invited",
-            "active": "Active",
-            "disabled": "Disabled"
+            "active": "Active"
         },
-        "personRecord": "Person record: {name}"
+        "personRecord": "Person record: {name}",
+        "done": {
+            "removed": "User removed."
+        }
     },
     "Invite": {
         "title": "Invite a user",
@@ -384,10 +385,10 @@
         }
     },
     "UserEdit": {
+        "title": "Edit user",
         "you": "This is you",
         "invitedAt": "Invited",
         "activatedAt": "First sign-in",
-        "disabledAt": "Disabled",
         "editHeading": "Access",
         "fullName": "Full name",
         "position": "Position",
@@ -397,25 +398,23 @@
         "saving": "Saving…",
         "saved": "Saved. The new access applies from their next page load.",
         "appliesNextLoad": "Changes apply from the person's next page load.",
-        "statusHeading": "Account",
-        "disableHint": "A disabled person cannot sign in, and is signed out at their next action. Their name stays in the history.",
-        "enableHint": "This account is disabled. Enabling it lets the person sign in again with the same access.",
-        "disable": "Disable account",
-        "enable": "Enable account",
-        "confirmTitle": "Disable {name}?",
-        "confirmText": "They will be signed out at their next action and cannot sign in until the account is enabled again. Nothing is deleted.",
-        "confirmSelf": "This is your own account. You will be signed out and cannot sign in until another user manager enables it again.",
-        "confirmDisable": "Disable",
+        "confirmTitle": "Remove {name} from the admin?",
+        "confirmText": "Their account is deleted: they cannot sign in any more. Records they made stay, without their name. This cannot be undone; to let them back, invite them again.",
         "cancel": "Cancel",
         "errors": {
             "nameRequired": "Enter the name.",
             "nameTooLong": "The name is too long (at most 120 characters).",
             "positionRequired": "Choose a position.",
             "invalid": "Some fields are not valid. Check the form and try again.",
-            "notFound": "This user no longer exists.",
+            "notFound": "This user is no longer in the list.",
             "lastManager": "Not saved: nobody else would be able to manage users. First give another active person the System admin responsibility.",
-            "failed": "Could not save. Nothing was changed. Please try again."
-        }
+            "failed": "Could not save. Nothing was changed. Please try again.",
+            "self": "You cannot remove your own account."
+        },
+        "removeHeading": "Remove from the admin",
+        "removeHint": "They can no longer sign in, and an open session ends at their next page load. What they recorded stays. To let them back, invite them again.",
+        "remove": "Remove user",
+        "confirmRemove": "Remove"
     },
     "Members": {
         "title": "Members",

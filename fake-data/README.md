@@ -25,7 +25,7 @@
 | `tai-khoan-thu.md` | Danh sách tài khoản thử để đăng nhập trang quản trị ở máy local, cách lấy mã đăng nhập, mỗi tài khoản dùng để thử gì |
 | `fixtures/emails.ts` | Hàm `fakeEmail()` tạo email giả đuôi `@vision-fake.test`; dùng cho mọi email trong test |
 | `fixtures/users.ts` | Danh sách tài khoản thử (UUID, email, chức vụ, nhiệm vụ, trạng thái, ngôn ngữ) cho Playwright. **Phải khớp** với `seed/01-users.sql` |
-| `seed/01-users.sql` | 13 tài khoản thử trong Supabase Auth và `profiles` (bảng bên dưới) |
+| `seed/01-users.sql` | 12 tài khoản thử trong Supabase Auth và `profiles` (bảng bên dưới) |
 | `seed/03-members.sql` | Người giả (`bbbbbbbb-…-0000000000NN`), bốn người gắn với tài khoản thử |
 | `seed/04-groups.sql` | Nhóm nhỏ giả (`dddddddd-…`) và thành viên của ban ngành, nhóm nhỏ |
 | `seed/10-finance.sql` | Quỹ, tài khoản tiền, loại thu chi, bút toán (tháng 11/2026, có một khoản đã hủy) và đề nghị chi giả (`eeeeeeee-…`) |
@@ -49,7 +49,6 @@ Quyền chỉ đến từ chức vụ, trừ `sysadmin` (nhiệm vụ System adm
 | 08 | `counter` | Staff | | active | vi | Như Staff, giao diện tiếng Việt |
 | 09 | `sysadmin` | Staff | System admin | active | en | Mọi quyền, kể cả quản lý người dùng |
 | 10 | `multi` | Staff | | active | en | Như Staff |
-| 11 | `disabled` | Deacon | | disabled | en | Bị vô hiệu hóa (cả trong Supabase Auth): không đăng nhập được, không có quyền |
 | 12 | `invited` | Leader | | invited | en | Đã mời, chưa đăng nhập lần nào: chưa có quyền |
 | 13 | `coreleader` | Core Team Leader | | active | en | Như Head Unit. Gắn với hồ sơ giả Võ Văn Dũng |
 

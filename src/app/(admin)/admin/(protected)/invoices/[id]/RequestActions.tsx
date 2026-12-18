@@ -26,7 +26,11 @@ import {
     type PayRequestInput,
 } from "@/lib/validation/finance";
 import { cn } from "@/lib/utils";
-import { FormAlert, SelectField, TextField } from "../../settings/fields";
+import {
+    FormAlert,
+    SelectField,
+    TextField,
+} from "../../finance/settings/fields";
 import { cancelRequest, payRequest, reviewRequest } from "../actions";
 
 type AnyResult = { ok: true } | { ok: false; error: string };
@@ -47,7 +51,7 @@ function useRun(id: string) {
                 const res = await action();
                 if (!res.ok) return setError(res.error);
                 after?.();
-                router.replace(`/admin/finance/requests/${id}?done=${done}`);
+                router.replace(`/admin/invoices/${id}?done=${done}`);
             } catch {
                 setError("network");
             }

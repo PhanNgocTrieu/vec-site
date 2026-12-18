@@ -2,11 +2,11 @@ import { NextResponse, type NextRequest } from "next/server";
 import { LOGIN_PATH } from "@/lib/auth/permissions";
 import { createClient } from "@/lib/supabase/server";
 
-const REASONS = ["disabled", "not_invited"];
+const REASONS = ["not_invited"];
 
 /**
- * Ends the session of an account that may no longer use the admin (disabled, or no
- * profile), then shows the reason on the login page. Server components cannot change
+ * Ends the session of an account that may no longer use the admin (no active
+ * profile, for example removed), then shows the reason on the login page. Server components cannot change
  * cookies, so requireActiveUser() redirects here.
  */
 export async function GET(request: NextRequest) {

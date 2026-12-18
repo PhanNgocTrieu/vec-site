@@ -93,7 +93,7 @@ export default async function ExpenseRequestsPage() {
                     {items.map((r) => (
                         <RowCard key={r.id} className="p-0">
                             <Link
-                                href={`/admin/finance/requests/${r.id}`}
+                                href={`/admin/invoices/${r.id}`}
                                 className="hover:bg-muted/50 focus-visible:ring-ring flex min-h-12 items-center gap-3 px-4 py-3 focus-visible:ring-2 focus-visible:outline-none"
                             >
                                 <div className="flex min-w-0 flex-1 flex-col gap-1">
@@ -145,7 +145,7 @@ export default async function ExpenseRequestsPage() {
                 actions={
                     create && (
                         <Button asChild className="h-10 px-4">
-                            <Link href="/admin/finance/requests/new">
+                            <Link href="/admin/invoices/new">
                                 <Plus aria-hidden />
                                 {t("add")}
                             </Link>

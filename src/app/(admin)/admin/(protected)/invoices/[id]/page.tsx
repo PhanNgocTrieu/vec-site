@@ -13,7 +13,7 @@ import { formatMoment } from "@/lib/finance/format";
 import { formatVnd, formatVndNumber } from "@/lib/finance/money";
 import { todayInVietnam } from "@/lib/finance/periods";
 import { createClient } from "@/lib/supabase/server";
-import { ledgerChoices } from "../../ledger/data";
+import { ledgerChoices } from "../../finance/ledger/data";
 import {
     REQUEST_COLUMNS,
     groupNames,
@@ -46,7 +46,7 @@ const DONE = [
  */
 export default async function ExpenseRequestPage({
     params,
-}: PageProps<"/admin/finance/requests/[id]">) {
+}: PageProps<"/admin/invoices/[id]">) {
     const user = await requireAnyPermission([
         "expense_requests.create",
         "expense_requests.review",
@@ -159,9 +159,7 @@ export default async function ExpenseRequestPage({
         <section className="flex max-w-3xl flex-col gap-6">
             <PageHeader
                 title={req.purpose}
-                crumbs={[
-                    { label: t("title"), href: "/admin/finance/requests" },
-                ]}
+                crumbs={[{ label: t("title"), href: "/admin/invoices" }]}
                 meta={
                     <StatusBadge
                         domain="expenseRequest"

@@ -16,7 +16,7 @@ import {
     type ExpenseRequestInput,
 } from "@/lib/validation/finance";
 import { cn } from "@/lib/utils";
-import { FormAlert, SelectField, TextField } from "../settings/fields";
+import { FormAlert, SelectField, TextField } from "../finance/settings/fields";
 import { submitRequest } from "./actions";
 
 type Group = { id: string; kind: string; name: string };
@@ -55,7 +55,7 @@ export function RequestForm({ groups }: { groups: Group[] }) {
                 if (!res.ok) return setError(res.error);
                 const { id, fileError } = res.value;
                 router.push(
-                    `/admin/finance/requests/${id}?done=${fileError ? "sentNoFile" : "sent"}`,
+                    `/admin/invoices/${id}?done=${fileError ? "sentNoFile" : "sent"}`,
                 );
             } catch {
                 setError("network");

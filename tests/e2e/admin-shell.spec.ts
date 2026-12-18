@@ -7,13 +7,12 @@ import {
     createTestUser,
     deleteTestUser,
     profileLocale,
-    updateProfile,
     userMetadata,
 } from "./helpers/test-users";
 
 // 001 T019: admin shell. Menu by permission, forbidden page, Staff without a
 // responsibility, mobile drawer, header (name, language, sign-out), and accounts
-// disabled while signed in (spec US3, US5; plan sections 4.2, 4.3).
+// removed while signed in.
 test.skip(!process.env.SUPABASE_SECRET_KEY, "needs Supabase local");
 
 const DASHBOARD = "/admin";
@@ -24,7 +23,7 @@ const DEPARTMENTS = "/admin/departments";
 const EVENTS = "/admin/events";
 const FINANCE = "/admin/finance";
 const LEDGER = "/admin/finance/ledger";
-const REQUESTS = "/admin/finance/requests";
+const REQUESTS = "/admin/invoices";
 const REPORTS = "/admin/finance/reports";
 const FINANCE_SETTINGS = "/admin/finance/settings";
 
@@ -282,7 +281,7 @@ test("menu sections fold, open with the current page and stay as left (010 US7)"
     // Opening Invoice and going to its page: both stay open.
     await openMenuSection(aside, "Invoice");
     await aside.getByRole("link", { name: "Expense requests" }).click();
-    await expect(page).toHaveURL(/\/admin\/finance\/requests$/);
+    await expect(page).toHaveURL(/\/admin\/invoices$/);
     await expect(heading("Invoice")).toHaveAttribute("aria-expanded", "true");
     await expect(heading("Management")).toHaveAttribute(
         "aria-expanded",
@@ -399,12 +398,12 @@ test("the header shows the name, switches language and signs out", async ({
     await deleteTestUser(email);
 });
 
-test("an account disabled while signed in is signed out on its next step", async ({
+test("an account removed while signed in is signed out on its next step", async ({
     page,
     context,
     baseURL,
 }, testInfo) => {
-    const email = fakeEmail(`shell-disabled-${testInfo.project.name}`);
+    const email = fakeEmail(`shell-removed-${testInfo.project.name}`);
     const id = await createTestUser(email);
     await signInAs(context, { email, id }, baseURL!);
     await page.goto("/admin");
@@ -412,22 +411,15 @@ test("an account disabled while signed in is signed out on its next step", async
         page.getByRole("heading", { name: "Dashboard" }),
     ).toBeVisible();
 
-    await updateProfile(id, {
-        status: "disabled",
-        disabled_at: new Date().toISOString(),
-    });
+    // Removed (the Auth account and its profile are deleted) while the session is open.
+    await deleteTestUser(email);
     // Next step: the link to personal information in the header (client-side navigation).
     await page
         .getByRole("banner")
         .getByRole("link", { name: /personal information/ })
         .click();
-    await expect(page).toHaveURL(/\/admin\/login\?error=disabled$/);
-    await expect(page.getByRole("main").getByRole("alert")).toHaveText(
-        "This account has been disabled. Contact the church administrator.",
-    );
+    await expect(page).toHaveURL(/\/admin\/login\?error=not_invited$/);
     // The session is gone, not just hidden.
-    await updateProfile(id, { status: "active", disabled_at: null });
     await page.goto("/admin");
     await expect(page).toHaveURL(/\/admin\/login$/);
-    await deleteTestUser(email);
 });

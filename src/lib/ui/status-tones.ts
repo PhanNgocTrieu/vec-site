@@ -15,7 +15,7 @@ export type Tone = (typeof TONES)[number];
 
 export const STATUS_TONES = {
     /** Admin accounts (001). */
-    user: { invited: "warning", active: "success", disabled: "neutral" },
+    user: { invited: "warning", active: "success" },
     /** A person's activity in the church (004). */
     activity: { active: "success", moved_away: "neutral", deceased: "neutral" },
     /** Member change requests (004 US11). */

@@ -28,7 +28,7 @@ test("a lead asks, a Core Team member approves, the Head Unit pays, the lead see
 }, testInfo) => {
     const purpose = `Two microphones ${testInfo.project.name}-${Date.now()}`;
     await signInAs(context, fakeUsers.leader, baseURL!);
-    await page.goto("/admin/finance/requests");
+    await page.goto("/admin/invoices");
     await page.getByRole("link", { name: "New request" }).click();
     await hydrated(page, "main form");
     await page.getByRole("button", { name: "Send the request" }).click();
@@ -50,7 +50,7 @@ test("a lead asks, a Core Team member approves, the Head Unit pays, the lead see
         baseURL!,
     );
     try {
-        await reviewer.page.goto("/admin/finance/requests");
+        await reviewer.page.goto("/admin/invoices");
         await reviewer.page
             .getByRole("region", { name: /^Chờ bạn duyệt/ })
             .getByRole("link", { name: new RegExp(purpose) })
@@ -76,7 +76,7 @@ test("a lead asks, a Core Team member approves, the Head Unit pays, the lead see
         baseURL!,
     );
     try {
-        await payer.page.goto(`/admin/finance/requests/${id}`);
+        await payer.page.goto(`/admin/invoices/${id}`);
         await hydrated(payer.page, "#request-pay");
         await expect(field(payer.page, "Amount paid (VND)")).toHaveValue(
             "1,200,000",
@@ -111,7 +111,7 @@ test("a lead asks, a Core Team member approves, the Head Unit pays, the lead see
     });
 
     // The lead sees it paid, with its ledger entry (every admin user reads finance).
-    await page.goto(`/admin/finance/requests/${id}`);
+    await page.goto(`/admin/invoices/${id}`);
     await expect(page.getByRole("main")).toContainText("Paid");
     await expect(page.getByRole("main")).toContainText("Paid by");
     await expect(
@@ -133,7 +133,7 @@ test("a rejected request shows its reason to the person who asked", async ({
     expect(sent.error).toBeNull();
 
     await signInAs(context, fakeUsers.deacon, baseURL!);
-    await page.goto(`/admin/finance/requests/${sent.data}`);
+    await page.goto(`/admin/invoices/${sent.data}`);
     await hydrated(page, "#request-review");
     await page.getByRole("button", { name: "Từ chối", exact: true }).click();
     await page.getByRole("button", { name: "Từ chối đề nghị" }).click();
@@ -166,7 +166,7 @@ test("nobody reviews their own request", async ({
     expect(sent.error).toBeNull();
 
     await signInAs(context, fakeUsers.deacon, baseURL!);
-    await page.goto(`/admin/finance/requests/${sent.data}`);
+    await page.goto(`/admin/invoices/${sent.data}`);
     await expect(page.getByRole("main")).toContainText("Bạn hủy được");
     await expect(
         page.getByRole("button", { name: "Duyệt", exact: true }),

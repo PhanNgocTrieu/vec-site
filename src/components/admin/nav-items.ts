@@ -97,7 +97,7 @@ export const NAV_ITEMS: readonly (NavItem & {
     // Requests from departments and cell groups, approved by the leadership (3.4).
     {
         key: "expenseRequests",
-        href: "/admin/finance/requests",
+        href: "/admin/invoices",
         section: "invoice",
         permission: ["expense_requests.create", "expense_requests.review"],
     },
@@ -134,7 +134,7 @@ export function navSections(
 
 /**
  * The entry to mark as the current page: the one whose link is the page itself or the
- * longest one the page sits under, so /admin/finance/requests marks Expense requests and
+ * longest one the page sits under, so /admin/finance/ledger marks Ledger and
  * not also Finance overview (/admin/finance). The dashboard (/admin) only on itself.
  */
 export function currentNavHref(

@@ -331,6 +331,10 @@ CREATE OR REPLACE FUNCTION "public"."events_before_write"() RETURNS "trigger"
     SET "search_path" TO ''
     AS $_$
 begin
+    if tg_op = 'UPDATE' and public.removing_user() then
+        -- remove_user(): ON DELETE SET NULL clears who did it; nothing else changes.
+        return new;
+    end if;
     if tg_op = 'INSERT' then
         new.version := 1;
         new.created_by := coalesce(new.created_by, auth.uid());
@@ -352,6 +356,10 @@ CREATE OR REPLACE FUNCTION "public"."expense_requests_before_write"() RETURNS "t
     SET "search_path" TO ''
     AS $$
 begin
+    if tg_op = 'UPDATE' and public.removing_user() then
+        -- remove_user(): ON DELETE SET NULL clears who did it; nothing else changes.
+        return new;
+    end if;
     if not public.finance_internal() then
         raise exception 'Use the expense request functions' using errcode = '42501';
     end if;
@@ -396,6 +404,10 @@ CREATE OR REPLACE FUNCTION "public"."finance_before_write"() RETURNS "trigger"
     SET "search_path" TO ''
     AS $$
 begin
+    if tg_op = 'UPDATE' and public.removing_user() then
+        -- remove_user(): ON DELETE SET NULL clears who did it; nothing else changes.
+        return new;
+    end if;
     if tg_op = 'INSERT' then
         new.version := 1;
         new.created_by := coalesce(new.created_by, auth.uid());
@@ -615,6 +627,10 @@ CREATE OR REPLACE FUNCTION "public"."finance_transactions_guard"() RETURNS "trig
 declare
     category_direction text;
 begin
+    if tg_op = 'UPDATE' and public.removing_user() then
+        -- remove_user(): ON DELETE SET NULL clears who did it; nothing else changes.
+        return new;
+    end if;
     if tg_op = 'UPDATE' then
         if old.voided_at is not null then
             raise exception 'A voided transaction cannot change' using errcode = '55000';
@@ -1347,6 +1363,45 @@ ALTER FUNCTION "public"."update_my_person"("p_values" "jsonb", "p_version" integ
 
 COMMENT ON FUNCTION "public"."update_my_person"("p_values" "jsonb", "p_version" integer) IS 'The signed-in user edits the basic details of their own person record (004 US14, plan D29): name, other name, gender, birth date, phone, email, address. Returns the new version; 40001 when the form is stale.';
 
+CREATE OR REPLACE FUNCTION "public"."removing_user"() RETURNS boolean
+    LANGUAGE "sql" STABLE
+    SET "search_path" TO ''
+    AS $$
+    select coalesce(current_setting('users.removing', true), '') = 'on';
+$$;
+
+ALTER FUNCTION "public"."removing_user"() OWNER TO "postgres";
+
+COMMENT ON FUNCTION "public"."removing_user"() IS 'True inside remove_user(): triggers let ON DELETE SET NULL clear who-columns.';
+
+CREATE OR REPLACE FUNCTION "public"."remove_user"("p_user_id" "uuid") RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+    if not (select public.has_permission('users.manage')) then
+        raise exception 'You cannot remove users' using errcode = '42501';
+    end if;
+    if p_user_id = (select auth.uid()) then
+        raise exception 'You cannot remove yourself' using errcode = '42501';
+    end if;
+    if not exists (select 1 from public.profiles p where p.id = p_user_id) then
+        raise exception 'User not found' using errcode = 'P0002';
+    end if;
+    -- Deleting the Auth account deletes the profile, its responsibilities, sessions and
+    -- refresh tokens (cascade); records they made keep a NULL author ("a former user").
+    -- The audit log keeps the profile row and who removed it. The last user manager
+    -- cannot be removed (ensure_user_manager_remains, at commit).
+    perform set_config('users.removing', 'on', true);
+    delete from auth.users u where u.id = p_user_id;
+    perform set_config('users.removing', 'off', true);
+end;
+$$;
+
+ALTER FUNCTION "public"."remove_user"("p_user_id" "uuid") OWNER TO "postgres";
+
+COMMENT ON FUNCTION "public"."remove_user"("p_user_id" "uuid") IS 'Removes a user from the admin (users.manage): deletes the Auth account. To come back they are invited again.';
+
 CREATE OR REPLACE FUNCTION "public"."update_user_access"("target_user_id" "uuid", "new_full_name" "text", "new_position_code" "text", "new_responsibility_codes" "text"[]) RETURNS "void"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -1756,19 +1811,18 @@ CREATE TABLE IF NOT EXISTS "public"."profiles" (
     "invited_by" "uuid",
     "invited_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "activated_at" timestamp with time zone,
-    "disabled_at" timestamp with time zone,
     "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     CONSTRAINT "profiles_full_name_check" CHECK (("length"(TRIM(BOTH FROM "full_name")) > 0)),
     CONSTRAINT "profiles_locale_check" CHECK (("locale" = ANY (ARRAY['en'::"text", 'vi'::"text"]))),
-    CONSTRAINT "profiles_status_check" CHECK (("status" = ANY (ARRAY['invited'::"text", 'active'::"text", 'disabled'::"text"])))
+    CONSTRAINT "profiles_status_check" CHECK (("status" = ANY (ARRAY['invited'::"text", 'active'::"text"])))
 );
 
 ALTER TABLE "public"."profiles" OWNER TO "postgres";
 
 COMMENT ON COLUMN "public"."profiles"."email" IS 'Copied from auth.users.email.';
 
-COMMENT ON COLUMN "public"."profiles"."status" IS 'invited → active (first sign-in) → disabled. Only active users have permissions.';
+COMMENT ON COLUMN "public"."profiles"."status" IS 'invited → active (first sign-in). Removing a user deletes the account (remove_user()). Only active users have permissions.';
 
 CREATE TABLE IF NOT EXISTS "public"."responsibilities" (
     "code" "text" NOT NULL,
@@ -2417,6 +2471,14 @@ GRANT ALL ON FUNCTION "public"."unlinked_accounts"() TO "service_role";
 REVOKE ALL ON FUNCTION "public"."update_my_person"("p_values" "jsonb", "p_version" integer) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."update_my_person"("p_values" "jsonb", "p_version" integer) TO "authenticated";
 GRANT ALL ON FUNCTION "public"."update_my_person"("p_values" "jsonb", "p_version" integer) TO "service_role";
+
+REVOKE ALL ON FUNCTION "public"."remove_user"("p_user_id" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."remove_user"("p_user_id" "uuid") TO "authenticated";
+GRANT ALL ON FUNCTION "public"."remove_user"("p_user_id" "uuid") TO "service_role";
+
+REVOKE ALL ON FUNCTION "public"."removing_user"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."removing_user"() TO "authenticated";
+GRANT ALL ON FUNCTION "public"."removing_user"() TO "service_role";
 
 REVOKE ALL ON FUNCTION "public"."update_user_access"("target_user_id" "uuid", "new_full_name" "text", "new_position_code" "text", "new_responsibility_codes" "text"[]) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."update_user_access"("target_user_id" "uuid", "new_full_name" "text", "new_position_code" "text", "new_responsibility_codes" "text"[]) TO "authenticated";

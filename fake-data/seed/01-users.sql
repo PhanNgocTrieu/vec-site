@@ -1,5 +1,5 @@
 -- FAKE DATA ONLY. Loaded by `pnpm db:reset` (local) and on staging. Never on production.
--- Test accounts: one per position, a System admin, plus edge cases (disabled, invited).
+-- Test accounts: one per position, a System admin, plus an edge case (invited).
 -- Some keep the names of former responsibilities (treasurer, secretary...): they now
 -- hold only their position.
 -- Every email ends in @vision-fake.test; UUIDs are fixed so tests can reference them
@@ -26,7 +26,6 @@ insert into fake_users (id, email, full_name, position_code, status, locale) val
     ('aaaaaaaa-0000-4000-8000-000000000008', 'counter@vision-fake.test', 'Fake Offering Counter', 'staff', 'active', 'vi'),
     ('aaaaaaaa-0000-4000-8000-000000000009', 'sysadmin@vision-fake.test', 'Fake System Admin', 'staff', 'active', 'en'),
     ('aaaaaaaa-0000-4000-8000-000000000010', 'multi@vision-fake.test', 'Fake Media And Counter', 'staff', 'active', 'en'),
-    ('aaaaaaaa-0000-4000-8000-000000000011', 'disabled@vision-fake.test', 'Fake Disabled Deacon', 'deacon', 'disabled', 'en'),
     ('aaaaaaaa-0000-4000-8000-000000000012', 'invited@vision-fake.test', 'Fake Invited Leader', 'leader', 'invited', 'en'),
     -- Linked to Võ Văn Dũng (03-members.sql).
     ('aaaaaaaa-0000-4000-8000-000000000013', 'coreleader@vision-fake.test', 'Fake Core Team Leader', 'core_team_leader', 'active', 'en');
@@ -34,7 +33,7 @@ insert into fake_users (id, email, full_name, position_code, status, locale) val
 -- Supabase Auth users (email sign-in by code works for active accounts in Mailpit).
 insert into auth.users (
     instance_id, id, aud, role, email, encrypted_password,
-    email_confirmed_at, invited_at, banned_until,
+    email_confirmed_at, invited_at,
     confirmation_token, recovery_token, email_change_token_new, email_change,
     raw_app_meta_data, raw_user_meta_data, created_at, updated_at
 )
@@ -42,7 +41,6 @@ select
     '00000000-0000-0000-0000-000000000000', id, 'authenticated', 'authenticated', email, '',
     case when status = 'invited' then null else now() end,
     now(),
-    case when status = 'disabled' then '2999-01-01'::timestamptz end,
     '', '', '', '',
     '{"provider": "email", "providers": ["email"]}'::jsonb,
     jsonb_build_object('full_name', full_name, 'locale', locale),
@@ -58,14 +56,13 @@ from fake_users;
 
 insert into public.profiles (
     id, full_name, email, position_code, locale, status,
-    invited_by, invited_at, activated_at, disabled_at
+    invited_by, invited_at, activated_at
 )
 select
     id, full_name, email, position_code, locale, status,
     case when id <> 'aaaaaaaa-0000-4000-8000-000000000009' then 'aaaaaaaa-0000-4000-8000-000000000009'::uuid end,
     now(),
-    case when status in ('active', 'disabled') then now() end,
-    case when status = 'disabled' then now() end
+    case when status = 'active' then now() end
 from fake_users;
 
 insert into public.user_responsibilities (user_id, responsibility_code) values

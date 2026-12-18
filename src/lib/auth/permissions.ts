@@ -31,7 +31,7 @@ export type Permission =
 
 export const LOGIN_PATH = "/admin/login";
 export const FORBIDDEN_PATH = "/admin/forbidden";
-/** Ends the session and shows the reason on the login page (`?reason=disabled|not_invited`). */
+/** Ends the session and shows the reason on the login page (`?reason=not_invited`). */
 export const SIGN_OUT_PATH = "/admin/auth/sign-out";
 
 export type ActiveUser = CurrentUser & { profile: CurrentProfile };
@@ -58,16 +58,15 @@ export async function checkPermission(
 
 /**
  * A signed-in user with an active profile, whatever their permissions (the admin layout,
- * the dashboard, the account page). Signed out → login page. Disabled, or no profile →
- * the session is ended and the login page says why (also when an account is disabled
- * while its session is still open).
+ * the dashboard, the account page). Signed out → login page. No active profile (never
+ * invited, or removed while their session was still open) → the session is ended and the
+ * login page says why.
  */
 export async function requireActiveUser(): Promise<ActiveUser> {
     const user = await getCurrentUser();
     if (!user) redirect(LOGIN_PATH);
-    const status = user.profile?.status;
-    if (status !== "active" || !user.profile) {
-        const reason = status === "disabled" ? "disabled" : "not_invited";
+    if (user.profile?.status !== "active" || !user.profile) {
+        const reason = "not_invited";
         // A server action can end the session itself. A page cannot change cookies, so it
         // goes through the sign-out route; a server action cannot use that route (the
         // browser would stay on its URL without following its redirect).
