@@ -688,7 +688,24 @@
                 "7": "Chủ Nhật"
             }
         },
-        "addInFunctions": "Thêm hoặc xoá ban ngành ở <link>Functions → Danh mục ban ngành</link>."
+        "addInFunctions": "Thêm hoặc xoá ban ngành ở <link>Functions → Danh mục ban ngành</link>.",
+        "addMemberButton": "Thêm thành viên",
+        "addMemberIntro": "Tìm người theo tên, rồi chọn vai trò trong nhóm.",
+        "editInfo": "Sửa thông tin",
+        "archiveHeading": "Lưu trữ",
+        "noMembersHint": "Thêm người đầu tiên bằng nút “Thêm thành viên” ở trên.",
+        "sinceDate": "Từ {date}",
+        "columns": {
+            "member": "Thành viên",
+            "since": "Tham gia từ",
+            "actions": "Thao tác"
+        },
+        "info": {
+            "title": "Thông tin",
+            "memberCount": "Số thành viên",
+            "leads": "Trưởng nhóm",
+            "noDescription": "Chưa có mô tả."
+        }
     },
     "AccountLink": {
         "linkedTo": "Đã gắn với tài khoản {name}.",
@@ -1320,7 +1337,9 @@
             "endsAt": "Kết thúc (không bắt buộc)",
             "audience": "Dành cho",
             "published": "Đã đăng",
-            "description": "Mô tả"
+            "description": "Mô tả",
+            "time": "Thời gian",
+            "status": "Trạng thái"
         },
         "timeHint": "Giờ Việt Nam.",
         "audienceChoose": "Chọn…",
@@ -1329,7 +1348,6 @@
         "save": "Lưu",
         "add": "Thêm sự kiện",
         "cancel": "Quay lại",
-        "lifecycleHeading": "Hủy hoặc xóa",
         "restore": "Khôi phục sự kiện",
         "restoreTitle": "Khôi phục sự kiện này?",
         "restoreBody": "Sự kiện hiện lại như dự kiến.",
@@ -1338,7 +1356,13 @@
         "cancelBody": "Sự kiện vẫn ở đây, được đánh dấu đã hủy.",
         "delete": "Xóa sự kiện",
         "deleteTitle": "Xóa sự kiện này?",
-        "deleteBody": "Sự kiện sẽ bị xóa. Không thể hoàn tác."
+        "deleteBody": "Sự kiện sẽ bị xóa. Không thể hoàn tác.",
+        "edit": "Sửa",
+        "moreActions": "Thao tác khác cho {title}",
+        "menu": { "cancel": "Hủy", "restore": "Khôi phục", "delete": "Xóa" },
+        "infoTitle": "Thông tin",
+        "noDescription": "Chưa có mô tả.",
+        "cancelledNotice": "Sự kiện này đã huỷ. Sự kiện vẫn ở trong danh sách, có ghi đã huỷ."
     },
     "PublicEvents": {
         "title": "Sự kiện",
@@ -1727,5 +1751,15 @@
             "link": "Liên kết để đọc hoặc mua",
             "file": "Tệp PDF"
         }
+    },
+    "DateTime": {
+        "datePlaceholder": "dd/mm/yyyy",
+        "timePlaceholder": "hh:mm",
+        "openCalendar": "Mở lịch: {label}",
+        "openTimes": "Chọn giờ: {label}",
+        "times": "Các giờ cho {label}",
+        "timeOf": "{label}, giờ",
+        "today": "Hôm nay",
+        "clear": "Xoá"
     }
 }

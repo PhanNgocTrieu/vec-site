@@ -46,7 +46,7 @@ test("upload a record, find it, download it, edit and delete it", async ({
         mimeType: "application/pdf",
         buffer: PDF,
     });
-    await page.getByLabel("Ngày").fill("2026-12-06");
+    await page.getByLabel("Ngày", { exact: true }).fill("06/12/2026");
     await page.getByRole("button", { name: "Tải lên" }).click();
     await expect(page).toHaveURL(
         /\/admin\/documents\?part=record(&done=added)?$/,

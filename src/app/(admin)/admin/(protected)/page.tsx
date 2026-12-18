@@ -28,7 +28,7 @@ import {
     loadWeekEvents,
 } from "./data";
 
-/** Dashboard picture: a flat sample in public/images until a real photo replaces it. */
+/** Background of the greeting: a flat sample in public/images until a real photo replaces it. */
 const DASHBOARD_PICTURE = "/images/dashboard-hero.svg";
 
 // Admin pages render per request (see the admin layout).
@@ -138,8 +138,21 @@ export default async function AdminHome() {
 
     return (
         <div className="flex flex-col gap-8">
-            <header className="border-line bg-surface rounded-card grid overflow-hidden border md:grid-cols-[1fr_minmax(16rem,40%)]">
-                <div className="flex flex-col gap-3 p-6 md:p-8">
+            <header className="border-line bg-surface rounded-card relative overflow-hidden border">
+                {/* Background picture behind the greeting, as in the owner's design; a sample
+                    until the church has a photo of its own (owner, 2026-12-18). The surface
+                    colour covers its left part so the text keeps its contrast. */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                    src={DASHBOARD_PICTURE}
+                    alt=""
+                    className="absolute inset-0 size-full object-cover object-right"
+                />
+                <div
+                    aria-hidden
+                    className="from-surface via-surface/95 md:via-surface/90 to-surface/80 absolute inset-0 bg-linear-to-r md:via-45% md:to-transparent md:to-70%"
+                />
+                <div className="relative flex flex-col gap-3 p-6 md:max-w-[60%] md:p-8 lg:py-10">
                     <h1 className="text-gold-text font-sans text-xs font-semibold tracking-wide uppercase">
                         {tAdmin("dashboardTitle")}
                     </h1>
@@ -159,13 +172,6 @@ export default async function AdminHome() {
                         </time>
                     </p>
                 </div>
-                {/* Sample picture until the church has a photo of its own (owner, 2026-12-18). */}
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                    src={DASHBOARD_PICTURE}
-                    alt=""
-                    className="hidden h-full min-h-48 w-full object-cover md:block"
-                />
             </header>
 
             <section

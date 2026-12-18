@@ -688,7 +688,24 @@
                 "7": "Sunday"
             }
         },
-        "addInFunctions": "Add or delete departments in <link>Functions → Department list</link>."
+        "addInFunctions": "Add or delete departments in <link>Functions → Department list</link>.",
+        "addMemberButton": "Add member",
+        "addMemberIntro": "Find the person by name, then choose their role in the group.",
+        "editInfo": "Edit information",
+        "archiveHeading": "Archive",
+        "noMembersHint": "Add the first one with “Add member” at the top.",
+        "sinceDate": "Since {date}",
+        "columns": {
+            "member": "Member",
+            "since": "Since",
+            "actions": "Actions"
+        },
+        "info": {
+            "title": "Information",
+            "memberCount": "Members",
+            "leads": "Lead",
+            "noDescription": "No description yet."
+        }
     },
     "AccountLink": {
         "linkedTo": "Linked to the account {name}.",
@@ -1320,7 +1337,9 @@
             "endsAt": "Ends (optional)",
             "audience": "Who it is for",
             "published": "Published",
-            "description": "Description"
+            "description": "Description",
+            "time": "Time",
+            "status": "Status"
         },
         "timeHint": "Vietnam time.",
         "audienceChoose": "Choose…",
@@ -1329,7 +1348,6 @@
         "save": "Save",
         "add": "Add event",
         "cancel": "Go back",
-        "lifecycleHeading": "Cancel or delete",
         "restore": "Bring back the event",
         "restoreTitle": "Bring back this event?",
         "restoreBody": "It shows again as planned.",
@@ -1338,7 +1356,17 @@
         "cancelBody": "It stays here, marked cancelled.",
         "delete": "Delete the event",
         "deleteTitle": "Delete this event?",
-        "deleteBody": "The event is deleted. This cannot be undone."
+        "deleteBody": "The event is deleted. This cannot be undone.",
+        "edit": "Edit",
+        "moreActions": "More actions for {title}",
+        "menu": {
+            "cancel": "Cancel",
+            "restore": "Restore",
+            "delete": "Delete"
+        },
+        "infoTitle": "Details",
+        "noDescription": "No description yet.",
+        "cancelledNotice": "This event is cancelled. It stays in the lists, marked as cancelled."
     },
     "PublicEvents": {
         "title": "Events",
@@ -1727,5 +1755,15 @@
             "link": "Link to read or buy",
             "file": "PDF file"
         }
+    },
+    "DateTime": {
+        "datePlaceholder": "dd/mm/yyyy",
+        "timePlaceholder": "hh:mm",
+        "openCalendar": "Open calendar: {label}",
+        "openTimes": "Choose a time: {label}",
+        "times": "Times for {label}",
+        "timeOf": "{label}, time",
+        "today": "Today",
+        "clear": "Clear"
     }
 }

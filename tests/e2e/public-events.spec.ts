@@ -43,7 +43,7 @@ test("an event edited in the admin shows its new version on the public page", as
         );
 
         await signInAs(context, fakeUsers.pastoral, baseURL!);
-        await page.goto(`/admin/events/${event.id}`);
+        await page.goto(`/admin/events/${event.id}/edit`);
         await hydrated(page, "main form");
         const form = page.getByRole("form", { name: "Edit event" });
         await form

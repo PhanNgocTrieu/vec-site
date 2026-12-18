@@ -54,6 +54,7 @@ export const STATUS_TONES = {
     event: { draft: "neutral", published: "success", cancelled: "danger" },
     /** Posts, ministries and resources (spec 3.3, decision 22). */
     publish: { draft: "neutral", scheduled: "info", published: "success" },
+    groupRole: { lead: "info", deputy: "warning", member: "neutral" },
     /** Event registrations (005 US4). */
     registration: {
         registered: "success",

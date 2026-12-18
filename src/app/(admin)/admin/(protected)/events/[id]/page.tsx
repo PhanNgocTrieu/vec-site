@@ -9,16 +9,14 @@ import { StatusBadge } from "@/components/ui/status-badge";
 import { can, requirePermission } from "@/lib/auth/permissions";
 import { formatEventTime } from "@/lib/events/time";
 import { createClient } from "@/lib/supabase/server";
+import { cn } from "@/lib/utils";
 import {
-    audienceChoices,
     EVENT_COLUMNS,
     eventGroups,
     eventTitle,
-    formDefaults,
     groupName,
     type EventRow,
 } from "../data";
-import { EventForm } from "../EventForm";
 import { EventLifecycle } from "./EventLifecycle";
 
 // Admin pages render per request (see the admin layout).
@@ -29,7 +27,10 @@ export async function generateMetadata(): Promise<Metadata> {
     return { title: t("detailTitle") };
 }
 
-/** One event: its details (events.view); edit, cancel or delete with events.manage. */
+/**
+ * One event, to read (owner, 2026-12-18): its details in one card. With events.manage,
+ * "Edit" opens the edit page, and cancel or delete are in the ⋮ menu.
+ */
 export default async function EventPage({
     params,
 }: PageProps<"/admin/events/[id]">) {
@@ -66,18 +67,54 @@ export default async function EventPage({
             ? event.description_vi || event.description_en
             : event.description_en || event.description_vi) ?? null;
 
+    const title = eventTitle(event, locale);
+    const start = formatEventTime(event.starts_at, locale);
+    const when = event.ends_at
+        ? `${start} – ${formatEventTime(event.ends_at, locale)}`
+        : start;
+    const info: { label: string; value: React.ReactNode; wide?: boolean }[] = [
+        { label: t("fields.time"), value: when, wide: true },
+        { label: t("fields.location"), value: event.location || "—" },
+        { label: t("fields.audience"), value: audience },
+        {
+            label: t("fields.status"),
+            value: (
+                <StatusBadge
+                    domain="event"
+                    status={state}
+                    label={t(`state.${state}`)}
+                />
+            ),
+        },
+        { label: t("fields.slug"), value: event.slug },
+        {
+            label: t("fields.description"),
+            value: description || t("noDescription"),
+            wide: true,
+        },
+    ];
+
+    // One width for the header and the card, so they line up (owner, 2026-12-18).
     return (
         <div className="flex flex-col gap-6">
             <PageHeader
-                title={eventTitle(event, locale)}
+                title={title}
                 crumbs={[{ label: t("title"), href: "/admin/events" }]}
-                description={formatEventTime(event.starts_at, locale)}
+                description={when}
                 actions={
-                    <StatusBadge
-                        domain="event"
-                        status={state}
-                        label={t(`state.${state}`)}
-                    />
+                    canManage ? (
+                        <EventLifecycle
+                            id={event.id}
+                            title={title}
+                            cancelled={event.cancelled_at !== null}
+                        />
+                    ) : (
+                        <StatusBadge
+                            domain="event"
+                            status={state}
+                            label={t(`state.${state}`)}
+                        />
+                    )
                 }
             />
             <Suspense>
@@ -88,57 +125,42 @@ export default async function EventPage({
                     }}
                 />
             </Suspense>
-
-            {!canManage && (
-                <dl className="border-line bg-surface shadow-card rounded-card grid gap-x-6 gap-y-2 border p-4 text-sm sm:grid-cols-[auto_1fr] md:p-6">
-                    <dt className="text-muted-foreground">
-                        {t("fields.location")}
-                    </dt>
-                    <dd>{event.location || "—"}</dd>
-                    <dt className="text-muted-foreground">
-                        {t("fields.audience")}
-                    </dt>
-                    <dd>{audience}</dd>
-                    <dt className="text-muted-foreground">
-                        {t("fields.description")}
-                    </dt>
-                    <dd className="break-words whitespace-pre-line">
-                        {description || "—"}
-                    </dd>
-                </dl>
+            {event.cancelled_at && (
+                <p className="bg-danger-bg text-danger-fg rounded-md p-3 text-sm">
+                    {t("cancelledNotice")}
+                </p>
             )}
 
-            {canManage && (
-                <>
-                    <section
-                        aria-labelledby="event-edit"
-                        className="flex flex-col gap-4"
-                    >
-                        <h2
-                            id="event-edit"
-                            className="font-heading text-heading text-xl font-semibold"
-                        >
-                            {t("editHeading")}
-                        </h2>
-                        <EventForm
-                            key={event.version}
-                            eventId={event.id}
-                            version={event.version}
-                            defaults={formDefaults(event)}
-                            audiences={audienceChoices(
-                                groups,
-                                locale,
-                                t("audiencePublic"),
+            <section
+                aria-labelledby="event-info"
+                className="border-line bg-surface rounded-card flex flex-col gap-4 border p-4 md:p-6"
+            >
+                <h2
+                    id="event-info"
+                    className="font-heading text-heading text-xl font-semibold"
+                >
+                    {t("infoTitle")}
+                </h2>
+                <dl className="grid grid-cols-2 gap-x-6 gap-y-4 md:grid-cols-4">
+                    {info.map((row) => (
+                        <div
+                            key={row.label}
+                            data-info={row.label}
+                            className={cn(
+                                "flex min-w-0 flex-col gap-1",
+                                row.wide && "col-span-2 md:col-span-4",
                             )}
-                        />
-                    </section>
-
-                    <EventLifecycle
-                        id={event.id}
-                        cancelled={event.cancelled_at !== null}
-                    />
-                </>
-            )}
+                        >
+                            <dt className="text-ink-muted text-xs font-semibold tracking-wide uppercase">
+                                {row.label}
+                            </dt>
+                            <dd className="text-ink break-words whitespace-pre-line">
+                                {row.value}
+                            </dd>
+                        </div>
+                    ))}
+                </dl>
+            </section>
         </div>
     );
 }

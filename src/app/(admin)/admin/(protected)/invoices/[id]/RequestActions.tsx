@@ -29,6 +29,7 @@ import { cn } from "@/lib/utils";
 import {
     FormAlert,
     SelectField,
+    DateRow,
     TextField,
 } from "../../finance/settings/fields";
 import { cancelRequest, payRequest, reviewRequest } from "../actions";
@@ -241,6 +242,7 @@ export function PayRequest({
     const { pending, error, run } = useRun(id);
     const {
         register,
+        control,
         handleSubmit,
         getValues,
         formState: { errors },
@@ -274,13 +276,13 @@ export function PayRequest({
                 error={errors.amount?.message}
                 registration={register("amount")}
             />
-            <TextField
+            <DateRow
                 id="payDate"
-                type="date"
                 label={t("date")}
-                className="h-10 w-full sm:w-56"
+                className="w-full sm:w-56"
                 error={errors.occurredOn?.message}
-                registration={register("occurredOn")}
+                control={control}
+                name="occurredOn"
             />
             <SelectField
                 id="payFund"

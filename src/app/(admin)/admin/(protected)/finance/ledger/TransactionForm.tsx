@@ -29,7 +29,7 @@ import {
     type TransactionInput,
 } from "@/lib/validation/finance";
 import { cn } from "@/lib/utils";
-import { FormAlert, SelectField, TextField } from "../settings/fields";
+import { FormAlert, SelectField, DateRow, TextField } from "../settings/fields";
 import { findDonors, saveTransaction } from "./actions";
 
 type Choice = { id: string; name: string };
@@ -151,13 +151,13 @@ export function TransactionForm({
                         </div>
                     </fieldset>
                 )}
-                <TextField
+                <DateRow
                     id="occurredOn"
-                    type="date"
                     label={t("date")}
-                    className="h-10 w-full sm:w-56"
+                    className="w-full sm:w-56"
                     error={errors.occurredOn?.message}
-                    registration={register("occurredOn")}
+                    control={control}
+                    name="occurredOn"
                 />
                 <SelectField
                     id="fundId"

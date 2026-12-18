@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useId, useState, useTransition } from "react";
 import { Controller, useForm } from "react-hook-form";
+import { DateTimeField } from "@/components/admin/DateTimeFields";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
@@ -140,12 +141,12 @@ export function EventForm({
         return (
             <div className="flex flex-col gap-1.5">
                 <Label htmlFor={fid(name)}>{t(`fields.${name}`)}</Label>
-                <input
+                <DateTimeField
+                    control={control}
+                    name={name}
                     id={fid(name)}
-                    type="datetime-local"
-                    className={cn(NATIVE_FIELD, "h-11")}
+                    label={t(`fields.${name}`)}
                     {...aria(name, message)}
-                    {...register(name)}
                 />
                 {hint && (
                     <p className="text-muted-foreground text-sm">{hint}</p>
@@ -190,7 +191,7 @@ export function EventForm({
             onSubmit={onSubmit}
             noValidate
             aria-label={t(eventId ? "editHeading" : "newHeading")}
-            className="border-line bg-surface shadow-card rounded-card flex max-w-3xl flex-col gap-5 border p-4 md:p-6"
+            className="border-line bg-surface rounded-card flex flex-col gap-5 border p-4 md:p-6"
         >
             {result && !result.ok && (
                 <p

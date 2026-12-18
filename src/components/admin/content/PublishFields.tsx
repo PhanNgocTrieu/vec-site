@@ -1,21 +1,30 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import type { UseFormRegisterReturn } from "react-hook-form";
-import { Input } from "@/components/ui/input";
+import type {
+    Control,
+    FieldPath,
+    FieldValues,
+    UseFormRegisterReturn,
+} from "react-hook-form";
+import { DateTimeField } from "@/components/admin/DateTimeFields";
 import { Label } from "@/components/ui/label";
 import { PUBLISH_MODES, type PublishMode } from "@/lib/content/publish";
 
 /** Draft, publish now, or schedule (Vietnam time) for a content form. */
-export function PublishFields({
+export function PublishFields<
+    T extends FieldValues,
+    R extends FieldValues = T,
+>({
     mode,
     modeField,
-    atField,
+    control,
     atError,
 }: {
     mode: PublishMode;
     modeField: UseFormRegisterReturn;
-    atField: UseFormRegisterReturn;
+    /** The form's control; its "publishAt" field holds the scheduled time. */
+    control: Control<T, unknown, R>;
     atError?: string;
 }) {
     const t = useTranslations("Content");
@@ -36,17 +45,17 @@ export function PublishFields({
                 </label>
             ))}
             {mode === "at" && (
-                <div className="flex max-w-xs flex-col gap-2 pl-6">
+                <div className="flex flex-col gap-2 pl-6">
                     <Label htmlFor="publishAt">{t("publish.at")}</Label>
-                    <Input
+                    <DateTimeField
+                        control={control}
+                        name={"publishAt" as FieldPath<T>}
                         id="publishAt"
-                        type="datetime-local"
-                        className="h-10"
+                        label={t("publish.at")}
                         aria-invalid={atError ? true : undefined}
                         aria-describedby={
                             atError ? "publishAt-error" : undefined
                         }
-                        {...atField}
                     />
                     {atError && (
                         <p
