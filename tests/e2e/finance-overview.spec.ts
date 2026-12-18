@@ -160,3 +160,35 @@ test("from the overview to Expense requests, only Expense requests stays marked 
         menu.getByRole("link", { name: "Finance overview" }),
     ).not.toHaveAttribute("aria-current", "page");
 });
+
+test("the figures fit their cards on laptop and phone widths", async ({
+    page,
+    context,
+    baseURL,
+}) => {
+    await signInAs(context, fakeUsers.sysadmin, baseURL!);
+    const widths =
+        test.info().project.name === "mobile" ? [360] : [1024, 1100, 1280];
+    for (const width of widths) {
+        await page.setViewportSize({ width, height: 900 });
+        for (const path of ["/admin/finance?year=2026", "/admin"]) {
+            await page.goto(path);
+            const values = page.locator("[data-stat-value]");
+            await expect(values.first()).toBeVisible();
+            // No figure is wider than its card's text column (bug: ₫49,300,0… clipped at ~1100 px).
+            const overflowing = await values.evaluateAll((els) =>
+                els
+                    .filter((el) => {
+                        const box = el.getBoundingClientRect();
+                        const card = el.closest("a, div.rounded-card")!;
+                        return (
+                            el.scrollWidth > el.clientWidth + 1 ||
+                            box.right > card.getBoundingClientRect().right
+                        );
+                    })
+                    .map((el) => el.textContent),
+            );
+            expect(overflowing, `${path} at ${width}px`).toEqual([]);
+        }
+    }
+});

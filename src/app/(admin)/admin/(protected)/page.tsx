@@ -18,7 +18,7 @@ import {
 } from "@/components/admin/QuickActions";
 import { StatCard } from "@/components/admin/StatCard";
 import { can, requireActiveUser } from "@/lib/auth/permissions";
-import { formatEventTime } from "@/lib/events/time";
+import { EVENT_TIME_ZONE, formatEventTime } from "@/lib/events/time";
 import { formatVnd } from "@/lib/finance/money";
 import { createClient } from "@/lib/supabase/server";
 import {
@@ -27,6 +27,9 @@ import {
     loadStats,
     loadWeekEvents,
 } from "./data";
+
+/** Dashboard picture: a flat sample in public/images until a real photo replaces it. */
+const DASHBOARD_PICTURE = "/images/dashboard-hero.svg";
 
 // Admin pages render per request (see the admin layout).
 export const instant = false;
@@ -135,16 +138,34 @@ export default async function AdminHome() {
 
     return (
         <div className="flex flex-col gap-8">
-            <header className="border-gold flex flex-col gap-2 border-b pb-6">
-                <h1 className="text-gold-text font-sans text-xs font-semibold tracking-wide uppercase">
-                    {tAdmin("dashboardTitle")}
-                </h1>
-                <p className="font-heading text-heading text-3xl leading-tight font-semibold md:text-[2.5rem]">
-                    {t(`greeting.${partOfDay(now)}`, {
-                        name: user.profile.full_name,
-                    })}
-                </p>
-                <p className="text-ink-muted text-base">{t("subtitle")}</p>
+            <header className="border-line bg-surface rounded-card grid overflow-hidden border md:grid-cols-[1fr_minmax(16rem,40%)]">
+                <div className="flex flex-col gap-3 p-6 md:p-8">
+                    <h1 className="text-gold-text font-sans text-xs font-semibold tracking-wide uppercase">
+                        {tAdmin("dashboardTitle")}
+                    </h1>
+                    <p className="font-heading text-heading text-3xl leading-tight font-semibold md:text-[2.5rem]">
+                        {t(`greeting.${partOfDay(now)}`, {
+                            name: user.profile.full_name,
+                        })}
+                    </p>
+                    <p className="text-ink-muted text-base">{t("subtitle")}</p>
+                    <p className="bg-surface-muted text-heading inline-flex items-center gap-2 self-start rounded-full px-3 py-1.5 text-sm font-medium">
+                        <CalendarDays aria-hidden className="size-4" />
+                        <time dateTime={now.toISOString()}>
+                            {format.dateTime(now, {
+                                dateStyle: "full",
+                                timeZone: EVENT_TIME_ZONE,
+                            })}
+                        </time>
+                    </p>
+                </div>
+                {/* Sample picture until the church has a photo of its own (owner, 2026-12-18). */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                    src={DASHBOARD_PICTURE}
+                    alt=""
+                    className="hidden h-full min-h-48 w-full object-cover md:block"
+                />
             </header>
 
             <section
@@ -251,20 +272,47 @@ export default async function AdminHome() {
                                     <li key={e.id}>
                                         <Link
                                             href={`/admin/events/${e.id}`}
-                                            className="border-line hover:bg-surface-muted focus-visible:ring-ring flex flex-col gap-1 rounded-md border px-4 py-3 outline-none focus-visible:ring-2"
+                                            className="border-line hover:bg-surface-muted focus-visible:ring-ring flex items-center gap-4 rounded-md border px-3 py-3 outline-none focus-visible:ring-2"
                                         >
-                                            <span className="font-medium break-words">
-                                                {e.title}
-                                            </span>
-                                            <span className="text-ink-muted text-sm">
-                                                <time dateTime={e.startsAt}>
-                                                    {formatEventTime(
-                                                        e.startsAt,
-                                                        locale,
+                                            <span
+                                                aria-hidden
+                                                className="bg-surface-muted text-heading flex w-12 shrink-0 flex-col items-center rounded-md py-1.5 leading-none"
+                                            >
+                                                <span className="text-gold-text text-[0.6875rem] font-semibold uppercase">
+                                                    {format.dateTime(
+                                                        new Date(e.startsAt),
+                                                        {
+                                                            month: "short",
+                                                            timeZone:
+                                                                EVENT_TIME_ZONE,
+                                                        },
                                                     )}
-                                                </time>
-                                                {e.location &&
-                                                    ` · ${e.location}`}
+                                                </span>
+                                                <span className="font-heading tabular text-xl font-semibold">
+                                                    {format.dateTime(
+                                                        new Date(e.startsAt),
+                                                        {
+                                                            day: "numeric",
+                                                            timeZone:
+                                                                EVENT_TIME_ZONE,
+                                                        },
+                                                    )}
+                                                </span>
+                                            </span>
+                                            <span className="flex min-w-0 flex-col gap-1">
+                                                <span className="font-medium break-words">
+                                                    {e.title}
+                                                </span>
+                                                <span className="text-ink-muted text-sm">
+                                                    <time dateTime={e.startsAt}>
+                                                        {formatEventTime(
+                                                            e.startsAt,
+                                                            locale,
+                                                        )}
+                                                    </time>
+                                                    {e.location &&
+                                                        ` · ${e.location}`}
+                                                </span>
                                             </span>
                                         </Link>
                                     </li>

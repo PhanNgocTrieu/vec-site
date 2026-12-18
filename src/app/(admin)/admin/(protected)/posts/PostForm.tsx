@@ -6,6 +6,11 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { ContentFileField } from "@/components/admin/content/ContentFileField";
+import {
+    EDITOR_GRID,
+    EDITOR_MAIN,
+    EDITOR_SIDE,
+} from "@/components/admin/content/editor-layout";
 import { PublishFields } from "@/components/admin/content/PublishFields";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -82,7 +87,7 @@ export function PostForm({
             onSubmit={onSubmit}
             noValidate
             aria-label={postId ? t("editForm") : t("addTitle")}
-            className="flex max-w-2xl flex-col gap-4"
+            className="flex flex-col gap-4"
         >
             {formError && (
                 <p
@@ -100,87 +105,93 @@ export function PostForm({
                     {tc("saved")}
                 </p>
             )}
-            <div className="flex max-w-xs flex-col gap-2">
-                <Label htmlFor="kind">{t("fields.kind")}</Label>
-                <select
-                    id="kind"
-                    className={`${NATIVE_FIELD} h-10 w-full`}
-                    {...register("kind")}
-                >
-                    {POST_KINDS.map((k) => (
-                        <option key={k} value={k}>
-                            {t(`kinds.${k}`)}
-                        </option>
+            <div className={EDITOR_GRID}>
+                <div className={EDITOR_MAIN}>
+                    {(["Vi", "En"] as const).map((lang) => (
+                        <fieldset
+                            key={lang}
+                            className="border-line flex flex-col gap-3 rounded-md border p-4"
+                        >
+                            <legend className="px-1 text-sm font-semibold">
+                                {tc(`languages.${lang}`)}
+                            </legend>
+                            <div className="flex flex-col gap-2">
+                                <Label htmlFor={`title${lang}`}>
+                                    {t("fields.title")}
+                                </Label>
+                                <Input
+                                    id={`title${lang}`}
+                                    maxLength={200}
+                                    className="h-10"
+                                    {...invalid(`title${lang}`)}
+                                    {...register(`title${lang}`)}
+                                />
+                                {error(`title${lang}`)}
+                            </div>
+                            <div className="flex flex-col gap-2">
+                                <Label htmlFor={`body${lang}`}>
+                                    {t("fields.body")}
+                                </Label>
+                                <textarea
+                                    id={`body${lang}`}
+                                    rows={8}
+                                    maxLength={20000}
+                                    className={`${NATIVE_FIELD} w-full py-2`}
+                                    {...invalid(`body${lang}`)}
+                                    {...register(`body${lang}`)}
+                                />
+                                {error(`body${lang}`)}
+                            </div>
+                        </fieldset>
                     ))}
-                </select>
-            </div>
-            {(["Vi", "En"] as const).map((lang) => (
-                <fieldset
-                    key={lang}
-                    className="border-line flex flex-col gap-3 rounded-md border p-4"
-                >
-                    <legend className="px-1 text-sm font-semibold">
-                        {tc(`languages.${lang}`)}
-                    </legend>
+                    <p className="text-muted-foreground text-sm">
+                        {tc("languageHint")}
+                    </p>
+                </div>
+                <div className={EDITOR_SIDE}>
                     <div className="flex flex-col gap-2">
-                        <Label htmlFor={`title${lang}`}>
-                            {t("fields.title")}
-                        </Label>
-                        <Input
-                            id={`title${lang}`}
-                            maxLength={200}
-                            className="h-10"
-                            {...invalid(`title${lang}`)}
-                            {...register(`title${lang}`)}
-                        />
-                        {error(`title${lang}`)}
+                        <Label htmlFor="kind">{t("fields.kind")}</Label>
+                        <select
+                            id="kind"
+                            className={`${NATIVE_FIELD} h-10 w-full`}
+                            {...register("kind")}
+                        >
+                            {POST_KINDS.map((k) => (
+                                <option key={k} value={k}>
+                                    {t(`kinds.${k}`)}
+                                </option>
+                            ))}
+                        </select>
                     </div>
-                    <div className="flex flex-col gap-2">
-                        <Label htmlFor={`body${lang}`}>
-                            {t("fields.body")}
-                        </Label>
-                        <textarea
-                            id={`body${lang}`}
-                            rows={8}
-                            maxLength={20000}
-                            className={`${NATIVE_FIELD} w-full py-2`}
-                            {...invalid(`body${lang}`)}
-                            {...register(`body${lang}`)}
-                        />
-                        {error(`body${lang}`)}
+                    <ContentFileField
+                        folder="posts"
+                        label={t("fields.cover")}
+                        hint={tc("imageHint")}
+                        value={cover}
+                        onChange={(path) =>
+                            setValue("coverPath", path, { shouldDirty: true })
+                        }
+                    />
+                    <PublishFields
+                        mode={mode}
+                        modeField={register("publishMode")}
+                        atField={register("publishAt")}
+                        atError={
+                            errors.publishAt?.message &&
+                            tc(`errors.${errors.publishAt.message}`)
+                        }
+                    />
+                    <div>
+                        <Button
+                            type="submit"
+                            size="lg"
+                            className="h-11 w-full px-4"
+                            pending={pending}
+                        >
+                            {postId ? tc("save") : t("create")}
+                        </Button>
                     </div>
-                </fieldset>
-            ))}
-            <p className="text-muted-foreground -mt-2 text-sm">
-                {tc("languageHint")}
-            </p>
-            <ContentFileField
-                folder="posts"
-                label={t("fields.cover")}
-                hint={tc("imageHint")}
-                value={cover}
-                onChange={(path) =>
-                    setValue("coverPath", path, { shouldDirty: true })
-                }
-            />
-            <PublishFields
-                mode={mode}
-                modeField={register("publishMode")}
-                atField={register("publishAt")}
-                atError={
-                    errors.publishAt?.message &&
-                    tc(`errors.${errors.publishAt.message}`)
-                }
-            />
-            <div>
-                <Button
-                    type="submit"
-                    size="lg"
-                    className="h-10 px-4"
-                    pending={pending}
-                >
-                    {postId ? tc("save") : t("create")}
-                </Button>
+                </div>
             </div>
         </form>
     );

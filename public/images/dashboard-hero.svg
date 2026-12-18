@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" preserveAspectRatio="xMidYMid slice">
+  <!-- Sample illustration for the admin dashboard (flat, 2D): a church on a hill at sunset.
+       To be replaced by a real photo of the church (owner, 2026-12-18). -->
+  <rect width="640" height="320" fill="#4f46e5"/>
+  <rect y="70" width="640" height="60" fill="#7c3aed"/>
+  <rect y="120" width="640" height="50" fill="#db2777"/>
+  <rect y="160" width="640" height="40" fill="#f97316"/>
+  <rect y="190" width="640" height="130" fill="#fbbf24"/>
+  <circle cx="470" cy="200" r="58" fill="#fde68a"/>
+  <circle cx="120" cy="60" r="2" fill="#fff" opacity=".8"/>
+  <circle cx="200" cy="34" r="1.5" fill="#fff" opacity=".7"/>
+  <circle cx="300" cy="52" r="2" fill="#fff" opacity=".6"/>
+  <circle cx="560" cy="40" r="1.5" fill="#fff" opacity=".7"/>
+  <path d="M0 250 Q160 190 330 236 T640 220 V320 H0Z" fill="#312e81"/>
+  <path d="M0 280 Q200 236 400 270 T640 262 V320 H0Z" fill="#1e1b4b"/>
+  <!-- Church -->
+  <g fill="#1e1b4b">
+    <rect x="222" y="196" width="96" height="62"/>
+    <polygon points="214,200 270,160 326,200"/>
+    <rect x="300" y="150" width="30" height="108"/>
+    <polygon points="294,154 315,118 336,154"/>
+    <rect x="313" y="92" width="4" height="30"/>
+    <rect x="305" y="100" width="20" height="4"/>
+  </g>
+  <g fill="#fde68a">
+    <rect x="236" y="214" width="12" height="18" rx="6"/>
+    <rect x="292" y="214" width="12" height="18" rx="6"/>
+    <rect x="260" y="226" width="20" height="32" rx="10"/>
+    <rect x="309" y="170" width="12" height="16" rx="6"/>
+  </g>
+</svg>

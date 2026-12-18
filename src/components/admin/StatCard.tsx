@@ -28,9 +28,14 @@ export function StatCard({
             >
                 <Icon className="size-6" strokeWidth={1.75} />
             </span>
-            <span className="flex min-w-0 flex-col">
+            {/* The number scales with the card's own width (cqi), so a long amount fits
+                three cards side by side next to the sidebar; it wraps rather than clips. */}
+            <span className="@container flex min-w-0 flex-1 flex-col">
                 <span className="text-ink font-medium">{label}</span>
-                <span className="font-heading text-heading tabular text-4xl leading-tight font-semibold">
+                <span
+                    className="font-heading text-heading tabular text-[clamp(1.375rem,13cqi,2.25rem)] leading-tight font-semibold [overflow-wrap:anywhere]"
+                    data-stat-value
+                >
                     {value}
                 </span>
                 {note && <span className="text-ink-muted text-sm">{note}</span>}
@@ -44,7 +49,7 @@ export function StatCard({
             href={href}
             className={cn(
                 classes,
-                "focus-visible:ring-ring transition-[box-shadow,transform] duration-(--motion-base) outline-none hover:-translate-y-0.5 hover:shadow-md focus-visible:ring-2 focus-visible:ring-offset-2",
+                "focus-visible:ring-ring hover:border-navy transition-colors duration-(--motion-base) outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
             )}
         >
             {body}

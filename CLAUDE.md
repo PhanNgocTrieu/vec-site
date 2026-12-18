@@ -87,7 +87,7 @@ Religious affiliation is sensitive personal data under Vietnamese law. Treat all
 ## UI
 
 - Colors, fonts and radii come from design tokens (CSS variables in one place). No raw hex values in components.
-- Design tokens in `src/styles/tokens.css`. Build pages from the shared components (`src/components/ui/`, `src/components/admin/`: `PageHeader`, `DataTableCard`, `PersonCell`, `StatusBadge`, `EmptyState`, `DoneToast`, `StatCard`); see them live on `/admin/style-guide` (System admin). Headings use Lora (`font-heading`), text Inter.
+- Design tokens in `src/styles/tokens.css`. Build pages from the shared components (`src/components/ui/`, `src/components/admin/`: `PageHeader`, `DataTableCard`, `PersonCell`, `StatusBadge`, `EmptyState`, `DoneToast`, `StatCard`); see them live on `/admin/style-guide` (System admin). Public site: headings Lora (`font-heading`), text Inter. Admin (`admin-theme` in `tokens.css`, set on `<html>` by the admin layout, owner 2026-12-18): brighter flat colours (indigo main, amber accent, no shadows), headings Playfair Display, text Inter, Be Vietnam Pro as fallback; the token names stay (`navy` = main colour, `gold` = accent).
 - The admin area is used by non-technical volunteers: clear labels, confirmations for destructive actions, helpful empty states.
 - Mobile-first for screens used on a phone (for example recording a ledger entry).
 - Accessibility: semantic HTML, labelled form fields, keyboard navigation, sufficient contrast.
