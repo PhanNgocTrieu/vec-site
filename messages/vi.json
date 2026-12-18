@@ -268,7 +268,8 @@
             "functionsDepartments": "Danh mục ban ngành",
             "calendar": "Lịch",
             "leaders": "Ban lãnh đạo",
-            "roles": "Vai trò"
+            "roles": "Vai trò",
+            "documents": "Tài liệu"
         },
         "breadcrumb": "Đường dẫn",
         "toastClose": "Đóng",
@@ -1489,6 +1490,77 @@
             "invalidDate": "Hãy nhập ngày hợp lệ.",
             "invalid": "Một số thông tin chưa hợp lệ. Hãy kiểm tra lại.",
             "notFound": "Bổ nhiệm này không còn nữa.",
+            "failed": "Có lỗi xảy ra. Hãy thử lại."
+        }
+    },
+    "Documents": {
+        "title": "Tài liệu",
+        "intro": "Văn bản của Hội Thánh (chương trình, thư kêu gọi…) và các bản ghi (biên bản họp…), dưới dạng file để tải về.",
+        "partNav": "Phần",
+        "categoryNav": "Loại",
+        "allCategories": "Tất cả",
+        "parts": {
+            "church": "Văn bản Hội Thánh",
+            "record": "Bản ghi"
+        },
+        "categories": {
+            "program": "Chương trình",
+            "appeal": "Thư kêu gọi",
+            "letter": "Thư",
+            "report": "Báo cáo",
+            "other": "Khác",
+            "meeting_note": "Biên bản họp",
+            "department_note": "Ghi chép ban ngành",
+            "cell_group_note": "Ghi chép nhóm nhỏ"
+        },
+        "groupKinds": {
+            "ministry": "Ban ngành",
+            "small_group": "Nhóm nhỏ"
+        },
+        "uploadButton": "Tải tài liệu lên",
+        "uploadTitle": "Tải tài liệu lên",
+        "uploadIntro": "Chọn file rồi ghi rõ đây là tài liệu gì. PDF, Word, Excel, PowerPoint, JPEG hoặc PNG, tối đa 20 MB.",
+        "detailTitle": "Tài liệu",
+        "editForm": "Thông tin tài liệu",
+        "fields": {
+            "file": "File",
+            "part": "Phần",
+            "category": "Loại",
+            "title": "Tiêu đề",
+            "documentDate": "Ngày",
+            "group": "Liên quan đến",
+            "description": "Ghi chú"
+        },
+        "fileHint": "PDF, Word, Excel, PowerPoint, JPEG hoặc PNG, tối đa 20 MB.",
+        "fileColumn": "File",
+        "chooseCategory": "Chọn loại",
+        "noGroup": "Không cụ thể",
+        "upload": "Tải lên",
+        "save": "Lưu",
+        "saved": "Đã lưu.",
+        "added": "Đã tải tài liệu lên.",
+        "deleted": "Đã xoá tài liệu.",
+        "download": "Tải về",
+        "downloadLabel": "Tải về {title}",
+        "empty": "Chưa có tài liệu nào ở đây.",
+        "emptyBody": "Tải tài liệu lên bằng nút ở trên.",
+        "deleteHeading": "Xoá tài liệu này",
+        "deleteHint": "File cũng bị xoá. Hãy tải về trước nếu cần giữ bản sao.",
+        "delete": "Xoá",
+        "cancel": "Huỷ",
+        "confirmTitle": "Xoá “{title}”?",
+        "confirmText": "Tài liệu và file sẽ bị xoá hẳn.",
+        "errors": {
+            "titleRequired": "Hãy nhập tiêu đề.",
+            "categoryRequired": "Hãy chọn loại.",
+            "tooLong": "Nội dung quá dài.",
+            "invalidDate": "Hãy nhập ngày hợp lệ.",
+            "fileRequired": "Hãy chọn file để tải lên.",
+            "wrongType": "Không nhận loại file này. Hãy dùng PDF, Word, Excel, PowerPoint, JPEG hoặc PNG.",
+            "tooLarge": "File lớn hơn 20 MB.",
+            "uploadMissing": "File chưa lên được. Hãy thử lại.",
+            "invalid": "Một số thông tin chưa hợp lệ. Hãy kiểm tra lại.",
+            "notFound": "Tài liệu này không còn nữa.",
             "failed": "Có lỗi xảy ra. Hãy thử lại."
         }
     }

@@ -68,6 +68,70 @@ export type Database = {
                 };
                 Relationships: [];
             };
+            documents: {
+                Row: {
+                    category: string;
+                    created_at: string;
+                    created_by: string | null;
+                    description: string | null;
+                    document_date: string | null;
+                    file_name: string;
+                    file_path: string;
+                    file_size: number;
+                    group_id: string | null;
+                    id: string;
+                    part: string;
+                    title: string;
+                    updated_at: string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    category: string;
+                    created_at?: string;
+                    created_by?: string | null;
+                    description?: string | null;
+                    document_date?: string | null;
+                    file_name: string;
+                    file_path: string;
+                    file_size: number;
+                    group_id?: string | null;
+                    id?: string;
+                    part: string;
+                    title: string;
+                    updated_at?: string;
+                };
+                Update: {
+                    category?: string;
+                    created_at?: string;
+                    created_by?: string | null;
+                    description?: string | null;
+                    document_date?: string | null;
+                    file_name?: string;
+                    file_path?: string;
+                    file_size?: number;
+                    group_id?: string | null;
+                    id?: string;
+                    part?: string;
+                    title?: string;
+                    updated_at?: string;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "documents_created_by_fkey";
+                        columns: ["created_by"];
+                        isOneToOne: false;
+                        referencedRelation: "profiles";
+                        referencedColumns: ["id"];
+                    },
+                    {
+                        foreignKeyName: "documents_group_id_fkey";
+                        columns: ["group_id"];
+                        isOneToOne: false;
+                        referencedRelation: "groups";
+                        referencedColumns: ["id"];
+                    },
+                ];
+            };
             events: {
                 Row: {
                     cancelled_at: string | null;

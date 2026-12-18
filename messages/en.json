@@ -268,7 +268,8 @@
             "functionsDepartments": "Department list",
             "calendar": "Calendar",
             "leaders": "Leader team",
-            "roles": "Roles"
+            "roles": "Roles",
+            "documents": "Documents"
         },
         "breadcrumb": "Breadcrumb",
         "toastClose": "Close",
@@ -1489,6 +1490,77 @@
             "invalidDate": "Enter a valid date.",
             "invalid": "Some details are not valid. Check and try again.",
             "notFound": "This appointment no longer exists.",
+            "failed": "Something went wrong. Please try again."
+        }
+    },
+    "Documents": {
+        "title": "Documents",
+        "intro": "Church documents (programmes, appeals…) and records (meeting notes…), as files to download.",
+        "partNav": "Part",
+        "categoryNav": "Category",
+        "allCategories": "All",
+        "parts": {
+            "church": "Church documents",
+            "record": "Records"
+        },
+        "categories": {
+            "program": "Programme",
+            "appeal": "Appeal",
+            "letter": "Letter",
+            "report": "Report",
+            "other": "Other",
+            "meeting_note": "Meeting notes",
+            "department_note": "Department notes",
+            "cell_group_note": "Cell group notes"
+        },
+        "groupKinds": {
+            "ministry": "Department",
+            "small_group": "Cell group"
+        },
+        "uploadButton": "Upload a document",
+        "uploadTitle": "Upload a document",
+        "uploadIntro": "Choose the file, then say what it is. PDF, Word, Excel, PowerPoint, JPEG or PNG, up to 20 MB.",
+        "detailTitle": "Document",
+        "editForm": "Document details",
+        "fields": {
+            "file": "File",
+            "part": "Part",
+            "category": "Category",
+            "title": "Title",
+            "documentDate": "Date",
+            "group": "Related to",
+            "description": "Note"
+        },
+        "fileHint": "PDF, Word, Excel, PowerPoint, JPEG or PNG, up to 20 MB.",
+        "fileColumn": "File",
+        "chooseCategory": "Choose a category",
+        "noGroup": "Nothing in particular",
+        "upload": "Upload",
+        "save": "Save",
+        "saved": "Saved.",
+        "added": "Document uploaded.",
+        "deleted": "Document deleted.",
+        "download": "Download",
+        "downloadLabel": "Download {title}",
+        "empty": "No documents here yet.",
+        "emptyBody": "Upload one with the button above.",
+        "deleteHeading": "Delete this document",
+        "deleteHint": "The file is deleted too. Download it first if you need a copy.",
+        "delete": "Delete",
+        "cancel": "Cancel",
+        "confirmTitle": "Delete “{title}”?",
+        "confirmText": "The document and its file are removed for good.",
+        "errors": {
+            "titleRequired": "Enter a title.",
+            "categoryRequired": "Choose a category.",
+            "tooLong": "This is too long.",
+            "invalidDate": "Enter a valid date.",
+            "fileRequired": "Choose a file to upload.",
+            "wrongType": "This kind of file is not accepted. Use PDF, Word, Excel, PowerPoint, JPEG or PNG.",
+            "tooLarge": "This file is larger than 20 MB.",
+            "uploadMissing": "The file did not arrive. Try again.",
+            "invalid": "Some details are not valid. Check and try again.",
+            "notFound": "This document no longer exists.",
             "failed": "Something went wrong. Please try again."
         }
     }

@@ -27,6 +27,7 @@ const REQUESTS = "/admin/invoices";
 const REPORTS = "/admin/finance/reports";
 const LEADERS = "/admin/leaders";
 const ROLES = "/admin/functions/roles";
+const DOCUMENTS = "/admin/documents";
 const CALENDAR = "/admin/calendar";
 const FUNCTIONS_DEPARTMENTS = "/admin/functions/departments";
 const FINANCE_SETTINGS = "/admin/finance/settings";
@@ -45,6 +46,7 @@ const LEADERSHIP = [
     DEPARTMENTS,
     EVENTS,
     CELL_GROUPS,
+    DOCUMENTS,
     CALENDAR,
     REQUESTS,
     ROLES,
@@ -60,6 +62,7 @@ const STAFF = [
     DEPARTMENTS,
     EVENTS,
     CELL_GROUPS,
+    DOCUMENTS,
     CALENDAR,
     REQUESTS,
     ROLES,
@@ -241,6 +244,7 @@ test("the menu is a sidebar on desktop and a drawer on mobile", async ({
             "Departments",
             "Events",
             "Cell groups",
+            "Documents",
         ]);
         await management.getByRole("link", { name: "Departments" }).click();
         await expect(page).toHaveURL(/\/admin\/departments$/);
@@ -253,9 +257,9 @@ test("the menu is a sidebar on desktop and a drawer on mobile", async ({
     await expect(page.locator("aside")).toBeHidden();
     await openMenu.click();
     const drawer = page.getByRole("dialog");
-    // Fifteen entries, most of them in folded sections (010 US7), and Personal
+    // Sixteen entries, most of them in folded sections (010 US7), and Personal
     // information at the bottom.
-    await expect(drawer.locator("a")).toHaveCount(16);
+    await expect(drawer.locator("a")).toHaveCount(17);
     await expect(drawer.getByRole("link")).toHaveText([
         "Dashboard",
         "Personal information",

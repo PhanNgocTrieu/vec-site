@@ -2873,3 +2873,95 @@ insert into public.church_roles (name_en, name_vi, description_en, description_v
     ('Core Team', 'Core Team', 'Deacons of the core team.', 'Chấp sự trong Core Team.', 30),
     ('Department staff', 'Nhân sự ban ngành', 'Leads a department.', 'Lãnh đạo một ban ngành.', 40),
     ('Cell group staff', 'Nhân sự nhóm nhỏ', 'Leads a cell group.', 'Lãnh đạo một nhóm nhỏ.', 50);
+
+-- 7. Documents (spec 3.2 Documents, decision 21): uploaded files only, in two parts --------
+-- (church documents, records), each with a category. documents.view (every position)
+-- reads and downloads; documents.manage (Head Unit, Core Team, System admin) uploads,
+-- edits the details and deletes. The browser uploads straight to Storage with a signed
+-- upload link made by the server; the server checks the file's first bytes before the
+-- row is saved. Every change is audited.
+insert into public.permissions (code, description) values
+    ('documents.view', 'Read and download church documents and records'),
+    ('documents.manage', 'Upload, edit and delete church documents and records');
+insert into public.position_permissions (position_code, permission_code)
+select pos, 'documents.view'
+  from unnest(array['pastoral_team', 'core_team_leader', 'deacon', 'leader', 'staff']) as pos;
+insert into public.position_permissions (position_code, permission_code)
+select pos, 'documents.manage'
+  from unnest(array['pastoral_team', 'core_team_leader', 'deacon']) as pos;
+insert into public.responsibility_permissions (responsibility_code, permission_code) values
+    ('system_admin', 'documents.view'),
+    ('system_admin', 'documents.manage');
+
+create table public.documents (
+    id uuid primary key default gen_random_uuid(),
+    part text not null check (part in ('church', 'record')),
+    category text not null,
+    title text not null check (char_length(btrim(title)) between 1 and 200),
+    description text check (char_length(description) <= 1000),
+    document_date date,
+    group_id uuid references public.groups (id) on delete restrict,
+    file_path text not null unique
+        check (file_path ~ '^[0-9a-f-]{36}\.(pdf|doc|docx|xls|xlsx|ppt|pptx|jpg|png)$'),
+    file_name text not null check (char_length(file_name) between 1 and 255),
+    file_size bigint not null check (file_size > 0),
+    created_by uuid default auth.uid() references public.profiles (id) on delete set null,
+    created_at timestamptz not null default now(),
+    updated_at timestamptz not null default now(),
+    constraint documents_category check (
+        (part = 'church' and category in ('program', 'appeal', 'letter', 'report', 'other'))
+        or (part = 'record' and category in ('meeting_note', 'department_note',
+                                             'cell_group_note', 'other')))
+);
+comment on table public.documents is
+    'Church documents and records: uploaded files with a title and a category (spec 3.2).';
+create index documents_part_idx on public.documents (part, document_date desc);
+
+create trigger set_updated_at before update on public.documents
+    for each row execute function public.set_updated_at();
+create trigger audit after insert or update or delete on public.documents
+    for each row execute function audit.log_change();
+
+alter table public.documents enable row level security;
+revoke all on public.documents from public, anon, authenticated;
+grant select, delete on public.documents to authenticated;
+-- created_by is set by its default only.
+grant insert (id, part, category, title, description, document_date, group_id, file_path,
+              file_name, file_size) on public.documents to authenticated;
+grant update (part, category, title, description, document_date, group_id)
+    on public.documents to authenticated;
+grant all on public.documents to service_role;
+
+create policy "Document readers read documents" on public.documents
+    for select to authenticated using ((select public.has_permission('documents.view')));
+create policy "Document managers add documents" on public.documents
+    for insert to authenticated with check ((select public.has_permission('documents.manage')));
+create policy "Document managers edit documents" on public.documents
+    for update to authenticated
+    using ((select public.has_permission('documents.manage')))
+    with check ((select public.has_permission('documents.manage')));
+create policy "Document managers delete documents" on public.documents
+    for delete to authenticated using ((select public.has_permission('documents.manage')));
+
+insert into audit.table_permissions (table_name, permission_code) values
+    ('public.documents', 'documents.view');
+
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('documents', 'documents', false, 20971520, array[
+    'application/pdf', 'application/msword',
+    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+    'application/vnd.ms-excel',
+    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    'application/vnd.ms-powerpoint',
+    'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+    'image/jpeg', 'image/png']);
+
+create policy "Document readers read document files"
+    on storage.objects for select to authenticated
+    using (bucket_id = 'documents' and (select public.has_permission('documents.view')));
+create policy "Document managers add document files"
+    on storage.objects for insert to authenticated
+    with check (bucket_id = 'documents' and (select public.has_permission('documents.manage')));
+create policy "Document managers delete document files"
+    on storage.objects for delete to authenticated
+    using (bucket_id = 'documents' and (select public.has_permission('documents.manage')));

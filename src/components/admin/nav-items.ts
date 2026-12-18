@@ -12,6 +12,7 @@ export type NavKey =
     | "events"
     | "cellGroups"
     | "calendar"
+    | "documents"
     | "expenseRequests"
     | "roles"
     | "functionsDepartments"
@@ -104,6 +105,13 @@ export const NAV_ITEMS: readonly (NavItem & {
         href: "/admin/cell-groups",
         section: "management",
         permission: "groups.view",
+    },
+    // Church documents and records, uploaded files (3.2).
+    {
+        key: "documents",
+        href: "/admin/documents",
+        section: "management",
+        permission: "documents.view",
     },
     // Events and weekly meeting times by month, view only (3.3).
     {

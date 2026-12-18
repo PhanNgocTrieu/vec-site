@@ -27,7 +27,9 @@ export type Permission =
     | "finance.manage_funds"
     | "finance.manage_categories"
     | "expense_requests.create"
-    | "expense_requests.review";
+    | "expense_requests.review"
+    | "documents.view"
+    | "documents.manage";
 
 export const LOGIN_PATH = "/admin/login";
 export const FORBIDDEN_PATH = "/admin/forbidden";

@@ -59,12 +59,14 @@ export async function PageHeader({
                                 {c.href ? (
                                     <Link
                                         href={c.href}
-                                        className="hover:text-heading truncate"
+                                        className="hover:text-heading min-w-0 break-words"
                                     >
                                         {c.label}
                                     </Link>
                                 ) : (
-                                    <span className="truncate">{c.label}</span>
+                                    <span className="min-w-0 break-words">
+                                        {c.label}
+                                    </span>
                                 )}
                             </li>
                         ))}
@@ -75,7 +77,7 @@ export async function PageHeader({
                             />
                             <span
                                 aria-current="page"
-                                className="text-ink truncate font-medium"
+                                className="text-ink min-w-0 font-medium break-words"
                             >
                                 {title}
                             </span>
