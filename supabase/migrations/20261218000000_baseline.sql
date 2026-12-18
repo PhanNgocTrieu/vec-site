@@ -2787,3 +2787,89 @@ create policy "Admin users delete their own photos"
 create policy "User managers delete photos of removed users"
     on storage.objects for delete to authenticated
     using (bucket_id = 'avatars' and (select public.has_permission('users.manage')));
+
+-- 6. Roles and the leader team (spec 3.2 Leader Team, 3.5 Roles; decision 20) ------------
+-- Organisation information only, apart from admin permissions (those stay on positions
+-- and responsibilities in Settings → Users). Members data: members.view reads,
+-- members.manage writes; every change is audited.
+create table public.church_roles (
+    id uuid primary key default gen_random_uuid(),
+    name_en text check (char_length(name_en) <= 80),
+    name_vi text check (char_length(name_vi) <= 80),
+    description_en text check (char_length(description_en) <= 1000),
+    description_vi text check (char_length(description_vi) <= 1000),
+    sort_order integer not null default 0,
+    created_at timestamptz not null default now(),
+    updated_at timestamptz not null default now(),
+    constraint church_roles_has_a_name
+        check (coalesce(nullif(btrim(name_en), ''), nullif(btrim(name_vi), '')) is not null)
+);
+comment on table public.church_roles is
+    'Roles in the church (Functions → Roles): information, not admin permissions.';
+
+create table public.leader_assignments (
+    id uuid primary key default gen_random_uuid(),
+    role_id uuid not null references public.church_roles (id) on delete restrict,
+    person_id uuid not null references public.people (id) on delete cascade,
+    title text check (char_length(btrim(title)) <= 120),
+    group_id uuid references public.groups (id) on delete restrict,
+    started_on date,
+    created_at timestamptz not null default now(),
+    updated_at timestamptz not null default now()
+);
+comment on table public.leader_assignments is
+    'The leader team: a member appointed to a role, with a title and the department or cell group they lead.';
+create index leader_assignments_role_idx on public.leader_assignments (role_id);
+create index leader_assignments_person_idx on public.leader_assignments (person_id);
+
+create trigger set_updated_at before update on public.church_roles
+    for each row execute function public.set_updated_at();
+create trigger set_updated_at before update on public.leader_assignments
+    for each row execute function public.set_updated_at();
+create trigger audit after insert or update or delete on public.church_roles
+    for each row execute function audit.log_change();
+create trigger audit after insert or update or delete on public.leader_assignments
+    for each row execute function audit.log_change();
+
+alter table public.church_roles enable row level security;
+alter table public.leader_assignments enable row level security;
+revoke all on public.church_roles, public.leader_assignments from public, anon, authenticated;
+grant select, insert, update, delete on public.church_roles, public.leader_assignments
+    to authenticated;
+grant all on public.church_roles, public.leader_assignments to service_role;
+
+create policy "Member viewers read roles" on public.church_roles
+    for select to authenticated using ((select public.has_permission('members.view')));
+create policy "Member managers add roles" on public.church_roles
+    for insert to authenticated with check ((select public.has_permission('members.manage')));
+create policy "Member managers edit roles" on public.church_roles
+    for update to authenticated
+    using ((select public.has_permission('members.manage')))
+    with check ((select public.has_permission('members.manage')));
+create policy "Member managers delete roles" on public.church_roles
+    for delete to authenticated using ((select public.has_permission('members.manage')));
+
+create policy "Member viewers read the leader team" on public.leader_assignments
+    for select to authenticated using ((select public.has_permission('members.view')));
+create policy "Member managers appoint leaders" on public.leader_assignments
+    for insert to authenticated with check ((select public.has_permission('members.manage')));
+create policy "Member managers edit appointments" on public.leader_assignments
+    for update to authenticated
+    using ((select public.has_permission('members.manage')))
+    with check ((select public.has_permission('members.manage')));
+create policy "Member managers end appointments" on public.leader_assignments
+    for delete to authenticated using ((select public.has_permission('members.manage')));
+
+insert into audit.table_permissions (table_name, permission_code) values
+    ('public.church_roles', 'members.view'),
+    ('public.leader_assignments', 'members.view');
+
+-- The roles of spec-structure.md 3.5; renamed, added or deleted in the admin area.
+insert into public.church_roles (name_en, name_vi, description_en, description_vi, sort_order) values
+    ('Head Unit', 'Head Unit', 'Senior pastor, and assistant pastors if any.',
+     'Mục sư quản nhiệm (có thể có thêm mục sư phụ tá).', 10),
+    ('Core Team Leader', 'Trưởng Core Team', 'Leads the core team (deacons).',
+     'Lãnh đạo ban nhân sự (Core Team).', 20),
+    ('Core Team', 'Core Team', 'Deacons of the core team.', 'Chấp sự trong Core Team.', 30),
+    ('Department staff', 'Nhân sự ban ngành', 'Leads a department.', 'Lãnh đạo một ban ngành.', 40),
+    ('Cell group staff', 'Nhân sự nhóm nhỏ', 'Leads a cell group.', 'Lãnh đạo một nhóm nhỏ.', 50);

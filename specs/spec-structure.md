@@ -130,7 +130,7 @@ Chỉ gồm các mục dưới đây. Mỗi mục ghi trạng thái so với cod
 | Mục | Mô tả | Trạng thái |
 |---|---|---|
 | **Members** | Tất cả thành viên trong Hội Thánh | [có sẵn] `/admin/people` |
-| **Ban lãnh đạo (Leader Team)** | Quản lý thông tin ban lãnh đạo: Head Unit, Core Team và Staffs; là thành viên được bổ nhiệm vai trò khác (phần Roles); quản lý danh sách thông tin về vai trò của các staff | [mới] |
+| **Ban lãnh đạo (Leader Team)** | Quản lý thông tin ban lãnh đạo: Head Unit, Core Team và Staffs; là thành viên được bổ nhiệm vai trò khác (phần Roles); quản lý danh sách thông tin về vai trò của các staff | [có sẵn] `/admin/leaders` |
 | **Quỹ** | Quỹ tự trị, Quỹ truyền giáo, Quỹ kêu gọi; nhập xuất In/Out theo từng quỹ, có **người dâng** và **biên nhận** (chứng từ); xuất báo cáo quỹ kèm diagram/chart. Không có bình luận, duyệt báo cáo | [có sẵn] `/admin/finance` (sổ thu chi, báo cáo, biểu đồ theo quỹ trong báo cáo quý/năm và bản in PDF) |
 | **Departments** | Quản trị thành viên ban ngành: Worship Team, Media Team, Translating Team, Treasurer Team (thông tin, **giờ nhóm** của từng ban); ban mới được thêm vào khi tạo ở Functions → Departments. Một người tham gia bao nhiêu ban cũng được. Không có kế hoạch riêng: dùng Events | [có sẵn] `/admin/departments` |
 | **Events** | Quản lý sự kiện diễn ra (thêm, xóa, sửa): tạo nội dung, quản lý danh sách. Không có đăng ký tham dự | [có sẵn] `/admin/events` |
@@ -153,11 +153,11 @@ Chỉ gồm các mục dưới đây. Mỗi mục ghi trạng thái so với cod
 
 ### 3.5 Functions
 
-- **Roles**: quản lý danh mục và thông tin chức vụ trong Hội Thánh.
+- **Roles**: quản lý danh mục và thông tin chức vụ trong Hội Thánh. [có sẵn] `/admin/functions/roles`
   - Head Unit: Mục sư quản nhiệm (có thể có thêm mục sư phụ tá).
   - Core Team (Deacon): lãnh đạo của ban nhân sự; 1 Core Team Leader, 2 Core Team.
   - Nhân sự: nhân sự ban ngành, nhân sự nhóm nhỏ.
-- **Departments**: thêm/xóa/sửa ban ngành. [một phần] `/admin/groups`.
+- **Departments**: thêm/xóa/sửa ban ngành. [có sẵn] `/admin/functions/departments`.
 - Định nghĩa vai trò (giữ của bản gốc):
 
 ```cpp

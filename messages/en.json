@@ -266,7 +266,9 @@
             },
             "events": "Events",
             "functionsDepartments": "Department list",
-            "calendar": "Calendar"
+            "calendar": "Calendar",
+            "leaders": "Leader team",
+            "roles": "Roles"
         },
         "breadcrumb": "Breadcrumb",
         "toastClose": "Close",
@@ -1396,6 +1398,98 @@
             "event": "Open the event",
             "ministry": "Open the department",
             "small_group": "Open the cell group"
+        }
+    },
+    "Roles": {
+        "title": "Roles",
+        "intro": "The roles in the church, used for the leader team. They do not give access to the admin: that is set in Settings → Users.",
+        "listTitle": "Roles",
+        "add": "Add role",
+        "addTitle": "Add a role",
+        "editTitle": "Role",
+        "editForm": "Role details",
+        "empty": "No roles yet.",
+        "emptyBody": "Add the first role with the button above.",
+        "added": "Role added.",
+        "deleted": "Role deleted.",
+        "saved": "Saved.",
+        "save": "Save",
+        "create": "Add role",
+        "columns": {
+            "name": "Role",
+            "description": "Description",
+            "people": "People"
+        },
+        "peopleCount": "{count, plural, =0 {nobody} one {# person} other {# people}}",
+        "fields": {
+            "nameVi": "Name in Vietnamese",
+            "nameEn": "Name in English",
+            "descriptionVi": "Description in Vietnamese",
+            "descriptionEn": "Description in English",
+            "sortOrder": "Order in the list"
+        },
+        "nameHint": "At least one name is needed; the other language shows it when one is missing.",
+        "sortOrderHint": "Smaller numbers come first.",
+        "deleteHeading": "Delete this role",
+        "deleteHint": "Only a role nobody holds can be deleted. Take people off the leader team first.",
+        "delete": "Delete",
+        "cancel": "Cancel",
+        "confirmTitle": "Delete {name}?",
+        "confirmText": "The role is removed for good.",
+        "errors": {
+            "nameRequired": "Enter at least one name.",
+            "tooLong": "This is too long.",
+            "sortOrder": "Enter a whole number from 0 to 9999.",
+            "invalid": "Some details are not valid. Check and try again.",
+            "notFound": "This role no longer exists.",
+            "inUse": "Someone in the leader team holds this role, so it cannot be deleted.",
+            "failed": "Something went wrong. Please try again."
+        }
+    },
+    "Leaders": {
+        "title": "Leader team",
+        "intro": "Members appointed to a role, with their title and what they lead. This does not give access to the admin: that is set in Settings → Users.",
+        "addHeading": "Appoint a member",
+        "appointing": "Appointing {name}.",
+        "appointForm": "Appointment",
+        "editForm": "Appointment",
+        "editTitle": "Appointment",
+        "appoint": "Appoint",
+        "save": "Save",
+        "saved": "Saved.",
+        "added": "Member appointed.",
+        "removed": "Taken off the leader team.",
+        "edit": "Edit",
+        "editLabel": "Edit the appointment of {name}",
+        "since": "since {date}",
+        "chooseRole": "Choose a role",
+        "noGroup": "None",
+        "titlePlaceholder": "For example: Assistant pastor",
+        "empty": "Nobody in the leader team yet.",
+        "emptyBody": "Find a member above and appoint them to a role.",
+        "fields": {
+            "role": "Role",
+            "title": "Title",
+            "group": "Leads",
+            "startedOn": "Since"
+        },
+        "groupKinds": {
+            "ministry": "Department",
+            "small_group": "Cell group"
+        },
+        "removeHeading": "Take off the leader team",
+        "removeHint": "The member record stays; only this appointment ends.",
+        "remove": "Take off",
+        "cancel": "Cancel",
+        "confirmTitle": "Take {name} off the leader team?",
+        "confirmText": "This appointment is removed. You can appoint them again at any time.",
+        "errors": {
+            "roleRequired": "Choose a role.",
+            "tooLong": "This is too long.",
+            "invalidDate": "Enter a valid date.",
+            "invalid": "Some details are not valid. Check and try again.",
+            "notFound": "This appointment no longer exists.",
+            "failed": "Something went wrong. Please try again."
         }
     }
 }

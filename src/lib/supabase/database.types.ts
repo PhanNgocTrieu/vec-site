@@ -9,6 +9,40 @@ export type Json =
 export type Database = {
     public: {
         Tables: {
+            church_roles: {
+                Row: {
+                    created_at: string;
+                    description_en: string | null;
+                    description_vi: string | null;
+                    id: string;
+                    name_en: string | null;
+                    name_vi: string | null;
+                    sort_order: number;
+                    updated_at: string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    created_at?: string;
+                    description_en?: string | null;
+                    description_vi?: string | null;
+                    id?: string;
+                    name_en?: string | null;
+                    name_vi?: string | null;
+                    sort_order?: number;
+                    updated_at?: string;
+                };
+                Update: {
+                    created_at?: string;
+                    description_en?: string | null;
+                    description_vi?: string | null;
+                    id?: string;
+                    name_en?: string | null;
+                    name_vi?: string | null;
+                    sort_order?: number;
+                    updated_at?: string;
+                };
+                Relationships: [];
+            };
             contact_rate_limit: {
                 Row: {
                     created_at: string;
@@ -476,6 +510,62 @@ export type Database = {
                     updated_at?: string;
                 };
                 Relationships: [];
+            };
+            leader_assignments: {
+                Row: {
+                    created_at: string;
+                    group_id: string | null;
+                    id: string;
+                    person_id: string;
+                    role_id: string;
+                    started_on: string | null;
+                    title: string | null;
+                    updated_at: string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    created_at?: string;
+                    group_id?: string | null;
+                    id?: string;
+                    person_id: string;
+                    role_id: string;
+                    started_on?: string | null;
+                    title?: string | null;
+                    updated_at?: string;
+                };
+                Update: {
+                    created_at?: string;
+                    group_id?: string | null;
+                    id?: string;
+                    person_id?: string;
+                    role_id?: string;
+                    started_on?: string | null;
+                    title?: string | null;
+                    updated_at?: string;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "leader_assignments_group_id_fkey";
+                        columns: ["group_id"];
+                        isOneToOne: false;
+                        referencedRelation: "groups";
+                        referencedColumns: ["id"];
+                    },
+                    {
+                        foreignKeyName: "leader_assignments_person_id_fkey";
+                        columns: ["person_id"];
+                        isOneToOne: false;
+                        referencedRelation: "people";
+                        referencedColumns: ["id"];
+                    },
+                    {
+                        foreignKeyName: "leader_assignments_role_id_fkey";
+                        columns: ["role_id"];
+                        isOneToOne: false;
+                        referencedRelation: "church_roles";
+                        referencedColumns: ["id"];
+                    },
+                ];
             };
             money_accounts: {
                 Row: {

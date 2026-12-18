@@ -13,6 +13,8 @@ import {
     PiggyBank,
     ReceiptText,
     Settings2,
+    ShieldUser,
+    UserStar,
     Users,
     UsersRound,
     type LucideIcon,
@@ -40,6 +42,7 @@ import {
 const ICONS: Record<NavKey, LucideIcon> = {
     dashboard: LayoutDashboard,
     people: Contact,
+    leaders: UserStar,
     financeOverview: PiggyBank,
     ledger: BookOpenText,
     financeReports: ChartColumn,
@@ -49,6 +52,7 @@ const ICONS: Record<NavKey, LucideIcon> = {
     cellGroups: UsersRound,
     calendar: CalendarRange,
     expenseRequests: ReceiptText,
+    roles: ShieldUser,
     functionsDepartments: ListTree,
     users: Users,
 };

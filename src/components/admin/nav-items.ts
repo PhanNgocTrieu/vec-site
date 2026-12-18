@@ -3,6 +3,7 @@ import type { Permission } from "@/lib/auth/permissions";
 export type NavKey =
     | "dashboard"
     | "people"
+    | "leaders"
     | "financeOverview"
     | "ledger"
     | "financeReports"
@@ -12,6 +13,7 @@ export type NavKey =
     | "cellGroups"
     | "calendar"
     | "expenseRequests"
+    | "roles"
     | "functionsDepartments"
     | "users";
 
@@ -51,6 +53,13 @@ export const NAV_ITEMS: readonly (NavItem & {
     {
         key: "people",
         href: "/admin/people",
+        section: "management",
+        permission: "members.view",
+    },
+    // Members appointed to a role (3.2); information, not permissions.
+    {
+        key: "leaders",
+        href: "/admin/leaders",
         section: "management",
         permission: "members.view",
     },
@@ -109,6 +118,13 @@ export const NAV_ITEMS: readonly (NavItem & {
         href: "/admin/invoices",
         section: "invoice",
         permission: ["expense_requests.create", "expense_requests.review"],
+    },
+    // The roles of the church (3.5); members.view reads.
+    {
+        key: "roles",
+        href: "/admin/functions/roles",
+        section: "functions",
+        permission: "members.view",
     },
     // The church's departments: add, rename, delete (3.5); groups.view reads.
     {

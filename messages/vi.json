@@ -266,7 +266,9 @@
             },
             "events": "Sự kiện",
             "functionsDepartments": "Danh mục ban ngành",
-            "calendar": "Lịch"
+            "calendar": "Lịch",
+            "leaders": "Ban lãnh đạo",
+            "roles": "Vai trò"
         },
         "breadcrumb": "Đường dẫn",
         "toastClose": "Đóng",
@@ -1396,6 +1398,98 @@
             "event": "Mở sự kiện",
             "ministry": "Mở ban ngành",
             "small_group": "Mở nhóm nhỏ"
+        }
+    },
+    "Roles": {
+        "title": "Vai trò",
+        "intro": "Các vai trò trong Hội Thánh, dùng cho Ban lãnh đạo. Vai trò không cho quyền vào trang quản trị: quyền đặt ở Settings → Người dùng.",
+        "listTitle": "Vai trò",
+        "add": "Thêm vai trò",
+        "addTitle": "Thêm vai trò",
+        "editTitle": "Vai trò",
+        "editForm": "Thông tin vai trò",
+        "empty": "Chưa có vai trò nào.",
+        "emptyBody": "Thêm vai trò đầu tiên bằng nút ở trên.",
+        "added": "Đã thêm vai trò.",
+        "deleted": "Đã xoá vai trò.",
+        "saved": "Đã lưu.",
+        "save": "Lưu",
+        "create": "Thêm vai trò",
+        "columns": {
+            "name": "Vai trò",
+            "description": "Mô tả",
+            "people": "Số người"
+        },
+        "peopleCount": "{count, plural, =0 {chưa có ai} other {# người}}",
+        "fields": {
+            "nameVi": "Tên tiếng Việt",
+            "nameEn": "Tên tiếng Anh",
+            "descriptionVi": "Mô tả tiếng Việt",
+            "descriptionEn": "Mô tả tiếng Anh",
+            "sortOrder": "Thứ tự trong danh sách"
+        },
+        "nameHint": "Cần ít nhất một tên; khi thiếu, ngôn ngữ kia sẽ hiện tên còn lại.",
+        "sortOrderHint": "Số nhỏ đứng trước.",
+        "deleteHeading": "Xoá vai trò này",
+        "deleteHint": "Chỉ xoá được vai trò chưa ai giữ. Hãy đưa người ra khỏi Ban lãnh đạo trước.",
+        "delete": "Xoá",
+        "cancel": "Huỷ",
+        "confirmTitle": "Xoá {name}?",
+        "confirmText": "Vai trò sẽ bị xoá hẳn.",
+        "errors": {
+            "nameRequired": "Hãy nhập ít nhất một tên.",
+            "tooLong": "Nội dung quá dài.",
+            "sortOrder": "Hãy nhập số nguyên từ 0 đến 9999.",
+            "invalid": "Một số thông tin chưa hợp lệ. Hãy kiểm tra lại.",
+            "notFound": "Vai trò này không còn nữa.",
+            "inUse": "Có người trong Ban lãnh đạo đang giữ vai trò này nên không xoá được.",
+            "failed": "Có lỗi xảy ra. Hãy thử lại."
+        }
+    },
+    "Leaders": {
+        "title": "Ban lãnh đạo",
+        "intro": "Tín hữu được bổ nhiệm vai trò, kèm chức danh và ban/nhóm phụ trách. Danh sách này không cho quyền vào trang quản trị: quyền đặt ở Settings → Người dùng.",
+        "addHeading": "Bổ nhiệm tín hữu",
+        "appointing": "Bổ nhiệm {name}.",
+        "appointForm": "Bổ nhiệm",
+        "editForm": "Bổ nhiệm",
+        "editTitle": "Bổ nhiệm",
+        "appoint": "Bổ nhiệm",
+        "save": "Lưu",
+        "saved": "Đã lưu.",
+        "added": "Đã bổ nhiệm.",
+        "removed": "Đã đưa ra khỏi Ban lãnh đạo.",
+        "edit": "Sửa",
+        "editLabel": "Sửa bổ nhiệm của {name}",
+        "since": "từ {date}",
+        "chooseRole": "Chọn vai trò",
+        "noGroup": "Không",
+        "titlePlaceholder": "Ví dụ: Mục sư phụ tá",
+        "empty": "Ban lãnh đạo chưa có ai.",
+        "emptyBody": "Tìm tín hữu ở trên và bổ nhiệm vào một vai trò.",
+        "fields": {
+            "role": "Vai trò",
+            "title": "Chức danh",
+            "group": "Phụ trách",
+            "startedOn": "Từ ngày"
+        },
+        "groupKinds": {
+            "ministry": "Ban ngành",
+            "small_group": "Nhóm nhỏ"
+        },
+        "removeHeading": "Đưa ra khỏi Ban lãnh đạo",
+        "removeHint": "Hồ sơ tín hữu vẫn giữ; chỉ bổ nhiệm này kết thúc.",
+        "remove": "Đưa ra",
+        "cancel": "Huỷ",
+        "confirmTitle": "Đưa {name} ra khỏi Ban lãnh đạo?",
+        "confirmText": "Bổ nhiệm này sẽ bị xoá. Bạn có thể bổ nhiệm lại bất cứ lúc nào.",
+        "errors": {
+            "roleRequired": "Hãy chọn vai trò.",
+            "tooLong": "Nội dung quá dài.",
+            "invalidDate": "Hãy nhập ngày hợp lệ.",
+            "invalid": "Một số thông tin chưa hợp lệ. Hãy kiểm tra lại.",
+            "notFound": "Bổ nhiệm này không còn nữa.",
+            "failed": "Có lỗi xảy ra. Hãy thử lại."
         }
     }
 }
