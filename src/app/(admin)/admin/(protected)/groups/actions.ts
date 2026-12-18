@@ -14,7 +14,13 @@ import {
 import { todayIso } from "@/lib/validation/person";
 
 export type GroupActionError =
-    "invalid" | "notFound" | "forbidden" | "archived" | "hasMembers" | "failed";
+    | "invalid"
+    | "notFound"
+    | "forbidden"
+    | "archived"
+    | "hasMembers"
+    | "hasHistory"
+    | "failed";
 export type GroupActionResult =
     { ok: true; id: string } | { ok: false; error: GroupActionError };
 
@@ -106,6 +112,25 @@ export async function setGroupArchived(
         .select("id");
     if (error?.code === "23514") return { ok: false, error: "hasMembers" };
     if (error) return failure(error.code, "Archive group");
+    return data.length ? { ok: true, id } : { ok: false, error: "notFound" };
+}
+
+/**
+ * Deletes a department or cell group that never had anyone, any event or any expense
+ * request (Functions → Departments, spec 3.5). With history the database refuses
+ * (foreign keys: restrict, 23503): archive it instead, so its history stays.
+ */
+export async function deleteGroup(id: string): Promise<GroupActionResult> {
+    await requirePermission("groups.manage");
+    if (!isUuid(id)) return { ok: false, error: "notFound" };
+    const supabase = await createClient();
+    const { data, error } = await supabase
+        .from("groups")
+        .delete()
+        .eq("id", id)
+        .select("id");
+    if (error?.code === "23503") return { ok: false, error: "hasHistory" };
+    if (error) return failure(error.code, "Delete group");
     return data.length ? { ok: true, id } : { ok: false, error: "notFound" };
 }
 

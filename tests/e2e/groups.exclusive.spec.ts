@@ -135,6 +135,15 @@ test("Staff view groups but do not change them", async ({
             0,
         );
     }
+    // The department list in Functions: read only.
+    await page.goto("/admin/functions/departments");
+    await expect(
+        page.locator("[data-department]:visible").first(),
+    ).toBeVisible();
+    await expect(
+        page.getByRole("link", { name: "Add department" }),
+    ).toHaveCount(0);
+    await expect(page.getByRole("button", { name: /^Delete/ })).toHaveCount(0);
     for (const group of [media, HAI_CHAU]) {
         await page.goto(`/admin/groups/${group}`);
         await expect(
@@ -227,4 +236,59 @@ test("meeting times for departments and cell groups", async ({
             `update public.groups set meeting_weekday = null, meeting_start = null, meeting_end = null where id in ('${media}', '${HAI_CHAU}') returning id`,
         );
     }
+});
+
+test("Functions → Department list: add, rename and delete a department; one with history stays", async ({
+    page,
+    context,
+    baseURL,
+}) => {
+    const name = `Fake department ${Date.now()}`;
+    await signInAs(context, fakeUsers.deacon, baseURL!);
+    // Management → Departments points to Functions for adding.
+    await page.goto("/admin/departments");
+    await expect(page.getByRole("link", { name: "Thêm nhóm" })).toHaveCount(0);
+    await page
+        .getByRole("link", { name: "Functions → Danh mục ban ngành" })
+        .click();
+    await expect(page).toHaveURL(/\/admin\/functions\/departments$/);
+
+    await page.getByRole("link", { name: "Thêm ban ngành" }).click();
+    await expect(page.getByLabel("Loại")).toHaveValue("ministry");
+    await page.getByLabel("Tên tiếng Việt").fill(name);
+    await page.getByRole("button", { name: "Tạo nhóm" }).click();
+    await expect(page.getByRole("heading", { name })).toBeVisible();
+
+    await page.goto("/admin/functions/departments");
+    const row = page.locator("[data-department]:visible").filter({
+        hasText: name,
+    });
+    await expect(row).toContainText("Đang dùng");
+    await row.getByRole("button", { name: `Xoá ${name}` }).click();
+    await page
+        .getByRole("alertdialog")
+        .getByRole("button", { name: "Xoá" })
+        .click();
+    await expect(
+        page.getByRole("status").filter({ hasText: "Đã xoá ban ngành." }),
+    ).toBeVisible();
+    await expect(
+        page.locator("[data-department]:visible").filter({ hasText: name }),
+    ).toHaveCount(0);
+
+    // Media Team has members: refused, with the way out.
+    const media = page
+        .locator("[data-department]:visible")
+        .filter({ hasText: "Media Team" });
+    await media.getByRole("button", { name: /^Xoá/ }).click();
+    await page
+        .getByRole("alertdialog")
+        .getByRole("button", { name: "Xoá" })
+        .click();
+    await expect(media.getByRole("alert")).toContainText("không xoá được");
+    expect(
+        queryLocal<{ n: number }>(
+            "select count(*)::int as n from public.groups where name_en = 'Media Team'",
+        )[0].n,
+    ).toBe(1);
 });

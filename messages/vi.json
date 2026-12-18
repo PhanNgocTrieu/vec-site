@@ -264,7 +264,8 @@
                 "functions": "Chức năng",
                 "settings": "Cài đặt"
             },
-            "events": "Sự kiện"
+            "events": "Sự kiện",
+            "functionsDepartments": "Danh mục ban ngành"
         },
         "breadcrumb": "Đường dẫn",
         "toastClose": "Đóng",
@@ -679,7 +680,8 @@
                 "6": "Thứ Bảy",
                 "7": "Chủ Nhật"
             }
-        }
+        },
+        "addInFunctions": "Thêm hoặc xoá ban ngành ở <link>Functions → Danh mục ban ngành</link>."
     },
     "AccountLink": {
         "linkedTo": "Đã gắn với tài khoản {name}.",
@@ -1349,5 +1351,27 @@
         "month": "Tháng",
         "showFigures": "Xem số liệu",
         "tableCaption": "Thu chi của {fund} theo tháng"
+    },
+    "Functions": {
+        "departments": {
+            "title": "Danh mục ban ngành",
+            "intro": "Các ban ngành của Hội Thánh. Thêm, đổi tên hoặc xoá ban ngành ở đây; thành viên và giờ nhóm quản lý ở Management → Ban ngành.",
+            "listTitle": "Ban ngành",
+            "add": "Thêm ban ngành",
+            "edit": "Sửa",
+            "editLabel": "Sửa {name}",
+            "delete": "Xoá",
+            "deleteLabel": "Xoá {name}",
+            "confirmTitle": "Xoá {name}?",
+            "confirmText": "Ban ngành sẽ bị xoá hẳn. Chỉ xoá được ban chưa từng có thành viên, sự kiện hay đề nghị chi; nếu không, hãy lưu trữ ban ở trang của ban.",
+            "confirmDelete": "Xoá",
+            "hasHistory": "Ban này có thành viên (hiện tại hoặc trước đây), sự kiện hoặc đề nghị chi nên không xoá được. Hãy lưu trữ ban ở trang của ban: lịch sử vẫn được giữ.",
+            "deleted": "Đã xoá ban ngành.",
+            "status": "Trạng thái",
+            "active": "Đang dùng",
+            "archived": "Đã lưu trữ",
+            "actions": "Thao tác",
+            "emptyBody": "Thêm ban ngành đầu tiên bằng nút ở trên."
+        }
     }
 }

@@ -25,10 +25,11 @@ const FINANCE = "/admin/finance";
 const LEDGER = "/admin/finance/ledger";
 const REQUESTS = "/admin/invoices";
 const REPORTS = "/admin/finance/reports";
+const FUNCTIONS_DEPARTMENTS = "/admin/functions/departments";
 const FINANCE_SETTINGS = "/admin/finance/settings";
 
 // The menu in the sections of spec-structure.md 3: Dashboard, Management, Invoice,
-// Settings (Operation and Functions have no page yet). Head Unit and Core Team manage
+// Functions, Settings (Operation has no page yet). Head Unit and Core Team manage
 // everything but users; Staff read and send expense requests; System admin everything.
 const LEADERSHIP = [
     DASHBOARD,
@@ -41,6 +42,7 @@ const LEADERSHIP = [
     EVENTS,
     CELL_GROUPS,
     REQUESTS,
+    FUNCTIONS_DEPARTMENTS,
 ];
 const STAFF = [
     DASHBOARD,
@@ -52,6 +54,7 @@ const STAFF = [
     EVENTS,
     CELL_GROUPS,
     REQUESTS,
+    FUNCTIONS_DEPARTMENTS,
 ];
 const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
     ["pastoral", LEADERSHIP],
@@ -240,9 +243,9 @@ test("the menu is a sidebar on desktop and a drawer on mobile", async ({
     await expect(page.locator("aside")).toBeHidden();
     await openMenu.click();
     const drawer = page.getByRole("dialog");
-    // Eleven entries, most of them in folded sections (010 US7), and Personal
+    // Twelve entries, most of them in folded sections (010 US7), and Personal
     // information at the bottom.
-    await expect(drawer.locator("a")).toHaveCount(12);
+    await expect(drawer.locator("a")).toHaveCount(13);
     await expect(drawer.getByRole("link")).toHaveText([
         "Dashboard",
         "Personal information",

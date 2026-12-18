@@ -8,6 +8,7 @@ import {
     ChevronDown,
     Contact,
     LayoutDashboard,
+    ListTree,
     PiggyBank,
     ReceiptText,
     Settings2,
@@ -46,6 +47,7 @@ const ICONS: Record<NavKey, LucideIcon> = {
     events: CalendarDays,
     cellGroups: UsersRound,
     expenseRequests: ReceiptText,
+    functionsDepartments: ListTree,
     users: Users,
 };
 

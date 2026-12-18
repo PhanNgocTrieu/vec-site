@@ -99,7 +99,9 @@ export async function GroupList({
                     </span>
                 }
                 actions={
-                    canManage && (
+                    // New departments are added in Functions → Departments (spec 3.2).
+                    canManage &&
+                    kind === "small_group" && (
                         <Button asChild>
                             <Link href={`/admin/groups/new?kind=${kind}`}>
                                 <Plus aria-hidden />
@@ -109,6 +111,21 @@ export async function GroupList({
                     )
                 }
             />
+
+            {canManage && kind === "ministry" && (
+                <p className="text-ink-muted text-sm">
+                    {t.rich("addInFunctions", {
+                        link: (chunks) => (
+                            <Link
+                                href="/admin/functions/departments"
+                                className="text-heading font-medium underline underline-offset-4"
+                            >
+                                {chunks}
+                            </Link>
+                        ),
+                    })}
+                </p>
+            )}
 
             <nav aria-label={t("filter")} className="flex flex-wrap gap-2">
                 {pill(path, !showArchived, t("showCurrent"))}

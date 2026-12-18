@@ -2,7 +2,7 @@
 -- write directly (no change requests). Changes to people go to the audit log.
 -- Accounts: deacon …02 (Core Team), staff …04, sysadmin …09.
 begin;
-select plan(15);
+select plan(19);
 
 create function pg_temp.act_as(id text) returns void language sql as $$
     select set_config('request.jwt.claims', json_build_object('sub', id, 'role', 'authenticated')::text, true);
@@ -30,6 +30,9 @@ select throws_ok(
     $$select public.change_group_role('dddddddd-0000-4000-8000-000000000001',
                                       'bbbbbbbb-0000-4000-8000-000000000015', 'member')$$,
     '42501', null, 'Staff does not change group members');
+select is_empty(
+    $$delete from public.groups where id = 'dddddddd-0000-4000-8000-000000000002' returning id$$,
+    'Staff does not delete groups');
 
 -- Core Team: full access ----------------------------------------------------------------
 select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000002');
@@ -68,6 +71,20 @@ select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000009');
 select isnt_empty(
     $$update public.groups set description = 'Fake' where id = 'dddddddd-0000-4000-8000-0000000000f1' returning id$$,
     'System admin edits a group');
+
+
+-- Deleting a group (Functions → Departments): only without any history.
+select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000002');
+select throws_ok(
+    $$delete from public.groups where id = 'dddddddd-0000-4000-8000-0000000000f1'$$,
+    '23503', null, 'a group with members (even past ones) is not deleted');
+select lives_ok(
+    $$insert into public.groups (id, kind, name_en, name_vi)
+      values ('dddddddd-0000-4000-8000-0000000000f2', 'ministry', 'Fake empty department', 'Ban trống (giả)')$$,
+    'Core Team adds a department');
+select isnt_empty(
+    $$delete from public.groups where id = 'dddddddd-0000-4000-8000-0000000000f2' returning id$$,
+    'Core Team deletes a department that never had anyone');
 
 select * from finish();
 rollback;

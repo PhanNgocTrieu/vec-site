@@ -345,6 +345,14 @@ tests/unit/                           # [bỏ]
 18. Public page "Coming soon": **để sau**, khi admin xong.
 19. Thứ tự làm: nền tảng trước (menu theo mục 3, Invoice thành mục riêng, xóa người dùng, trang Tài khoản: vi/en, đổi email, ảnh đại diện), rồi các mục mới khác.
 
+
+### Chốt 2026-12-18 (tiếp)
+
+20. Roles và Ban lãnh đạo là **thông tin tổ chức, tách khỏi quyền**: Roles là danh mục vai trò (tên en/vi, mô tả; thêm/sửa/xóa); Ban lãnh đạo gán tín hữu (Members) vào vai trò, kèm chức danh và ban/nhóm phụ trách. Quyền vào admin vẫn đặt ở Settings → Users.
+21. Documents: **chỉ tải file** cho cả hai phần (văn bản của Hội Thánh và các bản ghi), có tên và phân loại; không soạn nội dung trong trang.
+22. Post, Ministries, Resources: **song ngữ, có lịch đăng**. Post: tiêu đề và nội dung en/vi, loại (thông báo, poster, bài giảng, nhạc), ảnh bìa, ngày đăng (hẹn giờ được). Ministries: tên và mô tả en/vi, ảnh, ban ngành liên quan, ngày đăng. Resources: Sermons (tiêu đề, người giảng, ngày, link video/audio, tóm tắt) và Books (tên, tác giả, link hoặc file). Quyền mới `content.manage` cho mọi position. Public page hiển thị sau.
+23. Calendar: lịch tháng gồm sự kiện (Events) và giờ nhóm hằng tuần của ban ngành, nhóm nhỏ; chỉ xem. **Bấm đúp** vào một mục thì mở trang chứa nó (sự kiện, ban ngành, nhóm nhỏ) để sửa ở đó; không sửa trên lịch.
+
 Lưu ý thêm mục Documents bao gồm 2 cái:
 - các văn bản của Hội Thánh
 - các bản ghi được tạo

@@ -11,12 +11,13 @@ export type NavKey =
     | "events"
     | "cellGroups"
     | "expenseRequests"
+    | "functionsDepartments"
     | "users";
 
 /**
  * Menu sections (spec-structure.md section 3). `top` (Dashboard) has no heading and is
  * always open; the others fold. A section with no entry for this user is not shown
- * (Operation and Functions have no page yet; groups are added from their lists).
+ * (departments are added and deleted in Functions, cell groups from their list).
  */
 export const NAV_SECTIONS = [
     "top",
@@ -100,6 +101,13 @@ export const NAV_ITEMS: readonly (NavItem & {
         href: "/admin/invoices",
         section: "invoice",
         permission: ["expense_requests.create", "expense_requests.review"],
+    },
+    // The church's departments: add, rename, delete (3.5); groups.view reads.
+    {
+        key: "functionsDepartments",
+        href: "/admin/functions/departments",
+        section: "functions",
+        permission: "groups.view",
     },
     {
         key: "users",

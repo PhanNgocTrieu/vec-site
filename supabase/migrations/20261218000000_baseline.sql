@@ -2108,7 +2108,7 @@ ALTER TABLE ONLY "public"."events"
     ADD CONSTRAINT "events_group_id_fkey" FOREIGN KEY ("group_id") REFERENCES "public"."groups"("id") ON DELETE RESTRICT;
 
 ALTER TABLE ONLY "public"."expense_requests"
-    ADD CONSTRAINT "expense_requests_group_id_fkey" FOREIGN KEY ("group_id") REFERENCES "public"."groups"("id") ON DELETE SET NULL;
+    ADD CONSTRAINT "expense_requests_group_id_fkey" FOREIGN KEY ("group_id") REFERENCES "public"."groups"("id") ON DELETE RESTRICT;
 
 ALTER TABLE ONLY "public"."expense_requests"
     ADD CONSTRAINT "expense_requests_paid_by_fkey" FOREIGN KEY ("paid_by") REFERENCES "public"."profiles"("id") ON DELETE SET NULL;
@@ -2219,6 +2219,10 @@ CREATE POLICY "Group managers add group members" ON "public"."group_members" FOR
 CREATE POLICY "Group managers add groups" ON "public"."groups" FOR INSERT TO "authenticated" WITH CHECK (( SELECT "public"."has_permission"('groups.manage'::"text") AS "has_permission"));
 
 CREATE POLICY "Group managers edit group members" ON "public"."group_members" FOR UPDATE TO "authenticated" USING (( SELECT "public"."has_permission"('groups.manage'::"text") AS "has_permission")) WITH CHECK (( SELECT "public"."has_permission"('groups.manage'::"text") AS "has_permission"));
+
+-- Functions → Departments (spec 3.5): a group with any history (members, past members,
+-- events, expense requests) cannot be deleted (foreign keys: restrict); archive it instead.
+CREATE POLICY "Group managers delete groups" ON "public"."groups" FOR DELETE TO "authenticated" USING (( SELECT "public"."has_permission"('groups.manage'::"text") AS "has_permission"));
 
 CREATE POLICY "Group managers edit groups" ON "public"."groups" FOR UPDATE TO "authenticated" USING (( SELECT "public"."has_permission"('groups.manage'::"text") AS "has_permission")) WITH CHECK (( SELECT "public"."has_permission"('groups.manage'::"text") AS "has_permission"));
 
@@ -2620,7 +2624,7 @@ GRANT ALL ON TABLE "public"."group_members" TO "service_role";
 GRANT SELECT,INSERT,UPDATE ON TABLE "public"."group_members" TO "authenticated";
 
 GRANT ALL ON TABLE "public"."groups" TO "service_role";
-GRANT SELECT,INSERT,UPDATE ON TABLE "public"."groups" TO "authenticated";
+GRANT SELECT,INSERT,UPDATE,DELETE ON TABLE "public"."groups" TO "authenticated";
 
 GRANT ALL ON TABLE "public"."money_accounts" TO "service_role";
 GRANT SELECT ON TABLE "public"."money_accounts" TO "authenticated";

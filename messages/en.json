@@ -264,7 +264,8 @@
                 "functions": "Functions",
                 "settings": "Settings"
             },
-            "events": "Events"
+            "events": "Events",
+            "functionsDepartments": "Department list"
         },
         "breadcrumb": "Breadcrumb",
         "toastClose": "Close",
@@ -679,7 +680,8 @@
                 "6": "Saturday",
                 "7": "Sunday"
             }
-        }
+        },
+        "addInFunctions": "Add or delete departments in <link>Functions → Department list</link>."
     },
     "AccountLink": {
         "linkedTo": "Linked to the account {name}.",
@@ -1349,5 +1351,27 @@
         "month": "Month",
         "showFigures": "Show the figures",
         "tableCaption": "Income and expense of {fund} by month"
+    },
+    "Functions": {
+        "departments": {
+            "title": "Department list",
+            "intro": "The church's departments. Add, rename or delete them here; manage their members and meeting times in Management → Departments.",
+            "listTitle": "Departments",
+            "add": "Add department",
+            "edit": "Edit",
+            "editLabel": "Edit {name}",
+            "delete": "Delete",
+            "deleteLabel": "Delete {name}",
+            "confirmTitle": "Delete {name}?",
+            "confirmText": "The department is removed for good. This only works for a department that never had members, events or expense requests; otherwise archive it on its page.",
+            "confirmDelete": "Delete",
+            "hasHistory": "This department has members (now or before), events or expense requests, so it cannot be deleted. Archive it on its page instead: its history stays.",
+            "deleted": "Department deleted.",
+            "status": "Status",
+            "active": "In use",
+            "archived": "Archived",
+            "actions": "Actions",
+            "emptyBody": "Add the first department with the button above."
+        }
     }
 }
