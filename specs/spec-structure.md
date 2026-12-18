@@ -146,10 +146,10 @@ Chỉ gồm các mục dưới đây. Mỗi mục ghi trạng thái so với cod
 | **Resources** | Sermons, Books, ... (liên quan public page) | [có sẵn] `/admin/resources` (Sermons, Books; hiển thị public page sau) |
 | **Calendar** | Xem các sự kiện theo lịch để tránh xung đột, nắm lịch trình của Hội Thánh | [có sẵn] `/admin/calendar` |
 
-### 3.4 Invoice  [một phần]
+### 3.4 Invoice  [có sẵn] `/admin/invoices`
 
 - Ban ngành / nhóm nhỏ tạo nhu cầu, trình lên ban lãnh đạo; ban lãnh đạo duyệt hoặc từ chối.
-- Hiện có phần đề nghị chi trong `/admin/finance/requests`; tách ra thành mục menu riêng.
+- Đã tách khỏi `/admin/finance/requests` thành mục menu riêng `/admin/invoices`.
 
 ### 3.5 Functions
 
@@ -195,11 +195,11 @@ typedef enum {
 
 ### 3.6 Settings (chỉ System admin)
 
-- **Users**: quản lý danh sách người được mời vào admin. Email không có trong danh sách thì không vào được. Mời, sửa, **xóa khỏi danh sách**: người bị xóa không đăng nhập được nữa và phiên đang mở bị kết thúc ngay; muốn vào lại thì mời lại. [có sẵn] `/admin/users`; xóa: [mới].
+- **Users**: quản lý danh sách người được mời vào admin. Email không có trong danh sách thì không vào được. Mời, sửa, **xóa khỏi danh sách**: người bị xóa không đăng nhập được nữa và phiên đang mở bị kết thúc ngay; muốn vào lại thì mời lại. [có sẵn] `/admin/users` (gồm cả xóa khỏi danh sách).
 
 ### 3.7 Tài khoản (mọi người dùng admin)
 
-- `/admin/account`: đổi email, ảnh đại diện, thông tin của mình... [có sẵn một phần]
+- `/admin/account`: đổi email, ảnh đại diện, thông tin của mình... [có sẵn]
 - Thanh bên, góc dưới (gần icon User): nút **vi/en**; nút **sáng/tối** thêm sau.
 
 ---
