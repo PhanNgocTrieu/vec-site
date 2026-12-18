@@ -240,9 +240,13 @@ test("the menu is a sidebar on desktop and a drawer on mobile", async ({
     await expect(page.locator("aside")).toBeHidden();
     await openMenu.click();
     const drawer = page.getByRole("dialog");
-    // Eleven entries, most of them in folded sections (010 US7).
-    await expect(drawer.locator("a")).toHaveCount(11);
-    await expect(drawer.getByRole("link")).toHaveText(["Dashboard"]);
+    // Eleven entries, most of them in folded sections (010 US7), and Personal
+    // information at the bottom.
+    await expect(drawer.locator("a")).toHaveCount(12);
+    await expect(drawer.getByRole("link")).toHaveText([
+        "Dashboard",
+        "Personal information",
+    ]);
     await expect(
         drawer.getByRole("button", { name: "Management" }),
     ).toHaveAttribute("aria-expanded", "false");
@@ -362,7 +366,7 @@ test("the sidebar toggle is not shown on phones (010 US7)", async ({
     await expect(page.getByRole("button", { name: "Open menu" })).toBeVisible();
 });
 
-test("the header shows the name, switches language and signs out", async ({
+test("the header shows the name; the menu's footer switches language; sign out", async ({
     page,
     context,
     baseURL,
@@ -370,11 +374,24 @@ test("the header shows the name, switches language and signs out", async ({
     const email = fakeEmail(`shell-header-${testInfo.project.name}`);
     const id = await createTestUser(email);
     await signInAs(context, { email, id }, baseURL!);
+    const mobile = testInfo.project.name === "mobile";
+    // The language switch sits at the bottom of the sidebar, or of the drawer on phones.
+    const menu = async () => {
+        if (!mobile) return page.locator("aside");
+        await page.getByRole("button", { name: /Open menu|Mở menu/ }).click();
+        return page.getByRole("dialog");
+    };
 
     await page.goto("/admin");
     await expect(page.getByRole("banner")).toContainText("Test Person");
 
-    await page.getByRole("button", { name: "Tiếng Việt" }).click();
+    let languages = (await menu()).getByRole("group", { name: "Language" });
+    await expect(
+        languages.getByRole("button", { name: "English" }),
+    ).toHaveAttribute("aria-pressed", "true");
+    await languages.getByRole("button", { name: "Tiếng Việt" }).click();
+    if (mobile && (await page.getByRole("dialog").isVisible()))
+        await page.keyboard.press("Escape");
     await expect(
         page.getByRole("heading", { name: "Tổng quan" }),
     ).toBeVisible();
@@ -385,7 +402,14 @@ test("the header shows the name, switches language and signs out", async ({
         page.getByRole("heading", { name: "Tổng quan" }),
     ).toBeVisible();
 
-    await page.getByRole("button", { name: "English" }).click();
+    languages = (await menu()).getByRole("group", { name: "Ngôn ngữ" });
+    await expect(
+        languages.getByRole("button", { name: "Tiếng Việt" }),
+    ).toHaveAttribute("aria-pressed", "true");
+    await languages.getByRole("button", { name: "English" }).click();
+    // The open drawer hides the page from assistive technology: close it first.
+    if (mobile && (await page.getByRole("dialog").isVisible()))
+        await page.keyboard.press("Escape");
     await expect(
         page.getByRole("heading", { name: "Dashboard" }),
     ).toBeVisible();

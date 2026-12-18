@@ -2,7 +2,7 @@
 
 import { Menu } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Logo } from "@/components/brand/Logo";
 import { Button } from "@/components/ui/button";
 import {
@@ -16,7 +16,13 @@ import { AdminNav } from "./AdminNav";
 import type { NavItem } from "./nav-items";
 
 /** The menu as a drawer, on screens narrower than the sidebar breakpoint (lg, 010 D10). */
-export function MobileNav({ items }: { items: NavItem[] }) {
+export function MobileNav({
+    items,
+    footer,
+}: {
+    items: NavItem[];
+    footer: ReactNode;
+}) {
     const t = useTranslations("Admin");
     const [open, setOpen] = useState(false);
 
@@ -31,7 +37,7 @@ export function MobileNav({ items }: { items: NavItem[] }) {
             <SheetContent
                 side="left"
                 closeLabel={t("closeMenu")}
-                className="bg-sidebar text-sidebar-foreground border-sidebar-border w-72 p-4"
+                className="bg-sidebar text-sidebar-foreground border-sidebar-border flex w-72 flex-col overflow-y-auto p-4"
             >
                 <SheetTitle className="sr-only">{t("nav.label")}</SheetTitle>
                 <SheetDescription className="sr-only">
@@ -39,6 +45,7 @@ export function MobileNav({ items }: { items: NavItem[] }) {
                 </SheetDescription>
                 <Logo tone="dark" withName size={32} className="mb-4" />
                 <AdminNav items={items} onNavigate={() => setOpen(false)} />
+                {footer}
             </SheetContent>
         </Sheet>
     );

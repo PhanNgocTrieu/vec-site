@@ -233,7 +233,6 @@
         "loginTitle": "Đăng nhập",
         "dashboardTitle": "Tổng quan",
         "signOut": "Đăng xuất",
-        "switchLanguage": "English",
         "openMenu": "Mở menu",
         "closeMenu": "Đóng menu",
         "menuDescription": "Các trang bạn mở được trong khu vực quản lý.",
@@ -272,7 +271,12 @@
         "listTitle": "Danh sách",
         "hideSidebar": "Ẩn menu",
         "showSidebar": "Hiện menu",
-        "accountLink": "(thông tin cá nhân)"
+        "accountLink": "(thông tin cá nhân)",
+        "language": "Ngôn ngữ",
+        "languages": {
+            "en": "English",
+            "vi": "Tiếng Việt"
+        }
     },
     "Login": {
         "intro": "Dành cho người đã được Hội thánh mời vào trang quản lý.",

@@ -3,6 +3,7 @@ import { Logo } from "@/components/brand/Logo";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { AdminHeader } from "@/components/admin/AdminHeader";
 import { AdminNav } from "@/components/admin/AdminNav";
+import { SidebarFooter } from "@/components/admin/SidebarFooter";
 import { visibleNavItems } from "@/components/admin/nav-items";
 import { SIDEBAR_COOKIE } from "@/components/admin/nav-state";
 import { can, requireActiveUser } from "@/lib/auth/permissions";
@@ -13,7 +14,7 @@ export const instant = false;
 
 /**
  * Shell of every signed-in admin page: checks the session and the account status on each
- * load (a disabled account is signed out here), and builds the menu from the user's
+ * load (a removed account is signed out here), and builds the menu from the user's
  * permissions, with the number of expense requests waiting for this user. Pages still
  * check their own permission.
  */
@@ -50,6 +51,7 @@ export default async function ProtectedLayout({
                 <>
                     <Logo tone="dark" withName size={36} className="px-3" />
                     <AdminNav items={items} />
+                    <SidebarFooter />
                 </>
             }
             header={

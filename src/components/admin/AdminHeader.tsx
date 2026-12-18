@@ -1,17 +1,19 @@
 import { LogOut } from "lucide-react";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import Link from "next/link";
-import { setAdminLocale, signOut } from "@/app/(admin)/admin/actions";
+import { signOut } from "@/app/(admin)/admin/actions";
 import { Button } from "@/components/ui/button";
 import { InitialsAvatar } from "@/components/ui/initials-avatar";
 import { SidebarToggle } from "./AdminShell";
 import { MobileNav } from "./MobileNav";
 import type { NavItem } from "./nav-items";
+import { SidebarFooter } from "./SidebarFooter";
 
 /**
  * Top bar of the admin shell: sidebar toggle from lg
  * (010 US7), menu button below lg, the
- * signed-in person (opens their personal information), language switch and sign-out.
+ * signed-in person (opens their personal information) and sign-out. The language switch
+ * is at the bottom of the sidebar and drawer (SidebarFooter).
  */
 export async function AdminHeader({
     userId,
@@ -23,7 +25,6 @@ export async function AdminHeader({
     items: NavItem[];
 }) {
     const t = await getTranslations("Admin");
-    const locale = await getLocale();
 
     return (
         <header
@@ -31,7 +32,7 @@ export async function AdminHeader({
             className="bg-canvas border-line flex h-16 items-center gap-2 border-b px-2 md:px-8"
         >
             <SidebarToggle />
-            <MobileNav items={items} />
+            <MobileNav items={items} footer={<SidebarFooter />} />
             <div className="flex min-w-0 flex-1">
                 <Link
                     href="/admin/account"
@@ -44,16 +45,6 @@ export async function AdminHeader({
                     <span className="sr-only">{t("accountLink")}</span>
                 </Link>
             </div>
-            <form action={setAdminLocale}>
-                <input
-                    type="hidden"
-                    name="locale"
-                    value={locale === "vi" ? "en" : "vi"}
-                />
-                <Button type="submit" variant="ghost" size="sm">
-                    {t("switchLanguage")}
-                </Button>
-            </form>
             <form action={signOut}>
                 <Button type="submit" variant="outline" size="sm">
                     <LogOut aria-hidden />

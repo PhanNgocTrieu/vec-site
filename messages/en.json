@@ -233,7 +233,6 @@
         "loginTitle": "Sign in",
         "dashboardTitle": "Dashboard",
         "signOut": "Sign out",
-        "switchLanguage": "Tiếng Việt",
         "openMenu": "Open menu",
         "closeMenu": "Close menu",
         "menuDescription": "Pages you can open in the admin area.",
@@ -272,7 +271,12 @@
         "listTitle": "List",
         "hideSidebar": "Hide menu",
         "showSidebar": "Show menu",
-        "accountLink": "(personal information)"
+        "accountLink": "(personal information)",
+        "language": "Language",
+        "languages": {
+            "en": "English",
+            "vi": "Tiếng Việt"
+        }
     },
     "Login": {
         "intro": "For people the church has invited to the admin area.",
