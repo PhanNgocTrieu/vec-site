@@ -141,7 +141,7 @@
     --navy-strong: #4338ca;
     --gold: #f59e0b; /* accent fill; dark text on it (8.3:1 with --heading) */
     --gold-soft: #fef3c7;
-    --gold-text: #b45309; /* 5.0:1 on white */
+    --gold-text: #a84f08; /* 5.5:1 on white, 5.0:1 on --surface-muted */
     --canvas: #f5f7ff;
     --surface: #ffffff;
     --surface-muted: #eef2ff;
