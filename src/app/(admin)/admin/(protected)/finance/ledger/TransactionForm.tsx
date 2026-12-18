@@ -30,7 +30,13 @@ import {
 } from "@/lib/validation/finance";
 import { cn } from "@/lib/utils";
 import { FormAlert, SelectField, DateRow, TextField } from "../settings/fields";
-import { findDonors, saveTransaction } from "./actions";
+import { sendFinanceFile } from "@/lib/finance/upload-client";
+import {
+    attachReceipt,
+    findDonors,
+    prepareReceiptUpload,
+    saveTransaction,
+} from "./actions";
 
 type Choice = { id: string; name: string };
 type CategoryChoice = Choice & { direction: "income" | "expense" };
@@ -92,22 +98,26 @@ export function TransactionForm({
                     ...getValues(),
                     donorPersonId: kind === "income" ? (donor?.id ?? "") : "",
                 };
-                const upload = file ? new FormData() : undefined;
-                if (file) upload!.append("file", file);
-                const res = await saveTransaction(
-                    txId ?? null,
-                    input,
-                    { version, overBalanceOk },
-                    upload,
-                );
+                const res = await saveTransaction(txId ?? null, input, {
+                    version,
+                    overBalanceOk,
+                });
                 if (!res.ok) {
                     if (res.error === "overBalance") {
                         return setOverBalance(res.balance);
                     }
                     return setError(res.error);
                 }
-                const { id, fileError } = res.value;
-                const done = fileError
+                const { id } = res.value;
+                // The entry is saved; a refused receipt is reported on its page.
+                const sent = file
+                    ? await sendFinanceFile(
+                          file,
+                          (size, mime) => prepareReceiptUpload(id, size, mime),
+                          (path) => attachReceipt(id, path),
+                      )
+                    : { ok: true };
+                const done = !sent.ok
                     ? "savedNoFile"
                     : txId
                       ? "saved"

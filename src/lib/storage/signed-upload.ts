@@ -1,7 +1,8 @@
 import "server-only";
 import type { createClient } from "@/lib/supabase/server";
 
-// Files the browser uploads straight to Storage (documents, content images and books):
+// Files the browser uploads straight to Storage (documents, content images and books,
+// finance receipts and quotes):
 // server actions and Vercel functions cap request bodies far below what these files
 // weigh. The server makes a signed upload link (only if the caller's Storage policy lets
 // them add files there), the browser uploads, then the server checks the file's first
