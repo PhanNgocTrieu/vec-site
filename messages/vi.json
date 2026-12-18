@@ -1337,7 +1337,9 @@
             "endsAt": "Kết thúc (không bắt buộc)",
             "audience": "Dành cho",
             "published": "Đã đăng",
-            "description": "Mô tả"
+            "description": "Mô tả",
+            "time": "Thời gian",
+            "status": "Trạng thái"
         },
         "timeHint": "Giờ Việt Nam.",
         "audienceChoose": "Chọn…",
@@ -1355,7 +1357,12 @@
         "cancelBody": "Sự kiện vẫn ở đây, được đánh dấu đã hủy.",
         "delete": "Xóa sự kiện",
         "deleteTitle": "Xóa sự kiện này?",
-        "deleteBody": "Sự kiện sẽ bị xóa. Không thể hoàn tác."
+        "deleteBody": "Sự kiện sẽ bị xóa. Không thể hoàn tác.",
+        "edit": "Sửa",
+        "moreActions": "Thao tác khác cho {title}",
+        "infoTitle": "Thông tin",
+        "noDescription": "Chưa có mô tả.",
+        "cancelledNotice": "Sự kiện này đã huỷ. Sự kiện vẫn ở trong danh sách, có ghi đã huỷ."
     },
     "PublicEvents": {
         "title": "Sự kiện",

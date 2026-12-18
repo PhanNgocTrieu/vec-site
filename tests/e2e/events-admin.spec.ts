@@ -45,29 +45,41 @@ test("the Head Unit adds a public event, edits it, cancels it and deletes it", a
             `Fake E2E event ${tag}`,
         );
 
-        // Edit.
+        // The page only shows the event; "Edit" opens the form.
+        await expect(
+            page.getByRole("form", { name: "Edit event" }),
+        ).toHaveCount(0);
+        await page.getByRole("link", { name: "Edit", exact: true }).click();
+        await hydrated(page, "main form");
         const edit = page.getByRole("form", { name: "Edit event" });
         await edit.getByLabel("Place").fill("Fake hall");
         await edit.getByRole("button", { name: "Save" }).click();
         await expect(page.getByText("Saved.")).toBeVisible();
+        await expect(page.locator('[data-info="Place"] dd')).toHaveText(
+            "Fake hall",
+        );
         expect(
             queryLocal<{ location: string }>(
                 `select location from public.events where slug = '${slug}'`,
             )[0].location,
         ).toBe("Fake hall");
 
-        // Cancel, with a confirmation.
-        await page.getByRole("button", { name: "Cancel the event" }).click();
+        // Cancel from the ⋮ menu, with a confirmation.
+        const more = page.getByRole("button", { name: /^More actions for / });
+        await more.click();
+        await page.getByRole("menuitem", { name: "Cancel the event" }).click();
         await page
             .getByRole("alertdialog")
             .getByRole("button", { name: "Cancel the event" })
             .click();
+        await expect(page.getByText("This event is cancelled.")).toBeVisible();
+        await more.click();
         await expect(
-            page.getByRole("button", { name: "Bring back the event" }),
+            page.getByRole("menuitem", { name: "Bring back the event" }),
         ).toBeVisible();
 
         // Delete, with a confirmation.
-        await page.getByRole("button", { name: "Delete the event" }).click();
+        await page.getByRole("menuitem", { name: "Delete the event" }).click();
         await page
             .getByRole("alertdialog")
             .getByRole("button", { name: "Delete the event" })
@@ -134,10 +146,15 @@ test("Staff read events but do not change them", async ({
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
         "Church retreat (fake)",
     );
-    await expect(page.getByRole("form", { name: "Edit event" })).toHaveCount(0);
+    await expect(page.getByRole("region", { name: "Details" })).toBeVisible();
     await expect(
-        page.getByRole("button", { name: "Delete the event" }),
+        page.getByRole("link", { name: "Edit", exact: true }),
     ).toHaveCount(0);
+    await expect(
+        page.getByRole("button", { name: /^More actions for / }),
+    ).toHaveCount(0);
+    await page.goto(`/admin/events/${RETREAT}/edit`);
+    await expect(page).toHaveURL(/\/admin\/forbidden$/);
 
     await page.goto("/admin/events/new");
     await expect(page).toHaveURL(/\/admin\/forbidden$/);

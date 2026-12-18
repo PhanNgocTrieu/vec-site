@@ -190,7 +190,7 @@ export function EventForm({
             onSubmit={onSubmit}
             noValidate
             aria-label={t(eventId ? "editHeading" : "newHeading")}
-            className="border-line bg-surface shadow-card rounded-card flex max-w-3xl flex-col gap-5 border p-4 md:p-6"
+            className="border-line bg-surface rounded-card flex flex-col gap-5 border p-4 md:p-6"
         >
             {result && !result.ok && (
                 <p

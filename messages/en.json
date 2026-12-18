@@ -1337,7 +1337,9 @@
             "endsAt": "Ends (optional)",
             "audience": "Who it is for",
             "published": "Published",
-            "description": "Description"
+            "description": "Description",
+            "time": "Time",
+            "status": "Status"
         },
         "timeHint": "Vietnam time.",
         "audienceChoose": "Choose…",
@@ -1355,7 +1357,12 @@
         "cancelBody": "It stays here, marked cancelled.",
         "delete": "Delete the event",
         "deleteTitle": "Delete this event?",
-        "deleteBody": "The event is deleted. This cannot be undone."
+        "deleteBody": "The event is deleted. This cannot be undone.",
+        "edit": "Edit",
+        "moreActions": "More actions for {title}",
+        "infoTitle": "Details",
+        "noDescription": "No description yet.",
+        "cancelledNotice": "This event is cancelled. It stays in the lists, marked as cancelled."
     },
     "PublicEvents": {
         "title": "Events",
