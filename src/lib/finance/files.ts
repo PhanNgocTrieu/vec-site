@@ -14,6 +14,12 @@ export const FINANCE_FILE_MIME: Record<FinanceFileType, string> = {
     png: "image/png",
 };
 
+/** The type the browser reports for a chosen file; the server checks the real bytes later. */
+export function financeTypeOfMime(mime: string): FinanceFileType | null {
+    const entry = Object.entries(FINANCE_FILE_MIME).find(([, m]) => m === mime);
+    return entry ? (entry[0] as FinanceFileType) : null;
+}
+
 /** For the file picker's accept attribute. */
 export const FINANCE_FILE_ACCEPT = Object.values(FINANCE_FILE_MIME).join(",");
 
@@ -67,4 +73,16 @@ export function expenseRequestFilePath(
         throw new Error("Finance file paths are built from ids only");
     }
     return `expense-requests/${requestId}/${fileId}.${type}`;
+}
+
+const FILE_NAME =
+    "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\\.(pdf|jpg|png)";
+
+/** The type of a finance file path for this folder (`transactions/<id>` ...), or null. */
+export function financeFileTypeIn(
+    folder: string,
+    path: string,
+): FinanceFileType | null {
+    const match = new RegExp(`^${folder}/${FILE_NAME}$`).exec(path);
+    return match ? (match[1] as FinanceFileType) : null;
 }

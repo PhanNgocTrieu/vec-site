@@ -17,7 +17,8 @@ import {
 } from "@/lib/validation/finance";
 import { cn } from "@/lib/utils";
 import { FormAlert, SelectField, TextField } from "../finance/settings/fields";
-import { submitRequest } from "./actions";
+import { sendFinanceFile } from "@/lib/finance/upload-client";
+import { attachQuote, prepareQuoteUpload, submitRequest } from "./actions";
 
 type Group = { id: string; kind: string; name: string };
 
@@ -49,13 +50,19 @@ export function RequestForm({ groups }: { groups: Group[] }) {
         setError(null);
         startTransition(async () => {
             try {
-                const upload = file ? new FormData() : undefined;
-                if (file) upload!.append("file", file);
-                const res = await submitRequest(getValues(), upload);
+                const res = await submitRequest(getValues());
                 if (!res.ok) return setError(res.error);
-                const { id, fileError } = res.value;
+                const { id } = res.value;
+                // The request is sent; a refused quote is reported on its page.
+                const sent = file
+                    ? await sendFinanceFile(
+                          file,
+                          (size, mime) => prepareQuoteUpload(id, size, mime),
+                          (path) => attachQuote(id, path),
+                      )
+                    : { ok: true };
                 router.push(
-                    `/admin/invoices/${id}?done=${fileError ? "sentNoFile" : "sent"}`,
+                    `/admin/invoices/${id}?done=${sent.ok ? "sent" : "sentNoFile"}`,
                 );
             } catch {
                 setError("network");
