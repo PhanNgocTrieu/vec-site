@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { TopProgress } from "@/components/admin/NavigationProgress";
 import { Skeleton } from "@/components/ui/skeleton";
 
 /**
@@ -11,6 +12,7 @@ export default function AdminLoading() {
     const t = useTranslations("Admin");
     return (
         <div role="status" aria-live="polite" className="flex flex-col gap-6">
+            <TopProgress />
             <span className="sr-only">{t("loading")}</span>
             <Skeleton aria-hidden="true" className="h-9 w-64" />
             <div
