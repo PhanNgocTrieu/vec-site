@@ -706,10 +706,13 @@
         },
         "subtitle": "Đây là những gì đang diễn ra ở Hội Thánh hôm nay.",
         "stats": {
+            "label": "Số liệu",
             "members": "Tín hữu",
             "membersNote": "đang sinh hoạt",
-            "groups": "Nhóm",
-            "groupsNote": "nhóm nhỏ và ban ngành"
+            "departments": "Ban ngành",
+            "cellGroups": "Nhóm nhỏ",
+            "events": "Sự kiện sắp tới",
+            "eventsNote": "trong 30 ngày tới"
         },
         "quick": {
             "title": "Thao tác nhanh",
@@ -719,6 +722,25 @@
             "inviteNote": "Cho một người vào khu quản trị",
             "account": "Thông tin cá nhân",
             "accountNote": "Thông tin và ngôn ngữ của bạn"
+        },
+        "invoices": {
+            "title": "Chờ duyệt",
+            "all": "Tất cả hoá đơn",
+            "none": "Không có hoá đơn nào chờ duyệt.",
+            "count": "Có {count} hoá đơn đang chờ duyệt."
+        },
+        "week": {
+            "title": "7 ngày tới",
+            "all": "Tất cả sự kiện",
+            "none": "Không có sự kiện nào trong 7 ngày tới."
+        },
+        "funds": {
+            "title": "Quỹ",
+            "all": "Tổng quan tài chính",
+            "none": "Chưa có quỹ nào. Hãy thêm quỹ trong phần cài đặt tài chính.",
+            "incomeThisMonth": "Thu tháng này",
+            "expenseThisMonth": "Chi tháng này",
+            "chartTitle": "Thu chi theo quỹ, 6 tháng gần nhất"
         }
     },
     "Finance": {
@@ -1319,5 +1341,12 @@
         "allEvents": "Tất cả sự kiện",
         "cancelled": "Sự kiện này đã hủy.",
         "over": "Sự kiện này đã kết thúc."
+    },
+    "FundChart": {
+        "income": "Thu",
+        "expense": "Chi",
+        "month": "Tháng",
+        "showFigures": "Xem số liệu",
+        "tableCaption": "Thu chi của {fund} theo tháng"
     }
 }

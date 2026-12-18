@@ -706,10 +706,13 @@
         },
         "subtitle": "Here is what is happening in the church today.",
         "stats": {
+            "label": "Figures",
             "members": "Members",
             "membersNote": "active in the church",
-            "groups": "Groups",
-            "groupsNote": "cell groups and ministries"
+            "departments": "Departments",
+            "cellGroups": "Cell groups",
+            "events": "Upcoming events",
+            "eventsNote": "in the next 30 days"
         },
         "quick": {
             "title": "Quick actions",
@@ -719,6 +722,25 @@
             "inviteNote": "Give someone access to the admin area",
             "account": "Personal information",
             "accountNote": "Your details and language"
+        },
+        "invoices": {
+            "title": "Waiting for approval",
+            "all": "All invoices",
+            "none": "No invoice is waiting for approval.",
+            "count": "{count, plural, one {# invoice is} other {# invoices are}} waiting for approval."
+        },
+        "week": {
+            "title": "Next 7 days",
+            "all": "All events",
+            "none": "No event in the next 7 days."
+        },
+        "funds": {
+            "title": "Funds",
+            "all": "Finance overview",
+            "none": "No fund yet. Add the funds in finance settings.",
+            "incomeThisMonth": "Income this month",
+            "expenseThisMonth": "Expense this month",
+            "chartTitle": "Income and expense by fund, last 6 months"
         }
     },
     "Finance": {
@@ -1319,5 +1341,12 @@
         "allEvents": "All events",
         "cancelled": "This event has been cancelled.",
         "over": "This event is over."
+    },
+    "FundChart": {
+        "income": "Income",
+        "expense": "Expense",
+        "month": "Month",
+        "showFigures": "Show the figures",
+        "tableCaption": "Income and expense of {fund} by month"
     }
 }

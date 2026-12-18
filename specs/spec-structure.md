@@ -115,7 +115,7 @@ Các file liên quan: `src/lib/supabase/{env,server,browser,admin,proxy}.ts`, `s
 
 Chỉ gồm các mục dưới đây. Mỗi mục ghi trạng thái so với code hiện tại.
 
-### 3.1 Dashboard  [một phần]
+### 3.1 Dashboard  [có sẵn]
 
 Đề xuất nội dung, **hiển thị theo quyền của người xem**:
 

@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
-import { getFormatter, getTranslations } from "next-intl/server";
+import Link from "next/link";
+import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import {
+    Building2,
+    CalendarDays,
     Contact,
     UserPlus,
     UserRound,
@@ -8,13 +11,22 @@ import {
     UserRoundPlus,
 } from "lucide-react";
 import { EmptyState } from "@/components/admin/EmptyState";
+import { FundChart } from "@/components/admin/FundChart";
 import {
     QuickActions,
     type QuickAction,
 } from "@/components/admin/QuickActions";
 import { StatCard } from "@/components/admin/StatCard";
 import { can, requireActiveUser } from "@/lib/auth/permissions";
+import { formatEventTime } from "@/lib/events/time";
+import { formatVnd } from "@/lib/finance/money";
 import { createClient } from "@/lib/supabase/server";
+import {
+    loadFunds,
+    loadPendingInvoices,
+    loadStats,
+    loadWeekEvents,
+} from "./data";
 
 // Admin pages render per request (see the admin layout).
 export const instant = false;
@@ -36,31 +48,18 @@ function partOfDay(now: Date): "morning" | "afternoon" | "evening" {
     return hour < 12 ? "morning" : hour < 18 ? "afternoon" : "evening";
 }
 
-/** A count, or null when it failed: the card is then left out, the page still shows. */
-async function count(
-    label: string,
-    query: PromiseLike<{
-        count: number | null;
-        error: { code?: string } | null;
-    }>,
-): Promise<number | null> {
-    const { count: n, error } = await query;
-    if (error) {
-        console.error(`Dashboard ${label} count failed:`, error.code);
-        return null;
-    }
-    return n;
-}
-
 /**
- * Dashboard: a greeting, figures the user may see (each read through the same RLS as its
- * list page) and shortcuts filtered by permission.
+ * Dashboard (spec-structure.md 3.1), by what the viewer may see: figures, invoices
+ * waiting for a decision, the next 7 days of events, fund balances and a 6-month chart of
+ * income and expense by fund, then shortcuts. Each part is read through the same RLS as
+ * its own page.
  */
 export default async function AdminHome() {
     const user = await requireActiveUser();
     const t = await getTranslations("Dashboard");
     const tAdmin = await getTranslations("Admin");
     const format = await getFormatter();
+    const locale = await getLocale();
 
     // Signed in, but no position or responsibility that opens the admin.
     if (!can(user, "admin.access")) {
@@ -76,26 +75,33 @@ export default async function AdminHome() {
     }
 
     const supabase = await createClient();
-    const [members, groups] = await Promise.all([
-        can(user, "members.view")
-            ? count(
-                  "members",
-                  supabase
-                      .from("people")
-                      .select("id", { count: "exact", head: true })
-                      .eq("activity", "active"),
-              )
-            : null,
-        can(user, "groups.view")
-            ? count(
-                  "groups",
-                  supabase
-                      .from("groups")
-                      .select("id", { count: "exact", head: true })
-                      .is("archived_at", null),
-              )
-            : null,
+    const now = new Date();
+    const [stats, invoices, week, funds] = await Promise.all([
+        loadStats(supabase, user, now),
+        loadPendingInvoices(supabase),
+        loadWeekEvents(supabase, user, now, locale),
+        loadFunds(supabase, user, locale),
     ]);
+
+    const money = (n: number) => formatVnd(n, locale);
+    // Short enough to fit under a column on a phone: "Oct", or "T10" in Vietnamese.
+    const monthLabel = (month: string) =>
+        locale === "vi"
+            ? `T${Number(month.slice(5, 7))}`
+            : new Intl.DateTimeFormat("en-GB", {
+                  month: "short",
+                  timeZone: "UTC",
+              }).format(new Date(`${month}T00:00:00Z`));
+    const thisMonth = funds?.reduce(
+        (sum, f) => {
+            const m = f.months[f.months.length - 1];
+            return {
+                income: sum.income + m.income,
+                expense: sum.expense + m.expense,
+            };
+        },
+        { income: 0, expense: 0 },
+    );
 
     const quick: (QuickAction & { show: boolean })[] = [
         {
@@ -121,6 +127,12 @@ export default async function AdminHome() {
         },
     ];
 
+    const card =
+        "border-line bg-surface shadow-card rounded-card flex min-w-0 flex-col gap-4 border p-5 md:p-6";
+    const heading = "font-heading text-heading text-xl font-semibold";
+    const more =
+        "text-heading focus-visible:ring-ring rounded-sm text-sm font-medium underline-offset-4 outline-none hover:underline focus-visible:ring-2";
+
     return (
         <div className="flex flex-col gap-8">
             <header className="border-gold flex flex-col gap-2 border-b pb-6">
@@ -128,7 +140,7 @@ export default async function AdminHome() {
                     {tAdmin("dashboardTitle")}
                 </h1>
                 <p className="font-heading text-heading text-3xl leading-tight font-semibold md:text-[2.5rem]">
-                    {t(`greeting.${partOfDay(new Date())}`, {
+                    {t(`greeting.${partOfDay(now)}`, {
                         name: user.profile.full_name,
                     })}
                 </p>
@@ -136,28 +148,194 @@ export default async function AdminHome() {
             </header>
 
             <section
-                aria-label={tAdmin("dashboardTitle")}
-                className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4"
+                aria-label={t("stats.label")}
+                className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"
             >
-                {members !== null && (
+                {stats.members !== null && (
                     <StatCard
                         icon={Contact}
                         label={t("stats.members")}
-                        value={format.number(members)}
+                        value={format.number(stats.members)}
                         note={t("stats.membersNote")}
                         href="/admin/people"
                     />
                 )}
-                {groups !== null && (
+                {stats.departments !== null && (
+                    <StatCard
+                        icon={Building2}
+                        label={t("stats.departments")}
+                        value={format.number(stats.departments)}
+                        href="/admin/departments"
+                    />
+                )}
+                {stats.cellGroups !== null && (
                     <StatCard
                         icon={UsersRound}
-                        label={t("stats.groups")}
-                        value={format.number(groups)}
-                        note={t("stats.groupsNote")}
+                        label={t("stats.cellGroups")}
+                        value={format.number(stats.cellGroups)}
                         href="/admin/cell-groups"
                     />
                 )}
+                {stats.upcomingEvents !== null && (
+                    <StatCard
+                        icon={CalendarDays}
+                        label={t("stats.events")}
+                        value={format.number(stats.upcomingEvents)}
+                        note={t("stats.eventsNote")}
+                        href="/admin/events"
+                    />
+                )}
             </section>
+
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+                {invoices && (
+                    <section aria-labelledby="dash-invoices" className={card}>
+                        <div className="flex flex-wrap items-baseline justify-between gap-2">
+                            <h2 id="dash-invoices" className={heading}>
+                                {t("invoices.title")}
+                            </h2>
+                            <Link href="/admin/invoices" className={more}>
+                                {t("invoices.all")}
+                            </Link>
+                        </div>
+                        {invoices.total === 0 ? (
+                            <p className="text-ink-muted text-sm">
+                                {t("invoices.none")}
+                            </p>
+                        ) : (
+                            <>
+                                <p className="text-ink text-sm">
+                                    {t("invoices.count", {
+                                        count: invoices.total,
+                                    })}
+                                </p>
+                                <ul className="flex flex-col gap-2">
+                                    {invoices.latest.map((r) => (
+                                        <li key={r.id}>
+                                            <Link
+                                                href={`/admin/invoices/${r.id}`}
+                                                className="border-line hover:bg-surface-muted focus-visible:ring-ring flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 rounded-md border px-4 py-3 outline-none focus-visible:ring-2"
+                                            >
+                                                <span className="min-w-0 font-medium break-words">
+                                                    {r.purpose}
+                                                </span>
+                                                <span className="tabular text-ink-muted text-sm">
+                                                    {money(r.amount)}
+                                                </span>
+                                            </Link>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </>
+                        )}
+                    </section>
+                )}
+
+                {week && (
+                    <section aria-labelledby="dash-week" className={card}>
+                        <div className="flex flex-wrap items-baseline justify-between gap-2">
+                            <h2 id="dash-week" className={heading}>
+                                {t("week.title")}
+                            </h2>
+                            <Link href="/admin/events" className={more}>
+                                {t("week.all")}
+                            </Link>
+                        </div>
+                        {week.length === 0 ? (
+                            <p className="text-ink-muted text-sm">
+                                {t("week.none")}
+                            </p>
+                        ) : (
+                            <ul className="flex flex-col gap-2">
+                                {week.map((e) => (
+                                    <li key={e.id}>
+                                        <Link
+                                            href={`/admin/events/${e.id}`}
+                                            className="border-line hover:bg-surface-muted focus-visible:ring-ring flex flex-col gap-1 rounded-md border px-4 py-3 outline-none focus-visible:ring-2"
+                                        >
+                                            <span className="font-medium break-words">
+                                                {e.title}
+                                            </span>
+                                            <span className="text-ink-muted text-sm">
+                                                <time dateTime={e.startsAt}>
+                                                    {formatEventTime(
+                                                        e.startsAt,
+                                                        locale,
+                                                    )}
+                                                </time>
+                                                {e.location &&
+                                                    ` · ${e.location}`}
+                                            </span>
+                                        </Link>
+                                    </li>
+                                ))}
+                            </ul>
+                        )}
+                    </section>
+                )}
+            </div>
+
+            {funds && thisMonth && (
+                <section aria-labelledby="dash-funds" className={card}>
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <h2 id="dash-funds" className={heading}>
+                            {t("funds.title")}
+                        </h2>
+                        <Link href="/admin/finance" className={more}>
+                            {t("funds.all")}
+                        </Link>
+                    </div>
+                    {funds.length === 0 ? (
+                        <p className="text-ink-muted text-sm">
+                            {t("funds.none")}
+                        </p>
+                    ) : (
+                        <>
+                            <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+                                {funds.map((f) => (
+                                    <div
+                                        key={f.id}
+                                        className="bg-surface-muted flex min-w-0 flex-col gap-1 rounded-md p-4"
+                                    >
+                                        <dt className="text-ink text-sm font-medium">
+                                            {f.name}
+                                        </dt>
+                                        <dd className="font-heading text-heading tabular text-2xl font-semibold break-words">
+                                            {money(f.balance)}
+                                        </dd>
+                                    </div>
+                                ))}
+                            </dl>
+                            <dl className="text-ink flex flex-wrap gap-x-8 gap-y-2 text-sm">
+                                <div className="flex gap-2">
+                                    <dt className="text-ink-muted">
+                                        {t("funds.incomeThisMonth")}
+                                    </dt>
+                                    <dd className="tabular font-semibold">
+                                        {money(thisMonth.income)}
+                                    </dd>
+                                </div>
+                                <div className="flex gap-2">
+                                    <dt className="text-ink-muted">
+                                        {t("funds.expenseThisMonth")}
+                                    </dt>
+                                    <dd className="tabular font-semibold">
+                                        {money(thisMonth.expense)}
+                                    </dd>
+                                </div>
+                            </dl>
+                            <h3 className="text-ink mt-2 font-semibold">
+                                {t("funds.chartTitle")}
+                            </h3>
+                            <FundChart
+                                funds={funds}
+                                monthLabel={monthLabel}
+                                money={money}
+                            />
+                        </>
+                    )}
+                </section>
+            )}
 
             <div className="max-w-xl">
                 <QuickActions
