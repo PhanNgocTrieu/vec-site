@@ -35,8 +35,8 @@ test("the first System admin is created and can sign in", async ({
     await expect(
         page.getByRole("heading", { name: "Dashboard" }),
     ).toBeVisible();
-    // System admin: the user, title and audit log pages open (Staff alone has none).
-    for (const path of ["/admin/users", "/admin/titles", "/admin/audit-log"]) {
+    // System admin: the user pages open (Staff alone has none).
+    for (const path of ["/admin/users", "/admin/users/invite"]) {
         await page.goto(path);
         await expect(page).toHaveURL(new RegExp(`${path}$`));
     }

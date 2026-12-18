@@ -24,15 +24,9 @@ export const isRealDate = (v: string) =>
     !Number.isNaN(Date.parse(`${v}T00:00:00Z`)) &&
     new Date(`${v}T00:00:00Z`).toISOString().startsWith(v);
 
-/** Inactive activities suggest a milestone of this type (plan 4.3). */
-export const MILESTONE_FOR_ACTIVITY = {
-    moved_away: "moved_out",
-    deceased: "died",
-} as const;
-
 /**
- * Basic details (004 US2), shared by the person form and member change requests (US11,
- * plan D20). Error messages are keys under `Members.errors` in messages/*.json.
+ * Basic details, shared by the person form and the account page (each user's own
+ * record). Error messages are keys under `Members.errors` in messages/*.json.
  */
 export const basicPersonFields = {
     fullName: z
@@ -74,29 +68,18 @@ export const basicPersonFields = {
 };
 
 /**
- * The person form (add and edit, 004 US2), shared by the browser form and the server
+ * The person form (add and edit), shared by the browser form and the server
  * action. Only the full name and faith are required.
  */
-export const personSchema = z
-    .object({
-        ...basicPersonFields,
-        // "" until chosen, so the form asks instead of guessing.
-        faith: z.enum(["", ...FAITHS]).refine((v) => v !== "", "faithRequired"),
-        activity: z.enum(ACTIVITIES),
-        note: z.string().trim().max(NOTE_MAX, "tooLong"),
-        /** The person agreed to give their details; ticked by default (spec US8). */
-        consent: z.boolean(),
-        /** When the activity becomes inactive: also add the matching milestone. */
-        addMilestone: z.boolean(),
-        milestoneOn: z.string().trim(),
-    })
-    .refine(
-        (v) =>
-            !v.addMilestone ||
-            v.activity === "active" ||
-            (isRealDate(v.milestoneOn) && v.milestoneOn <= todayIso()),
-        { message: "milestoneDateInvalid", path: ["milestoneOn"] },
-    );
+export const personSchema = z.object({
+    ...basicPersonFields,
+    // "" until chosen, so the form asks instead of guessing.
+    faith: z.enum(["", ...FAITHS]).refine((v) => v !== "", "faithRequired"),
+    activity: z.enum(ACTIVITIES),
+    note: z.string().trim().max(NOTE_MAX, "tooLong"),
+    /** The person agreed to give their details; ticked by default (spec US8). */
+    consent: z.boolean(),
+});
 
 export type PersonInput = z.input<typeof personSchema>;
 export type PersonValues = z.output<typeof personSchema>;
@@ -113,8 +96,6 @@ export const emptyPerson = (): PersonInput => ({
     activity: "active",
     note: "",
     consent: true,
-    addMilestone: true,
-    milestoneOn: todayIso(),
 });
 
 /** Columns of public.people written by the form (consent_on is decided by the action). */

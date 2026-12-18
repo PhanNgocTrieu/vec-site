@@ -3,11 +3,12 @@ import { fakeUsers } from "@fake-data/fixtures/users";
 import { queryLocal } from "./helpers/db";
 import { signInAs } from "./helpers/supabase-session";
 
-// 010 T005: the dashboard (spec US4, plan D11). Figures by permission, read through the
-// same RLS as the list pages; shortcuts by permission; an empty state without admin access.
+// The dashboard (spec-structure.md 3.1): figures, invoices waiting for approval, the next
+// 7 days of events, fund balances and a 6-month chart, read through the same RLS as their
+// own pages; shortcuts by permission; an empty state without admin access.
 test.skip(!process.env.SUPABASE_SECRET_KEY, "needs Supabase local");
 
-test("Core Team sees members, groups and requests waiting, with the real counts", async ({
+test("Core Team sees the real member count and the add shortcut", async ({
     page,
     context,
     baseURL,
@@ -23,33 +24,30 @@ test("Core Team sees members, groups and requests waiting, with the real counts"
     const members = page.getByRole("link", { name: /^Tín hữu \d/ });
     await expect(members).toContainText(String(active));
     await expect(members).toHaveAttribute("href", "/admin/people");
-    await expect(
-        page.getByRole("link", { name: /^Chờ duyệt \d/ }),
-    ).toBeVisible();
-    await expect(
-        page.getByRole("link", { name: /^Duyệt yêu cầu/ }),
-    ).toBeVisible();
+    await expect(page.getByRole("link", { name: /^Thêm người/ })).toBeVisible();
 });
 
-test("a group lead sees their groups, not the member figures", async ({
+test("Staff see the figures but not the add shortcut", async ({
     page,
     context,
     baseURL,
 }) => {
     await signInAs(context, fakeUsers.leader, baseURL!);
     await page.goto("/admin");
+    await expect(page.getByRole("link", { name: /^Members \d/ })).toBeVisible();
     await expect(
-        page.getByRole("link", { name: /^My groups 1/ }),
+        page.getByRole("link", { name: /^Departments \d/ }),
     ).toBeVisible();
-    await expect(page.getByRole("link", { name: /^Members \d/ })).toHaveCount(
-        0,
-    );
     await expect(
-        page.getByRole("link", { name: /^Waiting for review/ }),
-    ).toHaveCount(0);
+        page.getByRole("link", { name: /^Cell groups \d/ }),
+    ).toBeVisible();
+    await expect(page.getByRole("region", { name: "Funds" })).toBeVisible();
     await expect(page.getByRole("link", { name: /^Add a person/ })).toHaveCount(
         0,
     );
+    await expect(
+        page.getByRole("link", { name: /^Invite a user/ }),
+    ).toHaveCount(0);
 });
 
 test("the System admin gets the invite shortcut", async ({
@@ -63,8 +61,8 @@ test("the System admin gets the invite shortcut", async ({
     await expect(page).toHaveURL(/\/admin\/users\/invite$/);
 });
 
-// Since 006 every active position has admin access (Personnel too, plan 3.2): the
-// "no responsibility assigned yet" state is kept in the page for a position without it.
+// Every active position has admin access (Personnel too): the "no responsibility
+// assigned yet" state is kept in the page for a position without it.
 test("Personnel without a responsibility see the dashboard, not the empty state", async ({
     page,
     context,
@@ -78,4 +76,108 @@ test("Personnel without a responsibility see the dashboard, not the empty state"
     await expect(
         page.getByRole("heading", { name: "No responsibility assigned yet" }),
     ).toHaveCount(0);
+});
+
+test("figures, invoices waiting, the week's events and the funds match the database", async ({
+    page,
+    context,
+    baseURL,
+}, testInfo) => {
+    const [db] = queryLocal<{
+        departments: number;
+        cell_groups: number;
+        pending: number;
+        general: string;
+    }>(
+        `select
+            (select count(*)::int from public.groups
+              where kind = 'ministry' and archived_at is null) as departments,
+            (select count(*)::int from public.groups
+              where kind = 'small_group' and archived_at is null) as cell_groups,
+            (select count(*)::int from public.expense_requests
+              where status = 'pending') as pending,
+            (select coalesce(sum(public.finance_signed_amount(t.kind, t.amount)), 0)::text
+               from public.finance_transactions t join public.funds f on f.id = t.fund_id
+              where f.name_en = 'General fund (fake)' and t.voided_at is null) as general`,
+    );
+    // An internal event two days ahead, so the week is not empty; removed afterwards.
+    const slug = `dashboard-week-${testInfo.project.name}-${Date.now()}`;
+    queryLocal(
+        `insert into public.events (slug, title_en, title_vi, starts_at)
+         values ('${slug}', '${slug} (fake)', '${slug} (giả)',
+                 now() + interval '2 days')
+         returning id`,
+    );
+    try {
+        await signInAs(context, fakeUsers.sysadmin, baseURL!);
+        await page.goto("/admin");
+
+        const figures = page.getByRole("region", { name: "Figures" });
+        await expect(
+            figures.getByRole("link", { name: /^Departments/ }),
+        ).toContainText(String(db.departments));
+        await expect(
+            figures.getByRole("link", { name: /^Cell groups/ }),
+        ).toContainText(String(db.cell_groups));
+        await expect(
+            figures.getByRole("link", { name: /^Upcoming events/ }),
+        ).toHaveAttribute("href", "/admin/events");
+
+        const invoices = page.getByRole("region", {
+            name: "Waiting for approval",
+        });
+        await expect(invoices).toContainText(
+            `${db.pending} invoice${db.pending === 1 ? " is" : "s are"} waiting`,
+        );
+        await invoices.getByRole("link", { name: /Guitar strings/ }).click();
+        await expect(page).toHaveURL(/\/admin\/invoices\/[0-9a-f-]{36}$/);
+        await page.goBack();
+
+        const week = page.getByRole("region", { name: "Next 7 days" });
+        await expect(
+            week.getByRole("link", { name: new RegExp(`^${slug} \\(fake\\)`) }),
+        ).toBeVisible();
+
+        const funds = page.getByRole("region", { name: "Funds" });
+        const balance = new Intl.NumberFormat("en-US").format(
+            Number(db.general),
+        );
+        await expect(
+            funds.getByRole("definition").filter({ hasText: balance }),
+        ).toHaveCount(1);
+        const chart = funds.getByRole("figure", {
+            name: "General fund (fake)",
+        });
+        await chart.getByText("Show the figures").click();
+        await expect(
+            chart
+                .getByRole("table", {
+                    name: "Income and expense of General fund (fake) by month",
+                })
+                .getByRole("row"),
+        ).toHaveCount(7);
+    } finally {
+        queryLocal(
+            `delete from public.events where slug = '${slug}' returning id`,
+        );
+    }
+});
+
+test("Vietnamese dashboard shows the week and the funds in Vietnamese", async ({
+    page,
+    context,
+    baseURL,
+}) => {
+    await signInAs(context, fakeUsers.deacon, baseURL!);
+    await page.goto("/admin");
+    await expect(
+        page.getByRole("region", { name: "7 ngày tới" }),
+    ).toBeVisible();
+    await expect(page.getByRole("region", { name: "Chờ duyệt" })).toBeVisible();
+    const funds = page.getByRole("region", { name: "Quỹ" });
+    await expect(
+        funds.getByRole("heading", {
+            name: "Thu chi theo quỹ, 6 tháng gần nhất",
+        }),
+    ).toBeVisible();
 });

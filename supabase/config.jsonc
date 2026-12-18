@@ -259,7 +259,8 @@
       "enabled": true,
       // If enabled, a user will be required to confirm any email change on both the old, and new email
       // addresses. If disabled, only the new email is required to confirm.
-      "double_confirm_changes": true,
+      // Off: Personal information asks for the code sent to the new address only (owner, 2026-12-18).
+      "double_confirm_changes": false,
       // If enabled, users need to confirm their email address before signing in.
       "enable_confirmations": false,
       // If enabled, users will need to reauthenticate or have logged in recently to change their password.
@@ -294,6 +295,10 @@
         "magic_link": {
           "subject": "{{ if eq .Data.locale \"vi\" }}Mã đăng nhập Vision English Church{{ else }}Your Vision English Church sign-in code{{ end }}",
           "content_path": "./supabase/templates/magic_link.html"
+        },
+        "email_change": {
+          "subject": "{{ if eq .Data.locale \"vi\" }}Mã xác nhận đổi email Vision English Church{{ else }}Confirm your Vision English Church email change{{ end }}",
+          "content_path": "./supabase/templates/email_change.html"
         }
       },
 

@@ -1,5 +1,7 @@
 import { InitialsAvatar } from "@/components/ui/initials-avatar";
+import { avatarSrc } from "@/lib/users/avatar";
 import { PageHeader } from "@/components/admin/PageHeader";
+import type { Metadata } from "next";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { z } from "zod";
@@ -7,15 +9,20 @@ import { StatusBadge } from "@/components/ui/status-badge";
 import { requirePermission } from "@/lib/auth/permissions";
 import { createClient } from "@/lib/supabase/server";
 import { UserEditForm } from "./UserEditForm";
-import { UserStatus } from "./UserStatus";
+import { RemoveUser } from "./RemoveUser";
 
 // Admin pages render per request (see the admin layout).
 export const instant = false;
 
 type Named = { name_en: string; name_vi: string; sort_order: number };
-type Status = "invited" | "active" | "disabled";
+type Status = "invited" | "active";
 
-/** Edit one user: name, position, responsibilities, titles; disable or enable (users.manage). */
+export async function generateMetadata(): Promise<Metadata> {
+    const t = await getTranslations("UserEdit");
+    return { title: t("title") };
+}
+
+/** Edit one user: name, position, responsibilities; remove them (users.manage). */
 export default async function UserPage({
     params,
 }: PageProps<"/admin/users/[id]">) {
@@ -31,11 +38,11 @@ export default async function UserPage({
     const bySortOrder = (a: Named, b: Named) => a.sort_order - b.sort_order;
 
     const supabase = await createClient();
-    const [profile, positions, responsibilities, titles] = await Promise.all([
+    const [profile, positions, responsibilities] = await Promise.all([
         supabase
             .from("profiles")
             .select(
-                "id, full_name, email, position_code, status, invited_at, activated_at, disabled_at, user_titles(title_id), user_responsibilities(responsibility_code)",
+                "id, full_name, email, position_code, status, avatar_path, invited_at, activated_at, user_responsibilities(responsibility_code)",
             )
             .eq("id", id)
             .maybeSingle(),
@@ -43,27 +50,13 @@ export default async function UserPage({
         supabase
             .from("responsibilities")
             .select("code, name_en, name_vi, sort_order"),
-        supabase
-            .from("titles")
-            .select("id, name_en, name_vi, sort_order, is_hidden"),
     ]);
-    for (const result of [profile, positions, responsibilities, titles]) {
+    for (const result of [profile, positions, responsibilities]) {
         if (result.error) throw result.error;
     }
     const user = profile.data;
     if (!user) notFound();
 
-    const titleIds = user.user_titles.map((ut) => ut.title_id);
-    // Hidden titles are offered only to the people who already hold them.
-    const titleOptions = titles
-        .data!.filter((ti) => !ti.is_hidden || titleIds.includes(ti.id))
-        .sort(bySortOrder)
-        .map((ti) => ({
-            value: ti.id,
-            label: ti.is_hidden
-                ? tUsers("hiddenTitle", { name: name(ti) })
-                : name(ti),
-        }));
     const status = user.status as Status;
     const date = (value: string | null) =>
         value
@@ -72,7 +65,6 @@ export default async function UserPage({
     const history = [
         ["invitedAt", date(user.invited_at)],
         ["activatedAt", date(user.activated_at)],
-        ["disabledAt", status === "disabled" ? date(user.disabled_at) : null],
     ] as const;
 
     return (
@@ -86,6 +78,7 @@ export default async function UserPage({
                             id={user.id}
                             name={user.full_name}
                             size="xl"
+                            src={avatarSrc(user.avatar_path)}
                         />
                     }
                     description={
@@ -122,7 +115,6 @@ export default async function UserPage({
                     responsibilityCodes: user.user_responsibilities.map(
                         (ur) => ur.responsibility_code,
                     ),
-                    titleIds,
                 }}
                 positions={positions.data!.sort(bySortOrder).map((p) => ({
                     value: p.code,
@@ -131,15 +123,11 @@ export default async function UserPage({
                 responsibilities={responsibilities
                     .data!.sort(bySortOrder)
                     .map((r) => ({ value: r.code, label: name(r) }))}
-                titles={titleOptions}
             />
 
-            <UserStatus
-                userId={user.id}
-                fullName={user.full_name}
-                disabled={status === "disabled"}
-                isSelf={user.id === manager.id}
-            />
+            {user.id !== manager.id && (
+                <RemoveUser userId={user.id} fullName={user.full_name} />
+            )}
         </section>
     );
 }

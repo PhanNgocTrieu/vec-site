@@ -3,8 +3,7 @@ import { fakeUsers } from "@fake-data/fixtures/users";
 import { queryLocal } from "./helpers/db";
 import { signInAs } from "./helpers/supabase-session";
 
-// 004 T033: Personal information (spec US14, plan D29). Everyone edits the basic details
-// of their own record at once, without a change request. Exclusive: it changes the
+// Personal information: everyone edits the basic details of their own record at once. Exclusive: it changes the
 // phone of the seeded leader record (Lê Hoàng Long), put back afterwards.
 test.skip(!process.env.SUPABASE_SECRET_KEY, "needs Supabase local");
 
@@ -12,7 +11,7 @@ const LONG = "bbbbbbbb-0000-4000-8000-000000000003";
 const SEEDED_PHONE = "0900 000 003";
 const NEW_PHONE = "0911 222 333";
 
-test("a group lead changes their own phone: the record changes at once, no request is sent", async ({
+test("a group lead changes their own phone: the record changes at once", async ({
     page,
     context,
     baseURL,
@@ -24,7 +23,7 @@ test("a group lead changes their own phone: the record changes at once, no reque
             page.getByRole("heading", { name: "Personal information" }),
         ).toBeVisible();
         const details = page.getByRole("region", { name: "My details" });
-        // Only the basic details: faith, activity and household are not here.
+        // Only the basic details: faith and activity are not here.
         await expect(details.getByLabel("Faith")).toHaveCount(0);
         await expect(details.getByLabel("Phone")).toHaveValue(SEEDED_PHONE);
 
@@ -38,13 +37,10 @@ test("a group lead changes their own phone: the record changes at once, no reque
         await details.getByRole("button", { name: "Save my details" }).click();
         await expect(details.getByRole("status")).toHaveText("Saved.");
 
-        const [row] = queryLocal<{ phone: string; pending: number }>(
-            `select p.phone, (select count(*)::int from public.member_change_requests r
-                              where r.person_id = p.id and r.status = 'pending') as pending
-             from public.people p where p.id = '${LONG}'`,
+        const [row] = queryLocal<{ phone: string }>(
+            `select phone from public.people where id = '${LONG}'`,
         );
         expect(row.phone).toBe(NEW_PHONE);
-        expect(row.pending).toBe(0);
         const [audit] = queryLocal<{ n: number }>(
             `select count(*)::int as n from audit.log
              where table_name = 'public.people' and record_id = '${LONG}'

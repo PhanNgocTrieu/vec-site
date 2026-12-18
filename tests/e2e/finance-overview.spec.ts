@@ -1,10 +1,10 @@
 import { expect, test } from "@playwright/test";
 import { fakeUsers } from "@fake-data/fixtures/users";
+import { openMenuSection } from "./helpers/admin-menu";
 import { queryLocal } from "./helpers/db";
 import { signedInClient, signInAs } from "./helpers/supabase-session";
 
-// 006 T007 (spec US9, plan D6, D21): the finance overview shows totals to every admin user;
-// the summary level reads no finance table. Figures come from the fake ledger
+// The finance overview shows totals to every admin user (all hold finance.view). Figures come from the fake ledger
 // (fake-data/seed/10-finance.sql), read back here with SQL so other tests may add rows.
 test.skip(!process.env.SUPABASE_SECRET_KEY, "needs Supabase local");
 
@@ -19,7 +19,7 @@ function generalBalance(): number {
     return Number(balance);
 }
 
-test("the Secretary sees the totals of each fund, and the Finance section of the menu", async ({
+test("Staff see the totals of each fund, and the finance entries of the menu", async ({
     page,
     context,
     baseURL,
@@ -47,7 +47,7 @@ test("the Secretary sees the totals of each fund, and the Finance section of the
         await expect(row).toContainText("General fund (fake)");
         await expect(row.getByRole("cell").last()).toHaveText(balance);
 
-        // The Finance section of the menu: the overview only, for the Secretary.
+        // The finance entries of the menu: no settings for Staff.
         const menu = page
             .getByRole("navigation", { name: "Admin menu" })
             .first();
@@ -57,12 +57,10 @@ test("the Secretary sees the totals of each fund, and the Finance section of the
         await expect(
             menu.getByRole("link", { name: "Finance settings" }),
         ).toHaveCount(0);
-        await expect(
-            menu.getByRole("link", { name: "Offering counts" }),
-        ).toHaveCount(0);
+        await expect(menu.getByRole("link", { name: "Ledger" })).toBeVisible();
     }
 
-    // Totals only: no entry or donor.
+    // Totals only here: entries and donors are in the ledger.
     await expect(page.getByText("Bank transfer gift (fake)")).toHaveCount(0);
 
     // One fund at a time, by month and quarter.
@@ -98,26 +96,30 @@ test("Personnel see the totals and move between years", async ({
     );
 });
 
-test("the summary level reads no finance table, only the totals function", async () => {
+test("Staff read the finance tables but write nothing", async () => {
     const { supabase } = await signedInClient(fakeUsers.secretary);
     for (const table of [
         "finance_transactions",
         "funds",
         "money_accounts",
-        "offering_counts",
     ] as const) {
         const { data, error } = await supabase
             .from(table)
             .select("id")
             .limit(1);
-        expect(error ?? data, table).toEqual([]);
+        expect(error, table).toBeNull();
+        expect(data, table).toHaveLength(1);
     }
-    const { data, error } = await supabase.rpc("finance_summary", {
-        p_year: 2026,
-    });
-    expect(error).toBeNull();
+    const { error } = await supabase
+        .from("funds")
+        .insert({ name_vi: "Quỹ không được thêm", sort_order: 99 });
+    expect(error).not.toBeNull();
+    const summary = await supabase.rpc("finance_summary", { p_year: 2026 });
+    expect(summary.error).toBeNull();
     expect(
-        (data as { fund_id: string }[]).some((r) => r.fund_id === GENERAL),
+        (summary.data as { fund_id: string }[]).some(
+            (r) => r.fund_id === GENERAL,
+        ),
     ).toBe(true);
 });
 
@@ -147,8 +149,9 @@ test("from the overview to Expense requests, only Expense requests stays marked 
     await signInAs(context, fakeUsers.secretary, baseURL!);
     await page.goto("/admin/finance");
     const menu = page.getByRole("navigation", { name: "Admin menu" }).first();
+    await openMenuSection(menu, "Invoice");
     await menu.getByRole("link", { name: "Expense requests" }).click();
-    await expect(page).toHaveURL(/\/admin\/finance\/requests$/);
+    await expect(page).toHaveURL(/\/admin\/invoices$/);
     await expect(menu.locator('[aria-current="page"]')).toHaveCount(1);
     await expect(
         menu.getByRole("link", { name: "Expense requests" }),

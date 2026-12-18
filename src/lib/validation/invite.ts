@@ -18,9 +18,7 @@ export const inviteSchema = z.object({
         .toLowerCase()
         .pipe(z.email("emailInvalid").max(254, "emailInvalid")),
     locale: z.enum(["en", "vi"]),
-    // Chosen by hand every time: never derived from the titles (spec US2).
     positionCode: z.string().min(1, "positionRequired"),
-    titleIds: z.array(z.uuid()),
     responsibilityCodes: z.array(z.string().min(1)),
 });
 

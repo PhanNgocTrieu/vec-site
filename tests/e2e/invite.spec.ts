@@ -11,7 +11,7 @@ import {
     profileStatus,
 } from "./helpers/test-users";
 
-// 001 T022: inviting a user (spec US2; plan section 4.2).
+// Inviting a user (Settings → Users, System admin only).
 test.skip(!process.env.SUPABASE_SECRET_KEY, "needs Supabase local");
 
 async function fillInvite(
@@ -22,7 +22,6 @@ async function fillInvite(
         locale?: "English" | "Tiếng Việt";
         position?: string;
         responsibilities?: string[];
-        titles?: string[];
     },
 ) {
     await page.goto("/admin/users/invite");
@@ -36,12 +35,6 @@ async function fillInvite(
         await page
             .getByRole("group", { name: "Responsibilities" })
             .getByRole("checkbox", { name: r })
-            .check();
-    }
-    for (const ti of v.titles ?? []) {
-        await page
-            .getByRole("group", { name: "Titles" })
-            .getByRole("checkbox", { name: ti })
             .check();
     }
     await page.getByRole("button", { name: "Send invitation" }).click();
@@ -66,9 +59,6 @@ test.describe("as System admin", () => {
             email: email.toUpperCase(),
             locale: "Tiếng Việt",
             position: "Group lead / deputy",
-            responsibilities: ["Media"],
-            // Not Deacon: users.spec.ts checks the exact list of Deacons meanwhile.
-            titles: ["Full-time Staff"],
         });
         await expect(page.getByRole("status")).toHaveText(
             new RegExp(`Invitation sent to ${email}`),
@@ -83,8 +73,6 @@ test.describe("as System admin", () => {
         await expect(row).toContainText("Invited Person");
         await expect(row).toContainText("Invited");
         await expect(row).toContainText("Group lead / deputy");
-        await expect(row).toContainText("Media");
-        await expect(row).toContainText("Full-time Staff");
 
         // The email is in Vietnamese and greets them by name.
         const message = await waitForEmail(email, { since });
@@ -109,7 +97,7 @@ test.describe("as System admin", () => {
         expect(await profileStatus(id)).toBe("active");
         await theirs.close();
 
-        // The audit log names the inviter for the profile and each assignment.
+        // The audit log names the inviter.
         const rows = queryLocal<{ table_name: string; actor_id: string }>(
             `select table_name, actor_id from audit.log
              where action = 'insert' and record_id like '${id}%'
@@ -117,14 +105,6 @@ test.describe("as System admin", () => {
         );
         expect(rows).toEqual([
             { table_name: "public.profiles", actor_id: fakeUsers.sysadmin.id },
-            {
-                table_name: "public.user_responsibilities",
-                actor_id: fakeUsers.sysadmin.id,
-            },
-            {
-                table_name: "public.user_titles",
-                actor_id: fakeUsers.sysadmin.id,
-            },
         ]);
         await deleteTestUser(email);
     });
@@ -181,11 +161,12 @@ test.describe("as System admin", () => {
     }, testInfo) => {
         const email = fakeEmail(`invite-rollback-${testInfo.project.name}`);
         await deleteTestUser(email);
-        // A title that exists when the form loads but is gone when it is submitted,
-        // so the assignment fails on its foreign key after the Auth user was created.
+        // A responsibility that exists when the form loads but is gone when it is
+        // submitted, so the assignment fails on its foreign key after the Auth user was
+        // created.
         const code = `temp_${testInfo.project.name}`;
-        const name = `Temporary Title ${testInfo.project.name}`;
-        const rest = `${process.env.SUPABASE_URL}/rest/v1/titles`;
+        const name = `Temporary Responsibility ${testInfo.project.name}`;
+        const rest = `${process.env.SUPABASE_URL}/rest/v1/responsibilities`;
         const headers = {
             apikey: process.env.SUPABASE_SECRET_KEY!,
             Authorization: `Bearer ${process.env.SUPABASE_SECRET_KEY}`,
@@ -195,7 +176,12 @@ test.describe("as System admin", () => {
         await fetch(rest, {
             method: "POST",
             headers,
-            body: JSON.stringify({ code, name_en: name, name_vi: name }),
+            body: JSON.stringify({
+                code,
+                name_en: name,
+                name_vi: name,
+                sort_order: 99,
+            }),
         });
 
         await page.goto("/admin/users/invite");
@@ -224,7 +210,6 @@ test.describe("as System admin", () => {
         await fillInvite(page, {
             fullName: " ",
             email: "not-an-email",
-            titles: ["Senior Pastor"],
         });
         await expect(page.getByText("Enter the full name.")).toBeVisible();
         await expect(

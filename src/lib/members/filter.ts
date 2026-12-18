@@ -1,4 +1,4 @@
-// People list filters (004 T008). They live in the URL (?q=&faith=…&page=) so a filtered
+// People list filters. They live in the URL (?q=&faith=…&page=) so a filtered
 // list can be shared and the back button works. Unknown or malformed values are dropped.
 
 export const FAITHS = ["believer", "non_believer"] as const;
@@ -17,10 +17,6 @@ export type PeopleFilters = {
     gender?: (typeof GENDERS)[number];
     group?: string;
     unconfirmed?: true;
-    baptizedFrom?: string;
-    baptizedTo?: string;
-    joinedFrom?: string;
-    joinedTo?: string;
     page?: number;
 };
 
@@ -50,10 +46,6 @@ export function parsePeopleFilters(
     const q = one(params.q)?.trim().slice(0, MAX_QUERY);
     const group = one(params.group);
     const page = Number(one(params.page));
-    const date = (key: string) => {
-        const v = one(params[key]);
-        return isIsoDate(v) ? v : undefined;
-    };
     const filters: PeopleFilters = {
         q: q || undefined,
         faith: pick(one(params.faith), FAITHS),
@@ -61,10 +53,6 @@ export function parsePeopleFilters(
         gender: pick(one(params.gender), GENDERS),
         group: group && known.groups.includes(group) ? group : undefined,
         unconfirmed: one(params.unconfirmed) === "1" ? true : undefined,
-        baptizedFrom: date("baptizedFrom"),
-        baptizedTo: date("baptizedTo"),
-        joinedFrom: date("joinedFrom"),
-        joinedTo: date("joinedTo"),
         page: Number.isInteger(page) && page > 1 ? page : undefined,
     };
     return Object.fromEntries(
@@ -87,10 +75,6 @@ export function searchArgs(f: PeopleFilters) {
         gender: f.gender,
         group_id: f.group,
         unconfirmed: f.unconfirmed ?? false,
-        baptized_from: f.baptizedFrom,
-        baptized_to: f.baptizedTo,
-        joined_from: f.joinedFrom,
-        joined_to: f.joinedTo,
         page: f.page ?? 1,
         page_size: PEOPLE_PAGE_SIZE,
     };

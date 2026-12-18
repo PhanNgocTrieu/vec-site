@@ -1,68 +1,46 @@
 import type { Permission } from "@/lib/auth/permissions";
-import type { GroupKind } from "@/lib/validation/group";
-import {
-    GROUP_PAGE_PERMISSIONS,
-    PEOPLE_PAGE_PERMISSIONS,
-} from "@/lib/members/access";
 
 export type NavKey =
     | "dashboard"
-    | "orgChart"
-    | "memberChanges"
     | "people"
-    | "cellGroups"
-    | "departments"
-    | "attendance"
-    | "sundayService"
-    | "attendanceSummary"
-    | "events"
-    | "newcomers"
-    | "plans"
+    | "leaders"
     | "financeOverview"
-    | "offeringCounts"
     | "ledger"
-    | "expenseRequests"
     | "financeReports"
-    | "accountingPeriods"
     | "financeSettings"
-    | "account"
-    | "myMilestones"
-    | "myCellGroups"
-    | "myDepartments"
-    | "titles"
-    | "users"
-    | "milestoneTypes"
-    | "attendanceSettings"
-    | "auditLog"
-    | "styleGuide";
+    | "departments"
+    | "events"
+    | "cellGroups"
+    | "posts"
+    | "ministries"
+    | "resources"
+    | "calendar"
+    | "documents"
+    | "expenseRequests"
+    | "roles"
+    | "functionsDepartments"
+    | "users";
 
 /**
- * Menu sections (004 US13, plan D27; 010 US7, plan D16). `top` has no heading and is
- * always open; the others fold. Church holds the former Management and Attendance &
- * events sections (010 US7), Finance comes next (006 plan D21). Ministries (009) is a
- * group inside Church, not a section of its own (009 plan D14).
+ * Menu sections (spec-structure.md section 3). `top` (Dashboard) has no heading and is
+ * always open; the others fold. A section with no entry for this user is not shown
+ * (departments are added and deleted in Functions, cell groups from their list).
  */
 export const NAV_SECTIONS = [
     "top",
-    "church",
-    "finance",
-    "self",
-    "system",
+    "management",
+    "operation",
+    "invoice",
+    "functions",
+    "settings",
 ] as const;
 export type NavSection = (typeof NAV_SECTIONS)[number];
 
-/**
- * Entries shown together under a label inside a section: Serving (the two group lists),
- * Attendance & events (005) and Ministries (009), all in Church (010 US7, 009 plan D14).
- */
-export type NavGroup = "serving" | "attendance" | "ministries";
-
-/** `count`: a number shown next to the entry (requests waiting for this user). */
+/** `count`: a number shown next to the entry (work waiting for this user). */
 export type NavItem = {
     key: NavKey;
     href: string;
     section: NavSection;
-    group?: NavGroup;
     count?: number;
 };
 
@@ -70,230 +48,141 @@ export type NavItem = {
  * Admin menu, in display order. Each entry names the permission it needs, or a list of
  * which any one is enough (none: every active user).
  * Hiding an entry is only for convenience: each page checks the permission itself.
- * Later features add their entries here.
+ * The account page opens from the user area of the sidebar, not from the menu.
  */
 export const NAV_ITEMS: readonly (NavItem & {
     permission?: Permission | readonly Permission[];
-    /** Shown only to users with at least one group of this kind (PIC or Care, D30). */
-    myGroupKind?: GroupKind;
-    /**
-     * Shown only to users who lead or are deputy of a group (005 plan D5), or who hold
-     * `leadsGroupOr` (the Secretary takes Sunday rolls, D19).
-     */
-    leadsGroup?: true;
-    leadsGroupOr?: Permission | readonly Permission[];
 })[] = [
     { key: "dashboard", href: "/admin", section: "top" },
     {
-        key: "orgChart",
-        href: "/admin/org-chart",
-        section: "top",
-        permission: "org_chart.view",
-    },
-    // Member change requests waiting for approval (004 US11, plan D20).
-    {
-        key: "memberChanges",
-        href: "/admin/member-changes",
-        section: "church",
-        permission: "member_changes.review",
-    },
-    // Households open from the Members page (plan D27).
-    {
         key: "people",
         href: "/admin/people",
-        section: "church",
-        permission: PEOPLE_PAGE_PERMISSIONS,
+        section: "management",
+        permission: "members.view",
     },
+    // Members appointed to a role (3.2); information, not permissions.
     {
-        key: "cellGroups",
-        href: "/admin/cell-groups",
-        section: "church",
-        group: "serving",
-        permission: GROUP_PAGE_PERMISSIONS,
+        key: "leaders",
+        href: "/admin/leaders",
+        section: "management",
+        permission: "members.view",
     },
-    {
-        key: "departments",
-        href: "/admin/departments",
-        section: "church",
-        group: "serving",
-        permission: GROUP_PAGE_PERMISSIONS,
-    },
-    // Attendance and events (005 plan D18), a group inside Church (010 US7). Taking attendance needs no permission code:
-    // the lead or deputy of a group takes its roll (D5).
-    {
-        key: "attendance",
-        href: "/admin/attendance",
-        section: "church",
-        group: "attendance",
-        leadsGroup: true,
-        leadsGroupOr: "attendance.record_sunday",
-    },
-    {
-        key: "sundayService",
-        href: "/admin/attendance/sunday",
-        section: "church",
-        group: "attendance",
-        permission: "attendance.record_sunday",
-    },
-    {
-        key: "attendanceSummary",
-        href: "/admin/attendance/summary",
-        section: "church",
-        group: "attendance",
-        leadsGroup: true,
-        leadsGroupOr: ["attendance.view_all", "attendance.view_reporting"],
-    },
-    {
-        key: "newcomers",
-        href: "/admin/newcomers",
-        section: "church",
-        group: "attendance",
-        permission: "newcomers.view",
-    },
-    {
-        key: "events",
-        href: "/admin/events",
-        section: "church",
-        group: "attendance",
-        leadsGroup: true,
-        leadsGroupOr: ["events.manage_all", "events.manage_public"],
-    },
-    // Ministries (009 plan D14): every admin user may open Plans; each sees the plans of
-    // the groups they edit and those with a task of theirs (D3, D4).
-    {
-        key: "plans",
-        href: "/admin/plans",
-        section: "church",
-        group: "ministries",
-    },
-    // Finance (006 plan D21). The overview is the totals level every admin user sees; its
-    // count is the finance work waiting for this user (pending_finance_work_count()).
     {
         key: "financeOverview",
         href: "/admin/finance",
-        section: "finance",
-        permission: "finance.summary",
-    },
-    {
-        key: "offeringCounts",
-        href: "/admin/finance/counts",
-        section: "finance",
-        permission: ["offering_counts.enter", "finance.view"],
+        section: "management",
+        permission: "finance.view",
     },
     {
         key: "ledger",
         href: "/admin/finance/ledger",
-        section: "finance",
+        section: "management",
         permission: "finance.view",
-    },
-    // Every admin user may ask (006 US7); reviewers and finance viewers see them all.
-    {
-        key: "expenseRequests",
-        href: "/admin/finance/requests",
-        section: "finance",
-        permission: [
-            "expense_requests.create",
-            "expense_requests.review",
-            "finance.view",
-        ],
     },
     {
         key: "financeReports",
         href: "/admin/finance/reports",
-        section: "finance",
-        permission: "finance.view",
-    },
-    {
-        key: "accountingPeriods",
-        href: "/admin/finance/periods",
-        section: "finance",
+        section: "management",
         permission: "finance.view",
     },
     {
         key: "financeSettings",
         href: "/admin/finance/settings",
-        section: "finance",
+        section: "management",
         permission: ["finance.manage_funds", "finance.manage_categories"],
     },
-    { key: "account", href: "/admin/account", section: "self" },
-    // Every user's own milestones, read only (004 US4 v1.5, plan D32).
-    { key: "myMilestones", href: "/admin/my-milestones", section: "self" },
-    // Groups the user serves in (PIC) or supervises (Care) (004 US10 v1.5, plan D30).
     {
-        key: "myCellGroups",
-        href: "/admin/my-cell-groups",
-        section: "self",
-        myGroupKind: "small_group",
+        key: "departments",
+        href: "/admin/departments",
+        section: "management",
+        permission: "groups.view",
     },
     {
-        key: "myDepartments",
-        href: "/admin/my-departments",
-        section: "self",
-        myGroupKind: "ministry",
+        key: "events",
+        href: "/admin/events",
+        section: "management",
+        permission: "events.view",
     },
     {
-        key: "titles",
-        href: "/admin/titles",
-        section: "system",
-        permission: "titles.manage",
+        key: "cellGroups",
+        href: "/admin/cell-groups",
+        section: "management",
+        permission: "groups.view",
+    },
+    // Church documents and records, uploaded files (3.2).
+    {
+        key: "documents",
+        href: "/admin/documents",
+        section: "management",
+        permission: "documents.view",
+    },
+    // Operation content for the public site (3.3, decision 22): every admin user reads,
+    // content.manage writes.
+    {
+        key: "posts",
+        href: "/admin/posts",
+        section: "operation",
+        permission: "admin.access",
+    },
+    {
+        key: "ministries",
+        href: "/admin/ministries",
+        section: "operation",
+        permission: "admin.access",
+    },
+    {
+        key: "resources",
+        href: "/admin/resources",
+        section: "operation",
+        permission: "admin.access",
+    },
+    // Events and weekly meeting times by month, view only (3.3).
+    {
+        key: "calendar",
+        href: "/admin/calendar",
+        section: "operation",
+        permission: ["events.view", "groups.view"],
+    },
+    // Requests from departments and cell groups, approved by the leadership (3.4).
+    {
+        key: "expenseRequests",
+        href: "/admin/invoices",
+        section: "invoice",
+        permission: ["expense_requests.create", "expense_requests.review"],
+    },
+    // The roles of the church (3.5); members.view reads.
+    {
+        key: "roles",
+        href: "/admin/functions/roles",
+        section: "functions",
+        permission: "members.view",
+    },
+    // The church's departments: add, rename, delete (3.5); groups.view reads.
+    {
+        key: "functionsDepartments",
+        href: "/admin/functions/departments",
+        section: "functions",
+        permission: "groups.view",
     },
     {
         key: "users",
         href: "/admin/users",
-        section: "system",
-        permission: "users.manage",
-    },
-    {
-        key: "milestoneTypes",
-        href: "/admin/settings/milestone-types",
-        section: "system",
-        permission: "milestone_types.manage",
-    },
-    {
-        key: "attendanceSettings",
-        href: "/admin/settings/attendance",
-        section: "system",
-        permission: "attendance.configure",
-    },
-    {
-        key: "auditLog",
-        href: "/admin/audit-log",
-        section: "system",
-        permission: "audit.view",
-    },
-    // 010 US6: only the System admin holds users.manage (plan D13).
-    {
-        key: "styleGuide",
-        href: "/admin/style-guide",
-        section: "system",
+        section: "settings",
         permission: "users.manage",
     },
 ];
 
-/**
- * The menu entries this user may see, in display order. `myGroupKinds`: the kinds of
- * group the user has in My cell groups / My departments (my_group_overview()).
- * `leadsGroup`: the user is lead or deputy of a group (takes its attendance, 005).
- */
+/** The menu entries this user may see, in display order. */
 export function visibleNavItems(
     has: (permission: Permission) => boolean,
-    myGroupKinds: readonly GroupKind[] = [],
-    { leadsGroup = false }: { leadsGroup?: boolean } = {},
 ): NavItem[] {
     return NAV_ITEMS.filter(
         (i) =>
-            (!i.myGroupKind || myGroupKinds.includes(i.myGroupKind)) &&
-            (!i.leadsGroup ||
-                leadsGroup ||
-                (i.leadsGroupOr !== undefined &&
-                    (typeof i.leadsGroupOr === "string"
-                        ? has(i.leadsGroupOr)
-                        : i.leadsGroupOr.some(has)))) &&
-            (!i.permission ||
-                (typeof i.permission === "string"
-                    ? has(i.permission)
-                    : i.permission.some(has))),
-    ).map(({ key, href, section, group }) => ({ key, href, section, group }));
+            !i.permission ||
+            (typeof i.permission === "string"
+                ? has(i.permission)
+                : i.permission.some(has)),
+    ).map(({ key, href, section }) => ({ key, href, section }));
 }
 
 /** Visible entries by section; a section with no entry left is dropped. */
@@ -308,7 +197,7 @@ export function navSections(
 
 /**
  * The entry to mark as the current page: the one whose link is the page itself or the
- * longest one the page sits under, so /admin/finance/requests marks Expense requests and
+ * longest one the page sits under, so /admin/finance/ledger marks Ledger and
  * not also Finance overview (/admin/finance). The dashboard (/admin) only on itself.
  */
 export function currentNavHref(
@@ -329,7 +218,7 @@ export function currentNavHref(
 
 /**
  * The section of the entry marked as the current page (currentNavHref), so the menu can
- * open it (010 US7, plan D16). Null when no entry matches.
+ * open it. Null when no entry matches.
  */
 export function sectionOf(
     pathname: string,

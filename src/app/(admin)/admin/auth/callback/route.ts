@@ -17,7 +17,6 @@ export async function GET(request: NextRequest) {
     const errorCode = params.get("error_code");
     // Sign-up is disabled: an uninvited Google account (plan section 9, S1.1).
     if (errorCode === "signup_disabled") return toLogin("not_invited");
-    if (errorCode === "user_banned") return toLogin("disabled");
 
     const code = params.get("code");
     if (params.get("error") || !code) return toLogin("link_invalid");

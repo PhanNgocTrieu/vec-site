@@ -6,7 +6,7 @@ import { CategoryForm } from "../../CategoryForm";
 // Admin pages render per request (see the admin layout).
 export const instant = false;
 
-/** Add an income or expense category (finance.manage_categories: the Treasurer). */
+/** Add an income or expense category (finance.manage_categories). */
 export default async function NewCategoryPage() {
     await requirePermission("finance.manage_categories");
     const t = await getTranslations("Finance.settings");

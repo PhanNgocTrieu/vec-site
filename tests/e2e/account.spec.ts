@@ -2,15 +2,18 @@ import { expect, test } from "@playwright/test";
 import { fakeEmail } from "@fake-data/fixtures/emails";
 import { fakeUsers } from "@fake-data/fixtures/users";
 import { enterCode, requestCodeEmail, signInWithCode } from "./helpers/login";
+import { clearMailbox, extractOtp, waitForEmail } from "./helpers/mailpit";
+import { queryLocal } from "./helpers/db";
 import { signInAs } from "./helpers/supabase-session";
 import {
     createTestUser,
     deleteTestUser,
+    findUserId,
     profileLocale,
     userMetadata,
 } from "./helpers/test-users";
 
-// 001 T020: my account page (spec US5; plan sections 4.3 and 5).
+// My account page: name, language, email (spec 3.7).
 test.skip(!process.env.SUPABASE_SECRET_KEY, "needs Supabase local");
 
 test("switching to Vietnamese changes the whole admin and survives signing in again", async ({
@@ -82,24 +85,143 @@ test("changing my name shows it in the header; an empty name is refused", async 
     await deleteTestUser(email);
 });
 
-test("shows my email, position, responsibilities and titles in my language", async ({
+test("shows my email, position and responsibilities in my language", async ({
     page,
     context,
     baseURL,
 }) => {
-    // Staff with no responsibility, and titles that grant nothing (fake-data/seed).
+    // Personnel with no responsibility (fake-data/seed).
     await signInAs(context, fakeUsers.staffNoResponsibility, baseURL!);
     await page.goto("/admin/account");
     const details = page.locator("dl");
     await expect(details).toContainText(fakeUsers.staffNoResponsibility.email);
-    await expect(details).toContainText("Staff");
+    await expect(details).toContainText("Personnel");
     await expect(details).toContainText("None");
-    await expect(details).toContainText("Deacon, Full-time Staff");
 
     // A Vietnamese-speaking account sees the Vietnamese names.
     await context.clearCookies();
     await signInAs(context, fakeUsers.counter, baseURL!);
     await page.goto("/admin/account");
-    await expect(page.locator("dl")).toContainText("Người kiểm đếm");
     await expect(page.locator("dl")).toContainText("Nhân sự");
+
+    // The System admin sees their responsibility.
+    await context.clearCookies();
+    await signInAs(context, fakeUsers.sysadmin, baseURL!);
+    await page.goto("/admin/account");
+    await expect(page.locator("dl")).toContainText("System admin");
+});
+
+test("I change my email with the code sent to the new address", async ({
+    page,
+    context,
+    baseURL,
+}, testInfo) => {
+    const email = fakeEmail(`account-email-${testInfo.project.name}`);
+    const newEmail = fakeEmail(`account-email-new-${testInfo.project.name}`);
+    await deleteTestUser(newEmail);
+    const id = await createTestUser(email);
+    await signInAs(context, { email, id }, baseURL!);
+    await page.goto("/admin/account");
+    const change = page.getByRole("region", { name: "Change my email" });
+
+    // An address another account uses is refused.
+    await change.getByLabel("New email").fill(fakeUsers.deacon.email);
+    await change.getByRole("button", { name: "Send the code" }).click();
+    await expect(change.getByRole("alert")).toHaveText(
+        "Another account already uses this email.",
+    );
+
+    await clearMailbox(newEmail);
+    const since = new Date();
+    await change.getByLabel("New email").fill(newEmail);
+    await change.getByRole("button", { name: "Send the code" }).click();
+    await expect(change.getByRole("status")).toHaveText(
+        `We sent a code to ${newEmail}.`,
+    );
+    const message = await waitForEmail(newEmail, { since });
+    expect(message.Subject).toBe(
+        "Confirm your Vision English Church email change",
+    );
+
+    // Still waiting after a reload; a wrong code changes nothing.
+    await page.reload();
+    await change.getByLabel("Code").fill("000000");
+    await change.getByRole("button", { name: "Confirm the new email" }).click();
+    await expect(change.getByRole("alert")).toHaveText(
+        /This code is wrong or has expired/,
+    );
+
+    await change.getByLabel("Code").fill(extractOtp(message.Text));
+    await change.getByRole("button", { name: "Confirm the new email" }).click();
+    await expect(change.getByRole("status")).toHaveText(
+        "Your email has changed. From now on, sign in with the new address.",
+    );
+    await expect(page.locator("dl")).toContainText(newEmail);
+    expect(await findUserId(newEmail)).toBe(id);
+    const [profile] = queryLocal<{ email: string }>(
+        `select email from public.profiles where id = '${id}'`,
+    );
+    expect(profile.email).toBe(newEmail);
+    await deleteTestUser(newEmail);
+});
+
+// A 2×1 PNG: the browser crops and shrinks it to a small square JPEG before upload.
+const TINY_PNG = Buffer.from(
+    "iVBORw0KGgoAAAANSUhEUgAAAAIAAAABCAYAAAD0In+KAAAAEUlEQVR4nGN4sFjtv7SW338AE+IEOwyQN2sAAAAASUVORK5CYII=",
+    "base64",
+);
+
+test("I add, see and remove my photo", async ({
+    page,
+    context,
+    baseURL,
+}, testInfo) => {
+    const email = fakeEmail(`account-photo-${testInfo.project.name}`);
+    const id = await createTestUser(email);
+    await signInAs(context, { email, id }, baseURL!);
+    await page.goto("/admin/account");
+
+    const photo = page.getByRole("region", { name: "My photo" });
+    await expect(photo.locator("img")).toHaveCount(0);
+    await photo.getByLabel("Choose a photo").setInputFiles({
+        name: "me.png",
+        mimeType: "image/png",
+        buffer: TINY_PNG,
+    });
+    await expect(photo.getByRole("status")).toHaveText("Photo saved.");
+
+    const [path] = queryLocal<{ avatar_path: string }>(
+        `select avatar_path from public.profiles where id = '${id}'`,
+    );
+    expect(path.avatar_path).toMatch(new RegExp(`^${id}/[0-9a-f-]{36}\\.jpg$`));
+    // The header shows it too, served as a JPEG to signed-in admin users only.
+    const header = page.getByRole("banner").locator("img");
+    await expect(header).toHaveAttribute(
+        "src",
+        `/admin/avatar/${path.avatar_path}`,
+    );
+    const image = await page.request.get(`/admin/avatar/${path.avatar_path}`);
+    expect(image.status()).toBe(200);
+    expect(image.headers()["content-type"]).toBe("image/jpeg");
+    const anonymous = await fetch(
+        new URL(`/admin/avatar/${path.avatar_path}`, baseURL),
+        { redirect: "manual" },
+    );
+    expect(anonymous.status).not.toBe(200);
+
+    await photo.getByRole("button", { name: "Remove photo" }).click();
+    await page
+        .getByRole("alertdialog")
+        .getByRole("button", { name: "Remove" })
+        .click();
+    await expect(photo.getByRole("status")).toHaveText("Photo removed.");
+    await expect(page.getByRole("banner").locator("img")).toHaveCount(0);
+    const [after] = queryLocal<{ avatar_path: string | null; files: number }>(
+        `select p.avatar_path,
+                (select count(*)::int from storage.objects o
+                  where o.bucket_id = 'avatars' and o.name like '${id}/%') as files
+           from public.profiles p where p.id = '${id}'`,
+    );
+    expect(after).toEqual({ avatar_path: null, files: 0 });
+    await deleteTestUser(email);
 });

@@ -1,10 +1,12 @@
-// FAKE DATA ONLY. Mirrors fake-data/seed/01-users.sql: keep both in sync.
+// FAKE DATA ONLY. Mirrors fake-data/seed/01-users.sql: keep both in sync. Some accounts
+// keep the names of former responsibilities (treasurer, secretary...): they now hold
+// only their position.
 import { fakeEmail } from "./emails";
 
 export type Position =
     "pastoral_team" | "core_team_leader" | "deacon" | "leader" | "staff";
-export type Responsibility =
-    "treasurer" | "secretary" | "media" | "offering_counter" | "system_admin";
+/** Only System admin is left (spec-structure.md section 4). */
+export type Responsibility = "system_admin";
 
 export type FakeUser = {
     id: string;
@@ -12,7 +14,7 @@ export type FakeUser = {
     fullName: string;
     position: Position;
     responsibilities: Responsibility[];
-    status: "invited" | "active" | "disabled";
+    status: "invited" | "active";
     locale: "en" | "vi";
 };
 
@@ -52,36 +54,25 @@ export const fakeUsers = {
         "treasurer",
         "Fake Treasurer",
         "leader",
-        ["treasurer"],
+        [],
         "active",
         "vi",
     ),
-    secretary: user(6, "secretary", "Fake Secretary", "staff", ["secretary"]),
-    media: user(7, "media", "Fake Media", "staff", ["media"]),
+    secretary: user(6, "secretary", "Fake Secretary", "staff"),
+    media: user(7, "media", "Fake Media", "staff"),
     counter: user(
         8,
         "counter",
         "Fake Offering Counter",
         "staff",
-        ["offering_counter"],
+        [],
         "active",
         "vi",
     ),
     sysadmin: user(9, "sysadmin", "Fake System Admin", "staff", [
         "system_admin",
     ]),
-    multi: user(10, "multi", "Fake Media And Counter", "staff", [
-        "media",
-        "offering_counter",
-    ]),
-    disabled: user(
-        11,
-        "disabled",
-        "Fake Disabled Deacon",
-        "deacon",
-        [],
-        "disabled",
-    ),
+    multi: user(10, "multi", "Fake Media And Counter", "staff"),
     invited: user(
         12,
         "invited",
@@ -90,7 +81,7 @@ export const fakeUsers = {
         [],
         "invited",
     ),
-    // 004 T019: linked to Võ Văn Dũng, the Core Team Leader in the fake org chart.
+    // Linked to Võ Văn Dũng (03-members.sql).
     coreLeader: user(
         13,
         "coreleader",

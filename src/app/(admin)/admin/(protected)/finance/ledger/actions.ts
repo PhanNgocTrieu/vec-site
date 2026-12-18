@@ -45,9 +45,9 @@ export type SaveTransactionResult =
 
 /**
  * Add (id null) or change an income or expense (006 US4, US5), straight into the table:
- * RLS lets only finance.record write, the triggers refuse closed months and archived
- * items. An expense above what the fund holds needs `overBalanceOk` (spec: warn, then
- * the Treasurer may still save). The receipt, if any, is uploaded once the row exists.
+ * RLS lets only finance.record write, the triggers refuse archived items. An expense
+ * above what the fund holds needs `overBalanceOk` (spec: warn, then the recorder may
+ * still save). The receipt, if any, is uploaded once the row exists.
  */
 export async function saveTransaction(
     id: string | null,

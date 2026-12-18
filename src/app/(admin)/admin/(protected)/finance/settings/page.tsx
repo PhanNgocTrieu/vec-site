@@ -18,7 +18,6 @@ import { formatVnd } from "@/lib/finance/money";
 import { fundName } from "@/lib/finance/summary";
 import { createClient } from "@/lib/supabase/server";
 import { ArchiveButton } from "./ArchiveButton";
-import { TreasuryGroupForm } from "./TreasuryGroupForm";
 
 // Admin pages render per request (see the admin layout).
 export const instant = false;
@@ -36,15 +35,13 @@ const DONE = [
     "categoryAdded",
     "categorySaved",
     "openingAdded",
-    "treasurySaved",
 ] as const;
 
 type Named = { name_en: string | null; name_vi: string | null };
 
 /**
- * Finance settings (006 US1): funds, money accounts and the Treasury group for fund
- * managers (Treasurer, Core Team Leader, Core Team, Head Unit); categories for the
- * Treasurer; opening balances (ledger entries) for whoever records. Nothing is deleted:
+ * Finance settings: funds and money accounts (finance.manage_funds), categories
+ * (finance.manage_categories), opening balances (ledger entries) for whoever records. Nothing is deleted:
  * items stop being used and stay in the reports.
  */
 export default async function FinanceSettingsPage() {
@@ -60,54 +57,43 @@ export default async function FinanceSettingsPage() {
     const record = can(user, "finance.record");
 
     const supabase = await createClient();
-    const [funds, accounts, categories, settings, groups, openings] =
-        await Promise.all([
-            supabase
-                .from("funds")
-                .select(
-                    "id, name_en, name_vi, description_en, description_vi, receives_offerings, archived_at",
-                )
-                .order("archived_at", { nullsFirst: true })
-                .order("sort_order")
-                .order("name_en"),
-            supabase
-                .from("money_accounts")
-                .select("id, kind, name, bank_name, account_last4, archived_at")
-                .order("archived_at", { nullsFirst: true })
-                .order("sort_order")
-                .order("name"),
-            supabase
-                .from("finance_categories")
-                .select("id, direction, name_en, name_vi, archived_at")
-                .order("direction")
-                .order("archived_at", { nullsFirst: true })
-                .order("sort_order")
-                .order("name_en"),
-            supabase
-                .from("finance_settings")
-                .select("treasury_group_id")
-                .maybeSingle(),
-            manageFunds
-                ? supabase.rpc("finance_group_options")
-                : Promise.resolve({ data: [], error: null }),
-            record
-                ? supabase
-                      .from("finance_transactions")
-                      .select("id, occurred_on, amount, fund_id, account_id")
-                      .eq("kind", "opening")
-                      .is("voided_at", null)
-                      .order("occurred_on")
-                : Promise.resolve({ data: [], error: null }),
-        ]);
-    for (const r of [funds, accounts, categories, settings, groups, openings]) {
+    const [funds, accounts, categories, openings] = await Promise.all([
+        supabase
+            .from("funds")
+            .select(
+                "id, name_en, name_vi, description_en, description_vi, receives_offerings, archived_at",
+            )
+            .order("archived_at", { nullsFirst: true })
+            .order("sort_order")
+            .order("name_en"),
+        supabase
+            .from("money_accounts")
+            .select("id, kind, name, bank_name, account_last4, archived_at")
+            .order("archived_at", { nullsFirst: true })
+            .order("sort_order")
+            .order("name"),
+        supabase
+            .from("finance_categories")
+            .select("id, direction, name_en, name_vi, archived_at")
+            .order("direction")
+            .order("archived_at", { nullsFirst: true })
+            .order("sort_order")
+            .order("name_en"),
+        record
+            ? supabase
+                  .from("finance_transactions")
+                  .select("id, occurred_on, amount, fund_id, account_id")
+                  .eq("kind", "opening")
+                  .is("voided_at", null)
+                  .order("occurred_on")
+            : Promise.resolve({ data: [], error: null }),
+    ]);
+    for (const r of [funds, accounts, categories, openings]) {
         if (r.error) throw r.error;
     }
     const fundList = funds.data ?? [];
     const accountList = accounts.data ?? [];
     const categoryList = categories.data ?? [];
-    const ministries = (groups.data ?? [])
-        .filter((g) => g.kind === "ministry")
-        .map((g) => ({ id: g.id, name: name(g) }));
     const fundById = new Map(fundList.map((f) => [f.id, name(f)]));
     const accountById = new Map(accountList.map((a) => [a.id, a.name]));
 
@@ -392,27 +378,6 @@ export default async function FinanceSettingsPage() {
                         </RowCards>
                     }
                 />
-            )}
-
-            {manageFunds && (
-                <section
-                    aria-labelledby="finance-treasury"
-                    className="border-line bg-surface shadow-card rounded-card flex flex-col gap-3 border p-4 md:px-6"
-                >
-                    <h2
-                        id="finance-treasury"
-                        className="font-heading text-heading text-xl font-semibold"
-                    >
-                        {t("treasury.title")}
-                    </h2>
-                    <p className="text-muted-foreground text-sm">
-                        {t("treasury.intro")}
-                    </p>
-                    <TreasuryGroupForm
-                        groups={ministries}
-                        current={settings.data?.treasury_group_id ?? null}
-                    />
-                </section>
             )}
         </div>
     );

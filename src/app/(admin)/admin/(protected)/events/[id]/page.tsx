@@ -1,49 +1,42 @@
 import type { Metadata } from "next";
-import { notFound, redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { z } from "zod";
 import { DoneToast } from "@/components/admin/DoneToast";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { StatusBadge } from "@/components/ui/status-badge";
-import { FORBIDDEN_PATH, requireActiveUser } from "@/lib/auth/permissions";
-import { eventScope, managesEvent } from "@/lib/events/access";
-import {
-    canPromote,
-    firstWaitlisted,
-    seatsTaken,
-    type RegistrationStatus,
-} from "@/lib/events/capacity";
+import { can, requirePermission } from "@/lib/auth/permissions";
 import { formatEventTime } from "@/lib/events/time";
 import { createClient } from "@/lib/supabase/server";
 import {
     audienceChoices,
     EVENT_COLUMNS,
+    eventGroups,
     eventTitle,
     formDefaults,
-    questionsOf,
+    groupName,
     type EventRow,
 } from "../data";
 import { EventForm } from "../EventForm";
 import { EventLifecycle } from "./EventLifecycle";
-import { Registrations } from "./Registrations";
 
 // Admin pages render per request (see the admin layout).
 export const instant = false;
 
 export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations("Events");
-    return { title: t("editHeading") };
+    return { title: t("detailTitle") };
 }
 
-/** One event: its details, and who registered (005 US4). */
+/** One event: its details (events.view); edit, cancel or delete with events.manage. */
 export default async function EventPage({
     params,
 }: PageProps<"/admin/events/[id]">) {
-    const user = await requireActiveUser();
+    const user = await requirePermission("events.view");
+    const canManage = can(user, "events.manage");
     const { id } = await params;
     if (!z.uuid().safeParse(id).success) notFound();
-    const scope = await eventScope(user);
     const t = await getTranslations("Events");
     const locale = await getLocale();
 
@@ -56,29 +49,22 @@ export default async function EventPage({
     if (error) throw error;
     if (!data) notFound();
     const event = data as EventRow;
-    if (!managesEvent(scope, event)) redirect(FORBIDDEN_PATH);
-
-    const { data: regs, error: regsError } = await supabase
-        .from("event_registrations")
-        .select(
-            "id, full_name, email, phone, guests, answers, status, attended_at, source, created_at, purged_at",
-        )
-        .eq("event_id", id)
-        .order("created_at");
-    if (regsError) throw regsError;
-    const seatRows = regs.map((r) => ({
-        id: r.id,
-        status: r.status as RegistrationStatus,
-        guests: r.guests,
-        createdAt: r.created_at,
-    }));
-    const first = firstWaitlisted(seatRows);
     const state = event.cancelled_at
         ? "cancelled"
         : event.published_at
           ? "published"
           : "draft";
-    const audiences = audienceChoices(scope, locale, t("audiencePublic"));
+    const groups = await eventGroups(supabase);
+    const group = groups.find((g) => g.id === event.group_id);
+    const audience = event.is_public
+        ? t("audiencePublic")
+        : group
+          ? groupName(group, locale)
+          : t("audienceGroup");
+    const description =
+        (locale === "vi"
+            ? event.description_vi || event.description_en
+            : event.description_en || event.description_vi) ?? null;
 
     return (
         <div className="flex flex-col gap-6">
@@ -103,60 +89,56 @@ export default async function EventPage({
                 />
             </Suspense>
 
-            {event.registration_enabled && (
-                <Registrations
-                    eventId={event.id}
-                    questions={questionsOf(event).map((q) => ({
-                        id: q.id,
-                        label:
-                            (locale === "vi"
-                                ? q.labelVi || q.labelEn
-                                : q.labelEn || q.labelVi) ?? "",
-                    }))}
-                    capacity={event.capacity}
-                    taken={seatsTaken(seatRows)}
-                    firstWaitlistedId={first?.id ?? null}
-                    canPromote={canPromote(seatRows, event.capacity)}
-                    open={event.cancelled_at === null}
-                    rows={regs.map((r) => ({
-                        id: r.id,
-                        name: r.full_name,
-                        email: r.email,
-                        phone: r.phone,
-                        guests: r.guests,
-                        answers: (r.answers ?? {}) as Record<string, string>,
-                        status: r.status as RegistrationStatus,
-                        attended: r.attended_at !== null,
-                        registeredAt: formatEventTime(r.created_at, locale),
-                        purged: r.purged_at !== null,
-                    }))}
-                />
+            {!canManage && (
+                <dl className="border-line bg-surface shadow-card rounded-card grid gap-x-6 gap-y-2 border p-4 text-sm sm:grid-cols-[auto_1fr] md:p-6">
+                    <dt className="text-muted-foreground">
+                        {t("fields.location")}
+                    </dt>
+                    <dd>{event.location || "—"}</dd>
+                    <dt className="text-muted-foreground">
+                        {t("fields.audience")}
+                    </dt>
+                    <dd>{audience}</dd>
+                    <dt className="text-muted-foreground">
+                        {t("fields.description")}
+                    </dt>
+                    <dd className="break-words whitespace-pre-line">
+                        {description || "—"}
+                    </dd>
+                </dl>
             )}
 
-            <section
-                aria-labelledby="event-edit"
-                className="flex flex-col gap-4"
-            >
-                <h2
-                    id="event-edit"
-                    className="font-heading text-heading text-xl font-semibold"
-                >
-                    {t("editHeading")}
-                </h2>
-                <EventForm
-                    key={event.version}
-                    eventId={event.id}
-                    version={event.version}
-                    defaults={formDefaults(event)}
-                    audiences={audiences}
-                />
-            </section>
+            {canManage && (
+                <>
+                    <section
+                        aria-labelledby="event-edit"
+                        className="flex flex-col gap-4"
+                    >
+                        <h2
+                            id="event-edit"
+                            className="font-heading text-heading text-xl font-semibold"
+                        >
+                            {t("editHeading")}
+                        </h2>
+                        <EventForm
+                            key={event.version}
+                            eventId={event.id}
+                            version={event.version}
+                            defaults={formDefaults(event)}
+                            audiences={audienceChoices(
+                                groups,
+                                locale,
+                                t("audiencePublic"),
+                            )}
+                        />
+                    </section>
 
-            <EventLifecycle
-                id={event.id}
-                cancelled={event.cancelled_at !== null}
-                hasRegistrations={regs.length > 0}
-            />
+                    <EventLifecycle
+                        id={event.id}
+                        cancelled={event.cancelled_at !== null}
+                    />
+                </>
+            )}
         </div>
     );
 }

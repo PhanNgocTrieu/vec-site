@@ -3,9 +3,8 @@ import { fakeUsers } from "@fake-data/fixtures/users";
 import { queryLocal } from "./helpers/db";
 import { signInAs } from "./helpers/supabase-session";
 
-// 006 T008 (spec US1): finance settings. Funds, money accounts and the Treasury group for
-// fund managers (Treasurer, Core Team, Head Unit); categories for the Treasurer only;
-// opening balances for whoever records. Names are unique per run and project, so the
+// Finance settings. Funds, money accounts, categories and opening balances for the Head
+// Unit and the Core Team (a Core Team member, Vietnamese, here); Staff do not open them. Names are unique per run and project, so the
 // desktop and mobile runs do not meet. Nothing can be deleted, so the rows stay (fake
 // data on Supabase local).
 test.skip(!process.env.SUPABASE_SECRET_KEY, "needs Supabase local");
@@ -17,13 +16,13 @@ const unique = (project: string) => `${project}-${Date.now()}`;
 const field = (page: Page, label: string, exact = false) =>
     page.getByLabel(label, { exact }).locator("visible=true");
 
-test("the Treasurer adds, edits, stops and resumes a fund, then gives it an opening balance", async ({
+test("a Core Team member adds, edits, stops and resumes a fund, then gives it an opening balance", async ({
     page,
     context,
     baseURL,
 }, testInfo) => {
     const name = `Quỹ thử ${unique(testInfo.project.name)}`;
-    await signInAs(context, fakeUsers.treasurer, baseURL!);
+    await signInAs(context, fakeUsers.deacon, baseURL!);
     await page.goto("/admin/finance/settings");
     await page.getByRole("link", { name: "Thêm quỹ" }).click();
     await field(page, "Tên tiếng Việt").fill(name);
@@ -68,13 +67,13 @@ test("the Treasurer adds, edits, stops and resumes a fund, then gives it an open
     expect(entry).toEqual({ amount: 2500000, kind: "opening" });
 });
 
-test("the Treasurer adds a bank account with only its last four digits, and a category", async ({
+test("a Core Team member adds a bank account with only its last four digits, and a category", async ({
     page,
     context,
     baseURL,
 }, testInfo) => {
     const id = unique(testInfo.project.name);
-    await signInAs(context, fakeUsers.treasurer, baseURL!);
+    await signInAs(context, fakeUsers.deacon, baseURL!);
     await page.goto("/admin/finance/settings/accounts/new");
     await field(page, "Loại").selectOption("bank");
     await field(page, "Tên", true).fill(`TK thử ${id}`);
@@ -102,7 +101,7 @@ test("the Treasurer adds a bank account with only its last four digits, and a ca
 });
 
 test("only one fund receives offerings", async ({ page, context, baseURL }) => {
-    await signInAs(context, fakeUsers.treasurer, baseURL!);
+    await signInAs(context, fakeUsers.deacon, baseURL!);
     await page.goto(
         "/admin/finance/settings/funds/eeeeeeee-0000-4000-8000-000000000102",
     );
@@ -113,29 +112,16 @@ test("only one fund receives offerings", async ({ page, context, baseURL }) => {
     );
 });
 
-test("Core Team manages funds but not categories; the Secretary cannot open the settings", async ({
+test("Staff cannot open the finance settings", async ({
     page,
     context,
     baseURL,
 }) => {
-    await signInAs(context, fakeUsers.deacon, baseURL!);
+    await signInAs(context, fakeUsers.treasurer, baseURL!);
     await page.goto("/admin/finance/settings");
-    await expect(
-        page.getByRole("heading", { level: 1, name: "Cài đặt tài chính" }),
-    ).toBeVisible();
-    await expect(page.getByRole("link", { name: "Thêm quỹ" })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Thêm loại" })).toHaveCount(0);
-    await expect(
-        page.getByRole("link", { name: "Thêm số dư đầu kỳ" }),
-    ).toHaveCount(0);
-    await expect(
-        page.getByRole("combobox", { name: "Ban Thủ Quỹ" }),
-    ).toBeVisible();
-    await page.goto("/admin/finance/settings/categories/new");
     await expect(page).toHaveURL(/\/admin\/forbidden/);
-
-    await context.clearCookies();
-    await signInAs(context, fakeUsers.secretary, baseURL!);
-    await page.goto("/admin/finance/settings");
+    await page.goto("/admin/finance/settings/funds/new");
+    await expect(page).toHaveURL(/\/admin\/forbidden/);
+    await page.goto("/admin/finance/settings/categories/new");
     await expect(page).toHaveURL(/\/admin\/forbidden/);
 });

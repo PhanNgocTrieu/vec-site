@@ -42,14 +42,13 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * Finance overview (006 US9, plan D6): totals by fund, month and quarter for every admin
- * user (finance.summary), read only through finance_summary(). No entries, donors or
- * receipts here.
+ * Finance overview: totals by fund, month and quarter (finance.view), read through
+ * finance_summary(). Entries, donors and receipts are in the ledger.
  */
 export default async function FinanceOverviewPage({
     searchParams,
 }: PageProps<"/admin/finance">) {
-    await requirePermission("finance.summary");
+    await requirePermission("finance.view");
     const t = await getTranslations("Finance.overview");
     const locale = await getLocale();
     const params = await searchParams;

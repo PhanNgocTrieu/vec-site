@@ -44,7 +44,7 @@ test("with reduced motion, buttons and cards do not animate", async ({
 for (const [path, as] of [
     ["/admin", "deacon"],
     ["/admin/people", "deacon"],
-    ["/admin/style-guide", "sysadmin"],
+    ["/admin/finance/ledger", "sysadmin"],
     ["/", null],
 ] as const) {
     test(`no horizontal scroll at 320px on ${path}`, async ({
@@ -86,12 +86,12 @@ test("the saved message shows, leaves the address and hides itself", async ({
     baseURL,
 }) => {
     await signInAs(context, fakeUsers.sysadmin, baseURL!);
-    await page.goto("/admin/titles?done=added");
+    await page.goto("/admin/people?done=added");
     const message = page.getByRole("status").filter({
-        hasText: "Title added at the end of the list.",
+        hasText: "Person added.",
     });
     await expect(message).toBeVisible();
-    await expect(page).toHaveURL(/\/admin\/titles$/);
+    await expect(page).toHaveURL(/\/admin\/people$/);
     await expect(message).toBeHidden({ timeout: 8000 });
 });
 

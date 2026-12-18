@@ -22,15 +22,10 @@ export const FAKE_FINANCE_IDS = {
     first: "eeeeeeee-0000-4000-8000-000000000000",
     last: "eeeeeeee-0000-4000-8000-ffffffffffff",
 } as const;
-/** Newcomers, events and registrations of fake-data/seed/11-attendance.sql, 12-events.sql (005). */
-export const FAKE_ATTENDANCE_IDS = {
+/** Ids of the fake events in fake-data/seed/12-events.sql: 99999999-0000-4000-8000-…. */
+export const FAKE_EVENT_IDS = {
     first: "99999999-0000-4000-8000-000000000000",
     last: "99999999-0000-4000-8000-ffffffffffff",
-} as const;
-/** Plans, activities, tasks, notes and visits of fake-data/seed/13-ministries.sql (009). */
-export const FAKE_MINISTRY_IDS = {
-    first: "77777777-0000-4000-8000-000000000000",
-    last: "77777777-0000-4000-8000-ffffffffffff",
 } as const;
 export const DEFAULT_ENV_FILE = ".env.local";
 /** Same as the account and invite forms (src/lib/validation/account.ts; a unit test checks). */

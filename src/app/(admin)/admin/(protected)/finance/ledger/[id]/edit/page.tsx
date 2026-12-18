@@ -18,8 +18,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * Correct an income or expense in an open month (006 US4); the audit log keeps before
- * and after. Transfers, opening balances, voided rows and closed months are not edited.
+ * Correct an income or expense (006 US4); the audit log keeps before
+ * and after. Transfers, opening balances and voided rows are not edited.
  */
 export default async function EditTransactionPage({
     params,
@@ -39,13 +39,10 @@ export default async function EditTransactionPage({
     if (!tx || tx.voided_at || !["income", "expense"].includes(tx.kind)) {
         notFound();
     }
-    const [choices, donors, closed] = await Promise.all([
+    const [choices, donors] = await Promise.all([
         ledgerChoices(locale),
         donorNames([tx.donor_person_id]),
-        supabase.rpc("finance_month_closed", { p_day: tx.occurred_on }),
     ]);
-    if (closed.error) throw closed.error;
-    if (closed.data) notFound();
     const keep = (
         c: { id: string; archived: boolean },
         current: string | null,

@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { PageHeader } from "@/components/admin/PageHeader";
-import { FORBIDDEN_PATH, requireActiveUser } from "@/lib/auth/permissions";
-import { eventScope, managesAnyEvent } from "@/lib/events/access";
-import { audienceChoices, EMPTY_EVENT } from "../data";
+import { requirePermission } from "@/lib/auth/permissions";
+import { createClient } from "@/lib/supabase/server";
+import { audienceChoices, EMPTY_EVENT, eventGroups } from "../data";
 import { EventForm } from "../EventForm";
 
 // Admin pages render per request (see the admin layout).
@@ -15,14 +14,13 @@ export async function generateMetadata(): Promise<Metadata> {
     return { title: t("newHeading") };
 }
 
-/** Add an event (005 US4). */
+/** Add an event (events.manage). */
 export default async function NewEventPage() {
-    const user = await requireActiveUser();
-    const scope = await eventScope(user);
-    if (!managesAnyEvent(scope)) redirect(FORBIDDEN_PATH);
+    await requirePermission("events.manage");
     const t = await getTranslations("Events");
     const locale = await getLocale();
-    const audiences = audienceChoices(scope, locale, t("audiencePublic"));
+    const groups = await eventGroups(await createClient());
+    const audiences = audienceChoices(groups, locale, t("audiencePublic"));
 
     return (
         <section className="flex flex-col gap-6">
@@ -31,13 +29,7 @@ export default async function NewEventPage() {
                 crumbs={[{ label: t("title"), href: "/admin/events" }]}
                 description={t("newIntro")}
             />
-            <EventForm
-                defaults={{
-                    ...EMPTY_EVENT,
-                    audience: audiences.length === 1 ? audiences[0].value : "",
-                }}
-                audiences={audiences}
-            />
+            <EventForm defaults={EMPTY_EVENT} audiences={audiences} />
         </section>
     );
 }

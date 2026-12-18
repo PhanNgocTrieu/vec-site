@@ -115,36 +115,6 @@ test("the link in the email signs in too", async ({ page }, testInfo) => {
     await deleteTestUser(email);
 });
 
-test("a disabled account cannot get in, even with a valid code", async ({
-    page,
-}, testInfo) => {
-    const email = fakeEmail(`login-disabled-${testInfo.project.name}`);
-    await createTestUser(email, { status: "disabled" });
-
-    await enterCode(page, await requestCode(page, email));
-    await expect(page.getByRole("main").getByRole("alert")).toHaveText(
-        "This account has been disabled. Contact the church administrator.",
-    );
-    await page.goto("/admin");
-    await expect(page).toHaveURL(/\/admin\/login$/);
-    await deleteTestUser(email);
-});
-
-test("a banned account's code is refused like a wrong code", async ({
-    page,
-}, testInfo) => {
-    const email = fakeEmail(`login-banned-${testInfo.project.name}`);
-    await createTestUser(email, { status: "disabled", banned: true });
-
-    await enterCode(page, await requestCode(page, email));
-    await expect(page.getByRole("main").getByRole("alert")).toHaveText(
-        /wrong or has expired/,
-    );
-    await page.goto("/admin");
-    await expect(page).toHaveURL(/\/admin\/login$/);
-    await deleteTestUser(email);
-});
-
 test("an account without a profile cannot get in", async ({
     page,
 }, testInfo) => {

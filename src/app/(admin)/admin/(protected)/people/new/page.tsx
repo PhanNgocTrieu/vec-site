@@ -1,7 +1,7 @@
 import { PageHeader } from "@/components/admin/PageHeader";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { can, requirePermission } from "@/lib/auth/permissions";
+import { requirePermission } from "@/lib/auth/permissions";
 import { emptyPerson } from "@/lib/validation/person";
 import { PersonForm } from "../PersonForm";
 
@@ -13,9 +13,9 @@ export async function generateMetadata(): Promise<Metadata> {
     return { title: t("addTitle") };
 }
 
-/** Add a person (members.create: Secretary, System admin; 004 US2). */
+/** Add a person (members.manage). */
 export default async function NewPersonPage() {
-    const user = await requirePermission("members.create");
+    await requirePermission("members.manage");
     const t = await getTranslations("Members");
 
     return (
@@ -25,10 +25,7 @@ export default async function NewPersonPage() {
                 crumbs={[{ label: t("title"), href: "/admin/people" }]}
                 description={t("requiredHint")}
             />
-            <PersonForm
-                defaults={emptyPerson()}
-                canMarkMilestones={can(user, "milestones.manage")}
-            />
+            <PersonForm defaults={emptyPerson()} />
         </section>
     );
 }

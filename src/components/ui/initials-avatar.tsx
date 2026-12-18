@@ -18,21 +18,41 @@ const SIZES = {
 } as const;
 
 /**
- * A person as their initials on a stable colour (010 plan D8). Decorative: the name is
- * always written next to it, so it is hidden from screen readers. Admin and portal only,
- * never on public pages.
+ * A person as their initials on a stable colour (010 plan D8), or their photo when they
+ * have one (`src`, admin users only: spec 3.7). Decorative: the name is always written
+ * next to it, so it is hidden from screen readers. Admin and portal only, never on
+ * public pages.
  */
 export function InitialsAvatar({
     id,
     name,
     size = "md",
+    src,
     className,
 }: {
     id: string;
     name: string;
+    /** Address of the photo (avatarSrc()); initials when missing. */
+    src?: string;
     size?: keyof typeof SIZES;
     className?: string;
 }) {
+    if (src) {
+        return (
+            // A small private photo from our own route: next/image would add nothing.
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+                src={src}
+                alt=""
+                aria-hidden="true"
+                className={cn(
+                    "bg-surface-muted shrink-0 rounded-full object-cover",
+                    SIZES[size],
+                    className,
+                )}
+            />
+        );
+    }
     return (
         <span
             aria-hidden="true"

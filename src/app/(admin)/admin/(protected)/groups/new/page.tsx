@@ -23,6 +23,7 @@ export default async function NewGroupPage({
 }: PageProps<"/admin/groups/new">) {
     await requirePermission("groups.manage");
     const t = await getTranslations("Groups");
+    const tf = await getTranslations("Functions.departments");
     const params = await searchParams;
     const kind = GROUP_KINDS.find((k) => k === params.kind) ?? "small_group";
 
@@ -31,10 +32,15 @@ export default async function NewGroupPage({
             <PageHeader
                 title={t("addTitle")}
                 crumbs={[
-                    {
-                        label: t(`listTitle.${kind}`),
-                        href: GROUP_LIST_PATH[kind],
-                    },
+                    kind === "ministry"
+                        ? {
+                              label: tf("title"),
+                              href: "/admin/functions/departments",
+                          }
+                        : {
+                              label: t(`listTitle.${kind}`),
+                              href: GROUP_LIST_PATH[kind],
+                          },
                 ]}
                 description={t("addIntro")}
             />

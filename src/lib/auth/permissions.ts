@@ -9,61 +9,32 @@ import {
 } from "./session";
 
 /**
- * Permission codes defined so far (rows of public.permissions). Each feature adds its own
- * here in the same PR as the migration that creates them.
+ * Permission codes (rows of public.permissions, supabase/migrations/*_baseline.sql), as
+ * spec-structure.md section 4 gives them to each role. A migration that adds a code adds it
+ * here too.
  */
 export type Permission =
     | "admin.access"
     | "users.manage"
-    | "titles.manage"
-    | "audit.view"
-    // 004-members
     | "members.view"
-    | "members.view_led"
-    | "members.lookup"
     | "members.manage"
-    | "members.import"
-    | "members.erase"
     | "groups.view"
     | "groups.manage"
-    | "org_chart.view"
-    | "org_chart.manage"
-    | "pastoral_notes.access"
-    // 004-members v1.2 (T019)
-    | "groups.manage_reporting"
-    | "my_groups.access"
-    | "member_changes.review"
-    | "groups.comment_all"
-    | "milestone_types.manage"
-    // 004-members v1.5 (T035)
-    | "milestones.manage"
-    // 004-members v1.5 (T034)
-    | "member_changes.request"
-    | "members.create"
-    // 006-finance (T001)
+    | "events.view"
+    | "events.manage"
     | "finance.view"
-    | "finance.summary"
     | "finance.record"
     | "finance.manage_funds"
     | "finance.manage_categories"
-    | "finance.reopen"
-    | "offering_counts.enter"
     | "expense_requests.create"
     | "expense_requests.review"
-    | "finance.comment"
-    // 005-attendance-events (T001)
-    | "attendance.view_all"
-    | "attendance.view_reporting"
-    | "attendance.record_sunday"
-    | "attendance.configure"
-    | "newcomers.view"
-    | "newcomers.manage"
-    | "events.manage_all"
-    | "events.manage_public";
+    | "documents.view"
+    | "documents.manage"
+    | "content.manage";
 
 export const LOGIN_PATH = "/admin/login";
 export const FORBIDDEN_PATH = "/admin/forbidden";
-/** Ends the session and shows the reason on the login page (`?reason=disabled|not_invited`). */
+/** Ends the session and shows the reason on the login page (`?reason=not_invited`). */
 export const SIGN_OUT_PATH = "/admin/auth/sign-out";
 
 export type ActiveUser = CurrentUser & { profile: CurrentProfile };
@@ -90,16 +61,15 @@ export async function checkPermission(
 
 /**
  * A signed-in user with an active profile, whatever their permissions (the admin layout,
- * the dashboard, the account page). Signed out → login page. Disabled, or no profile →
- * the session is ended and the login page says why (also when an account is disabled
- * while its session is still open).
+ * the dashboard, the account page). Signed out → login page. No active profile (never
+ * invited, or removed while their session was still open) → the session is ended and the
+ * login page says why.
  */
 export async function requireActiveUser(): Promise<ActiveUser> {
     const user = await getCurrentUser();
     if (!user) redirect(LOGIN_PATH);
-    const status = user.profile?.status;
-    if (status !== "active" || !user.profile) {
-        const reason = status === "disabled" ? "disabled" : "not_invited";
+    if (user.profile?.status !== "active" || !user.profile) {
+        const reason = "not_invited";
         // A server action can end the session itself. A page cannot change cookies, so it
         // goes through the sign-out route; a server action cannot use that route (the
         // browser would stay on its URL without following its redirect).

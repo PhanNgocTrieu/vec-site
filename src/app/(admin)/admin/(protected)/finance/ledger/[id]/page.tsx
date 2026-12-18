@@ -37,8 +37,8 @@ const DONE = [
 
 /**
  * One ledger entry (006 US4, US5): what, when, where, who gave, the receipt, and where it
- * came from (an offering count, an expense request, the other half of a transfer).
- * The Treasurer corrects it in an open month, adds a receipt, or voids it with a reason.
+ * came from (an expense request, the other half of a transfer). Someone with finance.record corrects
+ * it, adds a receipt, or voids it with a reason.
  */
 export default async function LedgerEntryPage({
     params,
@@ -53,40 +53,38 @@ export default async function LedgerEntryPage({
     const supabase = await createClient();
     const { data: tx, error } = await supabase
         .from("finance_transactions")
-        .select(`${TX_COLUMNS}, offering_count_id`)
+        .select(TX_COLUMNS)
         .eq("id", id)
         .maybeSingle();
     if (error) throw error;
     if (!tx) notFound();
 
-    const [choices, donors, closed, pair, request, names, fileUrl] =
-        await Promise.all([
-            ledgerChoices(locale),
-            donorNames([tx.donor_person_id]),
-            supabase.rpc("finance_month_closed", { p_day: tx.occurred_on }),
-            tx.transfer_id
-                ? supabase
-                      .from("finance_transactions")
-                      .select("id, kind, fund_id, account_id")
-                      .eq("transfer_id", tx.transfer_id)
-                      .neq("id", tx.id)
-                      .maybeSingle()
-                : Promise.resolve({ data: null, error: null }),
-            supabase
-                .from("expense_requests")
-                .select("id, purpose")
-                .eq("transaction_id", tx.id)
-                .maybeSingle(),
-            supabase.rpc("finance_actor_names", {
-                p_ids: [tx.created_by, tx.voided_by].filter(
-                    (v): v is string => !!v,
-                ),
-            }),
-            tx.attachment_path
-                ? financeFileUrl(supabase, tx.attachment_path)
-                : Promise.resolve(null),
-        ]);
-    for (const r of [closed, pair, request, names]) if (r.error) throw r.error;
+    const [choices, donors, pair, request, names, fileUrl] = await Promise.all([
+        ledgerChoices(locale),
+        donorNames([tx.donor_person_id]),
+        tx.transfer_id
+            ? supabase
+                  .from("finance_transactions")
+                  .select("id, kind, fund_id, account_id")
+                  .eq("transfer_id", tx.transfer_id)
+                  .neq("id", tx.id)
+                  .maybeSingle()
+            : Promise.resolve({ data: null, error: null }),
+        supabase
+            .from("expense_requests")
+            .select("id, purpose")
+            .eq("transaction_id", tx.id)
+            .maybeSingle(),
+        supabase.rpc("finance_actor_names", {
+            p_ids: [tx.created_by, tx.voided_by].filter(
+                (v): v is string => !!v,
+            ),
+        }),
+        tx.attachment_path
+            ? financeFileUrl(supabase, tx.attachment_path)
+            : Promise.resolve(null),
+    ]);
+    for (const r of [pair, request, names]) if (r.error) throw r.error;
     const nameOf = new Map((names.data ?? []).map((n) => [n.id, n.full_name]));
     const who = (uid: string | null) =>
         (uid && nameOf.get(uid)) || t("someone");
@@ -94,12 +92,8 @@ export default async function LedgerEntryPage({
     const accountById = new Map(choices.accounts.map((a) => [a.id, a.name]));
     const categoryById = new Map(choices.categories.map((c) => [c.id, c.name]));
     const n = signedAmount(tx.kind, tx.amount);
-    const monthClosed = closed.data === true;
     const editable =
-        record &&
-        !tx.voided_at &&
-        !monthClosed &&
-        ["income", "expense"].includes(tx.kind);
+        record && !tx.voided_at && ["income", "expense"].includes(tx.kind);
 
     const facts: [string, React.ReactNode][] = [
         [t("columns.date"), formatDay(tx.occurred_on, locale)],
@@ -118,24 +112,12 @@ export default async function LedgerEntryPage({
             `${fundById.get(pair.data.fund_id)} · ${accountById.get(pair.data.account_id)}`,
         ]);
     }
-    if (tx.offering_count_id) {
-        facts.push([
-            t("columns.source"),
-            <Link
-                key="count"
-                href={`/admin/finance/counts/${tx.offering_count_id}`}
-                className="underline underline-offset-4"
-            >
-                {t("fromCount")}
-            </Link>,
-        ]);
-    }
     if (request.data) {
         facts.push([
             t("columns.source"),
             <Link
                 key="request"
-                href={`/admin/finance/requests/${request.data.id}`}
+                href={`/admin/invoices/${request.data.id}`}
                 className="underline underline-offset-4"
             >
                 {t("fromRequest", { purpose: request.data.purpose })}
@@ -165,8 +147,6 @@ export default async function LedgerEntryPage({
                             status="voided"
                             label={t("voided")}
                         />
-                    ) : monthClosed ? (
-                        <StatusBadge tone="neutral" label={t("closedMonth")} />
                     ) : undefined
                 }
                 actions={
@@ -255,12 +235,12 @@ export default async function LedgerEntryPage({
                         {t("receipt.none")}
                     </p>
                 )}
-                {record && !tx.voided_at && !monthClosed && (
+                {record && !tx.voided_at && (
                     <ReceiptUpload id={tx.id} replace={!!tx.attachment_path} />
                 )}
             </section>
 
-            {record && !tx.voided_at && !monthClosed && (
+            {record && !tx.voided_at && (
                 <div>
                     <VoidEntry
                         id={tx.id}

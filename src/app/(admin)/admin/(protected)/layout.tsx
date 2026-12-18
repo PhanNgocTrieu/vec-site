@@ -3,9 +3,9 @@ import { Logo } from "@/components/brand/Logo";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { AdminHeader } from "@/components/admin/AdminHeader";
 import { AdminNav } from "@/components/admin/AdminNav";
+import { SidebarFooter } from "@/components/admin/SidebarFooter";
 import { visibleNavItems } from "@/components/admin/nav-items";
 import { SIDEBAR_COOKIE } from "@/components/admin/nav-state";
-import { myGroupOverview } from "@/lib/members/my-groups";
 import { can, requireActiveUser } from "@/lib/auth/permissions";
 import { createClient } from "@/lib/supabase/server";
 
@@ -14,49 +14,29 @@ export const instant = false;
 
 /**
  * Shell of every signed-in admin page: checks the session and the account status on each
- * load (a disabled account is signed out here), and builds the menu from the user's
- * permissions, with the number of member change requests waiting for reviewers (004
- * US11) and of finance work waiting for this user (006). Pages still check their own
- * permission.
+ * load (a removed account is signed out here), and builds the menu from the user's
+ * permissions, with the number of expense requests waiting for this user. Pages still
+ * check their own permission.
  */
 export default async function ProtectedLayout({
     children,
 }: LayoutProps<"/admin">) {
     const user = await requireActiveUser();
-    const supabase = await createClient();
-    // My cell groups / My departments show only when the user has such a group (D30).
-    const myGroups = await myGroupOverview(supabase);
-    const items = visibleNavItems(
-        (p) => can(user, p),
-        myGroups.map((g) => g.kind),
-        // Taking attendance: lead or deputy of a group (005 plan D5).
-        { leadsGroup: myGroups.some((g) => g.relation !== "care") },
-    );
-    if (can(user, "member_changes.review")) {
-        const { data, error } = await supabase.rpc(
-            "pending_member_change_count",
-        );
-        // The badge is a convenience: the menu still works without it.
-        if (error) console.error("Pending change count failed:", error.code);
-        const item = items.find((i) => i.key === "memberChanges");
-        if (item && data) item.count = data;
-    }
-    // Finance work waiting for this user: requests to review or pay, counts to confirm or
-    // post (006 plan D21). Zero for everyone else, so it is asked only when it can count.
+    const items = visibleNavItems((p) => can(user, p));
+    // Requests waiting for this user to review or pay. Zero for everyone else, so it is
+    // asked only when it can count.
     if (
-        (
-            [
-                "expense_requests.review",
-                "finance.record",
-                "offering_counts.enter",
-            ] as const
-        ).some((p) => can(user, p))
+        (["expense_requests.review", "finance.record"] as const).some((p) =>
+            can(user, p),
+        )
     ) {
+        const supabase = await createClient();
         const { data, error } = await supabase.rpc(
             "pending_finance_work_count",
         );
+        // The badge is a convenience: the menu still works without it.
         if (error) console.error("Finance work count failed:", error.code);
-        const item = items.find((i) => i.key === "financeOverview");
+        const item = items.find((i) => i.key === "expenseRequests");
         if (item && data) item.count = data;
     }
 
@@ -71,12 +51,14 @@ export default async function ProtectedLayout({
                 <>
                     <Logo tone="dark" withName size={36} className="px-3" />
                     <AdminNav items={items} />
+                    <SidebarFooter />
                 </>
             }
             header={
                 <AdminHeader
                     userId={user.id}
                     fullName={user.profile.full_name}
+                    avatarPath={user.profile.avatar_path}
                     items={items}
                 />
             }

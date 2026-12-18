@@ -53,7 +53,7 @@ const pick = (value: string | string[] | undefined) =>
 /**
  * The ledger (006 US4, US5) for finance viewers: one month at a time, filtered by fund,
  * money account or kind; balances now by fund and by money account. Voided rows stay,
- * struck through with their reason, and never count. Only the Treasurer writes.
+ * struck through with their reason, and never count. Only finance.record writes.
  */
 export default async function LedgerPage({
     searchParams,
@@ -227,7 +227,7 @@ export default async function LedgerPage({
             <form
                 role="search"
                 aria-label={t("filters.label")}
-                className="border-line bg-surface rounded-card grid gap-3 border p-4 sm:grid-cols-2 lg:grid-cols-5 lg:items-end"
+                className="border-line bg-surface rounded-card grid grid-cols-1 gap-3 border p-4 sm:grid-cols-2 lg:grid-cols-5 lg:items-end"
             >
                 <div className="flex flex-col gap-1.5">
                     <label

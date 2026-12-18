@@ -17,7 +17,6 @@ type Defaults = {
     fullName: string;
     positionCode: string;
     responsibilityCodes: string[];
-    titleIds: string[];
 };
 
 export function UserEditForm({
@@ -25,13 +24,11 @@ export function UserEditForm({
     defaults,
     positions,
     responsibilities,
-    titles,
 }: {
     userId: string;
     defaults: Defaults;
     positions: Option[];
     responsibilities: Option[];
-    titles: Option[];
 }) {
     const t = useTranslations("UserEdit");
     const router = useRouter();
@@ -70,10 +67,7 @@ export function UserEditForm({
 
     // defaultChecked / defaultValue as well: the server-rendered HTML shows the current
     // values before the form becomes interactive.
-    const checkboxes = (
-        name: "titleIds" | "responsibilityCodes",
-        options: Option[],
-    ) => (
+    const checkboxes = (name: "responsibilityCodes", options: Option[]) => (
         <div className="grid gap-2 sm:grid-cols-2">
             {options.map((o) => (
                 <label
@@ -162,16 +156,6 @@ export function UserEditForm({
                     {t("responsibilities")}
                 </legend>
                 {checkboxes("responsibilityCodes", responsibilities)}
-            </fieldset>
-
-            <fieldset className="flex flex-col gap-2">
-                <legend className="mb-2 text-sm font-medium">
-                    {t("titles")}
-                </legend>
-                {checkboxes("titleIds", titles)}
-                <p className="text-muted-foreground text-sm">
-                    {t("titlesHint")}
-                </p>
             </fieldset>
 
             <div className="flex flex-col gap-2">

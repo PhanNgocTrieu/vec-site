@@ -225,26 +225,9 @@ export async function setCategoryArchived(
     );
 }
 
-// Treasury group (D18) and opening balances (D2) ----------------------------------------------
+// Opening balances (D2) -----------------------------------------------------------------
 
-export async function setTreasuryGroup(
-    groupId: string | null,
-): Promise<SettingsResult> {
-    await requirePermission("finance.manage_funds");
-    if (groupId !== null && !isUuid(groupId)) {
-        return { ok: false, error: "invalid" };
-    }
-    const supabase = await createClient();
-    const { data, error } = await supabase
-        .from("finance_settings")
-        .update({ treasury_group_id: groupId })
-        .eq("id", true)
-        .select("id");
-    if (error) return failure(error.code, "Set treasury group");
-    return data.length ? { ok: true } : { ok: false, error: "notFound" };
-}
-
-/** An opening balance is a ledger entry (kind opening), so only the Treasurer adds it. */
+/** An opening balance is a ledger entry (kind opening), so only finance.record adds it. */
 export async function addOpeningBalance(
     input: OpeningBalanceInput,
 ): Promise<SettingsResult> {

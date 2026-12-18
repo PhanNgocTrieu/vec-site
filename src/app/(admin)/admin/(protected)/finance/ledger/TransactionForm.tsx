@@ -45,7 +45,7 @@ const options = (list: { value: string; label: string }[]) =>
 /**
  * An income or expense (006 US4, US5): date, fund, money account, amount, category,
  * description, a donor on income (looked up by name), a receipt. An expense above what
- * the fund holds asks for a confirmation first (spec: warn, the Treasurer may still save).
+ * the fund holds asks for a confirmation first (spec: warn, the recorder may still save).
  */
 export function TransactionForm({
     funds,

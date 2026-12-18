@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { z } from "zod";
-import { can, requirePermission } from "@/lib/auth/permissions";
+import { requirePermission } from "@/lib/auth/permissions";
 import { createClient } from "@/lib/supabase/server";
 import { emptyPerson } from "@/lib/validation/person";
 import { PersonForm } from "../../PersonForm";
@@ -13,20 +13,16 @@ export const instant = false;
 
 export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations("Members");
-    return { title: t("requestTitle") };
+    return { title: t("editTitle") };
 }
 
 type Named = { name_en: string | null; name_vi: string | null };
 
-/**
- * Ask for changes to a person (004 US2, US11, plan D31): the person form, sent as a
- * change request. Only for someone the user is responsible for (member_change_scope);
- * anyone else is not found.
- */
+/** Edit a person (members.manage). */
 export default async function EditPersonPage({
     params,
 }: PageProps<"/admin/people/[id]/edit">) {
-    const user = await requirePermission("member_changes.request");
+    await requirePermission("members.manage");
     const { id } = await params;
     if (!z.uuid().safeParse(id).success) notFound();
     const t = await getTranslations("Members");
@@ -37,13 +33,7 @@ export default async function EditPersonPage({
             : (row?.name_en ?? row?.name_vi)) ?? "";
 
     const supabase = await createClient();
-    const { data: inScope, error: scopeError } = await supabase.rpc(
-        "member_change_scope",
-        { p_person_id: id },
-    );
-    if (scopeError) throw scopeError;
-    if (!inScope) notFound();
-    const [person, groups, terms, requests] = await Promise.all([
+    const [person, groups] = await Promise.all([
         supabase
             .from("people")
             .select(
@@ -51,72 +41,41 @@ export default async function EditPersonPage({
             )
             .eq("id", id)
             .maybeSingle(),
-        // Current groups and board roles: named in the reminder when the person stops
-        // being active (spec: remind only, never remove automatically).
+        // Current groups: named in the reminder when the person stops being active
+        // (remind only, never remove automatically).
         supabase
             .from("group_members")
             .select("role, groups (name_en, name_vi)")
             .eq("person_id", id)
             .is("ended_on", null),
-        supabase
-            .from("board_terms")
-            .select("board_roles (name_en, name_vi, boards (name_en, name_vi))")
-            .eq("person_id", id)
-            .is("ended_on", null),
-        supabase.rpc("my_member_change_requests"),
     ]);
     if (person.error) throw person.error;
     if (!person.data) notFound();
     if (groups.error) throw groups.error;
-    if (terms.error) throw terms.error;
-    if (requests.error) throw requests.error;
     const p = person.data;
-    const pending = requests.data.filter(
-        (r) => r.person_id === id && r.status === "pending",
-    ).length;
-
-    const memberships = [
-        ...groups.data.map((g) =>
-            g.role === "member"
-                ? name(g.groups)
-                : t("groupWithRole", {
-                      group: name(g.groups),
-                      role: t(`groupRoles.${g.role as "lead" | "deputy"}`),
-                  }),
-        ),
-        ...terms.data.map((term) =>
-            t("boardRole", {
-                role: name(term.board_roles),
-                board: name(term.board_roles?.boards ?? null),
-            }),
-        ),
-    ];
+    const memberships = groups.data.map((g) =>
+        g.role === "member"
+            ? name(g.groups)
+            : t("groupWithRole", {
+                  group: name(g.groups),
+                  role: t(`groupRoles.${g.role as "lead" | "deputy"}`),
+              }),
+    );
 
     return (
         <section className="flex flex-col gap-6">
-            <div className="flex flex-col gap-3">
-                <PageHeader
-                    title={t("requestHeading", { name: p.full_name })}
-                    crumbs={[
-                        { label: t("title"), href: "/admin/people" },
-                        { label: p.full_name, href: `/admin/people/${p.id}` },
-                    ]}
-                    description={t("requestIntro")}
-                />
-                <p className="text-muted-foreground text-sm">
-                    {t("requiredHint")}
-                </p>
-                {pending > 0 && (
-                    <p className="bg-info-bg text-info-fg max-w-2xl rounded-md p-3 text-sm">
-                        {t("pendingForPerson", { count: pending })}
-                    </p>
-                )}
-            </div>
+            <PageHeader
+                title={t("editHeading", { name: p.full_name })}
+                crumbs={[
+                    { label: t("title"), href: "/admin/people" },
+                    { label: p.full_name, href: `/admin/people/${p.id}` },
+                ]}
+                description={t("requiredHint")}
+            />
             <PersonForm
                 personId={p.id}
                 version={p.version}
                 memberships={memberships}
-                canMarkMilestones={can(user, "milestones.manage")}
                 defaults={{
                     ...emptyPerson(),
                     fullName: p.full_name,

@@ -14,7 +14,7 @@ export async function signOut() {
     redirect(LOGIN_PATH);
 }
 
-/** Language switch in the admin header. */
+/** Language switch at the bottom of the sidebar and drawer (SidebarFooter). */
 export async function setAdminLocale(formData: FormData) {
     const user = await requireActiveUser();
     const locale = String(formData.get("locale") ?? "");

@@ -3,16 +3,12 @@ import { createClient } from "@supabase/supabase-js";
 import { cacheLife, cacheTag } from "next/cache";
 import type { Database } from "@/lib/supabase/database.types";
 import { supabasePublicEnv } from "@/lib/supabase/env";
-import type { z } from "zod";
-import type { eventQuestion } from "@/lib/validation/events";
 
-type EventQuestion = z.output<typeof eventQuestion>;
-
-// Published public events for the public site (005 US4, plan D14). Read with the
-// publishable key and no session (RLS: "Anyone reads published public events"), inside
-// 'use cache' tagged `events`, so the pages stay static; saving an event in the admin
-// refreshes the tag (updateTag("events")). cacheLife("hours") also moves events off the
-// upcoming list after they end, without anyone editing them.
+// Published public events for the public site. Read with the publishable key and no
+// session (RLS: "Anyone reads published public events"), inside 'use cache' tagged
+// `events`, so the pages stay static; saving an event in the admin refreshes the tag
+// (updateTag("events")). cacheLife("hours") also moves events off the upcoming list after
+// they end, without anyone editing them.
 
 export type PublicEvent = {
     id: string;
@@ -25,15 +21,10 @@ export type PublicEvent = {
     cancelled: boolean;
     /** Ended, when cached. */
     over: boolean;
-    /** The event takes sign-ups at all (else: just come). */
-    registrationEnabled: boolean;
-    /** Registration is on and still open (deadline and end not passed), when cached. */
-    registrationOpen: boolean;
-    questions: { id: string; label: string; required: boolean }[];
 };
 
 const COLUMNS =
-    "id, slug, title_en, title_vi, description_en, description_vi, location, starts_at, ends_at, cancelled_at, registration_enabled, registration_deadline, questions";
+    "id, slug, title_en, title_vi, description_en, description_vi, location, starts_at, ends_at, cancelled_at";
 
 type Row = Pick<
     Database["public"]["Tables"]["events"]["Row"],
@@ -47,9 +38,6 @@ type Row = Pick<
     | "starts_at"
     | "ends_at"
     | "cancelled_at"
-    | "registration_enabled"
-    | "registration_deadline"
-    | "questions"
 >;
 
 function anonClient() {
@@ -71,7 +59,6 @@ export function toPublicEvent(
     locale: string,
     now: number,
 ): PublicEvent {
-    const questions = (r.questions as EventQuestion[] | null) ?? [];
     return {
         id: r.id,
         slug: r.slug,
@@ -82,18 +69,6 @@ export function toPublicEvent(
         endsAt: r.ends_at,
         cancelled: r.cancelled_at !== null,
         over: endOf(r) < now,
-        registrationEnabled: r.registration_enabled,
-        registrationOpen:
-            r.registration_enabled &&
-            r.cancelled_at === null &&
-            endOf(r) >= now &&
-            (r.registration_deadline === null ||
-                Date.parse(r.registration_deadline) >= now),
-        questions: questions.map((q) => ({
-            id: q.id,
-            label: pick(q.labelVi, q.labelEn, locale) ?? q.id,
-            required: q.required,
-        })),
     };
 }
 

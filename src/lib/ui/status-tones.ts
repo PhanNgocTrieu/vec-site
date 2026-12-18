@@ -15,7 +15,7 @@ export type Tone = (typeof TONES)[number];
 
 export const STATUS_TONES = {
     /** Admin accounts (001). */
-    user: { invited: "warning", active: "success", disabled: "neutral" },
+    user: { invited: "warning", active: "success" },
     /** A person's activity in the church (004). */
     activity: { active: "success", moved_away: "neutral", deceased: "neutral" },
     /** Member change requests (004 US11). */
@@ -52,24 +52,14 @@ export const STATUS_TONES = {
     financeItem: { active: "success", archived: "neutral", voided: "danger" },
     /** Events (005 US4). */
     event: { draft: "neutral", published: "success", cancelled: "danger" },
+    /** Posts, ministries and resources (spec 3.3, decision 22). */
+    publish: { draft: "neutral", scheduled: "info", published: "success" },
     /** Event registrations (005 US4). */
     registration: {
         registered: "success",
         waitlisted: "warning",
         cancelled: "neutral",
     },
-    /** Plans (009 US1). */
-    plan: { active: "info", done: "success", cancelled: "neutral" },
-    /** Tasks (009 US2): blocked stands out (D5). */
-    task: {
-        todo: "neutral",
-        doing: "info",
-        blocked: "warning",
-        done: "success",
-        cancelled: "neutral",
-    },
-    /** Visits (009 US5). */
-    visit: { to_visit: "info", waiting: "warning", visited: "success" },
 } as const satisfies Record<string, Record<string, Tone>>;
 
 export type StatusDomain = keyof typeof STATUS_TONES;

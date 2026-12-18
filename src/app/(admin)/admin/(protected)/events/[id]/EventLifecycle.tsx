@@ -18,17 +18,14 @@ import { Button } from "@/components/ui/button";
 import { deleteEvent, setEventCancelled, type EventResult } from "../actions";
 
 /**
- * Cancel (or bring back) an event, or delete one nobody registered for (plan 3.4): an
- * event with registrations stays, cancelled. Both ask first.
+ * Cancel (or bring back) an event, or delete it. Both ask first.
  */
 export function EventLifecycle({
     id,
     cancelled,
-    hasRegistrations,
 }: {
     id: string;
     cancelled: boolean;
-    hasRegistrations: boolean;
 }) {
     const t = useTranslations("Events");
     const router = useRouter();
@@ -108,24 +105,18 @@ export function EventLifecycle({
                           t("cancelEvent"),
                           () => run(() => setEventCancelled(id, true)),
                       )}
-                {!hasRegistrations &&
-                    confirm(
-                        t("delete"),
-                        t("deleteTitle"),
-                        t("deleteBody"),
-                        t("delete"),
-                        () =>
-                            run(
-                                () => deleteEvent(id),
-                                "/admin/events?done=deleted",
-                            ),
-                    )}
+                {confirm(
+                    t("delete"),
+                    t("deleteTitle"),
+                    t("deleteBody"),
+                    t("delete"),
+                    () =>
+                        run(
+                            () => deleteEvent(id),
+                            "/admin/events?done=deleted",
+                        ),
+                )}
             </div>
-            {hasRegistrations && (
-                <p className="text-muted-foreground text-sm">
-                    {t("deleteHint")}
-                </p>
-            )}
         </section>
     );
 }

@@ -2,8 +2,7 @@
 
 Trang công khai song ngữ (tiếng Anh mặc định, tiếng Việt ở `/vi`) và khu quản lý nội bộ (`/admin`) cho Hội Thánh Vision English Church. Next.js (App Router), Supabase (Postgres, Auth), triển khai trên Vercel.
 
-- Lộ trình và các quyết định: [`specs/000-roadmap.md`](specs/000-roadmap.md).
-- Mỗi feature có `spec.md`, `plan.md`, `tasks.md` trong `specs/NNN-tên/`. Quy trình: skill [`sdd`](.claude/skills/sdd/process.md).
+- Nội dung cần làm và các quyết định: [`specs/spec-structure.md`](specs/spec-structure.md).
 - Quy tắc cho người và AI agent làm việc trong repo: [`CLAUDE.md`](CLAUDE.md).
 - Báo cáo công việc hằng ngày: [`reports/`](reports/).
 
@@ -42,7 +41,6 @@ pnpm dev                                 # http://localhost:3000
 
 ```bash
 pnpm format:check && pnpm lint && pnpm typecheck && pnpm check:i18n
-pnpm test        # Vitest (tests/unit)
 pnpm db:test     # pgTAP: quyền và RLS (supabase/tests), cần Supabase local
 pnpm test:e2e    # Playwright (tests/e2e), tự chạy pnpm dev; cần Supabase local
 ```
@@ -118,10 +116,10 @@ pnpm bootstrap:admin <email> "<Họ tên>" --position pastoral_team --locale vi 
 
 | Mục | Cài đặt |
 |---|---|
-| Authentication → Sign In / Providers | Tắt **Allow new users to sign up**. Email: bật Confirm email, **OTP length 6** (mặc định trên cloud là 8: trang đăng nhập chỉ nhận 6 số), **OTP expiry 600** |
+| Authentication → Sign In / Providers | Tắt **Allow new users to sign up**. Email: bật Confirm email, **tắt Secure email change** (đổi email chỉ cần mã gửi tới địa chỉ mới), **OTP length 6** (mặc định trên cloud là 8: trang đăng nhập chỉ nhận 6 số), **OTP expiry 600** |
 | Providers → Google | Bật, Client ID và secret từ Google Cloud. Google Cloud: thêm redirect URI `https://<project>.supabase.co/auth/v1/callback` |
 | Authentication → SMTP | Resend: host `smtp.resend.com`, port `465`, user `resend`, password là API key Resend |
-| Authentication → Email Templates | Dán tiêu đề và nội dung **Invite user** và **Magic Link** từ [`supabase/templates/`](supabase/templates/); tiêu đề lấy trong `supabase/config.jsonc` (`auth.email.template`). Sửa file trong repo trước rồi dán lại |
+| Authentication → Email Templates | Dán tiêu đề và nội dung **Invite user**, **Magic Link** và **Change Email Address** từ [`supabase/templates/`](supabase/templates/); tiêu đề lấy trong `supabase/config.jsonc` (`auth.email.template`). Sửa file trong repo trước rồi dán lại |
 | Authentication → URL Configuration | Site URL là địa chỉ của môi trường (email mời dẫn tới `{Site URL}/admin/login`). Redirect URLs: production `<địa chỉ production>/**`; staging `https://vec-site-*-trieus-projects-e9bb4e96.vercel.app/**` (mọi bản preview) |
 
 ## 8. Checklist kiểm tra tay
@@ -136,56 +134,28 @@ Làm sau mỗi lần đổi cấu hình đăng nhập, và trước khi mời ng
 
 Đăng nhập Google không có test tự động vì cần tài khoản Google thật.
 
-## 8b. Quản lý tín hữu (feature 004)
+## 8b. Khu quản trị
 
-Các trang trong khu quản trị, theo phần của menu. Mỗi phần thu gọn được (bấm tên phần), phần của trang đang mở tự mở; trên máy tính có nút ẩn menu ở đầu thanh trên để trang rộng hơn.
+Nội dung cần làm: `specs/spec-structure.md`. Menu có 6 phần, mỗi phần thu gọn được (bấm tên phần), phần của trang đang mở tự mở; trên máy tính có nút ẩn menu ở đầu thanh trên. Phần không có mục nào với người đang đăng nhập thì ẩn.
 
-- **Hội Thánh**: Tín hữu (`/admin/people`), Gia đình, Nhóm nhỏ, Ban ngành, Yêu cầu sửa hồ sơ (`/admin/member-changes`); Sơ đồ tổ chức ở đầu menu. Phần này cũng chứa nhóm **Điểm danh và sự kiện** (mục 8d).
-- **Cá nhân**: Thông tin cá nhân (`/admin/account`), Cột mốc của tôi, Nhóm nhỏ của tôi, Ban ngành của tôi.
-- **Hệ thống**: Người dùng, Chức danh, Loại cột mốc, Nhật ký.
+- **Dashboard** (`/admin`).
+- **Management**: Tín hữu (`/admin/people`), Tổng quan tài chính, Sổ quỹ, Báo cáo tài chính, Cài đặt tài chính, Ban ngành (`/admin/departments`), Sự kiện (`/admin/events`), Nhóm nhỏ (`/admin/cell-groups`).
+- **Operation** (chưa có trang): Post, Ministries, Resources, Calendar.
+- **Invoice**: Đề nghị chi (`/admin/invoices`).
+- **Settings** (chỉ Quản trị hệ thống): Người dùng (`/admin/users`).
 
-Ai làm được gì (chi tiết: `specs/004-members/spec.md`, `specs/001-foundation/spec.md`):
-
-| Việc | Ai |
-|---|---|
-| Thêm người mới (sau này: import Excel) | Thư ký, Quản trị hệ thống |
-| Sửa hồ sơ, gia đình của **người khác** | Không ai sửa thẳng. Người phụ trách bấm **Đề nghị sửa**: Trưởng và Phó nhóm (thành viên nhóm mình), Core Team (các nhóm báo cáo cho mình), Core Team Leader và Head Unit (mọi người) |
-| Duyệt yêu cầu sửa | Core Team giám sát nhóm của người đó, Core Team Leader, Head Unit; không ai duyệt yêu cầu của chính mình |
-| Sửa thông tin cơ bản của **chính mình** (họ tên, tên khác, giới tính, ngày sinh, điện thoại, email, địa chỉ) | Mọi người dùng có tài khoản gắn hồ sơ, ở trang Thông tin cá nhân; lưu ngay, có nhật ký |
-| Đánh dấu cột mốc | Head Unit, Core Team Leader, Core Team |
-| Gắn, gỡ tài khoản admin với hồ sơ | Quản trị hệ thống, ở phần **Tài khoản admin** trên trang hồ sơ. Phạm vi của Trưởng/Phó nhóm và Core Team đi theo liên kết này |
-| Xuất và xóa hồ sơ theo yêu cầu | Quản trị hệ thống |
-
-**Khi một người yêu cầu xem hoặc xóa dữ liệu của mình:**
-
-1. Quản trị hệ thống mở hồ sơ, phần **Yêu cầu về dữ liệu**, bấm **Tải hồ sơ**: một file JSON gồm thông tin, gia đình, nhóm, cột mốc, nhiệm kỳ (không có ghi chú thăm viếng). Gửi file cho người đó qua kênh riêng.
-2. Nếu người đó gắn với một tài khoản admin: gỡ tài khoản trước (phần Tài khoản admin), và vô hiệu hóa tài khoản ở trang Người dùng nếu cần.
-3. Bấm **Xóa theo yêu cầu**, gõ lại đúng họ tên, bấm **Xóa hẳn**. Hồ sơ, nhóm, cột mốc, nhiệm kỳ, ghi chú thăm viếng và lịch sử của chúng bị xóa; nhật ký chỉ giữ một dòng "Xóa theo yêu cầu", không có thông tin của người đó. Không hoàn tác được.
-
-**Import danh sách thật** (T017, chưa làm: chờ định dạng file Excel): trang `/admin/people/import` sẽ đọc file ngay trong trình duyệt, xem trước, báo lỗi từng dòng và người trùng trước khi ghi. File Excel thật chỉ để ở máy, không bao giờ đưa vào repo.
-
-## 8c. Tài chính (feature 006)
-
-Phần **Tài chính** của menu: Tổng quan tài chính, Kiểm đếm, Sổ quỹ, Đề nghị chi, Báo cáo, Kỳ kế toán, Cài đặt tài chính. Hướng dẫn từng bước cho Thủ quỹ, Người kiểm đếm và Core Team (cài đặt lần đầu, kiểm đếm, ghi sổ, đề nghị chi, khóa sổ, báo cáo, xuất Excel và PDF): [docs/finance/huong-dan-thu-quy.md](docs/finance/huong-dan-thu-quy.md).
-
-Trước khi dùng thật trên production: Quản trị hệ thống gắn nhiệm vụ Thủ quỹ và Người kiểm đếm (ít nhất hai người); Thủ quỹ nhập quỹ, tài khoản tiền, loại thu chi, số dư đầu kỳ và chọn Ban Thủ Quỹ (mục 2 của hướng dẫn). Không bao giờ xóa dữ liệu tài chính: hủy kèm lý do, hoặc lưu trữ.
-
-## 8d. Điểm danh và sự kiện (feature 005)
-
-Nhóm **Điểm danh và sự kiện** trong phần **Hội Thánh** của menu: Điểm danh (`/admin/attendance`), Buổi Chúa Nhật, Tổng kết năm, Người mới, Sự kiện; ngày bắt đầu điểm danh ở **Hệ thống → Cài đặt điểm danh**. Hướng dẫn từng bước cho Trưởng/Phó nhóm và Thư ký: [docs/attendance/huong-dan-diem-danh.md](docs/attendance/huong-dan-diem-danh.md).
+Tên người dùng trên thanh trên dẫn tới Thông tin cá nhân (`/admin/account`): ai có tài khoản gắn hồ sơ cũng tự sửa được thông tin cơ bản của mình.
 
 | Việc | Ai |
 |---|---|
-| Điểm danh một nhóm (trong 7 ngày) | Trưởng và Phó của nhóm đó; Thư ký cho bảng Chúa Nhật của mọi nhóm nhỏ |
-| Ghi tổng số Chúa Nhật, người mới | Thư ký |
-| Xem người mới | Mọi chức vụ admin (Head Unit, Core Team Leader, Core Team, Trưởng/Phó nhóm, Nhân sự) |
-| Tổng kết năm, xuất Excel | Head Unit, Core Team Leader, Thư ký (mọi nhóm); Core Team (nhóm báo cáo cho mình); Trưởng/Phó (nhóm mình) |
-| Sự kiện | Thư ký (mọi sự kiện), Media (sự kiện công khai), Trưởng/Phó (sự kiện nội bộ của nhóm mình) |
-| Ngày bắt đầu điểm danh | Quản trị hệ thống |
+| Xem tín hữu, nhóm, sự kiện, tài chính; gửi đề nghị chi | Mọi người dùng trang quản trị |
+| Thêm, sửa hồ sơ tín hữu; quản lý ban ngành, nhóm nhỏ (kể cả giờ nhóm) và thành viên; quản lý sự kiện | Head Unit, Core Team Leader, Core Team, Quản trị hệ thống |
+| Ghi sổ, cài đặt quỹ, duyệt và chi đề nghị | Head Unit, Core Team Leader, Core Team, Quản trị hệ thống (hướng dẫn: [docs/finance/huong-dan-thu-quy.md](docs/finance/huong-dan-thu-quy.md)) |
+| Mời, sửa quyền, xóa người dùng (người bị xóa không đăng nhập được nữa; muốn vào lại thì mời lại); gắn tài khoản với hồ sơ | Quản trị hệ thống |
 
-**Trang sự kiện công khai**: `/events` và `/vi/events`, mỗi sự kiện ở `/events/<địa-chỉ>`, có form đăng ký (chống spam như form liên hệ, dùng chung `CONTACT_RATE_SECRET`). Trang là trang tĩnh: lưu sự kiện trong admin thì trang cập nhật ngay; sự kiện đã qua tự rời danh sách trong vòng một giờ. Bước build đọc sự kiện từ Supabase, nên Supabase phải chạy khi build.
+Không bao giờ xóa dữ liệu tài chính: hủy kèm lý do, hoặc ngưng dùng. Một người tham gia bao nhiêu ban ngành, nhóm nhỏ cũng được.
 
-**Tự xóa đăng ký**: job `pg_cron` `purge-event-registrations` chạy mỗi ngày, xóa họ tên, email, điện thoại, câu trả lời của đăng ký thuộc sự kiện đã qua 90 ngày; giữ số lượng và trạng thái đã đến.
+**Trang sự kiện công khai**: `/events` và `/vi/events`, mỗi sự kiện ở `/events/<địa-chỉ>` (không có đăng ký tham dự). Trang là trang tĩnh: lưu sự kiện trong admin thì trang cập nhật ngay; sự kiện đã qua tự rời danh sách trong vòng một giờ. Bước build đọc sự kiện từ Supabase, nên Supabase phải chạy khi build.
 
 ## 9. Sửa nội dung trang công khai
 
@@ -222,7 +192,7 @@ Trong `src/content/church.ts`, mục `serviceTimes`:
 ```
 
 - Đổi giờ: chỉ sửa `time`, `endTime`, `weekday` hoặc `language`.
-- Thêm buổi mới: thêm một khối như trên với `id` mới, **và** thêm tên buổi đó vào cả hai file messages, nhóm `Visit.services`, ví dụ `"friday-prayer": "Friday Prayer"` trong `en.json` và `"friday-prayer": "Cầu nguyện tối thứ Sáu"` trong `vi.json`. Thiếu tên ở một ngôn ngữ thì unit test báo lỗi.
+- Thêm buổi mới: thêm một khối như trên với `id` mới, **và** thêm tên buổi đó vào cả hai file messages, nhóm `Visit.services`, ví dụ `"friday-prayer": "Friday Prayer"` trong `en.json` và `"friday-prayer": "Cầu nguyện tối thứ Sáu"` trong `vi.json`. Thiếu tên ở một ngôn ngữ thì `pnpm check:i18n` báo lỗi.
 - Giờ nhóm tự hiện ở trang chủ, trang Giờ nhóm, footer và dữ liệu cho Google.
 
 ### Thêm một quỹ dâng hiến
@@ -241,7 +211,7 @@ Trong `src/content/church.ts`, mục `serviceTimes`:
    ```
 
 2. Tên và mô tả của quỹ ở nhóm `Give.funds.<id>` trong cả `en.json` và `vi.json`. Ba quỹ tự trị (`self-support`), truyền giáo (`missions`), nhân sự (`staff`) đã có sẵn.
-3. Trước khi merge, **kiểm tra mã QR bằng app ngân hàng thật**: mở trang Dâng hiến trên bản preview, quét mã (và thử lưu ảnh QR rồi quét từ ảnh) trên một iPhone và một Android. App phải điền đúng ngân hàng, số tài khoản, tên chủ tài khoản và nội dung chuyển khoản. Unit test đã kiểm mã QR giải ra đúng chữ trên thẻ, nhưng chỉ app ngân hàng xác nhận được tài khoản là thật.
+3. Trước khi merge, **kiểm tra mã QR bằng app ngân hàng thật**: mở trang Dâng hiến trên bản preview, quét mã (và thử lưu ảnh QR rồi quét từ ảnh) trên một iPhone và một Android. App phải điền đúng ngân hàng, số tài khoản, tên chủ tài khoản và nội dung chuyển khoản. Chỉ app ngân hàng xác nhận được tài khoản là thật.
 4. Mã QR được tạo lúc build, không cần tạo hay tải ảnh lên.
 
 Một tài khoản dùng cho nhiều quỹ thì mỗi quỹ phải có `transferNote` khác nhau (test chặn nếu trùng).
