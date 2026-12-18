@@ -1751,5 +1751,15 @@
             "link": "Link to read or buy",
             "file": "PDF file"
         }
+    },
+    "DateTime": {
+        "datePlaceholder": "dd/mm/yyyy",
+        "timePlaceholder": "hh:mm",
+        "openCalendar": "Open calendar: {label}",
+        "openTimes": "Choose a time: {label}",
+        "times": "Times for {label}",
+        "timeOf": "{label}, time",
+        "today": "Today",
+        "clear": "Clear"
     }
 }

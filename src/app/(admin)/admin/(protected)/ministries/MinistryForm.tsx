@@ -195,7 +195,7 @@ export function MinistryForm({
                     <PublishFields
                         mode={mode}
                         modeField={register("publishMode")}
-                        atField={register("publishAt")}
+                        control={control}
                         atError={
                             errors.publishAt?.message &&
                             tc(`errors.${errors.publishAt.message}`)

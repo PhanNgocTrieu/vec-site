@@ -1751,5 +1751,15 @@
             "link": "Liên kết để đọc hoặc mua",
             "file": "Tệp PDF"
         }
+    },
+    "DateTime": {
+        "datePlaceholder": "dd/mm/yyyy",
+        "timePlaceholder": "hh:mm",
+        "openCalendar": "Mở lịch: {label}",
+        "openTimes": "Chọn giờ: {label}",
+        "times": "Các giờ cho {label}",
+        "timeOf": "{label}, giờ",
+        "today": "Hôm nay",
+        "clear": "Xoá"
     }
 }

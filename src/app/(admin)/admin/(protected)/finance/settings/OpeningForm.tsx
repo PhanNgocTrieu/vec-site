@@ -12,7 +12,7 @@ import {
     type OpeningBalanceInput,
 } from "@/lib/validation/finance";
 import { addOpeningBalance } from "./actions";
-import { FormAlert, SelectField, TextField } from "./fields";
+import { DateRow, FormAlert, SelectField, TextField } from "./fields";
 
 type Option = { id: string; name: string };
 
@@ -35,6 +35,7 @@ export function OpeningForm({
     const [error, setError] = useState<string | null>(null);
     const {
         register,
+        control,
         handleSubmit,
         formState: { errors },
     } = useForm<
@@ -95,14 +96,14 @@ export function OpeningForm({
                     </option>
                 ))}
             </SelectField>
-            <TextField
+            <DateRow
                 id="occurredOn"
-                type="date"
                 label={t("occurredOn")}
                 hint={t("openingDateHint")}
-                className="h-10 w-48"
+                className="w-full sm:w-56"
                 error={errors.occurredOn?.message}
-                registration={register("occurredOn")}
+                control={control}
+                name="occurredOn"
             />
             <TextField
                 id="amount"

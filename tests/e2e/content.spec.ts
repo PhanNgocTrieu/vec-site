@@ -70,7 +70,12 @@ test("write a post with a cover, schedule it, publish it and delete it", async (
         page.getByRole("img", { name: "Current image" }),
     ).toBeVisible();
     await page.getByLabel("Schedule").check();
-    await page.getByLabel("Publish on (Vietnam time)").fill("2099-01-01T08:00");
+    await page
+        .getByLabel("Publish on (Vietnam time)", { exact: true })
+        .fill("01/01/2099");
+    await page
+        .getByLabel("Publish on (Vietnam time), time", { exact: true })
+        .fill("08:00");
     await page.getByRole("button", { name: "Save post" }).click();
     await landed(page, /\/admin\/posts(\?|$)/, "Saved.");
     const row = page.locator("[data-post]:visible").filter({ hasText: title });
@@ -159,7 +164,7 @@ test("add a sermon and a book with a PDF, then delete them", async ({
         .getByLabel("Title")
         .fill(`Fake sermon ${stamp}`);
     await page.getByLabel("Preacher").fill("Fake Preacher");
-    await page.getByLabel("Date preached").fill("2026-12-13");
+    await page.getByLabel("Date preached", { exact: true }).fill("13/12/2026");
     await page.getByLabel("Video link").fill("http://example.com/v");
     await page.getByRole("button", { name: "Save sermon" }).click();
     await expect(

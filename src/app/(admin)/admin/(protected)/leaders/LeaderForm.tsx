@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useId, useState, useTransition } from "react";
 import { useForm } from "react-hook-form";
+import { DateField } from "@/components/admin/DateTimeFields";
 import { PersonPicker } from "@/components/admin/people/PersonPicker";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -59,6 +60,7 @@ export function LeaderForm({
         register,
         handleSubmit,
         reset,
+        control,
         formState: { errors, isDirty },
     } = useForm<LeaderInput>({
         resolver: zodResolver(leaderSchema),
@@ -172,12 +174,12 @@ export function LeaderForm({
                     <Label htmlFor={field("startedOn")}>
                         {t("fields.startedOn")}
                     </Label>
-                    <Input
+                    <DateField
+                        control={control}
+                        name="startedOn"
                         id={field("startedOn")}
-                        type="date"
-                        className="h-10"
+                        label={t("fields.startedOn")}
                         {...invalid("startedOn")}
-                        {...register("startedOn")}
                     />
                     {error("startedOn")}
                 </div>

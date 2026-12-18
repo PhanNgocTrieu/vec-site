@@ -222,8 +222,8 @@ test("meeting times for departments and cell groups", async ({
         await page.goto(`/admin/groups/${groupId}/edit`);
         const form = page.getByRole("form", { name: "Group details" });
         await form.getByLabel("Day").selectOption({ label: day });
-        await form.getByLabel("Starts at").fill(from);
-        await form.getByLabel("Ends at").fill(to);
+        await form.getByLabel("Starts at", { exact: true }).fill(from);
+        await form.getByLabel("Ends at", { exact: true }).fill(to);
         await form.getByRole("button", { name: "Save" }).click();
         // Saving goes back to the group page, which shows the new time.
         await expect(page).toHaveURL(

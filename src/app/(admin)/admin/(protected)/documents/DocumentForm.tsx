@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { useForm, useWatch } from "react-hook-form";
+import { DateField } from "@/components/admin/DateTimeFields";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -218,12 +219,12 @@ export function DocumentForm({
                     <Label htmlFor="documentDate">
                         {t("fields.documentDate")}
                     </Label>
-                    <Input
+                    <DateField
+                        control={control}
+                        name="documentDate"
                         id="documentDate"
-                        type="date"
-                        className="h-10"
+                        label={t("fields.documentDate")}
                         {...invalid("documentDate")}
-                        {...register("documentDate")}
                     />
                     {error("documentDate")}
                 </div>

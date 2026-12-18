@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { useForm, useWatch } from "react-hook-form";
+import { DateField } from "@/components/admin/DateTimeFields";
 import {
     EDITOR_GRID,
     EDITOR_MAIN,
@@ -146,12 +147,12 @@ export function SermonForm({
                             <Label htmlFor="preachedOn">
                                 {t("fields.preachedOn")}
                             </Label>
-                            <Input
+                            <DateField
+                                control={control}
+                                name="preachedOn"
                                 id="preachedOn"
-                                type="date"
-                                className="h-10"
+                                label={t("fields.preachedOn")}
                                 {...invalid("preachedOn")}
-                                {...register("preachedOn")}
                             />
                             {error("preachedOn")}
                         </div>
@@ -177,7 +178,7 @@ export function SermonForm({
                     <PublishFields
                         mode={mode}
                         modeField={register("publishMode")}
-                        atField={register("publishAt")}
+                        control={control}
                         atError={
                             errors.publishAt?.message &&
                             tc(`errors.${errors.publishAt.message}`)

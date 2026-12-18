@@ -33,7 +33,8 @@ test("the Head Unit adds a public event, edits it, cancels it and deletes it", a
         const form = page.getByRole("form", { name: "Add event" });
         await form.getByLabel("Title (English)").fill(`Fake E2E event ${tag}`);
         await form.getByLabel("Web address").fill(slug);
-        await form.getByLabel("Starts").fill("2030-05-01T09:00");
+        await form.getByLabel("Starts", { exact: true }).fill("01/05/2030");
+        await form.getByLabel("Starts, time", { exact: true }).fill("09:00");
         await form
             .getByLabel("Who it is for")
             .selectOption({ label: "Public (on the website)" });
@@ -113,7 +114,8 @@ test("Core Team adds an internal event for any group", async ({
         await audience.selectOption({ label: "Hai Chau group (fake)" });
         await form.getByLabel("Title (English)").fill("Fake group dinner");
         await form.getByLabel("Web address").fill(slug);
-        await form.getByLabel("Starts").fill("2030-06-01T18:00");
+        await form.getByLabel("Starts", { exact: true }).fill("01/06/2030");
+        await form.getByLabel("Starts, time", { exact: true }).fill("18:00");
         await form.getByRole("button", { name: "Add event" }).click();
         await expect(page.getByText("Event added.")).toBeVisible();
         expect(
@@ -158,4 +160,44 @@ test("Staff read events but do not change them", async ({
 
     await page.goto("/admin/events/new");
     await expect(page).toHaveURL(/\/admin\/forbidden$/);
+});
+
+test("dates and times are typed or picked", async ({
+    page,
+    context,
+    baseURL,
+}) => {
+    await signInAs(context, fakeUsers.pastoral, baseURL!);
+    await page.goto("/admin/events/new");
+    await hydrated(page, "main form");
+    const form = page.getByRole("form", { name: "Add event" });
+    const date = form.getByLabel("Starts", { exact: true });
+    const time = form.getByLabel("Starts, time", { exact: true });
+
+    // Picked: "Today" on the calendar, then a time from the list.
+    await form.getByRole("button", { name: "Open calendar: Starts" }).click();
+    await page
+        .getByRole("dialog")
+        .getByRole("button", { name: "Today", exact: true })
+        .click();
+    const today = new Intl.DateTimeFormat("en-GB", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+    }).format(new Date());
+    await expect(date).toHaveValue(today);
+    await form.getByRole("button", { name: "Choose a time: Starts" }).click();
+    await page
+        .getByRole("list", { name: "Times for Starts" })
+        .getByRole("button", { name: "19:30" })
+        .click();
+    await expect(time).toHaveValue("19:30");
+
+    // Typed in short forms, then shown in full.
+    await date.fill("5/1/2031");
+    await time.fill("7h15");
+    await time.blur();
+    await expect(date).toHaveValue("05/01/2031");
+    await expect(time).toHaveValue("07:15");
+    await expect(form.getByText("Sunday", { exact: true })).toBeVisible();
 });

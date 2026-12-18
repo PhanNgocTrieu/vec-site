@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { useForm } from "react-hook-form";
+import { TimeField } from "@/components/admin/DateTimeFields";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -48,6 +49,7 @@ export function GroupForm({
         register,
         handleSubmit,
         reset,
+        control,
         formState: { errors, isDirty },
     } = useForm<GroupInput>({
         resolver: zodResolver(groupSchema),
@@ -181,12 +183,12 @@ export function GroupForm({
                     {(["meetingStart", "meetingEnd"] as const).map((name) => (
                         <div key={name} className="flex flex-col gap-2">
                             <Label htmlFor={name}>{t(`meeting.${name}`)}</Label>
-                            <Input
+                            <TimeField
+                                control={control}
+                                name={name}
                                 id={name}
-                                type="time"
-                                className="h-10"
+                                label={t(`meeting.${name}`)}
                                 {...invalid(name)}
-                                {...register(name)}
                             />
                         </div>
                     ))}

@@ -15,7 +15,12 @@ import {
     type TransferInput,
 } from "@/lib/validation/finance";
 import { cn } from "@/lib/utils";
-import { FormAlert, SelectField, TextField } from "../../settings/fields";
+import {
+    FormAlert,
+    SelectField,
+    DateRow,
+    TextField,
+} from "../../settings/fields";
 import { recordTransfer } from "../actions";
 
 type Choice = { id: string; name: string };
@@ -47,6 +52,7 @@ export function TransferForm({
     const [error, setError] = useState<string | null>(null);
     const {
         register,
+        control,
         handleSubmit,
         getValues,
         formState: { errors },
@@ -75,13 +81,13 @@ export function TransferForm({
             className="flex max-w-2xl flex-col gap-5"
         >
             <FormAlert error={error} />
-            <TextField
+            <DateRow
                 id="occurredOn"
-                type="date"
                 label={t("date")}
-                className="h-10 w-full sm:w-56"
+                className="w-full sm:w-56"
                 error={errors.occurredOn?.message}
-                registration={register("occurredOn")}
+                control={control}
+                name="occurredOn"
             />
             <fieldset className="border-line rounded-card flex flex-col gap-4 border p-4">
                 <legend className="px-1 text-sm font-semibold">
