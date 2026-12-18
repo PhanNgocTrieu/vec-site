@@ -4,6 +4,7 @@ import Link from "next/link";
 import { signOut } from "@/app/(admin)/admin/actions";
 import { Button } from "@/components/ui/button";
 import { InitialsAvatar } from "@/components/ui/initials-avatar";
+import { avatarSrc } from "@/lib/users/avatar";
 import { SidebarToggle } from "./AdminShell";
 import { MobileNav } from "./MobileNav";
 import type { NavItem } from "./nav-items";
@@ -18,10 +19,12 @@ import { SidebarFooter } from "./SidebarFooter";
 export async function AdminHeader({
     userId,
     fullName,
+    avatarPath,
     items,
 }: {
     userId: string;
     fullName: string;
+    avatarPath: string | null;
     items: NavItem[];
 }) {
     const t = await getTranslations("Admin");
@@ -38,7 +41,11 @@ export async function AdminHeader({
                     href="/admin/account"
                     className="hover:bg-surface-muted focus-visible:ring-ring flex min-h-11 min-w-0 items-center gap-2 rounded-md px-1 font-medium outline-none focus-visible:ring-2 sm:gap-3 sm:px-2"
                 >
-                    <InitialsAvatar id={userId} name={fullName} />
+                    <InitialsAvatar
+                        id={userId}
+                        name={fullName}
+                        src={avatarSrc(avatarPath)}
+                    />
                     <span className="line-clamp-2 text-sm leading-tight sm:text-base">
                         {fullName}
                     </span>

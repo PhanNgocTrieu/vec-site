@@ -14,6 +14,7 @@ import { DoneToast } from "@/components/admin/DoneToast";
 import { EmptyState } from "@/components/admin/EmptyState";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { InitialsAvatar } from "@/components/ui/initials-avatar";
+import { avatarSrc } from "@/lib/users/avatar";
 import { NATIVE_FIELD } from "@/components/ui/native-field";
 import {
     Table,
@@ -65,7 +66,7 @@ export default async function UsersPage({
         supabase
             .from("profiles")
             .select(
-                "id, full_name, email, position_code, status, user_responsibilities(responsibility_code)",
+                "id, full_name, email, position_code, status, avatar_path, user_responsibilities(responsibility_code)",
             ),
         // The person record each account is linked to (RLS: members.view).
         supabase
@@ -101,6 +102,7 @@ export default async function UsersPage({
         email: p.email,
         positionCode: p.position_code,
         status: p.status,
+        avatarPath: p.avatar_path,
         responsibilityCodes: p.user_responsibilities.map(
             (ur) => ur.responsibility_code,
         ),
@@ -178,7 +180,12 @@ export default async function UsersPage({
     // Name with initials, the linked person record below.
     const who = (u: (typeof users)[number]) => (
         <span className="flex min-w-0 items-center gap-3">
-            <InitialsAvatar id={u.id} name={u.fullName} size="lg" />
+            <InitialsAvatar
+                id={u.id}
+                name={u.fullName}
+                size="lg"
+                src={avatarSrc(u.avatarPath)}
+            />
             <span className="flex min-w-0 flex-col">
                 <span data-user-name className="font-semibold">
                     {nameLink(u)}

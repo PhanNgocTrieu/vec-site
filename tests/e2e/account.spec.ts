@@ -164,3 +164,64 @@ test("I change my email with the code sent to the new address", async ({
     expect(profile.email).toBe(newEmail);
     await deleteTestUser(newEmail);
 });
+
+// A 2×1 PNG: the browser crops and shrinks it to a small square JPEG before upload.
+const TINY_PNG = Buffer.from(
+    "iVBORw0KGgoAAAANSUhEUgAAAAIAAAABCAYAAAD0In+KAAAAEUlEQVR4nGN4sFjtv7SW338AE+IEOwyQN2sAAAAASUVORK5CYII=",
+    "base64",
+);
+
+test("I add, see and remove my photo", async ({
+    page,
+    context,
+    baseURL,
+}, testInfo) => {
+    const email = fakeEmail(`account-photo-${testInfo.project.name}`);
+    const id = await createTestUser(email);
+    await signInAs(context, { email, id }, baseURL!);
+    await page.goto("/admin/account");
+
+    const photo = page.getByRole("region", { name: "My photo" });
+    await expect(photo.locator("img")).toHaveCount(0);
+    await photo.getByLabel("Choose a photo").setInputFiles({
+        name: "me.png",
+        mimeType: "image/png",
+        buffer: TINY_PNG,
+    });
+    await expect(photo.getByRole("status")).toHaveText("Photo saved.");
+
+    const [path] = queryLocal<{ avatar_path: string }>(
+        `select avatar_path from public.profiles where id = '${id}'`,
+    );
+    expect(path.avatar_path).toMatch(new RegExp(`^${id}/[0-9a-f-]{36}\\.jpg$`));
+    // The header shows it too, served as a JPEG to signed-in admin users only.
+    const header = page.getByRole("banner").locator("img");
+    await expect(header).toHaveAttribute(
+        "src",
+        `/admin/avatar/${path.avatar_path}`,
+    );
+    const image = await page.request.get(`/admin/avatar/${path.avatar_path}`);
+    expect(image.status()).toBe(200);
+    expect(image.headers()["content-type"]).toBe("image/jpeg");
+    const anonymous = await fetch(
+        new URL(`/admin/avatar/${path.avatar_path}`, baseURL),
+        { redirect: "manual" },
+    );
+    expect(anonymous.status).not.toBe(200);
+
+    await photo.getByRole("button", { name: "Remove photo" }).click();
+    await page
+        .getByRole("alertdialog")
+        .getByRole("button", { name: "Remove" })
+        .click();
+    await expect(photo.getByRole("status")).toHaveText("Photo removed.");
+    await expect(page.getByRole("banner").locator("img")).toHaveCount(0);
+    const [after] = queryLocal<{ avatar_path: string | null; files: number }>(
+        `select p.avatar_path,
+                (select count(*)::int from storage.objects o
+                  where o.bucket_id = 'avatars' and o.name like '${id}/%') as files
+           from public.profiles p where p.id = '${id}'`,
+    );
+    expect(after).toEqual({ avatar_path: null, files: 0 });
+    await deleteTestUser(email);
+});

@@ -783,9 +783,9 @@ begin
     end if;
 
     if old.id = (select auth.uid()) and not (select public.has_permission('users.manage')) then
-        if (to_jsonb(new) - array['full_name', 'locale', 'updated_at'])
-           is distinct from (to_jsonb(old) - array['full_name', 'locale', 'updated_at']) then
-            raise exception 'You can only change your own name and language'
+        if (to_jsonb(new) - array['full_name', 'locale', 'avatar_path', 'updated_at'])
+           is distinct from (to_jsonb(old) - array['full_name', 'locale', 'avatar_path', 'updated_at']) then
+            raise exception 'You can only change your own name, language and photo'
                 using errcode = '42501';
         end if;
     end if;
@@ -1828,8 +1828,10 @@ CREATE TABLE IF NOT EXISTS "public"."profiles" (
     "invited_by" "uuid",
     "invited_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "activated_at" timestamp with time zone,
+    "avatar_path" "text",
     "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "profiles_avatar_path_check" CHECK ((("avatar_path" IS NULL) OR ("avatar_path" ~ (('^'::"text" || ("id")::"text") || '/[0-9a-f-]{36}\.jpg$'::"text")))),
     CONSTRAINT "profiles_full_name_check" CHECK (("length"(TRIM(BOTH FROM "full_name")) > 0)),
     CONSTRAINT "profiles_locale_check" CHECK (("locale" = ANY (ARRAY['en'::"text", 'vi'::"text"]))),
     CONSTRAINT "profiles_status_check" CHECK (("status" = ANY (ARRAY['invited'::"text", 'active'::"text"])))
@@ -1838,6 +1840,8 @@ CREATE TABLE IF NOT EXISTS "public"."profiles" (
 ALTER TABLE "public"."profiles" OWNER TO "postgres";
 
 COMMENT ON COLUMN "public"."profiles"."email" IS 'Copied from auth.users.email.';
+
+COMMENT ON COLUMN "public"."profiles"."avatar_path" IS 'My photo in the avatars bucket: <profile id>/<uuid>.jpg. Set by the user themselves.';
 
 COMMENT ON COLUMN "public"."profiles"."status" IS 'invited → active (first sign-in). Removing a user deletes the account (remove_user()). Only active users have permissions.';
 
@@ -2754,3 +2758,28 @@ create policy "Requesters add files to their pending requests"
                             where r.id::text = (storage.foldername(objects.name))[2]
                               and r.requested_by = (select auth.uid())
                               and r.status = 'pending'));
+
+-- 5. Storage: photos of admin users (Personal information, spec 3.7) -------------------
+-- Private: every admin user sees them (header, user list) through short signed links.
+-- Each user adds and deletes only files in their own folder (<profile id>/); the browser
+-- shrinks the photo to a small JPEG first. A user manager deletes the photos of a user
+-- they remove. Files are never replaced (a new photo is a new file).
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('avatars', 'avatars', false, 1048576, array['image/jpeg']);
+
+create policy "Admin users see photos"
+    on storage.objects for select to authenticated
+    using (bucket_id = 'avatars' and (select public.has_permission('admin.access')));
+create policy "Admin users add their own photo"
+    on storage.objects for insert to authenticated
+    with check (bucket_id = 'avatars'
+                and (storage.foldername(name))[1] = (select auth.uid())::text
+                and (select public.has_permission('admin.access')));
+create policy "Admin users delete their own photos"
+    on storage.objects for delete to authenticated
+    using (bucket_id = 'avatars'
+           and (storage.foldername(name))[1] = (select auth.uid())::text
+           and (select public.has_permission('admin.access')));
+create policy "User managers delete photos of removed users"
+    on storage.objects for delete to authenticated
+    using (bucket_id = 'avatars' and (select public.has_permission('users.manage')));

@@ -3,6 +3,7 @@
 import { z } from "zod";
 import { requirePermission } from "@/lib/auth/permissions";
 import { createClient } from "@/lib/supabase/server";
+import { AVATAR_BUCKET } from "@/lib/users/avatar";
 import { userEditSchema, type UserEditInput } from "@/lib/validation/user-edit";
 
 export type UserActionError =
@@ -63,11 +64,23 @@ export async function updateUser(
  * account is deleted: they cannot sign in, and their open session ends at their next
  * page load (no profile left). Records they made stay, with no author. To let them back,
  * invite them again. Nobody removes themselves; the last user manager cannot be removed.
+ * Their photos are deleted too (Storage policy: users.manage).
  */
 export async function removeUser(id: string): Promise<UserActionResult> {
     await requirePermission("users.manage");
     if (!isUuid(id)) return { ok: false, error: "notFound" };
     const supabase = await createClient();
     const { error } = await supabase.rpc("remove_user", { p_user_id: id });
-    return error ? failure(error.code, "Remove user") : { ok: true };
+    if (error) return failure(error.code, "Remove user");
+
+    // Best effort: a leftover photo is never linked from anywhere.
+    const photos = supabase.storage.from(AVATAR_BUCKET);
+    const { data: files } = await photos.list(id);
+    if (files?.length) {
+        const { error: removeError } = await photos.remove(
+            files.map((f) => `${id}/${f.name}`),
+        );
+        if (removeError) console.error("Remove user photos failed");
+    }
+    return { ok: true };
 }

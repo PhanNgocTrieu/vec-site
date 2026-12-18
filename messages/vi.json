@@ -340,6 +340,24 @@
                 "noPending": "Không có yêu cầu đổi email nào đang chờ. Hãy nhập lại địa chỉ mới.",
                 "failed": "Có lỗi xảy ra. Chưa có gì thay đổi. Hãy thử lại."
             }
+        },
+        "avatar": {
+            "heading": "Ảnh của tôi",
+            "hint": "Hiện cạnh tên bạn trong trang quản trị. Ảnh được cắt thành hình vuông ở giữa.",
+            "choose": "Chọn ảnh",
+            "change": "Đổi ảnh",
+            "remove": "Xoá ảnh",
+            "confirmTitle": "Xoá ảnh của bạn?",
+            "confirmText": "Chữ viết tắt tên bạn sẽ hiện thay ảnh. Bạn có thể thêm ảnh lại bất cứ lúc nào.",
+            "confirmRemove": "Xoá",
+            "cancel": "Huỷ",
+            "saved": "Đã lưu ảnh.",
+            "removed": "Đã xoá ảnh.",
+            "errors": {
+                "unreadable": "Không đọc được tệp này như một ảnh. Hãy chọn ảnh JPEG hoặc PNG.",
+                "invalid": "Ảnh này không được chấp nhận. Hãy chọn ảnh khác.",
+                "failed": "Chưa lưu được ảnh. Hãy thử lại."
+            }
         }
     },
     "MyDetails": {

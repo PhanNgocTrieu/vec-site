@@ -4,6 +4,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { requireActiveUser } from "@/lib/auth/permissions";
 import { createClient } from "@/lib/supabase/server";
 import { AccountForm } from "./AccountForm";
+import { AvatarForm } from "./AvatarForm";
 import { EmailChangeForm } from "./EmailChangeForm";
 import { MyDetailsForm } from "./MyDetailsForm";
 
@@ -19,7 +20,7 @@ type Named = { name_en: string; name_vi: string; sort_order: number };
 
 /**
  * Personal information: the basic details of my own person record (or a reminder when
- * my account is not linked to one), then my account settings: name and language
+ * my account is not linked to one), then my account settings: photo, name and language
  * (editable), email (changed with a code sent to the new address), position,
  * responsibilities.
  */
@@ -121,6 +122,11 @@ export default async function AccountPage() {
                 >
                     {t("settingsHeading")}
                 </h2>
+                <AvatarForm
+                    userId={user.id}
+                    fullName={user.profile.full_name}
+                    avatarPath={user.profile.avatar_path}
+                />
                 <AccountForm
                     defaults={{
                         fullName: user.profile.full_name,

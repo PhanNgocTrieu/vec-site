@@ -8,7 +8,13 @@ type ProfileRow = Database["public"]["Tables"]["profiles"]["Row"];
 
 export type CurrentProfile = Pick<
     ProfileRow,
-    "id" | "full_name" | "email" | "position_code" | "locale" | "status"
+    | "id"
+    | "full_name"
+    | "email"
+    | "position_code"
+    | "locale"
+    | "status"
+    | "avatar_path"
 >;
 
 export type CurrentUser = {
@@ -34,7 +40,9 @@ export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
     const [profileResult, permissionsResult] = await Promise.all([
         supabase
             .from("profiles")
-            .select("id, full_name, email, position_code, locale, status")
+            .select(
+                "id, full_name, email, position_code, locale, status, avatar_path",
+            )
             .eq("id", userId)
             .maybeSingle(),
         supabase.rpc("my_permissions"),

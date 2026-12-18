@@ -673,6 +673,7 @@ export type Database = {
             profiles: {
                 Row: {
                     activated_at: string | null;
+                    avatar_path: string | null;
                     created_at: string;
                     email: string;
                     full_name: string;
@@ -687,6 +688,7 @@ export type Database = {
                 ComputedFields: never;
                 Insert: {
                     activated_at?: string | null;
+                    avatar_path?: string | null;
                     created_at?: string;
                     email: string;
                     full_name: string;
@@ -700,6 +702,7 @@ export type Database = {
                 };
                 Update: {
                     activated_at?: string | null;
+                    avatar_path?: string | null;
                     created_at?: string;
                     email?: string;
                     full_name?: string;

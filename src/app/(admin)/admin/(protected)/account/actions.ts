@@ -3,6 +3,7 @@
 import { saveOwnProfile } from "@/lib/auth/account";
 import { requireActiveUser } from "@/lib/auth/permissions";
 import { createClient } from "@/lib/supabase/server";
+import { AVATAR_BUCKET, AVATAR_MAX_BYTES } from "@/lib/users/avatar";
 import {
     accountSchema,
     emailChangeSchema,
@@ -153,4 +154,87 @@ export async function confirmEmailChange(
         type: "email_change",
     });
     return error ? emailChangeFailure(error.code) : { ok: true };
+}
+
+/** Why my photo was not saved. Keys under `Account.avatar.errors`. */
+export type AvatarError = "invalid" | "failed";
+export type AvatarResult =
+    { ok: true; path: string | null } | { ok: false; error: AvatarError };
+
+type Supabase = Awaited<ReturnType<typeof createClient>>;
+
+/**
+ * Points my profile at a new photo (or none) and deletes the previous file. The profile
+ * guard lets me change only my own avatar_path; the audit log records it.
+ */
+async function setAvatarPath(
+    supabase: Supabase,
+    userId: string,
+    path: string | null,
+): Promise<AvatarResult> {
+    const { data: before, error: readError } = await supabase
+        .from("profiles")
+        .select("avatar_path")
+        .eq("id", userId)
+        .single();
+    if (readError) {
+        console.error("Read avatar failed:", readError.code ?? "unknown");
+        return { ok: false, error: "failed" };
+    }
+    const { error } = await supabase
+        .from("profiles")
+        .update({ avatar_path: path })
+        .eq("id", userId);
+    if (error) {
+        console.error("Save avatar failed:", error.code ?? "unknown");
+        return { ok: false, error: "failed" };
+    }
+    if (before.avatar_path && before.avatar_path !== path) {
+        // A leftover file is harmless (nobody links to it), so this is best effort.
+        const { error: removeError } = await supabase.storage
+            .from(AVATAR_BUCKET)
+            .remove([before.avatar_path]);
+        if (removeError) console.error("Remove old avatar failed");
+    }
+    return { ok: true, path };
+}
+
+/**
+ * Saves my photo (spec 3.7). The browser has already cropped and shrunk it to a small
+ * square JPEG; here it is checked again (size, JPEG signature) and uploaded with my
+ * session, into my own folder, as a new file.
+ */
+export async function updateAvatar(formData: FormData): Promise<AvatarResult> {
+    const user = await requireActiveUser();
+    const file = formData.get("photo");
+    if (
+        !(file instanceof Blob) ||
+        file.size === 0 ||
+        file.size > AVATAR_MAX_BYTES
+    )
+        return { ok: false, error: "invalid" };
+    const head = new Uint8Array(await file.slice(0, 3).arrayBuffer());
+    if (head[0] !== 0xff || head[1] !== 0xd8 || head[2] !== 0xff)
+        return { ok: false, error: "invalid" };
+
+    const supabase = await createClient();
+    const path = `${user.id}/${crypto.randomUUID()}.jpg`;
+    const { error } = await supabase.storage
+        .from(AVATAR_BUCKET)
+        .upload(path, file, { contentType: "image/jpeg", upsert: false });
+    if (error) {
+        console.error(
+            "Upload avatar failed:",
+            "statusCode" in error ? String(error.statusCode) : "unknown",
+        );
+        return { ok: false, error: "failed" };
+    }
+    return setAvatarPath(supabase, user.id, path);
+}
+
+/** Removes my photo: my initials show again. */
+export async function removeAvatar(): Promise<AvatarResult> {
+    const user = await requireActiveUser();
+    const supabase = await createClient();
+    return setAvatarPath(supabase, user.id, null);
 }

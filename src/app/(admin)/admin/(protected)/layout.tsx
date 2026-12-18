@@ -58,6 +58,7 @@ export default async function ProtectedLayout({
                 <AdminHeader
                     userId={user.id}
                     fullName={user.profile.full_name}
+                    avatarPath={user.profile.avatar_path}
                     items={items}
                 />
             }

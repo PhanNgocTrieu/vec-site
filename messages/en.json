@@ -340,6 +340,24 @@
                 "noPending": "There is no email change waiting. Enter the new address again.",
                 "failed": "Something went wrong. Nothing was changed. Please try again."
             }
+        },
+        "avatar": {
+            "heading": "My photo",
+            "hint": "Shown next to your name in the admin. The middle of the photo is kept, as a square.",
+            "choose": "Choose a photo",
+            "change": "Change photo",
+            "remove": "Remove photo",
+            "confirmTitle": "Remove your photo?",
+            "confirmText": "Your initials will show instead. You can add a photo again at any time.",
+            "confirmRemove": "Remove",
+            "cancel": "Cancel",
+            "saved": "Photo saved.",
+            "removed": "Photo removed.",
+            "errors": {
+                "unreadable": "This file could not be read as a photo. Choose a JPEG or PNG image.",
+                "invalid": "This photo was not accepted. Choose another image.",
+                "failed": "The photo could not be saved. Try again."
+            }
         }
     },
     "MyDetails": {

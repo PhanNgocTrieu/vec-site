@@ -1,4 +1,5 @@
 import { InitialsAvatar } from "@/components/ui/initials-avatar";
+import { avatarSrc } from "@/lib/users/avatar";
 import { PageHeader } from "@/components/admin/PageHeader";
 import type { Metadata } from "next";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
@@ -41,7 +42,7 @@ export default async function UserPage({
         supabase
             .from("profiles")
             .select(
-                "id, full_name, email, position_code, status, invited_at, activated_at, user_responsibilities(responsibility_code)",
+                "id, full_name, email, position_code, status, avatar_path, invited_at, activated_at, user_responsibilities(responsibility_code)",
             )
             .eq("id", id)
             .maybeSingle(),
@@ -77,6 +78,7 @@ export default async function UserPage({
                             id={user.id}
                             name={user.full_name}
                             size="xl"
+                            src={avatarSrc(user.avatar_path)}
                         />
                     }
                     description={
