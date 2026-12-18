@@ -51,7 +51,13 @@ export default async function ProtectedLayout({
                 <>
                     <Logo tone="dark" withName size={36} className="px-3" />
                     <AdminNav items={items} />
-                    <SidebarFooter />
+                    <SidebarFooter
+                        user={{
+                            id: user.id,
+                            fullName: user.profile.full_name,
+                            avatarPath: user.profile.avatar_path,
+                        }}
+                    />
                 </>
             }
             header={

@@ -266,13 +266,18 @@ test("the menu is a sidebar on desktop and a drawer on mobile", async ({
     await expect(page.locator("aside")).toBeHidden();
     await openMenu.click();
     const drawer = page.getByRole("dialog");
-    // Sixteen entries, most of them in folded sections (010 US7), and Personal
-    // information at the bottom.
+    // Sixteen entries, most of them in folded sections (010 US7), and the signed-in
+    // person at the bottom, opening Personal information.
     await expect(drawer.locator("a")).toHaveCount(20);
     await expect(drawer.getByRole("link")).toHaveText([
         "Dashboard",
-        "Personal information",
+        /Fake System Admin/,
     ]);
+    await expect(
+        drawer.getByRole("link", {
+            name: "Fake System Admin (personal information)",
+        }),
+    ).toHaveAttribute("href", "/admin/account");
     await expect(
         drawer.getByRole("button", { name: "Management" }),
     ).toHaveAttribute("aria-expanded", "false");

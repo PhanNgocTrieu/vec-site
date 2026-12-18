@@ -35,7 +35,14 @@ export async function AdminHeader({
             className="bg-canvas border-line flex h-16 items-center gap-2 border-b px-2 md:px-8"
         >
             <SidebarToggle />
-            <MobileNav items={items} footer={<SidebarFooter />} />
+            <MobileNav
+                items={items}
+                footer={
+                    <SidebarFooter
+                        user={{ id: userId, fullName, avatarPath }}
+                    />
+                }
+            />
             <div className="flex min-w-0 flex-1">
                 <Link
                     href="/admin/account"

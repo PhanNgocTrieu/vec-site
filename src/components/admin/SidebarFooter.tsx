@@ -1,19 +1,24 @@
-import { UserRound } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { setAdminLocale } from "@/app/(admin)/admin/actions";
+import { InitialsAvatar } from "@/components/ui/initials-avatar";
 import { routing } from "@/i18n/routing";
+import { avatarSrc } from "@/lib/users/avatar";
 import { cn } from "@/lib/utils";
 
 /**
- * Bottom of the sidebar and of the phone drawer (spec 3.7): the User icon opens
- * Personal information, and the vi/en switch beside it changes the admin language
- * (saved on the profile). Each language button submits the form on its own, so it works
- * without JavaScript.
+ * Bottom of the sidebar and of the phone drawer (spec 3.7): the signed-in person, with
+ * their photo (or initials) and the name they keep on Personal information (first set
+ * by the invitation), opens Personal information; the vi/en switch beside it changes the
+ * admin language (saved on the profile). Each language button submits the form on its
+ * own, so it works without JavaScript.
  */
-export async function SidebarFooter() {
+export async function SidebarFooter({
+    user,
+}: {
+    user: { id: string; fullName: string; avatarPath: string | null };
+}) {
     const t = await getTranslations("Admin");
-    const tAccount = await getTranslations("Account");
     const locale = await getLocale();
 
     return (
@@ -22,8 +27,15 @@ export async function SidebarFooter() {
                 href="/admin/account"
                 className="hover:bg-sidebar-accent focus-visible:ring-sidebar-ring flex min-h-11 min-w-0 items-center gap-2 rounded-md px-2 text-sm font-medium outline-none focus-visible:ring-2"
             >
-                <UserRound className="size-5 shrink-0" aria-hidden />
-                <span className="leading-tight">{tAccount("title")}</span>
+                <InitialsAvatar
+                    id={user.id}
+                    name={user.fullName}
+                    src={avatarSrc(user.avatarPath)}
+                />
+                <span className="line-clamp-2 leading-tight break-words">
+                    {user.fullName}
+                </span>
+                <span className="sr-only">{t("accountLink")}</span>
             </Link>
             <form action={setAdminLocale}>
                 <div
