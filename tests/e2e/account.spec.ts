@@ -59,7 +59,7 @@ test("switching to Vietnamese changes the whole admin and survives signing in ag
     await deleteTestUser(email);
 });
 
-test("changing my name shows it in the header; an empty name is refused", async ({
+test("changing my name shows it in the header and the menu; an empty name is refused", async ({
     page,
     context,
     baseURL,
@@ -80,6 +80,10 @@ test("changing my name shows it in the header; an empty name is refused", async 
     await page.getByRole("button", { name: "Save" }).click();
     await expect(page.getByRole("status")).toHaveText("Saved.");
     await expect(page.getByRole("banner")).toContainText("Renamed Person");
+    // The bottom of the menu shows the same name (the sidebar is hidden on phones).
+    await expect(page.locator('aside a[href="/admin/account"]')).toContainText(
+        "Renamed Person",
+    );
     await page.reload();
     await expect(page.getByLabel("Full name")).toHaveValue("Renamed Person");
     await deleteTestUser(email);
@@ -195,6 +199,9 @@ test("I add, see and remove my photo", async ({
     );
     expect(path.avatar_path).toMatch(new RegExp(`^${id}/[0-9a-f-]{36}\\.jpg$`));
     // The header shows it too, served as a JPEG to signed-in admin users only.
+    await expect(
+        page.locator('aside a[href="/admin/account"] img'),
+    ).toHaveAttribute("src", `/admin/avatar/${path.avatar_path}`);
     const header = page.getByRole("banner").locator("img");
     await expect(header).toHaveAttribute(
         "src",
@@ -216,6 +223,9 @@ test("I add, see and remove my photo", async ({
         .click();
     await expect(photo.getByRole("status")).toHaveText("Photo removed.");
     await expect(page.getByRole("banner").locator("img")).toHaveCount(0);
+    await expect(
+        page.locator('aside a[href="/admin/account"] img'),
+    ).toHaveCount(0);
     const [after] = queryLocal<{ avatar_path: string | null; files: number }>(
         `select p.avatar_path,
                 (select count(*)::int from storage.objects o
