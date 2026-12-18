@@ -269,7 +269,10 @@
             "calendar": "Calendar",
             "leaders": "Leader team",
             "roles": "Roles",
-            "documents": "Documents"
+            "documents": "Documents",
+            "posts": "Posts",
+            "ministries": "Ministries",
+            "resources": "Resources"
         },
         "breadcrumb": "Breadcrumb",
         "toastClose": "Close",
@@ -1562,6 +1565,167 @@
             "invalid": "Some details are not valid. Check and try again.",
             "notFound": "This document no longer exists.",
             "failed": "Something went wrong. Please try again."
+        }
+    },
+    "Content": {
+        "languages": {
+            "Vi": "Vietnamese",
+            "En": "English"
+        },
+        "languageHint": "Fill in at least the title in one language; the public site shows the English one when the Vietnamese is missing, and the other way round.",
+        "imageHint": "JPEG, PNG or WebP, up to 10 MB.",
+        "bookHint": "PDF, up to 20 MB.",
+        "choose": "Choose a file",
+        "replace": "Replace",
+        "removeFile": "Remove",
+        "uploading": "Uploading…",
+        "file": "File",
+        "imagePreview": "Current image",
+        "saved": "Saved.",
+        "save": "Save",
+        "added": "Saved.",
+        "deleted": "Deleted.",
+        "delete": "Delete",
+        "cancel": "Cancel",
+        "confirmTitle": "Delete “{title}”?",
+        "confirmText": "It is removed for good, with its image or file.",
+        "status": "Status",
+        "publishTime": "Publish time",
+        "states": {
+            "draft": "Draft",
+            "scheduled": "Scheduled",
+            "published": "Published"
+        },
+        "publish": {
+            "legend": "Public site",
+            "modes": {
+                "draft": "Draft: not shown",
+                "now": "Publish now",
+                "at": "Schedule"
+            },
+            "at": "Publish on (Vietnam time)",
+            "hint": "The public site will show published content later; for now only the admin sees it."
+        },
+        "fileErrors": {
+            "wrongType": "This kind of file is not accepted here.",
+            "tooLarge": "This file is too large.",
+            "failed": "The file could not be uploaded. Try again."
+        },
+        "errors": {
+            "titleRequired": "Enter a title in at least one language.",
+            "nameRequired": "Enter a name in at least one language.",
+            "tooLong": "This is too long.",
+            "httpsOnly": "Enter a link that starts with https://.",
+            "invalidDate": "Enter a valid date.",
+            "timeRequired": "Choose the date and time to publish.",
+            "sortOrder": "Enter a whole number from 0 to 9999.",
+            "invalid": "Some details are not valid. Check and try again.",
+            "badFile": "The image or file could not be checked. Upload it again.",
+            "notFound": "This no longer exists.",
+            "failed": "Something went wrong. Please try again."
+        }
+    },
+    "Posts": {
+        "title": "Posts",
+        "intro": "Posts for the public site: announcements, posters, sermons, music. Drafts first, then by publish time.",
+        "listTitle": "Posts",
+        "add": "Write a post",
+        "addTitle": "Write a post",
+        "create": "Save post",
+        "detailTitle": "Post",
+        "editForm": "Post",
+        "empty": "No posts yet.",
+        "emptyBody": "Write the first one with the button above.",
+        "deleteHeading": "Delete this post",
+        "fields": {
+            "kind": "Kind",
+            "title": "Title",
+            "body": "Text",
+            "cover": "Cover image"
+        },
+        "kinds": {
+            "announcement": "Announcement",
+            "poster": "Poster",
+            "sermon": "Sermon",
+            "music": "Music"
+        }
+    },
+    "Ministries": {
+        "title": "Ministries",
+        "intro": "The church's ministries for the public site, each with the department that runs it.",
+        "add": "Add ministry",
+        "addTitle": "Add a ministry",
+        "create": "Save ministry",
+        "detailTitle": "Ministry",
+        "editForm": "Ministry",
+        "empty": "No ministries yet.",
+        "emptyBody": "Add the first one with the button above.",
+        "runBy": "Run by {name}",
+        "noDepartment": "None",
+        "departmentHint": "Its events show on the ministry's page.",
+        "eventsTitle": "Upcoming events of its department",
+        "noEvents": "No upcoming events.",
+        "deleteHeading": "Delete this ministry",
+        "fields": {
+            "name": "Name",
+            "description": "Description",
+            "department": "Department",
+            "sortOrder": "Order in the list",
+            "image": "Image"
+        }
+    },
+    "Resources": {
+        "title": "Resources",
+        "intro": "Sermons and books for the public site.",
+        "tabsLabel": "Kind of resource",
+        "tabs": {
+            "sermons": "Sermons",
+            "books": "Books"
+        },
+        "hasLink": "Link",
+        "hasFile": "PDF"
+    },
+    "Sermons": {
+        "add": "Add sermon",
+        "addTitle": "Add a sermon",
+        "create": "Save sermon",
+        "detailTitle": "Sermon",
+        "editForm": "Sermon",
+        "empty": "No sermons yet.",
+        "emptyBody": "Add the first one with the button above.",
+        "deleteHeading": "Delete this sermon",
+        "columns": {
+            "by": "Preacher",
+            "date": "Date"
+        },
+        "fields": {
+            "title": "Title",
+            "summary": "Summary",
+            "preacher": "Preacher",
+            "preachedOn": "Date preached",
+            "videoUrl": "Video link",
+            "audioUrl": "Audio link"
+        }
+    },
+    "Books": {
+        "add": "Add book",
+        "addTitle": "Add a book",
+        "create": "Save book",
+        "detailTitle": "Book",
+        "editForm": "Book",
+        "empty": "No books yet.",
+        "emptyBody": "Add the first one with the button above.",
+        "deleteHeading": "Delete this book",
+        "columns": {
+            "by": "Author",
+            "date": "Link or file"
+        },
+        "fields": {
+            "title": "Title",
+            "author": "Author",
+            "description": "Description ({language})",
+            "link": "Link to read or buy",
+            "file": "PDF file"
         }
     }
 }

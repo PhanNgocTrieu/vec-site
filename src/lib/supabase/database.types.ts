@@ -9,6 +9,49 @@ export type Json =
 export type Database = {
     public: {
         Tables: {
+            books: {
+                Row: {
+                    author: string | null;
+                    created_at: string;
+                    description_en: string | null;
+                    description_vi: string | null;
+                    file_name: string | null;
+                    file_path: string | null;
+                    id: string;
+                    link_url: string | null;
+                    publish_at: string | null;
+                    title: string;
+                    updated_at: string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    author?: string | null;
+                    created_at?: string;
+                    description_en?: string | null;
+                    description_vi?: string | null;
+                    file_name?: string | null;
+                    file_path?: string | null;
+                    id?: string;
+                    link_url?: string | null;
+                    publish_at?: string | null;
+                    title: string;
+                    updated_at?: string;
+                };
+                Update: {
+                    author?: string | null;
+                    created_at?: string;
+                    description_en?: string | null;
+                    description_vi?: string | null;
+                    file_name?: string | null;
+                    file_path?: string | null;
+                    id?: string;
+                    link_url?: string | null;
+                    publish_at?: string | null;
+                    title?: string;
+                    updated_at?: string;
+                };
+                Relationships: [];
+            };
             church_roles: {
                 Row: {
                     created_at: string;
@@ -631,6 +674,57 @@ export type Database = {
                     },
                 ];
             };
+            ministries: {
+                Row: {
+                    created_at: string;
+                    description_en: string | null;
+                    description_vi: string | null;
+                    group_id: string | null;
+                    id: string;
+                    image_path: string | null;
+                    name_en: string | null;
+                    name_vi: string | null;
+                    publish_at: string | null;
+                    sort_order: number;
+                    updated_at: string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    created_at?: string;
+                    description_en?: string | null;
+                    description_vi?: string | null;
+                    group_id?: string | null;
+                    id?: string;
+                    image_path?: string | null;
+                    name_en?: string | null;
+                    name_vi?: string | null;
+                    publish_at?: string | null;
+                    sort_order?: number;
+                    updated_at?: string;
+                };
+                Update: {
+                    created_at?: string;
+                    description_en?: string | null;
+                    description_vi?: string | null;
+                    group_id?: string | null;
+                    id?: string;
+                    image_path?: string | null;
+                    name_en?: string | null;
+                    name_vi?: string | null;
+                    publish_at?: string | null;
+                    sort_order?: number;
+                    updated_at?: string;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "ministries_group_id_fkey";
+                        columns: ["group_id"];
+                        isOneToOne: false;
+                        referencedRelation: "groups";
+                        referencedColumns: ["id"];
+                    },
+                ];
+            };
             money_accounts: {
                 Row: {
                     account_last4: string | null;
@@ -824,6 +918,57 @@ export type Database = {
                 };
                 Relationships: [];
             };
+            posts: {
+                Row: {
+                    body_en: string | null;
+                    body_vi: string | null;
+                    cover_path: string | null;
+                    created_at: string;
+                    created_by: string | null;
+                    id: string;
+                    kind: string;
+                    publish_at: string | null;
+                    title_en: string | null;
+                    title_vi: string | null;
+                    updated_at: string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    body_en?: string | null;
+                    body_vi?: string | null;
+                    cover_path?: string | null;
+                    created_at?: string;
+                    created_by?: string | null;
+                    id?: string;
+                    kind: string;
+                    publish_at?: string | null;
+                    title_en?: string | null;
+                    title_vi?: string | null;
+                    updated_at?: string;
+                };
+                Update: {
+                    body_en?: string | null;
+                    body_vi?: string | null;
+                    cover_path?: string | null;
+                    created_at?: string;
+                    created_by?: string | null;
+                    id?: string;
+                    kind?: string;
+                    publish_at?: string | null;
+                    title_en?: string | null;
+                    title_vi?: string | null;
+                    updated_at?: string;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "posts_created_by_fkey";
+                        columns: ["created_by"];
+                        isOneToOne: false;
+                        referencedRelation: "profiles";
+                        referencedColumns: ["id"];
+                    },
+                ];
+            };
             profiles: {
                 Row: {
                     activated_at: string | null;
@@ -949,6 +1094,52 @@ export type Database = {
                         referencedColumns: ["code"];
                     },
                 ];
+            };
+            sermons: {
+                Row: {
+                    audio_url: string | null;
+                    created_at: string;
+                    id: string;
+                    preached_on: string | null;
+                    preacher: string | null;
+                    publish_at: string | null;
+                    summary_en: string | null;
+                    summary_vi: string | null;
+                    title_en: string | null;
+                    title_vi: string | null;
+                    updated_at: string;
+                    video_url: string | null;
+                };
+                ComputedFields: never;
+                Insert: {
+                    audio_url?: string | null;
+                    created_at?: string;
+                    id?: string;
+                    preached_on?: string | null;
+                    preacher?: string | null;
+                    publish_at?: string | null;
+                    summary_en?: string | null;
+                    summary_vi?: string | null;
+                    title_en?: string | null;
+                    title_vi?: string | null;
+                    updated_at?: string;
+                    video_url?: string | null;
+                };
+                Update: {
+                    audio_url?: string | null;
+                    created_at?: string;
+                    id?: string;
+                    preached_on?: string | null;
+                    preacher?: string | null;
+                    publish_at?: string | null;
+                    summary_en?: string | null;
+                    summary_vi?: string | null;
+                    title_en?: string | null;
+                    title_vi?: string | null;
+                    updated_at?: string;
+                    video_url?: string | null;
+                };
+                Relationships: [];
             };
             user_responsibilities: {
                 Row: {

@@ -52,6 +52,8 @@ export const STATUS_TONES = {
     financeItem: { active: "success", archived: "neutral", voided: "danger" },
     /** Events (005 US4). */
     event: { draft: "neutral", published: "success", cancelled: "danger" },
+    /** Posts, ministries and resources (spec 3.3, decision 22). */
+    publish: { draft: "neutral", scheduled: "info", published: "success" },
     /** Event registrations (005 US4). */
     registration: {
         registered: "success",

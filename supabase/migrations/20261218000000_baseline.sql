@@ -2965,3 +2965,129 @@ create policy "Document managers add document files"
 create policy "Document managers delete document files"
     on storage.objects for delete to authenticated
     using (bucket_id = 'documents' and (select public.has_permission('documents.manage')));
+
+-- 8. Operation content: posts, ministries, sermons, books (spec 3.3, decision 22) -------
+-- Bilingual (one column per language, English is the fallback) with a publish time:
+-- null = draft, in the future = scheduled, past = published. The public site shows
+-- published content later; for now only admin users read it. Every position may manage
+-- it (content.manage); every admin user reads it. Images and book files live in the
+-- private "content" bucket. Changes are audited.
+insert into public.permissions (code, description) values
+    ('content.manage', 'Write posts, ministries and resources (sermons, books)');
+insert into public.position_permissions (position_code, permission_code)
+select pos, 'content.manage'
+  from unnest(array['pastoral_team', 'core_team_leader', 'deacon', 'leader', 'staff']) as pos;
+insert into public.responsibility_permissions (responsibility_code, permission_code) values
+    ('system_admin', 'content.manage');
+
+create table public.posts (
+    id uuid primary key default gen_random_uuid(),
+    kind text not null check (kind in ('announcement', 'poster', 'sermon', 'music')),
+    title_en text check (char_length(title_en) <= 200),
+    title_vi text check (char_length(title_vi) <= 200),
+    body_en text check (char_length(body_en) <= 20000),
+    body_vi text check (char_length(body_vi) <= 20000),
+    cover_path text unique check (cover_path ~ '^posts/[0-9a-f-]{36}\.(jpg|png|webp)$'),
+    publish_at timestamptz,
+    created_by uuid default auth.uid() references public.profiles (id) on delete set null,
+    created_at timestamptz not null default now(),
+    updated_at timestamptz not null default now(),
+    constraint posts_has_a_title
+        check (coalesce(nullif(btrim(title_en), ''), nullif(btrim(title_vi), '')) is not null)
+);
+comment on table public.posts is 'Posts for the public site (announcements, posters, sermons, music).';
+create index posts_publish_idx on public.posts (publish_at desc nulls first);
+
+create table public.ministries (
+    id uuid primary key default gen_random_uuid(),
+    name_en text check (char_length(name_en) <= 120),
+    name_vi text check (char_length(name_vi) <= 120),
+    description_en text check (char_length(description_en) <= 5000),
+    description_vi text check (char_length(description_vi) <= 5000),
+    image_path text unique check (image_path ~ '^ministries/[0-9a-f-]{36}\.(jpg|png|webp)$'),
+    group_id uuid references public.groups (id) on delete restrict,
+    publish_at timestamptz,
+    sort_order integer not null default 0,
+    created_at timestamptz not null default now(),
+    updated_at timestamptz not null default now(),
+    constraint ministries_has_a_name
+        check (coalesce(nullif(btrim(name_en), ''), nullif(btrim(name_vi), '')) is not null)
+);
+comment on table public.ministries is
+    'Ministries of the church for the public site; group_id links the department that runs it (its events).';
+
+create table public.sermons (
+    id uuid primary key default gen_random_uuid(),
+    title_en text check (char_length(title_en) <= 200),
+    title_vi text check (char_length(title_vi) <= 200),
+    preacher text check (char_length(btrim(preacher)) <= 120),
+    preached_on date,
+    video_url text check (video_url ~ '^https://' and char_length(video_url) <= 500),
+    audio_url text check (audio_url ~ '^https://' and char_length(audio_url) <= 500),
+    summary_en text check (char_length(summary_en) <= 5000),
+    summary_vi text check (char_length(summary_vi) <= 5000),
+    publish_at timestamptz,
+    created_at timestamptz not null default now(),
+    updated_at timestamptz not null default now(),
+    constraint sermons_has_a_title
+        check (coalesce(nullif(btrim(title_en), ''), nullif(btrim(title_vi), '')) is not null)
+);
+comment on table public.sermons is 'Sermons (Resources): links to the video or audio and a summary.';
+
+create table public.books (
+    id uuid primary key default gen_random_uuid(),
+    title text not null check (char_length(btrim(title)) between 1 and 200),
+    author text check (char_length(btrim(author)) <= 120),
+    description_en text check (char_length(description_en) <= 5000),
+    description_vi text check (char_length(description_vi) <= 5000),
+    link_url text check (link_url ~ '^https://' and char_length(link_url) <= 500),
+    file_path text unique check (file_path ~ '^books/[0-9a-f-]{36}\.pdf$'),
+    file_name text check (char_length(file_name) <= 255),
+    publish_at timestamptz,
+    created_at timestamptz not null default now(),
+    updated_at timestamptz not null default now()
+);
+comment on table public.books is 'Books (Resources): a link or a PDF file.';
+
+do $$
+declare t text;
+begin
+    foreach t in array array['posts', 'ministries', 'sermons', 'books'] loop
+        execute format('create trigger set_updated_at before update on public.%I
+                        for each row execute function public.set_updated_at()', t);
+        execute format('create trigger audit after insert or update or delete on public.%I
+                        for each row execute function audit.log_change()', t);
+        execute format('alter table public.%I enable row level security', t);
+        execute format('revoke all on public.%I from public, anon, authenticated', t);
+        execute format('grant select, insert, update, delete on public.%I to authenticated', t);
+        execute format('grant all on public.%I to service_role', t);
+        execute format('create policy "Admin users read %s" on public.%I for select
+                        to authenticated using ((select public.has_permission(''admin.access'')))', t, t);
+        execute format('create policy "Content managers add %s" on public.%I for insert
+                        to authenticated with check ((select public.has_permission(''content.manage'')))', t, t);
+        execute format('create policy "Content managers edit %s" on public.%I for update
+                        to authenticated using ((select public.has_permission(''content.manage'')))
+                        with check ((select public.has_permission(''content.manage'')))', t, t);
+        execute format('create policy "Content managers delete %s" on public.%I for delete
+                        to authenticated using ((select public.has_permission(''content.manage'')))', t, t);
+    end loop;
+end $$;
+-- posts.created_by is set by its default only.
+revoke insert, update on public.posts from authenticated;
+grant insert (id, kind, title_en, title_vi, body_en, body_vi, cover_path, publish_at),
+      update (kind, title_en, title_vi, body_en, body_vi, cover_path, publish_at)
+    on public.posts to authenticated;
+
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('content', 'content', false, 20971520,
+        array['image/jpeg', 'image/png', 'image/webp', 'application/pdf']);
+
+create policy "Admin users read content files"
+    on storage.objects for select to authenticated
+    using (bucket_id = 'content' and (select public.has_permission('admin.access')));
+create policy "Content managers add content files"
+    on storage.objects for insert to authenticated
+    with check (bucket_id = 'content' and (select public.has_permission('content.manage')));
+create policy "Content managers delete content files"
+    on storage.objects for delete to authenticated
+    using (bucket_id = 'content' and (select public.has_permission('content.manage')));

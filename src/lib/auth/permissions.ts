@@ -29,7 +29,8 @@ export type Permission =
     | "expense_requests.create"
     | "expense_requests.review"
     | "documents.view"
-    | "documents.manage";
+    | "documents.manage"
+    | "content.manage";
 
 export const LOGIN_PATH = "/admin/login";
 export const FORBIDDEN_PATH = "/admin/forbidden";

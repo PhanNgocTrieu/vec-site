@@ -11,6 +11,9 @@ export type NavKey =
     | "departments"
     | "events"
     | "cellGroups"
+    | "posts"
+    | "ministries"
+    | "resources"
     | "calendar"
     | "documents"
     | "expenseRequests"
@@ -112,6 +115,26 @@ export const NAV_ITEMS: readonly (NavItem & {
         href: "/admin/documents",
         section: "management",
         permission: "documents.view",
+    },
+    // Operation content for the public site (3.3, decision 22): every admin user reads,
+    // content.manage writes.
+    {
+        key: "posts",
+        href: "/admin/posts",
+        section: "operation",
+        permission: "admin.access",
+    },
+    {
+        key: "ministries",
+        href: "/admin/ministries",
+        section: "operation",
+        permission: "admin.access",
+    },
+    {
+        key: "resources",
+        href: "/admin/resources",
+        section: "operation",
+        permission: "admin.access",
     },
     // Events and weekly meeting times by month, view only (3.3).
     {

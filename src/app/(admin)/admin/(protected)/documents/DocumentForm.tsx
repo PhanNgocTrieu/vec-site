@@ -16,7 +16,7 @@ import {
     documentTypeOf,
     MAX_DOCUMENT_BYTES,
 } from "@/lib/documents/files";
-import { createClient } from "@/lib/supabase/browser";
+import { uploadToSignedLink } from "@/lib/storage/upload-client";
 import {
     DOCUMENT_CATEGORIES,
     DOCUMENT_DESCRIPTION_MAX,
@@ -88,12 +88,13 @@ export function DocumentForm({
             const prepared = await prepareDocumentUpload(file.name, file.size);
             if (!prepared.ok) return setFormError(prepared.error);
             const type = documentTypeOf(file.name)!;
-            const { error } = await createClient()
-                .storage.from(DOCUMENTS_BUCKET)
-                .uploadToSignedUrl(prepared.path, prepared.token, file, {
-                    contentType: DOCUMENT_TYPES[type],
-                });
-            if (error) return setFormError("failed");
+            const uploaded = await uploadToSignedLink(
+                DOCUMENTS_BUCKET,
+                prepared,
+                file,
+                DOCUMENT_TYPES[type],
+            );
+            if (!uploaded) return setFormError("failed");
             const res = await createDocument(values, {
                 path: prepared.path,
                 fileName: file.name,

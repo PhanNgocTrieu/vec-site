@@ -9,6 +9,11 @@ import {
     documentTypeOf,
     MAX_DOCUMENT_BYTES,
 } from "@/lib/documents/files";
+import {
+    readUploadedHead,
+    removeUploaded,
+    signedUpload,
+} from "@/lib/storage/signed-upload";
 import { createClient } from "@/lib/supabase/server";
 import {
     documentColumns,
@@ -26,7 +31,6 @@ export type DocumentActionError =
 export type DocumentActionResult =
     { ok: true; id: string } | { ok: false; error: DocumentActionError };
 
-type Supabase = Awaited<ReturnType<typeof createClient>>;
 const isUuid = (id: string) => z.uuid().safeParse(id).success;
 
 function failure(
@@ -60,43 +64,8 @@ export async function prepareDocumentUpload(
 
     const supabase = await createClient();
     const path = `${crypto.randomUUID()}.${type}`;
-    const { data, error } = await supabase.storage
-        .from(DOCUMENTS_BUCKET)
-        .createSignedUploadUrl(path);
-    if (error) {
-        console.error("Prepare document upload failed");
-        return { ok: false, error: "failed" };
-    }
-    return { ok: true, path, token: data.token };
-}
-
-/** The first bytes and the full size of an uploaded file, or null when it is not there. */
-async function readHead(
-    supabase: Supabase,
-    path: string,
-): Promise<{ head: Uint8Array; size: number } | null> {
-    const { data } = await supabase.storage
-        .from(DOCUMENTS_BUCKET)
-        .createSignedUrl(path, 60);
-    if (!data) return null;
-    const response = await fetch(data.signedUrl, {
-        headers: { Range: "bytes=0-15" },
-        cache: "no-store",
-    });
-    if (!response.ok) return null;
-    const head = new Uint8Array(await response.arrayBuffer()).slice(0, 16);
-    const range = response.headers.get("content-range");
-    const size = range
-        ? Number(range.split("/")[1])
-        : Number(response.headers.get("content-length"));
-    return Number.isFinite(size) && size > 0 ? { head, size } : null;
-}
-
-async function removeFile(supabase: Supabase, path: string) {
-    const { error } = await supabase.storage
-        .from(DOCUMENTS_BUCKET)
-        .remove([path]);
-    if (error) console.error("Remove document file failed");
+    const link = await signedUpload(supabase, DOCUMENTS_BUCKET, path);
+    return link ? { ok: true, ...link } : { ok: false, error: "failed" };
 }
 
 /**
@@ -116,13 +85,17 @@ export async function createDocument(
 
     const supabase = await createClient();
     if (!parsed.success) {
-        await removeFile(supabase, upload.path);
+        await removeUploaded(supabase, DOCUMENTS_BUCKET, [upload.path]);
         return { ok: false, error: "invalid" };
     }
-    const file = await readHead(supabase, upload.path);
+    const file = await readUploadedHead(
+        supabase,
+        DOCUMENTS_BUCKET,
+        upload.path,
+    );
     if (!file) return { ok: false, error: "uploadMissing" };
     if (!bytesMatch(type, file.head)) {
-        await removeFile(supabase, upload.path);
+        await removeUploaded(supabase, DOCUMENTS_BUCKET, [upload.path]);
         return { ok: false, error: "wrongType" };
     }
 
@@ -137,7 +110,7 @@ export async function createDocument(
         .select("id")
         .single();
     if (error) {
-        await removeFile(supabase, upload.path);
+        await removeUploaded(supabase, DOCUMENTS_BUCKET, [upload.path]);
         return failure(error.code, "Add document");
     }
     return { ok: true, id: data.id };
@@ -176,6 +149,6 @@ export async function deleteDocument(
         .select("file_path");
     if (error) return failure(error.code, "Delete document");
     if (!data.length) return { ok: false, error: "notFound" };
-    await removeFile(supabase, data[0].file_path);
+    await removeUploaded(supabase, DOCUMENTS_BUCKET, [data[0].file_path]);
     return { ok: true, id };
 }

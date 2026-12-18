@@ -269,7 +269,10 @@
             "calendar": "Lịch",
             "leaders": "Ban lãnh đạo",
             "roles": "Vai trò",
-            "documents": "Tài liệu"
+            "documents": "Tài liệu",
+            "posts": "Bài viết",
+            "ministries": "Mục vụ",
+            "resources": "Tài nguyên"
         },
         "breadcrumb": "Đường dẫn",
         "toastClose": "Đóng",
@@ -1562,6 +1565,167 @@
             "invalid": "Một số thông tin chưa hợp lệ. Hãy kiểm tra lại.",
             "notFound": "Tài liệu này không còn nữa.",
             "failed": "Có lỗi xảy ra. Hãy thử lại."
+        }
+    },
+    "Content": {
+        "languages": {
+            "Vi": "Tiếng Việt",
+            "En": "Tiếng Anh"
+        },
+        "languageHint": "Cần ít nhất tiêu đề ở một ngôn ngữ; khi thiếu, trang công khai hiện bản tiếng Anh thay cho tiếng Việt và ngược lại.",
+        "imageHint": "JPEG, PNG hoặc WebP, tối đa 10 MB.",
+        "bookHint": "PDF, tối đa 20 MB.",
+        "choose": "Chọn file",
+        "replace": "Thay",
+        "removeFile": "Bỏ",
+        "uploading": "Đang tải lên…",
+        "file": "File",
+        "imagePreview": "Ảnh hiện tại",
+        "saved": "Đã lưu.",
+        "save": "Lưu",
+        "added": "Đã lưu.",
+        "deleted": "Đã xoá.",
+        "delete": "Xoá",
+        "cancel": "Huỷ",
+        "confirmTitle": "Xoá “{title}”?",
+        "confirmText": "Mục này sẽ bị xoá hẳn, cùng ảnh hoặc file của nó.",
+        "status": "Trạng thái",
+        "publishTime": "Thời gian đăng",
+        "states": {
+            "draft": "Bản nháp",
+            "scheduled": "Đã hẹn giờ",
+            "published": "Đã đăng"
+        },
+        "publish": {
+            "legend": "Trang công khai",
+            "modes": {
+                "draft": "Bản nháp: chưa hiện",
+                "now": "Đăng ngay",
+                "at": "Hẹn giờ đăng"
+            },
+            "at": "Đăng lúc (giờ Việt Nam)",
+            "hint": "Trang công khai sẽ hiển thị nội dung đã đăng sau; hiện chỉ trang quản trị thấy."
+        },
+        "fileErrors": {
+            "wrongType": "Không nhận loại file này ở đây.",
+            "tooLarge": "File quá lớn.",
+            "failed": "Chưa tải file lên được. Hãy thử lại."
+        },
+        "errors": {
+            "titleRequired": "Hãy nhập tiêu đề ở ít nhất một ngôn ngữ.",
+            "nameRequired": "Hãy nhập tên ở ít nhất một ngôn ngữ.",
+            "tooLong": "Nội dung quá dài.",
+            "httpsOnly": "Hãy nhập đường link bắt đầu bằng https://.",
+            "invalidDate": "Hãy nhập ngày hợp lệ.",
+            "timeRequired": "Hãy chọn ngày giờ đăng.",
+            "sortOrder": "Hãy nhập số nguyên từ 0 đến 9999.",
+            "invalid": "Một số thông tin chưa hợp lệ. Hãy kiểm tra lại.",
+            "badFile": "Không kiểm tra được ảnh hoặc file. Hãy tải lên lại.",
+            "notFound": "Mục này không còn nữa.",
+            "failed": "Có lỗi xảy ra. Hãy thử lại."
+        }
+    },
+    "Posts": {
+        "title": "Bài viết",
+        "intro": "Bài viết cho trang công khai: thông báo, poster, bài giảng, nhạc. Bản nháp ở trên, rồi theo thời gian đăng.",
+        "listTitle": "Bài viết",
+        "add": "Viết bài",
+        "addTitle": "Viết bài",
+        "create": "Lưu bài",
+        "detailTitle": "Bài viết",
+        "editForm": "Bài viết",
+        "empty": "Chưa có bài viết nào.",
+        "emptyBody": "Viết bài đầu tiên bằng nút ở trên.",
+        "deleteHeading": "Xoá bài viết này",
+        "fields": {
+            "kind": "Loại",
+            "title": "Tiêu đề",
+            "body": "Nội dung",
+            "cover": "Ảnh bìa"
+        },
+        "kinds": {
+            "announcement": "Thông báo",
+            "poster": "Poster",
+            "sermon": "Bài giảng",
+            "music": "Nhạc"
+        }
+    },
+    "Ministries": {
+        "title": "Mục vụ",
+        "intro": "Các mục vụ của Hội Thánh cho trang công khai, kèm ban ngành phụ trách.",
+        "add": "Thêm mục vụ",
+        "addTitle": "Thêm mục vụ",
+        "create": "Lưu mục vụ",
+        "detailTitle": "Mục vụ",
+        "editForm": "Mục vụ",
+        "empty": "Chưa có mục vụ nào.",
+        "emptyBody": "Thêm mục vụ đầu tiên bằng nút ở trên.",
+        "runBy": "Do {name} phụ trách",
+        "noDepartment": "Không",
+        "departmentHint": "Sự kiện của ban sẽ hiện ở trang mục vụ.",
+        "eventsTitle": "Sự kiện sắp tới của ban phụ trách",
+        "noEvents": "Chưa có sự kiện sắp tới.",
+        "deleteHeading": "Xoá mục vụ này",
+        "fields": {
+            "name": "Tên",
+            "description": "Mô tả",
+            "department": "Ban ngành",
+            "sortOrder": "Thứ tự trong danh sách",
+            "image": "Ảnh"
+        }
+    },
+    "Resources": {
+        "title": "Tài nguyên",
+        "intro": "Bài giảng và sách cho trang công khai.",
+        "tabsLabel": "Loại tài nguyên",
+        "tabs": {
+            "sermons": "Bài giảng",
+            "books": "Sách"
+        },
+        "hasLink": "Liên kết",
+        "hasFile": "PDF"
+    },
+    "Sermons": {
+        "add": "Thêm bài giảng",
+        "addTitle": "Thêm bài giảng",
+        "create": "Lưu bài giảng",
+        "detailTitle": "Bài giảng",
+        "editForm": "Bài giảng",
+        "empty": "Chưa có bài giảng nào.",
+        "emptyBody": "Thêm bài giảng đầu tiên bằng nút ở trên.",
+        "deleteHeading": "Xoá bài giảng này",
+        "columns": {
+            "by": "Người giảng",
+            "date": "Ngày"
+        },
+        "fields": {
+            "title": "Tiêu đề",
+            "summary": "Tóm tắt",
+            "preacher": "Người giảng",
+            "preachedOn": "Ngày giảng",
+            "videoUrl": "Liên kết video",
+            "audioUrl": "Liên kết âm thanh"
+        }
+    },
+    "Books": {
+        "add": "Thêm sách",
+        "addTitle": "Thêm sách",
+        "create": "Lưu sách",
+        "detailTitle": "Sách",
+        "editForm": "Sách",
+        "empty": "Chưa có sách nào.",
+        "emptyBody": "Thêm cuốn đầu tiên bằng nút ở trên.",
+        "deleteHeading": "Xoá sách này",
+        "columns": {
+            "by": "Tác giả",
+            "date": "Liên kết hoặc tệp"
+        },
+        "fields": {
+            "title": "Tên sách",
+            "author": "Tác giả",
+            "description": "Mô tả ({language})",
+            "link": "Liên kết để đọc hoặc mua",
+            "file": "Tệp PDF"
         }
     }
 }

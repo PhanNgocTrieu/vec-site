@@ -141,9 +141,9 @@ Chỉ gồm các mục dưới đây. Mỗi mục ghi trạng thái so với cod
 
 | Mục | Mô tả | Trạng thái |
 |---|---|---|
-| **Post** | Bài viết đưa ra public page: danh sách bài viết, sắp xếp thời gian đăng, tạo nội dung (poster, bài giảng, nhạc...) | [mới] |
-| **Ministries** | Thông tin mục vụ; sự kiện, hoạt động của mục vụ; thêm/sửa/xóa nội dung; lịch đăng mục vụ lên public page; danh sách mục vụ của Hội Thánh | [mới] |
-| **Resources** | Sermons, Books, ... (liên quan public page) | [mới] |
+| **Post** | Bài viết đưa ra public page: danh sách bài viết, sắp xếp thời gian đăng, tạo nội dung (poster, bài giảng, nhạc...) | [có sẵn] `/admin/posts` (trang quản trị; hiển thị public page sau, quyết định 22) |
+| **Ministries** | Thông tin mục vụ; sự kiện, hoạt động của mục vụ; thêm/sửa/xóa nội dung; lịch đăng mục vụ lên public page; danh sách mục vụ của Hội Thánh | [có sẵn] `/admin/ministries` (trang quản trị; hiển thị public page sau) |
+| **Resources** | Sermons, Books, ... (liên quan public page) | [có sẵn] `/admin/resources` (Sermons, Books; hiển thị public page sau) |
 | **Calendar** | Xem các sự kiện theo lịch để tránh xung đột, nắm lịch trình của Hội Thánh | [có sẵn] `/admin/calendar` |
 
 ### 3.4 Invoice  [một phần]
