@@ -220,6 +220,51 @@ test("the year: a chart, twelve months and one fund at a time", async ({
     await expect(page).toHaveURL(/period=quarter&year=2026&quarter=4/);
 });
 
+test("a quarter and its print page chart each fund; a month has no fund chart", async ({
+    page,
+    context,
+    baseURL,
+}) => {
+    await signInAs(context, fakeUsers.pastoral, baseURL!);
+    await page.goto(NOVEMBER);
+    await expect(
+        page.getByRole("region", { name: "Income and expense by fund" }),
+    ).toHaveCount(0);
+
+    await page.goto(
+        "/admin/finance/reports?period=quarter&year=2026&quarter=4",
+    );
+    const byFund = page.getByRole("region", {
+        name: "Income and expense by fund",
+    });
+    const general = byFund.getByRole("figure", { name: "General fund (fake)" });
+    await expect(
+        byFund.getByRole("figure", { name: "Missions fund (fake)" }),
+    ).toBeVisible();
+    // November has money in the General fund: its bars have a height.
+    const bar = await general
+        .locator('[data-bars="2026-11-01"] [data-print="color"]')
+        .first()
+        .boundingBox();
+    expect(bar?.height ?? 0).toBeGreaterThan(20);
+    await general.getByText("Show the figures").click();
+    const november = general.getByRole("row", { name: /^November/ });
+    await expect(november).toContainText("5,500,000");
+    await expect(november).toContainText("3,800,000");
+
+    await page.goto(
+        "/admin/finance/reports/print?kind=report&period=quarter&year=2026&quarter=4",
+    );
+    const printed = page.getByRole("region", {
+        name: "Income and expense by fund",
+    });
+    await expect(
+        printed.getByRole("figure", { name: "General fund (fake)" }),
+    ).toBeVisible();
+    // The print page has the numbers in its tables already.
+    await expect(printed.getByText("Show the figures")).toHaveCount(0);
+});
+
 test("an account without admin access gets neither the reports nor the files", async ({
     page,
     context,

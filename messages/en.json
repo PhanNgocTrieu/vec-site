@@ -1168,7 +1168,8 @@
                 "title": "Income and spending by month",
                 "income": "Income",
                 "expense": "Spending",
-                "note": "The same numbers are in the table “By month”."
+                "note": "The same numbers are in the table “By month”.",
+                "byFundTitle": "Income and expense by fund"
             },
             "voided": {
                 "title": "Voided entries",

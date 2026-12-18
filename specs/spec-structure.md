@@ -131,7 +131,7 @@ Chỉ gồm các mục dưới đây. Mỗi mục ghi trạng thái so với cod
 |---|---|---|
 | **Members** | Tất cả thành viên trong Hội Thánh | [có sẵn] `/admin/people` |
 | **Ban lãnh đạo (Leader Team)** | Quản lý thông tin ban lãnh đạo: Head Unit, Core Team và Staffs; là thành viên được bổ nhiệm vai trò khác (phần Roles); quản lý danh sách thông tin về vai trò của các staff | [mới] |
-| **Quỹ** | Quỹ tự trị, Quỹ truyền giáo, Quỹ kêu gọi; nhập xuất In/Out theo từng quỹ, có **người dâng** và **biên nhận** (chứng từ); xuất báo cáo quỹ kèm diagram/chart. Không có bình luận, duyệt báo cáo | [một phần] `/admin/finance` (sổ thu chi, báo cáo); biểu đồ: [mới] |
+| **Quỹ** | Quỹ tự trị, Quỹ truyền giáo, Quỹ kêu gọi; nhập xuất In/Out theo từng quỹ, có **người dâng** và **biên nhận** (chứng từ); xuất báo cáo quỹ kèm diagram/chart. Không có bình luận, duyệt báo cáo | [có sẵn] `/admin/finance` (sổ thu chi, báo cáo, biểu đồ theo quỹ trong báo cáo quý/năm và bản in PDF) |
 | **Departments** | Quản trị thành viên ban ngành: Worship Team, Media Team, Translating Team, Treasurer Team (thông tin, **giờ nhóm** của từng ban); ban mới được thêm vào khi tạo ở Functions → Departments. Một người tham gia bao nhiêu ban cũng được. Không có kế hoạch riêng: dùng Events | [có sẵn] `/admin/departments` |
 | **Events** | Quản lý sự kiện diễn ra (thêm, xóa, sửa): tạo nội dung, quản lý danh sách. Không có đăng ký tham dự | [có sẵn] `/admin/events` |
 | **Cell groups** | Quản lý danh sách nhóm nhỏ, **giờ nhóm** của từng nhóm. Một người tham gia bao nhiêu nhóm cũng được | [có sẵn] `/admin/cell-groups` |

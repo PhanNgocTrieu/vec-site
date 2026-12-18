@@ -40,6 +40,7 @@ Không có nút xóa trong phần cài đặt. Quỹ, tài khoản hay loại kh
 
 - **Xuất Excel**: lấy file báo cáo. Đầu file ghi tên Hội Thánh, kỳ, giờ xuất và người xuất.
 - **In / PDF**: mở trang in. Trong cửa sổ in, chọn **Lưu thành PDF** để có file PDF.
+- **Biểu đồ**: chế độ Năm có biểu đồ thu chi từng tháng (tất cả quỹ, hoặc một quỹ khi bấm tên quỹ). Chế độ Quý và Năm có thêm **Thu chi theo từng quỹ**: mỗi quỹ một biểu đồ, bấm **Xem số liệu** để thấy con số. Các biểu đồ có trong bản in / PDF; file Excel chỉ có bảng số.
 - Ở chế độ Quý có thêm **Chi tiêu quý (Excel)** và **Chi tiêu quý (bản in)**: danh sách mọi khoản chi trong quý, để gửi Hội Thánh. File này không đưa lên trang công khai.
 
 ## 6. Ai làm gì

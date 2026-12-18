@@ -1168,7 +1168,8 @@
                 "title": "Thu và chi theo tháng",
                 "income": "Thu",
                 "expense": "Chi",
-                "note": "Số liệu chi tiết ở bảng “Theo tháng”."
+                "note": "Số liệu chi tiết ở bảng “Theo tháng”.",
+                "byFundTitle": "Thu chi theo từng quỹ"
             },
             "voided": {
                 "title": "Bút toán đã hủy",

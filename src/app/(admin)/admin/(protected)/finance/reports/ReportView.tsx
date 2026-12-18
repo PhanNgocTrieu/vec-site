@@ -16,6 +16,7 @@ import {
 import { formatDay } from "@/lib/finance/format";
 import { formatVnd, formatVndNumber } from "@/lib/finance/money";
 import { barHeights, type Report } from "@/lib/finance/report";
+import { FundChart } from "@/components/admin/FundChart";
 import { cn } from "@/lib/utils";
 
 type SectionProps = {
@@ -444,6 +445,44 @@ export async function ReportView({
         </section>
     );
 
+    // Each fund on its own chart (quarter and year; spec 3.2 "Quỹ": report with charts).
+    // Its numbers are in the months table, one fund at a time with the fund chips.
+    const byFund = kind !== "month" && report.funds.length > 0 && (
+        <section
+            aria-labelledby="report-by-fund"
+            className={cn(
+                "flex flex-col gap-3",
+                !print &&
+                    "border-line bg-surface shadow-card rounded-card border p-4 md:px-6",
+            )}
+        >
+            <h2
+                id="report-by-fund"
+                className="font-heading text-heading text-xl font-semibold"
+            >
+                {t("chart.byFundTitle")}
+            </h2>
+            <FundChart
+                funds={report.funds.map((f) => ({
+                    id: f.id,
+                    name: fundLabel(f),
+                    months: report.months.map((m) => ({
+                        month: m.month,
+                        income: m.byFund.get(f.id)?.income ?? 0,
+                        expense: m.byFund.get(f.id)?.expense ?? 0,
+                    })),
+                }))}
+                monthLabel={(month) =>
+                    kind === "year"
+                        ? String(Number(month.slice(5, 7)))
+                        : monthName(month)
+                }
+                money={money}
+                figures={!print}
+            />
+        </section>
+    );
+
     const categoryTable = (
         direction: "income" | "expense",
         lines: Report["income"],
@@ -596,6 +635,7 @@ export async function ReportView({
         <div className="flex flex-col gap-6">
             {funds}
             {chart}
+            {byFund}
             {months}
             <div className="grid gap-6 lg:grid-cols-2">
                 {categoryTable("income", report.income)}
