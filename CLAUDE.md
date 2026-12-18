@@ -4,12 +4,12 @@ Public website (bilingual, English default) and internal management system for a
 
 ## Current work: admin restructuring (since 2026-12-17)
 
-**`spec-structure.md` (repo root, Vietnamese) is the single source of what to build.** It overrides older documents: `specs/` (including `000-roadmap.md`), and the feature descriptions further down this file, which describe code that is being removed or rebuilt.
+**`specs/spec-structure.md` (Vietnamese) is the single source of what to build.** The older specs were deleted; it also overrides the feature descriptions further down this file, which describe code that is being removed or rebuilt.
 
 - Focus: finish the admin area. The public site becomes a "Coming soon" page.
-- Admin menu in 6 sections: Dashboard, Management, Operation, Invoice, Functions, Settings (System admin only). Only the features in `spec-structure.md` section 3; permissions per role in section 4.
+- Admin menu in 6 sections: Dashboard, Management, Operation, Invoice, Functions, Settings (System admin only). Only the features in `specs/spec-structure.md` section 3; permissions per role in section 4.
 - Features not in section 3 are **deleted** (code, tables, tests), not hidden: section 9.
-- No spec-driven process any more (no `spec.md`/`plan.md`/`tasks.md`, no `/sdd`): work straight from `spec-structure.md`. If something is missing, unclear or contradicts it, ask the owner; never add features it does not list.
+- No spec-driven process any more (no `spec.md`/`plan.md`/`tasks.md`, no `/sdd`): work straight from `specs/spec-structure.md`. If something is missing, unclear or contradicts it, ask the owner; never add features it does not list.
 - No unit tests (Vitest removed). Checks: skill `verify`.
 
 Skills for this work (`.claude/skills/`):
@@ -20,7 +20,7 @@ Skills for this work (`.claude/skills/`):
 - `verify`: checks before saying a change works.
 - `ui-check`, `code-style`: page checks without screenshots; Prettier rules.
 
-**Resuming work in a new session:** read `spec-structure.md`, then `git log` on the current branch to see what is done.
+**Resuming work in a new session:** read `specs/spec-structure.md`, then `git log` on the current branch to see what is done.
 
 ## Change discipline (agreed with the owner)
 
@@ -55,7 +55,7 @@ Skills for this work (`.claude/skills/`):
 
 ## Permissions
 
-Admin access is for authorized people only. A user's permissions = their one **position** plus any number of **responsibilities**; the matrix is `spec-structure.md` section 4 and the database (`position_permissions`, `responsibility_permissions`, `has_permission()`). Since the 2026-12-18 restructuring there are 14 codes: `admin.access`, `users.manage`, `members.view`/`.manage`, `groups.view`/`.manage`, `events.view`/`.manage`, `finance.view`/`.record`/`.manage_funds`/`.manage_categories`, `expense_requests.create`/`.review`. Head Unit (`pastoral_team`), Core Team Leader and Core Team (`deacon`) hold all of them except `users.manage`; Leader and Staff (Personnel) hold `admin.access` and the `.view` codes plus `expense_requests.create`; the only responsibility left is System admin (everything). Members, groups and events are edited directly by whoever holds `.manage` (no change requests, households, milestones, titles, org chart, pastoral notes or group comments: removed). Everyone edits the basic details of their own linked record through `update_my_person()`, on `/admin/account`.
+Admin access is for authorized people only. A user's permissions = their one **position** plus any number of **responsibilities**; the matrix is `specs/spec-structure.md` section 4 and the database (`position_permissions`, `responsibility_permissions`, `has_permission()`). Since the 2026-12-18 restructuring there are 14 codes: `admin.access`, `users.manage`, `members.view`/`.manage`, `groups.view`/`.manage`, `events.view`/`.manage`, `finance.view`/`.record`/`.manage_funds`/`.manage_categories`, `expense_requests.create`/`.review`. Head Unit (`pastoral_team`), Core Team Leader and Core Team (`deacon`) hold all of them except `users.manage`; Leader and Staff (Personnel) hold `admin.access` and the `.view` codes plus `expense_requests.create`; the only responsibility left is System admin (everything). Members, groups and events are edited directly by whoever holds `.manage` (no change requests, households, milestones, titles, org chart, pastoral notes or group comments: removed). Everyone edits the basic details of their own linked record through `update_my_person()`, on `/admin/account`.
 
 ## Languages
 
@@ -87,7 +87,7 @@ Religious affiliation is sensitive personal data under Vietnamese law. Treat all
 ## UI
 
 - Colors, fonts and radii come from design tokens (CSS variables in one place). No raw hex values in components.
-- Design system: `specs/ui-system/` (tokens in `src/styles/tokens.css`). Build pages from the shared components (`src/components/ui/`, `src/components/admin/`: `PageHeader`, `DataTableCard`, `PersonCell`, `StatusBadge`, `EmptyState`, `DoneToast`, `StatCard`); see them live on `/admin/style-guide` (System admin). Headings use Lora (`font-heading`), text Inter.
+- Design tokens in `src/styles/tokens.css`. Build pages from the shared components (`src/components/ui/`, `src/components/admin/`: `PageHeader`, `DataTableCard`, `PersonCell`, `StatusBadge`, `EmptyState`, `DoneToast`, `StatCard`); see them live on `/admin/style-guide` (System admin). Headings use Lora (`font-heading`), text Inter.
 - The admin area is used by non-technical volunteers: clear labels, confirmations for destructive actions, helpful empty states.
 - Mobile-first for screens used on a phone (for example recording a ledger entry).
 - Accessibility: semantic HTML, labelled form fields, keyboard navigation, sufficient contrast.
@@ -116,6 +116,6 @@ Package manager: pnpm 12 (version in `packageManager`; Node 26 ships without cor
 
 `main` is protected: changes reach it only through a PR whose CI job "Lint, test and build" passed (admins included, no force-push). Work on a branch, push it, open a PR, merge after CI. After a merge, move the local `main` in one step (`git fetch && git switch -C main origin/main`), never `git checkout main` then `git pull`: a stale `main` passes through the working tree and the owner's running `pnpm dev` serves that half-updated state (missing messages for new menu entries). The repo is **public**: never commit secrets, real data or real emails.
 
-CI (`.github/workflows/ci.yml`) runs every check above on each PR and runs e2e against a **production build**, which behaves differently from `pnpm dev` (see plan 001 section 9, S6). To reproduce it locally: `pnpm build && CI=1 E2E_PORT=3100 pnpm test:e2e`.
+CI (`.github/workflows/ci.yml`) runs every check above on each PR and runs e2e against a **production build**, which behaves differently from `pnpm dev` . To reproduce it locally: `pnpm build && CI=1 E2E_PORT=3100 pnpm test:e2e`.
 
 Cache Components is on: the admin layout **and every admin page** export `instant = false` (required; skill `admin-page`); public pages must stay static (no session reads, no Supabase calls in `proxy.ts` for public paths). A public page that needs data reads it with the publishable key and no session inside `'use cache'` with `cacheTag`, and the admin action that changes it calls `updateTag` (005 plan S2: `src/lib/events/public.ts`, public `/events`). Server-side permission checks: `requirePermission()` / `requireActiveUser()` / `checkPermission()` in `src/lib/auth/permissions.ts` (every admin page and server action calls one; signed-in pages live under `src/app/(admin)/admin/(protected)/`, menu entries in `src/components/admin/nav-items.ts`; sections fold and the sidebar hides on wide screens, `010` US7); the secret-key client `src/lib/supabase/admin.ts` is server-only. Next.js 16 differs from older versions (for example `middleware.ts` is now `proxy.ts`). Read the guides in `node_modules/next/dist/docs/` before using a Next API you are unsure of (see `AGENTS.md`).

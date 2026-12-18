@@ -1,15 +1,15 @@
 ---
 name: remove-feature
-description: Delete an old admin feature completely (pages, code, menu entry, messages, tables, functions, permissions, tests, fake data, docs) as decided in spec-structure.md section 9. Use whenever removing a feature that is not in spec-structure.md section 3, such as plans, visits, attendance, households, milestones, org chart or titles.
+description: Delete an old admin feature completely (pages, code, menu entry, messages, tables, functions, permissions, tests, fake data, docs) as decided in specs/spec-structure.md section 9. Use whenever removing a feature that is not in spec-structure.md section 3, such as plans, visits, attendance, households, milestones, org chart or titles.
 ---
 
 # Remove a feature completely
 
-The owner decided (spec-structure.md section 9) that features not listed in section 3 are deleted, not hidden. Production holds no real data in them, so dropping their tables loses nothing. Remove **one feature per change**, so the build stays green and a mistake is easy to find.
+The owner decided (specs/spec-structure.md section 9) that features not listed in section 3 are deleted, not hidden. Production holds no real data in them, so dropping their tables loses nothing. Remove **one feature per change**, so the build stays green and a mistake is easy to find.
 
 ## 1. Confirm the target
 
-- The feature must be absent from `spec-structure.md` section 3. If it is listed there, or another kept feature depends on it, stop and ask the owner.
+- The feature must be absent from `specs/spec-structure.md` section 3. If it is listed there, or another kept feature depends on it, stop and ask the owner.
 - List everything it owns before deleting anything:
 
 ```bash

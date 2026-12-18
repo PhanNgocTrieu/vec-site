@@ -2,8 +2,7 @@
 
 Trang công khai song ngữ (tiếng Anh mặc định, tiếng Việt ở `/vi`) và khu quản lý nội bộ (`/admin`) cho Hội Thánh Vision English Church. Next.js (App Router), Supabase (Postgres, Auth), triển khai trên Vercel.
 
-- Lộ trình và các quyết định: [`specs/000-roadmap.md`](specs/000-roadmap.md).
-- Mỗi feature có `spec.md`, `plan.md`, `tasks.md` trong `specs/NNN-tên/`. Quy trình: skill [`sdd`](.claude/skills/sdd/process.md).
+- Nội dung cần làm và các quyết định: [`specs/spec-structure.md`](specs/spec-structure.md).
 - Quy tắc cho người và AI agent làm việc trong repo: [`CLAUDE.md`](CLAUDE.md).
 - Báo cáo công việc hằng ngày: [`reports/`](reports/).
 
@@ -137,7 +136,7 @@ Làm sau mỗi lần đổi cấu hình đăng nhập, và trước khi mời ng
 
 ## 8b. Khu quản trị
 
-Nội dung cần làm: `spec-structure.md`. Menu có 6 phần, mỗi phần thu gọn được (bấm tên phần), phần của trang đang mở tự mở; trên máy tính có nút ẩn menu ở đầu thanh trên. Phần không có mục nào với người đang đăng nhập thì ẩn.
+Nội dung cần làm: `specs/spec-structure.md`. Menu có 6 phần, mỗi phần thu gọn được (bấm tên phần), phần của trang đang mở tự mở; trên máy tính có nút ẩn menu ở đầu thanh trên. Phần không có mục nào với người đang đăng nhập thì ẩn.
 
 - **Dashboard** (`/admin`).
 - **Management**: Tín hữu (`/admin/people`), Tổng quan tài chính, Sổ quỹ, Báo cáo tài chính, Cài đặt tài chính.

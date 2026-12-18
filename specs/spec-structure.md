@@ -132,7 +132,7 @@ Chỉ gồm các mục dưới đây. Mỗi mục ghi trạng thái so với cod
 | **Members** | Tất cả thành viên trong Hội Thánh | [có sẵn] `/admin/people` |
 | **Ban lãnh đạo (Leader Team)** | Quản lý thông tin ban lãnh đạo: Head Unit, Core Team và Staffs; là thành viên được bổ nhiệm vai trò khác (phần Roles); quản lý danh sách thông tin về vai trò của các staff | [mới] |
 | **Quỹ** | Quỹ tự trị, Quỹ truyền giáo, Quỹ kêu gọi; nhập xuất In/Out theo từng quỹ, có **người dâng** và **biên nhận** (chứng từ); xuất báo cáo quỹ kèm diagram/chart. Không có bình luận, duyệt báo cáo | [một phần] `/admin/finance` (sổ thu chi, báo cáo); biểu đồ: [mới] |
-| **Departments** | Quản trị thành viên ban ngành: Worship Team, Media Team, Translating Team, Treasurer Team (thông tin, **giờ nhóm** và kế hoạch của từng ban); ban mới được thêm vào khi tạo ở Functions → Departments. Một người tham gia bao nhiêu ban cũng được | [một phần] `/admin/departments`; kế hoạch của ban: [mới] |
+| **Departments** | Quản trị thành viên ban ngành: Worship Team, Media Team, Translating Team, Treasurer Team (thông tin, **giờ nhóm** của từng ban); ban mới được thêm vào khi tạo ở Functions → Departments. Một người tham gia bao nhiêu ban cũng được. Không có kế hoạch riêng: dùng Events | [có sẵn] `/admin/departments` |
 | **Events** | Quản lý sự kiện diễn ra (thêm, xóa, sửa): tạo nội dung, quản lý danh sách. Không có đăng ký tham dự | [có sẵn] `/admin/events` |
 | **Cell groups** | Quản lý danh sách nhóm nhỏ, **giờ nhóm** của từng nhóm. Một người tham gia bao nhiêu nhóm cũng được | [có sẵn] `/admin/cell-groups` |
 | **Documents** | Tạo, quản lý, phân loại, xuất tài liệu. Gồm hai phần: (1) **các văn bản của Hội Thánh** (Programs, Appeal...); (2) **các bản ghi được tạo**: Meeting notes, Department notes, Cell group notes... (ghi nội dung, lưu được, xuất PDF để lưu hoặc gửi; thay cho mục Meetings) | [mới] |
@@ -340,6 +340,10 @@ tests/unit/                           # [bỏ]
 13. Không giới hạn số nhóm / ban ngành mỗi người.
 14. Giờ nhóm: giữ, sửa ở trang quản trị của từng ban ngành / nhóm nhỏ.
 15. Quỹ: giữ người dâng và biên nhận (chứng từ).
+16. Departments **không có kế hoạch** (plan/visit bỏ hẳn): Events thay cho kế hoạch.
+17. Post, Ministries, Resources: làm **trang quản trị trước** (nhập nội dung song ngữ), hiển thị trên public page sau.
+18. Public page "Coming soon": **để sau**, khi admin xong.
+19. Thứ tự làm: nền tảng trước (menu theo mục 3, Invoice thành mục riêng, xóa người dùng, trang Tài khoản: vi/en, đổi email, ảnh đại diện), rồi các mục mới khác.
 
 Lưu ý thêm mục Documents bao gồm 2 cái:
 - các văn bản của Hội Thánh
