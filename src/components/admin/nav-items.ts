@@ -10,6 +10,7 @@ export type NavKey =
     | "departments"
     | "events"
     | "cellGroups"
+    | "calendar"
     | "expenseRequests"
     | "functionsDepartments"
     | "users";
@@ -94,6 +95,13 @@ export const NAV_ITEMS: readonly (NavItem & {
         href: "/admin/cell-groups",
         section: "management",
         permission: "groups.view",
+    },
+    // Events and weekly meeting times by month, view only (3.3).
+    {
+        key: "calendar",
+        href: "/admin/calendar",
+        section: "operation",
+        permission: ["events.view", "groups.view"],
     },
     // Requests from departments and cell groups, approved by the leadership (3.4).
     {

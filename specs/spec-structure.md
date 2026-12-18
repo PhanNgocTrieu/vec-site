@@ -144,7 +144,7 @@ Chỉ gồm các mục dưới đây. Mỗi mục ghi trạng thái so với cod
 | **Post** | Bài viết đưa ra public page: danh sách bài viết, sắp xếp thời gian đăng, tạo nội dung (poster, bài giảng, nhạc...) | [mới] |
 | **Ministries** | Thông tin mục vụ; sự kiện, hoạt động của mục vụ; thêm/sửa/xóa nội dung; lịch đăng mục vụ lên public page; danh sách mục vụ của Hội Thánh | [mới] |
 | **Resources** | Sermons, Books, ... (liên quan public page) | [mới] |
-| **Calendar** | Xem các sự kiện theo lịch để tránh xung đột, nắm lịch trình của Hội Thánh | [mới] |
+| **Calendar** | Xem các sự kiện theo lịch để tránh xung đột, nắm lịch trình của Hội Thánh | [có sẵn] `/admin/calendar` |
 
 ### 3.4 Invoice  [một phần]
 

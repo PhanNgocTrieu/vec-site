@@ -265,7 +265,8 @@
                 "settings": "Settings"
             },
             "events": "Events",
-            "functionsDepartments": "Department list"
+            "functionsDepartments": "Department list",
+            "calendar": "Calendar"
         },
         "breadcrumb": "Breadcrumb",
         "toastClose": "Close",
@@ -1372,6 +1373,29 @@
             "archived": "Archived",
             "actions": "Actions",
             "emptyBody": "Add the first department with the button above."
+        }
+    },
+    "Calendar": {
+        "title": "Calendar",
+        "intro": "Events and the weekly meetings of departments and cell groups, to avoid clashes. To change something, open its page.",
+        "monthNav": "Choose the month",
+        "previous": "Previous month",
+        "next": "Next month",
+        "thisMonth": "This month",
+        "hint": "Click an item to see it; double-click to open its page.",
+        "selected": "Selected item",
+        "close": "Close",
+        "today": "today",
+        "empty": "Nothing this month.",
+        "kinds": {
+            "event": "Event",
+            "ministry": "Department meeting",
+            "small_group": "Cell group meeting"
+        },
+        "open": {
+            "event": "Open the event",
+            "ministry": "Open the department",
+            "small_group": "Open the cell group"
         }
     }
 }

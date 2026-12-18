@@ -265,7 +265,8 @@
                 "settings": "Cài đặt"
             },
             "events": "Sự kiện",
-            "functionsDepartments": "Danh mục ban ngành"
+            "functionsDepartments": "Danh mục ban ngành",
+            "calendar": "Lịch"
         },
         "breadcrumb": "Đường dẫn",
         "toastClose": "Đóng",
@@ -1372,6 +1373,29 @@
             "archived": "Đã lưu trữ",
             "actions": "Thao tác",
             "emptyBody": "Thêm ban ngành đầu tiên bằng nút ở trên."
+        }
+    },
+    "Calendar": {
+        "title": "Lịch",
+        "intro": "Sự kiện và giờ nhóm hằng tuần của ban ngành, nhóm nhỏ, để tránh trùng lịch. Muốn sửa thì mở trang của mục đó.",
+        "monthNav": "Chọn tháng",
+        "previous": "Tháng trước",
+        "next": "Tháng sau",
+        "thisMonth": "Tháng này",
+        "hint": "Bấm một lần để xem; bấm đúp để mở trang của mục đó.",
+        "selected": "Mục đang chọn",
+        "close": "Đóng",
+        "today": "hôm nay",
+        "empty": "Tháng này chưa có gì.",
+        "kinds": {
+            "event": "Sự kiện",
+            "ministry": "Giờ nhóm ban ngành",
+            "small_group": "Giờ nhóm nhỏ"
+        },
+        "open": {
+            "event": "Mở sự kiện",
+            "ministry": "Mở ban ngành",
+            "small_group": "Mở nhóm nhỏ"
         }
     }
 }
