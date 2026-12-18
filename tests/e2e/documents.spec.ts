@@ -6,6 +6,7 @@ import { signInAs } from "./helpers/supabase-session";
 // Documents (spec 3.2, decision 21): uploaded files in two parts with categories. Head
 // Unit / Core Team upload, edit and delete; Staff read and download.
 test.skip(!process.env.SUPABASE_SECRET_KEY, "needs Supabase local");
+// DoneToast drops `?done=` from the URL at once, so it is optional in URL checks.
 
 const PDF = Buffer.from(
     "%PDF-1.4\n1 0 obj << >> endobj\ntrailer << >>\n%%EOF\n",
@@ -47,7 +48,9 @@ test("upload a record, find it, download it, edit and delete it", async ({
     });
     await page.getByLabel("Ngày").fill("2026-12-06");
     await page.getByRole("button", { name: "Tải lên" }).click();
-    await expect(page).toHaveURL(/part=record&done=added/);
+    await expect(page).toHaveURL(
+        /\/admin\/documents\?part=record(&done=added)?$/,
+    );
     const row = page.locator("[data-document]:visible").filter({
         hasText: title,
     });
@@ -77,7 +80,9 @@ test("upload a record, find it, download it, edit and delete it", async ({
         .getByRole("alertdialog")
         .getByRole("button", { name: "Xoá" })
         .click();
-    await expect(page).toHaveURL(/part=record&done=deleted/);
+    await expect(page).toHaveURL(
+        /\/admin\/documents\?part=record(&done=deleted)?$/,
+    );
     expect(
         queryLocal<{ n: number }>(
             `select count(*)::int as n from storage.objects where bucket_id = 'documents'

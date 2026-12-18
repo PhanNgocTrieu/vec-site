@@ -32,7 +32,7 @@ async function expectSignedOut(page: Page) {
     await expect(page).toHaveURL(/\/admin\/login$/);
 }
 
-test("switching the language in the header after the session was revoked goes to the login page", async ({
+test("switching the language in the menu after the session was revoked goes to the login page", async ({
     page,
     context,
     baseURL,
@@ -52,6 +52,9 @@ test("switching the language in the header after the session was revoked goes to
         await expect(
             page.getByRole("heading", { name: "Dashboard" }),
         ).toBeVisible();
+        // The switch is at the bottom of the sidebar, in the drawer on phones.
+        const openMenu = page.getByRole("button", { name: "Open menu" });
+        if (await openMenu.isVisible()) await openMenu.click();
         await page.getByRole("button", { name: "Tiếng Việt" }).click();
         await expectSignedOut(page);
         // Nothing was saved.

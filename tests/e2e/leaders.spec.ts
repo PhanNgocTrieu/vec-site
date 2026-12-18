@@ -6,6 +6,7 @@ import { signInAs } from "./helpers/supabase-session";
 // Roles (Functions) and the leader team (Management): spec 3.2, 3.5, decision 20.
 // Organisation information only; Staff read, Head Unit / Core Team write.
 test.skip(!process.env.SUPABASE_SECRET_KEY, "needs Supabase local");
+// DoneToast drops `?done=` from the URL at once, so it is optional in URL checks.
 
 test("a role is added, a member appointed, edited and taken off; a role in use stays", async ({
     page,
@@ -21,7 +22,7 @@ test("a role is added, a member appointed, edited and taken off; a role in use s
     await page.getByLabel("Name in English").fill(role);
     await page.getByLabel("Order in the list").fill("900");
     await page.getByRole("button", { name: "Add role" }).click();
-    await expect(page).toHaveURL(/\/admin\/functions\/roles\?done=added$/);
+    await expect(page).toHaveURL(/\/admin\/functions\/roles(\?done=added)?$/);
     await expect(
         page.locator("[data-role]:visible").filter({ hasText: role }),
     ).toBeVisible();
@@ -74,7 +75,7 @@ test("a role is added, a member appointed, edited and taken off; a role in use s
             .getByRole("alertdialog")
             .getByRole("button", { name: "Take off" })
             .click();
-        await expect(page).toHaveURL(/\/admin\/leaders\?done=removed$/);
+        await expect(page).toHaveURL(/\/admin\/leaders(\?done=removed)?$/);
         await expect(page.getByRole("region", { name: role })).toHaveCount(0);
 
         // Now nobody holds it: deleted.
@@ -85,7 +86,7 @@ test("a role is added, a member appointed, edited and taken off; a role in use s
             .getByRole("button", { name: "Delete" })
             .click();
         await expect(page).toHaveURL(
-            /\/admin\/functions\/roles\?done=deleted$/,
+            /\/admin\/functions\/roles(\?done=deleted)?$/,
         );
     } finally {
         queryLocal(
@@ -118,7 +119,10 @@ test("Staff read the leader team and the roles in Vietnamese, without changing t
         0,
     );
     await page.goto("/admin/functions/roles");
-    await expect(page.locator("[data-role]:visible")).toHaveCount(5);
+    // The five seeded roles (the other project may be adding a fake one meanwhile).
+    await expect(
+        page.locator("[data-role]:visible").filter({ hasNotText: "Fake role" }),
+    ).toHaveCount(5);
     await expect(page.getByRole("link", { name: "Thêm vai trò" })).toHaveCount(
         0,
     );
