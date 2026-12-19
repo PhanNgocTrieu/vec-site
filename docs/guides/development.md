@@ -33,12 +33,14 @@ Xem một trang mà không cần chụp ảnh: `pnpm check:ui <đường dẫn> 
 
 ## 3. Quy trình đóng góp
 
-1. Tạo nhánh từ `main` mới nhất. `main` được bảo vệ: không commit thẳng, không force-push.
+Nhánh: `main → develop → feature/...`. Chỉ `main` được bảo vệ; `develop` merge tự do.
+
+1. Tạo nhánh `feature/...` từ `develop` mới nhất.
 2. Thay đổi schema chỉ qua migration trong `supabase/migrations/`, kèm RLS và test pgTAP; không sửa tay trên dashboard.
 3. Chạy các bước ở [Kiểm thử](#2-kiểm-thử).
-4. Mở PR. Mỗi PR có bản preview Vercel nối với Supabase **staging**.
-5. Merge khi job CI **"Lint, test and build"** xanh. Production tự deploy và tự áp migration; bản staging cho tester cũng tự cập nhật ([`deployment.md`](deployment.md#3-quy-trình-deploy)).
-6. Sau khi merge, cập nhật `main` ở máy trong một bước: `git fetch && git switch -C main origin/main`.
+4. Mở PR vào `develop`. CI chạy cho PR này; mỗi PR có bản preview Vercel nối với Supabase **staging**. Merge vào `develop` khi CI xanh.
+5. Khi cần đưa lên production: mở PR `develop → main`, merge bằng **merge commit** (không squash) khi job CI **"Lint, test and build"** xanh. Production tự deploy và tự áp migration; bản staging cho tester cũng tự cập nhật ([`deployment.md`](deployment.md#3-quy-trình-deploy)).
+6. Sau khi merge, cập nhật nhánh ở máy trong một bước: `git fetch && git switch -C develop origin/develop`.
 
 ## 4. Quy ước
 
