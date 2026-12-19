@@ -67,7 +67,7 @@ export default async function PlansPage({
     const [plans, tasks, subs] = await Promise.all([
         supabase
             .from("plans")
-            .select("id, title_en, title_vi, starts_at, ends_at")
+            .select("id, title_en, title_vi, location, starts_at, ends_at")
             .order("starts_at"),
         supabase
             .from("plan_tasks")
@@ -102,6 +102,7 @@ export default async function PlansPage({
         return {
             id: p.id,
             title: planTitle(p, locale),
+            location: p.location,
             startsAt: p.starts_at,
             endsAt: p.ends_at,
             tasks: own.length,

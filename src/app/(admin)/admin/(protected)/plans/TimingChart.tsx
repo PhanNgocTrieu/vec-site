@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { formatEventTime } from "@/lib/events/time";
 import { cn } from "@/lib/utils";
-import Link from "next/link";
+import { PlanChartDetails } from "./PlanChartDetails";
 
 export type ChartTask = {
     id: string;
@@ -17,6 +17,7 @@ export type ChartPlan = {
     title: string;
     startsAt: string;
     endsAt: string;
+    location: string | null;
     /** 0-100, or null when the plan has no task yet. */
     progress: number | null;
     tasks: ChartTask[];
@@ -34,7 +35,7 @@ function fraction(iso: string, year: number): number {
 
 // Name column, % done, assigned to, then the twelve months.
 const GRID =
-    "grid grid-cols-[minmax(9rem,1fr)_3.5rem_7rem_repeat(12,minmax(2.75rem,1fr))]";
+    "grid grid-cols-[minmax(15rem,1.6fr)_3.5rem_11rem_repeat(12,minmax(2.75rem,1fr))]";
 
 /**
  * Timing chart (spec decision 29): a one-year Gantt. One row per plan with its bar over the
@@ -140,7 +141,7 @@ export async function TimingChart({
                     <div
                         role="table"
                         aria-label={t("chart.title", { year })}
-                        className="min-w-[56rem] text-sm"
+                        className="min-w-[68rem] text-sm"
                     >
                         <div role="rowgroup">
                             <div
@@ -200,25 +201,23 @@ export async function TimingChart({
                                     >
                                         <span
                                             role="cell"
-                                            className="flex flex-col justify-center px-3 py-1"
+                                            className="flex min-w-0 flex-col justify-center px-3 py-1"
                                         >
-                                            <Link
-                                                href={`/admin/plans/${p.id}`}
-                                                className="text-heading font-semibold underline-offset-4 hover:underline"
-                                            >
-                                                {p.title}
-                                            </Link>
-                                            <span className="text-ink-muted text-xs">
-                                                {formatEventTime(
+                                            <PlanChartDetails
+                                                id={p.id}
+                                                title={p.title}
+                                                startsAt={formatEventTime(
                                                     p.startsAt,
                                                     locale,
-                                                )}{" "}
-                                                →{" "}
-                                                {formatEventTime(
+                                                )}
+                                                endsAt={formatEventTime(
                                                     p.endsAt,
                                                     locale,
                                                 )}
-                                            </span>
+                                                location={p.location}
+                                                progress={p.progress}
+                                                tasks={p.tasks.length}
+                                            />
                                         </span>
                                         <span
                                             role="cell"
@@ -241,9 +240,12 @@ export async function TimingChart({
                                         >
                                             <span
                                                 role="cell"
-                                                className="flex items-center px-3 py-1 pl-6"
+                                                title={task.title}
+                                                className="flex min-w-0 items-center px-3 py-1 pl-6"
                                             >
-                                                {task.title}
+                                                <span className="truncate">
+                                                    {task.title}
+                                                </span>
                                             </span>
                                             <span
                                                 role="cell"
@@ -253,9 +255,12 @@ export async function TimingChart({
                                             </span>
                                             <span
                                                 role="cell"
-                                                className="text-ink-muted flex items-center px-2 text-xs"
+                                                title={task.pic ?? undefined}
+                                                className="text-ink-muted flex min-w-0 items-center px-2 text-xs"
                                             >
-                                                {task.pic}
+                                                <span className="truncate">
+                                                    {task.pic}
+                                                </span>
                                             </span>
                                             {track(p, "task")}
                                         </div>
