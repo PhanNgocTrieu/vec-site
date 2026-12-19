@@ -1,6 +1,7 @@
 # Website cho Hội Thánh (Vision English Church)
 
 > Trạng thái: **bản nháp v0.3 (2026-12-17), chờ chủ dự án duyệt.** Nhánh: `Whole-restructuring`.
+> v0.5 (2026-12-18): lưu giữ dữ liệu: xóa hồ sơ thành viên đã ngừng sinh hoạt 1 năm, nhật ký giữ 6 tháng rồi tải về và xóa bằng tay, quỹ không xóa (quyết định 24–26).
 > v0.4: chốt hết câu hỏi mục 9: Events chỉ ở Management; giữ `/admin/account`; nút vi/en ở thanh bên; Users chỉ xóa khỏi danh sách (không khóa).
 > v0.3: đưa các câu trả lời của chủ dự án (mục 9) vào thân tài liệu: xóa hẳn tính năng cũ, public "coming soon", bỏ Settings → Database, Users khóa và xóa, Meetings gộp vào Documents, Events tách hai vai trò.
 > v0.2: chỉ giữ các tính năng có trong bản gốc của chủ dự án; bỏ mọi tính năng thêm vào (plans, visits, điểm danh, gia đình, sơ đồ tổ chức...).
@@ -72,14 +73,14 @@ Các file liên quan: `src/lib/supabase/{env,server,browser,admin,proxy}.ts`, `s
 - Lỗi đăng nhập có sẵn: `code_invalid`, `link_invalid`, `not_invited`, `disabled`, `google_failed`, `session_ended`.
 - **Mẫu email song ngữ**: `supabase/templates/invite.html` (thư mời) và `magic_link.html` (mã đăng nhập), đổi nội dung theo `user_metadata.locale`.
 - Gửi email từ server (`src/lib/email.ts`): Resend trên Vercel, Mailpit ở máy; thiếu khóa trên Vercel thì báo lỗi rõ.
-- Supabase cloud (staging, production) cài tay trong dashboard: tắt sign-up, bật Confirm email, OTP 6 số / 600 giây, SMTP Resend, dán mẫu email, Site URL và Redirect URLs (chi tiết: `README.md` mục 7).
+- Supabase cloud (staging, production) cài tay trong dashboard: tắt sign-up, bật Confirm email, OTP 6 số / 600 giây, SMTP Resend, dán mẫu email, Site URL và Redirect URLs (chi tiết: `docs/guides/deployment.md` mục 5).
 - Kết thúc phiên khi người dùng bị xóa khỏi danh sách: `src/lib/auth/session.ts` (phần cắt phiên ngay làm lại cùng Settings → Users).
 
 ### 2.4 Phân quyền và bảo mật (bắt buộc giữ)
 
 - **RLS bật trên mọi bảng**, mỗi bảng mới có policy và test RLS (pgTAP) trong cùng migration/PR.
 - Kiểm tra quyền **ở cả server**: `requirePermission()`, `requireActiveUser()`, `checkPermission()` trong `src/lib/auth/permissions.ts`. Mọi trang admin và server action đều gọi một trong các hàm này; không chỉ ẩn giao diện.
-- Ghi `audit_log` (ở database) cho mọi thêm/sửa/xóa trên dữ liệu thành viên và quỹ.
+- Ghi `audit_log` (ở database) cho mọi thêm/sửa/xóa trên dữ liệu thành viên và quỹ. Nhật ký giữ 6 tháng, sau đó System admin tải về rồi xóa bằng tay (quyết định 25).
 - Dữ liệu tôn giáo là dữ liệu nhạy cảm theo luật Việt Nam: không lộ danh sách, thông tin liên lạc ra trang công khai.
 - Không có dữ liệu thật trong repo; dữ liệu giả chỉ trong `fake-data/`, không bao giờ nạp vào production (`pnpm check:no-fake-data`).
 
@@ -129,7 +130,7 @@ Chỉ gồm các mục dưới đây. Mỗi mục ghi trạng thái so với cod
 
 | Mục | Mô tả | Trạng thái |
 |---|---|---|
-| **Members** | Tất cả thành viên trong Hội Thánh | [có sẵn] `/admin/people` |
+| **Members** | Tất cả thành viên trong Hội Thánh. **Xóa hồ sơ** người đã ngừng sinh hoạt từ 1 năm trở lên (quyết định 24) | [có sẵn] `/admin/people`; xóa hồ sơ [mới] |
 | **Ban lãnh đạo (Leader Team)** | Quản lý thông tin ban lãnh đạo: Head Unit, Core Team và Staffs; là thành viên được bổ nhiệm vai trò khác (phần Roles); quản lý danh sách thông tin về vai trò của các staff | [có sẵn] `/admin/leaders` |
 | **Quỹ** | Quỹ tự trị, Quỹ truyền giáo, Quỹ kêu gọi; nhập xuất In/Out theo từng quỹ, có **người dâng** và **biên nhận** (chứng từ); xuất báo cáo quỹ kèm diagram/chart. Không có bình luận, duyệt báo cáo | [có sẵn] `/admin/finance` (sổ thu chi, báo cáo, biểu đồ theo quỹ trong báo cáo quý/năm và bản in PDF) |
 | **Departments** | Quản trị thành viên ban ngành: Worship Team, Media Team, Translating Team, Treasurer Team (thông tin, **giờ nhóm** của từng ban); ban mới được thêm vào khi tạo ở Functions → Departments. Một người tham gia bao nhiêu ban cũng được. Không có kế hoạch riêng: dùng Events | [có sẵn] `/admin/departments` |
@@ -195,6 +196,7 @@ typedef enum {
 
 ### 3.6 Settings (chỉ System admin)
 
+- **Nhật ký (Audit log)**: chỉ để **sao lưu và dọn** nhật ký quá 6 tháng, không xem từng dòng (trang xem nhật ký đã bỏ). Liệt kê theo tháng các tháng đã quá 6 tháng; mỗi tháng có nút **Tải xuống (CSV)**, rồi nút **Xóa** (chỉ bật sau khi đã tải tháng đó, có hộp xác nhận). Khi có nhật ký quá 6 tháng, Dashboard của System admin hiện **cảnh báo** dẫn tới trang này. Không tự động xóa. [mới] (quyết định 25)
 - **Users**: quản lý danh sách người được mời vào admin. Email không có trong danh sách thì không vào được. Mời, sửa, **xóa khỏi danh sách**: người bị xóa không đăng nhập được nữa và phiên đang mở bị kết thúc ngay; muốn vào lại thì mời lại. [có sẵn] `/admin/users` (gồm cả xóa khỏi danh sách).
 
 ### 3.7 Tài khoản (mọi người dùng admin)
@@ -336,7 +338,7 @@ tests/unit/                           # [bỏ]
 ### Chốt 2026-12-18
 
 11. Database **làm lại từ đầu** bằng một migration nền (xem mục 1).
-12. Bỏ: ghi chú mục vụ, bình luận nhóm, xuất/xóa hồ sơ theo yêu cầu (hồ sơ chỉ có thông tin cơ bản), bình luận và duyệt báo cáo quỹ, đăng ký tham dự sự kiện.
+12. Bỏ: ghi chú mục vụ, bình luận nhóm, xuất/xóa hồ sơ theo yêu cầu (hồ sơ chỉ có thông tin cơ bản; xóa hồ sơ người đã rời Hội Thánh: xem quyết định 24), bình luận và duyệt báo cáo quỹ, đăng ký tham dự sự kiện.
 13. Không giới hạn số nhóm / ban ngành mỗi người.
 14. Giờ nhóm: giữ, sửa ở trang quản trị của từng ban ngành / nhóm nhỏ.
 15. Quỹ: giữ người dâng và biên nhận (chứng từ).
@@ -352,6 +354,17 @@ tests/unit/                           # [bỏ]
 21. Documents: **chỉ tải file** cho cả hai phần (văn bản của Hội Thánh và các bản ghi), có tên và phân loại; không soạn nội dung trong trang.
 22. Post, Ministries, Resources: **song ngữ, có lịch đăng**. Post: tiêu đề và nội dung en/vi, loại (thông báo, poster, bài giảng, nhạc), ảnh bìa, ngày đăng (hẹn giờ được). Ministries: tên và mô tả en/vi, ảnh, ban ngành liên quan, ngày đăng. Resources: Sermons (tiêu đề, người giảng, ngày, link video/audio, tóm tắt) và Books (tên, tác giả, link hoặc file). Quyền mới `content.manage` cho mọi position. Public page hiển thị sau.
 23. Calendar: lịch tháng gồm sự kiện (Events) và giờ nhóm hằng tuần của ban ngành, nhóm nhỏ; chỉ xem. **Bấm đúp** vào một mục thì mở trang chứa nó (sự kiện, ban ngành, nhóm nhỏ) để sửa ở đó; không sửa trên lịch.
+
+### Chốt 2026-12-18 (lưu giữ dữ liệu)
+
+24. **Xóa hồ sơ thành viên**: người giữ `members.manage` (Head Unit, Core Team Leader, Core Team, System admin) được xóa hồ sơ của người **đã ngừng sinh hoạt từ 1 năm trở lên**. Không tự động xóa.
+    - Thêm cột ngày ngừng sinh hoạt (`inactive_since`): tự ghi khi trạng thái đổi từ "đang sinh hoạt" sang trạng thái khác, tự xóa khi người đó sinh hoạt lại.
+    - Nút **Xóa** chỉ hiện trên hồ sơ đủ điều kiện, có hộp xác nhận; server kiểm tra lại điều kiện.
+    - Không xuất riêng hồ sơ trước khi xóa (mục đích là không giữ dữ liệu của người đã rời đi); nhật ký ghi lại việc xóa và nội dung lúc xóa, theo quy tắc giữ 6 tháng (quyết định 25).
+    - Dữ liệu đi kèm: danh sách nhóm/ban của người đó bị xóa theo; giao dịch quỹ người đó đã dâng **giữ nguyên số tiền**, chỉ bỏ liên kết người dâng.
+    - Hồ sơ đang gắn với một tài khoản admin: phải xóa tài khoản ở Settings → Users trước.
+25. **Nhật ký (audit log) giữ 6 tháng**. Quá 6 tháng: Dashboard của System admin hiện cảnh báo; System admin báo cho mọi người, tải về từng tháng (CSV) ở Settings → Nhật ký, lưu file vào repo **private** `vec-priv-docs` (làm ngoài hệ thống), rồi bấm Xóa tháng đó. Không tự động xóa. Chỉ hàm xóa này được phép xóa nhật ký; mọi cách sửa/xóa khác vẫn bị chặn.
+26. **Quỹ giữ nguyên**: không xóa giao dịch quỹ, kể cả giao dịch đã hủy hay đã cũ (mục 2.5).
 
 Lưu ý thêm mục Documents bao gồm 2 cái:
 - các văn bản của Hội Thánh
