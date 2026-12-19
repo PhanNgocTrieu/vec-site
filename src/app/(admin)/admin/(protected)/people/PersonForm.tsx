@@ -9,6 +9,7 @@ import { useForm } from "react-hook-form";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { NativeSelect } from "@/components/ui/native-select";
 import { ACTIVITIES, FAITHS, GENDERS } from "@/lib/members/filter";
 import {
     ADDRESS_MAX,
@@ -142,9 +143,9 @@ export function PersonForm({
                 {t(`fields.${name}`)}
                 {required && <span aria-hidden> *</span>}
             </Label>
-            <select
+            <NativeSelect
                 id={name}
-                className={`${FIELD} h-10`}
+                className="w-full"
                 aria-required={required || undefined}
                 {...describe(name)}
                 {...register(name)}
@@ -155,7 +156,7 @@ export function PersonForm({
                         {t(`${name}.${o}`)}
                     </option>
                 ))}
-            </select>
+            </NativeSelect>
             {error(name)}
         </div>
     );

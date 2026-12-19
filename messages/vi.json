@@ -283,6 +283,12 @@
         "languages": {
             "en": "English",
             "vi": "Tiếng Việt"
+        },
+        "version": "Phiên bản {version}",
+        "versionTitle": "Phiên bản của hệ thống",
+        "theme": {
+            "toDark": "Chuyển sang chế độ tối",
+            "toLight": "Chuyển sang chế độ sáng"
         }
     },
     "Login": {

@@ -8,6 +8,7 @@ import { useForm } from "react-hook-form";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { NativeSelect } from "@/components/ui/native-select";
 import { GENDERS } from "@/lib/members/filter";
 import {
     myDetailsSchema,
@@ -144,9 +145,9 @@ export function MyDetailsForm({
                 {text("otherName", OTHER_NAME_MAX)}
                 <div className="flex flex-col gap-2">
                     <Label htmlFor={id("gender")}>{tm("fields.gender")}</Label>
-                    <select
+                    <NativeSelect
                         id={id("gender")}
-                        className={`${FIELD} h-10`}
+                        className="w-full"
                         {...describe("gender")}
                         {...register("gender")}
                     >
@@ -156,7 +157,7 @@ export function MyDetailsForm({
                                 {tm(`gender.${g}`)}
                             </option>
                         ))}
-                    </select>
+                    </NativeSelect>
                     {error("gender")}
                 </div>
                 {text("birthDate", 10, { type: "date", autoComplete: "bday" })}

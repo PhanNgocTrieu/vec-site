@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { NativeSelect } from "@/components/ui/native-select";
 import { Suspense } from "react";
 import { UserPlus } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -15,7 +16,6 @@ import { EmptyState } from "@/components/admin/EmptyState";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { InitialsAvatar } from "@/components/ui/initials-avatar";
 import { avatarSrc } from "@/lib/users/avatar";
-import { NATIVE_FIELD } from "@/components/ui/native-field";
 import {
     Table,
     TableBody,
@@ -161,19 +161,14 @@ export default async function UsersPage({
             <label htmlFor={id} className="text-sm font-medium">
                 {label}
             </label>
-            <select
-                id={id}
-                name={id}
-                defaultValue={value ?? ""}
-                className={`${NATIVE_FIELD} h-10`}
-            >
+            <NativeSelect id={id} name={id} defaultValue={value ?? ""}>
                 <option value="">{t("all")}</option>
                 {options.map((o) => (
                     <option key={o.value} value={o.value}>
                         {o.label}
                     </option>
                 ))}
-            </select>
+            </NativeSelect>
         </div>
     );
 

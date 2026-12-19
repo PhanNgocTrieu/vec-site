@@ -10,7 +10,7 @@ import { PersonPicker } from "@/components/admin/people/PersonPicker";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { NATIVE_FIELD } from "@/components/ui/native-field";
+import { NativeSelect } from "@/components/ui/native-select";
 import {
     LEADER_TITLE_MAX,
     leaderSchema,
@@ -125,9 +125,9 @@ export function LeaderForm({
             )}
             <div className="flex flex-col gap-2">
                 <Label htmlFor={field("roleId")}>{t("fields.role")}</Label>
-                <select
+                <NativeSelect
                     id={field("roleId")}
-                    className={`${NATIVE_FIELD} h-10 w-full`}
+                    className="w-full"
                     {...invalid("roleId")}
                     {...register("roleId")}
                 >
@@ -137,7 +137,7 @@ export function LeaderForm({
                             {r.label}
                         </option>
                     ))}
-                </select>
+                </NativeSelect>
                 {error("roleId")}
             </div>
             <div className="flex flex-col gap-2">
@@ -157,9 +157,9 @@ export function LeaderForm({
                     <Label htmlFor={field("groupId")}>
                         {t("fields.group")}
                     </Label>
-                    <select
+                    <NativeSelect
                         id={field("groupId")}
-                        className={`${NATIVE_FIELD} h-10 w-full`}
+                        className="w-full"
                         {...register("groupId")}
                     >
                         <option value="">{t("noGroup")}</option>
@@ -168,7 +168,7 @@ export function LeaderForm({
                                 {g.label}
                             </option>
                         ))}
-                    </select>
+                    </NativeSelect>
                 </div>
                 <div className="flex flex-col gap-2">
                     <Label htmlFor={field("startedOn")}>

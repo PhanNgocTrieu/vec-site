@@ -283,6 +283,12 @@
         "languages": {
             "en": "English",
             "vi": "Tiếng Việt"
+        },
+        "version": "Version {version}",
+        "versionTitle": "Version of this system",
+        "theme": {
+            "toDark": "Switch to dark mode",
+            "toLight": "Switch to light mode"
         }
     },
     "Login": {

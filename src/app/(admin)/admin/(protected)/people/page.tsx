@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { NativeSelect } from "@/components/ui/native-select";
 import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -134,11 +135,11 @@ async function PeopleList({
             <label htmlFor={id} className="text-sm font-medium">
                 {label}
             </label>
-            <select
+            <NativeSelect
                 id={id}
                 name={id}
                 defaultValue={(filters[id] as string | undefined) ?? ""}
-                className={FIELD}
+                className="w-full"
             >
                 <option value="">{empty}</option>
                 {options.map((o) => (
@@ -146,7 +147,7 @@ async function PeopleList({
                         {o.label}
                     </option>
                 ))}
-            </select>
+            </NativeSelect>
         </div>
     );
     const nameSub = (p: (typeof people)[number]) =>

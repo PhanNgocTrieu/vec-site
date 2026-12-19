@@ -1,4 +1,5 @@
 import { LogOut } from "lucide-react";
+import { cookies } from "next/headers";
 import { getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { signOut } from "@/app/(admin)/admin/actions";
@@ -6,6 +7,8 @@ import { Button } from "@/components/ui/button";
 import { InitialsAvatar } from "@/components/ui/initials-avatar";
 import { avatarSrc } from "@/lib/users/avatar";
 import { SidebarToggle } from "./AdminShell";
+import { THEME_COOKIE } from "./nav-state";
+import { ThemeToggle } from "./ThemeToggle";
 import { MobileNav } from "./MobileNav";
 import type { NavItem } from "./nav-items";
 import { SidebarFooter } from "./SidebarFooter";
@@ -28,6 +31,7 @@ export async function AdminHeader({
     items: NavItem[];
 }) {
     const t = await getTranslations("Admin");
+    const dark = (await cookies()).get(THEME_COOKIE)?.value === "dark";
 
     return (
         <header
@@ -59,6 +63,7 @@ export async function AdminHeader({
                     <span className="sr-only">{t("accountLink")}</span>
                 </Link>
             </div>
+            <ThemeToggle initialDark={dark} />
             <form action={signOut}>
                 <Button type="submit" variant="outline" size="sm">
                     <LogOut aria-hidden />

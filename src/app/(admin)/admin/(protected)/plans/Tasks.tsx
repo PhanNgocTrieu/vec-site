@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { NativeSelect } from "@/components/ui/native-select";
 import { NATIVE_FIELD } from "@/components/ui/native-field";
 import { TaskFields } from "./TaskFields";
 import { TASK_STATUSES, type TaskStatus } from "@/lib/plans/progress";
@@ -201,9 +202,9 @@ function SubtaskRow({
                         <Label htmlFor={`${id}-who`}>
                             {t("subtask.assignee")}
                         </Label>
-                        <select
+                        <NativeSelect
                             id={`${id}-who`}
-                            className={cn(NATIVE_FIELD, "h-10 w-full")}
+                            className="w-full"
                             {...register("assigneeId")}
                         >
                             <option value="">{t("subtask.nobody")}</option>
@@ -212,7 +213,7 @@ function SubtaskRow({
                                     {m.label}
                                 </option>
                             ))}
-                        </select>
+                        </NativeSelect>
                     </div>
                     <div className="flex gap-2">
                         <Button
@@ -476,9 +477,9 @@ export function TaskCard({
             {canWork && !hasSubtasks && (
                 <div className="flex max-w-xs flex-col gap-1.5">
                     <Label htmlFor={`${id}-status`}>{t("task.status")}</Label>
-                    <select
+                    <NativeSelect
                         id={`${id}-status`}
-                        className={cn(NATIVE_FIELD, "h-10 w-full")}
+                        className="w-full"
                         value={status}
                         onChange={(e) =>
                             setStatus(e.target.value as TaskStatus)
@@ -489,7 +490,7 @@ export function TaskCard({
                                 {t(`task.statuses.${s}`)}
                             </option>
                         ))}
-                    </select>
+                    </NativeSelect>
                 </div>
             )}
             {!canWork && !hasSubtasks && (
@@ -605,9 +606,9 @@ export function TaskCard({
                             <Label htmlFor={`${id}-sw`}>
                                 {t("subtask.assignee")}
                             </Label>
-                            <select
+                            <NativeSelect
                                 id={`${id}-sw`}
-                                className={cn(NATIVE_FIELD, "h-10 w-full")}
+                                className="w-full"
                                 {...addSub.register("assigneeId")}
                             >
                                 <option value="">{t("subtask.nobody")}</option>
@@ -616,7 +617,7 @@ export function TaskCard({
                                         {m.label}
                                     </option>
                                 ))}
-                            </select>
+                            </NativeSelect>
                         </div>
                         <div className="flex gap-2">
                             <Button

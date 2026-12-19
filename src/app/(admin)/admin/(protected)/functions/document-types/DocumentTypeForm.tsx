@@ -8,7 +8,7 @@ import { useForm } from "react-hook-form";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { NATIVE_FIELD } from "@/components/ui/native-field";
+import { NativeSelect } from "@/components/ui/native-select";
 import {
     DOCUMENT_PARTS,
     DOCUMENT_TYPE_NAME_MAX,
@@ -99,10 +99,10 @@ export function DocumentTypeForm({
             )}
             <div className="flex max-w-60 flex-col gap-2">
                 <Label htmlFor="part">{t("fields.part")}</Label>
-                <select
+                <NativeSelect
                     id="part"
                     disabled={Boolean(typeId)}
-                    className={`${NATIVE_FIELD} h-10 w-full`}
+                    className="w-full"
                     {...register("part")}
                 >
                     {DOCUMENT_PARTS.map((p) => (
@@ -110,7 +110,7 @@ export function DocumentTypeForm({
                             {t(`parts.${p}`)}
                         </option>
                     ))}
-                </select>
+                </NativeSelect>
             </div>
             {(["nameVi", "nameEn"] as const).map((name) => (
                 <div key={name} className="flex flex-col gap-2">
