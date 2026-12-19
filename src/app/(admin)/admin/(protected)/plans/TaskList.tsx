@@ -1,21 +1,15 @@
-import Link from "next/link";
 import { ListChecks } from "lucide-react";
 import { getTranslations } from "next-intl/server";
-import {
-    DataTableCard,
-    RowCard,
-    RowCards,
-} from "@/components/admin/DataTableCard";
+import { DataTableCard, RowCards } from "@/components/admin/DataTableCard";
 import { EmptyState } from "@/components/admin/EmptyState";
-import { ProgressBar } from "@/components/admin/ProgressBar";
 import {
     Table,
     TableBody,
-    TableCell,
     TableHead,
     TableHeader,
     TableRow,
 } from "@/components/ui/table";
+import { TaskCardRow, TaskTableRow } from "./TaskRows";
 import type { TaskView } from "./Tasks";
 
 /**
@@ -76,31 +70,13 @@ export async function TaskList({
                     </TableHeader>
                     <TableBody>
                         {tasks.map((v) => (
-                            <TableRow key={v.id} data-task-row={v.id}>
-                                <TableCell className="max-w-72 font-medium">
-                                    <Link
-                                        href={href(v.id)}
-                                        title={v.title}
-                                        className="block truncate underline underline-offset-4"
-                                    >
-                                        {v.title}
-                                    </Link>
-                                </TableCell>
-                                <TableCell className="max-w-48 truncate">
-                                    {pic(v)}
-                                </TableCell>
-                                <TableCell className="tabular">
-                                    {subtasks(v)}
-                                </TableCell>
-                                <TableCell>
-                                    <ProgressBar
-                                        value={v.progress}
-                                        label={t("task.progressLabel", {
-                                            title: v.title,
-                                        })}
-                                    />
-                                </TableCell>
-                            </TableRow>
+                            <TaskTableRow
+                                key={v.id}
+                                task={v}
+                                href={href(v.id)}
+                                subtasksText={subtasks(v)}
+                                picText={pic(v)}
+                            />
                         ))}
                     </TableBody>
                 </Table>
@@ -108,28 +84,12 @@ export async function TaskList({
             cards={
                 <RowCards>
                     {tasks.map((v) => (
-                        <RowCard key={v.id}>
-                            <div
-                                data-task-row={v.id}
-                                className="flex flex-col gap-1"
-                            >
-                                <Link
-                                    href={href(v.id)}
-                                    className="font-semibold break-words underline underline-offset-4"
-                                >
-                                    {v.title}
-                                </Link>
-                                <p className="text-ink-muted text-sm">
-                                    {pic(v)} · {subtasks(v)}
-                                </p>
-                                <ProgressBar
-                                    value={v.progress}
-                                    label={t("task.progressLabel", {
-                                        title: v.title,
-                                    })}
-                                />
-                            </div>
-                        </RowCard>
+                        <TaskCardRow
+                            key={v.id}
+                            task={v}
+                            href={href(v.id)}
+                            summary={`${pic(v)} · ${subtasks(v)}`}
+                        />
                     ))}
                 </RowCards>
             }

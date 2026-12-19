@@ -171,6 +171,20 @@ test("a PIC works on their own task only; another reader only reads", async ({
     await signInAs(context, fakeUsers.staffNoResponsibility, baseURL!);
     await page.goto(`/admin/plans/${PLAN}`);
     await expect(page.locator("[data-task-row]:visible")).toHaveCount(2);
+    // The button opens the subtasks under the task, and closes them again.
+    const toggle = page
+        .getByRole("button", { name: "Show the subtasks of Rehearsals (fake)" })
+        .locator("visible=true");
+    await hydrated(page, "[data-task-row]");
+    await toggle.click();
+    await expect(page.locator("[data-subtask-list]:visible")).toContainText(
+        "First rehearsal (fake)",
+    );
+    await page
+        .getByRole("button", { name: "Hide the subtasks of Rehearsals (fake)" })
+        .locator("visible=true")
+        .click();
+    await expect(page.locator("[data-subtask-list]:visible")).toHaveCount(0);
     await page.goto(`/admin/plans/${PLAN}/tasks/${HALL_TASK}`);
     const own = page
         .locator("[data-task]")
