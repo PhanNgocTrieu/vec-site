@@ -1735,7 +1735,7 @@
         "tasksTitle": "Tasks",
         "tasksEmpty": {
             "title": "No tasks yet",
-            "body": "Add the first task below and choose who is in charge.",
+            "body": "Press + to add the first task and choose who is in charge.",
             "readOnly": "This plan has no tasks yet."
         },
         "fields": {
@@ -1754,8 +1754,6 @@
         "edit": "Edit",
         "delete": "Delete",
         "cancel": "Cancel",
-        "deleteHeading": "Delete this plan",
-        "deleteBody": "The plan, its tasks and subtasks are deleted for good.",
         "deletePlan": "Delete the plan",
         "deleteTitle": "Delete {title}?",
         "deleteConfirm": "The plan, its tasks and subtasks are deleted. This cannot be undone.",

@@ -10,6 +10,14 @@ import { ConfirmDelete } from "@/components/admin/ConfirmDelete";
 import { ProgressBar } from "@/components/admin/ProgressBar";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
+import {
+    Dialog,
+    DialogContent,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle,
+    DialogTrigger,
+} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { NativeSelect } from "@/components/ui/native-select";
@@ -72,8 +80,11 @@ function Message({ result }: { result: PlanResult | null }) {
     );
 }
 
-/** Add a task to a plan (plans.manage): title, description, deadline and PIC (the last two optional). */
-export function AddTaskForm({
+/**
+ * The "+" button of the Tasks card (plans.manage). It opens a popup to add a task: title,
+ * description, deadline and PIC (the last two optional). The popup closes when the task is saved.
+ */
+export function AddTaskDialog({
     planId,
     pics,
 }: {
@@ -83,6 +94,7 @@ export function AddTaskForm({
     const t = useTranslations("Plans");
     const router = useRouter();
     const id = useId();
+    const [open, setOpen] = useState(false);
     const [pending, startTransition] = useTransition();
     const [result, setResult] = useState<PlanResult | null>(null);
     const {
@@ -102,32 +114,62 @@ export function AddTaskForm({
             setResult(res);
             if (!res.ok) return;
             reset();
+            setOpen(false);
             router.refresh();
         });
     });
     return (
-        <form
-            onSubmit={onSubmit}
-            noValidate
-            aria-label={t("task.add")}
-            className="border-line bg-surface rounded-card flex flex-col gap-3 border p-4"
+        <Dialog
+            open={open}
+            onOpenChange={(next) => {
+                setOpen(next);
+                if (!next) setResult(null);
+            }}
         >
-            <h3 className="text-heading font-semibold">{t("task.add")}</h3>
-            <Message result={result} />
-            <TaskFields
-                id={id}
-                register={register}
-                control={control}
-                errors={errors}
-                pics={pics}
-            />
-            <div>
-                <Button type="submit" className="h-10 px-4" pending={pending}>
+            <DialogTrigger asChild>
+                <Button
+                    type="button"
+                    size="icon"
+                    aria-label={t("task.add")}
+                    title={t("task.add")}
+                >
                     <Plus aria-hidden />
-                    {t("task.addButton")}
                 </Button>
-            </div>
-        </form>
+            </DialogTrigger>
+            <DialogContent
+                closeLabel={t("chart.details.close")}
+                className="max-w-lg"
+                aria-describedby={undefined}
+            >
+                <DialogHeader>
+                    <DialogTitle>{t("task.add")}</DialogTitle>
+                </DialogHeader>
+                <form
+                    onSubmit={onSubmit}
+                    noValidate
+                    aria-label={t("task.add")}
+                    className="flex flex-col gap-3"
+                >
+                    <Message result={result} />
+                    <TaskFields
+                        id={id}
+                        register={register}
+                        control={control}
+                        errors={errors}
+                        pics={pics}
+                    />
+                    <DialogFooter>
+                        <Button
+                            type="submit"
+                            className="h-10 px-4"
+                            pending={pending}
+                        >
+                            {t("task.addButton")}
+                        </Button>
+                    </DialogFooter>
+                </form>
+            </DialogContent>
+        </Dialog>
     );
 }
 

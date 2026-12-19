@@ -47,8 +47,12 @@ test("a plan manager adds a plan with a task and subtasks; the PIC's progress sh
         await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
 
         // A task with its PIC.
-        await hydrated(page, "main form");
-        const add = page.getByRole("form", { name: "Add a task" });
+        await hydrated(page, 'main button[aria-label="Add a task"]');
+        // Adding always goes through a button: "+" opens a popup with the form.
+        await page.getByRole("button", { name: "Add a task" }).click();
+        const add = page.getByRole("dialog").getByRole("form", {
+            name: "Add a task",
+        });
         await add.getByLabel("Task").fill("Book the venue");
         await add
             .getByLabel("Person in charge (PIC)")
@@ -208,7 +212,9 @@ test("a PIC works on their own task only; another reader only reads", async ({
         )[0].status,
     ).toBe("done");
     // Not a manager: no way to add tasks, edit or delete the plan.
-    await expect(page.getByRole("form", { name: "Add a task" })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Add a task" })).toHaveCount(
+        0,
+    );
     await expect(
         page.getByRole("button", { name: "Delete the plan" }),
     ).toHaveCount(0);

@@ -10,6 +10,7 @@ export function DataTableCard({
     title,
     count,
     tools,
+    actions,
     table,
     cards,
     empty,
@@ -21,6 +22,8 @@ export function DataTableCard({
     count?: number;
     /** Filters and search, wrapping under the title on small screens. */
     tools?: React.ReactNode;
+    /** The add button ("+"), at the right end of the header: adding always goes through a button. */
+    actions?: React.ReactNode;
     table?: React.ReactNode;
     cards?: React.ReactNode;
     /** Shown instead of the rows when there are none. */
@@ -50,9 +53,10 @@ export function DataTableCard({
                         </span>
                     )}
                 </h2>
-                {tools && (
+                {(tools || actions) && (
                     <div className="flex flex-wrap items-center gap-2">
                         {tools}
+                        {actions}
                     </div>
                 )}
             </div>
