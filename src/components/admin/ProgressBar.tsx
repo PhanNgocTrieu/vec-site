@@ -12,25 +12,35 @@ export function ProgressBar({
     className?: string;
 }) {
     const percent = Math.max(0, Math.min(100, Math.round(value)));
+    const done = percent === 100;
     return (
-        <div className={cn("flex items-center gap-2", className)}>
+        <div className={cn("flex max-w-lg items-center gap-3", className)}>
             <div
                 role="progressbar"
                 aria-label={label}
                 aria-valuemin={0}
                 aria-valuemax={100}
                 aria-valuenow={percent}
-                className="bg-muted h-2 min-w-16 flex-1 overflow-hidden rounded-full"
+                className="bg-line/70 h-3 min-w-20 flex-1 overflow-hidden rounded-full"
             >
                 <div
                     className={cn(
-                        "h-full rounded-full",
-                        percent === 100 ? "bg-success-dot" : "bg-primary",
+                        "h-full rounded-full transition-[width] duration-(--motion-fast)",
+                        done ? "bg-success-dot" : "bg-primary",
                     )}
-                    style={{ width: `${percent}%` }}
+                    // A started bar never shrinks to a dot.
+                    style={{
+                        width: `${percent}%`,
+                        minWidth: percent > 0 ? "0.75rem" : undefined,
+                    }}
                 />
             </div>
-            <span className="tabular text-ink-muted w-10 text-right text-xs">
+            <span
+                className={cn(
+                    "tabular w-11 text-right text-sm font-semibold",
+                    done ? "text-success-fg" : "text-heading",
+                )}
+            >
                 {percent}%
             </span>
         </div>
