@@ -1,14 +1,20 @@
 import { getTranslations } from "next-intl/server";
-import { formatEventTime } from "@/lib/events/time";
 import { cn } from "@/lib/utils";
+import {
+    dayOfYear,
+    daysInYear,
+    formatDay,
+    formatPlanTime,
+} from "@/lib/plans/format";
+import type { TaskStatus } from "@/lib/plans/progress";
 import { PlanChartDetails } from "./PlanChartDetails";
+import { ScrollToToday } from "./ScrollToToday";
 
 export type ChartTask = {
     id: string;
     title: string;
-    /** Name of the person in charge, or null. */
+    deadline: string | null;
     pic: string | null;
-    /** 0-100. */
     progress: number;
 };
 
@@ -17,30 +23,31 @@ export type ChartPlan = {
     title: string;
     startsAt: string;
     endsAt: string;
-    location: string | null;
+    address: string | null;
+    object: string | null;
+    category: string | null;
+    pic: string | null;
+    status: TaskStatus;
     /** 0-100, or null when the plan has no task yet. */
     progress: number | null;
     tasks: ChartTask[];
 };
 
-const MONTH_MS = (year: number, month: number) =>
-    Date.UTC(year, month, 1) - 7 * 3_600_000;
+/** Width of one day, the width of the name column (px). */
+const DAY = 28;
+const NAME = 288;
 
-/** The moment as a fraction (0-1) of the year, in Vietnam time (UTC+7, no daylight saving). */
-function fraction(iso: string, year: number): number {
-    const start = MONTH_MS(year, 0);
-    const end = MONTH_MS(year + 1, 0);
-    return Math.min(1, Math.max(0, (Date.parse(iso) - start) / (end - start)));
-}
-
-// Name column, % done, assigned to, then the twelve months.
-const GRID =
-    "grid grid-cols-[minmax(15rem,1.6fr)_3.5rem_11rem_repeat(12,minmax(2.75rem,1fr))]";
+const BAR_COLOUR: Record<TaskStatus, string> = {
+    todo: "bg-neutral-dot",
+    in_progress: "bg-warning-dot",
+    done: "bg-success-dot",
+};
 
 /**
- * Timing chart (spec decision 29): a one-year Gantt. One row per plan with its bar over the
- * months, and one row per task below it (a task has no dates of its own, so its bar spans
- * the plan). Left columns: name, % done, who is in charge. Quarters group the months.
+ * Timing chart (spec decision 34): one row per plan, one column per day from 1 January to
+ * 31 December, scrolling sideways. A plan is an arrow from its first to its last day,
+ * coloured by status. Only the plan name is written on the row; clicking it opens the
+ * dates, the people and the tasks of the plan.
  */
 export async function TimingChart({
     year,
@@ -55,68 +62,38 @@ export async function TimingChart({
     locale: string;
 }) {
     const t = await getTranslations("Plans");
-    const monthName = new Intl.DateTimeFormat(locale, {
-        month: "short",
-        timeZone: "UTC",
-    });
-    // Vietnamese month names are too long for a column ("Tháng 1"), so they are T1..T12.
-    const months = Array.from({ length: 12 }, (_, m) =>
-        locale === "vi"
-            ? `T${m + 1}`
-            : monthName.format(new Date(Date.UTC(year, m, 1))),
+    const total = daysInYear(year);
+    const width = total * DAY;
+    const monthName = new Intl.DateTimeFormat(
+        locale === "vi" ? "vi-VN" : "en-GB",
+        {
+            month: "long",
+            timeZone: "UTC",
+        },
     );
-    const nowMs = now.getTime();
-    const today =
-        nowMs >= MONTH_MS(year, 0) && nowMs < MONTH_MS(year + 1, 0)
-            ? fraction(new Date(nowMs).toISOString(), year)
-            : null;
+    const months = Array.from({ length: 12 }, (_, m) => ({
+        label:
+            locale === "vi"
+                ? `Tháng ${m + 1}`
+                : monthName.format(new Date(Date.UTC(year, m, 1))),
+        days: new Date(Date.UTC(year, m + 1, 0)).getUTCDate(),
+    }));
+    const todayIndex = dayOfYear(now.toISOString(), year);
+    const today = todayIndex >= 0 && todayIndex < total ? todayIndex : null;
 
-    /** The twelve month cells of a row, the bar on them and the today line. */
-    const track = (plan: ChartPlan, kind: "plan" | "task") => {
-        const from = fraction(plan.startsAt, year) * 100;
-        const to = fraction(plan.endsAt, year) * 100;
-        return (
-            <div role="cell" className="relative col-span-12 h-full min-h-8">
-                <div aria-hidden className="absolute inset-0 grid grid-cols-12">
-                    {months.map((_, i) => (
-                        <span
-                            key={i}
-                            className={cn(
-                                "border-line border-l",
-                                // Quarters alternate in tint, like the paper chart.
-                                Math.floor(i / 3) % 2 === 1 && "bg-muted/60",
-                            )}
-                        />
-                    ))}
-                </div>
-                <div
-                    aria-hidden
-                    data-chart-bar={kind === "plan" ? "" : undefined}
-                    data-chart-task-bar={kind === "task" ? "" : undefined}
-                    className={cn(
-                        "absolute rounded",
-                        kind === "plan"
-                            ? "bg-primary inset-y-1.5"
-                            : "bg-primary/40 inset-y-2.5",
-                    )}
-                    style={{
-                        left: `${from}%`,
-                        // Never thinner than a sliver, so a one-day plan shows.
-                        width: `max(${Math.max(0, to - from)}%, 6px)`,
-                    }}
-                />
-                {today !== null && (
-                    <div
-                        aria-hidden
-                        className="bg-accent absolute inset-y-0 w-0.5"
-                        style={{ left: `${today * 100}%` }}
-                    />
-                )}
-            </div>
-        );
-    };
-
-    const percent = (n: number | null) => (n === null ? "" : `${n}%`);
+    const grid = (
+        <div
+            aria-hidden
+            className="absolute inset-y-0 right-0"
+            style={{
+                left: NAME,
+                backgroundImage:
+                    "repeating-linear-gradient(to right, transparent 0, transparent calc(var(--day) - 1px), var(--line) calc(var(--day) - 1px), var(--line) var(--day))",
+                ["--day" as string]: `${DAY}px`,
+                opacity: 0.5,
+            }}
+        />
+    );
 
     return (
         <section
@@ -132,141 +109,180 @@ export async function TimingChart({
             <p className="text-ink-muted text-sm">
                 {t("chart.caption", { year })}
             </p>
+            <ul
+                aria-label={t("status.legend")}
+                className="text-ink-muted flex flex-wrap gap-x-4 gap-y-1 text-xs"
+            >
+                {(["todo", "in_progress", "done"] as const).map((s) => (
+                    <li key={s} className="flex items-center gap-1.5">
+                        <span
+                            aria-hidden
+                            className={cn("size-2.5 rounded-sm", BAR_COLOUR[s])}
+                        />
+                        {t(`status.${s}`)}
+                    </li>
+                ))}
+            </ul>
             {plans.length === 0 ? (
                 <p className="text-ink-muted text-sm">
                     {t("chart.empty", { year })}
                 </p>
             ) : (
-                <div className="border-line overflow-x-auto rounded border">
+                <div
+                    data-chart-scroll
+                    className="border-line overflow-x-auto rounded border"
+                >
+                    <ScrollToToday
+                        offset={today === null ? null : NAME + today * DAY}
+                    />
                     <div
                         role="table"
                         aria-label={t("chart.title", { year })}
-                        className="min-w-[68rem] text-sm"
+                        style={{ width: NAME + width }}
                     >
-                        <div role="rowgroup">
-                            <div
-                                role="row"
-                                className={cn(
-                                    GRID,
-                                    "bg-muted text-ink-muted text-xs font-semibold",
-                                )}
-                            >
-                                <span className="col-span-3 row-span-2 flex items-end" />
-                                {[1, 2, 3, 4].map((q) => (
+                        <div role="rowgroup" className="bg-muted">
+                            <div role="row" className="flex">
+                                <span
+                                    role="columnheader"
+                                    className="bg-muted text-ink-muted sticky left-0 z-20 flex items-end px-3 py-1 text-xs font-semibold"
+                                    style={{ width: NAME, minWidth: NAME }}
+                                >
+                                    {t("columns.title")}
+                                </span>
+                                {months.map((m) => (
                                     <span
-                                        key={q}
+                                        key={m.label}
                                         role="columnheader"
-                                        className="border-line col-span-3 border-b border-l py-1 text-center"
+                                        className="border-line text-heading border-l py-1 text-xs font-semibold"
+                                        style={{ width: m.days * DAY }}
                                     >
-                                        {t("chart.quarter", { n: q })}
+                                        {/* Stays in view beside the names while the month is on screen. */}
+                                        <span
+                                            className="sticky inline-block px-2"
+                                            style={{ left: NAME }}
+                                        >
+                                            {m.label}
+                                        </span>
                                     </span>
                                 ))}
                             </div>
                             <div
-                                role="row"
-                                className={cn(
-                                    GRID,
-                                    "bg-muted text-ink-muted border-line border-b text-xs font-semibold",
-                                )}
+                                aria-hidden
+                                className="border-line flex border-b"
                             >
-                                <span role="columnheader" className="px-3 py-2">
-                                    {t("chart.name")}
-                                </span>
-                                <span role="columnheader" className="px-2 py-2">
-                                    {t("chart.done")}
-                                </span>
-                                <span role="columnheader" className="px-2 py-2">
-                                    {t("chart.assigned")}
-                                </span>
-                                {months.map((m, i) => (
-                                    <span
-                                        key={i}
-                                        role="columnheader"
-                                        className="border-line truncate border-l py-2 text-center uppercase"
-                                    >
-                                        {m}
-                                    </span>
-                                ))}
+                                <span
+                                    className="bg-muted sticky left-0 z-20"
+                                    style={{ width: NAME, minWidth: NAME }}
+                                />
+                                {months.flatMap((m) =>
+                                    Array.from({ length: m.days }, (_, i) => (
+                                        <span
+                                            key={`${m.label}-${i}`}
+                                            className="text-ink-muted tabular py-1 text-center text-[11px]"
+                                            style={{ width: DAY }}
+                                        >
+                                            {i + 1}
+                                        </span>
+                                    )),
+                                )}
                             </div>
                         </div>
-                        <div role="rowgroup" data-chart-rows>
-                            {plans.map((p) => (
-                                <div key={p.id} data-chart-plan={p.id}>
+                        <div role="rowgroup">
+                            {plans.map((p) => {
+                                const from = Math.max(
+                                    0,
+                                    dayOfYear(p.startsAt, year),
+                                );
+                                const to = Math.min(
+                                    total - 1,
+                                    dayOfYear(p.endsAt, year),
+                                );
+                                return (
                                     <div
+                                        key={p.id}
                                         role="row"
-                                        className={cn(
-                                            GRID,
-                                            "border-line bg-gold-soft/50 border-b",
-                                        )}
+                                        data-chart-plan={p.id}
+                                        className="border-line relative flex h-12 items-center border-b"
                                     >
+                                        {grid}
                                         <span
                                             role="cell"
-                                            className="flex min-w-0 flex-col justify-center px-3 py-1"
+                                            className="bg-surface sticky left-0 z-10 flex h-full min-w-0 items-center px-3"
+                                            style={{
+                                                width: NAME,
+                                                minWidth: NAME,
+                                            }}
                                         >
                                             <PlanChartDetails
                                                 id={p.id}
                                                 title={p.title}
-                                                startsAt={formatEventTime(
+                                                status={p.status}
+                                                progress={p.progress}
+                                                startsAt={formatPlanTime(
                                                     p.startsAt,
                                                     locale,
                                                 )}
-                                                endsAt={formatEventTime(
+                                                endsAt={formatPlanTime(
                                                     p.endsAt,
                                                     locale,
                                                 )}
-                                                location={p.location}
-                                                progress={p.progress}
-                                                tasks={p.tasks.length}
+                                                address={p.address}
+                                                object={p.object}
+                                                category={p.category}
+                                                pic={p.pic}
+                                                tasks={p.tasks.map((x) => ({
+                                                    id: x.id,
+                                                    title: x.title,
+                                                    deadline: x.deadline
+                                                        ? formatDay(
+                                                              x.deadline,
+                                                              locale,
+                                                          )
+                                                        : null,
+                                                    pic: x.pic,
+                                                    progress: x.progress,
+                                                }))}
                                             />
                                         </span>
                                         <span
                                             role="cell"
-                                            className="tabular flex items-center px-2 font-semibold"
+                                            className="relative block h-full flex-1"
                                         >
-                                            {percent(p.progress)}
+                                            <span
+                                                aria-hidden
+                                                data-chart-bar
+                                                className={cn(
+                                                    "absolute top-1/2 h-5 -translate-y-1/2",
+                                                    BAR_COLOUR[p.status],
+                                                )}
+                                                style={{
+                                                    left: from * DAY + 2,
+                                                    width: Math.max(
+                                                        (to - from + 1) * DAY -
+                                                            4,
+                                                        12,
+                                                    ),
+                                                    // An arrow: the last days narrow to a point.
+                                                    clipPath:
+                                                        "polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%)",
+                                                }}
+                                            />
                                         </span>
-                                        <span role="cell" />
-                                        {track(p, "plan")}
+                                        {today !== null && (
+                                            <span
+                                                aria-hidden
+                                                className="bg-accent absolute inset-y-0 w-0.5"
+                                                style={{
+                                                    left:
+                                                        NAME +
+                                                        today * DAY +
+                                                        DAY / 2,
+                                                }}
+                                            />
+                                        )}
                                     </div>
-                                    {p.tasks.map((task) => (
-                                        <div
-                                            key={task.id}
-                                            role="row"
-                                            data-chart-task={task.id}
-                                            className={cn(
-                                                GRID,
-                                                "border-line border-b",
-                                            )}
-                                        >
-                                            <span
-                                                role="cell"
-                                                title={task.title}
-                                                className="flex min-w-0 items-center px-3 py-1 pl-6"
-                                            >
-                                                <span className="truncate">
-                                                    {task.title}
-                                                </span>
-                                            </span>
-                                            <span
-                                                role="cell"
-                                                className="tabular flex items-center px-2"
-                                            >
-                                                {percent(task.progress)}
-                                            </span>
-                                            <span
-                                                role="cell"
-                                                title={task.pic ?? undefined}
-                                                className="text-ink-muted flex min-w-0 items-center px-2 text-xs"
-                                            >
-                                                <span className="truncate">
-                                                    {task.pic}
-                                                </span>
-                                            </span>
-                                            {track(p, "task")}
-                                        </div>
-                                    ))}
-                                </div>
-                            ))}
+                                );
+                            })}
                         </div>
                     </div>
                 </div>

@@ -17,6 +17,7 @@ export type NavKey =
     | "roles"
     | "functionsDepartments"
     | "documentTypes"
+    | "planCategories"
     | "users";
 
 /**
@@ -152,6 +153,13 @@ export const NAV_ITEMS: readonly (NavItem & {
         href: "/admin/functions/document-types",
         section: "functions",
         permission: "documents.view",
+    },
+    // The kinds of plan (3.5, decision 35); plans.view reads, plans.manage edits.
+    {
+        key: "planCategories",
+        href: "/admin/functions/plan-categories",
+        section: "functions",
+        permission: "plans.view",
     },
     {
         key: "users",

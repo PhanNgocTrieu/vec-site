@@ -3,7 +3,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { requirePermission } from "@/lib/auth/permissions";
 import { createClient } from "@/lib/supabase/server";
-import { EMPTY_PLAN, planGroups } from "../data";
+import { EMPTY_PLAN, picChoices, planCategories } from "../data";
 import { PlanForm } from "../PlanForm";
 
 // Admin pages render per request (see the admin layout).
@@ -18,7 +18,12 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function NewPlanPage() {
     await requirePermission("plans.manage");
     const t = await getTranslations("Plans");
-    const groups = await planGroups(await createClient(), await getLocale());
+    const supabase = await createClient();
+    const locale = await getLocale();
+    const [categories, pics] = await Promise.all([
+        planCategories(supabase, locale),
+        picChoices(supabase),
+    ]);
     return (
         <section className="flex flex-col gap-6">
             <PageHeader
@@ -26,7 +31,11 @@ export default async function NewPlanPage() {
                 description={t("newIntro")}
                 crumbs={[{ label: t("title"), href: "/admin/plans" }]}
             />
-            <PlanForm defaults={EMPTY_PLAN} groups={groups} />
+            <PlanForm
+                defaults={EMPTY_PLAN}
+                categories={categories}
+                pics={pics}
+            />
         </section>
     );
 }

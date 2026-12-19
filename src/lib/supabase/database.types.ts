@@ -823,6 +823,34 @@ export type Database = {
                 };
                 Relationships: [];
             };
+            plan_categories: {
+                Row: {
+                    created_at: string;
+                    id: string;
+                    name_en: string | null;
+                    name_vi: string | null;
+                    sort_order: number;
+                    updated_at: string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    created_at?: string;
+                    id?: string;
+                    name_en?: string | null;
+                    name_vi?: string | null;
+                    sort_order?: number;
+                    updated_at?: string;
+                };
+                Update: {
+                    created_at?: string;
+                    id?: string;
+                    name_en?: string | null;
+                    name_vi?: string | null;
+                    sort_order?: number;
+                    updated_at?: string;
+                };
+                Relationships: [];
+            };
             plan_subtasks: {
                 Row: {
                     assignee_id: string | null;
@@ -875,6 +903,8 @@ export type Database = {
             plan_tasks: {
                 Row: {
                     created_at: string;
+                    deadline: string | null;
+                    description: string | null;
                     id: string;
                     notes: string | null;
                     pic_id: string | null;
@@ -887,6 +917,8 @@ export type Database = {
                 ComputedFields: never;
                 Insert: {
                     created_at?: string;
+                    deadline?: string | null;
+                    description?: string | null;
                     id?: string;
                     notes?: string | null;
                     pic_id?: string | null;
@@ -898,6 +930,8 @@ export type Database = {
                 };
                 Update: {
                     created_at?: string;
+                    deadline?: string | null;
+                    description?: string | null;
                     id?: string;
                     notes?: string | null;
                     pic_id?: string | null;
@@ -926,49 +960,56 @@ export type Database = {
             };
             plans: {
                 Row: {
+                    address: string | null;
+                    category_id: string | null;
                     created_at: string;
                     created_by: string | null;
-                    description_en: string | null;
-                    description_vi: string | null;
+                    description: string | null;
                     ends_at: string;
-                    group_id: string | null;
                     id: string;
-                    location: string | null;
+                    object: string | null;
+                    pic_id: string | null;
                     starts_at: string;
-                    title_en: string | null;
-                    title_vi: string | null;
+                    title: string;
                     updated_at: string;
                 };
                 ComputedFields: never;
                 Insert: {
+                    address?: string | null;
+                    category_id?: string | null;
                     created_at?: string;
                     created_by?: string | null;
-                    description_en?: string | null;
-                    description_vi?: string | null;
+                    description?: string | null;
                     ends_at: string;
-                    group_id?: string | null;
                     id?: string;
-                    location?: string | null;
+                    object?: string | null;
+                    pic_id?: string | null;
                     starts_at: string;
-                    title_en?: string | null;
-                    title_vi?: string | null;
+                    title: string;
                     updated_at?: string;
                 };
                 Update: {
+                    address?: string | null;
+                    category_id?: string | null;
                     created_at?: string;
                     created_by?: string | null;
-                    description_en?: string | null;
-                    description_vi?: string | null;
+                    description?: string | null;
                     ends_at?: string;
-                    group_id?: string | null;
                     id?: string;
-                    location?: string | null;
+                    object?: string | null;
+                    pic_id?: string | null;
                     starts_at?: string;
-                    title_en?: string | null;
-                    title_vi?: string | null;
+                    title?: string;
                     updated_at?: string;
                 };
                 Relationships: [
+                    {
+                        foreignKeyName: "plans_category_id_fkey";
+                        columns: ["category_id"];
+                        isOneToOne: false;
+                        referencedRelation: "plan_categories";
+                        referencedColumns: ["id"];
+                    },
                     {
                         foreignKeyName: "plans_created_by_fkey";
                         columns: ["created_by"];
@@ -977,10 +1018,10 @@ export type Database = {
                         referencedColumns: ["id"];
                     },
                     {
-                        foreignKeyName: "plans_group_id_fkey";
-                        columns: ["group_id"];
+                        foreignKeyName: "plans_pic_id_fkey";
+                        columns: ["pic_id"];
                         isOneToOne: false;
-                        referencedRelation: "groups";
+                        referencedRelation: "profiles";
                         referencedColumns: ["id"];
                     },
                 ];

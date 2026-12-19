@@ -29,7 +29,9 @@ test("a plan manager adds a plan with a task and subtasks; the PIC's progress sh
         await page.getByRole("link", { name: "Add plan" }).click();
         await hydrated(page, "main form");
         const form = page.getByRole("form", { name: "Add plan" });
-        await form.getByLabel("Title (English)").fill(title);
+        await form.getByLabel("Title", { exact: true }).fill(title);
+        await form.getByLabel("Category").selectOption({ label: "Worship" });
+        await form.getByLabel("Object (who it is for)").fill("Whole church");
         await form.getByLabel("Starts", { exact: true }).fill("01/06/2030");
         await form.getByLabel("Starts, time", { exact: true }).fill("09:00");
         // The end before the start is refused.
@@ -57,7 +59,9 @@ test("a plan manager adds a plan with a task and subtasks; the PIC's progress sh
             hasText: "Book the venue",
         });
         await expect(row).toContainText("Fake Deacon");
-        await row.getByRole("link", { name: "Book the venue" }).click();
+        await row
+            .getByRole("link", { name: "Book the venue", exact: true })
+            .click();
         await expect(page).toHaveURL(/\/tasks\//);
         await hydrated(page, "[data-task]");
         const task = page.locator("[data-task]").filter({
@@ -110,7 +114,7 @@ test("a plan manager adds a plan with a task and subtasks; the PIC's progress sh
         expect(
             queryLocal<{ notes: string }>(
                 `select notes from public.plan_tasks where title = 'Book the venue'
-                   and plan_id in (select id from public.plans where title_en = '${title}')`,
+                   and plan_id in (select id from public.plans where title = '${title}')`,
             )[0].notes,
         ).toBe("Ask if the hall has a piano.");
 
@@ -125,16 +129,20 @@ test("a plan manager adds a plan with a task and subtasks; the PIC's progress sh
         const popup = page.getByRole("dialog", { name: title });
         await expect(popup.locator("[data-plan-starts]")).not.toBeEmpty();
         await expect(popup.locator("[data-plan-ends]")).not.toBeEmpty();
+        await expect(popup).toContainText("Worship");
+        await expect(popup).toContainText("Whole church");
+        await expect(popup.locator("[data-popup-task]")).toContainText(
+            "Book the venue",
+        );
         await page.keyboard.press("Escape");
         await expect(popup).toBeHidden();
         const bar = await chart.locator("[data-chart-bar]").boundingBox();
         expect(bar?.width ?? 0).toBeGreaterThan(10);
+        await page.goto("/admin/plans?tab=list");
+        // 50% of the tasks done: the status is In Progress.
         await expect(
-            page
-                .locator("[data-plan]:visible")
-                .filter({ hasText: title })
-                .getByRole("progressbar"),
-        ).toHaveAttribute("aria-valuenow", "50");
+            page.locator("[data-plan]:visible").filter({ hasText: title }),
+        ).toContainText("In Progress");
 
         // Deleting the plan takes its tasks with it.
         await page
@@ -150,12 +158,12 @@ test("a plan manager adds a plan with a task and subtasks; the PIC's progress sh
         await expect(page).toHaveURL(/\/admin\/plans(\?done=deleted)?$/);
         expect(
             queryLocal<{ n: number }>(
-                `select count(*)::int as n from public.plans where title_en = '${title}'`,
+                `select count(*)::int as n from public.plans where title = '${title}'`,
             )[0].n,
         ).toBe(0);
     } finally {
         queryLocal(
-            `delete from public.plans where title_en = '${title}' returning id`,
+            `delete from public.plans where title = '${title}' returning id`,
         );
     }
 });
@@ -229,4 +237,57 @@ test("a PIC works on their own task only; another reader only reads", async ({
         readerPage.getByRole("button", { name: "Save status and notes" }),
     ).toHaveCount(0);
     await reader.close();
+});
+
+test("plan categories are set in Functions and the list filters by status", async ({
+    page,
+    context,
+    baseURL,
+}, testInfo) => {
+    test.skip(testInfo.project.name !== "desktop", "same on a phone");
+    const name = `Fake category ${Math.random().toString(36).slice(2, 7)}`;
+    try {
+        await signInAs(context, fakeUsers.sysadmin, baseURL!);
+        await page.goto("/admin/functions/plan-categories");
+        await expect(
+            page.getByRole("heading", { level: 1, name: "Plan categories" }),
+        ).toBeVisible();
+        await page.getByRole("link", { name: "Add category" }).click();
+        await hydrated(page, "main form");
+        const form = page.getByRole("form", { name: "Add a plan category" });
+        await form.getByLabel("Name in English").fill(name);
+        await form.getByRole("button", { name: "Add category" }).click();
+        await expect(page.getByText("Category added.")).toBeVisible();
+        await expect(
+            page.locator("[data-category]:visible").filter({ hasText: name }),
+        ).toHaveCount(1);
+        await page
+            .getByRole("link", { name })
+            .locator("visible=true")
+            .first()
+            .click();
+        await page.getByRole("button", { name: "Delete", exact: true }).click();
+        await page
+            .getByRole("alertdialog")
+            .getByRole("button", { name: "Delete", exact: true })
+            .click();
+        await expect(page.getByText("Category deleted.")).toBeVisible();
+
+        // The list: only plans in the chosen status (a plan's status comes from its tasks).
+        await page.goto("/admin/plans?tab=list&status=done");
+        await expect(
+            page.locator("[data-plan]:visible").filter({
+                hasText: "Church retreat (fake)",
+            }),
+        ).toHaveCount(1);
+        await expect(
+            page.locator("[data-plan]:visible").filter({
+                hasText: "Christmas programme (fake)",
+            }),
+        ).toHaveCount(0);
+    } finally {
+        queryLocal(
+            `delete from public.plan_categories where name_en = '${name}' returning id`,
+        );
+    }
 });

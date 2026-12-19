@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { z } from "zod";
@@ -9,7 +8,6 @@ import { StatusBadge } from "@/components/ui/status-badge";
 import { can, requirePermission } from "@/lib/auth/permissions";
 import { contentFileSrc } from "@/lib/content/files";
 import { publishDefaults, publishState } from "@/lib/content/publish";
-import { formatEventTime } from "@/lib/events/time";
 import { createClient } from "@/lib/supabase/server";
 import { localized } from "@/lib/validation/content";
 import { deleteMinistry } from "../actions";
@@ -49,19 +47,9 @@ export default async function MinistryPage({
         .maybeSingle();
     if (error) throw error;
     if (!m) notFound();
-    const [departments, events] = await Promise.all([
-        canManage ? departmentChoices(supabase, locale) : [],
-        m.group_id && can(user, "plans.view")
-            ? supabase
-                  .from("plans")
-                  .select("id, title_en, title_vi, starts_at")
-                  .eq("group_id", m.group_id)
-                  .gte("ends_at", new Date().toISOString())
-                  .order("starts_at")
-                  .limit(10)
-            : null,
-    ]);
-    if (events?.error) throw events.error;
+    const departments = canManage
+        ? await departmentChoices(supabase, locale)
+        : [];
     const name = localized(m.name_en, m.name_vi, locale);
     const state = publishState(m.publish_at);
 
@@ -107,45 +95,6 @@ export default async function MinistryPage({
                         {localized(m.description_en, m.description_vi, locale)}
                     </p>
                 </article>
-            )}
-            {events && (
-                <section
-                    aria-labelledby="ministry-events"
-                    className="border-line bg-surface rounded-card flex max-w-2xl flex-col gap-3 border p-4 md:p-6"
-                >
-                    <h2
-                        id="ministry-events"
-                        className="text-heading text-xl font-semibold"
-                    >
-                        {t("eventsTitle")}
-                    </h2>
-                    {events.data.length === 0 ? (
-                        <p className="text-ink-muted text-sm">
-                            {t("noEvents")}
-                        </p>
-                    ) : (
-                        <ul className="flex flex-col gap-2">
-                            {events.data.map((e) => (
-                                <li key={e.id} className="text-sm">
-                                    <Link
-                                        href={`/admin/plans/${e.id}`}
-                                        className="text-heading font-medium underline-offset-4 hover:underline"
-                                    >
-                                        {localized(
-                                            e.title_en,
-                                            e.title_vi,
-                                            locale,
-                                        )}
-                                    </Link>
-                                    <span className="text-ink-muted">
-                                        {" · "}
-                                        {formatEventTime(e.starts_at, locale)}
-                                    </span>
-                                </li>
-                            ))}
-                        </ul>
-                    )}
-                </section>
             )}
             {canManage && (
                 <section

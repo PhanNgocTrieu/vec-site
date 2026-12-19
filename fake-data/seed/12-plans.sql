@@ -4,40 +4,45 @@
 --
 --   * Christmas programme: 1-25 December 2026, two tasks (one with subtasks, one without).
 --   * Church retreat: 13-14 March 2026.
---   * Worship night: one evening in the year, for the Worship Team.
+--   * Worship night: one evening in the year, object Worship Team.
 --   * Easter picnic: one day in April 2026.
 -- PIC accounts: deacon …02 and staff …04 (fake-data/fixtures/users.ts); member: …b…02.
 
-insert into public.plans (id, title_en, title_vi, description_en, description_vi, location,
-    starts_at, ends_at, group_id) values
+insert into public.plans (id, title, description, address, object, category_id, pic_id,
+    starts_at, ends_at) values
     ('99999999-0000-4000-8000-000000000201',
-     'Christmas programme (fake)', 'Chương trình Giáng Sinh (giả)',
-     'Preparing and holding Christmas together.', 'Chuẩn bị và cùng nhau đón Giáng Sinh.',
-     'Fake hall, Da Nang',
-     timestamptz '2026-12-01 09:00+07', timestamptz '2026-12-25 21:00+07', null),
+     'Christmas programme (fake)', 'Preparing and holding Christmas together.',
+     'Fake hall, Da Nang', 'Whole church',
+     (select id from public.plan_categories where name_en = 'Fellowship'),
+     'aaaaaaaa-0000-4000-8000-000000000002',
+     timestamptz '2026-12-01 09:00+07', timestamptz '2026-12-25 21:00+07'),
     ('99999999-0000-4000-8000-000000000202',
-     'Church retreat (fake)', 'Tĩnh tâm Hội Thánh (giả)',
-     'Two days away together.', 'Hai ngày tĩnh tâm cùng nhau.',
-     'Fake retreat centre',
-     timestamptz '2026-03-13 08:00+07', timestamptz '2026-03-14 17:00+07', null),
+     'Church retreat (fake)', 'Two days away together.',
+     'Fake retreat centre', 'Whole church',
+     (select id from public.plan_categories where name_en = 'Training'),
+     null,
+     timestamptz '2026-03-13 08:00+07', timestamptz '2026-03-14 17:00+07'),
     ('99999999-0000-4000-8000-000000000203',
-     'Worship team night (fake)', 'Đêm của Ban Thờ Phượng (giả)', null, null,
-     'Fake church room',
-     timestamptz '2026-06-20 19:30+07', timestamptz '2026-06-20 21:30+07',
-     (select id from public.groups where name_en = 'Worship Team')),
+     'Worship team night (fake)', null,
+     'Fake church room', 'Worship Team',
+     (select id from public.plan_categories where name_en = 'Worship'),
+     'aaaaaaaa-0000-4000-8000-000000000004',
+     timestamptz '2026-06-20 19:30+07', timestamptz '2026-06-20 21:30+07'),
     ('99999999-0000-4000-8000-000000000204',
-     'Easter picnic (fake)', 'Dã ngoại Phục Sinh (giả)', null, null,
-     'Fake park',
-     timestamptz '2026-04-05 08:00+07', timestamptz '2026-04-05 16:00+07', null);
+     'Easter picnic (fake)', null,
+     'Fake park', 'Families',
+     (select id from public.plan_categories where name_en = 'Outreach'),
+     null,
+     timestamptz '2026-04-05 08:00+07', timestamptz '2026-04-05 16:00+07');
 
-insert into public.plan_tasks (id, plan_id, title, pic_id, status, notes, sort_order) values
+insert into public.plan_tasks (id, plan_id, title, description, deadline, pic_id, status, notes, sort_order) values
     ('99999999-0000-4000-8000-000000000301', '99999999-0000-4000-8000-000000000201',
-     'Rehearsals (fake)', 'aaaaaaaa-0000-4000-8000-000000000002', 'todo',
+     'Rehearsals (fake)', 'Choir and band practise together.', date '2026-12-20', 'aaaaaaaa-0000-4000-8000-000000000002', 'todo',
      'Need to decide the rehearsal days with the choir.', 10),
     ('99999999-0000-4000-8000-000000000302', '99999999-0000-4000-8000-000000000201',
-     'Book the hall (fake)', 'aaaaaaaa-0000-4000-8000-000000000004', 'in_progress', null, 20),
+     'Book the hall (fake)', null, date '2026-12-10', 'aaaaaaaa-0000-4000-8000-000000000004', 'in_progress', null, 20),
     ('99999999-0000-4000-8000-000000000303', '99999999-0000-4000-8000-000000000202',
-     'Find the venue (fake)', 'aaaaaaaa-0000-4000-8000-000000000002', 'done', null, 10);
+     'Find the venue (fake)', null, date '2026-02-01', 'aaaaaaaa-0000-4000-8000-000000000002', 'done', null, 10);
 
 insert into public.plan_subtasks (id, task_id, title, assignee_id, done, sort_order) values
     ('99999999-0000-4000-8000-000000000401', '99999999-0000-4000-8000-000000000301',

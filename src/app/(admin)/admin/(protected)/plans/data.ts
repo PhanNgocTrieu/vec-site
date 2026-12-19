@@ -2,7 +2,12 @@ import "server-only";
 
 import { fromTimeInput } from "@/lib/events/time";
 import type { createClient } from "@/lib/supabase/server";
-import { taskProgress, type TaskStatus } from "@/lib/plans/progress";
+import {
+    planProgress,
+    planStatus,
+    taskProgress,
+    type TaskStatus,
+} from "@/lib/plans/progress";
 import type { PlanInput } from "@/lib/validation/plans";
 import type { TaskView } from "./Tasks";
 
@@ -10,45 +15,38 @@ type Supabase = Awaited<ReturnType<typeof createClient>>;
 
 export type PlanRow = {
     id: string;
-    title_en: string | null;
-    title_vi: string | null;
-    description_en: string | null;
-    description_vi: string | null;
-    location: string | null;
+    title: string;
+    description: string | null;
+    address: string | null;
+    object: string | null;
+    category_id: string | null;
+    pic_id: string | null;
     starts_at: string;
     ends_at: string;
-    group_id: string | null;
 };
 
 export const PLAN_COLUMNS =
-    "id, title_en, title_vi, description_en, description_vi, location, starts_at, ends_at, group_id";
-
-export const planTitle = (
-    p: { title_en: string | null; title_vi: string | null },
-    locale: string,
-) =>
-    (locale === "vi" ? p.title_vi || p.title_en : p.title_en || p.title_vi) ??
-    "";
+    "id, title, description, address, object, category_id, pic_id, starts_at, ends_at";
 
 export type Choice = { value: string; label: string };
 
-/** Departments and cell groups in use, for "who the plan is for". */
-export async function planGroups(
+/** The plan categories (Functions → Plan categories), in their order. */
+export async function planCategories(
     supabase: Supabase,
     locale: string,
 ): Promise<Choice[]> {
     const { data, error } = await supabase
-        .from("groups")
+        .from("plan_categories")
         .select("id, name_en, name_vi")
-        .is("archived_at", null)
+        .order("sort_order")
         .order("name_en");
     if (error) throw error;
-    return data.map((g) => ({
-        value: g.id,
+    return data.map((c) => ({
+        value: c.id,
         label:
             (locale === "vi"
-                ? g.name_vi || g.name_en
-                : g.name_en || g.name_vi) ?? "",
+                ? c.name_vi || c.name_en
+                : c.name_en || c.name_vi) ?? "",
     }));
 }
 
@@ -72,37 +70,37 @@ export async function memberChoices(supabase: Supabase): Promise<Choice[]> {
 
 /** Plan columns from a validated form (times are Vietnam time). */
 export function planColumns(v: {
-    titleEn: string;
-    titleVi: string;
-    descriptionEn: string;
-    descriptionVi: string;
-    location: string;
+    title: string;
+    description: string;
+    address: string;
+    object: string;
+    categoryId: string;
+    picId: string;
     startsAt: string;
     endsAt: string;
-    groupId: string;
 }) {
     const nullable = (s: string) => (s === "" ? null : s);
     return {
-        title_en: nullable(v.titleEn),
-        title_vi: nullable(v.titleVi),
-        description_en: nullable(v.descriptionEn),
-        description_vi: nullable(v.descriptionVi),
-        location: nullable(v.location),
+        title: v.title,
+        description: nullable(v.description),
+        address: nullable(v.address),
+        object: nullable(v.object),
+        category_id: nullable(v.categoryId),
+        pic_id: nullable(v.picId),
         starts_at: fromTimeInput(v.startsAt),
         ends_at: fromTimeInput(v.endsAt),
-        group_id: nullable(v.groupId),
     };
 }
 
 export const EMPTY_PLAN: PlanInput = {
-    titleEn: "",
-    titleVi: "",
-    descriptionEn: "",
-    descriptionVi: "",
-    location: "",
+    title: "",
+    description: "",
+    address: "",
+    object: "",
+    categoryId: "",
+    picId: "",
     startsAt: "",
     endsAt: "",
-    groupId: "",
 };
 
 /**
@@ -116,7 +114,9 @@ export async function taskViews(
 ): Promise<TaskView[]> {
     let query = supabase
         .from("plan_tasks")
-        .select("id, title, pic_id, status, notes, sort_order, created_at")
+        .select(
+            "id, title, description, deadline, pic_id, status, notes, sort_order, created_at",
+        )
         .eq("plan_id", planId)
         .order("sort_order")
         .order("created_at");
@@ -148,6 +148,8 @@ export async function taskViews(
         return {
             id: task.id,
             title: task.title,
+            description: task.description ?? "",
+            deadline: task.deadline,
             picId: task.pic_id,
             picName: task.pic_id ? (picName.get(task.pic_id) ?? null) : null,
             status: task.status as TaskStatus,
@@ -167,4 +169,45 @@ export async function taskViews(
             })),
         };
     });
+}
+
+/** Progress (0-100 or null) and derived status of the given plans, from their tasks. */
+export async function planStatuses(
+    supabase: Supabase,
+    planIds: string[],
+): Promise<Map<string, { progress: number | null; status: TaskStatus }>> {
+    const result = new Map<
+        string,
+        { progress: number | null; status: TaskStatus }
+    >();
+    if (!planIds.length) return result;
+    const tasks = await supabase
+        .from("plan_tasks")
+        .select("id, plan_id, status")
+        .in("plan_id", planIds);
+    if (tasks.error) throw tasks.error;
+    const ids = tasks.data.map((x) => x.id);
+    const subs = ids.length
+        ? await supabase
+              .from("plan_subtasks")
+              .select("task_id, done")
+              .in("task_id", ids)
+        : { data: [], error: null };
+    if (subs.error) throw subs.error;
+    for (const id of planIds) {
+        const progress = planProgress(
+            tasks.data
+                .filter((x) => x.plan_id === id)
+                .map((x) =>
+                    taskProgress(
+                        x.status,
+                        subs.data
+                            .filter((s) => s.task_id === x.id)
+                            .map((s) => s.done),
+                    ),
+                ),
+        );
+        result.set(id, { progress, status: planStatus(progress) });
+    }
+    return result;
 }
