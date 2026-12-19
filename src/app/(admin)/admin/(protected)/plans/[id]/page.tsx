@@ -23,7 +23,6 @@ import {
     taskViews,
     type PlanRow,
 } from "../data";
-import { AddTaskForm } from "../Tasks";
 import { TaskList } from "../TaskList";
 
 // Admin pages render per request (see the admin layout).
@@ -85,11 +84,28 @@ export default async function PlanPage({
                 crumbs={[{ label: t("title"), href: "/admin/plans" }]}
                 actions={
                     canManage && (
-                        <Button asChild variant="outline">
-                            <Link href={`/admin/plans/${row.id}/edit`}>
-                                {t("edit")}
-                            </Link>
-                        </Button>
+                        <div className="flex flex-wrap items-center gap-2">
+                            <Button asChild variant="outline">
+                                <Link href={`/admin/plans/${row.id}/edit`}>
+                                    {t("edit")}
+                                </Link>
+                            </Button>
+                            <ConfirmDelete
+                                action={deletePlan.bind(null, row.id)}
+                                doneHref="/admin/plans?done=deleted"
+                                buttonLabel={t("deletePlan")}
+                                title={t("deleteTitle", { title })}
+                                text={t("deleteConfirm")}
+                                confirm={t("delete")}
+                                cancel={t("cancel")}
+                                errors={{
+                                    forbidden: t("errors.forbidden"),
+                                    notFound: t("errors.notFound"),
+                                    failed: t("errors.failed"),
+                                }}
+                                size="lg"
+                            />
+                        </div>
                     )
                 }
             />
@@ -166,39 +182,9 @@ export default async function PlanPage({
                     canManage={canManage}
                     userId={user.id}
                     members={members}
+                    pics={pics}
                 />
-                {canManage && <AddTaskForm planId={row.id} pics={pics} />}
             </div>
-
-            {canManage && (
-                <section
-                    aria-labelledby="delete-plan"
-                    className="border-line bg-surface rounded-card flex max-w-xl flex-col gap-3 border p-4 md:p-6"
-                >
-                    <h2
-                        id="delete-plan"
-                        className="text-heading text-xl font-semibold"
-                    >
-                        {t("deleteHeading")}
-                    </h2>
-                    <p className="text-ink-muted text-sm">{t("deleteBody")}</p>
-                    <ConfirmDelete
-                        action={deletePlan.bind(null, row.id)}
-                        doneHref="/admin/plans?done=deleted"
-                        buttonLabel={t("deletePlan")}
-                        title={t("deleteTitle", { title })}
-                        text={t("deleteConfirm")}
-                        confirm={t("delete")}
-                        cancel={t("cancel")}
-                        errors={{
-                            forbidden: t("errors.forbidden"),
-                            notFound: t("errors.notFound"),
-                            failed: t("errors.failed"),
-                        }}
-                        size="lg"
-                    />
-                </section>
-            )}
         </div>
     );
 }

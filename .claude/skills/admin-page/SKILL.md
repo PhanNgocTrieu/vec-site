@@ -36,6 +36,7 @@ Everything for one page lives next to its `page.tsx` under `src/app/(admin)/admi
 - Colours, fonts, radii only from design tokens (`src/styles/tokens.css`): `bg-surface`, `text-ink`, `text-heading`, `bg-gold-soft`... No raw hex, no `bg-white`/`text-black`.
 - Volunteers use this: clear labels, an `alert-dialog` confirmation before every delete, an `EmptyState` that says what to do next.
 - Semantic HTML, every field labelled, works with the keyboard, readable at 360px wide.
+- **Add, edit and delete always go through a button** (owner, 2026-12-20). Add: a "+" icon button (`aria-label` = the action) at the right end of the list card's header (`DataTableCard` prop `actions`); it opens a popup (`ui/dialog`) with the form, which closes on save. Edit: a button that opens the same popup (or the edit page for large forms). Delete: `ConfirmDelete`. Keep a page's Add / Edit / Delete buttons together (the page header's `actions`, or the card header), never one buried at the bottom of the page. Pattern: `AddTaskDialog` in `plans/Tasks.tsx`.
 - Dates and times in `Asia/Ho_Chi_Minh` (`TIME_ZONE` in `src/i18n/config.ts`). Money as integer VND.
 
 ## 4. Text: both languages
