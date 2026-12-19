@@ -62,4 +62,4 @@ export async function donorNames(ids: (string | null)[]) {
 }
 
 export const TX_COLUMNS =
-    "id, occurred_on, kind, fund_id, account_id, amount, description, category_id, donor_person_id, transfer_id, attachment_path, voided_at, voided_by, void_reason, version, created_by, created_at";
+    "id, occurred_on, kind, fund_id, account_id, amount, description, category_id, donor_person_id, attachment_path, voided_at, voided_by, void_reason, version, created_by, created_at";

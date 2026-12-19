@@ -1,24 +1,19 @@
 /**
- * The ledger's arithmetic (006 plan D2, D3), as finance_signed_amount() does it in the
- * database: income, opening balances and transfers in add; expenses and transfers out
- * take away. Voided rows never count.
+ * A fund's arithmetic (006 plan D2, D3), as finance_signed_amount() does it in the
+ * database: income and opening balances add; expenses take away. Voided rows never
+ * count.
  */
 
-export type LedgerKind =
-    "income" | "expense" | "opening" | "transfer_out" | "transfer_in";
+export type LedgerKind = "income" | "expense" | "opening";
 
 export const LEDGER_KINDS: readonly LedgerKind[] = [
     "income",
     "expense",
     "opening",
-    "transfer_out",
-    "transfer_in",
 ];
 
 export function signedAmount(kind: string, amount: number): number {
-    return ["income", "opening", "transfer_in"].includes(kind)
-        ? amount
-        : -amount;
+    return ["income", "opening"].includes(kind) ? amount : -amount;
 }
 
 type Row = {

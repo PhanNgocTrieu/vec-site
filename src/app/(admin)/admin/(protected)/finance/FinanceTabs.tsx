@@ -6,24 +6,30 @@ import { useTranslations } from "next-intl";
 import { currentNavHref } from "@/components/admin/nav-items";
 import { cn } from "@/lib/utils";
 
-export type FinanceTab = "overview" | "ledger" | "reports" | "settings";
+export type FinanceTab = "overview" | "reports" | "settings";
 
 const HREFS: Record<FinanceTab, string> = {
     overview: "/admin/finance",
-    ledger: "/admin/finance/ledger",
     reports: "/admin/finance/reports",
     settings: "/admin/finance/settings",
 };
 
 /**
  * The finance pages as tabs under one menu entry. The tab for the page you are on (or
- * under, like a ledger entry) is marked; the longest matching link wins so the overview
- * tab is not also marked on the ledger.
+ * under) is marked; the longest matching link wins so the overview tab is not also marked
+ * on the reports. An entry of a fund (/admin/finance/entries/…) belongs to the overview,
+ * where the funds are.
  */
 export function FinanceTabs({ tabs }: { tabs: FinanceTab[] }) {
     const t = useTranslations("Finance.tabs");
     const items = tabs.map((tab) => ({ tab, href: HREFS[tab] }));
-    const current = currentNavHref(usePathname(), items);
+    const pathname = usePathname();
+    const current = currentNavHref(
+        pathname.startsWith("/admin/finance/entries")
+            ? HREFS.overview
+            : pathname,
+        items,
+    );
     return (
         <nav
             aria-label={t("label")}

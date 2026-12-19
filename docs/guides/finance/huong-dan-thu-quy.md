@@ -21,11 +21,11 @@ Vào **Cài đặt tài chính** và làm theo thứ tự:
 
 Không có nút xóa trong phần cài đặt. Quỹ, tài khoản hay loại không dùng nữa thì **ngưng dùng**: chúng vẫn hiện trong các khoản cũ và trong báo cáo.
 
-## 3. Hằng tuần: sổ quỹ
+## 3. Hằng tuần: ghi thu chi theo quỹ
 
-- **Ghi thu chi.** Ở **Sổ quỹ → Ghi thu chi**: chọn quỹ, tài khoản tiền, số tiền (gõ "1.500.000" hay "1500000" đều được), loại và nội dung. Khoản dâng có đứng tên thì tìm người dâng theo tên. Nếu khoản chi vượt số dư của quỹ, trang hỏi lại; bấm **Vẫn ghi** nếu đúng.
+- **Ghi thu chi.** Ở **Tài chính → Tổng quan**, bấm tên quỹ rồi bấm **Ghi thu chi** (quỹ đã được chọn sẵn): chọn tài khoản tiền, số tiền (gõ "1.500.000" hay "1500000" đều được), loại và nội dung. Khoản dâng có đứng tên thì tìm người dâng theo tên. Nếu khoản chi vượt số dư của quỹ, trang hỏi lại; bấm **Vẫn ghi** nếu đúng.
 - **Chứng từ.** Thêm ảnh hoặc PDF hóa đơn (tối đa 10 MB). Nếu file bị từ chối, khoản thu chi vẫn được lưu; bấm **Thêm chứng từ** để đính kèm lại, đừng ghi khoản đó lần nữa.
-- **Chuyển quỹ.** Dùng **Chuyển quỹ** để chuyển tiền giữa hai quỹ hoặc hai tài khoản tiền. Một lần chuyển tạo một cặp bút toán.
+- **Chuyển tiền sang quỹ khác.** Không có nút riêng: ghi một khoản chi ở quỹ cho và một khoản thu ở quỹ nhận, và nêu rõ trong **Nội dung** (ví dụ "Chuyển sang Quỹ truyền giáo").
 - **Ghi sai.** Không có nút xóa. Bấm **Sửa** để sửa, hoặc **Hủy bút toán** và ghi lý do; bút toán đã hủy vẫn hiện, bị gạch ngang, và không còn được tính vào số dư.
 
 ## 4. Đề nghị chi
@@ -47,10 +47,10 @@ Không có nút xóa trong phần cài đặt. Quỹ, tài khoản hay loại kh
 
 | Người | Làm được |
 |---|---|
-| Head Unit, Core Team Leader, Core Team, Quản trị hệ thống | Xem tất cả; ghi sổ, chuyển quỹ, hủy bút toán; cài đặt quỹ, tài khoản, loại; duyệt và chi đề nghị |
-| Leader, Nhân sự | Xem tổng quan, sổ quỹ (kể cả người dâng và chứng từ), báo cáo, xuất file; gửi đề nghị chi. Không ghi sổ |
+| Head Unit, Core Team Leader, Core Team, Quản trị hệ thống | Xem tất cả; ghi thu chi, hủy bút toán; cài đặt quỹ, tài khoản, loại; duyệt và chi đề nghị |
+| Leader, Nhân sự | Xem tổng quan và từng quỹ (kể cả người dâng và chứng từ), báo cáo, xuất file; gửi đề nghị chi. Không ghi sổ |
 
 ## 7. Khi có vấn đề
 
-- **Số dư lạ:** mở **Sổ quỹ**, lọc theo tháng và quỹ, xem cả các bút toán đã hủy (gạch ngang).
+- **Số dư lạ:** mở quỹ đó trong **Tổng quan**, lọc theo tháng và quỹ, xem cả các bút toán đã hủy (gạch ngang).
 - **Báo lỗi:** chụp màn hình (che số tiền và tên người dâng) và gửi cho Quản trị hệ thống.

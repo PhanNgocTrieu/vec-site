@@ -45,8 +45,6 @@ export type ReportLabels = {
     openingEntries: string;
     income: string;
     expense: string;
-    transferIn: string;
-    transferOut: string;
     closing: string;
     total: string;
     incomeByCategory: string;
@@ -86,12 +84,6 @@ export function reportSheet(
             : []),
         { label: l.income, key: "income" },
         { label: l.expense, key: "expense" },
-        ...(report.hasTransfers
-            ? [
-                  { label: l.transferIn, key: "transferIn" as const },
-                  { label: l.transferOut, key: "transferOut" as const },
-              ]
-            : []),
         { label: l.closing, key: "closing" },
     ];
     rows.push([bold(l.fund), ...fundColumns.map((c) => bold(c.label))]);

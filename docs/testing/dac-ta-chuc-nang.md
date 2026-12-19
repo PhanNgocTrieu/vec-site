@@ -48,7 +48,7 @@ Ký hiệu: **Đủ** = xem, thêm, sửa, xoá; **Xem** = chỉ xem; **—** = 
 | Tổng quan (Dashboard) | Xem (có nút "Thêm người") | Xem (không có nút "Thêm người") | Xem (có thêm nút "Mời người dùng") |
 | Tín hữu | Đủ | Xem | Đủ + gắn tài khoản admin vào hồ sơ |
 | Ban lãnh đạo | Đủ | Xem | Đủ |
-| Tổng quan tài chính, Sổ quỹ, Báo cáo | Đủ (ghi sổ, huỷ, chuyển quỹ, chứng từ) | Xem, xuất Excel, in | Đủ |
+| Tổng quan tài chính (kèm chi tiết từng quỹ), Báo cáo | Đủ (ghi thu chi, huỷ, chứng từ) | Xem, xuất Excel, in | Đủ |
 | Cài đặt tài chính | Đủ | — | Đủ |
 | Ban ngành, Nhóm nhỏ | Đủ | Xem | Đủ |
 | Sự kiện | Đủ | Xem | Đủ |
@@ -123,20 +123,20 @@ Mọi người dùng, mở bằng tên ở cuối menu hoặc thao tác nhanh tr
 
 ### 4.6 Tài chính (Quản lý)
 
-Tài chính là **một mục** trong menu (Quản lý → Tài chính). Các trang của nó là bốn **thẻ** nằm phía trên nội dung: **Tổng quan**, **Sổ quỹ**, **Báo cáo**, **Cài đặt**. Thẻ đang xem được gạch chân, mục Tài chính trong menu luôn sáng khi ở bất kỳ thẻ nào. Thẻ **Cài đặt** chỉ hiện với người quản lý quỹ và loại thu chi (Ban lãnh đạo, Quản trị hệ thống). Trang con (ví dụ một bút toán) vẫn giữ thẻ của nó.
+Tài chính là **một mục** trong menu (Quản lý → Tài chính). Các trang của nó là ba **thẻ** nằm phía trên nội dung: **Tổng quan**, **Báo cáo**, **Cài đặt**. Thẻ đang xem được gạch chân, mục Tài chính trong menu luôn sáng khi ở bất kỳ thẻ nào. Thẻ **Cài đặt** chỉ hiện với người quản lý quỹ và loại thu chi (Ban lãnh đạo, Quản trị hệ thống). Trang con (chi tiết một quỹ, một bút toán) vẫn giữ thẻ Tổng quan.
 
-**Tổng quan tài chính**: số dư các quỹ (hôm nay), thu và chi trong năm, bảng từng quỹ, bảng theo tháng có tổng theo quý, xem một quỹ hoặc tất cả, đổi năm. Chuyển quỹ làm đổi số dư nhưng không tính là thu hay chi.
+**Tổng quan tài chính**: số dư các quỹ (hôm nay), thu và chi trong năm, bảng từng quỹ, đổi năm. Tên mỗi quỹ là liên kết: bấm vào thì **cùng trang** đổi sang chi tiết quỹ đó (địa chỉ có `?fund=`); liên kết "Tổng quan" ở đầu trang quay lại danh sách quỹ.
 
-**Sổ quỹ**:
+**Chi tiết một quỹ** (không có sổ chung của mọi quỹ; chỉ tiền vào/ra của quỹ đang xem):
 
-- Số dư theo quỹ và theo tài khoản tiền; danh sách bút toán theo **tháng**, lọc theo quỹ, tài khoản tiền, loại bút toán.
-- **Ghi thu chi**: Loại (Thu/Chi), Ngày, Quỹ, Tài khoản tiền, Số tiền (VND, số nguyên > 0), Loại thu chi, Nội dung, **Chứng từ** (PDF/JPG/PNG, tối đa 10 MB), **Người dâng** (chỉ với khoản thu; để trống nếu ẩn danh).
+- Số dư của quỹ và theo từng tài khoản tiền; danh sách bút toán theo **tháng**, lọc theo tài khoản tiền và loại (Thu/Chi/Số dư đầu kỳ); dòng tổng thu/chi của tháng.
+- **Ghi thu chi** (người có quyền ghi sổ): quỹ đã được chọn sẵn. Loại (Thu/Chi), Ngày, Quỹ, Tài khoản tiền, Số tiền (VND, số nguyên > 0), Loại thu chi, Nội dung, **Chứng từ** (PDF/JPG/PNG, tối đa 10 MB), **Người dâng** (chỉ với khoản thu; để trống nếu ẩn danh).
 - Khoản chi lớn hơn số dư quỹ: hỏi "Vượt số dư quỹ… Vẫn ghi?".
 - **Sửa** bút toán; **Thêm/Thay chứng từ** (file cũ vẫn giữ). File không phải ảnh/PDF thật (ví dụ đổi đuôi) bị từ chối.
 - **Huỷ bút toán**: bắt buộc ghi lý do; bút toán vẫn hiện, gạch ngang, không tính vào số dư; không hoàn tác.
-- **Chuyển quỹ**: từ quỹ/tài khoản này sang quỹ/tài khoản khác (ví dụ nộp tiền mặt vào ngân hàng); hai bên phải khác nhau. Huỷ một lần chuyển thì huỷ cả hai bên.
+- **Không có chuyển quỹ.** Muốn chuyển tiền sang quỹ khác thì ghi một khoản chi ở quỹ này và một khoản thu ở quỹ kia, nêu rõ trong Nội dung.
 
-**Báo cáo**: kỳ **Tháng / Quý / Năm**, kỳ trước/kỳ sau. Bảng các quỹ (đầu kỳ, thu, chi, chuyển quỹ, cuối kỳ), thu/chi theo loại, theo tháng, biểu đồ (năm: theo tháng; quý: theo từng quỹ), danh sách bút toán đã huỷ (không tính vào tổng). **Xuất Excel**, **In / PDF** (bản in ghi tên Hội Thánh, kỳ, người xuất, không có menu), với quý thêm **Chi tiêu quý** (Excel và bản in).
+**Báo cáo**: kỳ **Tháng / Quý / Năm**, kỳ trước/kỳ sau. Biểu đồ so sánh thu/chi các quỹ ở đầu trang, bảng các quỹ (đầu kỳ, thu, chi, cuối kỳ), thu/chi theo loại, theo tháng, biểu đồ (năm: theo tháng; quý: theo từng quỹ), danh sách bút toán đã huỷ (không tính vào tổng). **Xuất Excel**, **In / PDF** (bản in ghi tên Hội Thánh, kỳ, người xuất, không có menu), với quý thêm **Chi tiêu quý** (Excel và bản in).
 
 **Cài đặt tài chính** (Ban lãnh đạo, Quản trị hệ thống):
 
@@ -183,13 +183,13 @@ Nội dung cho trang công khai sau này. Hiện **chỉ trang quản trị th�
 
 ### 4.12 Đề nghị chi (Invoice)
 
-Luồng: **Gửi** → **Duyệt** hoặc **Từ chối** → **Chi** (ghi khoản chi vào Sổ quỹ).
+Luồng: **Gửi** → **Duyệt** hoặc **Từ chối** → **Chi** (ghi khoản chi vào quỹ).
 
 - **Gửi đề nghị**: Số tiền dùng vào việc gì (bắt buộc), Số tiền dự kiến, Ban ngành/nhóm (không bắt buộc), Báo giá/hoá đơn (PDF/JPG/PNG, tối đa 10 MB).
 - Trang Đề nghị chi chia khu: **Chờ bạn duyệt** (người duyệt), **Đã duyệt, chờ chi** (người ghi sổ), **Đề nghị của tôi**, **Tất cả đề nghị**.
 - Người gửi **huỷ** được đề nghị của mình khi còn chờ duyệt.
 - Người duyệt: **Duyệt**, hoặc **Từ chối** kèm lý do (người gửi thấy lý do). **Không ai duyệt đề nghị của chính mình.**
-- **Chi**: số tiền chi, ngày, từ quỹ, từ tài khoản tiền, loại thu chi, ghi chú → tạo bút toán chi trong Sổ quỹ, ghi "Đề nghị chi: …"; đề nghị thành **Đã chi**.
+- **Chi**: số tiền chi, ngày, từ quỹ, từ tài khoản tiền, loại thu chi, ghi chú → tạo bút toán chi trong quỹ đã chọn, ghi "Đề nghị chi: …"; đề nghị thành **Đã chi**.
 - Trạng thái: Chờ duyệt, Đã duyệt chờ chi, Bị từ chối, Đã huỷ, Đã chi.
 
 ### 4.13 Chức năng

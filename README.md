@@ -43,7 +43,7 @@ Menu quản trị có 6 phần, mỗi phần thu gọn được; phần chứa t
 | Phần           | Mục                                                                                     |
 | -------------- | --------------------------------------------------------------------------------------- |
 | **Dashboard**  | Số liệu tổng quan, số dư quỹ, việc cần xử lý, lịch 7 ngày tới                           |
-| **Management** | Tín hữu, Ban lãnh đạo, Quỹ (tổng quan, sổ quỹ, báo cáo, cài đặt), Ban ngành, Sự kiện, Nhóm nhỏ, Tài liệu |
+| **Management** | Tín hữu, Ban lãnh đạo, Quỹ (tổng quan và chi tiết từng quỹ, báo cáo, cài đặt), Ban ngành, Sự kiện, Nhóm nhỏ, Tài liệu |
 | **Operation**  | Bài viết, Mục vụ, Tài nguyên (bài giảng, sách), Lịch                                     |
 | **Invoice**    | Đề nghị chi: tạo, duyệt, chi                                                             |
 | **Functions**  | Vai trò trong Hội Thánh, Ban ngành                                                       |

@@ -17,9 +17,7 @@ import { createClient } from "@/lib/supabase/server";
 import {
     reasonSchema,
     transactionSchema,
-    transferSchema,
     type TransactionInput,
-    type TransferInput,
 } from "@/lib/validation/finance";
 
 const isUuid = (id: string) => z.uuid().safeParse(id).success;
@@ -150,7 +148,7 @@ export async function attachReceipt(
         : { ok: true };
 }
 
-/** Void a transaction (and its transfer pair) with a reason; it stays visible (D4). */
+/** Void a transaction with a reason; it stays visible (D4). */
 export async function voidTransaction(
     id: string,
     reason: string,
@@ -169,28 +167,6 @@ export async function voidTransaction(
     return error
         ? failure(error.code, error.message, "Void transaction")
         : { ok: true };
-}
-
-/** Move money between funds or money accounts: a matching pair (record_transfer()). */
-export async function recordTransfer(
-    input: TransferInput,
-): Promise<FinanceResult<string>> {
-    await requirePermission("finance.record");
-    const parsed = transferSchema.safeParse(input);
-    if (!parsed.success) return { ok: false, error: "invalid" };
-    const v = parsed.data;
-    const supabase = await createClient();
-    const { data, error } = await supabase.rpc("record_transfer", {
-        p_from_fund: v.fromFundId,
-        p_from_account: v.fromAccountId,
-        p_to_fund: v.toFundId,
-        p_to_account: v.toAccountId,
-        p_amount: v.amount,
-        p_occurred_on: v.occurredOn,
-        p_description: v.description,
-    });
-    if (error) return failure(error.code, error.message, "Record transfer");
-    return { ok: true, value: data };
 }
 
 /** People matching a name, to record who gave (person_lookup(): name and household). */

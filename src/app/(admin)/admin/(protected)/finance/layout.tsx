@@ -13,7 +13,7 @@ export default async function FinanceLayout({
     children,
 }: LayoutProps<"/admin/finance">) {
     const user = await requireActiveUser();
-    const tabs: FinanceTab[] = ["overview", "ledger", "reports"];
+    const tabs: FinanceTab[] = ["overview", "reports"];
     if (
         can(user, "finance.manage_funds") ||
         can(user, "finance.manage_categories")

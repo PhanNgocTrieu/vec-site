@@ -83,8 +83,6 @@ export async function GET(request: Request) {
                 openingEntries: f.openingEntries,
                 income: f.income,
                 expense: f.expense,
-                transferIn: f.transferIn,
-                transferOut: f.transferOut,
                 closing: f.closing,
                 total: t("funds.total"),
                 incomeByCategory: t("categories.incomeTitle"),
