@@ -1,6 +1,6 @@
 # Đặc tả cấp hệ thống (System view)
 
-> Trạng thái: mô tả **hiện trạng** (2026-12-19). Nguồn quyết định "xây gì" vẫn là `spec-structure.md`; file này mô tả hệ thống đang được xây ra sao.
+> Trạng thái: mô tả **hiện trạng** (2026-12-20). Nguồn quyết định "xây gì" vẫn là `spec-structure.md`; file này mô tả hệ thống đang được xây ra sao.
 > Đọc tiếp: `erd.md` (dữ liệu), `modules.md` (từng module).
 
 ## 1. Mục đích và phạm vi
@@ -9,7 +9,7 @@ Hệ thống phục vụ Hội Thánh Vision English Church (dưới 300 tín h�
 
 Giai đoạn này (từ 2026-12-17): hoàn thiện khu **admin**; public site sẽ thành trang "Coming soon" (làm sau).
 
-Ngoài phạm vi: member portal, đăng ký sự kiện, điểm danh, gia đình, kế hoạch, ghi chú mục vụ (đã xóa, `spec-structure.md` mục 1).
+Ngoài phạm vi: member portal, đăng ký sự kiện, điểm danh, gia đình, ghi chú mục vụ (đã xóa, `spec-structure.md` mục 1).
 
 ## 2. Người dùng và vai trò
 
@@ -61,7 +61,7 @@ flowchart TB
         Pages["Server Components<br/>page.tsx"]
         Actions["Server Actions / route.ts<br/>actions.ts"]
         Perm["lib/auth/permissions.ts<br/>requirePermission, checkPermission"]
-        Domain["lib/*<br/>auth, finance, members, events,<br/>documents, content, storage"]
+        Domain["lib/*<br/>auth, finance, members, plans,<br/>documents, content, storage"]
         Valid["lib/validation/*<br/>zod dung chung"]
         SBC["lib/supabase/<br/>server, browser, admin"]
     end
@@ -99,15 +99,16 @@ Quy tắc xuyên suốt (không thương lượng, từ `CLAUDE.md`):
 | Đường dẫn | Vai trò |
 |---|---|
 | `src/proxy.ts` | Public: chỉ định tuyến ngôn ngữ (giữ trang tĩnh). Admin: làm mới phiên, chưa đăng nhập thì chuyển về `/admin/login` |
-| `src/app/(public)/[locale]/` | Trang công khai: home, about, visit, give, contact, privacy, events |
+| `src/app/(public)/[locale]/` | Trang công khai: home, about, visit, give, contact, privacy |
 | `src/app/(admin)/admin/` | `login`, `auth/callback`, `auth/sign-out`, `avatar/`, `content-file/` và nhóm `(protected)/` cho mọi trang cần đăng nhập |
 | `src/components/ui/`, `src/components/admin/` | shadcn; `AdminShell`, `PageHeader`, `DataTableCard`, `nav-items.ts`... |
 | `src/lib/auth/` | `session.ts`, `permissions.ts`, `sign-in.ts`, `account.ts` |
-| `src/lib/{finance,members,events,documents,content,storage,users}/` | Logic dùng chung theo lĩnh vực |
+| `src/lib/{finance,members,plans,documents,content,storage,users}/` (`events/time.ts` chỉ còn hàm nhập giờ dùng cho Plans) | Logic dùng chung theo lĩnh vực |
 | `src/lib/supabase/` | `server.ts`, `browser.ts`, `admin.ts`, `proxy.ts`, `env.ts`, `database.types.ts` (sinh tự động) |
 | `src/lib/validation/` | Schema zod |
 | `src/i18n/`, `messages/` | next-intl |
-| `src/styles/tokens.css` | Design token |
+| `src/styles/tokens.css` | Design token; `admin-theme` (màu theo logo) và chế độ tối của admin (`ThemeToggle`, lưu ở trình duyệt) |
+| `src/lib/version.ts` | Phiên bản hiện ở thanh bên admin (`package.json`, kèm commit trên Vercel) |
 | `supabase/migrations/`, `supabase/tests/`, `supabase/templates/` | Schema, pgTAP, mẫu email song ngữ |
 | `scripts/` | `bootstrap-admin`, `check-i18n`, `check-ui`, `check-no-fake-data`, `check-launch`, `write-local-env`, `ops` |
 | `fake-data/`, `tests/e2e/` | Dữ liệu giả duy nhất; Playwright |
@@ -171,7 +172,7 @@ Quỹ → tài khoản tiền (tiền mặt/ngân hàng) → giao dịch `income
 ## 7. Cache và hiệu năng
 
 - Next.js 16 **Cache Components**: layout admin và **mọi trang admin** export `instant = false`.
-- Trang public phải tĩnh: không đọc phiên, không gọi Supabase trong `proxy.ts` cho đường public. Trang public cần dữ liệu (events) đọc bằng khóa publishable trong `'use cache'` + `cacheTag`; server action sửa dữ liệu gọi `updateTag` (`src/lib/events/public.ts`).
+- Trang public phải tĩnh: không đọc phiên, không gọi Supabase trong `proxy.ts` cho đường public. Trang public cần dữ liệu thì đọc bằng khóa publishable trong `'use cache'` + `cacheTag`, và server action sửa dữ liệu gọi `updateTag`. Hiện chưa có trang public nào cần dữ liệu (trang Events công khai đã bị xóa cùng bảng `events`; Post, Ministries, Resources sẽ hiển thị sau).
 - Tìm tín hữu: cột `search_text` (không dấu) + `pg_trgm`, RPC `search_people`, `possible_duplicates`.
 
 ## 8. Song ngữ
@@ -219,7 +220,7 @@ flowchart LR
 
 | Lớp | Công cụ | Phạm vi |
 |---|---|---|
-| Database | pgTAP (`supabase/tests/00..11, 28`) | RLS và hàm: quyền, thành viên/nhóm, tài chính, sự kiện, người dùng, xóa người dùng, giữ người quản lý, ảnh đại diện, leader, tài liệu, nội dung, giới hạn form liên hệ, liên kết tài khoản |
+| Database | pgTAP (`supabase/tests/00..11, 28`) | RLS và hàm: quyền, thành viên/nhóm, tài chính, kế hoạch, người dùng, xóa người dùng, giữ người quản lý, ảnh đại diện, leader, tài liệu, nội dung, giới hạn form liên hệ, liên kết tài khoản |
 | End-to-end | Playwright (`tests/e2e/`), desktop + mobile, axe | Theo từng module; các file `*.exclusive.spec.ts` đổi tài khoản dùng chung nên chạy riêng |
 | Giao diện | `pnpm check:ui` | Báo cáo chữ: trạng thái, cuộn ngang, chữ bị cắt, axe, lỗi console, cả hai ngôn ngữ |
 
