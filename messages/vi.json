@@ -1774,7 +1774,9 @@
             "deleteTitle": "Xóa công việc này?",
             "deleteBody": "Công việc và các việc nhỏ bên trong sẽ bị xóa.",
             "detailTitle": "Công việc",
-            "noPicShort": "Chưa có PIC"
+            "noPicShort": "Chưa có PIC",
+            "showSubtasks": "Xem việc nhỏ của {title}",
+            "hideSubtasks": "Ẩn việc nhỏ của {title}"
         },
         "subtask": {
             "title": "Việc nhỏ",
@@ -1790,7 +1792,10 @@
             "editLabel": "Sửa việc nhỏ {title}",
             "deleteLabel": "Xóa việc nhỏ {title}",
             "deleteTitle": "Xóa việc nhỏ này?",
-            "deleteBody": "Việc nhỏ sẽ bị xóa."
+            "deleteBody": "Việc nhỏ sẽ bị xóa.",
+            "noneShort": "Chưa có việc nhỏ.",
+            "stateDone": "đã xong",
+            "stateOpen": "chưa xong"
         },
         "errors": {
             "forbidden": "Bạn không được thay đổi mục này.",

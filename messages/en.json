@@ -1774,7 +1774,9 @@
             "deleteTitle": "Delete this task?",
             "deleteBody": "The task and its subtasks are deleted.",
             "detailTitle": "Task",
-            "noPicShort": "No PIC"
+            "noPicShort": "No PIC",
+            "showSubtasks": "Show the subtasks of {title}",
+            "hideSubtasks": "Hide the subtasks of {title}"
         },
         "subtask": {
             "title": "Subtask",
@@ -1790,7 +1792,10 @@
             "editLabel": "Edit subtask {title}",
             "deleteLabel": "Delete subtask {title}",
             "deleteTitle": "Delete this subtask?",
-            "deleteBody": "The subtask is deleted."
+            "deleteBody": "The subtask is deleted.",
+            "noneShort": "No subtasks.",
+            "stateDone": "done",
+            "stateOpen": "not done"
         },
         "errors": {
             "forbidden": "You cannot change this.",
