@@ -269,7 +269,8 @@
             "posts": "Posts",
             "ministries": "Ministries",
             "resources": "Resources",
-            "finance": "Finance"
+            "finance": "Finance",
+            "documentTypes": "Document types"
         },
         "breadcrumb": "Breadcrumb",
         "toastClose": "Close",
@@ -1505,16 +1506,6 @@
             "church": "Church documents",
             "record": "Records"
         },
-        "categories": {
-            "program": "Programme",
-            "appeal": "Appeal",
-            "letter": "Letter",
-            "report": "Report",
-            "other": "Other",
-            "meeting_note": "Meeting notes",
-            "department_note": "Department notes",
-            "cell_group_note": "Cell group notes"
-        },
         "groupKinds": {
             "ministry": "Department",
             "small_group": "Cell group"
@@ -1533,7 +1524,7 @@
             "group": "Related to",
             "description": "Note"
         },
-        "fileHint": "PDF, Word, Excel, PowerPoint, JPEG or PNG, up to 20 MB.",
+        "fileHint": "PDF only, up to 20 MB.",
         "fileColumn": "File",
         "chooseCategory": "Choose a category",
         "noGroup": "Nothing in particular",
@@ -1558,7 +1549,7 @@
             "tooLong": "This is too long.",
             "invalidDate": "Enter a valid date.",
             "fileRequired": "Choose a file to upload.",
-            "wrongType": "This kind of file is not accepted. Use PDF, Word, Excel, PowerPoint, JPEG or PNG.",
+            "wrongType": "This kind of file is not accepted. Only PDF files are stored.",
             "tooLarge": "This file is larger than 20 MB.",
             "uploadMissing": "The file did not arrive. Try again.",
             "invalid": "Some details are not valid. Check and try again.",
@@ -1736,5 +1727,52 @@
         "timeOf": "{label}, time",
         "today": "Today",
         "clear": "Clear"
+    },
+    "DocumentTypes": {
+        "title": "Document types",
+        "intro": "The categories documents are filed under, for church documents and for records. Add, rename or delete them here.",
+        "add": "Add type",
+        "addTitle": "Add a document type",
+        "editTitle": "Document type",
+        "editForm": "Document type details",
+        "empty": "No types yet.",
+        "emptyBody": "Add the first type with the button above.",
+        "added": "Type added.",
+        "deleted": "Type deleted.",
+        "saved": "Saved.",
+        "save": "Save",
+        "create": "Add type",
+        "parts": {
+            "church": "Church documents",
+            "record": "Records"
+        },
+        "columns": {
+            "name": "Type",
+            "documents": "Documents"
+        },
+        "documentsCount": "{count, plural, =0 {no documents} one {# document} other {# documents}}",
+        "fields": {
+            "part": "Part",
+            "nameVi": "Name in Vietnamese",
+            "nameEn": "Name in English",
+            "sortOrder": "Order in the list"
+        },
+        "nameHint": "At least one name is needed; the other language shows it when one is missing.",
+        "sortOrderHint": "Smaller numbers come first.",
+        "deleteHeading": "Delete this type",
+        "deleteHint": "Only a type no document uses can be deleted. Move or delete those documents first.",
+        "delete": "Delete",
+        "cancel": "Cancel",
+        "confirmTitle": "Delete {name}?",
+        "confirmText": "The type is removed for good.",
+        "errors": {
+            "nameRequired": "Enter at least one name.",
+            "tooLong": "This is too long.",
+            "sortOrder": "Enter a whole number from 0 to 9999.",
+            "invalid": "Some details are not valid. Check and try again.",
+            "notFound": "This type no longer exists.",
+            "inUse": "Documents use this type, so it cannot be deleted.",
+            "failed": "Something went wrong. Please try again."
+        }
     }
 }

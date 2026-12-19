@@ -164,6 +164,7 @@ Mục riêng ở đầu menu, ngay dưới Dashboard, không nằm trong Operati
   - Core Team (Deacon): lãnh đạo của ban nhân sự; 1 Core Team Leader, 2 Core Team.
   - Nhân sự: nhân sự ban ngành, nhân sự nhóm nhỏ.
 - **Departments**: thêm/xóa/sửa ban ngành. [có sẵn] `/admin/functions/departments`.
+- **Documents → Loại tài liệu**: thêm/sửa/xóa các loại (category) của hai phần Documents; loại đang có tài liệu dùng thì không xóa (quyết định 33). [mới] `/admin/functions/document-types`.
 - Định nghĩa vai trò (giữ của bản gốc):
 
 ```cpp

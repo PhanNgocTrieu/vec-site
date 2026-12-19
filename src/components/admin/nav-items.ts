@@ -16,6 +16,7 @@ export type NavKey =
     | "expenseRequests"
     | "roles"
     | "functionsDepartments"
+    | "documentTypes"
     | "users";
 
 /**
@@ -144,6 +145,13 @@ export const NAV_ITEMS: readonly (NavItem & {
         href: "/admin/functions/departments",
         section: "functions",
         permission: "groups.view",
+    },
+    // The types documents are filed under (3.5, decision 33); documents.view reads.
+    {
+        key: "documentTypes",
+        href: "/admin/functions/document-types",
+        section: "functions",
+        permission: "documents.view",
     },
     {
         key: "users",

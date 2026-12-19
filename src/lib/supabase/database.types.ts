@@ -111,9 +111,50 @@ export type Database = {
                 };
                 Relationships: [];
             };
+            document_types: {
+                Row: {
+                    created_at: string;
+                    created_by: string | null;
+                    id: string;
+                    name_en: string | null;
+                    name_vi: string | null;
+                    part: string;
+                    sort_order: number;
+                    updated_at: string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    created_at?: string;
+                    created_by?: string | null;
+                    id?: string;
+                    name_en?: string | null;
+                    name_vi?: string | null;
+                    part: string;
+                    sort_order?: number;
+                    updated_at?: string;
+                };
+                Update: {
+                    created_at?: string;
+                    created_by?: string | null;
+                    id?: string;
+                    name_en?: string | null;
+                    name_vi?: string | null;
+                    part?: string;
+                    sort_order?: number;
+                    updated_at?: string;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "document_types_created_by_fkey";
+                        columns: ["created_by"];
+                        isOneToOne: false;
+                        referencedRelation: "profiles";
+                        referencedColumns: ["id"];
+                    },
+                ];
+            };
             documents: {
                 Row: {
-                    category: string;
                     created_at: string;
                     created_by: string | null;
                     description: string | null;
@@ -125,11 +166,11 @@ export type Database = {
                     id: string;
                     part: string;
                     title: string;
+                    type_id: string;
                     updated_at: string;
                 };
                 ComputedFields: never;
                 Insert: {
-                    category: string;
                     created_at?: string;
                     created_by?: string | null;
                     description?: string | null;
@@ -141,10 +182,10 @@ export type Database = {
                     id?: string;
                     part: string;
                     title: string;
+                    type_id: string;
                     updated_at?: string;
                 };
                 Update: {
-                    category?: string;
                     created_at?: string;
                     created_by?: string | null;
                     description?: string | null;
@@ -156,6 +197,7 @@ export type Database = {
                     id?: string;
                     part?: string;
                     title?: string;
+                    type_id?: string;
                     updated_at?: string;
                 };
                 Relationships: [
@@ -172,6 +214,13 @@ export type Database = {
                         isOneToOne: false;
                         referencedRelation: "groups";
                         referencedColumns: ["id"];
+                    },
+                    {
+                        foreignKeyName: "documents_type_part";
+                        columns: ["type_id", "part"];
+                        isOneToOne: false;
+                        referencedRelation: "document_types";
+                        referencedColumns: ["id", "part"];
                     },
                 ];
             };

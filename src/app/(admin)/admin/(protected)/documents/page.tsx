@@ -23,12 +23,13 @@ import {
 import { can, requirePermission } from "@/lib/auth/permissions";
 import { createClient } from "@/lib/supabase/server";
 import { cn } from "@/lib/utils";
+import { DOCUMENT_PARTS, type DocumentPart } from "@/lib/validation/documents";
 import {
-    DOCUMENT_CATEGORIES,
-    DOCUMENT_PARTS,
-    type DocumentPart,
-} from "@/lib/validation/documents";
-import { DOCUMENT_COLUMNS, fileSize, pickName } from "./data";
+    DOCUMENT_COLUMNS,
+    documentTypeChoices,
+    fileSize,
+    pickName,
+} from "./data";
 
 // Admin pages render per request (see the admin layout).
 export const instant = false;
@@ -56,17 +57,19 @@ export default async function DocumentsPage({
     const params = await searchParams;
     const part: DocumentPart =
         DOCUMENT_PARTS.find((p) => p === one(params.part)) ?? "church";
-    const categories: readonly string[] = DOCUMENT_CATEGORIES[part];
-    const category = categories.find((c) => c === one(params.category));
-
     const supabase = await createClient();
+    const types = (await documentTypeChoices(supabase, locale)).filter(
+        (c) => c.part === part,
+    );
+    const category = types.find((c) => c.value === one(params.category))?.value;
+
     let query = supabase
         .from("documents")
         .select(DOCUMENT_COLUMNS)
         .eq("part", part)
         .order("document_date", { ascending: false, nullsFirst: false })
         .order("created_at", { ascending: false });
-    if (category) query = query.eq("category", category);
+    if (category) query = query.eq("type_id", category);
     const { data, error } = await query;
     if (error) throw error;
 
@@ -115,7 +118,7 @@ export default async function DocumentsPage({
     );
     const meta = (d: (typeof data)[number]) =>
         [
-            t(`categories.${d.category}`),
+            d.document_types && pickName(d.document_types, locale),
             d.groups && pickName(d.groups, locale),
             `${d.file_name.split(".").pop()?.toUpperCase()} · ${fileSize(d.file_size, locale)}`,
         ]
@@ -150,8 +153,8 @@ export default async function DocumentsPage({
             </nav>
             <nav aria-label={t("categoryNav")} className="flex flex-wrap gap-2">
                 {pill(href(part), !category, t("allCategories"))}
-                {categories.map((c) =>
-                    pill(href(part, c), c === category, t(`categories.${c}`)),
+                {types.map((c) =>
+                    pill(href(part, c.value), c.value === category, c.label),
                 )}
             </nav>
             <DataTableCard
@@ -207,7 +210,8 @@ export default async function DocumentsPage({
                                         {title(d)}
                                     </th>
                                     <TableCell>
-                                        {t(`categories.${d.category}`)}
+                                        {d.document_types &&
+                                            pickName(d.document_types, locale)}
                                     </TableCell>
                                     <TableCell className="whitespace-nowrap">
                                         {date(d.document_date)}
