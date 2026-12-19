@@ -2,7 +2,9 @@ import "server-only";
 
 import { fromTimeInput } from "@/lib/events/time";
 import type { createClient } from "@/lib/supabase/server";
+import { taskProgress, type TaskStatus } from "@/lib/plans/progress";
 import type { PlanInput } from "@/lib/validation/plans";
+import type { TaskView } from "./Tasks";
 
 type Supabase = Awaited<ReturnType<typeof createClient>>;
 
@@ -102,3 +104,67 @@ export const EMPTY_PLAN: PlanInput = {
     endsAt: "",
     groupId: "",
 };
+
+/**
+ * The tasks of a plan (or one task) with their subtasks, PIC and progress. RLS decides what
+ * the user may read; the same loader serves the plan page and the task page.
+ */
+export async function taskViews(
+    supabase: Supabase,
+    planId: string,
+    taskId?: string,
+): Promise<TaskView[]> {
+    let query = supabase
+        .from("plan_tasks")
+        .select("id, title, pic_id, status, notes, sort_order, created_at")
+        .eq("plan_id", planId)
+        .order("sort_order")
+        .order("created_at");
+    if (taskId) query = query.eq("id", taskId);
+    const [tasks, pics, members] = await Promise.all([
+        query,
+        picChoices(supabase),
+        memberChoices(supabase),
+    ]);
+    if (tasks.error) throw tasks.error;
+
+    const ids = tasks.data.map((x) => x.id);
+    const subs = ids.length
+        ? await supabase
+              .from("plan_subtasks")
+              .select(
+                  "id, task_id, title, assignee_id, done, sort_order, created_at",
+              )
+              .in("task_id", ids)
+              .order("sort_order")
+              .order("created_at")
+        : { data: [], error: null };
+    if (subs.error) throw subs.error;
+
+    const picName = new Map(pics.map((p) => [p.value, p.label]));
+    const memberName = new Map(members.map((m) => [m.value, m.label]));
+    return tasks.data.map((task) => {
+        const own = subs.data.filter((s) => s.task_id === task.id);
+        return {
+            id: task.id,
+            title: task.title,
+            picId: task.pic_id,
+            picName: task.pic_id ? (picName.get(task.pic_id) ?? null) : null,
+            status: task.status as TaskStatus,
+            notes: task.notes ?? "",
+            progress: taskProgress(
+                task.status,
+                own.map((s) => s.done),
+            ),
+            subtasks: own.map((s) => ({
+                id: s.id,
+                title: s.title,
+                assigneeId: s.assignee_id,
+                assigneeName: s.assignee_id
+                    ? (memberName.get(s.assignee_id) ?? null)
+                    : null,
+                done: s.done,
+            })),
+        };
+    });
+}
