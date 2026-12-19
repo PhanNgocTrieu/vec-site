@@ -39,7 +39,7 @@ Nhánh: `main → develop → feature/...`. Chỉ `main` được bảo vệ; `d
 2. Thay đổi schema chỉ qua migration trong `supabase/migrations/`, kèm RLS và test pgTAP; không sửa tay trên dashboard.
 3. Chạy các bước ở [Kiểm thử](#2-kiểm-thử) ở máy; vì CI không chạy trên nhánh này, đây là lần kiểm tra tự động duy nhất trước khi PR vào `develop`.
 4. Mở PR `feature/...` → `develop`. PR này không chạy CI; người review (chủ dự án) xem code và kết quả test của bạn, đồng ý rồi mới merge.
-5. Khi cần đưa lên production: mở PR `develop → main`; CI chạy ở đây. Merge bằng **merge commit** (không squash) khi job CI **"Lint, test and build"** xanh. CI xanh thì merge ngay, không chạy lại CI. CI đỏ thì **không merge**: sửa qua PR `feature/...` vào `develop`, CI tự chạy lại trên PR `develop → main`. Production tự deploy và tự áp migration; bản staging cho tester cũng tự cập nhật ([`deployment.md`](deployment.md#3-quy-trình-deploy)).
+5. Khi cần đưa lên production: **tăng phiên bản** trước (skill `bump-version`: x.y.z, x = tính năng mới, y = sửa tính năng, z = sửa lỗi; PR `chore/release-x.y.z` vào `develop`), rồi mở PR `develop → main`; CI chạy ở đây. Merge bằng **merge commit** (không squash) khi job CI **"Lint, test and build"** xanh. CI xanh thì merge ngay, không chạy lại CI. CI đỏ thì **không merge**: sửa qua PR `feature/...` vào `develop`, CI tự chạy lại trên PR `develop → main`. Production tự deploy và tự áp migration; bản staging cho tester cũng tự cập nhật ([`deployment.md`](deployment.md#3-quy-trình-deploy)).
 6. Sau khi merge, cập nhật nhánh ở máy trong một bước: `git fetch && git switch -C develop origin/develop`.
 
 ## 4. Quy ước
