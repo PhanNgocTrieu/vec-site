@@ -1700,7 +1700,12 @@
             "quarter": "Quý {n}",
             "name": "Kế hoạch / công việc",
             "done": "% xong",
-            "assigned": "PIC"
+            "assigned": "PIC",
+            "details": {
+                "close": "Đóng",
+                "open": "Mở kế hoạch",
+                "intro": "Ngày và giờ theo giờ Việt Nam."
+            }
         },
         "done": {
             "added": "Đã thêm kế hoạch.",

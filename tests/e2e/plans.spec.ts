@@ -110,6 +110,13 @@ test("a plan manager adds a plan with a task and subtasks; the PIC's progress sh
             hasText: title,
         });
         await expect(chart).toBeVisible();
+        // The chart row shows the name only; the dates are in the popup.
+        await chart.getByRole("button", { name: title }).click();
+        const popup = page.getByRole("dialog", { name: title });
+        await expect(popup.locator("[data-plan-starts]")).not.toBeEmpty();
+        await expect(popup.locator("[data-plan-ends]")).not.toBeEmpty();
+        await page.keyboard.press("Escape");
+        await expect(popup).toBeHidden();
         const bar = await chart.locator("[data-chart-bar]").boundingBox();
         expect(bar?.width ?? 0).toBeGreaterThan(10);
         await expect(

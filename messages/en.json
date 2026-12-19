@@ -1700,7 +1700,12 @@
             "quarter": "Q{n}",
             "name": "Plan / task",
             "done": "% done",
-            "assigned": "PIC"
+            "assigned": "PIC",
+            "details": {
+                "close": "Close",
+                "open": "Open the plan",
+                "intro": "Dates and times are Vietnam time."
+            }
         },
         "done": {
             "added": "Plan added.",
