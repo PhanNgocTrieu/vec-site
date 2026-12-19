@@ -13,7 +13,7 @@ import { formatMoment } from "@/lib/finance/format";
 import { formatVnd, formatVndNumber } from "@/lib/finance/money";
 import { todayInVietnam } from "@/lib/finance/periods";
 import { createClient } from "@/lib/supabase/server";
-import { ledgerChoices } from "../../finance/ledger/data";
+import { ledgerChoices } from "../../finance/entries/data";
 import {
     REQUEST_COLUMNS,
     groupNames,
@@ -125,7 +125,7 @@ export default async function ExpenseRequestPage({
                     <>
                         {" · "}
                         <Link
-                            href={`/admin/finance/ledger/${req.transaction_id}`}
+                            href={`/admin/finance/entries/${req.transaction_id}`}
                             className="underline underline-offset-4"
                         >
                             {t("ledgerEntry")}

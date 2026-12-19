@@ -393,7 +393,6 @@ export type Database = {
                     id: string;
                     kind: string;
                     occurred_on: string;
-                    transfer_id: string | null;
                     updated_at: string;
                     version: number;
                     void_reason: string | null;
@@ -414,7 +413,6 @@ export type Database = {
                     id?: string;
                     kind: string;
                     occurred_on: string;
-                    transfer_id?: string | null;
                     updated_at?: string;
                     version?: number;
                     void_reason?: string | null;
@@ -434,7 +432,6 @@ export type Database = {
                     id?: string;
                     kind?: string;
                     occurred_on?: string;
-                    transfer_id?: string | null;
                     updated_at?: string;
                     version?: number;
                     void_reason?: string | null;
@@ -1349,18 +1346,6 @@ export type Database = {
                     id: string;
                     matches: string[];
                 }[];
-            };
-            record_transfer: {
-                Args: {
-                    p_amount: number;
-                    p_description?: string;
-                    p_from_account: string;
-                    p_from_fund: string;
-                    p_occurred_on: string;
-                    p_to_account: string;
-                    p_to_fund: string;
-                };
-                Returns: string;
             };
             remove_user: { Args: { p_user_id: string }; Returns: undefined };
             removing_user: {

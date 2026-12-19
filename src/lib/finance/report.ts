@@ -134,8 +134,6 @@ export type RawReport = {
         opening_entries: number;
         income: number;
         expense: number;
-        transfer_in: number;
-        transfer_out: number;
         closing_balance: number;
     })[];
     categories: (Names & {
@@ -168,8 +166,6 @@ export type FundLine = {
     openingEntries: number;
     income: number;
     expense: number;
-    transferIn: number;
-    transferOut: number;
     closing: number;
 };
 
@@ -195,7 +191,6 @@ export type Report = {
     months: MonthLine[];
     voided: (RawReport["voided"][number] & { fundName: string })[];
     hasOpeningEntries: boolean;
-    hasTransfers: boolean;
 };
 
 /**
@@ -212,8 +207,6 @@ export function shapeReport(raw: RawReport, locale: string): Report {
         openingEntries: Number(f.opening_entries),
         income: Number(f.income),
         expense: Number(f.expense),
-        transferIn: Number(f.transfer_in),
-        transferOut: Number(f.transfer_out),
         closing: Number(f.closing_balance),
     }));
     const sum = (k: keyof Report["total"]) =>
@@ -223,8 +216,6 @@ export function shapeReport(raw: RawReport, locale: string): Report {
         openingEntries: sum("openingEntries"),
         income: sum("income"),
         expense: sum("expense"),
-        transferIn: sum("transferIn"),
-        transferOut: sum("transferOut"),
         closing: sum("closing"),
     };
 
@@ -272,7 +263,6 @@ export function shapeReport(raw: RawReport, locale: string): Report {
             fundName: nameOf.get(v.fund_id) ?? "",
         })),
         hasOpeningEntries: total.openingEntries !== 0,
-        hasTransfers: total.transferIn !== 0 || total.transferOut !== 0,
     };
 }
 

@@ -7,7 +7,7 @@ import { signInAs } from "./helpers/supabase-session";
 // Finance reports. Other tests write only into their own funds or into the current month,
 // so the numbers of November 2026 in the fake seed never move.
 // General fund in November: opening entries 25,000,000; income 5,500,000; spending
-// 3,800,000; 1,000,000 moved to Missions; closing 25,700,000; one gift voided.
+// 4,800,000 (1,000,000 of it written as a move to Missions); closing 25,700,000; one gift voided.
 test.skip(!process.env.SUPABASE_SECRET_KEY, "needs Supabase local");
 
 const GENERAL = "eeeeeeee-0000-4000-8000-000000000101";
@@ -80,8 +80,6 @@ test("Excel files: the monthly report and the expenses of a quarter, with number
         "Opening entries (VND)",
         "Income (VND)",
         "Spending (VND)",
-        "Transfers in (VND)",
-        "Transfers out (VND)",
         "Closing balance (VND)",
     ]);
     const general = rows.find((r) => r[0] === "General fund (fake)");
@@ -90,9 +88,7 @@ test("Excel files: the monthly report and the expenses of a quarter, with number
         0,
         25_000_000,
         5_500_000,
-        3_800_000,
-        0,
-        1_000_000,
+        4_800_000,
         25_700_000,
     ]);
     expect(rows.some((r) => r[5] === "Nhập trùng với khoản ngày 10/11.")).toBe(
@@ -250,7 +246,7 @@ test("a quarter and its print page chart each fund; a month has no fund chart", 
     await general.getByText("Show the figures").click();
     const november = general.getByRole("row", { name: /^November/ });
     await expect(november).toContainText("5,500,000");
-    await expect(november).toContainText("3,800,000");
+    await expect(november).toContainText("4,800,000");
 
     await page.goto(
         "/admin/finance/reports/print?kind=report&period=quarter&year=2026&quarter=4",

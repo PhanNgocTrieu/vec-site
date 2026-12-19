@@ -44,7 +44,7 @@ test("with reduced motion, buttons and cards do not animate", async ({
 for (const [path, as] of [
     ["/admin", "deacon"],
     ["/admin/people", "deacon"],
-    ["/admin/finance/ledger", "sysadmin"],
+    ["/admin/finance?fund=eeeeeeee-0000-4000-8000-000000000101", "sysadmin"],
     ["/", null],
 ] as const) {
     test(`no horizontal scroll at 320px on ${path}`, async ({
