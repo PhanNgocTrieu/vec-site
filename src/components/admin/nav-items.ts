@@ -4,10 +4,7 @@ export type NavKey =
     | "dashboard"
     | "people"
     | "leaders"
-    | "financeOverview"
-    | "ledger"
-    | "financeReports"
-    | "financeSettings"
+    | "finance"
     | "departments"
     | "events"
     | "cellGroups"
@@ -67,29 +64,13 @@ export const NAV_ITEMS: readonly (NavItem & {
         section: "management",
         permission: "members.view",
     },
+    // One entry for all of finance; its pages (overview, ledger, reports, settings) are
+    // tabs inside, see finance/layout.tsx.
     {
-        key: "financeOverview",
+        key: "finance",
         href: "/admin/finance",
         section: "management",
         permission: "finance.view",
-    },
-    {
-        key: "ledger",
-        href: "/admin/finance/ledger",
-        section: "management",
-        permission: "finance.view",
-    },
-    {
-        key: "financeReports",
-        href: "/admin/finance/reports",
-        section: "management",
-        permission: "finance.view",
-    },
-    {
-        key: "financeSettings",
-        href: "/admin/finance/settings",
-        section: "management",
-        permission: ["finance.manage_funds", "finance.manage_categories"],
     },
     {
         key: "departments",
@@ -197,8 +178,8 @@ export function navSections(
 
 /**
  * The entry to mark as the current page: the one whose link is the page itself or the
- * longest one the page sits under, so /admin/finance/ledger marks Ledger and
- * not also Finance overview (/admin/finance). The dashboard (/admin) only on itself.
+ * longest one the page sits under, so /admin/invoices/new marks Invoice and
+ * not the dashboard. The dashboard (/admin) only on itself.
  */
 export function currentNavHref(
     pathname: string,

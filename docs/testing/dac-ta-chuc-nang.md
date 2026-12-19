@@ -123,6 +123,8 @@ Mọi người dùng, mở bằng tên ở cuối menu hoặc thao tác nhanh tr
 
 ### 4.6 Tài chính (Quản lý)
 
+Tài chính là **một mục** trong menu (Quản lý → Tài chính). Các trang của nó là bốn **thẻ** nằm phía trên nội dung: **Tổng quan**, **Sổ quỹ**, **Báo cáo**, **Cài đặt**. Thẻ đang xem được gạch chân, mục Tài chính trong menu luôn sáng khi ở bất kỳ thẻ nào. Thẻ **Cài đặt** chỉ hiện với người quản lý quỹ và loại thu chi (Ban lãnh đạo, Quản trị hệ thống). Trang con (ví dụ một bút toán) vẫn giữ thẻ của nó.
+
 **Tổng quan tài chính**: số dư các quỹ (hôm nay), thu và chi trong năm, bảng từng quỹ, bảng theo tháng có tổng theo quý, xem một quỹ hoặc tất cả, đổi năm. Chuyển quỹ làm đổi số dư nhưng không tính là thu hay chi.
 
 **Sổ quỹ**:
