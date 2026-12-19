@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useTranslations } from "next-intl";
+import { useState } from "react";
 import { ProgressBar } from "@/components/admin/ProgressBar";
 import { Button } from "@/components/ui/button";
 import {
@@ -53,6 +54,8 @@ export function PlanChartDetails({
     }[];
 }) {
     const t = useTranslations("Plans");
+    // Controlled, so that opening the plan closes the popup: going back must not show it again.
+    const [open, setOpen] = useState(false);
     const row = (label: string, value: string | null) =>
         value && (
             <>
@@ -61,7 +64,7 @@ export function PlanChartDetails({
             </>
         );
     return (
-        <Dialog>
+        <Dialog open={open} onOpenChange={setOpen}>
             <DialogTrigger asChild>
                 <button
                     type="button"
@@ -148,7 +151,10 @@ export function PlanChartDetails({
                 </section>
                 <DialogFooter>
                     <Button asChild>
-                        <Link href={`/admin/plans/${id}`}>
+                        <Link
+                            href={`/admin/plans/${id}`}
+                            onClick={() => setOpen(false)}
+                        >
                             {t("chart.details.open")}
                         </Link>
                     </Button>
