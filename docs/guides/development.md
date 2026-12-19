@@ -33,13 +33,13 @@ Xem một trang mà không cần chụp ảnh: `pnpm check:ui <đường dẫn> 
 
 ## 3. Quy trình đóng góp
 
-Nhánh: `main → develop → feature/...`. Chỉ `main` được bảo vệ; `develop` merge tự do.
+Nhánh: `main → develop → feature/...`. Chỉ `main` được bảo vệ; `develop` không bảo vệ trên GitHub nhưng theo quy ước chỉ nhận PR đã được review. **CI chỉ chạy trên PR `develop → main`**, không chạy trên `feature/...`, PR vào `develop`, hay sau khi merge, để giảm số lần chạy.
 
 1. Tạo nhánh `feature/...` từ `develop` mới nhất.
 2. Thay đổi schema chỉ qua migration trong `supabase/migrations/`, kèm RLS và test pgTAP; không sửa tay trên dashboard.
-3. Chạy các bước ở [Kiểm thử](#2-kiểm-thử).
-4. Mở PR vào `develop`. CI chạy cho PR này; mỗi PR có bản preview Vercel nối với Supabase **staging**. Merge vào `develop` khi CI xanh.
-5. Khi cần đưa lên production: mở PR `develop → main`, merge bằng **merge commit** (không squash) khi job CI **"Lint, test and build"** xanh. Production tự deploy và tự áp migration; bản staging cho tester cũng tự cập nhật ([`deployment.md`](deployment.md#3-quy-trình-deploy)).
+3. Chạy các bước ở [Kiểm thử](#2-kiểm-thử) ở máy; vì CI không chạy trên nhánh này, đây là lần kiểm tra tự động duy nhất trước khi PR vào `develop`.
+4. Mở PR `feature/...` → `develop`. PR này không chạy CI; người review (chủ dự án) xem code và kết quả test của bạn, đồng ý rồi mới merge.
+5. Khi cần đưa lên production: mở PR `develop → main`; CI chạy ở đây. Merge bằng **merge commit** (không squash) khi job CI **"Lint, test and build"** xanh. CI xanh thì merge ngay, không chạy lại CI. CI đỏ thì **không merge**: sửa qua PR `feature/...` vào `develop`, CI tự chạy lại trên PR `develop → main`. Production tự deploy và tự áp migration; bản staging cho tester cũng tự cập nhật ([`deployment.md`](deployment.md#3-quy-trình-deploy)).
 6. Sau khi merge, cập nhật nhánh ở máy trong một bước: `git fetch && git switch -C develop origin/develop`.
 
 ## 4. Quy ước

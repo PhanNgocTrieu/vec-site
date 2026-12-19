@@ -1,12 +1,10 @@
-# 001-foundation T027: every check on every PR and on main (plan section 8).
+# 001-foundation T027: every check on PRs into main only (not on feature/develop PRs, not again after the merge, to save runs) (plan section 8).
 # Runs only against Supabase local inside the runner, with the fake data from fake-data/.
 # Needs no secrets: staging and production are never touched here.
 name: CI
 
 on:
     pull_request:
-        branches: [main, develop]
-    push:
         branches: [main]
 
 permissions:
