@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { fakeUsers } from "@fake-data/fixtures/users";
 import { queryLocal } from "./helpers/db";
+import { hydrated } from "./helpers/hydration";
 import { signInAs } from "./helpers/supabase-session";
 
 // Documents (spec 3.2, decision 21): uploaded files in two parts with categories. Head
@@ -106,4 +107,81 @@ test("Staff read documents but do not upload", async ({
     ).toHaveCount(0);
     await page.goto("/admin/documents/new");
     await expect(page).toHaveURL(/\/admin\/forbidden/);
+});
+
+test("the leadership adds, renames and deletes a document type; one in use is kept", async ({
+    page,
+    context,
+    baseURL,
+}, testInfo) => {
+    const name = `Loại thử ${testInfo.project.name} ${Date.now()}`;
+    await signInAs(context, fakeUsers.deacon, baseURL!);
+    await page.goto("/admin/functions/document-types");
+    await page.getByRole("link", { name: "Thêm loại" }).click();
+    await hydrated(page, "main form");
+    await page.getByLabel("Phần").selectOption("record");
+    await page.getByLabel("Tên tiếng Việt").fill(name);
+    await page.getByRole("button", { name: "Thêm loại" }).click();
+    await expect(page).toHaveURL(
+        /\/admin\/functions\/document-types(\?done=added)?$/,
+    );
+    await page
+        .getByRole("link", { name })
+        .locator("visible=true")
+        .first()
+        .click();
+    await hydrated(page, "main form");
+    await page.getByLabel("Tên tiếng Việt").fill(`${name} (sửa)`);
+    await page.getByRole("button", { name: "Lưu" }).click();
+    await expect(page.getByRole("status")).toHaveText("Đã lưu.");
+
+    // The new type is offered when uploading a record.
+    await page.goto("/admin/documents/new?part=record");
+    await expect(page.getByRole("combobox", { name: "Loại" })).toContainText(
+        `${name} (sửa)`,
+    );
+
+    // A type with a document is refused (a row of this run's own type, then removed).
+    const [{ id: typeId }] = queryLocal<{ id: string }>(
+        `select id from public.document_types where name_vi = '${name} (sửa)'`,
+    );
+    const [{ id: docId }] = queryLocal<{ id: string }>(
+        `insert into public.documents (part, type_id, title, file_path, file_name, file_size)
+         values ('record', '${typeId}', 'Fake ${name}', gen_random_uuid() || '.pdf', 'x.pdf', 1)
+         returning id`,
+    );
+    await page.goto(`/admin/functions/document-types/${typeId}`);
+    await hydrated(page, "main form");
+    await page.getByRole("button", { name: "Xóa" }).click();
+    await page
+        .getByRole("alertdialog")
+        .getByRole("button", { name: "Xóa" })
+        .click();
+    await expect(
+        page.getByRole("alert").filter({ hasText: "không xóa được" }),
+    ).toBeVisible();
+    queryLocal(
+        `delete from public.documents where id = '${docId}' returning id`,
+    );
+
+    // An unused one is deleted.
+    await page.goto("/admin/functions/document-types");
+    await page
+        .getByRole("link", { name: `${name} (sửa)` })
+        .locator("visible=true")
+        .first()
+        .click();
+    await page.getByRole("button", { name: "Xóa" }).click();
+    await page
+        .getByRole("alertdialog")
+        .getByRole("button", { name: "Xóa" })
+        .click();
+    await expect(page).toHaveURL(
+        /\/admin\/functions\/document-types(\?done=deleted)?$/,
+    );
+    expect(
+        queryLocal<{ n: number }>(
+            `select count(*)::int as n from public.document_types where name_vi like '${name}%'`,
+        )[0].n,
+    ).toBe(0);
 });

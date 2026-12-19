@@ -7,6 +7,7 @@ import {
     ChevronDown,
     Contact,
     FileText,
+    Files,
     HandHeart,
     LayoutDashboard,
     Library,
@@ -56,6 +57,7 @@ const ICONS: Record<NavKey, LucideIcon> = {
     expenseRequests: ReceiptText,
     roles: ShieldUser,
     functionsDepartments: ListTree,
+    documentTypes: Files,
     users: Users,
 };
 

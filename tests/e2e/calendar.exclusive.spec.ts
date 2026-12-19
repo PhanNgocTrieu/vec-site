@@ -75,7 +75,7 @@ test("events and meeting times on the month; click shows, double click opens", a
     }
 });
 
-test("Vietnamese calendar: month in Vietnamese, menu entry in Operation", async ({
+test("Vietnamese calendar: month in Vietnamese", async ({
     page,
     context,
     baseURL,

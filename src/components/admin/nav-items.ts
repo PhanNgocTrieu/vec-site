@@ -16,6 +16,7 @@ export type NavKey =
     | "expenseRequests"
     | "roles"
     | "functionsDepartments"
+    | "documentTypes"
     | "users";
 
 /**
@@ -51,6 +52,13 @@ export const NAV_ITEMS: readonly (NavItem & {
     permission?: Permission | readonly Permission[];
 })[] = [
     { key: "dashboard", href: "/admin", section: "top" },
+    // Events and weekly meeting times by month, view only (3.3).
+    {
+        key: "calendar",
+        href: "/admin/calendar",
+        section: "top",
+        permission: ["events.view", "groups.view"],
+    },
     {
         key: "people",
         href: "/admin/people",
@@ -117,13 +125,6 @@ export const NAV_ITEMS: readonly (NavItem & {
         section: "operation",
         permission: "admin.access",
     },
-    // Events and weekly meeting times by month, view only (3.3).
-    {
-        key: "calendar",
-        href: "/admin/calendar",
-        section: "operation",
-        permission: ["events.view", "groups.view"],
-    },
     // Requests from departments and cell groups, approved by the leadership (3.4).
     {
         key: "expenseRequests",
@@ -144,6 +145,13 @@ export const NAV_ITEMS: readonly (NavItem & {
         href: "/admin/functions/departments",
         section: "functions",
         permission: "groups.view",
+    },
+    // The types documents are filed under (3.5, decision 33); documents.view reads.
+    {
+        key: "documentTypes",
+        href: "/admin/functions/document-types",
+        section: "functions",
+        permission: "documents.view",
     },
     {
         key: "users",

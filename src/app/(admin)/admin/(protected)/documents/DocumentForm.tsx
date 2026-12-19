@@ -19,13 +19,13 @@ import {
 } from "@/lib/documents/files";
 import { uploadToSignedLink } from "@/lib/storage/upload-client";
 import {
-    DOCUMENT_CATEGORIES,
     DOCUMENT_DESCRIPTION_MAX,
     DOCUMENT_PARTS,
     DOCUMENT_TITLE_MAX,
     documentSchema,
     type DocumentInput,
 } from "@/lib/validation/documents";
+import type { DocumentTypeChoice } from "./data";
 import {
     createDocument,
     prepareDocumentUpload,
@@ -44,10 +44,12 @@ export function DocumentForm({
     documentId,
     defaults,
     groups,
+    types,
 }: {
     documentId?: string;
     defaults: DocumentInput;
     groups: Choice[];
+    types: DocumentTypeChoice[];
 }) {
     const t = useTranslations("Documents");
     const router = useRouter();
@@ -175,7 +177,7 @@ export function DocumentForm({
                         id="part"
                         className={field}
                         {...register("part", {
-                            onChange: () => setValue("category", ""),
+                            onChange: () => setValue("typeId", ""),
                         })}
                     >
                         {DOCUMENT_PARTS.map((p) => (
@@ -186,21 +188,23 @@ export function DocumentForm({
                     </select>
                 </div>
                 <div className="flex min-w-0 flex-col gap-2">
-                    <Label htmlFor="category">{t("fields.category")}</Label>
+                    <Label htmlFor="typeId">{t("fields.category")}</Label>
                     <select
-                        id="category"
+                        id="typeId"
                         className={field}
-                        {...invalid("category")}
-                        {...register("category")}
+                        {...invalid("typeId")}
+                        {...register("typeId")}
                     >
                         <option value="">{t("chooseCategory")}</option>
-                        {DOCUMENT_CATEGORIES[part].map((c) => (
-                            <option key={c} value={c}>
-                                {t(`categories.${c}`)}
-                            </option>
-                        ))}
+                        {types
+                            .filter((c) => c.part === part)
+                            .map((c) => (
+                                <option key={c.value} value={c.value}>
+                                    {c.label}
+                                </option>
+                            ))}
                     </select>
-                    {error("category")}
+                    {error("typeId")}
                 </div>
             </div>
             <div className="flex flex-col gap-2">

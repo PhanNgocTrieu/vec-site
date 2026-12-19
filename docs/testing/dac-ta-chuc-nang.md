@@ -163,9 +163,10 @@ Tài chính là **một mục** trong menu (Quản lý → Tài chính). Các tr
 
 ### 4.9 Tài liệu (Quản lý)
 
-- Hai phần: **Văn bản Hội Thánh** (Chương trình, Thư kêu gọi, Thư, Báo cáo, Khác) và **Bản ghi** (Biên bản họp, Ghi chép ban ngành, Ghi chép nhóm nhỏ). Lọc theo phần và loại.
-- **Tải tài liệu lên**: File (PDF, Word, Excel, PowerPoint, JPEG, PNG; tối đa 20 MB), Phần, Loại, Tiêu đề (bắt buộc), Ngày, Liên quan đến (ban/nhóm), Ghi chú. Chỉ tải file, không soạn nội dung trong trang.
+- Hai phần: **Văn bản Hội Thánh** và **Bản ghi**. Các loại ban đầu: Chương trình, Thư kêu gọi, Thư, Báo cáo, Khác (văn bản); Biên bản họp, Ghi chép ban ngành, Ghi chép nhóm nhỏ, Khác (bản ghi). Loại thêm/sửa/xóa ở **Chức năng → Loại tài liệu**. Lọc theo phần và loại.
+- **Tải tài liệu lên**: File (**chỉ PDF**, tối đa 20 MB; chưa xem trước trong trang), Phần, Loại, Tiêu đề (bắt buộc), Ngày, Liên quan đến (ban/nhóm), Ghi chú. Chỉ tải file, không soạn nội dung trong trang.
 - Trang tài liệu: **Tải về**, sửa thông tin, **Xoá** (xoá cả file, có hỏi lại).
+- **Chức năng → Loại tài liệu** (Ban lãnh đạo, Quản trị hệ thống thêm/sửa/xóa; mọi admin xem): mỗi loại thuộc một phần, có tên tiếng Việt/Anh và thứ tự. Loại đang có tài liệu dùng thì **không xóa được**.
 
 ### 4.10 Bài viết, Mục vụ, Tài nguyên (Vận hành)
 

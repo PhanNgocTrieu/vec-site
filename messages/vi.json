@@ -269,7 +269,8 @@
             "posts": "Bài viết",
             "ministries": "Mục vụ",
             "resources": "Tài nguyên",
-            "finance": "Tài chính"
+            "finance": "Tài chính",
+            "documentTypes": "Loại tài liệu"
         },
         "breadcrumb": "Đường dẫn",
         "toastClose": "Đóng",
@@ -1505,16 +1506,6 @@
             "church": "Văn bản Hội Thánh",
             "record": "Bản ghi"
         },
-        "categories": {
-            "program": "Chương trình",
-            "appeal": "Thư kêu gọi",
-            "letter": "Thư",
-            "report": "Báo cáo",
-            "other": "Khác",
-            "meeting_note": "Biên bản họp",
-            "department_note": "Ghi chép ban ngành",
-            "cell_group_note": "Ghi chép nhóm nhỏ"
-        },
         "groupKinds": {
             "ministry": "Ban ngành",
             "small_group": "Nhóm nhỏ"
@@ -1533,7 +1524,7 @@
             "group": "Liên quan đến",
             "description": "Ghi chú"
         },
-        "fileHint": "PDF, Word, Excel, PowerPoint, JPEG hoặc PNG, tối đa 20 MB.",
+        "fileHint": "Chỉ nhận PDF, tối đa 20 MB.",
         "fileColumn": "File",
         "chooseCategory": "Chọn loại",
         "noGroup": "Không cụ thể",
@@ -1558,7 +1549,7 @@
             "tooLong": "Nội dung quá dài.",
             "invalidDate": "Hãy nhập ngày hợp lệ.",
             "fileRequired": "Hãy chọn file để tải lên.",
-            "wrongType": "Không nhận loại file này. Hãy dùng PDF, Word, Excel, PowerPoint, JPEG hoặc PNG.",
+            "wrongType": "Không nhận loại file này. Chỉ lưu file PDF.",
             "tooLarge": "File lớn hơn 20 MB.",
             "uploadMissing": "File chưa lên được. Hãy thử lại.",
             "invalid": "Một số thông tin chưa hợp lệ. Hãy kiểm tra lại.",
@@ -1736,5 +1727,52 @@
         "timeOf": "{label}, giờ",
         "today": "Hôm nay",
         "clear": "Xoá"
+    },
+    "DocumentTypes": {
+        "title": "Loại tài liệu",
+        "intro": "Các loại dùng để phân loại tài liệu, cho văn bản Hội Thánh và cho các bản ghi. Thêm, đổi tên hoặc xóa ở đây.",
+        "add": "Thêm loại",
+        "addTitle": "Thêm loại tài liệu",
+        "editTitle": "Loại tài liệu",
+        "editForm": "Thông tin loại tài liệu",
+        "empty": "Chưa có loại nào.",
+        "emptyBody": "Thêm loại đầu tiên bằng nút ở trên.",
+        "added": "Đã thêm loại.",
+        "deleted": "Đã xóa loại.",
+        "saved": "Đã lưu.",
+        "save": "Lưu",
+        "create": "Thêm loại",
+        "parts": {
+            "church": "Văn bản Hội Thánh",
+            "record": "Bản ghi"
+        },
+        "columns": {
+            "name": "Loại",
+            "documents": "Tài liệu"
+        },
+        "documentsCount": "{count, plural, =0 {chưa có tài liệu} other {# tài liệu}}",
+        "fields": {
+            "part": "Phần",
+            "nameVi": "Tên tiếng Việt",
+            "nameEn": "Tên tiếng Anh",
+            "sortOrder": "Thứ tự trong danh sách"
+        },
+        "nameHint": "Cần ít nhất một tên; ngôn ngữ còn lại sẽ dùng tên này khi thiếu.",
+        "sortOrderHint": "Số nhỏ đứng trước.",
+        "deleteHeading": "Xóa loại này",
+        "deleteHint": "Chỉ xóa được loại chưa có tài liệu nào dùng. Hãy chuyển hoặc xóa các tài liệu đó trước.",
+        "delete": "Xóa",
+        "cancel": "Hủy",
+        "confirmTitle": "Xóa {name}?",
+        "confirmText": "Loại này sẽ bị xóa hẳn.",
+        "errors": {
+            "nameRequired": "Hãy nhập ít nhất một tên.",
+            "tooLong": "Nội dung quá dài.",
+            "sortOrder": "Hãy nhập số nguyên từ 0 đến 9999.",
+            "invalid": "Một số thông tin chưa hợp lệ. Hãy kiểm tra lại.",
+            "notFound": "Loại này không còn nữa.",
+            "inUse": "Có tài liệu đang dùng loại này nên không xóa được.",
+            "failed": "Có lỗi xảy ra. Hãy thử lại."
+        }
     }
 }
