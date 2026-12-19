@@ -22,8 +22,8 @@ export const FAKE_FINANCE_IDS = {
     first: "eeeeeeee-0000-4000-8000-000000000000",
     last: "eeeeeeee-0000-4000-8000-ffffffffffff",
 } as const;
-/** Ids of the fake events in fake-data/seed/12-events.sql: 99999999-0000-4000-8000-…. */
-export const FAKE_EVENT_IDS = {
+/** Ids of the fake plans in fake-data/seed/12-plans.sql: 99999999-0000-4000-8000-…. */
+export const FAKE_PLAN_IDS = {
     first: "99999999-0000-4000-8000-000000000000",
     last: "99999999-0000-4000-8000-ffffffffffff",
 } as const;

@@ -11,7 +11,7 @@ import type { CalendarItem, CalendarKind } from "./data";
 
 /** One colour per kind; the kind is also written (legend, detail, screen readers). */
 const KIND_CLASSES: Record<CalendarKind, string> = {
-    event: "bg-info-bg text-info-fg border-info-dot",
+    plan: "bg-info-bg text-info-fg border-info-dot",
     ministry: "bg-warning-bg text-warning-fg border-warning-dot",
     small_group: "bg-success-bg text-success-fg border-success-dot",
 };
@@ -51,7 +51,7 @@ export function CalendarView({
         byDay.set(item.date, [...(byDay.get(item.date) ?? []), item]);
     }
     const time = (item: CalendarItem) =>
-        item.end ? `${item.start}–${item.end}` : item.start;
+        item.allDay ? "" : item.end ? `${item.start}–${item.end}` : item.start;
     // Monday to Sunday names, from a week known to start on a Monday.
     const weekdays = Array.from({ length: 7 }, (_, i) =>
         format(`2024-01-0${i + 1}`, { weekday: "short" }),

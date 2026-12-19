@@ -10,7 +10,7 @@ Website và hệ thống quản trị của Hội Thánh Vision English Church (
 
 | Phần | Trạng thái | Có test không |
 |---|---|---|
-| **Trang quản trị** (`/admin`): quản lý tín hữu, nhóm, sự kiện, quỹ, đề nghị chi, tài liệu, nội dung | Đang hoàn thiện, **là phần cần test** | Có |
+| **Trang quản trị** (`/admin`): quản lý tín hữu, nhóm, kế hoạch, quỹ, đề nghị chi, tài liệu, nội dung | Đang hoàn thiện, **là phần cần test** | Có |
 | **Trang công khai** (`/`, `/vi`) | Tạm dừng, sau này thành trang "Coming soon" | **Không**: không ghi lỗi trang công khai |
 
 Người dùng trang quản trị phần lớn là tình nguyện viên không rành máy tính, có cả người nước ngoài. Vì vậy hệ thống cần: chữ rõ ràng, có hỏi lại trước khi xoá, báo lỗi dễ hiểu, dùng được trên điện thoại, đủ hai ngôn ngữ Anh và Việt.
@@ -51,7 +51,7 @@ Ký hiệu: **Đủ** = xem, thêm, sửa, xoá; **Xem** = chỉ xem; **—** = 
 | Tổng quan tài chính (kèm chi tiết từng quỹ), Báo cáo | Đủ (ghi thu chi, huỷ, chứng từ) | Xem, xuất Excel, in | Đủ |
 | Cài đặt tài chính | Đủ | — | Đủ |
 | Ban ngành, Nhóm nhỏ | Đủ | Xem | Đủ |
-| Sự kiện | Đủ | Xem | Đủ |
+| Kế hoạch (Plans) | Đủ | Xem | Đủ |
 | Tài liệu | Đủ | Xem, tải về | Đủ |
 | Bài viết, Mục vụ, Tài nguyên | Đủ | **Đủ** | Đủ |
 | Lịch | Xem | Xem | Xem |
@@ -89,10 +89,10 @@ Ký hiệu: **Đủ** = xem, thêm, sửa, xoá; **Xem** = chỉ xem; **—** = 
 ### 4.2 Tổng quan (Dashboard)
 
 - Lời chào theo buổi (sáng/chiều/tối) kèm tên.
-- Thẻ số liệu: **Tín hữu** (đang sinh hoạt), **Ban ngành**, **Nhóm nhỏ**, **Sự kiện sắp tới** (30 ngày).
+- Thẻ số liệu: **Tín hữu** (đang sinh hoạt), **Ban ngành**, **Nhóm nhỏ**, **Kế hoạch đang diễn ra** (30 ngày tới).
 - **Thao tác nhanh**: Thêm người (ai sửa được tín hữu), Mời người dùng (Quản trị hệ thống), Thông tin cá nhân (mọi người).
 - **Chờ duyệt**: số đề nghị chi đang chờ, link tới Đề nghị chi.
-- **7 ngày tới**: sự kiện trong tuần; bấm mở sự kiện.
+- **7 ngày tới**: kế hoạch trong tuần; bấm mở kế hoạch.
 - **Quỹ**: số dư từng quỹ, thu/chi tháng này, biểu đồ thu chi theo quỹ 6 tháng gần nhất.
 
 ### 4.3 Thông tin cá nhân (`/admin/account`)
@@ -154,12 +154,15 @@ Tài chính là **một mục** trong menu (Quản lý → Tài chính). Các tr
 - **Thành viên**: Thêm thành viên (tìm người, chọn vai trò Trưởng/Phó/Thành viên; người đã ở trong nhóm thì đổi vai trò), **Gỡ** khỏi nhóm (có hỏi lại; lưu vào "Thành viên trước đây"). Một người ở bao nhiêu nhóm cũng được. Nhóm chưa có Trưởng có cảnh báo.
 - **Lưu trữ nhóm**: chỉ khi đã gỡ hết thành viên; nhóm lưu trữ không nhận thêm người, ẩn khỏi danh sách (xem ở bộ lọc "Đã lưu trữ"), **Dùng lại** được.
 
-### 4.8 Sự kiện (Quản lý)
+### 4.8 Kế hoạch (Plans, Quản lý)
 
-- Danh sách: tên, thời gian, dành cho, trạng thái (Bản nháp / Đã đăng / Đã huỷ).
-- **Thêm sự kiện**: Tên tiếng Anh/Việt (ít nhất một), Mô tả Anh/Việt, Địa điểm, Địa chỉ web (chữ thường không dấu, số, gạch ngang; không trùng), Bắt đầu (ngày + giờ, bắt buộc), Kết thúc (không bắt buộc, không trước giờ bắt đầu), **Dành cho**: Công khai hoặc Một nhóm, ô Đã đăng. Ngày giờ gõ tay hoặc chọn trên lịch, giờ theo bước 15 phút.
-- Trang sự kiện: xem, **Sửa**, **Huỷ sự kiện** (vẫn trong danh sách, ghi đã huỷ) / **Khôi phục**, **Xoá** (không hoàn tác). Đều có hỏi lại.
-- Không có đăng ký tham dự.
+- Phần trên: **biểu đồ thời gian** cả năm (chọn năm bằng nút Năm trước / Năm sau), mỗi kế hoạch một thanh từ ngày bắt đầu đến kết thúc, vạch "hôm nay". Bấm thanh để mở kế hoạch.
+- Phần dưới: danh sách kế hoạch (tên, thời gian, nhóm, tiến độ).
+- **Thêm kế hoạch**: Tên tiếng Anh/Việt (ít nhất một), Mô tả, Địa điểm, Nhóm (không bắt buộc), **Bắt đầu và Kết thúc đều bắt buộc**, kết thúc không trước bắt đầu. Kế hoạch trong một ngày: hai ngày giống nhau, giờ khác nhau.
+- Trang kế hoạch: tiến độ chung, danh sách **công việc** (task). Mỗi task có **người phụ trách (PIC)** là người có tài khoản, thanh tiến độ, ô **ghi chú** (vấn đề cần bàn), và các **việc nhỏ** (subtask).
+- Việc nhỏ: có thể giao cho bất kỳ tín hữu đang sinh hoạt (không cần tài khoản), không bắt buộc. Người được giao không cập nhật; **PIC cập nhật**.
+- Tiến độ task: tính từ số việc nhỏ đã xong; task không có việc nhỏ thì chọn Chưa làm / Đang làm / Xong.
+- Ai có quyền xem thì xem được; Head Unit, Core Team Leader, Core Team thêm/sửa/xoá kế hoạch và task; PIC sửa tiến độ, ghi chú và việc nhỏ của task mình. Xoá có hỏi lại.
 
 ### 4.9 Tài liệu (Quản lý)
 
@@ -174,13 +177,13 @@ Nội dung cho trang công khai sau này. Hiện **chỉ trang quản trị th�
 
 - Chung: nội dung **song ngữ** (cần ít nhất tiêu đề/tên ở một ngôn ngữ); **Trang công khai**: Bản nháp / Đăng ngay / Hẹn giờ đăng (ngày giờ Việt Nam); trạng thái Bản nháp / Đã hẹn giờ / Đã đăng; xoá có hỏi lại và xoá cả ảnh/file.
 - **Bài viết**: Loại (Thông báo, Poster, Bài giảng, Nhạc), Tiêu đề, Nội dung, **Ảnh bìa** (JPEG/PNG/WebP, tối đa 10 MB). Danh sách: bản nháp ở trên, rồi theo thời gian đăng.
-- **Mục vụ**: Tên, Mô tả, Ban ngành phụ trách (sự kiện sắp tới của ban hiện ở trang mục vụ), Thứ tự trong danh sách (0–9999), Ảnh.
+- **Mục vụ**: Tên, Mô tả, Ban ngành phụ trách (kế hoạch của ban hiện ở trang mục vụ), Thứ tự trong danh sách (0–9999), Ảnh.
 - **Tài nguyên**: hai thẻ **Bài giảng** (Tiêu đề, Tóm tắt, Người giảng, Ngày giảng, Liên kết video/âm thanh phải bắt đầu bằng `https://`) và **Sách** (Tên sách, Tác giả, Mô tả, Liên kết đọc/mua, Tệp PDF tối đa 20 MB).
 
 ### 4.11 Lịch (Vận hành)
 
-- Lịch tháng gồm **sự kiện** và **giờ nhóm hằng tuần** của ban ngành và nhóm nhỏ, phân biệt bằng loại. Tháng trước / Tháng sau / Tháng này; hôm nay được đánh dấu.
-- **Bấm một lần**: xem chi tiết mục. **Bấm đúp**: mở trang của mục đó (sự kiện, ban ngành, nhóm nhỏ) để sửa ở đó. Không sửa trên lịch.
+- Lịch tháng gồm **kế hoạch** (hiện ở mọi ngày nó kéo dài) và **giờ nhóm hằng tuần** của ban ngành và nhóm nhỏ, phân biệt bằng loại. Tháng trước / Tháng sau / Tháng này; hôm nay được đánh dấu.
+- **Bấm một lần**: xem chi tiết mục. **Bấm đúp**: mở trang của mục đó (kế hoạch, ban ngành, nhóm nhỏ) để sửa ở đó. Không sửa trên lịch.
 
 ### 4.12 Đề nghị chi (Invoice)
 
@@ -196,7 +199,7 @@ Luồng: **Gửi** → **Duyệt** hoặc **Từ chối** → **Chi** (ghi kho�
 ### 4.13 Chức năng
 
 - **Vai trò**: danh mục vai trò dùng cho Ban lãnh đạo (tên Việt/Anh, mô tả, thứ tự). Thêm, sửa; **xoá chỉ khi chưa ai giữ** vai trò đó. Không liên quan quyền vào trang quản trị.
-- **Danh mục ban ngành**: thêm, đổi tên ban ngành; **xoá chỉ khi ban chưa từng có** thành viên, sự kiện hay đề nghị chi; nếu không thì lưu trữ ban.
+- **Danh mục ban ngành**: thêm, đổi tên ban ngành; **xoá chỉ khi ban chưa từng có** thành viên, kế hoạch hay đề nghị chi; nếu không thì lưu trữ ban.
 
 ### 4.14 Cài đặt → Người dùng (chỉ Quản trị hệ thống)
 
@@ -209,7 +212,7 @@ Luồng: **Gửi** → **Duyệt** hoặc **Từ chối** → **Chi** (ghi kho�
 
 Không ghi lỗi cho các phần sau:
 
-- Trang công khai (trang chủ, giới thiệu, dâng hiến, liên hệ, sự kiện công khai).
+- Trang công khai (trang chủ, giới thiệu, dâng hiến, liên hệ).
 - Chế độ sáng/tối (làm sau).
 - Tốc độ tải trang (tối ưu sau), trừ khi một trang không mở được.
 - Các tính năng cũ đã bỏ: điểm danh, kế hoạch, thăm viếng, gia đình, cột mốc, sơ đồ tổ chức, ghi chú mục vụ, bình luận nhóm, đăng ký tham dự sự kiện, khoá sổ, kiểm đếm tiền dâng, member portal.

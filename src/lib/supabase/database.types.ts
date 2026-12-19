@@ -224,82 +224,6 @@ export type Database = {
                     },
                 ];
             };
-            events: {
-                Row: {
-                    cancelled_at: string | null;
-                    created_at: string;
-                    created_by: string | null;
-                    description_en: string | null;
-                    description_vi: string | null;
-                    ends_at: string | null;
-                    group_id: string | null;
-                    id: string;
-                    is_public: boolean;
-                    location: string | null;
-                    published_at: string | null;
-                    slug: string;
-                    starts_at: string;
-                    title_en: string | null;
-                    title_vi: string | null;
-                    updated_at: string;
-                    version: number;
-                };
-                ComputedFields: never;
-                Insert: {
-                    cancelled_at?: string | null;
-                    created_at?: string;
-                    created_by?: string | null;
-                    description_en?: string | null;
-                    description_vi?: string | null;
-                    ends_at?: string | null;
-                    group_id?: string | null;
-                    id?: string;
-                    is_public?: boolean;
-                    location?: string | null;
-                    published_at?: string | null;
-                    slug: string;
-                    starts_at: string;
-                    title_en?: string | null;
-                    title_vi?: string | null;
-                    updated_at?: string;
-                    version?: number;
-                };
-                Update: {
-                    cancelled_at?: string | null;
-                    created_at?: string;
-                    created_by?: string | null;
-                    description_en?: string | null;
-                    description_vi?: string | null;
-                    ends_at?: string | null;
-                    group_id?: string | null;
-                    id?: string;
-                    is_public?: boolean;
-                    location?: string | null;
-                    published_at?: string | null;
-                    slug?: string;
-                    starts_at?: string;
-                    title_en?: string | null;
-                    title_vi?: string | null;
-                    updated_at?: string;
-                    version?: number;
-                };
-                Relationships: [
-                    {
-                        foreignKeyName: "events_created_by_fkey";
-                        columns: ["created_by"];
-                        isOneToOne: false;
-                        referencedRelation: "profiles";
-                        referencedColumns: ["id"];
-                    },
-                    {
-                        foreignKeyName: "events_group_id_fkey";
-                        columns: ["group_id"];
-                        isOneToOne: false;
-                        referencedRelation: "groups";
-                        referencedColumns: ["id"];
-                    },
-                ];
-            };
             expense_requests: {
                 Row: {
                     amount_estimate: number;
@@ -899,6 +823,168 @@ export type Database = {
                 };
                 Relationships: [];
             };
+            plan_subtasks: {
+                Row: {
+                    assignee_id: string | null;
+                    created_at: string;
+                    done: boolean;
+                    id: string;
+                    sort_order: number;
+                    task_id: string;
+                    title: string;
+                    updated_at: string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    assignee_id?: string | null;
+                    created_at?: string;
+                    done?: boolean;
+                    id?: string;
+                    sort_order?: number;
+                    task_id: string;
+                    title: string;
+                    updated_at?: string;
+                };
+                Update: {
+                    assignee_id?: string | null;
+                    created_at?: string;
+                    done?: boolean;
+                    id?: string;
+                    sort_order?: number;
+                    task_id?: string;
+                    title?: string;
+                    updated_at?: string;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "plan_subtasks_assignee_id_fkey";
+                        columns: ["assignee_id"];
+                        isOneToOne: false;
+                        referencedRelation: "people";
+                        referencedColumns: ["id"];
+                    },
+                    {
+                        foreignKeyName: "plan_subtasks_task_id_fkey";
+                        columns: ["task_id"];
+                        isOneToOne: false;
+                        referencedRelation: "plan_tasks";
+                        referencedColumns: ["id"];
+                    },
+                ];
+            };
+            plan_tasks: {
+                Row: {
+                    created_at: string;
+                    id: string;
+                    notes: string | null;
+                    pic_id: string | null;
+                    plan_id: string;
+                    sort_order: number;
+                    status: string;
+                    title: string;
+                    updated_at: string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    created_at?: string;
+                    id?: string;
+                    notes?: string | null;
+                    pic_id?: string | null;
+                    plan_id: string;
+                    sort_order?: number;
+                    status?: string;
+                    title: string;
+                    updated_at?: string;
+                };
+                Update: {
+                    created_at?: string;
+                    id?: string;
+                    notes?: string | null;
+                    pic_id?: string | null;
+                    plan_id?: string;
+                    sort_order?: number;
+                    status?: string;
+                    title?: string;
+                    updated_at?: string;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "plan_tasks_pic_id_fkey";
+                        columns: ["pic_id"];
+                        isOneToOne: false;
+                        referencedRelation: "profiles";
+                        referencedColumns: ["id"];
+                    },
+                    {
+                        foreignKeyName: "plan_tasks_plan_id_fkey";
+                        columns: ["plan_id"];
+                        isOneToOne: false;
+                        referencedRelation: "plans";
+                        referencedColumns: ["id"];
+                    },
+                ];
+            };
+            plans: {
+                Row: {
+                    created_at: string;
+                    created_by: string | null;
+                    description_en: string | null;
+                    description_vi: string | null;
+                    ends_at: string;
+                    group_id: string | null;
+                    id: string;
+                    location: string | null;
+                    starts_at: string;
+                    title_en: string | null;
+                    title_vi: string | null;
+                    updated_at: string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    created_at?: string;
+                    created_by?: string | null;
+                    description_en?: string | null;
+                    description_vi?: string | null;
+                    ends_at: string;
+                    group_id?: string | null;
+                    id?: string;
+                    location?: string | null;
+                    starts_at: string;
+                    title_en?: string | null;
+                    title_vi?: string | null;
+                    updated_at?: string;
+                };
+                Update: {
+                    created_at?: string;
+                    created_by?: string | null;
+                    description_en?: string | null;
+                    description_vi?: string | null;
+                    ends_at?: string;
+                    group_id?: string | null;
+                    id?: string;
+                    location?: string | null;
+                    starts_at?: string;
+                    title_en?: string | null;
+                    title_vi?: string | null;
+                    updated_at?: string;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "plans_created_by_fkey";
+                        columns: ["created_by"];
+                        isOneToOne: false;
+                        referencedRelation: "profiles";
+                        referencedColumns: ["id"];
+                    },
+                    {
+                        foreignKeyName: "plans_group_id_fkey";
+                        columns: ["group_id"];
+                        isOneToOne: false;
+                        referencedRelation: "groups";
+                        referencedColumns: ["id"];
+                    },
+                ];
+            };
             position_permissions: {
                 Row: {
                     created_at: string;
@@ -1326,6 +1412,7 @@ export type Database = {
                 Returns: boolean;
             };
             immutable_unaccent: { Args: { value: string }; Returns: string };
+            is_task_pic: { Args: { p_task: string }; Returns: boolean };
             link_person_account: {
                 Args: { p_person_id: string; p_profile_id?: string };
                 Returns: undefined;
@@ -1369,6 +1456,13 @@ export type Database = {
             };
             person_lookup: {
                 Args: { max_results?: number; query: string };
+                Returns: {
+                    full_name: string;
+                    id: string;
+                }[];
+            };
+            plan_pic_choices: {
+                Args: Record<PropertyKey, never>;
                 Returns: {
                     full_name: string;
                     id: string;
@@ -1457,6 +1551,10 @@ export type Database = {
             update_my_person: {
                 Args: { p_values: Json; p_version: number };
                 Returns: number;
+            };
+            update_my_task: {
+                Args: { p_notes: string; p_status: string; p_task: string };
+                Returns: boolean;
             };
             update_user_access: {
                 Args: {

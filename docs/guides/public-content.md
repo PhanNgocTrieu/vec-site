@@ -22,7 +22,7 @@ Nội dung trang công khai hiện nằm trong repo và được sửa **qua PR*
 
 > Chỉ ghi thông tin thật, **công khai**. Repo công khai: mọi thứ commit vào sẽ còn mãi trong lịch sử git.
 
-**Sự kiện** thì không sửa trong repo: nhập ở trang quản trị (`/admin/events`), hiện ở `/events` và `/vi/events`, mỗi sự kiện ở `/events/<địa-chỉ>` (không có đăng ký tham dự). Trang là trang tĩnh: lưu sự kiện trong admin thì trang cập nhật ngay; sự kiện đã qua tự rời danh sách trong vòng một giờ. Bước build đọc sự kiện từ Supabase, nên Supabase phải chạy khi build.
+**Kế hoạch** (Plans) chỉ có trong trang quản trị (`/admin/plans`), không hiện ra trang công khai; trang công khai chưa có phần sự kiện.
 
 ## 2. Sửa trên GitHub, không cần cài gì
 
