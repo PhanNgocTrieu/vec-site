@@ -1,11 +1,9 @@
 "use client";
 
 import {
-    BookOpenText,
     Building2,
     CalendarDays,
     CalendarRange,
-    ChartColumn,
     ChevronDown,
     Contact,
     FileText,
@@ -16,7 +14,6 @@ import {
     ListTree,
     PiggyBank,
     ReceiptText,
-    Settings2,
     ShieldUser,
     UserStar,
     Users,
@@ -47,10 +44,7 @@ const ICONS: Record<NavKey, LucideIcon> = {
     dashboard: LayoutDashboard,
     people: Contact,
     leaders: UserStar,
-    financeOverview: PiggyBank,
-    ledger: BookOpenText,
-    financeReports: ChartColumn,
-    financeSettings: Settings2,
+    finance: PiggyBank,
     departments: Building2,
     events: CalendarDays,
     cellGroups: UsersRound,

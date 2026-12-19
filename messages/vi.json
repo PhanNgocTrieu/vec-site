@@ -252,11 +252,7 @@
             "waiting": "{count} đang chờ",
             "cellGroups": "Nhóm nhỏ",
             "departments": "Ban ngành",
-            "financeOverview": "Tổng quan tài chính",
-            "ledger": "Sổ quỹ",
             "expenseRequests": "Đề nghị chi",
-            "financeReports": "Báo cáo",
-            "financeSettings": "Cài đặt tài chính",
             "sections": {
                 "management": "Quản lý",
                 "operation": "Vận hành",
@@ -272,7 +268,8 @@
             "documents": "Tài liệu",
             "posts": "Bài viết",
             "ministries": "Mục vụ",
-            "resources": "Tài nguyên"
+            "resources": "Tài nguyên",
+            "finance": "Tài chính"
         },
         "breadcrumb": "Đường dẫn",
         "toastClose": "Đóng",
@@ -1276,6 +1273,13 @@
             "fileEmpty": "Hãy chọn một file.",
             "commentRequired": "Hãy viết nội dung trước.",
             "commentTooLong": "Bình luận dài tối đa 2.000 ký tự."
+        },
+        "tabs": {
+            "label": "Các mục tài chính",
+            "overview": "Tổng quan",
+            "ledger": "Sổ quỹ",
+            "reports": "Báo cáo",
+            "settings": "Cài đặt"
         }
     },
     "Events": {
@@ -1359,7 +1363,11 @@
         "deleteBody": "Sự kiện sẽ bị xóa. Không thể hoàn tác.",
         "edit": "Sửa",
         "moreActions": "Thao tác khác cho {title}",
-        "menu": { "cancel": "Hủy", "restore": "Khôi phục", "delete": "Xóa" },
+        "menu": {
+            "cancel": "Hủy",
+            "restore": "Khôi phục",
+            "delete": "Xóa"
+        },
         "infoTitle": "Thông tin",
         "noDescription": "Chưa có mô tả.",
         "cancelledNotice": "Sự kiện này đã huỷ. Sự kiện vẫn ở trong danh sách, có ghi đã huỷ."
