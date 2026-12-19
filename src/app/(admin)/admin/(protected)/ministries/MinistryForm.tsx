@@ -15,6 +15,7 @@ import { PublishFields } from "@/components/admin/content/PublishFields";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { NativeSelect } from "@/components/ui/native-select";
 import { NATIVE_FIELD } from "@/components/ui/native-field";
 import { ministrySchema, type MinistryInput } from "@/lib/validation/content";
 import type { ContentActionError } from "../posts/actions";
@@ -149,9 +150,9 @@ export function MinistryForm({
                             <Label htmlFor="groupId">
                                 {t("fields.department")}
                             </Label>
-                            <select
+                            <NativeSelect
                                 id="groupId"
-                                className={`${NATIVE_FIELD} h-10 w-full`}
+                                className="w-full"
                                 aria-describedby="groupId-hint"
                                 {...register("groupId")}
                             >
@@ -161,7 +162,7 @@ export function MinistryForm({
                                         {d.label}
                                     </option>
                                 ))}
-                            </select>
+                            </NativeSelect>
                             <p
                                 id="groupId-hint"
                                 className="text-muted-foreground text-sm"

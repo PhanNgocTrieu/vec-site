@@ -15,6 +15,7 @@ import { PublishFields } from "@/components/admin/content/PublishFields";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { NativeSelect } from "@/components/ui/native-select";
 import { NATIVE_FIELD } from "@/components/ui/native-field";
 import {
     POST_KINDS,
@@ -151,9 +152,9 @@ export function PostForm({
                 <div className={EDITOR_SIDE}>
                     <div className="flex flex-col gap-2">
                         <Label htmlFor="kind">{t("fields.kind")}</Label>
-                        <select
+                        <NativeSelect
                             id="kind"
-                            className={`${NATIVE_FIELD} h-10 w-full`}
+                            className="w-full"
                             {...register("kind")}
                         >
                             {POST_KINDS.map((k) => (
@@ -161,7 +162,7 @@ export function PostForm({
                                     {t(`kinds.${k}`)}
                                 </option>
                             ))}
-                        </select>
+                        </NativeSelect>
                     </div>
                     <ContentFileField
                         folder="posts"

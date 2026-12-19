@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { NativeSelect } from "@/components/ui/native-select";
 import { getLocale, getTranslations } from "next-intl/server";
 import { BookOpenText, Plus, Wallet } from "lucide-react";
 import {
@@ -139,11 +140,10 @@ export async function FundDetail({
             <label htmlFor={`filter-${name}`} className="text-sm font-medium">
                 {label}
             </label>
-            <select
+            <NativeSelect
                 id={`filter-${name}`}
                 name={name}
                 defaultValue={value}
-                className={cn(NATIVE_FIELD, "h-10")}
             >
                 <option value="">{t("filters.all")}</option>
                 {options.map((o) => (
@@ -151,7 +151,7 @@ export async function FundDetail({
                         {o.label}
                     </option>
                 ))}
-            </select>
+            </NativeSelect>
         </div>
     );
 

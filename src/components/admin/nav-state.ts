@@ -10,6 +10,9 @@ import { NAV_SECTIONS, type NavSection } from "./nav-items";
 export const SIDEBAR_COOKIE = "vec_admin_sidebar";
 export const SIDEBAR_ID = "admin-sidebar";
 
+/** Cookie set to "dark" while the admin is in dark mode (read by the admin layout). */
+export const THEME_COOKIE = "vec_admin_theme";
+
 const OPEN_KEY = "vec.admin.nav.open";
 const OPEN_EVENT = "vec-admin-nav-open";
 

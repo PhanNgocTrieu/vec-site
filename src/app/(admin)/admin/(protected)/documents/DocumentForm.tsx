@@ -9,6 +9,7 @@ import { DateField } from "@/components/admin/DateTimeFields";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { NativeSelect } from "@/components/ui/native-select";
 import { NATIVE_FIELD } from "@/components/ui/native-field";
 import {
     DOCUMENT_ACCEPT,
@@ -120,7 +121,6 @@ export function DocumentForm({
                   "aria-describedby": `${name}-error`,
               }
             : {};
-    const field = `${NATIVE_FIELD} h-10 w-full`;
 
     return (
         <form
@@ -173,9 +173,9 @@ export function DocumentForm({
             <div className="grid gap-4 sm:grid-cols-2">
                 <div className="flex min-w-0 flex-col gap-2">
                     <Label htmlFor="part">{t("fields.part")}</Label>
-                    <select
+                    <NativeSelect
                         id="part"
-                        className={field}
+                        className="w-full"
                         {...register("part", {
                             onChange: () => setValue("typeId", ""),
                         })}
@@ -185,13 +185,13 @@ export function DocumentForm({
                                 {t(`parts.${p}`)}
                             </option>
                         ))}
-                    </select>
+                    </NativeSelect>
                 </div>
                 <div className="flex min-w-0 flex-col gap-2">
                     <Label htmlFor="typeId">{t("fields.category")}</Label>
-                    <select
+                    <NativeSelect
                         id="typeId"
-                        className={field}
+                        className="w-full"
                         {...invalid("typeId")}
                         {...register("typeId")}
                     >
@@ -203,7 +203,7 @@ export function DocumentForm({
                                     {c.label}
                                 </option>
                             ))}
-                    </select>
+                    </NativeSelect>
                     {error("typeId")}
                 </div>
             </div>
@@ -234,9 +234,9 @@ export function DocumentForm({
                 </div>
                 <div className="flex min-w-0 flex-col gap-2">
                     <Label htmlFor="groupId">{t("fields.group")}</Label>
-                    <select
+                    <NativeSelect
                         id="groupId"
-                        className={field}
+                        className="w-full"
                         {...register("groupId")}
                     >
                         <option value="">{t("noGroup")}</option>
@@ -245,7 +245,7 @@ export function DocumentForm({
                                 {g.label}
                             </option>
                         ))}
-                    </select>
+                    </NativeSelect>
                 </div>
             </div>
             <div className="flex flex-col gap-2">

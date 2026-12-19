@@ -90,6 +90,10 @@ test("inspect", async ({ page, context, baseURL }, info) => {
                 `Unknown --as ${as}. One of: ${Object.keys(fakeUsers).join(", ")}`,
             );
         await signInAs(context, fakeUsers[as], baseURL!);
+        if (process.env.UI_DARK === "1")
+            await context.addCookies([
+                { name: "vec_admin_theme", value: "dark", url: baseURL! },
+            ]);
     }
 
     const consoleErrors: string[] = [];
@@ -165,6 +169,15 @@ test("inspect", async ({ page, context, baseURL }, info) => {
         );
         out(lines.slice(0, maxLines).join("\n"));
 
+        out(
+            "DBG " +
+                (await page.evaluate(
+                    () =>
+                        document.documentElement.className +
+                        " | " +
+                        getComputedStyle(document.body).backgroundColor,
+                )),
+        );
         if (screenshot) {
             mkdirSync("test-results/ui-inspect", { recursive: true });
             const file = `test-results/ui-inspect/${info.project.name}${path.replace(/[^a-z0-9]+/gi, "-")}.png`;

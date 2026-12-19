@@ -67,7 +67,8 @@ Ký hiệu: **Đủ** = xem, thêm, sửa, xoá; **Xem** = chỉ xem; **—** = 
 - **Menu bên trái** chia nhóm: Tổng quan; **Quản lý**; **Vận hành**; **Đề nghị chi**; **Chức năng**; **Cài đặt** (chỉ Quản trị hệ thống). Nhóm gập/mở được, nhớ trạng thái; nhóm chứa trang đang mở luôn mở. Mục không có quyền thì không hiện.
 - Trên màn hình rộng có nút **Ẩn menu / Hiện menu**. Trên điện thoại, menu là ngăn kéo mở bằng nút "Mở menu".
 - **Cuối menu**: ảnh đại diện + họ tên người đang đăng nhập (bấm vào mở Thông tin cá nhân) và nút đổi ngôn ngữ **EN / VI**.
-- **Thanh trên cùng**: đường dẫn (breadcrumb), tên và ảnh, nút **Đăng xuất**.
+- **Thanh trên cùng**: đường dẫn (breadcrumb), tên và ảnh, nút **chế độ sáng/tối** (nhớ lựa chọn) và nút **Đăng xuất**.
+- **Cuối menu** còn có dòng **Phiên bản** của hệ thống. Màu giao diện theo logo (xanh navy + vàng); mọi ô chọn (dropdown) dùng chung một kiểu.
 - Khi chuyển trang: thanh tiến trình mảnh ở trên cùng, mục menu được bấm sáng lên ngay.
 - Địa chỉ không tồn tại: trang "Không tìm thấy trang". Trang không có quyền: "Không có quyền truy cập". Chưa đăng nhập: chuyển về trang đăng nhập.
 - Sau khi lưu: thông báo nhỏ (ví dụ "Đã lưu.") tự ẩn.

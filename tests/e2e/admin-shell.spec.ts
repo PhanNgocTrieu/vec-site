@@ -476,3 +476,37 @@ test("an account removed while signed in is signed out on its next step", async 
     await page.goto("/admin");
     await expect(page).toHaveURL(/\/admin\/login$/);
 });
+
+test("the header switches between light and dark mode and remembers it", async ({
+    page,
+    context,
+    baseURL,
+}) => {
+    await signInAs(context, fakeUsers.sysadmin, baseURL!);
+    await page.goto("/admin");
+    const html = page.locator("html");
+    await expect(html).not.toHaveClass(/dark/);
+    await page.getByRole("button", { name: "Switch to dark mode" }).click();
+    await expect(html).toHaveClass(/dark/);
+    // The choice is kept in a cookie: it survives a reload.
+    await page.reload();
+    await expect(html).toHaveClass(/dark/);
+    await page.getByRole("button", { name: "Switch to light mode" }).click();
+    await expect(html).not.toHaveClass(/dark/);
+});
+
+test("the sidebar footer shows the system version", async ({
+    page,
+    context,
+    baseURL,
+    isMobile,
+}) => {
+    await signInAs(context, fakeUsers.sysadmin, baseURL!);
+    await page.goto("/admin");
+    if (isMobile) {
+        await page.getByRole("button", { name: /menu/i }).first().click();
+    }
+    await expect(page.locator("[data-app-version]").first()).toContainText(
+        /Version \d+\.\d+\.\d+/,
+    );
+});
