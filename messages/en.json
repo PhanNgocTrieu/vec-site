@@ -260,7 +260,6 @@
                 "functions": "Functions",
                 "settings": "Settings"
             },
-            "events": "Events",
             "functionsDepartments": "Department list",
             "calendar": "Calendar",
             "leaders": "Leader team",
@@ -269,7 +268,10 @@
             "posts": "Posts",
             "ministries": "Ministries",
             "resources": "Resources",
-            "finance": "Finance"
+            "finance": "Finance",
+            "documentTypes": "Document types",
+            "plans": "Plans",
+            "planCategories": "Plan categories"
         },
         "breadcrumb": "Breadcrumb",
         "toastClose": "Close",
@@ -281,6 +283,12 @@
         "languages": {
             "en": "English",
             "vi": "Tiếng Việt"
+        },
+        "version": "Version {version}",
+        "versionTitle": "Version of this system",
+        "theme": {
+            "toDark": "Switch to dark mode",
+            "toLight": "Switch to light mode"
         }
     },
     "Login": {
@@ -734,7 +742,7 @@
             "membersNote": "active in the church",
             "departments": "Departments",
             "cellGroups": "Cell groups",
-            "events": "Upcoming events",
+            "events": "Plans running",
             "eventsNote": "in the next 30 days"
         },
         "quick": {
@@ -752,11 +760,6 @@
             "none": "No invoice is waiting for approval.",
             "count": "{count, plural, one {# invoice is} other {# invoices are}} waiting for approval."
         },
-        "week": {
-            "title": "Next 7 days",
-            "all": "All events",
-            "none": "No event in the next 7 days."
-        },
         "funds": {
             "title": "Funds",
             "all": "Finance overview",
@@ -764,6 +767,13 @@
             "incomeThisMonth": "Income this month",
             "expenseThisMonth": "Expense this month",
             "chartTitle": "Income and expense by fund, last 6 months"
+        },
+        "upcoming": {
+            "title": "Upcoming plans",
+            "all": "All plans",
+            "hint": "Plans running now or starting in the next 2 months, soonest first.",
+            "none": "No plan in the next 2 months.",
+            "until": "Until {date}"
         }
     },
     "Finance": {
@@ -1249,108 +1259,6 @@
             "settings": "Settings"
         }
     },
-    "Events": {
-        "title": "Events",
-        "intro": "Church events: add, edit, publish or cancel them.",
-        "addButton": "Add event",
-        "listTitle": "Events",
-        "empty": {
-            "title": "No events yet",
-            "body": "Add an event to share it with the church."
-        },
-        "columns": {
-            "title": "Event",
-            "when": "When",
-            "audience": "For",
-            "state": "State"
-        },
-        "audiencePublic": "Public (on the website)",
-        "audienceGroup": "A group",
-        "state": {
-            "draft": "Draft",
-            "published": "Published",
-            "cancelled": "Cancelled"
-        },
-        "done": {
-            "added": "Event added.",
-            "saved": "Saved.",
-            "deleted": "Event deleted."
-        },
-        "newHeading": "Add event",
-        "newIntro": "Times are in Vietnam time. Give at least one title.",
-        "detailTitle": "Event",
-        "editHeading": "Edit event",
-        "errors": {
-            "forbidden": "You cannot manage this event.",
-            "invalid": "Something in the form was not valid.",
-            "slugTaken": "Another event already uses this web address. Change it.",
-            "stale": "Someone else saved this event meanwhile. Reload the page.",
-            "notFound": "This event is no longer there.",
-            "failed": "Could not save. Try again.",
-            "titleRequired": "Give a title in at least one language.",
-            "titleTooLong": "The title is too long.",
-            "descriptionTooLong": "The description is too long.",
-            "locationTooLong": "The place is too long.",
-            "slugInvalid": "Use lowercase letters, numbers and dashes only.",
-            "timeRequired": "Give the date and time.",
-            "timeInvalid": "Give a valid date and time.",
-            "endsBeforeStart": "The end is before the start.",
-            "audienceRequired": "Choose who the event is for."
-        },
-        "fields": {
-            "titleEn": "Title (English)",
-            "titleVi": "Title (Vietnamese)",
-            "descriptionEn": "Description (English)",
-            "descriptionVi": "Description (Vietnamese)",
-            "location": "Place",
-            "slug": "Web address",
-            "startsAt": "Starts",
-            "endsAt": "Ends (optional)",
-            "audience": "Who it is for",
-            "published": "Published",
-            "description": "Description",
-            "time": "Time",
-            "status": "Status"
-        },
-        "timeHint": "Vietnam time.",
-        "audienceChoose": "Choose…",
-        "slugHint": "The end of the event's web address, for example easter-2027.",
-        "publishedHint": "Public events show on the website once published.",
-        "save": "Save",
-        "add": "Add event",
-        "cancel": "Go back",
-        "restore": "Bring back the event",
-        "restoreTitle": "Bring back this event?",
-        "restoreBody": "It shows again as planned.",
-        "cancelEvent": "Cancel the event",
-        "cancelTitle": "Cancel this event?",
-        "cancelBody": "It stays here, marked cancelled.",
-        "delete": "Delete the event",
-        "deleteTitle": "Delete this event?",
-        "deleteBody": "The event is deleted. This cannot be undone.",
-        "edit": "Edit",
-        "moreActions": "More actions for {title}",
-        "menu": {
-            "cancel": "Cancel",
-            "restore": "Restore",
-            "delete": "Delete"
-        },
-        "infoTitle": "Details",
-        "noDescription": "No description yet.",
-        "cancelledNotice": "This event is cancelled. It stays in the lists, marked as cancelled."
-    },
-    "PublicEvents": {
-        "title": "Events",
-        "description": "Upcoming events at Vision English Church.",
-        "intro": "Upcoming events. Everyone is welcome.",
-        "empty": "No events are planned right now. Please check back soon.",
-        "when": "When",
-        "where": "Where",
-        "details": "Details",
-        "allEvents": "All events",
-        "cancelled": "This event has been cancelled.",
-        "over": "This event is over."
-    },
     "FundChart": {
         "income": "Income",
         "expense": "Expense",
@@ -1382,7 +1290,7 @@
     },
     "Calendar": {
         "title": "Calendar",
-        "intro": "Events and the weekly meetings of departments and cell groups, to avoid clashes. To change something, open its page.",
+        "intro": "Plans and the weekly meetings of departments and cell groups, to avoid clashes. To change something, open its page.",
         "monthNav": "Choose the month",
         "previous": "Previous month",
         "next": "Next month",
@@ -1393,14 +1301,14 @@
         "today": "today",
         "empty": "Nothing this month.",
         "kinds": {
-            "event": "Event",
             "ministry": "Department meeting",
-            "small_group": "Cell group meeting"
+            "small_group": "Cell group meeting",
+            "plan": "Plan"
         },
         "open": {
-            "event": "Open the event",
             "ministry": "Open the department",
-            "small_group": "Open the cell group"
+            "small_group": "Open the cell group",
+            "plan": "Open the plan"
         }
     },
     "Roles": {
@@ -1505,16 +1413,6 @@
             "church": "Church documents",
             "record": "Records"
         },
-        "categories": {
-            "program": "Programme",
-            "appeal": "Appeal",
-            "letter": "Letter",
-            "report": "Report",
-            "other": "Other",
-            "meeting_note": "Meeting notes",
-            "department_note": "Department notes",
-            "cell_group_note": "Cell group notes"
-        },
         "groupKinds": {
             "ministry": "Department",
             "small_group": "Cell group"
@@ -1533,7 +1431,7 @@
             "group": "Related to",
             "description": "Note"
         },
-        "fileHint": "PDF, Word, Excel, PowerPoint, JPEG or PNG, up to 20 MB.",
+        "fileHint": "PDF only, up to 20 MB.",
         "fileColumn": "File",
         "chooseCategory": "Choose a category",
         "noGroup": "Nothing in particular",
@@ -1558,7 +1456,7 @@
             "tooLong": "This is too long.",
             "invalidDate": "Enter a valid date.",
             "fileRequired": "Choose a file to upload.",
-            "wrongType": "This kind of file is not accepted. Use PDF, Word, Excel, PowerPoint, JPEG or PNG.",
+            "wrongType": "This kind of file is not accepted. Only PDF files are stored.",
             "tooLarge": "This file is larger than 20 MB.",
             "uploadMissing": "The file did not arrive. Try again.",
             "invalid": "Some details are not valid. Check and try again.",
@@ -1662,8 +1560,6 @@
         "runBy": "Run by {name}",
         "noDepartment": "None",
         "departmentHint": "Its events show on the ministry's page.",
-        "eventsTitle": "Upcoming events of its department",
-        "noEvents": "No upcoming events.",
         "deleteHeading": "Delete this ministry",
         "fields": {
             "name": "Name",
@@ -1736,5 +1632,278 @@
         "timeOf": "{label}, time",
         "today": "Today",
         "clear": "Clear"
+    },
+    "DocumentTypes": {
+        "title": "Document types",
+        "intro": "The categories documents are filed under, for church documents and for records. Add, rename or delete them here.",
+        "add": "Add type",
+        "addTitle": "Add a document type",
+        "editTitle": "Document type",
+        "editForm": "Document type details",
+        "empty": "No types yet.",
+        "emptyBody": "Add the first type with the button above.",
+        "added": "Type added.",
+        "deleted": "Type deleted.",
+        "saved": "Saved.",
+        "save": "Save",
+        "create": "Add type",
+        "parts": {
+            "church": "Church documents",
+            "record": "Records"
+        },
+        "columns": {
+            "name": "Type",
+            "documents": "Documents"
+        },
+        "documentsCount": "{count, plural, =0 {no documents} one {# document} other {# documents}}",
+        "fields": {
+            "part": "Part",
+            "nameVi": "Name in Vietnamese",
+            "nameEn": "Name in English",
+            "sortOrder": "Order in the list"
+        },
+        "nameHint": "At least one name is needed; the other language shows it when one is missing.",
+        "sortOrderHint": "Smaller numbers come first.",
+        "deleteHeading": "Delete this type",
+        "deleteHint": "Only a type no document uses can be deleted. Move or delete those documents first.",
+        "delete": "Delete",
+        "cancel": "Cancel",
+        "confirmTitle": "Delete {name}?",
+        "confirmText": "The type is removed for good.",
+        "errors": {
+            "nameRequired": "Enter at least one name.",
+            "tooLong": "This is too long.",
+            "sortOrder": "Enter a whole number from 0 to 9999.",
+            "invalid": "Some details are not valid. Check and try again.",
+            "notFound": "This type no longer exists.",
+            "inUse": "Documents use this type, so it cannot be deleted.",
+            "failed": "Something went wrong. Please try again."
+        }
+    },
+    "Plans": {
+        "title": "Plans",
+        "intro": "The church's plans for the year: a timing chart, and each plan with its tasks, who is in charge, and how far they are.",
+        "addButton": "Add plan",
+        "listTitle": "All plans",
+        "empty": {
+            "title": "No plans yet",
+            "body": "Add a plan, for example Christmas, then give it tasks."
+        },
+        "columns": {
+            "title": "Plan",
+            "when": "When",
+            "tasks": "Tasks",
+            "progress": "Progress",
+            "pic": "PIC",
+            "subtasks": "Subtasks",
+            "status": "Status",
+            "category": "Category",
+            "start": "Start",
+            "end": "End",
+            "actions": "Actions"
+        },
+        "tasksCount": "{count, plural, =0 {No tasks} one {# task} other {# tasks}}",
+        "overallLabel": "Progress of {title}",
+        "chart": {
+            "title": "Timing chart {year}",
+            "empty": "No plans in {year}.",
+            "yearNav": "Choose the year",
+            "previous": "Previous year",
+            "next": "Next year",
+            "caption": "January 1 to December 31 of {year}, one column per day; scroll sideways. The thin line is today. Click a plan to see its dates and tasks.",
+            "quarter": "Q{n}",
+            "name": "Plan / task",
+            "done": "% done",
+            "assigned": "PIC",
+            "details": {
+                "close": "Close",
+                "open": "Open the plan",
+                "intro": "Dates and times are Vietnam time."
+            }
+        },
+        "done": {
+            "added": "Plan added.",
+            "saved": "Saved.",
+            "deleted": "Plan deleted."
+        },
+        "newHeading": "Add plan",
+        "newIntro": "Times are Vietnam time. A plan in one day starts and ends on the same day. Only the title and the dates are required.",
+        "editHeading": "Edit plan",
+        "detailTitle": "Plan",
+        "infoTitle": "Details",
+        "noDescription": "No description yet.",
+        "tasksTitle": "Tasks",
+        "tasksEmpty": {
+            "title": "No tasks yet",
+            "body": "Add the first task below and choose who is in charge.",
+            "readOnly": "This plan has no tasks yet."
+        },
+        "fields": {
+            "startsAt": "Starts",
+            "endsAt": "Ends",
+            "title": "Title",
+            "description": "Description",
+            "address": "Address",
+            "object": "Object (who it is for)",
+            "categoryId": "Category",
+            "picId": "PIC (person in charge)"
+        },
+        "timeHint": "Vietnam time. The end cannot be before the start.",
+        "save": "Save",
+        "add": "Add plan",
+        "edit": "Edit",
+        "delete": "Delete",
+        "cancel": "Cancel",
+        "deleteHeading": "Delete this plan",
+        "deleteBody": "The plan, its tasks and subtasks are deleted for good.",
+        "deletePlan": "Delete the plan",
+        "deleteTitle": "Delete {title}?",
+        "deleteConfirm": "The plan, its tasks and subtasks are deleted. This cannot be undone.",
+        "task": {
+            "add": "Add a task",
+            "addButton": "Add task",
+            "title": "Task",
+            "pic": "Person in charge (PIC)",
+            "choosePic": "Choose…",
+            "picIs": "PIC: {name}",
+            "noPic": "No PIC (the account was removed)",
+            "status": "Status",
+            "statuses": {
+                "todo": "To do",
+                "in_progress": "In progress",
+                "done": "Done"
+            },
+            "notes": "Notes: what needs discussing",
+            "notesHint": "Write problems to bring to the next meeting.",
+            "noNotes": "No notes.",
+            "saveProgress": "Save status and notes",
+            "saved": "Saved.",
+            "progressLabel": "Progress of {title}",
+            "editLabel": "Edit task {title}",
+            "editForm": "Edit task",
+            "deleteLabel": "Delete task {title}",
+            "deleteTitle": "Delete this task?",
+            "deleteBody": "The task and its subtasks are deleted.",
+            "detailTitle": "Task",
+            "noPicShort": "No PIC",
+            "showSubtasks": "Show the subtasks of {title}",
+            "hideSubtasks": "Hide the subtasks of {title}",
+            "description": "Description",
+            "deadline": "Deadline",
+            "deadlineIs": "Deadline {date}",
+            "noPicOption": "No PIC",
+            "addSubtaskLabel": "Add a subtask to {title}"
+        },
+        "subtask": {
+            "title": "Subtask",
+            "heading": "Subtasks",
+            "empty": "No subtasks. Split the task into smaller steps to follow its progress.",
+            "add": "Add a subtask",
+            "addButton": "Add",
+            "assignee": "Given to (optional)",
+            "nobody": "Nobody in particular",
+            "givenTo": "given to {name}",
+            "doneLabel": "{title}: done",
+            "edit": "Edit subtask",
+            "editLabel": "Edit subtask {title}",
+            "deleteLabel": "Delete subtask {title}",
+            "deleteTitle": "Delete this subtask?",
+            "deleteBody": "The subtask is deleted.",
+            "noneShort": "No subtasks.",
+            "stateDone": "done",
+            "stateOpen": "not done",
+            "addShort": "Subtask"
+        },
+        "errors": {
+            "forbidden": "You cannot change this.",
+            "invalid": "Something in the form was not valid.",
+            "notFound": "This is no longer there.",
+            "failed": "Could not save. Try again.",
+            "titleRequired": "Give a title in at least one language.",
+            "titleTooLong": "The title is too long.",
+            "descriptionTooLong": "The description is too long.",
+            "locationTooLong": "The place is too long.",
+            "timeRequired": "Give the date and time.",
+            "endsBeforeStart": "The end is before the start.",
+            "taskTitleRequired": "Give the task a name.",
+            "taskTitleTooLong": "The name is too long.",
+            "picRequired": "Choose who is in charge.",
+            "notesTooLong": "The notes are too long.",
+            "addressTooLong": "The address is too long.",
+            "objectTooLong": "The object is too long.",
+            "deadlineInvalid": "Enter a valid date."
+        },
+        "subtasksDone": "{done}/{total} done",
+        "tabs": {
+            "label": "Plans views",
+            "overview": "Overview",
+            "list": "List"
+        },
+        "status": {
+            "todo": "To Do",
+            "in_progress": "In Progress",
+            "done": "Done",
+            "legend": "Status colours"
+        },
+        "filter": {
+            "label": "Filter and sort plans",
+            "allCategories": "All categories",
+            "allStatuses": "All statuses",
+            "sortBy": "Sort by",
+            "sorts": {
+                "deadline": "Deadline (end)",
+                "start": "Start",
+                "name": "Name"
+            },
+            "apply": "Apply",
+            "clear": "Clear",
+            "noMatch": "No plan matches this filter."
+        },
+        "noCategory": "No category",
+        "noPic": "No PIC yet",
+        "editLabel": "Edit {title}",
+        "deleteLabel": "Delete {title}"
+    },
+    "PlanCategories": {
+        "title": "Plan categories",
+        "intro": "The kinds of plan (Worship, Outreach...). Plans are filed and filtered by them. Add, rename or delete them here.",
+        "add": "Add category",
+        "addTitle": "Add a plan category",
+        "editTitle": "Plan category",
+        "editForm": "Plan category details",
+        "empty": "No categories yet.",
+        "emptyBody": "Add the first category with the button above.",
+        "added": "Category added.",
+        "deleted": "Category deleted.",
+        "saved": "Saved.",
+        "save": "Save",
+        "create": "Add category",
+        "columns": {
+            "name": "Category",
+            "plans": "Plans"
+        },
+        "plansCount": "{count, plural, =0 {no plans} one {# plan} other {# plans}}",
+        "fields": {
+            "nameVi": "Name in Vietnamese",
+            "nameEn": "Name in English",
+            "sortOrder": "Order in the list"
+        },
+        "nameHint": "At least one name is needed; the other language shows it when one is missing.",
+        "sortOrderHint": "Smaller numbers come first.",
+        "deleteHeading": "Delete this category",
+        "deleteHint": "Only a category no plan uses can be deleted. Change those plans first.",
+        "delete": "Delete",
+        "cancel": "Cancel",
+        "confirmTitle": "Delete {name}?",
+        "confirmText": "The category is removed for good.",
+        "errors": {
+            "nameRequired": "Enter at least one name.",
+            "tooLong": "This is too long.",
+            "sortOrder": "Enter a whole number from 0 to 9999.",
+            "invalid": "Some details are not valid. Check and try again.",
+            "notFound": "This category no longer exists.",
+            "inUse": "Plans use this category, so it cannot be deleted.",
+            "failed": "Something went wrong. Please try again."
+        }
     }
 }

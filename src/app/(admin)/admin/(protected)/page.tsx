@@ -18,14 +18,17 @@ import {
 } from "@/components/admin/QuickActions";
 import { StatCard } from "@/components/admin/StatCard";
 import { can, requireActiveUser } from "@/lib/auth/permissions";
-import { EVENT_TIME_ZONE, formatEventTime } from "@/lib/events/time";
+import { EVENT_TIME_ZONE } from "@/lib/events/time";
+import { formatPlanTime } from "@/lib/plans/format";
+import { STATUS_TONE } from "@/lib/plans/progress";
+import { StatusBadge } from "@/components/ui/status-badge";
 import { formatVnd } from "@/lib/finance/money";
 import { createClient } from "@/lib/supabase/server";
 import {
     loadFunds,
     loadPendingInvoices,
     loadStats,
-    loadWeekEvents,
+    loadUpcomingPlans,
 } from "./data";
 
 /** Background of the greeting: a flat sample in public/images until a real photo replaces it. */
@@ -60,6 +63,7 @@ function partOfDay(now: Date): "morning" | "afternoon" | "evening" {
 export default async function AdminHome() {
     const user = await requireActiveUser();
     const t = await getTranslations("Dashboard");
+    const tp = await getTranslations("Plans");
     const tAdmin = await getTranslations("Admin");
     const format = await getFormatter();
     const locale = await getLocale();
@@ -82,7 +86,7 @@ export default async function AdminHome() {
     const [stats, invoices, week, funds] = await Promise.all([
         loadStats(supabase, user, now),
         loadPendingInvoices(supabase),
-        loadWeekEvents(supabase, user, now, locale),
+        loadUpcomingPlans(supabase, user, now),
         loadFunds(supabase, user, locale),
     ]);
 
@@ -209,7 +213,7 @@ export default async function AdminHome() {
                         label={t("stats.events")}
                         value={format.number(stats.upcomingEvents)}
                         note={t("stats.eventsNote")}
-                        href="/admin/events"
+                        href="/admin/plans"
                     />
                 )}
             </section>
@@ -262,22 +266,30 @@ export default async function AdminHome() {
                     <section aria-labelledby="dash-week" className={card}>
                         <div className="flex flex-wrap items-baseline justify-between gap-2">
                             <h2 id="dash-week" className={heading}>
-                                {t("week.title")}
+                                {t("upcoming.title")}
                             </h2>
-                            <Link href="/admin/events" className={more}>
-                                {t("week.all")}
+                            <Link href="/admin/plans?tab=list" className={more}>
+                                {t("upcoming.all")}
                             </Link>
                         </div>
+                        <p className="text-ink-muted text-sm">
+                            {t("upcoming.hint")}
+                        </p>
                         {week.length === 0 ? (
                             <p className="text-ink-muted text-sm">
-                                {t("week.none")}
+                                {t("upcoming.none")}
                             </p>
                         ) : (
-                            <ul className="flex flex-col gap-2">
+                            <ul
+                                tabIndex={0}
+                                aria-label={t("upcoming.title")}
+                                data-upcoming-plans
+                                className="focus-visible:ring-ring flex max-h-96 flex-col gap-2 overflow-y-auto rounded-md pr-1 outline-none focus-visible:ring-2"
+                            >
                                 {week.map((e) => (
                                     <li key={e.id}>
                                         <Link
-                                            href={`/admin/events/${e.id}`}
+                                            href={`/admin/plans/${e.id}`}
                                             className="border-line hover:bg-surface-muted focus-visible:ring-ring flex items-center gap-4 rounded-md border px-3 py-3 outline-none focus-visible:ring-2"
                                         >
                                             <span
@@ -305,21 +317,26 @@ export default async function AdminHome() {
                                                     )}
                                                 </span>
                                             </span>
-                                            <span className="flex min-w-0 flex-col gap-1">
+                                            <span className="flex min-w-0 flex-1 flex-col gap-1">
                                                 <span className="font-medium break-words">
                                                     {e.title}
                                                 </span>
-                                                <span className="text-ink-muted text-sm">
-                                                    <time dateTime={e.startsAt}>
-                                                        {formatEventTime(
-                                                            e.startsAt,
-                                                            locale,
-                                                        )}
+                                                <span className="text-ink-muted truncate text-sm">
+                                                    <time dateTime={e.endsAt}>
+                                                        {t("upcoming.until", {
+                                                            date: formatPlanTime(
+                                                                e.endsAt,
+                                                                locale,
+                                                            ),
+                                                        })}
                                                     </time>
-                                                    {e.location &&
-                                                        ` · ${e.location}`}
+                                                    {e.pic && ` · ${e.pic}`}
                                                 </span>
                                             </span>
+                                            <StatusBadge
+                                                tone={STATUS_TONE[e.status]}
+                                                label={tp(`status.${e.status}`)}
+                                            />
                                         </Link>
                                     </li>
                                 ))}

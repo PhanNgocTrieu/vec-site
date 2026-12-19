@@ -57,7 +57,7 @@ export function InitialsAvatar({
         <span
             aria-hidden="true"
             className={cn(
-                "text-primary-foreground inline-flex shrink-0 items-center justify-center rounded-full font-semibold select-none",
+                "text-on-accent inline-flex shrink-0 items-center justify-center rounded-full font-semibold select-none",
                 TONE_BG[avatarTone(id) - 1],
                 SIZES[size],
                 className,

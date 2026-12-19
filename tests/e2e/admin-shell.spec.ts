@@ -20,7 +20,7 @@ const PEOPLE = "/admin/people";
 const USERS = "/admin/users";
 const CELL_GROUPS = "/admin/cell-groups";
 const DEPARTMENTS = "/admin/departments";
-const EVENTS = "/admin/events";
+const PLANS = "/admin/plans";
 const FINANCE = "/admin/finance";
 const LEDGER = "/admin/finance";
 const REQUESTS = "/admin/invoices";
@@ -32,44 +32,50 @@ const MINISTRIES = "/admin/ministries";
 const RESOURCES = "/admin/resources";
 const CALENDAR = "/admin/calendar";
 const FUNCTIONS_DEPARTMENTS = "/admin/functions/departments";
+const DOCUMENT_TYPES = "/admin/functions/document-types";
+const PLAN_CATEGORIES = "/admin/functions/plan-categories";
 const FINANCE_SETTINGS = "/admin/finance/settings";
 
-// The menu in the sections of spec-structure.md 3: Dashboard, Management, Operation,
+// The menu in the sections of spec-structure.md 3: Dashboard (with Calendar below it), Management, Operation,
 // Invoice, Functions, Settings. Head Unit and Core Team manage
 // everything but users; Staff read and send expense requests; System admin everything.
 const LEADERSHIP = [
     DASHBOARD,
+    CALENDAR,
     PEOPLE,
     LEADERS,
     FINANCE,
     DEPARTMENTS,
-    EVENTS,
+    PLANS,
     CELL_GROUPS,
     DOCUMENTS,
     POSTS,
     MINISTRIES,
     RESOURCES,
-    CALENDAR,
     REQUESTS,
     ROLES,
     FUNCTIONS_DEPARTMENTS,
+    DOCUMENT_TYPES,
+    PLAN_CATEGORIES,
 ];
 const STAFF = [
     DASHBOARD,
+    CALENDAR,
     PEOPLE,
     LEADERS,
     FINANCE,
     DEPARTMENTS,
-    EVENTS,
+    PLANS,
     CELL_GROUPS,
     DOCUMENTS,
     POSTS,
     MINISTRIES,
     RESOURCES,
-    CALENDAR,
     REQUESTS,
     ROLES,
     FUNCTIONS_DEPARTMENTS,
+    DOCUMENT_TYPES,
+    PLAN_CATEGORIES,
 ];
 const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
     ["pastoral", LEADERSHIP],
@@ -110,11 +116,11 @@ test("typing a URL without the permission shows the forbidden page", async ({
     baseURL,
 }) => {
     await signInAs(context, fakeUsers.leader, baseURL!);
-    // Staff read; adding people, events or funds and managing users need more.
+    // Staff read; adding people, plans or funds and managing users need more.
     for (const path of [
         USERS,
         `${PEOPLE}/new`,
-        `${EVENTS}/new`,
+        `${PLANS}/new`,
         FINANCE_SETTINGS,
     ]) {
         await page.goto(path);
@@ -242,7 +248,7 @@ test("the menu is a sidebar on desktop and a drawer on mobile", async ({
             "Leader team",
             "Finance",
             "Departments",
-            "Events",
+            "Plans",
             "Cell groups",
             "Documents",
         ]);
@@ -257,11 +263,12 @@ test("the menu is a sidebar on desktop and a drawer on mobile", async ({
     await expect(page.locator("aside")).toBeHidden();
     await openMenu.click();
     const drawer = page.getByRole("dialog");
-    // Sixteen entries, most of them in folded sections (010 US7), and the signed-in
+    // Seventeen entries, most of them in folded sections (010 US7), and the signed-in
     // person at the bottom, opening Personal information.
-    await expect(drawer.locator("a")).toHaveCount(17);
+    await expect(drawer.locator("a")).toHaveCount(19);
     await expect(drawer.getByRole("link")).toHaveText([
         "Dashboard",
+        "Calendar",
         /Fake System Admin/,
     ]);
     await expect(
@@ -468,4 +475,38 @@ test("an account removed while signed in is signed out on its next step", async 
     // The session is gone, not just hidden.
     await page.goto("/admin");
     await expect(page).toHaveURL(/\/admin\/login$/);
+});
+
+test("the header switches between light and dark mode and remembers it", async ({
+    page,
+    context,
+    baseURL,
+}) => {
+    await signInAs(context, fakeUsers.sysadmin, baseURL!);
+    await page.goto("/admin");
+    const html = page.locator("html");
+    await expect(html).not.toHaveClass(/dark/);
+    await page.getByRole("button", { name: "Switch to dark mode" }).click();
+    await expect(html).toHaveClass(/dark/);
+    // The choice is kept in a cookie: it survives a reload.
+    await page.reload();
+    await expect(html).toHaveClass(/dark/);
+    await page.getByRole("button", { name: "Switch to light mode" }).click();
+    await expect(html).not.toHaveClass(/dark/);
+});
+
+test("the sidebar footer shows the system version", async ({
+    page,
+    context,
+    baseURL,
+    isMobile,
+}) => {
+    await signInAs(context, fakeUsers.sysadmin, baseURL!);
+    await page.goto("/admin");
+    if (isMobile) {
+        await page.getByRole("button", { name: /menu/i }).first().click();
+    }
+    await expect(page.locator("[data-app-version]").first()).toContainText(
+        /Version \d+\.\d+\.\d+/,
+    );
 });

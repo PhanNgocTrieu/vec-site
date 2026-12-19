@@ -5,7 +5,7 @@
 Trang web công khai và hệ thống quản trị nội bộ cho Hội Thánh **Vision English Church** (dưới 300 tín hữu), do Ban Media vận hành hằng ngày.
 
 - **Trang công khai**: song ngữ, tiếng Anh mặc định ở `/`, tiếng Việt ở `/vi`.
-- **Khu quản trị** (`/admin`): tín hữu, ban ngành, nhóm nhỏ, sự kiện, quỹ, đề nghị chi, tài liệu, nội dung; song ngữ Anh/Việt, chỉ người được mời mới đăng nhập được.
+- **Khu quản trị** (`/admin`): tín hữu, ban ngành, nhóm nhỏ, kế hoạch, quỹ, đề nghị chi, tài liệu, nội dung; song ngữ Anh/Việt, chỉ người được mời mới đăng nhập được.
 
 > [!IMPORTANT]
 > Repo này **công khai**. Không bao giờ commit secret, dữ liệu thật hay email thật. Dữ liệu giả chỉ nằm trong [`fake-data/`](fake-data/).
@@ -43,7 +43,7 @@ Menu quản trị có 6 phần, mỗi phần thu gọn được; phần chứa t
 | Phần           | Mục                                                                                     |
 | -------------- | --------------------------------------------------------------------------------------- |
 | **Dashboard**  | Số liệu tổng quan, số dư quỹ, việc cần xử lý, lịch 7 ngày tới                           |
-| **Management** | Tín hữu, Ban lãnh đạo, Quỹ (tổng quan và chi tiết từng quỹ, báo cáo, cài đặt), Ban ngành, Sự kiện, Nhóm nhỏ, Tài liệu |
+| **Management** | Tín hữu, Ban lãnh đạo, Quỹ (tổng quan và chi tiết từng quỹ, báo cáo, cài đặt), Ban ngành, Plans, Nhóm nhỏ, Tài liệu |
 | **Operation**  | Bài viết, Mục vụ, Tài nguyên (bài giảng, sách), Lịch                                     |
 | **Invoice**    | Đề nghị chi: tạo, duyệt, chi                                                             |
 | **Functions**  | Vai trò trong Hội Thánh, Ban ngành                                                       |
@@ -57,8 +57,8 @@ Quyền = **một chức vụ** + các **trách nhiệm** (hiện chỉ còn Sys
 
 | Việc                                                                          | Ai                                                    |
 | ----------------------------------------------------------------------------- | ----------------------------------------------------- |
-| Xem tín hữu, nhóm, sự kiện, tài chính; gửi đề nghị chi; quản lý nội dung       | Mọi người dùng trang quản trị                         |
-| Thêm, sửa tín hữu, ban ngành, nhóm nhỏ, sự kiện, tài liệu                     | Head Unit, Core Team Leader, Core Team, System admin  |
+| Xem tín hữu, nhóm, kế hoạch, tài chính; gửi đề nghị chi; quản lý nội dung       | Mọi người dùng trang quản trị                         |
+| Thêm, sửa tín hữu, ban ngành, nhóm nhỏ, kế hoạch, tài liệu                     | Head Unit, Core Team Leader, Core Team, System admin  |
 | Ghi sổ, cài đặt quỹ, duyệt và chi đề nghị (không tự duyệt đề nghị của mình)   | Head Unit, Core Team Leader, Core Team, System admin  |
 | Mời, sửa quyền, xóa người dùng; gắn tài khoản với hồ sơ                        | System admin                                          |
 

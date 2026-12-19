@@ -10,7 +10,13 @@ import { can, requirePermission } from "@/lib/auth/permissions";
 import { createClient } from "@/lib/supabase/server";
 import type { DocumentPart } from "@/lib/validation/documents";
 import { deleteDocument } from "../actions";
-import { DOCUMENT_COLUMNS, documentGroups, fileSize, pickName } from "../data";
+import {
+    DOCUMENT_COLUMNS,
+    documentGroups,
+    documentTypeChoices,
+    fileSize,
+    pickName,
+} from "../data";
 import { DocumentForm } from "../DocumentForm";
 
 // Admin pages render per request (see the admin layout).
@@ -37,13 +43,14 @@ export default async function DocumentPage({
     const format = await getFormatter();
 
     const supabase = await createClient();
-    const [{ data: doc, error }, groups] = await Promise.all([
+    const [{ data: doc, error }, groups, types] = await Promise.all([
         supabase
             .from("documents")
             .select(DOCUMENT_COLUMNS)
             .eq("id", id)
             .maybeSingle(),
         canManage ? documentGroups(supabase, locale) : [],
+        canManage ? documentTypeChoices(supabase, locale) : [],
     ]);
     if (error) throw error;
     if (!doc) notFound();
@@ -51,7 +58,10 @@ export default async function DocumentPage({
 
     const details: [string, string][] = [
         [t("fields.part"), t(`parts.${part}`)],
-        [t("fields.category"), t(`categories.${doc.category}`)],
+        [
+            t("fields.category"),
+            doc.document_types ? pickName(doc.document_types, locale) : "",
+        ],
         [
             t("fields.documentDate"),
             doc.document_date
@@ -95,9 +105,10 @@ export default async function DocumentPage({
                     <DocumentForm
                         documentId={doc.id}
                         groups={groups}
+                        types={types}
                         defaults={{
                             part,
-                            category: doc.category,
+                            typeId: doc.type_id,
                             title: doc.title,
                             description: doc.description ?? "",
                             documentDate: doc.document_date ?? "",

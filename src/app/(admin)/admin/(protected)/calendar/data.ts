@@ -4,11 +4,11 @@ import { EVENT_TIME_ZONE } from "@/lib/events/time";
 import { meetingOf } from "@/lib/members/group-schedule";
 import { createClient } from "@/lib/supabase/server";
 
-// Calendar (spec 3.3, decision 23): the events of a month and the weekly meeting times of
-// departments and cell groups, read as the user (events.view, groups.view). View only:
+// Calendar (spec 3.1b, decisions 23 and 32): the plans of a month and the weekly meeting times of
+// departments and cell groups, read as the user (plans.view, groups.view). View only:
 // each item opens the page where it is edited.
 
-export type CalendarKind = "event" | "ministry" | "small_group";
+export type CalendarKind = "plan" | "ministry" | "small_group";
 
 export type CalendarItem = {
     key: string;
@@ -21,6 +21,8 @@ export type CalendarItem = {
     end: string | null;
     location: string | null;
     href: string;
+    /** A day inside a longer plan: no time of its own. */
+    allDay?: boolean;
 };
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -112,15 +114,12 @@ export async function loadCalendar(
     ).toISOString();
 
     const [events, groups] = await Promise.all([
-        can(user, "events.view")
+        can(user, "plans.view")
             ? supabase
-                  .from("events")
-                  .select(
-                      "id, title_en, title_vi, starts_at, ends_at, location",
-                  )
-                  .is("cancelled_at", null)
-                  .gte("starts_at", from)
+                  .from("plans")
+                  .select("id, title, starts_at, ends_at, address")
                   .lt("starts_at", to)
+                  .gte("ends_at", from)
                   .order("starts_at")
             : null,
         can(user, "groups.view")
@@ -137,19 +136,26 @@ export async function loadCalendar(
     if (groups?.error) throw groups.error;
 
     const items: CalendarItem[] = [];
+    // A plan shows on every day of the month it covers; its first day has the start time.
     for (const e of events?.data ?? []) {
         const start = vietnamParts(e.starts_at);
-        const end = e.ends_at ? vietnamParts(e.ends_at) : null;
-        items.push({
-            key: `event-${e.id}`,
-            kind: "event",
-            title: named({ en: e.title_en, vi: e.title_vi }, locale),
-            date: start.date,
-            start: start.time,
-            end: end && end.date === start.date ? end.time : null,
-            location: e.location,
-            href: `/admin/events/${e.id}`,
-        });
+        const end = vietnamParts(e.ends_at);
+        for (const date of days) {
+            if (date < start.date || date > end.date) continue;
+            const first = date === start.date;
+            const last = date === end.date;
+            items.push({
+                key: `plan-${e.id}-${date}`,
+                kind: "plan",
+                title: e.title,
+                date,
+                start: first ? start.time : "00:00",
+                end: last && first ? end.time : null,
+                allDay: !first,
+                location: e.address,
+                href: `/admin/plans/${e.id}`,
+            });
+        }
     }
     for (const g of groups?.data ?? []) {
         const meeting = meetingOf(g);

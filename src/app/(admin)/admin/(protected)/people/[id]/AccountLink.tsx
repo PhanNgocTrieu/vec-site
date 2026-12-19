@@ -16,10 +16,8 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
+import { NativeSelect } from "@/components/ui/native-select";
 import { linkAccount, type AccountLinkResult } from "./actions";
-import { NATIVE_FIELD } from "@/components/ui/native-field";
-
-const FIELD = `${NATIVE_FIELD} h-10 min-w-0 max-w-full`;
 
 /**
  * The admin account linked to a person (004 US2, T015; users.manage): link one of the
@@ -110,9 +108,9 @@ export function AccountLink({
                 >
                     <div className="flex min-w-0 flex-col gap-1.5">
                         <Label htmlFor="link-account">{t("choose")}</Label>
-                        <select
+                        <NativeSelect
                             id="link-account"
-                            className={FIELD}
+                            className="max-w-full min-w-0"
                             value={choice}
                             onChange={(e) => setChoice(e.target.value)}
                         >
@@ -122,7 +120,7 @@ export function AccountLink({
                                     {a.fullName}
                                 </option>
                             ))}
-                        </select>
+                        </NativeSelect>
                     </div>
                     <Button
                         type="submit"

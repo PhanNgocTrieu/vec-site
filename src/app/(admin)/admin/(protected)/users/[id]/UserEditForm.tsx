@@ -8,6 +8,7 @@ import { useForm } from "react-hook-form";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { NativeSelect } from "@/components/ui/native-select";
 import { FULL_NAME_MAX } from "@/lib/validation/account";
 import { userEditSchema, type UserEditInput } from "@/lib/validation/user-edit";
 import { updateUser, type UserActionResult } from "./actions";
@@ -132,10 +133,10 @@ export function UserEditForm({
 
             <div className="flex flex-col gap-2">
                 <Label htmlFor="positionCode">{t("position")}</Label>
-                <select
+                <NativeSelect
                     id="positionCode"
                     defaultValue={defaults.positionCode}
-                    className="border-input focus-visible:ring-ring/50 aria-invalid:border-destructive h-10 rounded-lg border bg-transparent px-2.5 text-sm outline-none focus-visible:ring-3"
+
                     {...invalid("positionCode")}
                     {...register("positionCode")}
                 >
@@ -144,7 +145,7 @@ export function UserEditForm({
                             {p.label}
                         </option>
                     ))}
-                </select>
+                </NativeSelect>
                 <p className="text-muted-foreground text-sm">
                     {t("positionHint")}
                 </p>

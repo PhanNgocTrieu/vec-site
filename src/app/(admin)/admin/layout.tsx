@@ -1,6 +1,9 @@
+import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale } from "next-intl/server";
+import { cookies } from "next/headers";
+import { THEME_COOKIE } from "@/components/admin/nav-state";
 import { beVietnam, inter, playfair } from "@/styles/fonts";
 import "../../globals.css";
 
@@ -21,10 +24,18 @@ export const metadata: Metadata = {
 
 export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
     const locale = await getLocale();
+    // Dark mode is kept in a cookie, so the very first paint is already the right one.
+    const dark = (await cookies()).get(THEME_COOKIE)?.value === "dark";
     return (
         <html
             lang={locale}
-            className={`admin-theme ${inter.variable} ${playfair.variable} ${beVietnam.variable}`}
+            className={cn(
+                "admin-theme",
+                dark && "dark",
+                inter.variable,
+                playfair.variable,
+                beVietnam.variable,
+            )}
         >
             <body className="min-h-dvh antialiased">
                 <NextIntlClientProvider>{children}</NextIntlClientProvider>

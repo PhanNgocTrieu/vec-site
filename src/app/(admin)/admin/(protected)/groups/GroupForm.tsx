@@ -9,6 +9,7 @@ import { TimeField } from "@/components/admin/DateTimeFields";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { NativeSelect } from "@/components/ui/native-select";
 import {
     GROUP_DESCRIPTION_MAX,
     GROUP_KINDS,
@@ -114,9 +115,9 @@ export function GroupForm({
             )}
             <div className="flex flex-col gap-2">
                 <Label htmlFor="kind">{t("fields.kind")}</Label>
-                <select
+                <NativeSelect
                     id="kind"
-                    className={`${FIELD} h-10`}
+                    className="w-full"
                     {...register("kind")}
                 >
                     {GROUP_KINDS.map((k) => (
@@ -124,7 +125,7 @@ export function GroupForm({
                             {t(`kind.${k}`)}
                         </option>
                     ))}
-                </select>
+                </NativeSelect>
             </div>
             {(["nameVi", "nameEn"] as const).map((name) => (
                 <div key={name} className="flex flex-col gap-2">
@@ -166,9 +167,9 @@ export function GroupForm({
                         <Label htmlFor="meetingWeekday">
                             {t("meeting.weekday")}
                         </Label>
-                        <select
+                        <NativeSelect
                             id="meetingWeekday"
-                            className={`${FIELD} h-10`}
+                            className="w-full"
                             {...invalid("meetingWeekday")}
                             {...register("meetingWeekday")}
                         >
@@ -178,7 +179,7 @@ export function GroupForm({
                                     {t(`meeting.weekdays.${d}`)}
                                 </option>
                             ))}
-                        </select>
+                        </NativeSelect>
                     </div>
                     {(["meetingStart", "meetingEnd"] as const).map((name) => (
                         <div key={name} className="flex flex-col gap-2">

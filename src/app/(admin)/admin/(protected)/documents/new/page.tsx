@@ -4,7 +4,7 @@ import { PageHeader } from "@/components/admin/PageHeader";
 import { requirePermission } from "@/lib/auth/permissions";
 import { createClient } from "@/lib/supabase/server";
 import { DOCUMENT_PARTS } from "@/lib/validation/documents";
-import { documentGroups } from "../data";
+import { documentGroups, documentTypeChoices } from "../data";
 import { DocumentForm } from "../DocumentForm";
 
 // Admin pages render per request (see the admin layout).
@@ -24,7 +24,11 @@ export default async function NewDocumentPage({
     const locale = await getLocale();
     const requested = (await searchParams).part;
     const part = DOCUMENT_PARTS.find((p) => p === requested) ?? "church";
-    const groups = await documentGroups(await createClient(), locale);
+    const supabase = await createClient();
+    const [groups, types] = await Promise.all([
+        documentGroups(supabase, locale),
+        documentTypeChoices(supabase, locale),
+    ]);
 
     return (
         <section className="flex flex-col gap-6">
@@ -40,9 +44,10 @@ export default async function NewDocumentPage({
             />
             <DocumentForm
                 groups={groups}
+                types={types}
                 defaults={{
                     part,
-                    category: "",
+                    typeId: "",
                     title: "",
                     description: "",
                     documentDate: "",

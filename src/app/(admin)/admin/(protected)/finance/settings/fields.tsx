@@ -10,8 +10,7 @@ import type {
 import { DateField } from "@/components/admin/DateTimeFields";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { NATIVE_FIELD } from "@/components/ui/native-field";
-import { cn } from "@/lib/utils";
+import { NativeSelect } from "@/components/ui/native-select";
 
 /** The form's error from the server, above the fields. */
 export function FormAlert({ error }: { error?: string | null }) {
@@ -139,15 +138,15 @@ export function SelectField({
     return (
         <div className="flex flex-col gap-2">
             <Label htmlFor={id}>{label}</Label>
-            <select
+            <NativeSelect
                 id={id}
-                className={cn(NATIVE_FIELD, "h-10", className)}
+                className={className}
                 aria-invalid={error ? true : undefined}
                 aria-describedby={error ? `${id}-error` : undefined}
                 {...registration}
             >
                 {children}
-            </select>
+            </NativeSelect>
             {error && (
                 <p id={`${id}-error`} className="text-destructive text-sm">
                     {t(error)}

@@ -2,11 +2,12 @@
 
 import {
     Building2,
-    CalendarDays,
     CalendarRange,
+    ChartGantt,
     ChevronDown,
     Contact,
     FileText,
+    Files,
     HandHeart,
     LayoutDashboard,
     Library,
@@ -15,6 +16,7 @@ import {
     PiggyBank,
     ReceiptText,
     ShieldUser,
+    Tags,
     UserStar,
     Users,
     UsersRound,
@@ -46,7 +48,7 @@ const ICONS: Record<NavKey, LucideIcon> = {
     leaders: UserStar,
     finance: PiggyBank,
     departments: Building2,
-    events: CalendarDays,
+    plans: ChartGantt,
     cellGroups: UsersRound,
     posts: Newspaper,
     ministries: HandHeart,
@@ -56,6 +58,8 @@ const ICONS: Record<NavKey, LucideIcon> = {
     expenseRequests: ReceiptText,
     roles: ShieldUser,
     functionsDepartments: ListTree,
+    documentTypes: Files,
+    planCategories: Tags,
     users: Users,
 };
 

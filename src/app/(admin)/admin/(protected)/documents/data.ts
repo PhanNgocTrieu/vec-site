@@ -5,12 +5,36 @@ import { createClient } from "@/lib/supabase/server";
 type Supabase = Awaited<ReturnType<typeof createClient>>;
 
 export const DOCUMENT_COLUMNS =
-    "id, part, category, title, description, document_date, group_id, file_name, file_size, created_at, groups(name_en, name_vi)";
+    "id, part, type_id, title, description, document_date, group_id, file_name, file_size, created_at, groups(name_en, name_vi), document_types(name_en, name_vi)";
 
 export const pickName = (
     g: { name_en: string | null; name_vi: string | null },
     locale: string,
 ) => (locale === "vi" ? g.name_vi || g.name_en : g.name_en || g.name_vi) ?? "";
+
+export type DocumentTypeChoice = {
+    value: string;
+    part: "church" | "record";
+    label: string;
+};
+
+/** The document types (categories) of both parts, in their order. */
+export async function documentTypeChoices(
+    supabase: Supabase,
+    locale: string,
+): Promise<DocumentTypeChoice[]> {
+    const { data, error } = await supabase
+        .from("document_types")
+        .select("id, part, name_en, name_vi")
+        .order("sort_order")
+        .order("name_en");
+    if (error) throw error;
+    return data.map((t) => ({
+        value: t.id,
+        part: t.part as "church" | "record",
+        label: pickName(t, locale),
+    }));
+}
 
 /** Departments and cell groups in use, for the "related to" menu. */
 export async function documentGroups(supabase: Supabase, locale: string) {

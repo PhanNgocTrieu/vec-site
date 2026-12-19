@@ -6,7 +6,7 @@ import { createClient } from "@supabase/supabase-js";
 import type { Database } from "../src/lib/supabase/database.types.ts";
 import {
     FAKE_EMAIL_DOMAIN,
-    FAKE_EVENT_IDS,
+    FAKE_PLAN_IDS,
     FAKE_FINANCE_IDS,
     FAKE_PERSON_IDS,
     isFakeEmail,
@@ -61,13 +61,13 @@ for (const table of ["funds", "money_accounts"] as const) {
     finance += count ?? 0;
 }
 
-// Events: fake ids.
-const { count: events, error: eventsError } = await admin
-    .from("events")
+// Plans: fake ids.
+const { count: plans, error: plansError } = await admin
+    .from("plans")
     .select("id", { count: "exact", head: true })
-    .gte("id", FAKE_EVENT_IDS.first)
-    .lte("id", FAKE_EVENT_IDS.last);
-if (eventsError) fail(`Could not read events: ${eventsError.code}`);
+    .gte("id", FAKE_PLAN_IDS.first)
+    .lte("id", FAKE_PLAN_IDS.last);
+if (plansError) fail(`Could not read plans: ${plansError.code}`);
 
 // Auth users too: an Auth account can exist without a profile.
 let authUsers = 0;
@@ -83,11 +83,11 @@ for (let page = 1; ; page++) {
     if (data.users.length < 1000) break;
 }
 
-if (profiles || authUsers || people || finance || events) {
+if (profiles || authUsers || people || finance || plans) {
     fail(
-        `FAIL ${target.host}: fake data found (${profiles ?? 0} profiles, ${authUsers} Auth users, ${people ?? 0} people, ${finance} funds or money accounts, ${events ?? 0} events). Fake data must never reach this database.`,
+        `FAIL ${target.host}: fake data found (${profiles ?? 0} profiles, ${authUsers} Auth users, ${people ?? 0} people, ${finance} funds or money accounts, ${plans ?? 0} plans). Fake data must never reach this database.`,
     );
 }
 console.log(
-    `OK   ${target.host}: no fake accounts, people, finance, newcomer or event data.`,
+    `OK   ${target.host}: no fake accounts, people, finance, newcomer or plan data.`,
 );

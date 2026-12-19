@@ -6,7 +6,7 @@ export type NavKey =
     | "leaders"
     | "finance"
     | "departments"
-    | "events"
+    | "plans"
     | "cellGroups"
     | "posts"
     | "ministries"
@@ -16,6 +16,8 @@ export type NavKey =
     | "expenseRequests"
     | "roles"
     | "functionsDepartments"
+    | "documentTypes"
+    | "planCategories"
     | "users";
 
 /**
@@ -51,6 +53,13 @@ export const NAV_ITEMS: readonly (NavItem & {
     permission?: Permission | readonly Permission[];
 })[] = [
     { key: "dashboard", href: "/admin", section: "top" },
+    // Events and weekly meeting times by month, view only (3.3).
+    {
+        key: "calendar",
+        href: "/admin/calendar",
+        section: "top",
+        permission: ["plans.view", "groups.view"],
+    },
     {
         key: "people",
         href: "/admin/people",
@@ -79,10 +88,10 @@ export const NAV_ITEMS: readonly (NavItem & {
         permission: "groups.view",
     },
     {
-        key: "events",
-        href: "/admin/events",
+        key: "plans",
+        href: "/admin/plans",
         section: "management",
-        permission: "events.view",
+        permission: "plans.view",
     },
     {
         key: "cellGroups",
@@ -117,13 +126,6 @@ export const NAV_ITEMS: readonly (NavItem & {
         section: "operation",
         permission: "admin.access",
     },
-    // Events and weekly meeting times by month, view only (3.3).
-    {
-        key: "calendar",
-        href: "/admin/calendar",
-        section: "operation",
-        permission: ["events.view", "groups.view"],
-    },
     // Requests from departments and cell groups, approved by the leadership (3.4).
     {
         key: "expenseRequests",
@@ -144,6 +146,20 @@ export const NAV_ITEMS: readonly (NavItem & {
         href: "/admin/functions/departments",
         section: "functions",
         permission: "groups.view",
+    },
+    // The types documents are filed under (3.5, decision 33); documents.view reads.
+    {
+        key: "documentTypes",
+        href: "/admin/functions/document-types",
+        section: "functions",
+        permission: "documents.view",
+    },
+    // The kinds of plan (3.5, decision 35); plans.view reads, plans.manage edits.
+    {
+        key: "planCategories",
+        href: "/admin/functions/plan-categories",
+        section: "functions",
+        permission: "plans.view",
     },
     {
         key: "users",

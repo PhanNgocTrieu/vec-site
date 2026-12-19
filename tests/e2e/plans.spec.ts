@@ -1,0 +1,293 @@
+import { expect, test } from "@playwright/test";
+import { fakeUsers } from "@fake-data/fixtures/users";
+import { queryLocal } from "./helpers/db";
+import { hydrated } from "./helpers/hydration";
+import { signInAs } from "./helpers/supabase-session";
+
+// Plans (spec decisions 28-31): the timing chart, a plan with tasks, a PIC and subtasks,
+// progress from the subtasks, and who may change what. Each run adds its own plan.
+test.skip(!process.env.SUPABASE_SECRET_KEY, "needs Supabase local");
+
+const PLAN = "99999999-0000-4000-8000-000000000201";
+const REHEARSAL_TASK = "99999999-0000-4000-8000-000000000301";
+const HALL_TASK = "99999999-0000-4000-8000-000000000302";
+
+test("a plan manager adds a plan with a task and subtasks; the PIC's progress shows on the list and the chart", async ({
+    page,
+    context,
+    baseURL,
+}, testInfo) => {
+    const tag = `${testInfo.project.name}-${Math.random().toString(36).slice(2, 7)}`;
+    const title = `Fake E2E plan ${tag}`;
+    try {
+        await signInAs(context, fakeUsers.sysadmin, baseURL!);
+        await page.goto("/admin/plans?year=2030");
+        await expect(
+            page.getByRole("heading", { level: 1, name: "Plans" }),
+        ).toBeVisible();
+        await expect(page.getByText("No plans in 2030.")).toBeVisible();
+        await page.getByRole("link", { name: "Add plan" }).click();
+        await hydrated(page, "main form");
+        const form = page.getByRole("form", { name: "Add plan" });
+        await form.getByLabel("Title", { exact: true }).fill(title);
+        await form.getByLabel("Category").selectOption({ label: "Worship" });
+        await form.getByLabel("Object (who it is for)").fill("Whole church");
+        await form.getByLabel("Starts", { exact: true }).fill("01/06/2030");
+        await form.getByLabel("Starts, time", { exact: true }).fill("09:00");
+        // The end before the start is refused.
+        await form.getByLabel("Ends", { exact: true }).fill("01/05/2030");
+        await form.getByLabel("Ends, time", { exact: true }).fill("10:00");
+        await form.getByRole("button", { name: "Add plan" }).click();
+        await expect(form).toContainText("The end is before the start.");
+        await form.getByLabel("Ends", { exact: true }).fill("30/06/2030");
+        // A typed date counts once the field is left.
+        await form.getByLabel("Ends", { exact: true }).press("Tab");
+        await form.getByRole("button", { name: "Add plan" }).click();
+        await expect(page.getByText("Plan added.")).toBeVisible();
+        await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
+
+        // A task with its PIC.
+        await hydrated(page, "main form");
+        const add = page.getByRole("form", { name: "Add a task" });
+        await add.getByLabel("Task").fill("Book the venue");
+        await add
+            .getByLabel("Person in charge (PIC)")
+            .selectOption({ label: "Fake Deacon" });
+        await add.getByRole("button", { name: "Add task" }).click();
+        // The plan lists its tasks in a table; a task opens on its own page.
+        const row = page.locator("[data-task-row]:visible").filter({
+            hasText: "Book the venue",
+        });
+        await expect(row).toContainText("Fake Deacon");
+        await row
+            .getByRole("link", { name: "Book the venue", exact: true })
+            .click();
+        await expect(page).toHaveURL(/\/tasks\//);
+        await hydrated(page, "[data-task]");
+        const task = page.locator("[data-task]").filter({
+            hasText: "Book the venue",
+        });
+        await expect(task).toContainText("PIC: Fake Deacon");
+        await expect(task.getByRole("progressbar")).toHaveAttribute(
+            "aria-valuenow",
+            "0",
+        );
+
+        // Two subtasks, one given to a member who needs no account.
+        await task.getByRole("button", { name: "Add a subtask" }).click();
+        const sub = task.getByRole("form", { name: "Add a subtask" });
+        await sub.getByLabel("Subtask").fill("Phone the hall");
+        await sub
+            .getByLabel("Given to (optional)")
+            .selectOption({ label: "Trần Thị Bích" });
+        await sub.getByRole("button", { name: "Add", exact: true }).click();
+        await expect(task).toContainText("Phone the hall");
+        await expect(task).toContainText("given to Trần Thị Bích");
+        await task.getByRole("button", { name: "Add a subtask" }).click();
+        await task
+            .getByRole("form", { name: "Add a subtask" })
+            .getByLabel("Subtask")
+            .fill("Pay the deposit");
+        await task
+            .getByRole("form", { name: "Add a subtask" })
+            .getByRole("button", { name: "Add", exact: true })
+            .click();
+        await expect(task).toContainText("Pay the deposit");
+
+        // Ticking one of two: 50%.
+        await task
+            .getByRole("checkbox", { name: "Phone the hall: done" })
+            .click();
+        await expect(task.getByRole("progressbar")).toHaveAttribute(
+            "aria-valuenow",
+            "50",
+        );
+
+        // Notes to discuss.
+        await task
+            .getByLabel("Notes: what needs discussing")
+            .fill("Ask if the hall has a piano.");
+        await task
+            .getByRole("button", { name: "Save status and notes" })
+            .click();
+        await expect(task.getByRole("status")).toHaveText("Saved.");
+        expect(
+            queryLocal<{ notes: string }>(
+                `select notes from public.plan_tasks where title = 'Book the venue'
+                   and plan_id in (select id from public.plans where title = '${title}')`,
+            )[0].notes,
+        ).toBe("Ask if the hall has a piano.");
+
+        // The list and the chart.
+        await page.goto("/admin/plans?year=2030");
+        const chart = page.locator("[data-chart-plan]").filter({
+            hasText: title,
+        });
+        await expect(chart).toBeVisible();
+        // The chart row shows the name only; the dates are in the popup.
+        await chart.getByRole("button", { name: title }).click();
+        const popup = page.getByRole("dialog", { name: title });
+        await expect(popup.locator("[data-plan-starts]")).not.toBeEmpty();
+        await expect(popup.locator("[data-plan-ends]")).not.toBeEmpty();
+        await expect(popup).toContainText("Worship");
+        await expect(popup).toContainText("Whole church");
+        await expect(popup.locator("[data-popup-task]")).toContainText(
+            "Book the venue",
+        );
+        await page.keyboard.press("Escape");
+        await expect(popup).toBeHidden();
+        const bar = await chart.locator("[data-chart-bar]").boundingBox();
+        expect(bar?.width ?? 0).toBeGreaterThan(10);
+        await page.goto("/admin/plans?tab=list");
+        // 50% of the tasks done: the status is In Progress.
+        await expect(
+            page.locator("[data-plan]:visible").filter({ hasText: title }),
+        ).toContainText("In Progress");
+
+        // Deleting the plan takes its tasks with it.
+        await page
+            .getByRole("link", { name: title })
+            .locator("visible=true")
+            .first()
+            .click();
+        await page.getByRole("button", { name: "Delete the plan" }).click();
+        await page
+            .getByRole("alertdialog")
+            .getByRole("button", { name: "Delete", exact: true })
+            .click();
+        await expect(page).toHaveURL(/\/admin\/plans(\?done=deleted)?$/);
+        expect(
+            queryLocal<{ n: number }>(
+                `select count(*)::int as n from public.plans where title = '${title}'`,
+            )[0].n,
+        ).toBe(0);
+    } finally {
+        queryLocal(
+            `delete from public.plans where title = '${title}' returning id`,
+        );
+    }
+});
+
+test("a PIC works on their own task only; another reader only reads", async ({
+    page,
+    context,
+    baseURL,
+    browser,
+}, testInfo) => {
+    test.skip(testInfo.project.name !== "desktop", "same on a phone");
+    // "Book the hall" belongs to Fake Staff No Responsibility, who is not a plan manager.
+    await signInAs(context, fakeUsers.staffNoResponsibility, baseURL!);
+    await page.goto(`/admin/plans/${PLAN}`);
+    await expect(page.locator("[data-task-row]:visible")).toHaveCount(2);
+    // The button opens the subtasks under the task, and closes them again.
+    const toggle = page
+        .getByRole("button", { name: "Show the subtasks of Rehearsals (fake)" })
+        .locator("visible=true");
+    await hydrated(page, "[data-task-row]");
+    await toggle.click();
+    await expect(page.locator("[data-subtask-list]:visible")).toContainText(
+        "First rehearsal (fake)",
+    );
+    await page
+        .getByRole("button", { name: "Hide the subtasks of Rehearsals (fake)" })
+        .locator("visible=true")
+        .click();
+    await expect(page.locator("[data-subtask-list]:visible")).toHaveCount(0);
+    await page.goto(`/admin/plans/${PLAN}/tasks/${HALL_TASK}`);
+    const own = page
+        .locator("[data-task]")
+        .filter({ hasText: "Book the hall" });
+    await expect(own).toContainText("PIC: Fake Staff No Responsibility");
+    await hydrated(page, "[data-task]");
+    await own.getByLabel("Status").selectOption("done");
+    await own.getByRole("button", { name: "Save status and notes" }).click();
+    await expect(own.getByRole("status")).toHaveText("Saved.");
+    expect(
+        queryLocal<{ status: string }>(
+            `select status from public.plan_tasks where id = '${HALL_TASK}'`,
+        )[0].status,
+    ).toBe("done");
+    // Not a manager: no way to add tasks, edit or delete the plan.
+    await expect(page.getByRole("form", { name: "Add a task" })).toHaveCount(0);
+    await expect(
+        page.getByRole("button", { name: "Delete the plan" }),
+    ).toHaveCount(0);
+    // The other task is not theirs: read only.
+    await page.goto(`/admin/plans/${PLAN}/tasks/${REHEARSAL_TASK}`);
+    const other = page.locator("[data-task]").filter({ hasText: "Rehearsals" });
+    await expect(
+        other.getByRole("button", { name: "Save status and notes" }),
+    ).toHaveCount(0);
+    await expect(
+        other.getByRole("button", { name: "Add a subtask" }),
+    ).toHaveCount(0);
+    await page.goto("/admin/plans/new");
+    await expect(page).toHaveURL(/\/admin\/forbidden$/);
+
+    queryLocal(
+        `update public.plan_tasks set status = 'in_progress' where id = '${HALL_TASK}' returning id`,
+    );
+
+    // A reader who is nobody's PIC.
+    const reader = await browser.newContext();
+    await signInAs(reader, fakeUsers.leader, baseURL!);
+    const readerPage = await reader.newPage();
+    await readerPage.goto(`/admin/plans/${PLAN}/tasks/${HALL_TASK}`);
+    await expect(
+        readerPage.getByRole("button", { name: "Save status and notes" }),
+    ).toHaveCount(0);
+    await reader.close();
+});
+
+test("plan categories are set in Functions and the list filters by status", async ({
+    page,
+    context,
+    baseURL,
+}, testInfo) => {
+    test.skip(testInfo.project.name !== "desktop", "same on a phone");
+    const name = `Fake category ${Math.random().toString(36).slice(2, 7)}`;
+    try {
+        await signInAs(context, fakeUsers.sysadmin, baseURL!);
+        await page.goto("/admin/functions/plan-categories");
+        await expect(
+            page.getByRole("heading", { level: 1, name: "Plan categories" }),
+        ).toBeVisible();
+        await page.getByRole("link", { name: "Add category" }).click();
+        await hydrated(page, "main form");
+        const form = page.getByRole("form", { name: "Add a plan category" });
+        await form.getByLabel("Name in English").fill(name);
+        await form.getByRole("button", { name: "Add category" }).click();
+        await expect(page.getByText("Category added.")).toBeVisible();
+        await expect(
+            page.locator("[data-category]:visible").filter({ hasText: name }),
+        ).toHaveCount(1);
+        await page
+            .getByRole("link", { name })
+            .locator("visible=true")
+            .first()
+            .click();
+        await page.getByRole("button", { name: "Delete", exact: true }).click();
+        await page
+            .getByRole("alertdialog")
+            .getByRole("button", { name: "Delete", exact: true })
+            .click();
+        await expect(page.getByText("Category deleted.")).toBeVisible();
+
+        // The list: only plans in the chosen status (a plan's status comes from its tasks).
+        await page.goto("/admin/plans?tab=list&status=done");
+        await expect(
+            page.locator("[data-plan]:visible").filter({
+                hasText: "Church retreat (fake)",
+            }),
+        ).toHaveCount(1);
+        await expect(
+            page.locator("[data-plan]:visible").filter({
+                hasText: "Christmas programme (fake)",
+            }),
+        ).toHaveCount(0);
+    } finally {
+        queryLocal(
+            `delete from public.plan_categories where name_en = '${name}' returning id`,
+        );
+    }
+});

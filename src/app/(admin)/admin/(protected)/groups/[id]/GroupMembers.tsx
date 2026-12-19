@@ -25,6 +25,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
+import { NativeSelect } from "@/components/ui/native-select";
 import {
     Sheet,
     SheetContent,
@@ -49,7 +50,6 @@ import {
     setGroupRole,
     type GroupActionResult,
 } from "../actions";
-import { NATIVE_FIELD } from "@/components/ui/native-field";
 import { cn } from "@/lib/utils";
 
 export type GroupMember = {
@@ -58,8 +58,6 @@ export type GroupMember = {
     role: GroupRole;
     startedOn: string;
 };
-
-const FIELD = `${NATIVE_FIELD} h-10`;
 
 /**
  * Current members as a table (owner, 2026-12-18): person, role, since when, and for
@@ -294,9 +292,9 @@ function MemberControls({
                     <Label htmlFor={id} className="sr-only">
                         {t("roleOf", { name: member.fullName })}
                     </Label>
-                    <select
+                    <NativeSelect
                         id={id}
-                        className={FIELD}
+
                         defaultValue={member.role}
                         disabled={pending}
                         onChange={(e) => run(e.target.value as GroupRole)}
@@ -306,7 +304,7 @@ function MemberControls({
                                 {tm(`groupRoles.${r}`)}
                             </option>
                         ))}
-                    </select>
+                    </NativeSelect>
                 </>
             )}
             {show !== "role" && (
@@ -399,9 +397,9 @@ function AddChosen({
             <div className="flex flex-wrap items-end gap-2">
                 <div className="flex flex-col gap-1.5">
                     <Label htmlFor="member-role">{t("role")}</Label>
-                    <select
+                    <NativeSelect
                         id="member-role"
-                        className={FIELD}
+
                         value={role}
                         onChange={(e) => setRole(e.target.value as GroupRole)}
                     >
@@ -410,7 +408,7 @@ function AddChosen({
                                 {tm(`groupRoles.${r}`)}
                             </option>
                         ))}
-                    </select>
+                    </NativeSelect>
                 </div>
                 <Button
                     type="button"
