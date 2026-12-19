@@ -117,9 +117,7 @@ export async function loadCalendar(
         can(user, "plans.view")
             ? supabase
                   .from("plans")
-                  .select(
-                      "id, title_en, title_vi, starts_at, ends_at, location",
-                  )
+                  .select("id, title, starts_at, ends_at, address")
                   .lt("starts_at", to)
                   .gte("ends_at", from)
                   .order("starts_at")
@@ -149,12 +147,12 @@ export async function loadCalendar(
             items.push({
                 key: `plan-${e.id}-${date}`,
                 kind: "plan",
-                title: named({ en: e.title_en, vi: e.title_vi }, locale),
+                title: e.title,
                 date,
                 start: first ? start.time : "00:00",
                 end: last && first ? end.time : null,
                 allDay: !first,
-                location: e.location,
+                location: e.address,
                 href: `/admin/plans/${e.id}`,
             });
         }

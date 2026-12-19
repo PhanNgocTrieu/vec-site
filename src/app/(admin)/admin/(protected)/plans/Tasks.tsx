@@ -13,6 +13,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { NATIVE_FIELD } from "@/components/ui/native-field";
+import { TaskFields } from "./TaskFields";
 import { TASK_STATUSES, type TaskStatus } from "@/lib/plans/progress";
 import { cn } from "@/lib/utils";
 import {
@@ -40,6 +41,9 @@ type Choice = { value: string; label: string };
 export type TaskView = {
     id: string;
     title: string;
+    description: string;
+    /** "yyyy-mm-dd" or null. */
+    deadline: string | null;
     picId: string | null;
     picName: string | null;
     status: TaskStatus;
@@ -67,7 +71,7 @@ function Message({ result }: { result: PlanResult | null }) {
     );
 }
 
-/** Add a task with its PIC to a plan (plans.manage). */
+/** Add a task to a plan (plans.manage): title, description, deadline and PIC (the last two optional). */
 export function AddTaskForm({
     planId,
     pics,
@@ -82,12 +86,13 @@ export function AddTaskForm({
     const [result, setResult] = useState<PlanResult | null>(null);
     const {
         register,
+        control,
         handleSubmit,
         reset,
         formState: { errors },
     } = useForm<TaskInput>({
         resolver: zodResolver(taskSchema),
-        defaultValues: { title: "", picId: "" },
+        defaultValues: { title: "", description: "", deadline: "", picId: "" },
     });
     const onSubmit = handleSubmit((values) => {
         setResult(null);
@@ -108,43 +113,14 @@ export function AddTaskForm({
         >
             <h3 className="text-heading font-semibold">{t("task.add")}</h3>
             <Message result={result} />
-            <div className="grid gap-3 md:grid-cols-[2fr_1fr_auto] md:items-end">
-                <div className="flex flex-col gap-1.5">
-                    <Label htmlFor={`${id}-title`}>{t("task.title")}</Label>
-                    <Input
-                        id={`${id}-title`}
-                        maxLength={TASK_TITLE_MAX}
-                        className="h-10"
-                        aria-invalid={errors.title ? true : undefined}
-                        {...register("title")}
-                    />
-                    {errors.title?.message && (
-                        <p className="text-destructive text-sm">
-                            {t(`errors.${errors.title.message}`)}
-                        </p>
-                    )}
-                </div>
-                <div className="flex flex-col gap-1.5">
-                    <Label htmlFor={`${id}-pic`}>{t("task.pic")}</Label>
-                    <select
-                        id={`${id}-pic`}
-                        className={cn(NATIVE_FIELD, "h-10 w-full")}
-                        aria-invalid={errors.picId ? true : undefined}
-                        {...register("picId")}
-                    >
-                        <option value="">{t("task.choosePic")}</option>
-                        {pics.map((p) => (
-                            <option key={p.value} value={p.value}>
-                                {p.label}
-                            </option>
-                        ))}
-                    </select>
-                    {errors.picId?.message && (
-                        <p className="text-destructive text-sm">
-                            {t(`errors.${errors.picId.message}`)}
-                        </p>
-                    )}
-                </div>
+            <TaskFields
+                id={id}
+                register={register}
+                control={control}
+                errors={errors}
+                pics={pics}
+            />
+            <div>
                 <Button type="submit" className="h-10 px-4" pending={pending}>
                     <Plus aria-hidden />
                     {t("task.addButton")}
@@ -334,6 +310,7 @@ export function TaskCard({
     pics,
     members,
     afterDeleteHref,
+    startEditing = false,
 }: {
     task: TaskView;
     canManage: boolean;
@@ -342,6 +319,8 @@ export function TaskCard({
     members: Choice[];
     /** Where to go once the task is deleted (the task's own page has nothing left to show). */
     afterDeleteHref?: string;
+    /** Open the edit form straight away (the Edit button of the task list). */
+    startEditing?: boolean;
 }) {
     const t = useTranslations("Plans");
     const router = useRouter();
@@ -351,7 +330,7 @@ export function TaskCard({
     const [notes, setNotes] = useState(task.notes);
     const [saved, setSaved] = useState(false);
     const [result, setResult] = useState<PlanResult | null>(null);
-    const [renaming, setRenaming] = useState(false);
+    const [renaming, setRenaming] = useState(startEditing);
     const [adding, setAdding] = useState(false);
     const hasSubtasks = task.subtasks.length > 0;
 
@@ -369,7 +348,12 @@ export function TaskCard({
 
     const rename = useForm<TaskInput>({
         resolver: zodResolver(taskSchema),
-        defaultValues: { title: task.title, picId: task.picId ?? "" },
+        defaultValues: {
+            title: task.title,
+            description: task.description,
+            deadline: task.deadline ?? "",
+            picId: task.picId ?? "",
+        },
     });
     const onRename = rename.handleSubmit((values) => {
         setResult(null);
@@ -416,7 +400,14 @@ export function TaskCard({
                         {task.picName
                             ? t("task.picIs", { name: task.picName })
                             : t("task.noPic")}
+                        {task.deadline &&
+                            ` · ${t("task.deadlineIs", { date: task.deadline })}`}
                     </p>
+                    {task.description && (
+                        <p className="mt-1 text-sm whitespace-pre-wrap">
+                            {task.description}
+                        </p>
+                    )}
                 </div>
                 {canManage && (
                     <div className="flex items-center gap-1">
@@ -461,39 +452,24 @@ export function TaskCard({
                     onSubmit={onRename}
                     noValidate
                     aria-label={t("task.editForm")}
-                    className="grid gap-2 md:grid-cols-[2fr_1fr_auto] md:items-end"
+                    className="flex flex-col gap-3"
                 >
-                    <div className="flex flex-col gap-1.5">
-                        <Label htmlFor={`${id}-rt`}>{t("task.title")}</Label>
-                        <Input
-                            id={`${id}-rt`}
-                            maxLength={TASK_TITLE_MAX}
-                            className="h-10"
-                            {...rename.register("title")}
-                        />
-                    </div>
-                    <div className="flex flex-col gap-1.5">
-                        <Label htmlFor={`${id}-rp`}>{t("task.pic")}</Label>
-                        <select
-                            id={`${id}-rp`}
-                            className={cn(NATIVE_FIELD, "h-10 w-full")}
-                            {...rename.register("picId")}
+                    <TaskFields
+                        id={`${id}-edit`}
+                        register={rename.register}
+                        control={rename.control}
+                        errors={rename.formState.errors}
+                        pics={pics}
+                    />
+                    <div>
+                        <Button
+                            type="submit"
+                            className="h-10 px-4"
+                            pending={pending}
                         >
-                            <option value="">{t("task.choosePic")}</option>
-                            {pics.map((p) => (
-                                <option key={p.value} value={p.value}>
-                                    {p.label}
-                                </option>
-                            ))}
-                        </select>
+                            {t("save")}
+                        </Button>
                     </div>
-                    <Button
-                        type="submit"
-                        className="h-10 px-4"
-                        pending={pending}
-                    >
-                        {t("save")}
-                    </Button>
                 </form>
             )}
 

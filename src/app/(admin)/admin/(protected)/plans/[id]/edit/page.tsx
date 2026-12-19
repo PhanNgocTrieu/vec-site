@@ -6,7 +6,12 @@ import { PageHeader } from "@/components/admin/PageHeader";
 import { requirePermission } from "@/lib/auth/permissions";
 import { toTimeInput } from "@/lib/events/time";
 import { createClient } from "@/lib/supabase/server";
-import { PLAN_COLUMNS, planGroups, planTitle, type PlanRow } from "../../data";
+import {
+    PLAN_COLUMNS,
+    picChoices,
+    planCategories,
+    type PlanRow,
+} from "../../data";
 import { PlanForm } from "../../PlanForm";
 
 // Admin pages render per request (see the admin layout).
@@ -27,9 +32,10 @@ export default async function EditPlanPage({
     const t = await getTranslations("Plans");
     const locale = await getLocale();
     const supabase = await createClient();
-    const [{ data, error }, groups] = await Promise.all([
+    const [{ data, error }, categories, pics] = await Promise.all([
         supabase.from("plans").select(PLAN_COLUMNS).eq("id", id).maybeSingle(),
-        planGroups(supabase, locale),
+        planCategories(supabase, locale),
+        picChoices(supabase),
     ]);
     if (error) throw error;
     if (!data) notFound();
@@ -41,23 +47,24 @@ export default async function EditPlanPage({
                 crumbs={[
                     { label: t("title"), href: "/admin/plans" },
                     {
-                        label: planTitle(plan, locale),
+                        label: plan.title,
                         href: `/admin/plans/${plan.id}`,
                     },
                 ]}
             />
             <PlanForm
                 planId={plan.id}
-                groups={groups}
+                categories={categories}
+                pics={pics}
                 defaults={{
-                    titleEn: plan.title_en ?? "",
-                    titleVi: plan.title_vi ?? "",
-                    descriptionEn: plan.description_en ?? "",
-                    descriptionVi: plan.description_vi ?? "",
-                    location: plan.location ?? "",
+                    title: plan.title,
+                    description: plan.description ?? "",
+                    address: plan.address ?? "",
+                    object: plan.object ?? "",
+                    categoryId: plan.category_id ?? "",
+                    picId: plan.pic_id ?? "",
                     startsAt: toTimeInput(plan.starts_at),
                     endsAt: toTimeInput(plan.ends_at),
-                    groupId: plan.group_id ?? "",
                 }}
             />
         </section>

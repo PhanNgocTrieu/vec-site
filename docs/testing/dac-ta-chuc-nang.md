@@ -92,7 +92,7 @@ Ký hiệu: **Đủ** = xem, thêm, sửa, xoá; **Xem** = chỉ xem; **—** = 
 - Thẻ số liệu: **Tín hữu** (đang sinh hoạt), **Ban ngành**, **Nhóm nhỏ**, **Kế hoạch đang diễn ra** (30 ngày tới).
 - **Thao tác nhanh**: Thêm người (ai sửa được tín hữu), Mời người dùng (Quản trị hệ thống), Thông tin cá nhân (mọi người).
 - **Chờ duyệt**: số đề nghị chi đang chờ, link tới Đề nghị chi.
-- **7 ngày tới**: kế hoạch trong tuần; bấm mở kế hoạch.
+- **Kế hoạch sắp tới**: các kế hoạch đang diễn ra hoặc bắt đầu trong **2 tháng tới** (không hiện công việc), gần nhất trước, kèm trạng thái; cuộn được khi nhiều; bấm để mở kế hoạch.
 - **Quỹ**: số dư từng quỹ, thu/chi tháng này, biểu đồ thu chi theo quỹ 6 tháng gần nhất.
 
 ### 4.3 Thông tin cá nhân (`/admin/account`)
@@ -156,13 +156,15 @@ Tài chính là **một mục** trong menu (Quản lý → Tài chính). Các tr
 
 ### 4.8 Kế hoạch (Plans, Quản lý)
 
-- Phần trên: **biểu đồ thời gian** kiểu Gantt cả năm (chọn năm bằng nút Năm trước / Năm sau): cột trái gồm tên, % xong, PIC; bên phải 12 tháng chia theo quý. Mỗi kế hoạch một dòng có thanh từ ngày bắt đầu đến kết thúc, dưới nó là các công việc (thanh nhạt chạy theo kế hoạch), có vạch "hôm nay". Tên kế hoạch chỉ hiện **một dòng** (dài thì cắt bằng "..."). Bấm tên để mở **cửa sổ chi tiết**: ngày giờ bắt đầu và kết thúc (giờ Việt Nam), địa điểm, số công việc, tiến độ, nút "Mở kế hoạch"; đóng bằng nút X hoặc phím Esc. Màn hình hẹp thì cuộn ngang trong khung biểu đồ.
-- Phần dưới: danh sách kế hoạch (tên, thời gian, nhóm, tiến độ).
-- **Thêm kế hoạch**: Tên tiếng Anh/Việt (ít nhất một), Mô tả, Địa điểm, Nhóm (không bắt buộc), **Bắt đầu và Kết thúc đều bắt buộc**, kết thúc không trước bắt đầu. Kế hoạch trong một ngày: hai ngày giống nhau, giờ khác nhau.
-- Trang kế hoạch: tiến độ chung và **bảng công việc** (task): tên, PIC, số việc nhỏ đã xong, tiến độ; bấm mũi tên đầu dòng để **xổ xuống các việc nhỏ** (chỉ xem), bấm tên một công việc để mở **trang của công việc đó** (có nút đường dẫn quay về kế hoạch). Mỗi task có **người phụ trách (PIC)** là người có tài khoản, thanh tiến độ, ô **ghi chú** (vấn đề cần bàn), và các **việc nhỏ** (subtask).
-- Việc nhỏ: có thể giao cho bất kỳ tín hữu đang sinh hoạt (không cần tài khoản), không bắt buộc. Người được giao không cập nhật; **PIC cập nhật**.
-- Tiến độ task: tính từ số việc nhỏ đã xong; task không có việc nhỏ thì chọn Chưa làm / Đang làm / Xong.
-- Ai có quyền xem thì xem được; Head Unit, Core Team Leader, Core Team thêm/sửa/xoá kế hoạch và task; PIC sửa tiến độ, ghi chú và việc nhỏ của task mình. Xoá có hỏi lại.
+Trang có hai tab: **Tổng quan** và **Danh sách**.
+
+- **Tổng quan** (timing chart): mỗi dòng một kế hoạch, cột là các ngày từ 1/1 đến 31/12 của năm (đổi năm bằng nút Năm trước / Năm sau), **cuộn ngang** để xem; trang mở sẵn ở ngày hôm nay (có vạch). Thời lượng là **thanh mũi tên** từ ngày bắt đầu đến kết thúc, tô theo trạng thái (xám Chưa làm, vàng Đang làm, xanh Xong). Dòng chỉ ghi tên kế hoạch (một dòng; dài thì "..."). Bấm tên để mở cửa sổ: ngày giờ bắt đầu/kết thúc, loại, PIC, đối tượng, địa chỉ, tiến độ và **các công việc** của kế hoạch; nút "Mở kế hoạch"; đóng bằng X hoặc Esc.
+- **Danh sách**: bảng kế hoạch (tên và loại, bắt đầu, kết thúc, PIC, trạng thái) và nút **Sửa / Xóa** (người có quyền quản lý). Lọc theo **loại** và **trạng thái**, sắp theo **hạn (kết thúc)**, **bắt đầu** hoặc **tên**; nút Áp dụng / Bỏ lọc.
+- **Thêm / sửa kế hoạch**: Tên (bắt buộc), Mô tả, Bắt đầu và Kết thúc (bắt buộc, kết thúc không trước bắt đầu; kế hoạch một ngày thì cùng ngày, giờ khác nhau), Địa chỉ, Đối tượng (gõ tay), Loại (chọn), PIC (chọn, không bắt buộc). **Không có trường trạng thái**: trạng thái chỉ có Chưa làm / Đang làm / Xong, tự tính từ các công việc (0% hoặc chưa có công việc = Chưa làm, 100% = Xong, còn lại = Đang làm).
+- **Loại kế hoạch** thêm/sửa/xóa ở **Chức năng → Loại kế hoạch**; loại đang có kế hoạch dùng thì không xóa được.
+- **Trang kế hoạch**: thông tin, trạng thái, tiến độ chung và **bảng công việc**: tên, hạn, PIC, tiến độ (tính từ việc nhỏ). Mỗi dòng có mũi tên **xổ xuống các việc nhỏ**, nút **Việc nhỏ** (thêm việc nhỏ ngay trong bảng), **Sửa** và **Xóa** công việc. Bấm tên công việc để mở trang của nó (ghi chú vấn đề cần thảo luận, trạng thái, việc nhỏ). Thêm công việc: Tên, Mô tả, Hạn, PIC (không bắt buộc).
+- Việc nhỏ: có thể giao cho bất kỳ tín hữu đang sinh hoạt (không cần tài khoản). Người được giao không cập nhật; **PIC cập nhật**.
+- Ai có quyền xem thì xem được; Head Unit, Core Team Leader, Core Team thêm/sửa/xóa kế hoạch và công việc; PIC sửa tiến độ, ghi chú và việc nhỏ của công việc mình. Xóa có hỏi lại.
 
 ### 4.9 Tài liệu (Quản lý)
 
@@ -177,7 +179,7 @@ Nội dung cho trang công khai sau này. Hiện **chỉ trang quản trị th�
 
 - Chung: nội dung **song ngữ** (cần ít nhất tiêu đề/tên ở một ngôn ngữ); **Trang công khai**: Bản nháp / Đăng ngay / Hẹn giờ đăng (ngày giờ Việt Nam); trạng thái Bản nháp / Đã hẹn giờ / Đã đăng; xoá có hỏi lại và xoá cả ảnh/file.
 - **Bài viết**: Loại (Thông báo, Poster, Bài giảng, Nhạc), Tiêu đề, Nội dung, **Ảnh bìa** (JPEG/PNG/WebP, tối đa 10 MB). Danh sách: bản nháp ở trên, rồi theo thời gian đăng.
-- **Mục vụ**: Tên, Mô tả, Ban ngành phụ trách (kế hoạch của ban hiện ở trang mục vụ), Thứ tự trong danh sách (0–9999), Ảnh.
+- **Mục vụ**: Tên, Mô tả, Ban ngành phụ trách , Thứ tự trong danh sách (0–9999), Ảnh.
 - **Tài nguyên**: hai thẻ **Bài giảng** (Tiêu đề, Tóm tắt, Người giảng, Ngày giảng, Liên kết video/âm thanh phải bắt đầu bằng `https://`) và **Sách** (Tên sách, Tác giả, Mô tả, Liên kết đọc/mua, Tệp PDF tối đa 20 MB).
 
 ### 4.11 Lịch (Vận hành)

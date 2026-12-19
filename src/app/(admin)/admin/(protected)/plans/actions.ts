@@ -19,6 +19,18 @@ export type PlanError = "forbidden" | "invalid" | "notFound" | "failed";
 export type PlanResult<T = object> =
     ({ ok: true } & T) | { ok: false; error: PlanError };
 
+const taskColumns = (v: {
+    title: string;
+    description: string;
+    deadline: string;
+    picId: string;
+}) => ({
+    title: v.title,
+    description: v.description || null,
+    deadline: v.deadline || null,
+    pic_id: v.picId || null,
+});
+
 const isUuid = (id: string) => z.uuid().safeParse(id).success;
 
 function failure(
@@ -82,7 +94,7 @@ export async function deletePlan(id: string): Promise<PlanResult> {
     return data.length ? { ok: true } : { ok: false, error: "notFound" };
 }
 
-/** Adds a task with its PIC to a plan (plans.manage). */
+/** Adds a task (PIC and deadline optional) to a plan (plans.manage). */
 export async function createTask(
     planId: string,
     input: TaskInput,
@@ -94,8 +106,7 @@ export async function createTask(
     const supabase = await createClient();
     const { error } = await supabase.from("plan_tasks").insert({
         plan_id: planId,
-        title: parsed.data.title,
-        pic_id: parsed.data.picId,
+        ...taskColumns(parsed.data),
     });
     return error ? failure(error.code, "Create task") : { ok: true };
 }
@@ -112,7 +123,7 @@ export async function updateTask(
     const supabase = await createClient();
     const { data, error } = await supabase
         .from("plan_tasks")
-        .update({ title: parsed.data.title, pic_id: parsed.data.picId })
+        .update(taskColumns(parsed.data))
         .eq("id", taskId)
         .select("id");
     if (error) return failure(error.code, "Update task");

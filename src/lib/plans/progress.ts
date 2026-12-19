@@ -25,3 +25,19 @@ export function planProgress(tasks: number[]): number | null {
         ? Math.round(tasks.reduce((s, p) => s + p, 0) / tasks.length)
         : null;
 }
+
+/**
+ * A plan's status (spec decision 35) is not stored: no tasks or 0% is To Do, 100% is Done,
+ * anything between is In Progress.
+ */
+export function planStatus(progress: number | null): TaskStatus {
+    if (progress === null || progress <= 0) return "todo";
+    return progress >= 100 ? "done" : "in_progress";
+}
+
+/** The colour of each status (status badge tones and chart bars): grey, amber, green. */
+export const STATUS_TONE = {
+    todo: "neutral",
+    in_progress: "warning",
+    done: "success",
+} as const satisfies Record<TaskStatus, string>;

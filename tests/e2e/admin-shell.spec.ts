@@ -33,6 +33,7 @@ const RESOURCES = "/admin/resources";
 const CALENDAR = "/admin/calendar";
 const FUNCTIONS_DEPARTMENTS = "/admin/functions/departments";
 const DOCUMENT_TYPES = "/admin/functions/document-types";
+const PLAN_CATEGORIES = "/admin/functions/plan-categories";
 const FINANCE_SETTINGS = "/admin/finance/settings";
 
 // The menu in the sections of spec-structure.md 3: Dashboard (with Calendar below it), Management, Operation,
@@ -55,6 +56,7 @@ const LEADERSHIP = [
     ROLES,
     FUNCTIONS_DEPARTMENTS,
     DOCUMENT_TYPES,
+    PLAN_CATEGORIES,
 ];
 const STAFF = [
     DASHBOARD,
@@ -73,6 +75,7 @@ const STAFF = [
     ROLES,
     FUNCTIONS_DEPARTMENTS,
     DOCUMENT_TYPES,
+    PLAN_CATEGORIES,
 ];
 const expectedMenus: [keyof typeof fakeUsers, string[]][] = [
     ["pastoral", LEADERSHIP],
@@ -260,9 +263,9 @@ test("the menu is a sidebar on desktop and a drawer on mobile", async ({
     await expect(page.locator("aside")).toBeHidden();
     await openMenu.click();
     const drawer = page.getByRole("dialog");
-    // Sixteen entries, most of them in folded sections (010 US7), and the signed-in
+    // Seventeen entries, most of them in folded sections (010 US7), and the signed-in
     // person at the bottom, opening Personal information.
-    await expect(drawer.locator("a")).toHaveCount(18);
+    await expect(drawer.locator("a")).toHaveCount(19);
     await expect(drawer.getByRole("link")).toHaveText([
         "Dashboard",
         "Calendar",

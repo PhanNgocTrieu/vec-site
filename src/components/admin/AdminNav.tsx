@@ -16,6 +16,7 @@ import {
     PiggyBank,
     ReceiptText,
     ShieldUser,
+    Tags,
     UserStar,
     Users,
     UsersRound,
@@ -58,6 +59,7 @@ const ICONS: Record<NavKey, LucideIcon> = {
     roles: ShieldUser,
     functionsDepartments: ListTree,
     documentTypes: Files,
+    planCategories: Tags,
     users: Users,
 };
 

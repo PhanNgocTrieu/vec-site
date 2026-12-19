@@ -4,7 +4,7 @@ import { queryLocal } from "./helpers/db";
 import { signInAs } from "./helpers/supabase-session";
 
 // The dashboard (spec-structure.md 3.1): figures, invoices waiting for approval, the next
-// 7 days of events, fund balances and a 6-month chart, read through the same RLS as their
+// 2 months of plans, fund balances and a 6-month chart, read through the same RLS as their
 // own pages; shortcuts by permission; an empty state without admin access.
 test.skip(!process.env.SUPABASE_SECRET_KEY, "needs Supabase local");
 
@@ -103,8 +103,8 @@ test("figures, invoices waiting, the week's plans and the funds match the databa
     // A plan two days ahead, so the week is not empty; removed afterwards.
     const slug = `dashboard-week-${testInfo.project.name}-${Date.now()}`;
     queryLocal(
-        `insert into public.plans (title_en, title_vi, starts_at, ends_at)
-         values ('${slug} (fake)', '${slug} (giả)',
+        `insert into public.plans (title, starts_at, ends_at)
+         values ('${slug} (fake)',
                  now() + interval '2 days', now() + interval '3 days')
          returning id`,
     );
@@ -133,7 +133,7 @@ test("figures, invoices waiting, the week's plans and the funds match the databa
         await expect(page).toHaveURL(/\/admin\/invoices\/[0-9a-f-]{36}$/);
         await page.goBack();
 
-        const week = page.getByRole("region", { name: "Next 7 days" });
+        const week = page.getByRole("region", { name: "Upcoming plans" });
         await expect(
             week.getByRole("link", { name: new RegExp(`^${slug} \\(fake\\)`) }),
         ).toBeVisible();
@@ -158,7 +158,7 @@ test("figures, invoices waiting, the week's plans and the funds match the databa
         ).toHaveCount(7);
     } finally {
         queryLocal(
-            `delete from public.plans where title_en = '${slug} (fake)' returning id`,
+            `delete from public.plans where title = '${slug} (fake)' returning id`,
         );
     }
 });
@@ -171,7 +171,7 @@ test("Vietnamese dashboard shows the week and the funds in Vietnamese", async ({
     await signInAs(context, fakeUsers.deacon, baseURL!);
     await page.goto("/admin");
     await expect(
-        page.getByRole("region", { name: "7 ngày tới" }),
+        page.getByRole("region", { name: "Kế hoạch sắp tới" }),
     ).toBeVisible();
     await expect(page.getByRole("region", { name: "Chờ duyệt" })).toBeVisible();
     const funds = page.getByRole("region", { name: "Quỹ" });

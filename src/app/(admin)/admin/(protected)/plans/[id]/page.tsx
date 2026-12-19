@@ -10,14 +10,16 @@ import { PageHeader } from "@/components/admin/PageHeader";
 import { ProgressBar } from "@/components/admin/ProgressBar";
 import { Button } from "@/components/ui/button";
 import { can, requirePermission } from "@/lib/auth/permissions";
-import { formatEventTime } from "@/lib/events/time";
-import { planProgress } from "@/lib/plans/progress";
+import { StatusBadge } from "@/components/ui/status-badge";
+import { formatPlanTime } from "@/lib/plans/format";
+import { planProgress, planStatus, STATUS_TONE } from "@/lib/plans/progress";
 import { createClient } from "@/lib/supabase/server";
 import { deletePlan } from "../actions";
 import {
     PLAN_COLUMNS,
+    memberChoices,
     picChoices,
-    planTitle,
+    planCategories,
     taskViews,
     type PlanRow,
 } from "../data";
@@ -50,21 +52,23 @@ export default async function PlanPage({
     const locale = await getLocale();
 
     const supabase = await createClient();
-    const [plan, views, pics] = await Promise.all([
+    const [plan, views, pics, members, categories] = await Promise.all([
         supabase.from("plans").select(PLAN_COLUMNS).eq("id", id).maybeSingle(),
         taskViews(supabase, id),
         picChoices(supabase),
+        memberChoices(supabase),
+        planCategories(supabase, locale),
     ]);
     if (plan.error) throw plan.error;
     if (!plan.data) notFound();
     const row = plan.data as PlanRow;
 
     const overall = planProgress(views.map((v) => v.progress));
-    const title = planTitle(row, locale);
-    const description =
-        (locale === "vi"
-            ? row.description_vi || row.description_en
-            : row.description_en || row.description_vi) ?? "";
+    const status = planStatus(overall);
+    const title = row.title;
+    const description = row.description ?? "";
+    const category = categories.find((c) => c.value === row.category_id);
+    const pic = pics.find((p) => p.value === row.pic_id);
 
     return (
         <div className="flex flex-col gap-6">
@@ -100,16 +104,47 @@ export default async function PlanPage({
                     {t("infoTitle")}
                 </h2>
                 <dl className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-[auto_1fr]">
+                    <dt className="text-ink-muted">{t("columns.status")}</dt>
+                    <dd>
+                        <StatusBadge
+                            tone={STATUS_TONE[status]}
+                            label={t(`status.${status}`)}
+                        />
+                    </dd>
                     <dt className="text-ink-muted">{t("fields.startsAt")}</dt>
-                    <dd>{formatEventTime(row.starts_at, locale)}</dd>
+                    <dd>{formatPlanTime(row.starts_at, locale)}</dd>
                     <dt className="text-ink-muted">{t("fields.endsAt")}</dt>
-                    <dd>{formatEventTime(row.ends_at, locale)}</dd>
-                    {row.location && (
+                    <dd>{formatPlanTime(row.ends_at, locale)}</dd>
+                    {category && (
                         <>
                             <dt className="text-ink-muted">
-                                {t("fields.location")}
+                                {t("fields.categoryId")}
                             </dt>
-                            <dd>{row.location}</dd>
+                            <dd>{category.label}</dd>
+                        </>
+                    )}
+                    {pic && (
+                        <>
+                            <dt className="text-ink-muted">
+                                {t("fields.picId")}
+                            </dt>
+                            <dd>{pic.label}</dd>
+                        </>
+                    )}
+                    {row.object && (
+                        <>
+                            <dt className="text-ink-muted">
+                                {t("fields.object")}
+                            </dt>
+                            <dd>{row.object}</dd>
+                        </>
+                    )}
+                    {row.address && (
+                        <>
+                            <dt className="text-ink-muted">
+                                {t("fields.address")}
+                            </dt>
+                            <dd>{row.address}</dd>
                         </>
                     )}
                 </dl>
@@ -125,7 +160,13 @@ export default async function PlanPage({
             </section>
 
             <div className="flex flex-col gap-4">
-                <TaskList planId={row.id} tasks={views} canManage={canManage} />
+                <TaskList
+                    planId={row.id}
+                    tasks={views}
+                    canManage={canManage}
+                    userId={user.id}
+                    members={members}
+                />
                 {canManage && <AddTaskForm planId={row.id} pics={pics} />}
             </div>
 
