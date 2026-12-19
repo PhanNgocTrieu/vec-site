@@ -2,7 +2,7 @@
 
 > Tài liệu này mô tả **hệ thống đang làm gì** để tester hiểu và kiểm thử trên staging. Nguồn quyết định vẫn là [`docs/specs/spec-structure.md`](../specs/spec-structure.md); khi hai tài liệu khác nhau, `spec-structure.md` đúng. Test case chi tiết: [`test-cases.xlsx`](test-cases.xlsx); cách test: [`README.md`](README.md).
 >
-> Cập nhật: 2026-12-19, theo code trên nhánh `main`.
+> Cập nhật: 2026-12-20, theo code trên nhánh `main`.
 
 ## 1. Hệ thống là gì
 
@@ -216,6 +216,5 @@ Luồng: **Gửi** → **Duyệt** hoặc **Từ chối** → **Chi** (ghi kho�
 Không ghi lỗi cho các phần sau:
 
 - Trang công khai (trang chủ, giới thiệu, dâng hiến, liên hệ).
-- Chế độ sáng/tối (làm sau).
 - Tốc độ tải trang (tối ưu sau), trừ khi một trang không mở được.
-- Các tính năng cũ đã bỏ: điểm danh, kế hoạch, thăm viếng, gia đình, cột mốc, sơ đồ tổ chức, ghi chú mục vụ, bình luận nhóm, đăng ký tham dự sự kiện, khoá sổ, kiểm đếm tiền dâng, member portal.
+- Các tính năng cũ đã bỏ: điểm danh, kế hoạch cũ theo từng nhóm (nay là Plans ở mục 4.8), thăm viếng, gia đình, cột mốc, sơ đồ tổ chức, ghi chú mục vụ, bình luận nhóm, đăng ký tham dự sự kiện, khoá sổ, kiểm đếm tiền dâng, member portal.

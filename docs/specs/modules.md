@@ -1,6 +1,6 @@
 # Đặc tả cấp module (Module view)
 
-> Trạng thái: mô tả **hiện trạng** (2026-12-19), theo 6 nhóm menu của `spec-structure.md`. Không thêm tính năng; mục "Chưa có" chỉ nhắc lại việc spec đã quyết định nhưng chưa làm.
+> Trạng thái: mô tả **hiện trạng** (2026-12-20), theo 6 nhóm menu của `spec-structure.md`. Không thêm tính năng; mục "Chưa có" chỉ nhắc lại việc spec đã quyết định nhưng chưa làm.
 > Đọc cùng: `architecture.md` (hệ thống), `erd.md` (bảng và quan hệ). Đường dẫn trang tính từ `src/app/(admin)/admin/(protected)/`.
 
 ## 0. Bản đồ module
@@ -20,14 +20,13 @@ flowchart LR
         FIN[Quy / Tai chinh]
         DEP[Departments]
         CG[Cell groups]
-        EVT[Events]
+        PLN[Plans]
         DOC[Documents]
     end
     subgraph Operation
         POST[Post]
         MIN[Ministries]
         RES[Resources]
-        CAL[Calendar]
     end
     subgraph Invoice
         INV[Invoice]
@@ -35,11 +34,14 @@ flowchart LR
     subgraph Functions
         ROLE[Roles]
         FDEP[Departments - them/xoa/sua]
+        FPC[Plan categories]
+        FDT[Document types]
     end
     subgraph Settings
         USR[Users]
     end
     DASH[Dashboard]
+    CAL[Calendar]
     PUB[Public site]
 
     MEM --- DEP
@@ -47,9 +49,9 @@ flowchart LR
     MEM --- LEAD
     ROLE --> LEAD
     FDEP --> DEP
-    DEP --> EVT
-    CG --> EVT
-    EVT --> CAL
+    FPC --> PLN
+    FDT --> DOC
+    PLN --> CAL
     DEP --> CAL
     CG --> CAL
     DEP --> INV
@@ -58,17 +60,16 @@ flowchart LR
     MEM -.nguoi dang.-> FIN
     DEP --> MIN
     USR --> PERM
-    EVT -.su kien cong khai.-> PUB
     POST -.-> PUB
     MIN -.-> PUB
     RES -.-> PUB
     DASH --> FIN
-    DASH --> EVT
+    DASH --> PLN
     DASH --> INV
     DASH --> MEM
 ```
 
-Nét liền: dùng dữ liệu của nhau. Nét chấm: dữ liệu hiển thị trên public (events đã có; Post, Ministries, Resources hiển thị sau, quyết định 17 và 22).
+Nét liền: dùng dữ liệu của nhau. Nét chấm: dữ liệu hiển thị trên public (Post, Ministries, Resources hiển thị sau, quyết định 17 và 22; Plans không còn công khai).
 
 ### Phân biệt tên
 
@@ -101,7 +102,7 @@ Một bảng `groups` phục vụ hai module: **Departments** (`kind = ministry`
 
 ### 1.3 Khung admin và song ngữ
 
-Menu 6 nhóm (`top`, `management`, `operation`, `invoice`, `functions`, `settings`); nhóm không có mục nào cho người dùng thì ẩn; thanh bên gập được. Nút vi/en ở góc dưới thanh bên (`SidebarFooter`) ghi `profiles.locale`. Mã: `src/components/admin/AdminShell.tsx`, `AdminNav.tsx`, `MobileNav.tsx`, `src/i18n/`, `messages/`. Test: `admin-shell.spec.ts`, `admin-locale.spec.ts`, `ui-system.spec.ts`, `a11y.spec.ts`.
+Menu 6 nhóm (`top`, `management`, `operation`, `invoice`, `functions`, `settings`); nhóm không có mục nào cho người dùng thì ẩn; thanh bên gập được. Nút vi/en ở góc dưới thanh bên (`SidebarFooter`) ghi `profiles.locale`; dòng **phiên bản** ngay dưới (`src/lib/version.ts`: `version` của `package.json`, trên Vercel kèm 7 ký tự đầu của commit, quyết định 40). Nút **sáng/tối** ở thanh trên (`ThemeToggle.tsx`), lưu lựa chọn trong trình duyệt, không ghi database (quyết định 41). Màu admin theo logo (navy, vàng) nằm trong `admin-theme` của `src/styles/tokens.css`. Mọi ô chọn dùng `NativeSelect` (`src/components/ui/native-select.tsx`, quyết định 42). Mã: `src/components/admin/AdminShell.tsx`, `AdminNav.tsx`, `MobileNav.tsx`, `src/i18n/`, `messages/`. Test: `admin-shell.spec.ts`, `admin-locale.spec.ts`, `ui-system.spec.ts`, `a11y.spec.ts`.
 
 ### 1.4 Nhật ký (audit)
 
@@ -123,9 +124,9 @@ Trigger `audit.log_change()` ghi `insert/update/delete` kèm `old_data`, `new_da
 | Mục | Nội dung |
 |---|---|
 | Trang | `/admin` (`page.tsx`) |
-| Hiển thị theo quyền | Thẻ số liệu (thành viên, ban ngành, nhóm nhỏ, sự kiện sắp tới); số dư và thu/chi tháng này của từng quỹ; biểu đồ thu/chi 6 tháng theo quỹ (`FundChart`); Invoice chờ xử lý; lịch 7 ngày; lối tắt (`QuickActions`: thêm tín hữu, mời người dùng, tài khoản) |
+| Hiển thị theo quyền | Thẻ số liệu (thành viên, ban ngành, nhóm nhỏ, kế hoạch sắp tới trong 30 ngày); danh sách **kế hoạch trong 2 tháng tới** (không hiện công việc, cuộn khi nhiều, quyết định 39); số dư và thu/chi tháng này của từng quỹ; biểu đồ thu/chi 6 tháng theo quỹ (`FundChart`); Invoice chờ xử lý; lịch 7 ngày; lối tắt (`QuickActions`: thêm tín hữu, mời người dùng, tài khoản) |
 | Quyền | `requireActiveUser`; người không có `admin.access` thấy trang trống hướng dẫn |
-| Dữ liệu | `people`, `groups`, `events`, `funds`/`finance_transactions` (`finance_summary`), `expense_requests` (`pending_finance_work_count`) |
+| Dữ liệu | `people`, `groups`, `plans`, `funds`/`finance_transactions` (`finance_summary`), `expense_requests` (`pending_finance_work_count`) |
 | Chưa có | Cảnh báo nhật ký quá 6 tháng cho System admin (3.6) |
 | Test | `dashboard.spec.ts` |
 
@@ -188,35 +189,34 @@ Một mục menu `/finance`, các thẻ (tab) bên trong (`finance/layout.tsx`, 
 | Mã | `groups/{actions.ts,GroupForm.tsx,GroupList.tsx}`, `src/lib/validation/group.ts`, `src/lib/members/group-schedule.ts` |
 | Dữ liệu | `groups` (`kind = ministry`), `group_members` |
 | RPC / trigger | `group_roster`, `change_group_role`, `guard_group_members`, `guard_group_archive` |
-| Quy tắc | Không có kế hoạch riêng (dùng Events); nhóm lưu trữ (`archived_at`) thay vì xóa khi còn dữ liệu |
+| Quy tắc | Không có kế hoạch riêng (dùng Plans); nhóm lưu trữ (`archived_at`) thay vì xóa khi còn dữ liệu |
 | Test | `groups.exclusive.spec.ts`, pgTAP `02-members-groups` |
 
 ### 3.5 Cell groups (nhóm nhỏ)
 
 Giống Departments nhưng `kind = small_group`. Trang: `/cell-groups`, dùng chung `/groups/[id]`, `/groups/new`. Quyền và mã như 3.4.
 
-### 3.6 Events (sự kiện)
+### 3.6 Plans (kế hoạch, thay Events)
 
 | Mục | Nội dung |
 |---|---|
-| Trang | `/events`, `/events/new`, `/events/[id]`, `/events/[id]/edit` |
-| Chức năng | Thêm, sửa, xóa, hủy, đăng công khai sự kiện; nội dung en/vi, địa điểm, giờ bắt đầu/kết thúc, ban/nhóm tổ chức; **không có đăng ký tham dự** |
-| Quyền | Xem: `events.view`; ghi: `events.manage` |
-| Mã | `events/*`, `src/lib/events/{time,public}.ts`, `src/lib/validation/events.ts` |
-| Dữ liệu | `events` (`group_id` tùy chọn) |
-| Trigger | `events_before_write` (slug, `version`, ngày đăng) |
-| Quy tắc | Sự kiện công khai không gắn nhóm; sửa gọi `updateTag` để làm mới trang public `/events` |
-| Test | `events-admin.spec.ts`, `public-events.spec.ts`, pgTAP `04-events` |
+| Trang | `/plans` (hai thẻ **Overview**, **List**), `/plans/new`, `/plans/[id]`, `/plans/[id]/edit`, `/plans/[id]/tasks/[taskId]` |
+| Chức năng | **Overview**: timing chart một năm (`TimingChart.tsx`), mỗi dòng một kế hoạch, cột là từng ngày 1/1 đến 31/12, cuộn ngang và mở sẵn ở hôm nay (`ScrollToToday.tsx`), thanh mũi tên tô theo trạng thái, bấm tên mở cửa sổ chi tiết (`PlanChartDetails.tsx`). **List**: bảng kế hoạch, lọc theo loại và trạng thái, sắp theo hạn, bắt đầu hoặc tên. Kế hoạch: tên, mô tả, loại, địa chỉ, đối tượng (chữ tự gõ), bắt đầu, kết thúc, PIC. **Công việc** (bảng `TaskRows.tsx`): tên, mô tả, hạn, PIC không bắt buộc, tiến độ; thêm, sửa, xóa; xổ xuống **việc nhỏ** (giao cho tín hữu, không cần tài khoản); trang công việc có trạng thái và ghi chú (quyết định 28 đến 38) |
+| Quyền | Xem: `plans.view`; ghi kế hoạch và công việc: `plans.manage`; PIC sửa trạng thái, ghi chú, việc nhỏ của công việc mình (`update_my_task`) |
+| Mã | `plans/*`, `src/lib/plans/{progress,format}.ts` (tiến độ và trạng thái tính ở đây), `src/lib/validation/plans.ts`, `src/lib/events/time.ts` (nhập giờ) |
+| Dữ liệu | `plans`, `plan_tasks`, `plan_subtasks`, `plan_categories` |
+| Quy tắc | Trạng thái chỉ có To Do / In Progress / Done, **tính từ tiến độ, không lưu**; mỗi kế hoạch một tên một mô tả; không còn trang công khai, không đăng ký tham dự |
+| Test | `plans.spec.ts`, pgTAP `04-plans` |
 
 ### 3.7 Documents (tài liệu)
 
 | Mục | Nội dung |
 |---|---|
 | Trang | `/documents`, `/documents/new`, `/documents/[id]`, `/documents/[id]/file` (tải xuống) |
-| Chức năng | Hai phần: **văn bản của Hội Thánh** (program, appeal, letter, report, other) và **bản ghi được tạo** (meeting_note, department_note, cell_group_note, other). Chỉ tải file, có tên, phân loại, ngày, nhóm liên quan (quyết định 21) |
+| Chức năng | Hai phần: **văn bản của Hội Thánh** và **bản ghi được tạo**. Chỉ tải file **PDF**, có tên, loại, ngày, nhóm liên quan (quyết định 21, 33). Loại tài liệu là dữ liệu, cài ở Functions → Loại tài liệu (6.3); lọc theo phần và loại |
 | Quyền | Xem: `documents.view`; tải lên/sửa/xóa: `documents.manage` |
 | Mã | `src/lib/documents/files.ts`, `src/lib/storage/{signed-upload,upload-client}.ts`, `src/lib/validation/documents.ts` |
-| Dữ liệu | `documents`; bucket `documents` (≤ 20 MB; pdf, Office, jpg, png) |
+| Dữ liệu | `documents`, `document_types`; bucket `documents` (≤ 20 MB; chỉ pdf) |
 | Quy tắc | Server tạo signed upload và kiểm byte đầu của file trước khi lưu dòng |
 | Test | `documents.spec.ts`, pgTAP `10-documents` |
 
@@ -236,14 +236,14 @@ Trang `/ministries`, `/ministries/new`, `/ministries/[id]`. Tên và mô tả en
 
 Trang `/resources`, `/resources/sermons/{new,[id]}`, `/resources/books/{new,[id]}`. **Sermons**: tiêu đề en/vi, người giảng, ngày giảng, link video/audio (https), tóm tắt en/vi. **Books**: tên, tác giả, mô tả, link https hoặc file PDF. Bảng `sermons`, `books`.
 
-### 4.4 Calendar
+### 4.4 Calendar (mục riêng ngay dưới Dashboard từ spec v0.7, quyết định 32; mã vẫn ở `calendar/`)
 
 | Mục | Nội dung |
 |---|---|
 | Trang | `/calendar` (`CalendarView.tsx`, `data.ts`) |
-| Chức năng | Lịch tháng gồm sự kiện và giờ nhóm hằng tuần của ban ngành, nhóm nhỏ; chỉ xem; bấm đúp một mục mở trang chứa nó để sửa (quyết định 23) |
-| Quyền | `events.view` hoặc `groups.view` |
-| Dữ liệu | `events`, `groups.meeting_*` |
+| Chức năng | Lịch tháng gồm kế hoạch và giờ nhóm hằng tuần của ban ngành, nhóm nhỏ; chỉ xem; bấm đúp một mục mở trang chứa nó để sửa (quyết định 23) |
+| Quyền | `plans.view` hoặc `groups.view` |
+| Dữ liệu | `plans`, `groups.meeting_*` |
 | Test | `calendar.exclusive.spec.ts` |
 
 ## 5. Invoice (đề nghị chi)
@@ -277,6 +277,14 @@ Trang `/resources`, `/resources/sermons/{new,[id]}`, `/resources/books/{new,[id]
 
 Trang `/functions/departments` (`DeleteDepartment.tsx`). Tạo, đổi tên, xóa ban ngành (bảng `groups`, `kind = ministry`); bốn ban có sẵn: Worship, Media, Translation, Treasury. Quyền: xem `groups.view`; ghi `groups.manage`.
 
+### 6.3 Loại tài liệu
+
+Trang `/functions/document-types` (+ `new`, `[id]`). Thêm, sửa, xóa loại của hai phần Documents (văn bản Hội Thánh, bản ghi), tên en/vi, thứ tự. Loại có sẵn: Chương trình, Thư kêu gọi, Thư, Báo cáo, Khác (văn bản); Biên bản họp, Ghi chép ban ngành, Ghi chép nhóm nhỏ, Khác (bản ghi). Quyền: xem `documents.view`; ghi `documents.manage`. Bảng `document_types`. Loại đang có tài liệu dùng thì không xóa (quyết định 33). Test: `documents.spec.ts`, pgTAP `10-documents`.
+
+### 6.4 Loại kế hoạch (Plan categories)
+
+Trang `/functions/plan-categories` (+ `new`, `[id]`; `CategoryForm.tsx`). Thêm, sửa, xóa loại kế hoạch, tên en/vi, thứ tự; loại có sẵn: Worship, Fellowship, Outreach, Training, Other. Quyền: xem `plans.view`; ghi `plans.manage`. Bảng `plan_categories`. Loại đang có kế hoạch dùng thì không xóa (quyết định 35). Test: `plans.spec.ts`, pgTAP `04-plans`.
+
 ## 7. Settings (chỉ System admin)
 
 ### 7.1 Users
@@ -300,7 +308,6 @@ Trang `/functions/departments` (`DeleteDepartment.tsx`). Tạo, đổi tên, xó
 | `/` | Giới thiệu, giờ nhóm, liên hệ | `src/content/church.ts`, `src/lib/service-times.ts` |
 | `/about`, `/visit`, `/give`, `/privacy` | Về Hội Thánh, thăm nhà thờ, dâng hiến (VietQR), quyền riêng tư | `src/content/*`, `src/lib/vietqr*.ts` |
 | `/contact` | Form liên hệ gửi email, chống spam | `contact_rate_limit`, `src/lib/contact.ts`, `email.ts` |
-| `/events`, `/events/[slug]` | Sự kiện công khai (tĩnh/ISR, `use cache` + `cacheTag`) | `events` (khóa publishable, không phiên) |
 
 Song ngữ `/` và `/vi/...`; SEO ở `src/lib/seo.ts`; `pnpm check:launch` liệt kê việc còn lại trước khi ra mắt (nội dung `[Content needed]`, giờ nhóm, quỹ dâng). Test: `public-*.spec.ts`, `about-privacy`, `give`, `contact`, `home-visit`, `seo`.
 
@@ -313,13 +320,15 @@ Song ngữ `/` và `/vi/...`; SEO ở `src/lib/seo.ts`; `pnpm check:launch` li�
 | Ban lãnh đạo | `members.view` | `members.manage` | `leader_assignments`, `church_roles` |
 | Quỹ | `finance.view` | `finance.record`, `.manage_funds`, `.manage_categories` | `funds`, `money_accounts`, `finance_categories`, `finance_transactions` |
 | Departments, Cell groups | `groups.view` | `groups.manage` | `groups`, `group_members` |
-| Events | `events.view` | `events.manage` | `events` |
-| Documents | `documents.view` | `documents.manage` | `documents` |
+| Plans | `plans.view` | `plans.manage` (PIC: công việc của mình) | `plans`, `plan_tasks`, `plan_subtasks`, `plan_categories` |
+| Documents | `documents.view` | `documents.manage` | `documents`, `document_types` |
 | Post, Ministries, Resources | `admin.access` | `content.manage` | `posts`, `ministries`, `sermons`, `books` |
-| Calendar | `events.view` hoặc `groups.view` | - (chỉ xem) | `events`, `groups` |
+| Calendar | `plans.view` hoặc `groups.view` | - (chỉ xem) | `plans`, `groups` |
 | Invoice | `expense_requests.create` hoặc `.review` | tạo: `.create`; duyệt, từ chối: `.review`; chi: `finance.record` | `expense_requests` |
 | Roles | `members.view` | `members.manage` | `church_roles` |
 | Functions → Departments | `groups.view` | `groups.manage` | `groups` |
+| Functions → Loại tài liệu | `documents.view` | `documents.manage` | `document_types` |
+| Functions → Loại kế hoạch | `plans.view` | `plans.manage` | `plan_categories` |
 | Users | `users.manage` | `users.manage` | `profiles`, `user_responsibilities` |
 | Tài khoản | mọi người dùng active | chính mình | `profiles`, `people` |
 
@@ -328,5 +337,4 @@ Song ngữ `/` và `/vi/...`; SEO ở `src/lib/seo.ts`; `pnpm check:launch` li�
 1. Xóa hồ sơ người ngừng sinh hoạt ≥ 1 năm và cột `inactive_since` (quyết định 24).
 2. Settings → Nhật ký: tải CSV theo tháng, xóa tháng đã tải, cảnh báo ở Dashboard System admin (quyết định 25).
 3. Public "Coming soon" (quyết định 18) và hiển thị Post/Ministries/Resources trên public (quyết định 17, 22).
-4. Chế độ sáng/tối cho admin (làm sau).
-5. Tên thư mục route khác mục 6 của `spec-structure.md` (`people`, `groups`, `functions/*`): cần chủ dự án quyết định có đổi không.
+4. Tên thư mục route khác mục 6 của `spec-structure.md` (`people`, `groups`, `functions/*`): cần chủ dự án quyết định có đổi không.
