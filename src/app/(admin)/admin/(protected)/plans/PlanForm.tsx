@@ -10,10 +10,12 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { NATIVE_FIELD } from "@/components/ui/native-field";
+import { NativeSelect } from "@/components/ui/native-select";
 import { cn } from "@/lib/utils";
 import {
     PLAN_DESCRIPTION_MAX,
-    PLAN_LOCATION_MAX,
+    PLAN_ADDRESS_MAX,
+    PLAN_OBJECT_MAX,
     PLAN_TITLE_MAX,
     planSchema,
     type PlanInput,
@@ -26,11 +28,13 @@ type Choice = { value: string; label: string };
 export function PlanForm({
     planId,
     defaults,
-    groups,
+    categories,
+    pics,
 }: {
     planId?: string;
     defaults: PlanInput;
-    groups: Choice[];
+    categories: Choice[];
+    pics: Choice[];
 }) {
     const t = useTranslations("Plans");
     const router = useRouter();
@@ -78,7 +82,7 @@ export function PlanForm({
                   "aria-describedby": `${fid(name)}-error`,
               }
             : {};
-    const text = (name: "titleEn" | "titleVi" | "location", max: number) => {
+    const text = (name: "title" | "address" | "object", max: number) => {
         const message = errors[name]?.message;
         return (
             <div className="flex flex-col gap-1.5">
@@ -94,7 +98,7 @@ export function PlanForm({
             </div>
         );
     };
-    const area = (name: "descriptionEn" | "descriptionVi") => {
+    const area = (name: "description") => {
         const message = errors[name]?.message;
         return (
             <div className="flex flex-col gap-1.5">
@@ -111,6 +115,27 @@ export function PlanForm({
             </div>
         );
     };
+    const choice = (
+        name: "categoryId" | "picId",
+        options: Choice[],
+        empty: string,
+    ) => (
+        <div className="flex flex-col gap-1.5">
+            <Label htmlFor={fid(name)}>{t(`fields.${name}`)}</Label>
+            <NativeSelect
+                id={fid(name)}
+                className="h-11 w-full"
+                {...register(name)}
+            >
+                <option value="">{empty}</option>
+                {options.map((o) => (
+                    <option key={o.value} value={o.value}>
+                        {o.label}
+                    </option>
+                ))}
+            </NativeSelect>
+        </div>
+    );
     const time = (name: "startsAt" | "endsAt") => {
         const message = errors[name]?.message;
         return (
@@ -143,14 +168,8 @@ export function PlanForm({
                     {t(`errors.${result.error}`)}
                 </p>
             )}
-            <div className="grid gap-4 md:grid-cols-2">
-                {text("titleEn", PLAN_TITLE_MAX)}
-                {text("titleVi", PLAN_TITLE_MAX)}
-            </div>
-            <div className="grid gap-4 md:grid-cols-2">
-                {area("descriptionEn")}
-                {area("descriptionVi")}
-            </div>
+            {text("title", PLAN_TITLE_MAX)}
+            {area("description")}
             <div className="grid gap-4 md:grid-cols-2">
                 {time("startsAt")}
                 {time("endsAt")}
@@ -159,24 +178,12 @@ export function PlanForm({
                 {t("timeHint")}
             </p>
             <div className="grid gap-4 md:grid-cols-2">
-                {text("location", PLAN_LOCATION_MAX)}
-                <div className="flex flex-col gap-1.5">
-                    <Label htmlFor={fid("groupId")}>
-                        {t("fields.groupId")}
-                    </Label>
-                    <select
-                        id={fid("groupId")}
-                        className={cn(NATIVE_FIELD, "h-11 w-full")}
-                        {...register("groupId")}
-                    >
-                        <option value="">{t("wholeChurch")}</option>
-                        {groups.map((g) => (
-                            <option key={g.value} value={g.value}>
-                                {g.label}
-                            </option>
-                        ))}
-                    </select>
-                </div>
+                {text("address", PLAN_ADDRESS_MAX)}
+                {text("object", PLAN_OBJECT_MAX)}
+            </div>
+            <div className="grid gap-4 md:grid-cols-2">
+                {choice("categoryId", categories, t("noCategory"))}
+                {choice("picId", pics, t("noPic"))}
             </div>
             <div>
                 <Button type="submit" className="h-11 px-5" pending={pending}>

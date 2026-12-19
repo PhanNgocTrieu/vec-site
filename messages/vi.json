@@ -270,7 +270,8 @@
             "resources": "Tài nguyên",
             "finance": "Tài chính",
             "documentTypes": "Loại tài liệu",
-            "plans": "Kế hoạch"
+            "plans": "Kế hoạch",
+            "planCategories": "Loại kế hoạch"
         },
         "breadcrumb": "Đường dẫn",
         "toastClose": "Đóng",
@@ -753,11 +754,6 @@
             "none": "Không có hoá đơn nào chờ duyệt.",
             "count": "Có {count} hoá đơn đang chờ duyệt."
         },
-        "week": {
-            "title": "7 ngày tới",
-            "all": "Tất cả kế hoạch",
-            "none": "Không có kế hoạch nào trong 7 ngày tới."
-        },
         "funds": {
             "title": "Quỹ",
             "all": "Tổng quan tài chính",
@@ -765,6 +761,13 @@
             "incomeThisMonth": "Thu tháng này",
             "expenseThisMonth": "Chi tháng này",
             "chartTitle": "Thu chi theo quỹ, 6 tháng gần nhất"
+        },
+        "upcoming": {
+            "title": "Kế hoạch sắp tới",
+            "all": "Tất cả kế hoạch",
+            "hint": "Các kế hoạch đang diễn ra hoặc bắt đầu trong 2 tháng tới, gần nhất trước.",
+            "none": "Không có kế hoạch nào trong 2 tháng tới.",
+            "until": "Đến {date}"
         }
     },
     "Finance": {
@@ -1551,8 +1554,6 @@
         "runBy": "Do {name} phụ trách",
         "noDepartment": "Không",
         "departmentHint": "Sự kiện của ban sẽ hiện ở trang mục vụ.",
-        "eventsTitle": "Kế hoạch sắp tới của ban phụ trách",
-        "noEvents": "Chưa có kế hoạch sắp tới.",
         "deleteHeading": "Xoá mục vụ này",
         "fields": {
             "name": "Tên",
@@ -1688,7 +1689,12 @@
             "tasks": "Công việc",
             "progress": "Tiến độ",
             "pic": "PIC",
-            "subtasks": "Việc nhỏ"
+            "subtasks": "Việc nhỏ",
+            "status": "Trạng thái",
+            "category": "Loại",
+            "start": "Bắt đầu",
+            "end": "Kết thúc",
+            "actions": "Thao tác"
         },
         "tasksCount": "{count, plural, =0 {Chưa có công việc} other {# công việc}}",
         "overallLabel": "Tiến độ của {title}",
@@ -1698,7 +1704,7 @@
             "yearNav": "Chọn năm",
             "previous": "Năm trước",
             "next": "Năm sau",
-            "caption": "Tháng 1 đến 12 năm {year}; vạch mảnh là hôm nay. Thanh của công việc chạy theo kế hoạch.",
+            "caption": "Từ 1/1 đến 31/12 năm {year}, mỗi ngày một cột; cuộn ngang để xem. Vạch mảnh là hôm nay. Bấm tên kế hoạch để xem ngày giờ và các công việc.",
             "quarter": "Quý {n}",
             "name": "Kế hoạch / công việc",
             "done": "% xong",
@@ -1715,7 +1721,7 @@
             "deleted": "Đã xóa kế hoạch."
         },
         "newHeading": "Thêm kế hoạch",
-        "newIntro": "Giờ theo giờ Việt Nam. Hãy nhập ít nhất một tiêu đề. Nếu diễn ra trong một ngày thì bắt đầu và kết thúc cùng ngày.",
+        "newIntro": "Giờ theo giờ Việt Nam. Kế hoạch trong một ngày thì bắt đầu và kết thúc cùng ngày. Chỉ cần tên và thời gian là bắt buộc.",
         "editHeading": "Sửa kế hoạch",
         "detailTitle": "Kế hoạch",
         "infoTitle": "Thông tin",
@@ -1727,17 +1733,16 @@
             "readOnly": "Kế hoạch này chưa có công việc."
         },
         "fields": {
-            "titleEn": "Tiêu đề (tiếng Anh)",
-            "titleVi": "Tiêu đề (tiếng Việt)",
-            "descriptionEn": "Mô tả (tiếng Anh)",
-            "descriptionVi": "Mô tả (tiếng Việt)",
-            "location": "Địa điểm",
             "startsAt": "Bắt đầu",
             "endsAt": "Kết thúc",
-            "groupId": "Dành cho"
+            "title": "Tên kế hoạch",
+            "description": "Mô tả",
+            "address": "Địa chỉ",
+            "object": "Đối tượng (dành cho ai)",
+            "categoryId": "Loại",
+            "picId": "PIC (người phụ trách)"
         },
         "timeHint": "Giờ Việt Nam. Kết thúc không được trước bắt đầu.",
-        "wholeChurch": "Cả Hội Thánh",
         "save": "Lưu",
         "add": "Thêm kế hoạch",
         "edit": "Sửa",
@@ -1776,7 +1781,12 @@
             "detailTitle": "Công việc",
             "noPicShort": "Chưa có PIC",
             "showSubtasks": "Xem việc nhỏ của {title}",
-            "hideSubtasks": "Ẩn việc nhỏ của {title}"
+            "hideSubtasks": "Ẩn việc nhỏ của {title}",
+            "description": "Mô tả",
+            "deadline": "Hạn",
+            "deadlineIs": "Hạn {date}",
+            "noPicOption": "Không có PIC",
+            "addSubtaskLabel": "Thêm việc nhỏ cho {title}"
         },
         "subtask": {
             "title": "Việc nhỏ",
@@ -1795,7 +1805,8 @@
             "deleteBody": "Việc nhỏ sẽ bị xóa.",
             "noneShort": "Chưa có việc nhỏ.",
             "stateDone": "đã xong",
-            "stateOpen": "chưa xong"
+            "stateOpen": "chưa xong",
+            "addShort": "Việc nhỏ"
         },
         "errors": {
             "forbidden": "Bạn không được thay đổi mục này.",
@@ -1811,8 +1822,82 @@
             "taskTitleRequired": "Hãy đặt tên cho công việc.",
             "taskTitleTooLong": "Tên quá dài.",
             "picRequired": "Hãy chọn người phụ trách.",
-            "notesTooLong": "Ghi chú quá dài."
+            "notesTooLong": "Ghi chú quá dài.",
+            "addressTooLong": "Địa chỉ quá dài.",
+            "objectTooLong": "Đối tượng quá dài.",
+            "deadlineInvalid": "Hãy nhập một ngày hợp lệ."
         },
-        "subtasksDone": "{done}/{total} xong"
+        "subtasksDone": "{done}/{total} xong",
+        "tabs": {
+            "label": "Cách xem kế hoạch",
+            "overview": "Tổng quan",
+            "list": "Danh sách"
+        },
+        "status": {
+            "todo": "Chưa làm",
+            "in_progress": "Đang làm",
+            "done": "Xong",
+            "legend": "Màu trạng thái"
+        },
+        "filter": {
+            "label": "Lọc và sắp xếp kế hoạch",
+            "allCategories": "Mọi loại",
+            "allStatuses": "Mọi trạng thái",
+            "sortBy": "Sắp xếp theo",
+            "sorts": {
+                "deadline": "Hạn (kết thúc)",
+                "start": "Bắt đầu",
+                "name": "Tên"
+            },
+            "apply": "Áp dụng",
+            "clear": "Bỏ lọc",
+            "noMatch": "Không có kế hoạch nào khớp bộ lọc này."
+        },
+        "noCategory": "Không có loại",
+        "noPic": "Chưa có PIC",
+        "editLabel": "Sửa {title}",
+        "deleteLabel": "Xóa {title}"
+    },
+    "PlanCategories": {
+        "title": "Loại kế hoạch",
+        "intro": "Các loại kế hoạch (Thờ phượng, Truyền giảng...). Kế hoạch được phân loại và lọc theo đây. Thêm, đổi tên hoặc xóa ở đây.",
+        "add": "Thêm loại",
+        "addTitle": "Thêm loại kế hoạch",
+        "editTitle": "Loại kế hoạch",
+        "editForm": "Thông tin loại kế hoạch",
+        "empty": "Chưa có loại nào.",
+        "emptyBody": "Thêm loại đầu tiên bằng nút ở trên.",
+        "added": "Đã thêm loại.",
+        "deleted": "Đã xóa loại.",
+        "saved": "Đã lưu.",
+        "save": "Lưu",
+        "create": "Thêm loại",
+        "columns": {
+            "name": "Loại",
+            "plans": "Kế hoạch"
+        },
+        "plansCount": "{count, plural, =0 {chưa có kế hoạch} other {# kế hoạch}}",
+        "fields": {
+            "nameVi": "Tên tiếng Việt",
+            "nameEn": "Tên tiếng Anh",
+            "sortOrder": "Thứ tự trong danh sách"
+        },
+        "nameHint": "Cần ít nhất một tên; ngôn ngữ còn lại sẽ dùng tên này khi thiếu.",
+        "sortOrderHint": "Số nhỏ đứng trước.",
+        "deleteHeading": "Xóa loại này",
+        "deleteHint": "Chỉ xóa được loại chưa có kế hoạch nào dùng. Hãy đổi loại của các kế hoạch đó trước.",
+        "delete": "Xóa",
+        "cancel": "Hủy",
+        "confirmTitle": "Xóa {name}?",
+        "confirmText": "Loại này sẽ bị xóa hẳn.",
+        "errors": {
+            "nameRequired": "Hãy nhập ít nhất một tên.",
+            "tooLong": "Nội dung quá dài.",
+            "sortOrder": "Hãy nhập số nguyên từ 0 đến 9999.",
+            "invalid": "Một số thông tin chưa hợp lệ. Hãy kiểm tra lại.",
+            "notFound": "Loại này không còn nữa.",
+            "inUse": "Có kế hoạch đang dùng loại này nên không xóa được.",
+            "failed": "Có lỗi xảy ra. Hãy thử lại."
+        }
     }
 }

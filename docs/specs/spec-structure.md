@@ -1,6 +1,7 @@
 # Website cho Hội Thánh (Vision English Church)
 
 > Trạng thái: **bản nháp v0.3 (2026-12-17), chờ chủ dự án duyệt.** Nhánh: `Whole-restructuring`.
+> v0.8 (2026-12-20): Plans có hai tab (Overview: timing chart cuộn ngang theo ngày; List: bảng plan có lọc/sắp xếp), loại plan (Functions), trạng thái 3 màu, PIC và Object; task dạng bảng; Dashboard hiện plan 2 tháng tới; hiện phiên bản; màu theo logo; chế độ sáng/tối; một ô chọn dùng chung (quyết định 34–42).
 > v0.7 (2026-12-19): Calendar ra ngay dưới Dashboard; Events đổi thành Plans (timing chart, task, subtask); Documents có loại tài liệu và chỉ lưu PDF (quyết định 28–33).
 > v0.6 (2026-12-19): tài chính theo từng quỹ, không có sổ cái chung và không có chuyển quỹ (quyết định 27).
 > v0.5 (2026-12-18): lưu giữ dữ liệu: xóa hồ sơ thành viên đã ngừng sinh hoạt 1 năm, nhật ký giữ 6 tháng rồi tải về và xóa bằng tay, quỹ không xóa (quyết định 24–26).
@@ -122,7 +123,8 @@ Chỉ gồm các mục dưới đây. Mỗi mục ghi trạng thái so với cod
 
 Đề xuất nội dung, **hiển thị theo quyền của người xem**:
 
-- **Thẻ số liệu**: tổng số thành viên, số ban ngành, số nhóm nhỏ, số sự kiện sắp tới trong 30 ngày.
+- **Thẻ số liệu**: tổng số thành viên, số ban ngành, số nhóm nhỏ, số plan sắp tới trong 30 ngày.
+- **Plan sắp tới**: danh sách các plan trong 2 tháng tới (không hiện task), theo thứ tự ưu tiên (gần hạn trước), cuộn được khi nhiều (quyết định 39).
 - **Quỹ**: số dư từng quỹ (Quỹ tự trị, Quỹ truyền giáo, Quỹ kêu gọi), thu/chi tháng này.
 - **Cần xử lý**: Invoice chờ duyệt.
 - **Lịch 7 ngày tới**: sự kiện (lấy từ Calendar).
@@ -140,7 +142,7 @@ Mục riêng ở đầu menu, ngay dưới Dashboard, không nằm trong Operati
 | **Ban lãnh đạo (Leader Team)** | Quản lý thông tin ban lãnh đạo: Head Unit, Core Team và Staffs; là thành viên được bổ nhiệm vai trò khác (phần Roles); quản lý danh sách thông tin về vai trò của các staff | [có sẵn] `/admin/leaders` |
 | **Quỹ** | Quỹ tự trị, Quỹ truyền giáo, Quỹ kêu gọi; menu một mục Tài chính, ba thẻ: Tổng quan (danh sách quỹ và số dư; bấm một quỹ để xem tiền vào/ra của riêng quỹ đó), Báo cáo (biểu đồ theo quỹ), Cài đặt (quản lý quỹ, tài khoản tiền, loại thu chi, số dư đầu kỳ); nhập xuất In/Out theo từng quỹ, có **người dâng** và **biên nhận** (chứng từ); xuất báo cáo quỹ kèm diagram/chart. Không có bình luận, duyệt báo cáo | [có sẵn] `/admin/finance` (sổ thu chi, báo cáo, biểu đồ theo quỹ trong báo cáo quý/năm và bản in PDF) |
 | **Departments** | Quản trị thành viên ban ngành: Worship Team, Media Team, Translating Team, Treasurer Team (thông tin, **giờ nhóm** của từng ban); ban mới được thêm vào khi tạo ở Functions → Departments. Một người tham gia bao nhiêu ban cũng được. Không có kế hoạch riêng: dùng Events | [có sẵn] `/admin/departments` |
-| **Plans** | Thay Events (quyết định 28): **timing chart** kiểu Gantt cả năm (cột trái: tên, % xong, PIC; 12 tháng chia theo quý; mỗi plan một dòng, dưới là các task) của các chương trình của Hội Thánh, danh sách plan (thêm/sửa/xóa), mỗi plan có task, subtask, thanh tiến độ và ghi chú cần thảo luận (quyết định 29–31). Không có đăng ký tham dự | [mới] `/admin/plans` (thay `/admin/events`) |
+| **Plans** | Thay Events (quyết định 28, 34–38). Trang có hai tab: **Overview** (timing chart: mỗi dòng một plan, cột là các ngày 1/1–31/12 của năm, cuộn ngang, thời lượng là thanh mũi tên start → end tô theo trạng thái; bấm plan để xem task của plan) và **List** (bảng plan: tên, bắt đầu, kết thúc, PIC, trạng thái, loại; lọc theo loại, sắp theo hạn; thêm/sửa/xóa). Plan có: tên, mô tả, loại (cài ở Functions), địa chỉ, đối tượng (chữ tự gõ), bắt đầu, kết thúc, PIC. Trạng thái chỉ có To Do / In Progress / Done (3 màu), tự tính từ tiến độ các task. Trong plan: bảng task (tên, hạn, PIC không bắt buộc, tiến độ 0–100% theo subtask) có thêm subtask, sửa, xóa, xổ xuống xem subtask | [mới] `/admin/plans` (thay `/admin/events`) |
 | **Cell groups** | Quản lý danh sách nhóm nhỏ, **giờ nhóm** của từng nhóm. Một người tham gia bao nhiêu nhóm cũng được | [có sẵn] `/admin/cell-groups` |
 | **Documents** | Tạo, quản lý, phân loại, xuất tài liệu. Gồm hai phần: (1) **các văn bản của Hội Thánh** (Programs, Appeal...); (2) **các bản ghi được tạo**: Meeting notes, Department notes, Cell group notes... (ghi nội dung, lưu được, xuất PDF để lưu hoặc gửi; thay cho mục Meetings) | [có sẵn] `/admin/documents` (chỉ tải file, quyết định 21) |
 
@@ -165,6 +167,7 @@ Mục riêng ở đầu menu, ngay dưới Dashboard, không nằm trong Operati
   - Nhân sự: nhân sự ban ngành, nhân sự nhóm nhỏ.
 - **Departments**: thêm/xóa/sửa ban ngành. [có sẵn] `/admin/functions/departments`.
 - **Documents → Loại tài liệu**: thêm/sửa/xóa các loại (category) của hai phần Documents; loại đang có tài liệu dùng thì không xóa (quyết định 33). [mới] `/admin/functions/document-types`.
+- **Plan categories**: thêm/sửa/xóa các loại của Plans; loại đang có plan dùng thì không xóa (quyết định 35). [mới] `/admin/functions/plan-categories`.
 - Định nghĩa vai trò (giữ của bản gốc):
 
 ```cpp
@@ -385,3 +388,12 @@ Lưu ý thêm mục Documents bao gồm 2 cái:
 31. **Tiến độ và ghi chú**: task có subtask thì thanh tiến độ tính từ số subtask đã xong; task không có subtask thì chọn Chưa làm / Đang làm / Xong. Mỗi task có chỗ ghi chú các vấn đề cần thảo luận. Quyền: ai có quyền xem Plans thì xem; Head Unit, Core Team Leader, Core Team tạo/sửa/xóa plan và task; PIC sửa task và subtask của mình.
 32. **Calendar** ra ngoài, ngay dưới Dashboard, không còn trong Operation.
 33. **Documents**: chỉ lưu **PDF** (chưa làm DOCX, chưa xem trước trong trang). Thêm **Functions → Documents → loại tài liệu** để thêm, sửa, xóa các loại (category) dùng khi phân loại tài liệu.
+34. **Plans có hai tab**: Overview (timing chart) và List. Timing chart: mỗi dòng một **plan** (không vẽ task); cột là các ngày từ 1/1 đến 31/12 của năm, cuộn ngang được; thời lượng vẽ thành thanh có đầu mũi tên từ ngày bắt đầu đến kết thúc. Bấm một plan thì xem các task của plan.
+35. **Trạng thái plan chỉ có 3**: To Do, In Progress, Done, mỗi trạng thái một màu. Tự tính từ tiến độ task (0% hoặc chưa có task = To Do; 100% = Done; còn lại = In Progress). Plan có **PIC** (một người dùng admin, chọn tay, không bắt buộc) và **loại** (category) cài ở **Functions → Plan categories**. Danh sách plan lọc được theo loại và trạng thái, sắp theo hạn (ngày kết thúc), tên, bắt đầu.
+36. **Plan và task chỉ một tên, một mô tả** (không còn hai ngôn ngữ). Plan: đổi "Place" thành **Address**, đổi "For" (chọn Cả Hội Thánh/nhóm) thành **Object** (đối tượng, chữ tự gõ). Do đó **bỏ phần plan ở trang Mục vụ** (liên kết plan–nhóm không còn). Task không có loại vì nằm trong plan.
+37. **Task**: tên, mô tả, **hạn (deadline)**, PIC **không bắt buộc**, tiến độ tính từ subtask (như quyết định 31). Trang plan liệt kê task dạng bảng, có thêm subtask, sửa, xóa task; xổ xuống xem subtask.
+38. **Quyền plan không đổi** (quyết định 31); loại plan do người có `plans.manage` thêm/sửa/xóa, người có `plans.view` xem.
+39. **Dashboard** có danh sách plan sắp tới trong 2 tháng (không hiện task), cuộn khi nhiều.
+40. **Phiên bản** của hệ thống hiện ở thanh bên của admin (lấy từ `package.json`).
+41. **Màu admin theo logo** (navy #1B2A4E, vàng #E0A326) và có **chế độ sáng/tối** (mỗi người chọn, nhớ trên trình duyệt).
+42. **Ô chọn (dropdown) dùng một component chung** để mũi tên không dính viền và không chỗ đúng chỗ sai.

@@ -20,8 +20,8 @@ test("plans and meeting times on the month; click shows, double click opens", as
          returning id`,
     );
     const [event] = queryLocal<{ id: string; month: string }>(
-        `insert into public.plans (title_en, title_vi, starts_at, ends_at, location)
-         values ('Calendar event ${tag} (fake)', 'Kế hoạch lịch ${tag} (giả)',
+        `insert into public.plans (title, starts_at, ends_at, address)
+         values ('Calendar event ${tag} (fake)',
                  ((current_date + 1) + time '09:30') at time zone 'Asia/Ho_Chi_Minh',
                  ((current_date + 1) + time '11:00') at time zone 'Asia/Ho_Chi_Minh', 'Fake hall')
          returning id, to_char(current_date + 1, 'YYYY-MM') as month`,

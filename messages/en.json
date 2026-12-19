@@ -270,7 +270,8 @@
             "resources": "Resources",
             "finance": "Finance",
             "documentTypes": "Document types",
-            "plans": "Plans"
+            "plans": "Plans",
+            "planCategories": "Plan categories"
         },
         "breadcrumb": "Breadcrumb",
         "toastClose": "Close",
@@ -753,11 +754,6 @@
             "none": "No invoice is waiting for approval.",
             "count": "{count, plural, one {# invoice is} other {# invoices are}} waiting for approval."
         },
-        "week": {
-            "title": "Next 7 days",
-            "all": "All plans",
-            "none": "No plan in the next 7 days."
-        },
         "funds": {
             "title": "Funds",
             "all": "Finance overview",
@@ -765,6 +761,13 @@
             "incomeThisMonth": "Income this month",
             "expenseThisMonth": "Expense this month",
             "chartTitle": "Income and expense by fund, last 6 months"
+        },
+        "upcoming": {
+            "title": "Upcoming plans",
+            "all": "All plans",
+            "hint": "Plans running now or starting in the next 2 months, soonest first.",
+            "none": "No plan in the next 2 months.",
+            "until": "Until {date}"
         }
     },
     "Finance": {
@@ -1551,8 +1554,6 @@
         "runBy": "Run by {name}",
         "noDepartment": "None",
         "departmentHint": "Its events show on the ministry's page.",
-        "eventsTitle": "Upcoming plans of its department",
-        "noEvents": "No upcoming plans.",
         "deleteHeading": "Delete this ministry",
         "fields": {
             "name": "Name",
@@ -1688,7 +1689,12 @@
             "tasks": "Tasks",
             "progress": "Progress",
             "pic": "PIC",
-            "subtasks": "Subtasks"
+            "subtasks": "Subtasks",
+            "status": "Status",
+            "category": "Category",
+            "start": "Start",
+            "end": "End",
+            "actions": "Actions"
         },
         "tasksCount": "{count, plural, =0 {No tasks} one {# task} other {# tasks}}",
         "overallLabel": "Progress of {title}",
@@ -1698,7 +1704,7 @@
             "yearNav": "Choose the year",
             "previous": "Previous year",
             "next": "Next year",
-            "caption": "January to December {year}; the thin line is today. A task bar spans its plan.",
+            "caption": "January 1 to December 31 of {year}, one column per day; scroll sideways. The thin line is today. Click a plan to see its dates and tasks.",
             "quarter": "Q{n}",
             "name": "Plan / task",
             "done": "% done",
@@ -1715,7 +1721,7 @@
             "deleted": "Plan deleted."
         },
         "newHeading": "Add plan",
-        "newIntro": "Times are in Vietnam time. Give at least one title. For one day, start and end are the same day.",
+        "newIntro": "Times are Vietnam time. A plan in one day starts and ends on the same day. Only the title and the dates are required.",
         "editHeading": "Edit plan",
         "detailTitle": "Plan",
         "infoTitle": "Details",
@@ -1727,17 +1733,16 @@
             "readOnly": "This plan has no tasks yet."
         },
         "fields": {
-            "titleEn": "Title (English)",
-            "titleVi": "Title (Vietnamese)",
-            "descriptionEn": "Description (English)",
-            "descriptionVi": "Description (Vietnamese)",
-            "location": "Place",
             "startsAt": "Starts",
             "endsAt": "Ends",
-            "groupId": "For"
+            "title": "Title",
+            "description": "Description",
+            "address": "Address",
+            "object": "Object (who it is for)",
+            "categoryId": "Category",
+            "picId": "PIC (person in charge)"
         },
         "timeHint": "Vietnam time. The end cannot be before the start.",
-        "wholeChurch": "The whole church",
         "save": "Save",
         "add": "Add plan",
         "edit": "Edit",
@@ -1776,7 +1781,12 @@
             "detailTitle": "Task",
             "noPicShort": "No PIC",
             "showSubtasks": "Show the subtasks of {title}",
-            "hideSubtasks": "Hide the subtasks of {title}"
+            "hideSubtasks": "Hide the subtasks of {title}",
+            "description": "Description",
+            "deadline": "Deadline",
+            "deadlineIs": "Deadline {date}",
+            "noPicOption": "No PIC",
+            "addSubtaskLabel": "Add a subtask to {title}"
         },
         "subtask": {
             "title": "Subtask",
@@ -1795,7 +1805,8 @@
             "deleteBody": "The subtask is deleted.",
             "noneShort": "No subtasks.",
             "stateDone": "done",
-            "stateOpen": "not done"
+            "stateOpen": "not done",
+            "addShort": "Subtask"
         },
         "errors": {
             "forbidden": "You cannot change this.",
@@ -1811,8 +1822,82 @@
             "taskTitleRequired": "Give the task a name.",
             "taskTitleTooLong": "The name is too long.",
             "picRequired": "Choose who is in charge.",
-            "notesTooLong": "The notes are too long."
+            "notesTooLong": "The notes are too long.",
+            "addressTooLong": "The address is too long.",
+            "objectTooLong": "The object is too long.",
+            "deadlineInvalid": "Enter a valid date."
         },
-        "subtasksDone": "{done}/{total} done"
+        "subtasksDone": "{done}/{total} done",
+        "tabs": {
+            "label": "Plans views",
+            "overview": "Overview",
+            "list": "List"
+        },
+        "status": {
+            "todo": "To Do",
+            "in_progress": "In Progress",
+            "done": "Done",
+            "legend": "Status colours"
+        },
+        "filter": {
+            "label": "Filter and sort plans",
+            "allCategories": "All categories",
+            "allStatuses": "All statuses",
+            "sortBy": "Sort by",
+            "sorts": {
+                "deadline": "Deadline (end)",
+                "start": "Start",
+                "name": "Name"
+            },
+            "apply": "Apply",
+            "clear": "Clear",
+            "noMatch": "No plan matches this filter."
+        },
+        "noCategory": "No category",
+        "noPic": "No PIC yet",
+        "editLabel": "Edit {title}",
+        "deleteLabel": "Delete {title}"
+    },
+    "PlanCategories": {
+        "title": "Plan categories",
+        "intro": "The kinds of plan (Worship, Outreach...). Plans are filed and filtered by them. Add, rename or delete them here.",
+        "add": "Add category",
+        "addTitle": "Add a plan category",
+        "editTitle": "Plan category",
+        "editForm": "Plan category details",
+        "empty": "No categories yet.",
+        "emptyBody": "Add the first category with the button above.",
+        "added": "Category added.",
+        "deleted": "Category deleted.",
+        "saved": "Saved.",
+        "save": "Save",
+        "create": "Add category",
+        "columns": {
+            "name": "Category",
+            "plans": "Plans"
+        },
+        "plansCount": "{count, plural, =0 {no plans} one {# plan} other {# plans}}",
+        "fields": {
+            "nameVi": "Name in Vietnamese",
+            "nameEn": "Name in English",
+            "sortOrder": "Order in the list"
+        },
+        "nameHint": "At least one name is needed; the other language shows it when one is missing.",
+        "sortOrderHint": "Smaller numbers come first.",
+        "deleteHeading": "Delete this category",
+        "deleteHint": "Only a category no plan uses can be deleted. Change those plans first.",
+        "delete": "Delete",
+        "cancel": "Cancel",
+        "confirmTitle": "Delete {name}?",
+        "confirmText": "The category is removed for good.",
+        "errors": {
+            "nameRequired": "Enter at least one name.",
+            "tooLong": "This is too long.",
+            "sortOrder": "Enter a whole number from 0 to 9999.",
+            "invalid": "Some details are not valid. Check and try again.",
+            "notFound": "This category no longer exists.",
+            "inUse": "Plans use this category, so it cannot be deleted.",
+            "failed": "Something went wrong. Please try again."
+        }
     }
 }

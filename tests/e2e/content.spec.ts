@@ -137,11 +137,7 @@ test("add a ministry run by a department, in Vietnamese, then delete it", async 
     await expect(card).toContainText("phụ trách");
 
     await card.getByRole("link", { name }).click();
-    await expect(
-        page.getByRole("heading", {
-            name: "Kế hoạch sắp tới của ban phụ trách",
-        }),
-    ).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name })).toBeVisible();
     await confirmDelete(page, "Xoá");
     await landed(page, /\/admin\/ministries(\?|$)/, "Đã xoá.");
     await expect(

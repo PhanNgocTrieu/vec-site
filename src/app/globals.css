@@ -111,6 +111,19 @@
     }
 }
 
+/* One look for every native <select> (component NativeSelect): the arrow is drawn inside the
+   field with room before the border, in the text colour of the theme (--select-chevron). */
+@layer components {
+    .native-select {
+        appearance: none;
+        background-image: var(--select-chevron);
+        background-repeat: no-repeat;
+        background-position: right 0.75rem center;
+        background-size: 1rem 1rem;
+        padding-right: 2.5rem;
+    }
+}
+
 @layer base {
     h1,
     h2 {

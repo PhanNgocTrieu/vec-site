@@ -13,29 +13,53 @@ import {
     DialogTitle,
     DialogTrigger,
 } from "@/components/ui/dialog";
+import { StatusBadge } from "@/components/ui/status-badge";
+import { STATUS_TONE, type TaskStatus } from "@/lib/plans/progress";
 
 /**
  * The plan name on the timing chart. Clicking it opens a popup with the dates and times
- * (already formatted on the server, Vietnam time) and a link to the plan.
+ * (already formatted on the server, Vietnam time), the people, the tasks and a link to the
+ * plan.
  */
 export function PlanChartDetails({
     id,
     title,
+    status,
+    progress,
     startsAt,
     endsAt,
-    location,
-    progress,
+    address,
+    object,
+    category,
+    pic,
     tasks,
 }: {
     id: string;
     title: string;
+    status: TaskStatus;
+    progress: number | null;
     startsAt: string;
     endsAt: string;
-    location: string | null;
-    progress: number | null;
-    tasks: number;
+    address: string | null;
+    object: string | null;
+    category: string | null;
+    pic: string | null;
+    tasks: {
+        id: string;
+        title: string;
+        deadline: string | null;
+        pic: string | null;
+        progress: number;
+    }[];
 }) {
     const t = useTranslations("Plans");
+    const row = (label: string, value: string | null) =>
+        value && (
+            <>
+                <dt className="text-ink-muted">{label}</dt>
+                <dd className="min-w-0 break-words">{value}</dd>
+            </>
+        );
     return (
         <Dialog>
             <DialogTrigger asChild>
@@ -47,11 +71,19 @@ export function PlanChartDetails({
                     {title}
                 </button>
             </DialogTrigger>
-            <DialogContent closeLabel={t("chart.details.close")}>
+            <DialogContent
+                closeLabel={t("chart.details.close")}
+                className="max-w-lg"
+            >
                 <DialogHeader>
-                    <DialogTitle>{title}</DialogTitle>
-                    <DialogDescription>
-                        {t("chart.details.intro")}
+                    <DialogTitle className="break-words">{title}</DialogTitle>
+                    <DialogDescription asChild>
+                        <div>
+                            <StatusBadge
+                                tone={STATUS_TONE[status]}
+                                label={t(`status.${status}`)}
+                            />
+                        </div>
                     </DialogDescription>
                 </DialogHeader>
                 <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
@@ -59,16 +91,10 @@ export function PlanChartDetails({
                     <dd data-plan-starts>{startsAt}</dd>
                     <dt className="text-ink-muted">{t("fields.endsAt")}</dt>
                     <dd data-plan-ends>{endsAt}</dd>
-                    {location && (
-                        <>
-                            <dt className="text-ink-muted">
-                                {t("fields.location")}
-                            </dt>
-                            <dd>{location}</dd>
-                        </>
-                    )}
-                    <dt className="text-ink-muted">{t("columns.tasks")}</dt>
-                    <dd>{t("tasksCount", { count: tasks })}</dd>
+                    {row(t("fields.categoryId"), category)}
+                    {row(t("fields.picId"), pic)}
+                    {row(t("fields.object"), object)}
+                    {row(t("fields.address"), address)}
                 </dl>
                 {progress !== null && (
                     <ProgressBar
@@ -76,6 +102,50 @@ export function PlanChartDetails({
                         label={t("overallLabel", { title })}
                     />
                 )}
+                <section
+                    aria-label={t("tasksTitle")}
+                    className="flex flex-col gap-2"
+                >
+                    <h3 className="text-heading text-sm font-semibold">
+                        {t("tasksTitle")} · {tasks.length}
+                    </h3>
+                    {tasks.length === 0 ? (
+                        <p className="text-ink-muted text-sm">
+                            {t("tasksEmpty.readOnly")}
+                        </p>
+                    ) : (
+                        <ul className="flex max-h-48 flex-col gap-2 overflow-y-auto">
+                            {tasks.map((x) => (
+                                <li
+                                    key={x.id}
+                                    data-popup-task={x.id}
+                                    className="border-line flex flex-col gap-1 rounded-md border p-2 text-sm"
+                                >
+                                    <span className="font-medium break-words">
+                                        {x.title}
+                                    </span>
+                                    <span className="text-ink-muted text-xs">
+                                        {[
+                                            x.pic,
+                                            x.deadline &&
+                                                t("task.deadlineIs", {
+                                                    date: x.deadline,
+                                                }),
+                                        ]
+                                            .filter(Boolean)
+                                            .join(" · ") || t("task.noPic")}
+                                    </span>
+                                    <ProgressBar
+                                        value={x.progress}
+                                        label={t("task.progressLabel", {
+                                            title: x.title,
+                                        })}
+                                    />
+                                </li>
+                            ))}
+                        </ul>
+                    )}
+                </section>
                 <DialogFooter>
                     <Button asChild>
                         <Link href={`/admin/plans/${id}`}>

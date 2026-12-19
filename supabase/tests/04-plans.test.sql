@@ -2,7 +2,7 @@
 -- manages everything; the PIC (staff …04) works on their own task only; another reader
 -- (leader …03) changes nothing.
 begin;
-select plan(18);
+select plan(25);
 
 create function pg_temp.act_as(id text) returns void language sql as $$
     select set_config('request.jwt.claims', json_build_object('sub', id, 'role', 'authenticated')::text, true);
@@ -12,18 +12,18 @@ set local role authenticated;
 
 select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000002');
 select lives_ok(
-    $$insert into public.plans (id, title_en, starts_at, ends_at)
+    $$insert into public.plans (id, title, starts_at, ends_at)
       values ('77777777-0000-4000-8000-0000000000a1', 'Fake plan',
               '2026-12-01 09:00+07', '2026-12-25 21:00+07')$$,
     'Core Team adds a plan');
 select throws_ok(
-    $$insert into public.plans (title_en, starts_at, ends_at)
+    $$insert into public.plans (title, starts_at, ends_at)
       values ('Backwards', '2026-12-25 09:00+07', '2026-12-01 09:00+07')$$,
     '23514', null, 'a plan cannot end before it starts');
 select throws_ok(
     $$insert into public.plans (starts_at, ends_at)
       values ('2026-12-01 09:00+07', '2026-12-02 09:00+07')$$,
-    '23514', null, 'a plan needs a title');
+    '23502', null, 'a plan needs a title');
 select lives_ok(
     $$insert into public.plan_tasks (id, plan_id, title, pic_id)
       values ('77777777-0000-4000-8000-0000000000b1', '77777777-0000-4000-8000-0000000000a1',
@@ -37,7 +37,7 @@ select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000004');
 select is((select count(*)::int from public.plans), (select count(*)::int from public.plans),
     'the PIC reads plans');
 select throws_ok(
-    $$insert into public.plans (title_en, starts_at, ends_at)
+    $$insert into public.plans (title, starts_at, ends_at)
       values ('Not allowed', '2026-12-01 09:00+07', '2026-12-02 09:00+07')$$,
     '42501', null, 'the PIC does not add plans');
 select is(public.update_my_task('77777777-0000-4000-8000-0000000000b1', 'in_progress', ' Talk to the choir '),
@@ -78,6 +78,35 @@ select is((select count(*)::int from public.plan_tasks where plan_id = '77777777
     0, 'its tasks go with it');
 select is((select count(*)::int from public.plan_subtasks where id = '77777777-0000-4000-8000-0000000000c1'),
     0, 'and its subtasks');
+
+-- Categories (v2): managers write, readers read, one in use cannot be deleted.
+select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000002');
+select lives_ok(
+    $$insert into public.plan_categories (id, name_en)
+      values ('77777777-0000-4000-8000-0000000000d1', 'Fake category')$$,
+    'Core Team adds a plan category');
+select throws_ok(
+    $$insert into public.plan_categories (name_en, name_vi) values (' ', null)$$,
+    '23514', null, 'a category needs a name');
+select lives_ok(
+    $$insert into public.plans (id, title, category_id, pic_id, starts_at, ends_at, object, address)
+      values ('77777777-0000-4000-8000-0000000000a2', 'Categorised', '77777777-0000-4000-8000-0000000000d1',
+              'aaaaaaaa-0000-4000-8000-000000000004', '2026-12-01 09:00+07', '2026-12-02 09:00+07',
+              'Whole church', 'Fake hall')$$,
+    'a plan has a category, a PIC, an object and an address');
+select throws_ok(
+    $$delete from public.plan_categories where id = '77777777-0000-4000-8000-0000000000d1'$$,
+    '23503', null, 'a category in use cannot be deleted');
+select lives_ok(
+    $$insert into public.plan_tasks (plan_id, title, deadline)
+      values ('77777777-0000-4000-8000-0000000000a2', 'No PIC task', '2026-12-02')$$,
+    'a task needs no PIC and has a deadline');
+select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000003');
+select is((select count(*)::int from public.plan_categories where id = '77777777-0000-4000-8000-0000000000d1'),
+    1, 'another reader sees the categories');
+select throws_ok(
+    $$insert into public.plan_categories (name_en) values ('Not allowed')$$,
+    '42501', null, 'another reader does not add a category');
 
 select * from finish();
 rollback;
