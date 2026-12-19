@@ -6,28 +6,23 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { z } from "zod";
 import { ConfirmDelete } from "@/components/admin/ConfirmDelete";
 import { DoneToast } from "@/components/admin/DoneToast";
-import { EmptyState } from "@/components/admin/EmptyState";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { ProgressBar } from "@/components/admin/ProgressBar";
 import { Button } from "@/components/ui/button";
 import { can, requirePermission } from "@/lib/auth/permissions";
 import { formatEventTime } from "@/lib/events/time";
-import {
-    planProgress,
-    taskProgress,
-    type TaskStatus,
-} from "@/lib/plans/progress";
+import { planProgress } from "@/lib/plans/progress";
 import { createClient } from "@/lib/supabase/server";
-import { ListChecks } from "lucide-react";
 import { deletePlan } from "../actions";
 import {
     PLAN_COLUMNS,
-    memberChoices,
     picChoices,
     planTitle,
+    taskViews,
     type PlanRow,
 } from "../data";
-import { AddTaskForm, TaskCard, type TaskView } from "../Tasks";
+import { AddTaskForm } from "../Tasks";
+import { TaskList } from "../TaskList";
 
 // Admin pages render per request (see the admin layout).
 export const instant = false;
@@ -55,61 +50,15 @@ export default async function PlanPage({
     const locale = await getLocale();
 
     const supabase = await createClient();
-    const [plan, tasks, pics, members] = await Promise.all([
+    const [plan, views, pics] = await Promise.all([
         supabase.from("plans").select(PLAN_COLUMNS).eq("id", id).maybeSingle(),
-        supabase
-            .from("plan_tasks")
-            .select("id, title, pic_id, status, notes, sort_order, created_at")
-            .eq("plan_id", id)
-            .order("sort_order")
-            .order("created_at"),
+        taskViews(supabase, id),
         picChoices(supabase),
-        memberChoices(supabase),
     ]);
     if (plan.error) throw plan.error;
-    if (tasks.error) throw tasks.error;
     if (!plan.data) notFound();
     const row = plan.data as PlanRow;
 
-    const taskIds = tasks.data.map((x) => x.id);
-    const subs = taskIds.length
-        ? await supabase
-              .from("plan_subtasks")
-              .select(
-                  "id, task_id, title, assignee_id, done, sort_order, created_at",
-              )
-              .in("task_id", taskIds)
-              .order("sort_order")
-              .order("created_at")
-        : { data: [], error: null };
-    if (subs.error) throw subs.error;
-
-    const picName = new Map(pics.map((p) => [p.value, p.label]));
-    const memberName = new Map(members.map((m) => [m.value, m.label]));
-    const views: TaskView[] = tasks.data.map((task) => {
-        const own = subs.data.filter((s) => s.task_id === task.id);
-        return {
-            id: task.id,
-            title: task.title,
-            picId: task.pic_id,
-            picName: task.pic_id ? (picName.get(task.pic_id) ?? null) : null,
-            status: task.status as TaskStatus,
-            notes: task.notes ?? "",
-            progress: taskProgress(
-                task.status,
-                own.map((s) => s.done),
-            ),
-            subtasks: own.map((s) => ({
-                id: s.id,
-                title: s.title,
-                assigneeId: s.assignee_id,
-                assigneeName: s.assignee_id
-                    ? (memberName.get(s.assignee_id) ?? null)
-                    : null,
-                done: s.done,
-            })),
-        };
-    });
     const overall = planProgress(views.map((v) => v.progress));
     const title = planTitle(row, locale);
     const description =
@@ -175,41 +124,10 @@ export default async function PlanPage({
                 )}
             </section>
 
-            <section
-                aria-labelledby="plan-tasks"
-                className="flex flex-col gap-4"
-            >
-                <h2
-                    id="plan-tasks"
-                    className="text-heading text-xl font-semibold"
-                >
-                    {t("tasksTitle")}
-                </h2>
-                {views.length === 0 ? (
-                    <EmptyState
-                        icon={ListChecks}
-                        headingLevel="h3"
-                        title={t("tasksEmpty.title")}
-                        body={
-                            canManage
-                                ? t("tasksEmpty.body")
-                                : t("tasksEmpty.readOnly")
-                        }
-                    />
-                ) : (
-                    views.map((v) => (
-                        <TaskCard
-                            key={v.id}
-                            task={v}
-                            canManage={canManage}
-                            canWork={canManage || v.picId === user.id}
-                            pics={pics}
-                            members={members}
-                        />
-                    ))
-                )}
+            <div className="flex flex-col gap-4">
+                <TaskList planId={row.id} tasks={views} canManage={canManage} />
                 {canManage && <AddTaskForm planId={row.id} pics={pics} />}
-            </section>
+            </div>
 
             {canManage && (
                 <section

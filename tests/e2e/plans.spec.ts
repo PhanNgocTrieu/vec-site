@@ -8,6 +8,8 @@ import { signInAs } from "./helpers/supabase-session";
 // progress from the subtasks, and who may change what. Each run adds its own plan.
 test.skip(!process.env.SUPABASE_SECRET_KEY, "needs Supabase local");
 
+const PLAN = "99999999-0000-4000-8000-000000000201";
+const REHEARSAL_TASK = "99999999-0000-4000-8000-000000000301";
 const HALL_TASK = "99999999-0000-4000-8000-000000000302";
 
 test("a plan manager adds a plan with a task and subtasks; the PIC's progress shows on the list and the chart", async ({
@@ -50,6 +52,14 @@ test("a plan manager adds a plan with a task and subtasks; the PIC's progress sh
             .getByLabel("Person in charge (PIC)")
             .selectOption({ label: "Fake Deacon" });
         await add.getByRole("button", { name: "Add task" }).click();
+        // The plan lists its tasks in a table; a task opens on its own page.
+        const row = page.locator("[data-task-row]:visible").filter({
+            hasText: "Book the venue",
+        });
+        await expect(row).toContainText("Fake Deacon");
+        await row.getByRole("link", { name: "Book the venue" }).click();
+        await expect(page).toHaveURL(/\/tasks\//);
+        await hydrated(page, "[data-task]");
         const task = page.locator("[data-task]").filter({
             hasText: "Book the venue",
         });
@@ -159,7 +169,9 @@ test("a PIC works on their own task only; another reader only reads", async ({
     test.skip(testInfo.project.name !== "desktop", "same on a phone");
     // "Book the hall" belongs to Fake Staff No Responsibility, who is not a plan manager.
     await signInAs(context, fakeUsers.staffNoResponsibility, baseURL!);
-    await page.goto("/admin/plans/99999999-0000-4000-8000-000000000201");
+    await page.goto(`/admin/plans/${PLAN}`);
+    await expect(page.locator("[data-task-row]:visible")).toHaveCount(2);
+    await page.goto(`/admin/plans/${PLAN}/tasks/${HALL_TASK}`);
     const own = page
         .locator("[data-task]")
         .filter({ hasText: "Book the hall" });
@@ -179,6 +191,7 @@ test("a PIC works on their own task only; another reader only reads", async ({
         page.getByRole("button", { name: "Delete the plan" }),
     ).toHaveCount(0);
     // The other task is not theirs: read only.
+    await page.goto(`/admin/plans/${PLAN}/tasks/${REHEARSAL_TASK}`);
     const other = page.locator("[data-task]").filter({ hasText: "Rehearsals" });
     await expect(
         other.getByRole("button", { name: "Save status and notes" }),
@@ -197,7 +210,7 @@ test("a PIC works on their own task only; another reader only reads", async ({
     const reader = await browser.newContext();
     await signInAs(reader, fakeUsers.leader, baseURL!);
     const readerPage = await reader.newPage();
-    await readerPage.goto("/admin/plans/99999999-0000-4000-8000-000000000201");
+    await readerPage.goto(`/admin/plans/${PLAN}/tasks/${HALL_TASK}`);
     await expect(
         readerPage.getByRole("button", { name: "Save status and notes" }),
     ).toHaveCount(0);

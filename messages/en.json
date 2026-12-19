@@ -1686,7 +1686,9 @@
             "title": "Plan",
             "when": "When",
             "tasks": "Tasks",
-            "progress": "Progress"
+            "progress": "Progress",
+            "pic": "PIC",
+            "subtasks": "Subtasks"
         },
         "tasksCount": "{count, plural, =0 {No tasks} one {# task} other {# tasks}}",
         "overallLabel": "Progress of {title}",
@@ -1770,7 +1772,9 @@
             "editForm": "Edit task",
             "deleteLabel": "Delete task {title}",
             "deleteTitle": "Delete this task?",
-            "deleteBody": "The task and its subtasks are deleted."
+            "deleteBody": "The task and its subtasks are deleted.",
+            "detailTitle": "Task",
+            "noPicShort": "No PIC"
         },
         "subtask": {
             "title": "Subtask",
@@ -1803,6 +1807,7 @@
             "taskTitleTooLong": "The name is too long.",
             "picRequired": "Choose who is in charge.",
             "notesTooLong": "The notes are too long."
-        }
+        },
+        "subtasksDone": "{done}/{total} done"
     }
 }

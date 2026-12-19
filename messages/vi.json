@@ -1686,7 +1686,9 @@
             "title": "Kế hoạch",
             "when": "Thời gian",
             "tasks": "Công việc",
-            "progress": "Tiến độ"
+            "progress": "Tiến độ",
+            "pic": "PIC",
+            "subtasks": "Việc nhỏ"
         },
         "tasksCount": "{count, plural, =0 {Chưa có công việc} other {# công việc}}",
         "overallLabel": "Tiến độ của {title}",
@@ -1770,7 +1772,9 @@
             "editForm": "Sửa công việc",
             "deleteLabel": "Xóa công việc {title}",
             "deleteTitle": "Xóa công việc này?",
-            "deleteBody": "Công việc và các việc nhỏ bên trong sẽ bị xóa."
+            "deleteBody": "Công việc và các việc nhỏ bên trong sẽ bị xóa.",
+            "detailTitle": "Công việc",
+            "noPicShort": "Chưa có PIC"
         },
         "subtask": {
             "title": "Việc nhỏ",
@@ -1803,6 +1807,7 @@
             "taskTitleTooLong": "Tên quá dài.",
             "picRequired": "Hãy chọn người phụ trách.",
             "notesTooLong": "Ghi chú quá dài."
-        }
+        },
+        "subtasksDone": "{done}/{total} xong"
     }
 }

@@ -333,12 +333,15 @@ export function TaskCard({
     canWork,
     pics,
     members,
+    afterDeleteHref,
 }: {
     task: TaskView;
     canManage: boolean;
     canWork: boolean;
     pics: Choice[];
     members: Choice[];
+    /** Where to go once the task is deleted (the task's own page has nothing left to show). */
+    afterDeleteHref?: string;
 }) {
     const t = useTranslations("Plans");
     const router = useRouter();
@@ -431,6 +434,7 @@ export function TaskCard({
                         </Button>
                         <ConfirmDelete
                             action={deleteTask.bind(null, task.id)}
+                            doneHref={afterDeleteHref}
                             buttonLabel={t("delete")}
                             label={t("task.deleteLabel", { title: task.title })}
                             title={t("task.deleteTitle")}
