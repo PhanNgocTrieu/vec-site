@@ -156,7 +156,7 @@ Tài chính là **một mục** trong menu (Quản lý → Tài chính). Các tr
 
 ### 4.8 Kế hoạch (Plans, Quản lý)
 
-- Phần trên: **biểu đồ thời gian** cả năm (chọn năm bằng nút Năm trước / Năm sau), mỗi kế hoạch một thanh từ ngày bắt đầu đến kết thúc, vạch "hôm nay". Bấm thanh để mở kế hoạch.
+- Phần trên: **biểu đồ thời gian** kiểu Gantt cả năm (chọn năm bằng nút Năm trước / Năm sau): cột trái gồm tên, % xong, PIC; bên phải 12 tháng chia theo quý. Mỗi kế hoạch một dòng có thanh từ ngày bắt đầu đến kết thúc, dưới nó là các công việc (thanh nhạt chạy theo kế hoạch), có vạch "hôm nay". Bấm tên kế hoạch để mở. Màn hình hẹp thì cuộn ngang trong khung biểu đồ.
 - Phần dưới: danh sách kế hoạch (tên, thời gian, nhóm, tiến độ).
 - **Thêm kế hoạch**: Tên tiếng Anh/Việt (ít nhất một), Mô tả, Địa điểm, Nhóm (không bắt buộc), **Bắt đầu và Kết thúc đều bắt buộc**, kết thúc không trước bắt đầu. Kế hoạch trong một ngày: hai ngày giống nhau, giờ khác nhau.
 - Trang kế hoạch: tiến độ chung, danh sách **công việc** (task). Mỗi task có **người phụ trách (PIC)** là người có tài khoản, thanh tiến độ, ô **ghi chú** (vấn đề cần bàn), và các **việc nhỏ** (subtask).

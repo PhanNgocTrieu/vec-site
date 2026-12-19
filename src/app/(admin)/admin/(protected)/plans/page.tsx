@@ -25,7 +25,7 @@ import { can, requirePermission } from "@/lib/auth/permissions";
 import { formatEventTime } from "@/lib/events/time";
 import { planProgress, taskProgress } from "@/lib/plans/progress";
 import { createClient } from "@/lib/supabase/server";
-import { planTitle } from "./data";
+import { picChoices, planTitle } from "./data";
 import { TimingChart } from "./TimingChart";
 
 // Admin pages render per request (see the admin layout).
@@ -69,31 +69,43 @@ export default async function PlansPage({
             .from("plans")
             .select("id, title_en, title_vi, starts_at, ends_at")
             .order("starts_at"),
-        supabase.from("plan_tasks").select("id, plan_id, status"),
+        supabase
+            .from("plan_tasks")
+            .select("id, plan_id, title, pic_id, status")
+            .order("sort_order")
+            .order("created_at"),
         supabase.from("plan_subtasks").select("task_id, done"),
     ]);
     if (plans.error) throw plans.error;
     if (tasks.error) throw tasks.error;
     if (subs.error) throw subs.error;
 
+    const pics = new Map(
+        (await picChoices(supabase)).map((c) => [c.value, c.label]),
+    );
+
     const rows = plans.data.map((p) => {
-        const own = tasks.data.filter((x) => x.plan_id === p.id);
-        const progress = planProgress(
-            own.map((x) =>
-                taskProgress(
+        const own = tasks.data
+            .filter((x) => x.plan_id === p.id)
+            .map((x) => ({
+                id: x.id,
+                title: x.title,
+                pic: x.pic_id ? (pics.get(x.pic_id) ?? null) : null,
+                progress: taskProgress(
                     x.status,
                     subs.data
                         .filter((s) => s.task_id === x.id)
                         .map((s) => s.done),
                 ),
-            ),
-        );
+            }));
+        const progress = planProgress(own.map((x) => x.progress));
         return {
             id: p.id,
             title: planTitle(p, locale),
             startsAt: p.starts_at,
             endsAt: p.ends_at,
             tasks: own.length,
+            taskRows: own,
             progress,
         };
     });
@@ -150,7 +162,7 @@ export default async function PlansPage({
             <TimingChart
                 year={year}
                 locale={locale}
-                plans={inYear}
+                plans={inYear.map((r) => ({ ...r, tasks: r.taskRows }))}
                 now={new Date()}
             />
             <DataTableCard
