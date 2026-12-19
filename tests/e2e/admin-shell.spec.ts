@@ -34,11 +34,12 @@ const CALENDAR = "/admin/calendar";
 const FUNCTIONS_DEPARTMENTS = "/admin/functions/departments";
 const FINANCE_SETTINGS = "/admin/finance/settings";
 
-// The menu in the sections of spec-structure.md 3: Dashboard, Management, Operation,
+// The menu in the sections of spec-structure.md 3: Dashboard (with Calendar below it), Management, Operation,
 // Invoice, Functions, Settings. Head Unit and Core Team manage
 // everything but users; Staff read and send expense requests; System admin everything.
 const LEADERSHIP = [
     DASHBOARD,
+    CALENDAR,
     PEOPLE,
     LEADERS,
     FINANCE,
@@ -49,13 +50,13 @@ const LEADERSHIP = [
     POSTS,
     MINISTRIES,
     RESOURCES,
-    CALENDAR,
     REQUESTS,
     ROLES,
     FUNCTIONS_DEPARTMENTS,
 ];
 const STAFF = [
     DASHBOARD,
+    CALENDAR,
     PEOPLE,
     LEADERS,
     FINANCE,
@@ -66,7 +67,6 @@ const STAFF = [
     POSTS,
     MINISTRIES,
     RESOURCES,
-    CALENDAR,
     REQUESTS,
     ROLES,
     FUNCTIONS_DEPARTMENTS,
@@ -262,6 +262,7 @@ test("the menu is a sidebar on desktop and a drawer on mobile", async ({
     await expect(drawer.locator("a")).toHaveCount(17);
     await expect(drawer.getByRole("link")).toHaveText([
         "Dashboard",
+        "Calendar",
         /Fake System Admin/,
     ]);
     await expect(

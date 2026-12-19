@@ -51,6 +51,13 @@ export const NAV_ITEMS: readonly (NavItem & {
     permission?: Permission | readonly Permission[];
 })[] = [
     { key: "dashboard", href: "/admin", section: "top" },
+    // Events and weekly meeting times by month, view only (3.3).
+    {
+        key: "calendar",
+        href: "/admin/calendar",
+        section: "top",
+        permission: ["events.view", "groups.view"],
+    },
     {
         key: "people",
         href: "/admin/people",
@@ -116,13 +123,6 @@ export const NAV_ITEMS: readonly (NavItem & {
         href: "/admin/resources",
         section: "operation",
         permission: "admin.access",
-    },
-    // Events and weekly meeting times by month, view only (3.3).
-    {
-        key: "calendar",
-        href: "/admin/calendar",
-        section: "operation",
-        permission: ["events.view", "groups.view"],
     },
     // Requests from departments and cell groups, approved by the leadership (3.4).
     {

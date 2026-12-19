@@ -1,6 +1,7 @@
 # Website cho Hội Thánh (Vision English Church)
 
 > Trạng thái: **bản nháp v0.3 (2026-12-17), chờ chủ dự án duyệt.** Nhánh: `Whole-restructuring`.
+> v0.7 (2026-12-19): Calendar ra ngay dưới Dashboard; Events đổi thành Plans (timing chart, task, subtask); Documents có loại tài liệu và chỉ lưu PDF (quyết định 28–33).
 > v0.6 (2026-12-19): tài chính theo từng quỹ, không có sổ cái chung và không có chuyển quỹ (quyết định 27).
 > v0.5 (2026-12-18): lưu giữ dữ liệu: xóa hồ sơ thành viên đã ngừng sinh hoạt 1 năm, nhật ký giữ 6 tháng rồi tải về và xóa bằng tay, quỹ không xóa (quyết định 24–26).
 > v0.4: chốt hết câu hỏi mục 9: Events chỉ ở Management; giữ `/admin/account`; nút vi/en ở thanh bên; Users chỉ xóa khỏi danh sách (không khóa).
@@ -127,6 +128,10 @@ Chỉ gồm các mục dưới đây. Mỗi mục ghi trạng thái so với cod
 - **Lịch 7 ngày tới**: sự kiện (lấy từ Calendar).
 - **Biểu đồ**: thu/chi theo quỹ trong 6 tháng gần nhất.
 
+### 3.1b Calendar (ngay dưới Dashboard)
+
+Mục riêng ở đầu menu, ngay dưới Dashboard, không nằm trong Operation (quyết định 32). Xem các sự kiện (Plans) và giờ nhóm theo lịch để tránh xung đột, nắm mọi hoạt động của Hội Thánh. Chỉ xem.  [có sẵn] `/admin/calendar`
+
 ### 3.2 Management
 
 | Mục | Mô tả | Trạng thái |
@@ -135,7 +140,7 @@ Chỉ gồm các mục dưới đây. Mỗi mục ghi trạng thái so với cod
 | **Ban lãnh đạo (Leader Team)** | Quản lý thông tin ban lãnh đạo: Head Unit, Core Team và Staffs; là thành viên được bổ nhiệm vai trò khác (phần Roles); quản lý danh sách thông tin về vai trò của các staff | [có sẵn] `/admin/leaders` |
 | **Quỹ** | Quỹ tự trị, Quỹ truyền giáo, Quỹ kêu gọi; menu một mục Tài chính, ba thẻ: Tổng quan (danh sách quỹ và số dư; bấm một quỹ để xem tiền vào/ra của riêng quỹ đó), Báo cáo (biểu đồ theo quỹ), Cài đặt (quản lý quỹ, tài khoản tiền, loại thu chi, số dư đầu kỳ); nhập xuất In/Out theo từng quỹ, có **người dâng** và **biên nhận** (chứng từ); xuất báo cáo quỹ kèm diagram/chart. Không có bình luận, duyệt báo cáo | [có sẵn] `/admin/finance` (sổ thu chi, báo cáo, biểu đồ theo quỹ trong báo cáo quý/năm và bản in PDF) |
 | **Departments** | Quản trị thành viên ban ngành: Worship Team, Media Team, Translating Team, Treasurer Team (thông tin, **giờ nhóm** của từng ban); ban mới được thêm vào khi tạo ở Functions → Departments. Một người tham gia bao nhiêu ban cũng được. Không có kế hoạch riêng: dùng Events | [có sẵn] `/admin/departments` |
-| **Events** | Quản lý sự kiện diễn ra (thêm, xóa, sửa): tạo nội dung, quản lý danh sách. Không có đăng ký tham dự | [có sẵn] `/admin/events` |
+| **Plans** | Thay Events (quyết định 28): **timing chart** cả năm các chương trình của Hội Thánh, danh sách plan (thêm/sửa/xóa), mỗi plan có task, subtask, thanh tiến độ và ghi chú cần thảo luận (quyết định 29–31). Không có đăng ký tham dự | [mới] `/admin/plans` (thay `/admin/events`) |
 | **Cell groups** | Quản lý danh sách nhóm nhỏ, **giờ nhóm** của từng nhóm. Một người tham gia bao nhiêu nhóm cũng được | [có sẵn] `/admin/cell-groups` |
 | **Documents** | Tạo, quản lý, phân loại, xuất tài liệu. Gồm hai phần: (1) **các văn bản của Hội Thánh** (Programs, Appeal...); (2) **các bản ghi được tạo**: Meeting notes, Department notes, Cell group notes... (ghi nội dung, lưu được, xuất PDF để lưu hoặc gửi; thay cho mục Meetings) | [có sẵn] `/admin/documents` (chỉ tải file, quyết định 21) |
 
@@ -146,7 +151,6 @@ Chỉ gồm các mục dưới đây. Mỗi mục ghi trạng thái so với cod
 | **Post** | Bài viết đưa ra public page: danh sách bài viết, sắp xếp thời gian đăng, tạo nội dung (poster, bài giảng, nhạc...) | [có sẵn] `/admin/posts` (trang quản trị; hiển thị public page sau, quyết định 22) |
 | **Ministries** | Thông tin mục vụ; sự kiện, hoạt động của mục vụ; thêm/sửa/xóa nội dung; lịch đăng mục vụ lên public page; danh sách mục vụ của Hội Thánh | [có sẵn] `/admin/ministries` (trang quản trị; hiển thị public page sau) |
 | **Resources** | Sermons, Books, ... (liên quan public page) | [có sẵn] `/admin/resources` (Sermons, Books; hiển thị public page sau) |
-| **Calendar** | Xem các sự kiện theo lịch để tránh xung đột, nắm lịch trình của Hội Thánh | [có sẵn] `/admin/calendar` |
 
 ### 3.4 Invoice  [có sẵn] `/admin/invoices`
 
@@ -374,3 +378,9 @@ Lưu ý thêm mục Documents bao gồm 2 cái:
 ### Chốt 2026-12-19
 
 27. **Tài chính theo từng quỹ**: không có sổ cái chung của mọi quỹ. Thẻ Tổng quan liệt kê các quỹ và số dư; bấm một quỹ thì cùng trang đổi sang danh sách thu/chi của riêng quỹ đó. **Bỏ chức năng chuyển quỹ**: chuyển tiền giữa các quỹ chỉ ghi trong nội dung của bút toán thu/chi. Báo cáo có biểu đồ so sánh các quỹ; Cài đặt giữ quỹ, tài khoản tiền, loại thu chi, số dư đầu kỳ.
+28. **Events đổi thành Plans** (thay hẳn, không giữ song song). Plan có thời gian **bắt đầu và kết thúc** bắt buộc: nếu trong một ngày thì bắt đầu và kết thúc cùng ngày, kèm giờ cụ thể. Bảng và trang Events cũ, kể cả trang Events công khai, bị xóa theo mục 9.1; Calendar lấy dữ liệu từ Plans.
+29. **Plans có hai phần**: (1) **timing chart**: dòng thời gian một năm, mỗi plan là một thanh theo thời gian của nó (Giáng Sinh nằm ở tháng 12), đổi năm được; (2) quản lý danh sách plan: thêm, sửa, xóa.
+30. **Task và subtask**: trong plan thêm task; mỗi task có một **PIC** (người phụ trách, bắt buộc, là người có tài khoản admin). PIC thêm/sửa/xóa **subtask** để chia nhỏ task; subtask **không bắt buộc** giao cho ai, nhưng có thể giao cho một thành viên đang sinh hoạt (kể cả người ngoài ban lãnh đạo, không cần tài khoản). Người được giao chỉ để biết đang nhờ ai: **PIC cập nhật tiến độ**, người đó không cần làm gì trên hệ thống.
+31. **Tiến độ và ghi chú**: task có subtask thì thanh tiến độ tính từ số subtask đã xong; task không có subtask thì chọn Chưa làm / Đang làm / Xong. Mỗi task có chỗ ghi chú các vấn đề cần thảo luận. Quyền: ai có quyền xem Plans thì xem; Head Unit, Core Team Leader, Core Team tạo/sửa/xóa plan và task; PIC sửa task và subtask của mình.
+32. **Calendar** ra ngoài, ngay dưới Dashboard, không còn trong Operation.
+33. **Documents**: chỉ lưu **PDF** (chưa làm DOCX, chưa xem trước trong trang). Thêm **Functions → Documents → loại tài liệu** để thêm, sửa, xóa các loại (category) dùng khi phân loại tài liệu.
