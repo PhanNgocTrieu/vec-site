@@ -1696,7 +1696,11 @@
             "yearNav": "Choose the year",
             "previous": "Previous year",
             "next": "Next year",
-            "caption": "Months 1 to 12 of {year}; the thin line is today."
+            "caption": "January to December {year}; the thin line is today. A task bar spans its plan.",
+            "quarter": "Q{n}",
+            "name": "Plan / task",
+            "done": "% done",
+            "assigned": "PIC"
         },
         "done": {
             "added": "Plan added.",

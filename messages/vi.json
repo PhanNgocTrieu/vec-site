@@ -1696,7 +1696,11 @@
             "yearNav": "Chọn năm",
             "previous": "Năm trước",
             "next": "Năm sau",
-            "caption": "Tháng 1 đến 12 năm {year}; vạch mảnh là hôm nay."
+            "caption": "Tháng 1 đến 12 năm {year}; vạch mảnh là hôm nay. Thanh của công việc chạy theo kế hoạch.",
+            "quarter": "Quý {n}",
+            "name": "Kế hoạch / công việc",
+            "done": "% xong",
+            "assigned": "PIC"
         },
         "done": {
             "added": "Đã thêm kế hoạch.",
