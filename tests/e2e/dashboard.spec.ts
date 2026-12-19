@@ -78,7 +78,7 @@ test("Personnel without a responsibility see the dashboard, not the empty state"
     ).toHaveCount(0);
 });
 
-test("figures, invoices waiting, the week's events and the funds match the database", async ({
+test("figures, invoices waiting, the week's plans and the funds match the database", async ({
     page,
     context,
     baseURL,
@@ -100,12 +100,12 @@ test("figures, invoices waiting, the week's events and the funds match the datab
                from public.finance_transactions t join public.funds f on f.id = t.fund_id
               where f.name_en = 'General fund (fake)' and t.voided_at is null) as general`,
     );
-    // An internal event two days ahead, so the week is not empty; removed afterwards.
+    // A plan two days ahead, so the week is not empty; removed afterwards.
     const slug = `dashboard-week-${testInfo.project.name}-${Date.now()}`;
     queryLocal(
-        `insert into public.events (slug, title_en, title_vi, starts_at)
-         values ('${slug}', '${slug} (fake)', '${slug} (giả)',
-                 now() + interval '2 days')
+        `insert into public.plans (title_en, title_vi, starts_at, ends_at)
+         values ('${slug} (fake)', '${slug} (giả)',
+                 now() + interval '2 days', now() + interval '3 days')
          returning id`,
     );
     try {
@@ -120,8 +120,8 @@ test("figures, invoices waiting, the week's events and the funds match the datab
             figures.getByRole("link", { name: /^Cell groups/ }),
         ).toContainText(String(db.cell_groups));
         await expect(
-            figures.getByRole("link", { name: /^Upcoming events/ }),
-        ).toHaveAttribute("href", "/admin/events");
+            figures.getByRole("link", { name: /^Plans running/ }),
+        ).toHaveAttribute("href", "/admin/plans");
 
         const invoices = page.getByRole("region", {
             name: "Waiting for approval",
@@ -158,7 +158,7 @@ test("figures, invoices waiting, the week's events and the funds match the datab
         ).toHaveCount(7);
     } finally {
         queryLocal(
-            `delete from public.events where slug = '${slug}' returning id`,
+            `delete from public.plans where title_en = '${slug} (fake)' returning id`,
         );
     }
 });

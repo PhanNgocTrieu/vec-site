@@ -6,7 +6,7 @@ export type NavKey =
     | "leaders"
     | "finance"
     | "departments"
-    | "events"
+    | "plans"
     | "cellGroups"
     | "posts"
     | "ministries"
@@ -57,7 +57,7 @@ export const NAV_ITEMS: readonly (NavItem & {
         key: "calendar",
         href: "/admin/calendar",
         section: "top",
-        permission: ["events.view", "groups.view"],
+        permission: ["plans.view", "groups.view"],
     },
     {
         key: "people",
@@ -87,10 +87,10 @@ export const NAV_ITEMS: readonly (NavItem & {
         permission: "groups.view",
     },
     {
-        key: "events",
-        href: "/admin/events",
+        key: "plans",
+        href: "/admin/plans",
         section: "management",
-        permission: "events.view",
+        permission: "plans.view",
     },
     {
         key: "cellGroups",

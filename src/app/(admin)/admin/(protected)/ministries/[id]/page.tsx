@@ -51,13 +51,12 @@ export default async function MinistryPage({
     if (!m) notFound();
     const [departments, events] = await Promise.all([
         canManage ? departmentChoices(supabase, locale) : [],
-        m.group_id && can(user, "events.view")
+        m.group_id && can(user, "plans.view")
             ? supabase
-                  .from("events")
+                  .from("plans")
                   .select("id, title_en, title_vi, starts_at")
                   .eq("group_id", m.group_id)
-                  .is("cancelled_at", null)
-                  .gte("starts_at", new Date().toISOString())
+                  .gte("ends_at", new Date().toISOString())
                   .order("starts_at")
                   .limit(10)
             : null,
@@ -129,7 +128,7 @@ export default async function MinistryPage({
                             {events.data.map((e) => (
                                 <li key={e.id} className="text-sm">
                                     <Link
-                                        href={`/admin/events/${e.id}`}
+                                        href={`/admin/plans/${e.id}`}
                                         className="text-heading font-medium underline-offset-4 hover:underline"
                                     >
                                         {localized(

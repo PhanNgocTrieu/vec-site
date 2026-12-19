@@ -33,7 +33,7 @@ export type Stats = {
     upcomingEvents: number | null;
 };
 
-/** Members, departments, cell groups and events in the next 30 days. */
+/** Members, departments, cell groups and plans running in the next 30 days. */
 export async function loadStats(
     supabase: Supabase,
     user: ActiveUser,
@@ -61,14 +61,13 @@ export async function loadStats(
                 : null,
             can(user, "groups.view") ? groups("ministry") : null,
             can(user, "groups.view") ? groups("small_group") : null,
-            can(user, "events.view")
+            can(user, "plans.view")
                 ? count(
-                      "events",
+                      "plans",
                       supabase
-                          .from("events")
+                          .from("plans")
                           .select("id", { count: "exact", head: true })
-                          .is("cancelled_at", null)
-                          .gte("starts_at", now.toISOString())
+                          .gte("ends_at", now.toISOString())
                           .lt(
                               "starts_at",
                               new Date(now.getTime() + 30 * DAY).toISOString(),
@@ -86,24 +85,23 @@ export type CalendarEvent = {
     location: string | null;
 };
 
-/** Events of the next 7 days, soonest first (cancelled ones left out). */
+/** Plans running in the next 7 days, soonest first. */
 export async function loadWeekEvents(
     supabase: Supabase,
     user: ActiveUser,
     now: Date,
     locale: string,
 ): Promise<CalendarEvent[] | null> {
-    if (!can(user, "events.view")) return null;
+    if (!can(user, "plans.view")) return null;
     const { data, error } = await supabase
-        .from("events")
+        .from("plans")
         .select("id, title_en, title_vi, starts_at, location")
-        .is("cancelled_at", null)
-        .gte("starts_at", now.toISOString())
+        .gte("ends_at", now.toISOString())
         .lt("starts_at", new Date(now.getTime() + 7 * DAY).toISOString())
         .order("starts_at")
         .limit(20);
     if (error) {
-        console.error("Dashboard events failed:", error.code);
+        console.error("Dashboard plans failed:", error.code);
         return null;
     }
     return data.map((e) => ({

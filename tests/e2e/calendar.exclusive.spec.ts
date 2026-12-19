@@ -3,12 +3,12 @@ import { fakeUsers } from "@fake-data/fixtures/users";
 import { queryLocal } from "./helpers/db";
 import { signInAs } from "./helpers/supabase-session";
 
-// Calendar (spec 3.3, decision 23): events and weekly meeting times of a month; a click
-// shows an item, a double click opens its page. Adds its own group and event (exclusive:
-// other tests count groups and events).
+// Calendar (spec 3.1b, decisions 23 and 32): plans and weekly meeting times of a month; a click
+// shows an item, a double click opens its page. Adds its own group and plan (exclusive:
+// other tests count groups and plans).
 test.skip(!process.env.SUPABASE_SECRET_KEY, "needs Supabase local");
 
-test("events and meeting times on the month; click shows, double click opens", async ({
+test("plans and meeting times on the month; click shows, double click opens", async ({
     page,
     context,
     baseURL,
@@ -20,9 +20,10 @@ test("events and meeting times on the month; click shows, double click opens", a
          returning id`,
     );
     const [event] = queryLocal<{ id: string; month: string }>(
-        `insert into public.events (slug, title_en, title_vi, starts_at, location)
-         values ('calendar-${tag}', 'Calendar event ${tag} (fake)', 'Sự kiện lịch ${tag} (giả)',
-                 ((current_date + 1) + time '09:30') at time zone 'Asia/Ho_Chi_Minh', 'Fake hall')
+        `insert into public.plans (title_en, title_vi, starts_at, ends_at, location)
+         values ('Calendar event ${tag} (fake)', 'Kế hoạch lịch ${tag} (giả)',
+                 ((current_date + 1) + time '09:30') at time zone 'Asia/Ho_Chi_Minh',
+                 ((current_date + 1) + time '11:00') at time zone 'Asia/Ho_Chi_Minh', 'Fake hall')
          returning id, to_char(current_date + 1, 'YYYY-MM') as month`,
     );
     try {
@@ -50,8 +51,8 @@ test("events and meeting times on the month; click shows, double click opens", a
         await expect(selected).toContainText("Fake hall");
         await expect(page).toHaveURL(/\/admin\/calendar/);
         await expect(
-            selected.getByRole("link", { name: "Open the event" }),
-        ).toHaveAttribute("href", `/admin/events/${event.id}`);
+            selected.getByRole("link", { name: "Open the plan" }),
+        ).toHaveAttribute("href", `/admin/plans/${event.id}`);
 
         // Double click: the page where it is edited.
         await meetings.first().dblclick();
@@ -64,10 +65,10 @@ test("events and meeting times on the month; click shows, double click opens", a
             .filter({ hasText: `Calendar event ${tag} (fake)` })
             .focus();
         await page.keyboard.press("Enter");
-        await expect(page).toHaveURL(`/admin/events/${event.id}`);
+        await expect(page).toHaveURL(`/admin/plans/${event.id}`);
     } finally {
         queryLocal(
-            `delete from public.events where id = '${event.id}' returning id`,
+            `delete from public.plans where id = '${event.id}' returning id`,
         );
         queryLocal(
             `delete from public.groups where id = '${group.id}' returning id`,

@@ -209,7 +209,7 @@ export default async function AdminHome() {
                         label={t("stats.events")}
                         value={format.number(stats.upcomingEvents)}
                         note={t("stats.eventsNote")}
-                        href="/admin/events"
+                        href="/admin/plans"
                     />
                 )}
             </section>
@@ -264,7 +264,7 @@ export default async function AdminHome() {
                             <h2 id="dash-week" className={heading}>
                                 {t("week.title")}
                             </h2>
-                            <Link href="/admin/events" className={more}>
+                            <Link href="/admin/plans" className={more}>
                                 {t("week.all")}
                             </Link>
                         </div>
@@ -277,7 +277,7 @@ export default async function AdminHome() {
                                 {week.map((e) => (
                                     <li key={e.id}>
                                         <Link
-                                            href={`/admin/events/${e.id}`}
+                                            href={`/admin/plans/${e.id}`}
                                             className="border-line hover:bg-surface-muted focus-visible:ring-ring flex items-center gap-4 rounded-md border px-3 py-3 outline-none focus-visible:ring-2"
                                         >
                                             <span

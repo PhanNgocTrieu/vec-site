@@ -20,7 +20,7 @@ const PEOPLE = "/admin/people";
 const USERS = "/admin/users";
 const CELL_GROUPS = "/admin/cell-groups";
 const DEPARTMENTS = "/admin/departments";
-const EVENTS = "/admin/events";
+const PLANS = "/admin/plans";
 const FINANCE = "/admin/finance";
 const LEDGER = "/admin/finance";
 const REQUESTS = "/admin/invoices";
@@ -45,7 +45,7 @@ const LEADERSHIP = [
     LEADERS,
     FINANCE,
     DEPARTMENTS,
-    EVENTS,
+    PLANS,
     CELL_GROUPS,
     DOCUMENTS,
     POSTS,
@@ -63,7 +63,7 @@ const STAFF = [
     LEADERS,
     FINANCE,
     DEPARTMENTS,
-    EVENTS,
+    PLANS,
     CELL_GROUPS,
     DOCUMENTS,
     POSTS,
@@ -113,11 +113,11 @@ test("typing a URL without the permission shows the forbidden page", async ({
     baseURL,
 }) => {
     await signInAs(context, fakeUsers.leader, baseURL!);
-    // Staff read; adding people, events or funds and managing users need more.
+    // Staff read; adding people, plans or funds and managing users need more.
     for (const path of [
         USERS,
         `${PEOPLE}/new`,
-        `${EVENTS}/new`,
+        `${PLANS}/new`,
         FINANCE_SETTINGS,
     ]) {
         await page.goto(path);
@@ -245,7 +245,7 @@ test("the menu is a sidebar on desktop and a drawer on mobile", async ({
             "Leader team",
             "Finance",
             "Departments",
-            "Events",
+            "Plans",
             "Cell groups",
             "Documents",
         ]);

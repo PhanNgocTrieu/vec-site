@@ -2,8 +2,8 @@
 
 import {
     Building2,
-    CalendarDays,
     CalendarRange,
+    ChartGantt,
     ChevronDown,
     Contact,
     FileText,
@@ -47,7 +47,7 @@ const ICONS: Record<NavKey, LucideIcon> = {
     leaders: UserStar,
     finance: PiggyBank,
     departments: Building2,
-    events: CalendarDays,
+    plans: ChartGantt,
     cellGroups: UsersRound,
     posts: Newspaper,
     ministries: HandHeart,

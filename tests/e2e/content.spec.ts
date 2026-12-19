@@ -139,7 +139,7 @@ test("add a ministry run by a department, in Vietnamese, then delete it", async 
     await card.getByRole("link", { name }).click();
     await expect(
         page.getByRole("heading", {
-            name: "Sự kiện sắp tới của ban phụ trách",
+            name: "Kế hoạch sắp tới của ban phụ trách",
         }),
     ).toBeVisible();
     await confirmDelete(page, "Xoá");

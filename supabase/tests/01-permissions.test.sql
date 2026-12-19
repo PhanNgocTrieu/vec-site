@@ -1,5 +1,5 @@
 -- Permissions per role (spec-structure.md section 4) and the safety net around them:
--- RLS on every table, nothing for anon except published public events.
+-- RLS on every table, nothing for anon.
 -- Fake accounts (fake-data/seed/01-users.sql): pastoral …01 (Head Unit), deacon …02
 -- (Core Team), leader …03 and staff …04 (Staff), sysadmin …09 (System admin),
 -- coreleader …13 (Core Team Leader), disabled …11.
@@ -19,17 +19,17 @@ select is(
     (select count(*)::int from information_schema.role_table_grants
       where table_schema = 'public' and grantee = 'anon'),
     0, 'anon holds no table-wide privilege');
-select set_eq(
-    $$select distinct table_name::text from information_schema.column_privileges
-       where table_schema = 'public' and grantee = 'anon'$$,
-    array['events'], 'anon reads columns of events only (the public site)');
+select is(
+    (select count(*)::int from information_schema.column_privileges
+      where table_schema = 'public' and grantee = 'anon'),
+    0, 'anon reads no column of any table');
 
 set local role authenticated;
 
 select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000001');
 select set_eq('select public.my_permissions()',
     array['admin.access', 'members.view', 'members.manage', 'groups.view', 'groups.manage',
-          'events.view', 'events.manage', 'finance.view', 'finance.record',
+          'plans.view', 'plans.manage', 'finance.view', 'finance.record',
           'finance.manage_funds', 'finance.manage_categories', 'expense_requests.create',
           'expense_requests.review', 'documents.view', 'documents.manage',
           'content.manage']::text[],
@@ -50,7 +50,7 @@ select ok(not public.has_permission('users.manage'), 'Core Team does not manage 
 
 select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000003');
 select set_eq('select public.my_permissions()',
-    array['admin.access', 'members.view', 'groups.view', 'events.view', 'finance.view',
+    array['admin.access', 'members.view', 'groups.view', 'plans.view', 'finance.view',
           'expense_requests.create', 'documents.view', 'content.manage']::text[],
     'Staff (group lead): reads Management, sends expense requests');
 

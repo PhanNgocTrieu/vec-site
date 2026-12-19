@@ -260,7 +260,6 @@
                 "functions": "Chức năng",
                 "settings": "Cài đặt"
             },
-            "events": "Sự kiện",
             "functionsDepartments": "Danh mục ban ngành",
             "calendar": "Lịch",
             "leaders": "Ban lãnh đạo",
@@ -270,7 +269,8 @@
             "ministries": "Mục vụ",
             "resources": "Tài nguyên",
             "finance": "Tài chính",
-            "documentTypes": "Loại tài liệu"
+            "documentTypes": "Loại tài liệu",
+            "plans": "Kế hoạch"
         },
         "breadcrumb": "Đường dẫn",
         "toastClose": "Đóng",
@@ -735,7 +735,7 @@
             "membersNote": "đang sinh hoạt",
             "departments": "Ban ngành",
             "cellGroups": "Nhóm nhỏ",
-            "events": "Sự kiện sắp tới",
+            "events": "Kế hoạch đang diễn ra",
             "eventsNote": "trong 30 ngày tới"
         },
         "quick": {
@@ -755,8 +755,8 @@
         },
         "week": {
             "title": "7 ngày tới",
-            "all": "Tất cả sự kiện",
-            "none": "Không có sự kiện nào trong 7 ngày tới."
+            "all": "Tất cả kế hoạch",
+            "none": "Không có kế hoạch nào trong 7 ngày tới."
         },
         "funds": {
             "title": "Quỹ",
@@ -1250,108 +1250,6 @@
             "settings": "Cài đặt"
         }
     },
-    "Events": {
-        "title": "Sự kiện",
-        "intro": "Sự kiện của Hội Thánh: thêm, sửa, đăng hoặc hủy.",
-        "addButton": "Thêm sự kiện",
-        "listTitle": "Sự kiện",
-        "empty": {
-            "title": "Chưa có sự kiện",
-            "body": "Thêm sự kiện để giới thiệu với Hội Thánh."
-        },
-        "columns": {
-            "title": "Sự kiện",
-            "when": "Thời gian",
-            "audience": "Dành cho",
-            "state": "Trạng thái"
-        },
-        "audiencePublic": "Công khai (trên website)",
-        "audienceGroup": "Một nhóm",
-        "state": {
-            "draft": "Bản nháp",
-            "published": "Đã đăng",
-            "cancelled": "Đã hủy"
-        },
-        "done": {
-            "added": "Đã thêm sự kiện.",
-            "saved": "Đã lưu.",
-            "deleted": "Đã xóa sự kiện."
-        },
-        "newHeading": "Thêm sự kiện",
-        "newIntro": "Giờ theo giờ Việt Nam. Cần ít nhất một tên.",
-        "detailTitle": "Sự kiện",
-        "editHeading": "Sửa sự kiện",
-        "errors": {
-            "forbidden": "Bạn không quản lý sự kiện này.",
-            "invalid": "Có thông tin trong form chưa hợp lệ.",
-            "slugTaken": "Địa chỉ web này đã có sự kiện khác dùng. Hãy đổi.",
-            "stale": "Có người khác vừa lưu sự kiện này. Hãy tải lại trang.",
-            "notFound": "Sự kiện này không còn nữa.",
-            "failed": "Không lưu được. Hãy thử lại.",
-            "titleRequired": "Nhập tên bằng ít nhất một ngôn ngữ.",
-            "titleTooLong": "Tên quá dài.",
-            "descriptionTooLong": "Mô tả quá dài.",
-            "locationTooLong": "Địa điểm quá dài.",
-            "slugInvalid": "Chỉ dùng chữ thường không dấu, số và dấu gạch ngang.",
-            "timeRequired": "Nhập ngày và giờ.",
-            "timeInvalid": "Nhập ngày giờ hợp lệ.",
-            "endsBeforeStart": "Giờ kết thúc trước giờ bắt đầu.",
-            "audienceRequired": "Chọn sự kiện dành cho ai."
-        },
-        "fields": {
-            "titleEn": "Tên (tiếng Anh)",
-            "titleVi": "Tên (tiếng Việt)",
-            "descriptionEn": "Mô tả (tiếng Anh)",
-            "descriptionVi": "Mô tả (tiếng Việt)",
-            "location": "Địa điểm",
-            "slug": "Địa chỉ web",
-            "startsAt": "Bắt đầu",
-            "endsAt": "Kết thúc (không bắt buộc)",
-            "audience": "Dành cho",
-            "published": "Đã đăng",
-            "description": "Mô tả",
-            "time": "Thời gian",
-            "status": "Trạng thái"
-        },
-        "timeHint": "Giờ Việt Nam.",
-        "audienceChoose": "Chọn…",
-        "slugHint": "Phần cuối địa chỉ web của sự kiện, ví dụ phuc-sinh-2027.",
-        "publishedHint": "Sự kiện công khai hiện trên website khi đã đăng.",
-        "save": "Lưu",
-        "add": "Thêm sự kiện",
-        "cancel": "Quay lại",
-        "restore": "Khôi phục sự kiện",
-        "restoreTitle": "Khôi phục sự kiện này?",
-        "restoreBody": "Sự kiện hiện lại như dự kiến.",
-        "cancelEvent": "Hủy sự kiện",
-        "cancelTitle": "Hủy sự kiện này?",
-        "cancelBody": "Sự kiện vẫn ở đây, được đánh dấu đã hủy.",
-        "delete": "Xóa sự kiện",
-        "deleteTitle": "Xóa sự kiện này?",
-        "deleteBody": "Sự kiện sẽ bị xóa. Không thể hoàn tác.",
-        "edit": "Sửa",
-        "moreActions": "Thao tác khác cho {title}",
-        "menu": {
-            "cancel": "Hủy",
-            "restore": "Khôi phục",
-            "delete": "Xóa"
-        },
-        "infoTitle": "Thông tin",
-        "noDescription": "Chưa có mô tả.",
-        "cancelledNotice": "Sự kiện này đã huỷ. Sự kiện vẫn ở trong danh sách, có ghi đã huỷ."
-    },
-    "PublicEvents": {
-        "title": "Sự kiện",
-        "description": "Các sự kiện sắp tới của Hội Thánh Vision English Church.",
-        "intro": "Các sự kiện sắp tới. Mọi người đều được chào đón.",
-        "empty": "Hiện chưa có sự kiện nào. Mời bạn quay lại sau.",
-        "when": "Thời gian",
-        "where": "Địa điểm",
-        "details": "Chi tiết",
-        "allEvents": "Tất cả sự kiện",
-        "cancelled": "Sự kiện này đã hủy.",
-        "over": "Sự kiện này đã kết thúc."
-    },
     "FundChart": {
         "income": "Thu",
         "expense": "Chi",
@@ -1383,7 +1281,7 @@
     },
     "Calendar": {
         "title": "Lịch",
-        "intro": "Sự kiện và giờ nhóm hằng tuần của ban ngành, nhóm nhỏ, để tránh trùng lịch. Muốn sửa thì mở trang của mục đó.",
+        "intro": "Kế hoạch và giờ nhóm hằng tuần của ban ngành, nhóm nhỏ, để tránh trùng lịch. Muốn sửa thì mở trang của mục đó.",
         "monthNav": "Chọn tháng",
         "previous": "Tháng trước",
         "next": "Tháng sau",
@@ -1394,14 +1292,14 @@
         "today": "hôm nay",
         "empty": "Tháng này chưa có gì.",
         "kinds": {
-            "event": "Sự kiện",
             "ministry": "Giờ nhóm ban ngành",
-            "small_group": "Giờ nhóm nhỏ"
+            "small_group": "Giờ nhóm nhỏ",
+            "plan": "Kế hoạch"
         },
         "open": {
-            "event": "Mở sự kiện",
             "ministry": "Mở ban ngành",
-            "small_group": "Mở nhóm nhỏ"
+            "small_group": "Mở nhóm nhỏ",
+            "plan": "Mở kế hoạch"
         }
     },
     "Roles": {
@@ -1653,8 +1551,8 @@
         "runBy": "Do {name} phụ trách",
         "noDepartment": "Không",
         "departmentHint": "Sự kiện của ban sẽ hiện ở trang mục vụ.",
-        "eventsTitle": "Sự kiện sắp tới của ban phụ trách",
-        "noEvents": "Chưa có sự kiện sắp tới.",
+        "eventsTitle": "Kế hoạch sắp tới của ban phụ trách",
+        "noEvents": "Chưa có kế hoạch sắp tới.",
         "deleteHeading": "Xoá mục vụ này",
         "fields": {
             "name": "Tên",
@@ -1773,6 +1671,129 @@
             "notFound": "Loại này không còn nữa.",
             "inUse": "Có tài liệu đang dùng loại này nên không xóa được.",
             "failed": "Có lỗi xảy ra. Hãy thử lại."
+        }
+    },
+    "Plans": {
+        "title": "Kế hoạch",
+        "intro": "Các kế hoạch của Hội Thánh trong năm: biểu đồ thời gian, và từng kế hoạch với các việc cần làm, người phụ trách và tiến độ.",
+        "addButton": "Thêm kế hoạch",
+        "listTitle": "Tất cả kế hoạch",
+        "empty": {
+            "title": "Chưa có kế hoạch nào",
+            "body": "Thêm một kế hoạch, ví dụ Giáng Sinh, rồi giao các việc cần làm."
+        },
+        "columns": {
+            "title": "Kế hoạch",
+            "when": "Thời gian",
+            "tasks": "Công việc",
+            "progress": "Tiến độ"
+        },
+        "tasksCount": "{count, plural, =0 {Chưa có công việc} other {# công việc}}",
+        "overallLabel": "Tiến độ của {title}",
+        "chart": {
+            "title": "Biểu đồ thời gian {year}",
+            "empty": "Năm {year} chưa có kế hoạch nào.",
+            "yearNav": "Chọn năm",
+            "previous": "Năm trước",
+            "next": "Năm sau",
+            "caption": "Tháng 1 đến 12 năm {year}; vạch mảnh là hôm nay."
+        },
+        "done": {
+            "added": "Đã thêm kế hoạch.",
+            "saved": "Đã lưu.",
+            "deleted": "Đã xóa kế hoạch."
+        },
+        "newHeading": "Thêm kế hoạch",
+        "newIntro": "Giờ theo giờ Việt Nam. Hãy nhập ít nhất một tiêu đề. Nếu diễn ra trong một ngày thì bắt đầu và kết thúc cùng ngày.",
+        "editHeading": "Sửa kế hoạch",
+        "detailTitle": "Kế hoạch",
+        "infoTitle": "Thông tin",
+        "noDescription": "Chưa có mô tả.",
+        "tasksTitle": "Công việc",
+        "tasksEmpty": {
+            "title": "Chưa có công việc nào",
+            "body": "Thêm công việc đầu tiên ở dưới và chọn người phụ trách.",
+            "readOnly": "Kế hoạch này chưa có công việc."
+        },
+        "fields": {
+            "titleEn": "Tiêu đề (tiếng Anh)",
+            "titleVi": "Tiêu đề (tiếng Việt)",
+            "descriptionEn": "Mô tả (tiếng Anh)",
+            "descriptionVi": "Mô tả (tiếng Việt)",
+            "location": "Địa điểm",
+            "startsAt": "Bắt đầu",
+            "endsAt": "Kết thúc",
+            "groupId": "Dành cho"
+        },
+        "timeHint": "Giờ Việt Nam. Kết thúc không được trước bắt đầu.",
+        "wholeChurch": "Cả Hội Thánh",
+        "save": "Lưu",
+        "add": "Thêm kế hoạch",
+        "edit": "Sửa",
+        "delete": "Xóa",
+        "cancel": "Hủy",
+        "deleteHeading": "Xóa kế hoạch này",
+        "deleteBody": "Kế hoạch cùng các công việc và việc nhỏ bên trong sẽ bị xóa hẳn.",
+        "deletePlan": "Xóa kế hoạch",
+        "deleteTitle": "Xóa {title}?",
+        "deleteConfirm": "Kế hoạch cùng các công việc và việc nhỏ sẽ bị xóa. Không hoàn tác được.",
+        "task": {
+            "add": "Thêm công việc",
+            "addButton": "Thêm công việc",
+            "title": "Công việc",
+            "pic": "Người phụ trách (PIC)",
+            "choosePic": "Chọn…",
+            "picIs": "PIC: {name}",
+            "noPic": "Chưa có PIC (tài khoản đã bị xóa)",
+            "status": "Trạng thái",
+            "statuses": {
+                "todo": "Chưa làm",
+                "in_progress": "Đang làm",
+                "done": "Xong"
+            },
+            "notes": "Ghi chú: vấn đề cần thảo luận",
+            "notesHint": "Ghi các vấn đề cần đưa ra ở buổi họp tới.",
+            "noNotes": "Chưa có ghi chú.",
+            "saveProgress": "Lưu trạng thái và ghi chú",
+            "saved": "Đã lưu.",
+            "progressLabel": "Tiến độ của {title}",
+            "editLabel": "Sửa công việc {title}",
+            "editForm": "Sửa công việc",
+            "deleteLabel": "Xóa công việc {title}",
+            "deleteTitle": "Xóa công việc này?",
+            "deleteBody": "Công việc và các việc nhỏ bên trong sẽ bị xóa."
+        },
+        "subtask": {
+            "title": "Việc nhỏ",
+            "heading": "Việc nhỏ",
+            "empty": "Chưa có việc nhỏ. Chia công việc thành các bước nhỏ để theo dõi tiến độ.",
+            "add": "Thêm việc nhỏ",
+            "addButton": "Thêm",
+            "assignee": "Giao cho (không bắt buộc)",
+            "nobody": "Chưa giao cho ai",
+            "givenTo": "giao cho {name}",
+            "doneLabel": "{title}: đã xong",
+            "edit": "Sửa việc nhỏ",
+            "editLabel": "Sửa việc nhỏ {title}",
+            "deleteLabel": "Xóa việc nhỏ {title}",
+            "deleteTitle": "Xóa việc nhỏ này?",
+            "deleteBody": "Việc nhỏ sẽ bị xóa."
+        },
+        "errors": {
+            "forbidden": "Bạn không được thay đổi mục này.",
+            "invalid": "Một số thông tin chưa hợp lệ.",
+            "notFound": "Mục này không còn nữa.",
+            "failed": "Không lưu được. Hãy thử lại.",
+            "titleRequired": "Hãy nhập tiêu đề ở ít nhất một ngôn ngữ.",
+            "titleTooLong": "Tiêu đề quá dài.",
+            "descriptionTooLong": "Mô tả quá dài.",
+            "locationTooLong": "Địa điểm quá dài.",
+            "timeRequired": "Hãy nhập ngày và giờ.",
+            "endsBeforeStart": "Kết thúc đang trước bắt đầu.",
+            "taskTitleRequired": "Hãy đặt tên cho công việc.",
+            "taskTitleTooLong": "Tên quá dài.",
+            "picRequired": "Hãy chọn người phụ trách.",
+            "notesTooLong": "Ghi chú quá dài."
         }
     }
 }

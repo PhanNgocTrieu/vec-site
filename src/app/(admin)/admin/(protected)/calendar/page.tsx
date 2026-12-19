@@ -24,13 +24,13 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * Calendar (spec 3.3, decision 23): the church's events and weekly meeting times of one
+ * Calendar (spec 3.1b, decisions 23 and 32): the church's plans and weekly meeting times of one
  * month, to see clashes at a glance. View only.
  */
 export default async function CalendarPage({
     searchParams,
 }: PageProps<"/admin/calendar">) {
-    const user = await requireAnyPermission(["events.view", "groups.view"]);
+    const user = await requireAnyPermission(["plans.view", "groups.view"]);
     const t = await getTranslations("Calendar");
     const locale = await getLocale();
     const today = todayInVietnam();
