@@ -24,7 +24,6 @@ const EVENTS = "/admin/events";
 const FINANCE = "/admin/finance";
 const LEDGER = "/admin/finance/ledger";
 const REQUESTS = "/admin/invoices";
-const REPORTS = "/admin/finance/reports";
 const LEADERS = "/admin/leaders";
 const ROLES = "/admin/functions/roles";
 const DOCUMENTS = "/admin/documents";
@@ -43,9 +42,6 @@ const LEADERSHIP = [
     PEOPLE,
     LEADERS,
     FINANCE,
-    LEDGER,
-    REPORTS,
-    FINANCE_SETTINGS,
     DEPARTMENTS,
     EVENTS,
     CELL_GROUPS,
@@ -63,8 +59,6 @@ const STAFF = [
     PEOPLE,
     LEADERS,
     FINANCE,
-    LEDGER,
-    REPORTS,
     DEPARTMENTS,
     EVENTS,
     CELL_GROUPS,
@@ -246,10 +240,7 @@ test("the menu is a sidebar on desktop and a drawer on mobile", async ({
         await expect(management.getByRole("link")).toHaveText([
             "Members",
             "Leader team",
-            "Finance overview",
-            "Ledger",
-            "Reports",
-            "Finance settings",
+            "Finance",
             "Departments",
             "Events",
             "Cell groups",
@@ -268,7 +259,7 @@ test("the menu is a sidebar on desktop and a drawer on mobile", async ({
     const drawer = page.getByRole("dialog");
     // Sixteen entries, most of them in folded sections (010 US7), and the signed-in
     // person at the bottom, opening Personal information.
-    await expect(drawer.locator("a")).toHaveCount(20);
+    await expect(drawer.locator("a")).toHaveCount(17);
     await expect(drawer.getByRole("link")).toHaveText([
         "Dashboard",
         /Fake System Admin/,
@@ -305,7 +296,7 @@ test("menu sections fold, open with the current page and stay as left (010 US7)"
         "true",
     );
     await expect(heading("Invoice")).toHaveAttribute("aria-expanded", "false");
-    await expect(aside.getByRole("link", { name: "Ledger" })).toHaveAttribute(
+    await expect(aside.getByRole("link", { name: "Finance" })).toHaveAttribute(
         "aria-current",
         "page",
     );

@@ -47,17 +47,18 @@ test("Staff see the totals of each fund, and the finance entries of the menu", a
         await expect(row).toContainText("General fund (fake)");
         await expect(row.getByRole("cell").last()).toHaveText(balance);
 
-        // The finance entries of the menu: no settings for Staff.
+        // One Finance entry in the menu; its tabs: no settings for Staff.
         const menu = page
             .getByRole("navigation", { name: "Admin menu" })
             .first();
         await expect(
-            menu.getByRole("link", { name: "Finance overview" }),
+            menu.getByRole("link", { name: "Finance" }),
         ).toHaveAttribute("aria-current", "page");
-        await expect(
-            menu.getByRole("link", { name: "Finance settings" }),
-        ).toHaveCount(0);
-        await expect(menu.getByRole("link", { name: "Ledger" })).toBeVisible();
+        const tabs = page.getByRole("navigation", { name: "Finance sections" });
+        await expect(tabs.getByRole("link", { name: "Settings" })).toHaveCount(
+            0,
+        );
+        await expect(tabs.getByRole("link", { name: "Ledger" })).toBeVisible();
     }
 
     // Totals only here: entries and donors are in the ledger.
@@ -157,7 +158,7 @@ test("from the overview to Expense requests, only Expense requests stays marked 
         menu.getByRole("link", { name: "Expense requests" }),
     ).toHaveAttribute("aria-current", "page");
     await expect(
-        menu.getByRole("link", { name: "Finance overview" }),
+        menu.getByRole("link", { name: "Finance" }),
     ).not.toHaveAttribute("aria-current", "page");
 });
 
@@ -191,4 +192,55 @@ test("the figures fit their cards on laptop and phone widths", async ({
             expect(overflowing, `${path} at ${width}px`).toEqual([]);
         }
     }
+});
+
+test("finance is one menu entry with tabs; Settings only for those who manage funds", async ({
+    page,
+    context,
+    baseURL,
+}, testInfo) => {
+    test.skip(testInfo.project.name !== "desktop", "same on a phone");
+    await signInAs(context, fakeUsers.pastoral, baseURL!);
+    await page.goto("/admin/finance");
+    const menu = page.getByRole("navigation", { name: "Admin menu" }).first();
+    // One entry for finance, not one per page.
+    for (const name of ["Ledger", "Reports", "Finance settings"])
+        await expect(menu.getByRole("link", { name })).toHaveCount(0);
+    const tabs = page.getByRole("navigation", { name: "Finance sections" });
+    await expect(tabs.getByRole("link")).toHaveText([
+        "Overview",
+        "Ledger",
+        "Reports",
+        "Settings",
+    ]);
+    await expect(tabs.getByRole("link", { name: "Overview" })).toHaveAttribute(
+        "aria-current",
+        "page",
+    );
+
+    // A tab opens its page and is the only one marked; the menu entry stays marked.
+    await tabs.getByRole("link", { name: "Ledger" }).click();
+    await expect(page).toHaveURL(/\/admin\/finance\/ledger$/);
+    await expect(tabs.locator('[aria-current="page"]')).toHaveText("Ledger");
+    await expect(menu.getByRole("link", { name: "Finance" })).toHaveAttribute(
+        "aria-current",
+        "page",
+    );
+    // A page under a tab keeps that tab marked.
+    await page.goto("/admin/finance/ledger/new");
+    await expect(tabs.locator('[aria-current="page"]')).toHaveText("Ledger");
+    await page.goto("/admin/finance/settings");
+    await expect(tabs.locator('[aria-current="page"]')).toHaveText("Settings");
+
+    // Personnel read finance but do not manage it: no Settings tab.
+    const staff = await context.browser()!.newContext();
+    await signInAs(staff, fakeUsers.leader, baseURL!);
+    const staffPage = await staff.newPage();
+    await staffPage.goto("/admin/finance/reports");
+    await expect(
+        staffPage
+            .getByRole("navigation", { name: "Finance sections" })
+            .getByRole("link"),
+    ).toHaveText(["Overview", "Ledger", "Reports"]);
+    await staff.close();
 });

@@ -252,11 +252,7 @@
             "waiting": "{count} waiting",
             "cellGroups": "Cell groups",
             "departments": "Departments",
-            "financeOverview": "Finance overview",
-            "ledger": "Ledger",
             "expenseRequests": "Expense requests",
-            "financeReports": "Reports",
-            "financeSettings": "Finance settings",
             "sections": {
                 "management": "Management",
                 "operation": "Operation",
@@ -272,7 +268,8 @@
             "documents": "Documents",
             "posts": "Posts",
             "ministries": "Ministries",
-            "resources": "Resources"
+            "resources": "Resources",
+            "finance": "Finance"
         },
         "breadcrumb": "Breadcrumb",
         "toastClose": "Close",
@@ -1276,6 +1273,13 @@
             "fileEmpty": "Choose a file.",
             "commentRequired": "Write something first.",
             "commentTooLong": "A comment can be at most 2,000 characters."
+        },
+        "tabs": {
+            "label": "Finance sections",
+            "overview": "Overview",
+            "ledger": "Ledger",
+            "reports": "Reports",
+            "settings": "Settings"
         }
     },
     "Events": {
