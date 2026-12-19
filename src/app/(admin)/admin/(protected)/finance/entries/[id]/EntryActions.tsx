@@ -29,17 +29,9 @@ import {
 
 /**
  * Void an entry with a reason, after a confirmation (006 US4). It stays in the ledger,
- * struck through; a transfer is voided as a pair. There is no delete.
+ * struck through. There is no delete.
  */
-export function VoidEntry({
-    id,
-    version,
-    transfer,
-}: {
-    id: string;
-    version: number;
-    transfer: boolean;
-}) {
+export function VoidEntry({ id, version }: { id: string; version: number }) {
     const t = useTranslations("Finance.ledger.void");
     const tErrors = useTranslations("Finance.errors");
     const router = useRouter();
@@ -67,7 +59,7 @@ export function VoidEntry({
                 );
                 if (!res.ok) return setError(res.error);
                 setOpen(false);
-                router.replace(`/admin/finance/ledger/${id}?done=voided`);
+                router.replace(`/admin/finance/entries/${id}?done=voided`);
             } catch {
                 setError("network");
             }
@@ -86,7 +78,7 @@ export function VoidEntry({
                     <AlertDialogHeader>
                         <AlertDialogTitle>{t("title")}</AlertDialogTitle>
                         <AlertDialogDescription>
-                            {transfer ? t("bodyTransfer") : t("body")}
+                            {t("body")}
                         </AlertDialogDescription>
                     </AlertDialogHeader>
                     <FormAlert error={error} />
@@ -159,7 +151,7 @@ export function ReceiptUpload({
                 );
                 if (!res.ok) return setError(res.error);
                 if (fileRef.current) fileRef.current.value = "";
-                router.replace(`/admin/finance/ledger/${id}?done=receipt`);
+                router.replace(`/admin/finance/entries/${id}?done=receipt`);
             } catch {
                 setError("network");
             }

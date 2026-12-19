@@ -43,7 +43,7 @@ test("a recorder adds and replaces receipts above 1 MB; a file that is not an im
     );
     await signInAs(context, fakeUsers.pastoral, baseURL!);
 
-    await page.goto("/admin/finance/ledger/new");
+    await page.goto("/admin/finance/entries/new");
     await hydrated(page, "#tx-form");
     await field(page, "Fund", true).selectOption(fund);
     await field(page, "Money account").selectOption(CASH);

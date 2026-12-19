@@ -769,7 +769,7 @@
     "Finance": {
         "overview": {
             "title": "Tổng quan tài chính",
-            "intro": "Thu, chi và số dư của từng quỹ. Từng khoản, người dâng và chứng từ có trong Sổ quỹ.",
+            "intro": "Các quỹ và số dư của từng quỹ. Mở một quỹ để xem tiền vào và ra của quỹ đó.",
             "yearNav": "Chọn năm",
             "previousYear": "Năm trước",
             "nextYear": "Năm sau",
@@ -780,21 +780,13 @@
             "expense": "Chi năm {year}",
             "fundsTitle": "Các quỹ",
             "fundsCaption": "Thu, chi và số dư của từng quỹ trong năm",
-            "monthsTitle": "Theo tháng và quý",
-            "monthsCaption": "Thu, chi và số dư theo tháng, có tổng theo quý",
-            "fundFilter": "Xem một quỹ",
-            "allFunds": "Tất cả quỹ",
             "columns": {
                 "fund": "Quỹ",
-                "period": "Tháng",
                 "income": "Thu (VND)",
                 "expense": "Chi (VND)",
-                "balance": "Số dư (VND)",
-                "balanceEnd": "Số dư cuối tháng (VND)"
+                "balance": "Số dư (VND)"
             },
-            "quarter": "Quý {quarter}",
             "amountsNote": "Thu và chi từ đầu năm.",
-            "summaryOnly": "Chuyển tiền giữa các quỹ làm đổi số dư nhưng không tính là thu hay chi.",
             "emptyTitle": "Chưa có quỹ nào",
             "emptyBody": "Head Unit hoặc Core Team thêm các quỹ của Hội Thánh ở Cài đặt tài chính."
         },
@@ -893,23 +885,17 @@
             }
         },
         "ledger": {
-            "title": "Sổ quỹ",
-            "intro": "Mọi khoản thu, chi và chuyển quỹ theo từng tháng. Bút toán đã hủy vẫn hiện, gạch ngang, và không tính vào số dư.",
+            "title": "Tổng quan tài chính",
             "add": "Ghi thu chi",
-            "transfer": "Chuyển quỹ",
             "newTitle": "Ghi thu chi",
             "editTitle": "Sửa bút toán",
             "entry": "Bút toán",
-            "transferTitle": "Chuyển tiền",
-            "transferIntro": "Giữa hai quỹ, hai tài khoản tiền, hoặc cả hai. Ví dụ: nộp tiền mặt vào ngân hàng.",
             "balances": {
-                "funds": "Số dư theo quỹ",
                 "accounts": "Số dư theo tài khoản tiền"
             },
             "filters": {
                 "label": "Lọc sổ quỹ",
                 "month": "Tháng",
-                "fund": "Quỹ",
                 "account": "Tài khoản tiền",
                 "kind": "Loại bút toán",
                 "all": "Tất cả",
@@ -926,17 +912,13 @@
                 "kind": "Loại bút toán",
                 "category": "Loại thu chi",
                 "donor": "Người dâng",
-                "from": "Từ",
-                "to": "Đến",
                 "source": "Nguồn",
                 "recordedBy": "Người ghi"
             },
             "kind": {
                 "income": "Thu",
                 "expense": "Chi",
-                "opening": "Số dư đầu kỳ",
-                "transfer_out": "Chuyển đi",
-                "transfer_in": "Chuyển đến"
+                "opening": "Số dư đầu kỳ"
             },
             "donor": "{name} dâng",
             "voided": "Đã hủy",
@@ -976,24 +958,10 @@
                     "confirm": "Vẫn ghi"
                 }
             },
-            "transferForm": {
-                "date": "Ngày",
-                "from": "Từ",
-                "to": "Đến",
-                "fromFund": "Từ quỹ",
-                "fromAccount": "Từ tài khoản tiền",
-                "toFund": "Đến quỹ",
-                "toAccount": "Đến tài khoản tiền",
-                "amount": "Số tiền (VND)",
-                "amountHint": "Số nguyên đồng, ví dụ 1.500.000.",
-                "description": "Nội dung (không bắt buộc)",
-                "submit": "Ghi chuyển quỹ"
-            },
             "void": {
                 "button": "Hủy bút toán",
                 "title": "Hủy bút toán này?",
                 "body": "Bút toán vẫn nằm trong sổ, gạch ngang kèm lý do của bạn, và không còn tính vào số dư. Không hoàn tác được.",
-                "bodyTransfer": "Cả hai bên của lần chuyển quỹ đều bị hủy. Chúng vẫn nằm trong sổ, gạch ngang kèm lý do của bạn. Không hoàn tác được.",
                 "reason": "Lý do",
                 "cancel": "Quay lại",
                 "confirm": "Hủy bút toán"
@@ -1012,9 +980,11 @@
                 "saved": "Đã lưu bút toán.",
                 "voided": "Đã hủy bút toán.",
                 "receipt": "Đã thêm chứng từ.",
-                "transferred": "Đã ghi chuyển quỹ.",
                 "savedNoFile": "Đã lưu bút toán, nhưng không đính kèm được chứng từ. Hãy kiểm tra loại và dung lượng file, rồi thêm ở bên dưới."
-            }
+            },
+            "fundIntro": "Chỉ tiền vào và ra của quỹ này. Khoản chuyển sang hoặc từ quỹ khác ghi trong phần nội dung.",
+            "fundBalance": "Số dư của quỹ này",
+            "monthTotals": "Tháng này: thu {income}, chi {expense}. Bút toán đã hủy không tính."
         },
         "requests": {
             "title": "Đề nghị chi",
@@ -1160,9 +1130,6 @@
                     "openingEntries": "Số dư khai báo (VND)",
                     "income": "Thu (VND)",
                     "expense": "Chi (VND)",
-                    "transferIn": "Chuyển đến (VND)",
-                    "transferOut": "Chuyển đi (VND)",
-                    "transfers": "Chuyển quỹ (VND)",
                     "closing": "Số dư cuối kỳ (VND)"
                 }
             },
@@ -1192,7 +1159,9 @@
                 "income": "Thu",
                 "expense": "Chi",
                 "note": "Số liệu chi tiết ở bảng “Theo tháng”.",
-                "byFundTitle": "Thu chi theo từng quỹ"
+                "byFundTitle": "Thu chi theo từng quỹ",
+                "compareTitle": "So sánh các quỹ",
+                "closing": "Số dư cuối kỳ: {amount}"
             },
             "voided": {
                 "title": "Bút toán đã hủy",
@@ -1265,7 +1234,6 @@
             "network": "Không kết nối được máy chủ. Dữ liệu bạn nhập vẫn còn: hãy kiểm tra kết nối rồi thử lại.",
             "reasonRequired": "Hãy ghi lý do.",
             "donorIncomeOnly": "Chỉ khoản thu mới có người dâng.",
-            "transferSame": "Hãy chọn quỹ hoặc tài khoản tiền khác để chuyển đến.",
             "purposeRequired": "Hãy ghi số tiền dùng vào việc gì.",
             "ownRequest": "Cần người khác duyệt đề nghị của bạn.",
             "fileTooLarge": "File lớn hơn 10 MB.",
@@ -1277,7 +1245,6 @@
         "tabs": {
             "label": "Các mục tài chính",
             "overview": "Tổng quan",
-            "ledger": "Sổ quỹ",
             "reports": "Báo cáo",
             "settings": "Cài đặt"
         }

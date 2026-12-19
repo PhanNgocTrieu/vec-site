@@ -769,7 +769,7 @@
     "Finance": {
         "overview": {
             "title": "Finance overview",
-            "intro": "Income, spending and balances of each fund. Each entry, its donor and its receipts are in the Ledger.",
+            "intro": "The funds and their balances. Open a fund to see the money in and out of it.",
             "yearNav": "Choose a year",
             "previousYear": "Previous year",
             "nextYear": "Next year",
@@ -780,21 +780,13 @@
             "expense": "Spending in {year}",
             "fundsTitle": "Funds",
             "fundsCaption": "Income, spending and balance of each fund this year",
-            "monthsTitle": "By month and quarter",
-            "monthsCaption": "Income, spending and balance by month, with quarter totals",
-            "fundFilter": "Show one fund",
-            "allFunds": "All funds",
             "columns": {
                 "fund": "Fund",
-                "period": "Month",
                 "income": "Income (VND)",
                 "expense": "Spending (VND)",
-                "balance": "Balance (VND)",
-                "balanceEnd": "Balance at month end (VND)"
+                "balance": "Balance (VND)"
             },
-            "quarter": "Quarter {quarter}",
             "amountsNote": "Income and spending since the start of the year.",
-            "summaryOnly": "Transfers between funds change balances but are not counted as income or spending.",
             "emptyTitle": "No funds yet",
             "emptyBody": "The Head Unit or the Core Team adds the church's funds in Finance settings."
         },
@@ -893,23 +885,17 @@
             }
         },
         "ledger": {
-            "title": "Ledger",
-            "intro": "Every income, expense and transfer, month by month. Voided entries stay, struck through, and do not count.",
+            "title": "Finance overview",
             "add": "Record income or expense",
-            "transfer": "Transfer",
             "newTitle": "Record income or expense",
             "editTitle": "Correct the entry",
             "entry": "Ledger entry",
-            "transferTitle": "Transfer money",
-            "transferIntro": "Between two funds, two money accounts, or both. For example, cash paid into the bank.",
             "balances": {
-                "funds": "Balance by fund",
                 "accounts": "Balance by money account"
             },
             "filters": {
                 "label": "Filter the ledger",
                 "month": "Month",
-                "fund": "Fund",
                 "account": "Money account",
                 "kind": "Kind",
                 "all": "All",
@@ -926,17 +912,13 @@
                 "kind": "Kind",
                 "category": "Category",
                 "donor": "Given by",
-                "from": "From",
-                "to": "To",
                 "source": "Comes from",
                 "recordedBy": "Recorded"
             },
             "kind": {
                 "income": "Income",
                 "expense": "Expense",
-                "opening": "Opening balance",
-                "transfer_out": "Transfer out",
-                "transfer_in": "Transfer in"
+                "opening": "Opening balance"
             },
             "donor": "Given by {name}",
             "voided": "Voided",
@@ -976,24 +958,10 @@
                     "confirm": "Record anyway"
                 }
             },
-            "transferForm": {
-                "date": "Date",
-                "from": "From",
-                "to": "To",
-                "fromFund": "From fund",
-                "fromAccount": "From money account",
-                "toFund": "To fund",
-                "toAccount": "To money account",
-                "amount": "Amount (VND)",
-                "amountHint": "Whole đồng, for example 1.500.000.",
-                "description": "Description (optional)",
-                "submit": "Record transfer"
-            },
             "void": {
                 "button": "Void",
                 "title": "Void this entry?",
                 "body": "It stays in the ledger, struck through with your reason, and stops counting. This cannot be undone.",
-                "bodyTransfer": "Both sides of the transfer are voided. They stay in the ledger, struck through with your reason. This cannot be undone.",
                 "reason": "Reason",
                 "cancel": "Cancel",
                 "confirm": "Void"
@@ -1012,9 +980,11 @@
                 "saved": "Entry saved.",
                 "voided": "Entry voided.",
                 "receipt": "Receipt added.",
-                "transferred": "Transfer recorded.",
                 "savedNoFile": "Entry saved, but the receipt could not be attached. Check the file type and size, then add it below."
-            }
+            },
+            "fundIntro": "Money in and out of this fund only. A move to or from another fund is written in the description.",
+            "fundBalance": "Balance of this fund",
+            "monthTotals": "This month: income {income}, expense {expense}. Voided entries are not counted."
         },
         "requests": {
             "title": "Expense requests",
@@ -1160,9 +1130,6 @@
                     "openingEntries": "Opening entries (VND)",
                     "income": "Income (VND)",
                     "expense": "Spending (VND)",
-                    "transferIn": "Transfers in (VND)",
-                    "transferOut": "Transfers out (VND)",
-                    "transfers": "Transfers (VND)",
                     "closing": "Closing balance (VND)"
                 }
             },
@@ -1192,7 +1159,9 @@
                 "income": "Income",
                 "expense": "Spending",
                 "note": "The same numbers are in the table “By month”.",
-                "byFundTitle": "Income and expense by fund"
+                "byFundTitle": "Income and expense by fund",
+                "compareTitle": "Funds compared",
+                "closing": "Closing balance: {amount}"
             },
             "voided": {
                 "title": "Voided entries",
@@ -1265,7 +1234,6 @@
             "network": "Could not reach the server. Your entries are still here: check the connection and try again.",
             "reasonRequired": "Give a reason.",
             "donorIncomeOnly": "Only income has a giver.",
-            "transferSame": "Choose a different fund or money account to move to.",
             "purposeRequired": "Say what the money is for.",
             "ownRequest": "Someone else must review your request.",
             "fileTooLarge": "The file is larger than 10 MB.",
@@ -1277,7 +1245,6 @@
         "tabs": {
             "label": "Finance sections",
             "overview": "Overview",
-            "ledger": "Ledger",
             "reports": "Reports",
             "settings": "Settings"
         }

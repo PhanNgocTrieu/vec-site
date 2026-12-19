@@ -19,11 +19,11 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /**
  * Correct an income or expense (006 US4); the audit log keeps before
- * and after. Transfers, opening balances and voided rows are not edited.
+ * and after. Opening balances and voided rows are not edited.
  */
 export default async function EditTransactionPage({
     params,
-}: PageProps<"/admin/finance/ledger/[id]/edit">) {
+}: PageProps<"/admin/finance/entries/[id]/edit">) {
     await requirePermission("finance.record");
     const { id } = await params;
     if (!z.uuid().safeParse(id).success) notFound();
@@ -53,10 +53,15 @@ export default async function EditTransactionPage({
             <PageHeader
                 title={t("editTitle")}
                 crumbs={[
-                    { label: t("title"), href: "/admin/finance/ledger" },
+                    {
+                        label:
+                            choices.funds.find((f) => f.id === tx.fund_id)
+                                ?.name ?? t("title"),
+                        href: `/admin/finance?fund=${tx.fund_id}`,
+                    },
                     {
                         label: t("entry"),
-                        href: `/admin/finance/ledger/${tx.id}`,
+                        href: `/admin/finance/entries/${tx.id}`,
                     },
                 ]}
             />

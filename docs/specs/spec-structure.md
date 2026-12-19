@@ -1,6 +1,7 @@
 # Website cho Hội Thánh (Vision English Church)
 
 > Trạng thái: **bản nháp v0.3 (2026-12-17), chờ chủ dự án duyệt.** Nhánh: `Whole-restructuring`.
+> v0.6 (2026-12-19): tài chính theo từng quỹ, không có sổ cái chung và không có chuyển quỹ (quyết định 27).
 > v0.5 (2026-12-18): lưu giữ dữ liệu: xóa hồ sơ thành viên đã ngừng sinh hoạt 1 năm, nhật ký giữ 6 tháng rồi tải về và xóa bằng tay, quỹ không xóa (quyết định 24–26).
 > v0.4: chốt hết câu hỏi mục 9: Events chỉ ở Management; giữ `/admin/account`; nút vi/en ở thanh bên; Users chỉ xóa khỏi danh sách (không khóa).
 > v0.3: đưa các câu trả lời của chủ dự án (mục 9) vào thân tài liệu: xóa hẳn tính năng cũ, public "coming soon", bỏ Settings → Database, Users khóa và xóa, Meetings gộp vào Documents, Events tách hai vai trò.
@@ -132,7 +133,7 @@ Chỉ gồm các mục dưới đây. Mỗi mục ghi trạng thái so với cod
 |---|---|---|
 | **Members** | Tất cả thành viên trong Hội Thánh. **Xóa hồ sơ** người đã ngừng sinh hoạt từ 1 năm trở lên (quyết định 24) | [có sẵn] `/admin/people`; xóa hồ sơ [mới] |
 | **Ban lãnh đạo (Leader Team)** | Quản lý thông tin ban lãnh đạo: Head Unit, Core Team và Staffs; là thành viên được bổ nhiệm vai trò khác (phần Roles); quản lý danh sách thông tin về vai trò của các staff | [có sẵn] `/admin/leaders` |
-| **Quỹ** | Quỹ tự trị, Quỹ truyền giáo, Quỹ kêu gọi; nhập xuất In/Out theo từng quỹ, có **người dâng** và **biên nhận** (chứng từ); xuất báo cáo quỹ kèm diagram/chart. Không có bình luận, duyệt báo cáo | [có sẵn] `/admin/finance` (sổ thu chi, báo cáo, biểu đồ theo quỹ trong báo cáo quý/năm và bản in PDF) |
+| **Quỹ** | Quỹ tự trị, Quỹ truyền giáo, Quỹ kêu gọi; menu một mục Tài chính, ba thẻ: Tổng quan (danh sách quỹ và số dư; bấm một quỹ để xem tiền vào/ra của riêng quỹ đó), Báo cáo (biểu đồ theo quỹ), Cài đặt (quản lý quỹ, tài khoản tiền, loại thu chi, số dư đầu kỳ); nhập xuất In/Out theo từng quỹ, có **người dâng** và **biên nhận** (chứng từ); xuất báo cáo quỹ kèm diagram/chart. Không có bình luận, duyệt báo cáo | [có sẵn] `/admin/finance` (sổ thu chi, báo cáo, biểu đồ theo quỹ trong báo cáo quý/năm và bản in PDF) |
 | **Departments** | Quản trị thành viên ban ngành: Worship Team, Media Team, Translating Team, Treasurer Team (thông tin, **giờ nhóm** của từng ban); ban mới được thêm vào khi tạo ở Functions → Departments. Một người tham gia bao nhiêu ban cũng được. Không có kế hoạch riêng: dùng Events | [có sẵn] `/admin/departments` |
 | **Events** | Quản lý sự kiện diễn ra (thêm, xóa, sửa): tạo nội dung, quản lý danh sách. Không có đăng ký tham dự | [có sẵn] `/admin/events` |
 | **Cell groups** | Quản lý danh sách nhóm nhỏ, **giờ nhóm** của từng nhóm. Một người tham gia bao nhiêu nhóm cũng được | [có sẵn] `/admin/cell-groups` |
@@ -369,3 +370,7 @@ tests/unit/                           # [bỏ]
 Lưu ý thêm mục Documents bao gồm 2 cái:
 - các văn bản của Hội Thánh
 - các bản ghi được tạo
+
+### Chốt 2026-12-19
+
+27. **Tài chính theo từng quỹ**: không có sổ cái chung của mọi quỹ. Thẻ Tổng quan liệt kê các quỹ và số dư; bấm một quỹ thì cùng trang đổi sang danh sách thu/chi của riêng quỹ đó. **Bỏ chức năng chuyển quỹ**: chuyển tiền giữa các quỹ chỉ ghi trong nội dung của bút toán thu/chi. Báo cáo có biểu đồ so sánh các quỹ; Cài đặt giữ quỹ, tài khoản tiền, loại thu chi, số dư đầu kỳ.

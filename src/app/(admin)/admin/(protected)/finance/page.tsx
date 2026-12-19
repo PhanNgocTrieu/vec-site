@@ -31,7 +31,8 @@ import { formatVnd, formatVndNumber } from "@/lib/finance/money";
 import { todayInVietnam, yearParam } from "@/lib/finance/periods";
 import { summarize } from "@/lib/finance/summary";
 import { createClient } from "@/lib/supabase/server";
-import { cn } from "@/lib/utils";
+import { FundDetail } from "./FundDetail";
+import { ledgerChoices } from "./entries/data";
 
 // Admin pages render per request (see the admin layout).
 export const instant = false;
@@ -42,16 +43,27 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * Finance overview: totals by fund, month and quarter (finance.view), read through
- * finance_summary(). Entries, donors and receipts are in the ledger.
+ * Finance overview (finance.view): the funds with their balances, read through
+ * finance_summary(). Picking a fund (`?fund=`) turns the page into that fund's money in
+ * and out (FundDetail); there is no view that mixes the funds.
  */
 export default async function FinanceOverviewPage({
     searchParams,
 }: PageProps<"/admin/finance">) {
-    await requirePermission("finance.view");
+    const user = await requirePermission("finance.view");
     const t = await getTranslations("Finance.overview");
     const locale = await getLocale();
     const params = await searchParams;
+
+    const fundParam = Array.isArray(params.fund) ? params.fund[0] : params.fund;
+    if (fundParam) {
+        const { funds } = await ledgerChoices(locale);
+        if (funds.some((f) => f.id === fundParam)) {
+            return (
+                <FundDetail user={user} fundId={fundParam} params={params} />
+            );
+        }
+    }
 
     const today = todayInVietnam();
     const thisYear = Number(today.slice(0, 4));
@@ -65,11 +77,7 @@ export default async function FinanceOverviewPage({
     });
     if (error) throw error;
 
-    const fundParam = Array.isArray(params.fund) ? params.fund[0] : params.fund;
-    const fundId = data.some((r) => r.fund_id === fundParam)
-        ? fundParam
-        : undefined;
-    const s = summarize(data, lastMonth, locale, fundId);
+    const s = summarize(data, lastMonth, locale);
 
     const money = (n: number) => formatVnd(n, locale);
     const number = (n: number) => formatVndNumber(n, locale);
@@ -78,8 +86,8 @@ export default async function FinanceOverviewPage({
             month: "long",
             timeZone: "UTC",
         }).format(new Date(`${month}T00:00:00Z`));
-    const href = (y: number, fund?: string) =>
-        `/admin/finance?year=${y}${fund ? `&fund=${fund}` : ""}`;
+    const href = (y: number) => `/admin/finance?year=${y}`;
+    const fundHref = (id: string) => `/admin/finance?fund=${id}`;
     const balanceNote =
         year === thisYear
             ? t("balanceToday", {
@@ -93,10 +101,7 @@ export default async function FinanceOverviewPage({
     const yearNav = (
         <nav aria-label={t("yearNav")} className="flex items-center gap-1">
             <Button asChild variant="outline" size="icon">
-                <Link
-                    href={href(year - 1, fundId)}
-                    aria-label={t("previousYear")}
-                >
+                <Link href={href(year - 1)} aria-label={t("previousYear")}>
                     <ChevronLeft aria-hidden />
                 </Link>
             </Button>
@@ -105,10 +110,7 @@ export default async function FinanceOverviewPage({
             </span>
             {year < thisYear ? (
                 <Button asChild variant="outline" size="icon">
-                    <Link
-                        href={href(year + 1, fundId)}
-                        aria-label={t("nextYear")}
-                    >
+                    <Link href={href(year + 1)} aria-label={t("nextYear")}>
                         <ChevronRight aria-hidden />
                     </Link>
                 </Button>
@@ -143,30 +145,6 @@ export default async function FinanceOverviewPage({
             </div>
         );
     }
-
-    const fundFilter = (
-        <ul className="flex flex-wrap gap-2" aria-label={t("fundFilter")}>
-            {[{ id: undefined, name: t("allFunds") }, ...s.funds].map((f) => {
-                const current = f.id === fundId;
-                return (
-                    <li key={f.id ?? "all"}>
-                        <Link
-                            href={href(year, f.id)}
-                            aria-current={current ? "true" : undefined}
-                            className={cn(
-                                "inline-flex min-h-9 items-center rounded-full border px-3 text-sm font-medium",
-                                current
-                                    ? "bg-primary text-primary-foreground border-primary"
-                                    : "border-line text-ink hover:bg-muted",
-                            )}
-                        >
-                            {f.name}
-                        </Link>
-                    </li>
-                );
-            })}
-        </ul>
-    );
 
     return (
         <div className="flex flex-col gap-6">
@@ -222,7 +200,12 @@ export default async function FinanceOverviewPage({
                             {s.funds.map((f) => (
                                 <TableRow key={f.id} data-fund={f.id}>
                                     <TableCell className="font-medium">
-                                        {f.name}
+                                        <Link
+                                            href={fundHref(f.id)}
+                                            className="underline-offset-4 hover:underline"
+                                        >
+                                            {f.name}
+                                        </Link>
                                     </TableCell>
                                     <TableCell className="tabular text-right">
                                         {number(f.income)}
@@ -243,7 +226,12 @@ export default async function FinanceOverviewPage({
                         {s.funds.map((f) => (
                             <RowCard key={f.id}>
                                 <p className="text-ink font-semibold">
-                                    {f.name}
+                                    <Link
+                                        href={fundHref(f.id)}
+                                        className="underline-offset-4 hover:underline"
+                                    >
+                                        {f.name}
+                                    </Link>
                                 </p>
                                 <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
                                     <dt className="text-ink-muted">
@@ -271,104 +259,6 @@ export default async function FinanceOverviewPage({
                 }
                 footer={
                     <p className="text-ink-muted text-sm">{t("amountsNote")}</p>
-                }
-            />
-
-            <DataTableCard
-                headingId="finance-months"
-                title={t("monthsTitle")}
-                tools={fundFilter}
-                table={
-                    <Table>
-                        <caption className="sr-only">
-                            {t("monthsCaption")}
-                        </caption>
-                        <TableHeader>
-                            <TableRow>
-                                <TableHead>{t("columns.period")}</TableHead>
-                                <TableHead className="text-right">
-                                    {t("columns.income")}
-                                </TableHead>
-                                <TableHead className="text-right">
-                                    {t("columns.expense")}
-                                </TableHead>
-                                <TableHead className="text-right">
-                                    {t("columns.balanceEnd")}
-                                </TableHead>
-                            </TableRow>
-                        </TableHeader>
-                        <TableBody>
-                            {s.quarters.flatMap((q) => [
-                                ...q.months.map((m) => (
-                                    <TableRow key={m.month}>
-                                        <TableCell>
-                                            {monthName(m.month)}
-                                        </TableCell>
-                                        <TableCell className="tabular text-right">
-                                            {number(m.income)}
-                                        </TableCell>
-                                        <TableCell className="tabular text-right">
-                                            {number(m.expense)}
-                                        </TableCell>
-                                        <TableCell className="tabular text-right">
-                                            {number(m.balance)}
-                                        </TableCell>
-                                    </TableRow>
-                                )),
-                                <TableRow
-                                    key={`q${q.quarter}`}
-                                    className="bg-muted/60 font-semibold"
-                                >
-                                    <TableCell>
-                                        {t("quarter", { quarter: q.quarter })}
-                                    </TableCell>
-                                    <TableCell className="tabular text-right">
-                                        {number(q.income)}
-                                    </TableCell>
-                                    <TableCell className="tabular text-right">
-                                        {number(q.expense)}
-                                    </TableCell>
-                                    <TableCell className="tabular text-right">
-                                        {number(q.balance)}
-                                    </TableCell>
-                                </TableRow>,
-                            ])}
-                        </TableBody>
-                    </Table>
-                }
-                cards={
-                    <RowCards>
-                        {s.quarters.map((q) => (
-                            <RowCard key={q.quarter}>
-                                <p className="text-ink font-semibold">
-                                    {t("quarter", { quarter: q.quarter })}
-                                </p>
-                                <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
-                                    <dt className="text-ink-muted">
-                                        {t("columns.income")}
-                                    </dt>
-                                    <dd className="tabular text-right">
-                                        {money(q.income)}
-                                    </dd>
-                                    <dt className="text-ink-muted">
-                                        {t("columns.expense")}
-                                    </dt>
-                                    <dd className="tabular text-right">
-                                        {money(q.expense)}
-                                    </dd>
-                                    <dt className="text-ink-muted">
-                                        {t("columns.balanceEnd")}
-                                    </dt>
-                                    <dd className="tabular text-right font-semibold">
-                                        {money(q.balance)}
-                                    </dd>
-                                </dl>
-                            </RowCard>
-                        ))}
-                    </RowCards>
-                }
-                footer={
-                    <p className="text-ink-muted text-sm">{t("summaryOnly")}</p>
                 }
             />
         </div>

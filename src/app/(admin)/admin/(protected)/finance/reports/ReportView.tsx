@@ -144,14 +144,9 @@ export async function ReportView({
             timeZone: "UTC",
         }).format(new Date(`${month}T00:00:00Z`));
 
-    // On screen: opening entries count in the opening balance and transfers are one net
-    // column, so the table fits beside the menu. The Excel file has every column.
+    // On screen: opening entries count in the opening balance, so the table fits beside
+    // the menu. The Excel file has every column.
     type Line = Report["total"];
-    const signed = (n: number) =>
-        new Intl.NumberFormat(locale === "vi" ? "vi-VN" : "en-US", {
-            maximumFractionDigits: 0,
-            signDisplay: "exceptZero",
-        }).format(n);
     const fundColumns: {
         key: string;
         label: string;
@@ -172,15 +167,6 @@ export async function ReportView({
             label: t("funds.columns.expense"),
             value: (l) => number(l.expense),
         },
-        ...(report.hasTransfers
-            ? [
-                  {
-                      key: "transfers",
-                      label: t("funds.columns.transfers"),
-                      value: (l: Line) => signed(l.transferIn - l.transferOut),
-                  },
-              ]
-            : []),
         {
             key: "closing",
             label: t("funds.columns.closing"),
@@ -483,6 +469,97 @@ export async function ReportView({
         </section>
     );
 
+    // Every fund side by side (all periods, first on the page): income and expense as
+    // bars on one scale, the closing balance beside the name. The figures are written next
+    // to each bar, so the bars are hidden from screen readers.
+    const maxFund = Math.max(
+        1,
+        ...report.funds.flatMap((f) => [f.income, f.expense]),
+    );
+    const barWidth = (value: number) =>
+        value > 0 ? `max(2px, ${(value / maxFund) * 100}%)` : "0";
+    const compare = report.funds.length > 0 && (
+        <section
+            aria-labelledby="report-compare"
+            className={cn(
+                "flex flex-col gap-4",
+                !print &&
+                    "border-line bg-surface shadow-card rounded-card border p-4 md:px-6",
+            )}
+        >
+            <h2
+                id="report-compare"
+                className="font-heading text-heading text-xl font-semibold"
+            >
+                {t("chart.compareTitle")}
+            </h2>
+            <ul aria-hidden className="flex flex-wrap gap-4 text-sm">
+                <li className="flex items-center gap-2">
+                    <span
+                        data-print="color"
+                        className="bg-chart-1 size-3 rounded-sm"
+                    />
+                    {t("chart.income")}
+                </li>
+                <li className="flex items-center gap-2">
+                    <span
+                        data-print="color"
+                        className="bg-chart-2 size-3 rounded-sm"
+                    />
+                    {t("chart.expense")}
+                </li>
+            </ul>
+            <ul className="flex flex-col gap-5">
+                {report.funds.map((f) => (
+                    <li
+                        key={f.id}
+                        data-fund-bars={f.id}
+                        className="flex break-inside-avoid flex-col gap-2"
+                    >
+                        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
+                            <span className="text-ink font-medium">
+                                {fundLabel(f)}
+                            </span>
+                            <span className="text-ink-muted tabular text-sm">
+                                {t("chart.closing", {
+                                    amount: money(f.closing),
+                                })}
+                            </span>
+                        </div>
+                        {(
+                            [
+                                ["income", f.income, "bg-chart-1"],
+                                ["expense", f.expense, "bg-chart-2"],
+                            ] as const
+                        ).map(([key, value, colour]) => (
+                            <div
+                                key={key}
+                                className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3"
+                            >
+                                <div
+                                    aria-hidden
+                                    className="bg-muted h-3 overflow-hidden rounded-sm"
+                                >
+                                    <div
+                                        data-print="color"
+                                        className={cn(
+                                            "h-full rounded-sm",
+                                            colour,
+                                        )}
+                                        style={{ width: barWidth(value) }}
+                                    />
+                                </div>
+                                <span className="tabular min-w-36 text-right text-sm">
+                                    {t(`chart.${key}`)}: {money(value)}
+                                </span>
+                            </div>
+                        ))}
+                    </li>
+                ))}
+            </ul>
+        </section>
+    );
+
     const categoryTable = (
         direction: "income" | "expense",
         lines: Report["income"],
@@ -633,9 +710,10 @@ export async function ReportView({
 
     return (
         <div className="flex flex-col gap-6">
-            {funds}
+            {compare}
             {chart}
             {byFund}
+            {funds}
             {months}
             <div className="grid gap-6 lg:grid-cols-2">
                 {categoryTable("income", report.income)}

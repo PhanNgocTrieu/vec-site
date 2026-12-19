@@ -58,23 +58,31 @@ test("Staff see the totals of each fund, and the finance entries of the menu", a
         await expect(tabs.getByRole("link", { name: "Settings" })).toHaveCount(
             0,
         );
-        await expect(tabs.getByRole("link", { name: "Ledger" })).toBeVisible();
+        await expect(tabs.getByRole("link", { name: "Reports" })).toBeVisible();
     }
 
-    // Totals only here: entries and donors are in the ledger.
+    // The list shows totals only; entries and donors are inside one fund.
     await expect(page.getByText("Bank transfer gift (fake)")).toHaveCount(0);
 
-    // One fund at a time, by month and quarter.
-    await page.getByRole("link", { name: "Missions fund (fake)" }).click();
+    // Opening a fund swaps the list for that fund's own money in and out.
+    await page
+        .getByRole("link", { name: "Missions fund (fake)" })
+        .locator("visible=true")
+        .first()
+        .click();
     await expect(page).toHaveURL(/fund=eeeeeeee-0000-4000-8000-000000000102/);
     await expect(
-        page.getByRole("link", { name: "Missions fund (fake)" }),
-    ).toHaveAttribute("aria-current", "true");
-    await expect(
-        mobile
-            ? page.getByRole("listitem").filter({ hasText: /^Quarter 4/ })
-            : page.getByRole("row", { name: /^Quarter 4 / }),
+        page.getByRole("heading", { level: 1, name: "Missions fund (fake)" }),
     ).toBeVisible();
+    // The fake entries are in November 2026.
+    await page.goto(
+        "/admin/finance?fund=eeeeeeee-0000-4000-8000-000000000102&month=2026-11",
+    );
+    await expect(
+        page.getByText("Sunday service (fake)").locator("visible=true").first(),
+    ).toBeVisible();
+    await expect(page.getByText("Electricity and water (fake)")).toHaveCount(0);
+    await expect(page.getByTestId("month-totals")).toBeVisible();
 });
 
 test("Personnel see the totals and move between years", async ({
@@ -204,12 +212,11 @@ test("finance is one menu entry with tabs; Settings only for those who manage fu
     await page.goto("/admin/finance");
     const menu = page.getByRole("navigation", { name: "Admin menu" }).first();
     // One entry for finance, not one per page.
-    for (const name of ["Ledger", "Reports", "Finance settings"])
+    for (const name of ["Reports", "Finance settings"])
         await expect(menu.getByRole("link", { name })).toHaveCount(0);
     const tabs = page.getByRole("navigation", { name: "Finance sections" });
     await expect(tabs.getByRole("link")).toHaveText([
         "Overview",
-        "Ledger",
         "Reports",
         "Settings",
     ]);
@@ -219,16 +226,16 @@ test("finance is one menu entry with tabs; Settings only for those who manage fu
     );
 
     // A tab opens its page and is the only one marked; the menu entry stays marked.
-    await tabs.getByRole("link", { name: "Ledger" }).click();
-    await expect(page).toHaveURL(/\/admin\/finance\/ledger$/);
-    await expect(tabs.locator('[aria-current="page"]')).toHaveText("Ledger");
+    await tabs.getByRole("link", { name: "Reports" }).click();
+    await expect(page).toHaveURL(/\/admin\/finance\/reports$/);
+    await expect(tabs.locator('[aria-current="page"]')).toHaveText("Reports");
     await expect(menu.getByRole("link", { name: "Finance" })).toHaveAttribute(
         "aria-current",
         "page",
     );
-    // A page under a tab keeps that tab marked.
-    await page.goto("/admin/finance/ledger/new");
-    await expect(tabs.locator('[aria-current="page"]')).toHaveText("Ledger");
+    // Entry pages belong to the Overview tab (a fund's detail).
+    await page.goto("/admin/finance/entries/new");
+    await expect(tabs.locator('[aria-current="page"]')).toHaveText("Overview");
     await page.goto("/admin/finance/settings");
     await expect(tabs.locator('[aria-current="page"]')).toHaveText("Settings");
 
@@ -241,6 +248,6 @@ test("finance is one menu entry with tabs; Settings only for those who manage fu
         staffPage
             .getByRole("navigation", { name: "Finance sections" })
             .getByRole("link"),
-    ).toHaveText(["Overview", "Ledger", "Reports"]);
+    ).toHaveText(["Overview", "Reports"]);
     await staff.close();
 });

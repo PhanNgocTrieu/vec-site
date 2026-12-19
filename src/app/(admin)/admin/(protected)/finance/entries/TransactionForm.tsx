@@ -122,7 +122,7 @@ export function TransactionForm({
                     : txId
                       ? "saved"
                       : "added";
-                router.push(`/admin/finance/ledger/${id}?done=${done}`);
+                router.push(`/admin/finance/entries/${id}?done=${done}`);
             } catch {
                 setError("network");
             }

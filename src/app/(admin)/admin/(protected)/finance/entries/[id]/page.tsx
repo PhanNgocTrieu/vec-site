@@ -26,23 +26,16 @@ export async function generateMetadata(): Promise<Metadata> {
     return { title: t("entry") };
 }
 
-const DONE = [
-    "added",
-    "saved",
-    "savedNoFile",
-    "voided",
-    "receipt",
-    "transferred",
-] as const;
+const DONE = ["added", "saved", "savedNoFile", "voided", "receipt"] as const;
 
 /**
  * One ledger entry (006 US4, US5): what, when, where, who gave, the receipt, and where it
- * came from (an expense request, the other half of a transfer). Someone with finance.record corrects
- * it, adds a receipt, or voids it with a reason.
+ * came from (an expense request). Someone with finance.record corrects it, adds a
+ * receipt, or voids it with a reason.
  */
 export default async function LedgerEntryPage({
     params,
-}: PageProps<"/admin/finance/ledger/[id]">) {
+}: PageProps<"/admin/finance/entries/[id]">) {
     const user = await requirePermission("finance.view");
     const { id } = await params;
     if (!z.uuid().safeParse(id).success) notFound();
@@ -59,17 +52,9 @@ export default async function LedgerEntryPage({
     if (error) throw error;
     if (!tx) notFound();
 
-    const [choices, donors, pair, request, names, fileUrl] = await Promise.all([
+    const [choices, donors, request, names, fileUrl] = await Promise.all([
         ledgerChoices(locale),
         donorNames([tx.donor_person_id]),
-        tx.transfer_id
-            ? supabase
-                  .from("finance_transactions")
-                  .select("id, kind, fund_id, account_id")
-                  .eq("transfer_id", tx.transfer_id)
-                  .neq("id", tx.id)
-                  .maybeSingle()
-            : Promise.resolve({ data: null, error: null }),
         supabase
             .from("expense_requests")
             .select("id, purpose")
@@ -84,7 +69,7 @@ export default async function LedgerEntryPage({
             ? financeFileUrl(supabase, tx.attachment_path)
             : Promise.resolve(null),
     ]);
-    for (const r of [pair, request, names]) if (r.error) throw r.error;
+    for (const r of [request, names]) if (r.error) throw r.error;
     const nameOf = new Map((names.data ?? []).map((n) => [n.id, n.full_name]));
     const who = (uid: string | null) =>
         (uid && nameOf.get(uid)) || t("someone");
@@ -105,12 +90,6 @@ export default async function LedgerEntryPage({
         facts.push([t("columns.category"), categoryById.get(tx.category_id)]);
     if (tx.donor_person_id) {
         facts.push([t("columns.donor"), donors.get(tx.donor_person_id) ?? "—"]);
-    }
-    if (pair.data) {
-        facts.push([
-            tx.kind === "transfer_out" ? t("columns.to") : t("columns.from"),
-            `${fundById.get(pair.data.fund_id)} · ${accountById.get(pair.data.account_id)}`,
-        ]);
     }
     if (request.data) {
         facts.push([
@@ -139,7 +118,12 @@ export default async function LedgerEntryPage({
         <section className="flex max-w-3xl flex-col gap-6">
             <PageHeader
                 title={tx.description || t(`kind.${tx.kind}`)}
-                crumbs={[{ label: t("title"), href: "/admin/finance/ledger" }]}
+                crumbs={[
+                    {
+                        label: fundById.get(tx.fund_id) ?? t("title"),
+                        href: `/admin/finance?fund=${tx.fund_id}`,
+                    },
+                ]}
                 meta={
                     tx.voided_at ? (
                         <StatusBadge
@@ -152,7 +136,7 @@ export default async function LedgerEntryPage({
                 actions={
                     editable && (
                         <Button asChild variant="outline" className="h-10 px-4">
-                            <Link href={`/admin/finance/ledger/${tx.id}/edit`}>
+                            <Link href={`/admin/finance/entries/${tx.id}/edit`}>
                                 {t("edit")}
                             </Link>
                         </Button>
@@ -242,11 +226,7 @@ export default async function LedgerEntryPage({
 
             {record && !tx.voided_at && (
                 <div>
-                    <VoidEntry
-                        id={tx.id}
-                        version={tx.version}
-                        transfer={!!tx.transfer_id}
-                    />
+                    <VoidEntry id={tx.id} version={tx.version} />
                 </div>
             )}
         </section>

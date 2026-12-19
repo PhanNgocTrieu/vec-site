@@ -157,23 +157,6 @@ export const transactionSchema = z
     });
 export type TransactionInput = z.input<typeof transactionSchema>;
 
-/** A move between two funds, two money accounts, or both (006 US4, plan D2). */
-export const transferSchema = z
-    .object({
-        occurredOn: isoDate,
-        fromFundId: z.uuid("fundRequired"),
-        fromAccountId: z.uuid("accountRequired"),
-        toFundId: z.uuid("fundRequired"),
-        toAccountId: z.uuid("accountRequired"),
-        amount: vndAmount,
-        description: name(NOTE_MAX),
-    })
-    .refine(
-        (v) => v.fromFundId !== v.toFundId || v.fromAccountId !== v.toAccountId,
-        { message: "transferSame", path: ["toFundId"] },
-    );
-export type TransferInput = z.input<typeof transferSchema>;
-
 /** An expense request (006 US7): what for, about how much, for which group. */
 export const expenseRequestSchema = z.object({
     purpose: z
