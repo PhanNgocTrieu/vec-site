@@ -27,6 +27,11 @@ flowchart LR
         POST[Post]
         MIN[Ministries]
         RES[Resources]
+        HOME[Home Page]
+        ABOUT[About Us]
+        VISIT[Visit Us]
+        CONT[Contact]
+        PEV[Events - cong khai]
     end
     subgraph Invoice
         INV[Invoice]
@@ -61,6 +66,13 @@ flowchart LR
     DEP --> MIN
     USR --> PERM
     POST -.-> PUB
+    HOME -.-> PUB
+    ABOUT -.-> PUB
+    VISIT -.-> PUB
+    CONT -.-> PUB
+    PEV -.-> PUB
+    PEV -.noi bat.-> HOME
+    VISIT -.thong tin Hoi Thanh.-> CONT
     MIN -.-> PUB
     RES -.-> PUB
     DASH --> FIN
@@ -69,7 +81,7 @@ flowchart LR
     DASH --> MEM
 ```
 
-Nét liền: dùng dữ liệu của nhau. Nét chấm: dữ liệu hiển thị trên public (Post, Ministries, Resources hiển thị sau, quyết định 17 và 22; Plans không còn công khai).
+Nét liền: dùng dữ liệu của nhau. Nét chấm: dữ liệu hiển thị trên public (Post, Ministries, Resources, Home Page, About Us, Visit Us, Contact, Events hiển thị sau, quyết định 17, 22 và 43; Plans không còn công khai).
 
 ### Phân biệt tên
 
@@ -236,7 +248,30 @@ Trang `/ministries`, `/ministries/new`, `/ministries/[id]`. Tên và mô tả en
 
 Trang `/resources`, `/resources/sermons/{new,[id]}`, `/resources/books/{new,[id]}`. **Sermons**: tiêu đề en/vi, người giảng, ngày giảng, link video/audio (https), tóm tắt en/vi. **Books**: tên, tác giả, mô tả, link https hoặc file PDF. Bảng `sermons`, `books`.
 
-### 4.4 Calendar (mục riêng ngay dưới Dashboard từ spec v0.7, quyết định 32; mã vẫn ở `calendar/`)
+### 4.4 Home Page, About Us, Visit Us, Contact (khối nội dung)
+
+| Mục | Nội dung |
+|---|---|
+| Trang | `/pages/[page]` với `page` là `home`, `about`, `visit`, `contact` (`pages/[page]/page.tsx`, `actions.ts`) |
+| Chức năng | Mỗi trang là một danh sách **khối nội dung** (tiêu đề và nội dung en/vi, thứ tự, bật/tắt). Nút **+** mở popup thêm khối (`BlockDialog.tsx`); nút bút chì mở popup sửa; xóa qua `ConfirmDelete`. Visit Us có thêm khung **Thông tin Hội Thánh** (`ChurchInfoForm.tsx`): địa chỉ, giờ nhóm en/vi, điện thoại, email, link bản đồ/Facebook/YouTube; một bộ duy nhất cho Visit Us, Contact và footer public (quyết định 44, 45) |
+| Quyền | Xem: `admin.access`; ghi: `content.manage` |
+| Mã | `src/lib/validation/pages.ts` |
+| Dữ liệu | `page_blocks`, `church_info` (một dòng) |
+| Chưa có | Hiển thị trên public, ảnh trong khối (quyết định 49) |
+| Test | `public-pages.spec.ts`, `church-info.exclusive.spec.ts`, pgTAP `12-public-pages` |
+
+### 4.5 Events (sự kiện công khai)
+
+| Mục | Nội dung |
+|---|---|
+| Trang | `/events` (`events/page.tsx`, `EventDialog.tsx`, `actions.ts`) |
+| Chức năng | Sự kiện đưa lên public page: tên và mô tả en/vi, địa điểm, bắt đầu, kết thúc, bản nháp / đăng ngay / hẹn giờ, nổi bật ở trang chủ. Thêm và sửa qua popup, xóa có xác nhận. **Độc lập với Plans và Calendar**; không đăng ký tham dự (quyết định 46) |
+| Quyền | Xem: `admin.access`; ghi: `content.manage` |
+| Dữ liệu | `public_events` |
+| Chưa có | Hiển thị trên public, ảnh bìa (quyết định 49) |
+| Test | `public-pages.spec.ts`, pgTAP `12-public-pages` |
+
+### 4.6 Calendar (mục riêng ngay dưới Dashboard từ spec v0.7, quyết định 32; mã vẫn ở `calendar/`)
 
 | Mục | Nội dung |
 |---|---|
@@ -323,6 +358,8 @@ Song ngữ `/` và `/vi/...`; SEO ở `src/lib/seo.ts`; `pnpm check:launch` li�
 | Plans | `plans.view` | `plans.manage` (PIC: công việc của mình) | `plans`, `plan_tasks`, `plan_subtasks`, `plan_categories` |
 | Documents | `documents.view` | `documents.manage` | `documents`, `document_types` |
 | Post, Ministries, Resources | `admin.access` | `content.manage` | `posts`, `ministries`, `sermons`, `books` |
+| Home Page, About Us, Visit Us, Contact | `admin.access` | `content.manage` | `page_blocks`, `church_info` |
+| Events (công khai) | `admin.access` | `content.manage` | `public_events` |
 | Calendar | `plans.view` hoặc `groups.view` | - (chỉ xem) | `plans`, `groups` |
 | Invoice | `expense_requests.create` hoặc `.review` | tạo: `.create`; duyệt, từ chối: `.review`; chi: `finance.record` | `expense_requests` |
 | Roles | `members.view` | `members.manage` | `church_roles` |

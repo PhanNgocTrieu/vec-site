@@ -1,6 +1,6 @@
 # Sơ đồ quan hệ thực thể (ERD)
 
-> Trạng thái: bản mô tả **hiện trạng** (cập nhật 2026-12-20, theo spec v0.8), lấy từ `supabase/migrations/` đến `20261220100000_plans_v2.sql` (baseline, bỏ chuyển quỹ, loại tài liệu, Plans, Plans v2). Không thêm tính năng: chỗ nào khác với `spec-structure.md` thì ghi ở mục 6.
+> Trạng thái: bản mô tả **hiện trạng** (cập nhật 2026-12-20, theo spec v0.9), lấy từ `supabase/migrations/` đến `20261220140000_public_pages.sql` (baseline, bỏ chuyển quỹ, loại tài liệu, Plans, Plans v2, trang công khai). Không thêm tính năng: chỗ nào khác với `spec-structure.md` thì ghi ở mục 6.
 > Sơ đồ viết bằng Mermaid (GitHub tự vẽ). Khi đổi schema, cập nhật file này cùng migration.
 > Tài liệu liên quan: `architecture.md` (hệ thống), `modules.md` (từng module), `spec-structure.md` (cái cần xây).
 
@@ -13,10 +13,10 @@
 | Kế hoạch | `plans`, `plan_categories`, `plan_tasks`, `plan_subtasks` | Plans, Calendar, Dashboard |
 | Tài chính | `funds`, `money_accounts`, `finance_categories`, `finance_transactions`, `expense_requests` | Quỹ, Invoice |
 | Tài liệu | `documents`, `document_types` | Documents, Functions → Loại tài liệu |
-| Nội dung public | `posts`, `ministries`, `sermons`, `books` | Operation: Post, Ministries, Resources |
+| Nội dung public | `posts`, `ministries`, `sermons`, `books`, `page_blocks`, `church_info`, `public_events` | Operation: Post, Ministries, Resources, Home Page, About Us, Visit Us, Contact, Events |
 | Hệ thống | `audit.log`, `audit.table_permissions`, `contact_rate_limit` | Nhật ký, chống spam form liên hệ |
 
-Tổng cộng 30 bảng của dự án (28 ở schema `public`, 2 ở schema `audit`), chưa kể `auth.users` của Supabase; 4 bucket Storage (`finance-files`, `avatars`, `documents`, `content`). Mọi bảng bật RLS.
+Tổng cộng 33 bảng của dự án (31 ở schema `public`, 2 ở schema `audit`), chưa kể `auth.users` của Supabase; 4 bucket Storage (`finance-files`, `avatars`, `documents`, `content`). Mọi bảng bật RLS.
 
 ## 2. ERD: tài khoản, quyền, tín hữu, nhóm
 
@@ -387,6 +387,7 @@ erDiagram
 - **Invoice** (`expense_requests.status`): `pending → approved | rejected | cancelled`, `approved → paid`. `paid` bắt buộc có `transaction_id`, `paid_at`; `rejected` bắt buộc có lý do; người duyệt khác người đề nghị (`expense_requests_not_own`).
 - **Tên song ngữ**: các bảng có `name_en/name_vi` hoặc `title_en/title_vi` yêu cầu có ít nhất một ngôn ngữ (`*_has_a_name`/`*_has_a_title`). Thiếu bản vi thì public dùng bản en.
 - **Giờ nhóm**: `groups.meeting_*` hoặc cả ba cùng trống, hoặc cả ba cùng có và `meeting_end > meeting_start`.
+- **Trang công khai** (quyết định 43–46): `page_blocks.page` chỉ nhận `home, about, visit, contact`, mỗi khối cần ít nhất một tiêu đề hoặc nội dung; `church_info` chỉ có **một dòng** (`id` luôn `true`), chỉ được sửa, không thêm hay xóa; `public_events` có `ends_at >= starts_at`, `publish_at` trống là bản nháp, `featured` đánh dấu nổi bật ở trang chủ, và **không nối** với `plans`. Link chỉ nhận `https://`. Cả ba bảng: mọi người dùng admin đọc, `content.manage` ghi; `anon` chưa đọc được gì.
 - **Kế hoạch**: `ends_at >= starts_at`; tên bắt buộc (1 đến 150 ký tự), chỉ một tên và một mô tả (không còn bản en/vi). **Trạng thái không lưu**: ứng dụng tính từ tiến độ công việc (0% hoặc chưa có công việc = To Do, 100% = Done, còn lại = In Progress, quyết định 35). Tiến độ công việc có việc nhỏ = số việc nhỏ đã xong; không có việc nhỏ thì theo `plan_tasks.status` (quyết định 31, 37).
 - **Quyền sửa công việc**: người có `plans.manage` sửa mọi thứ; PIC của công việc đổi trạng thái, ghi chú và thêm/sửa/xóa việc nhỏ của công việc mình (`update_my_task()`, `is_task_pic()`). Bảng `plan_tasks` không ghi nhật ký (có ghi chú tự do), chỉ `plans` và `plan_categories` được ghi.
 - **Tài liệu**: loại là dữ liệu (`document_types`), không còn danh sách cố định; loại của tài liệu phải cùng `part` với tài liệu (khóa ngoại ghép `type_id, part`). Chỉ lưu **PDF** (quyết định 33): `file_path` kết thúc `.pdf` (ràng buộc `NOT VALID`, nên dòng cũ còn đọc được).

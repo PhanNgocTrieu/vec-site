@@ -52,6 +52,46 @@ export type Database = {
                 };
                 Relationships: [];
             };
+            church_info: {
+                Row: {
+                    address: string | null;
+                    email: string | null;
+                    facebook_url: string | null;
+                    id: boolean;
+                    map_url: string | null;
+                    phone: string | null;
+                    service_times_en: string | null;
+                    service_times_vi: string | null;
+                    updated_at: string;
+                    youtube_url: string | null;
+                };
+                ComputedFields: never;
+                Insert: {
+                    address?: string | null;
+                    email?: string | null;
+                    facebook_url?: string | null;
+                    id?: boolean;
+                    map_url?: string | null;
+                    phone?: string | null;
+                    service_times_en?: string | null;
+                    service_times_vi?: string | null;
+                    updated_at?: string;
+                    youtube_url?: string | null;
+                };
+                Update: {
+                    address?: string | null;
+                    email?: string | null;
+                    facebook_url?: string | null;
+                    id?: boolean;
+                    map_url?: string | null;
+                    phone?: string | null;
+                    service_times_en?: string | null;
+                    service_times_vi?: string | null;
+                    updated_at?: string;
+                    youtube_url?: string | null;
+                };
+                Relationships: [];
+            };
             church_roles: {
                 Row: {
                     created_at: string;
@@ -732,6 +772,46 @@ export type Database = {
                 };
                 Relationships: [];
             };
+            page_blocks: {
+                Row: {
+                    body_en: string | null;
+                    body_vi: string | null;
+                    created_at: string;
+                    enabled: boolean;
+                    id: string;
+                    page: string;
+                    sort_order: number;
+                    title_en: string | null;
+                    title_vi: string | null;
+                    updated_at: string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    body_en?: string | null;
+                    body_vi?: string | null;
+                    created_at?: string;
+                    enabled?: boolean;
+                    id?: string;
+                    page: string;
+                    sort_order?: number;
+                    title_en?: string | null;
+                    title_vi?: string | null;
+                    updated_at?: string;
+                };
+                Update: {
+                    body_en?: string | null;
+                    body_vi?: string | null;
+                    created_at?: string;
+                    enabled?: boolean;
+                    id?: string;
+                    page?: string;
+                    sort_order?: number;
+                    title_en?: string | null;
+                    title_vi?: string | null;
+                    updated_at?: string;
+                };
+                Relationships: [];
+            };
             people: {
                 Row: {
                     activity: string;
@@ -1202,6 +1282,52 @@ export type Database = {
                         referencedColumns: ["code"];
                     },
                 ];
+            };
+            public_events: {
+                Row: {
+                    created_at: string;
+                    description_en: string | null;
+                    description_vi: string | null;
+                    ends_at: string;
+                    featured: boolean;
+                    id: string;
+                    location: string | null;
+                    publish_at: string | null;
+                    starts_at: string;
+                    title_en: string | null;
+                    title_vi: string | null;
+                    updated_at: string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    created_at?: string;
+                    description_en?: string | null;
+                    description_vi?: string | null;
+                    ends_at: string;
+                    featured?: boolean;
+                    id?: string;
+                    location?: string | null;
+                    publish_at?: string | null;
+                    starts_at: string;
+                    title_en?: string | null;
+                    title_vi?: string | null;
+                    updated_at?: string;
+                };
+                Update: {
+                    created_at?: string;
+                    description_en?: string | null;
+                    description_vi?: string | null;
+                    ends_at?: string;
+                    featured?: boolean;
+                    id?: string;
+                    location?: string | null;
+                    publish_at?: string | null;
+                    starts_at?: string;
+                    title_en?: string | null;
+                    title_vi?: string | null;
+                    updated_at?: string;
+                };
+                Relationships: [];
             };
             responsibilities: {
                 Row: {

@@ -11,6 +11,11 @@ export type NavKey =
     | "posts"
     | "ministries"
     | "resources"
+    | "home"
+    | "about"
+    | "visit"
+    | "contact"
+    | "events"
     | "calendar"
     | "documents"
     | "expenseRequests"
@@ -123,6 +128,37 @@ export const NAV_ITEMS: readonly (NavItem & {
     {
         key: "resources",
         href: "/admin/resources",
+        section: "operation",
+        permission: "admin.access",
+    },
+    // The public pages and events (3.3, decisions 43-46): same permissions as above.
+    {
+        key: "home",
+        href: "/admin/pages/home",
+        section: "operation",
+        permission: "admin.access",
+    },
+    {
+        key: "about",
+        href: "/admin/pages/about",
+        section: "operation",
+        permission: "admin.access",
+    },
+    {
+        key: "visit",
+        href: "/admin/pages/visit",
+        section: "operation",
+        permission: "admin.access",
+    },
+    {
+        key: "contact",
+        href: "/admin/pages/contact",
+        section: "operation",
+        permission: "admin.access",
+    },
+    {
+        key: "events",
+        href: "/admin/events",
         section: "operation",
         permission: "admin.access",
     },

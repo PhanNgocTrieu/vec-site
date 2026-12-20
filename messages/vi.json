@@ -271,7 +271,12 @@
             "finance": "Tài chính",
             "documentTypes": "Loại tài liệu",
             "plans": "Kế hoạch",
-            "planCategories": "Loại kế hoạch"
+            "planCategories": "Loại kế hoạch",
+            "home": "Trang chủ",
+            "about": "Giới thiệu",
+            "visit": "Đến thăm",
+            "contact": "Liên hệ",
+            "events": "Sự kiện"
         },
         "breadcrumb": "Đường dẫn",
         "toastClose": "Đóng",
@@ -1901,6 +1906,125 @@
             "invalid": "Một số thông tin chưa hợp lệ. Hãy kiểm tra lại.",
             "notFound": "Loại này không còn nữa.",
             "inUse": "Có kế hoạch đang dùng loại này nên không xóa được.",
+            "failed": "Có lỗi xảy ra. Hãy thử lại."
+        }
+    },
+    "PublicPages": {
+        "title": "Trang công khai",
+        "close": "Đóng",
+        "cancel": "Hủy",
+        "save": "Lưu",
+        "saved": "Đã lưu.",
+        "languages": {
+            "Vi": "Tiếng Việt",
+            "En": "Tiếng Anh"
+        },
+        "pages": {
+            "home": {
+                "title": "Trang chủ",
+                "intro": "Các khối nội dung của trang chủ công khai, theo thứ tự sẽ hiện. Sự kiện nổi bật chọn ở mục Sự kiện."
+            },
+            "about": {
+                "title": "Giới thiệu",
+                "intro": "Hội Thánh là ai và tin gì: giới thiệu, chúng tôi tin, tuyên xưng đức tin, tầm nhìn và sứ mạng."
+            },
+            "visit": {
+                "title": "Đến thăm",
+                "intro": "Cách tìm đến và tham gia Hội Thánh. Thông tin Hội Thánh ở đây cũng hiện ở chân trang của trang công khai."
+            },
+            "contact": {
+                "title": "Liên hệ",
+                "intro": "Các khối nội dung của trang Liên hệ. Địa chỉ, điện thoại và email lấy từ thông tin Hội Thánh ở mục Đến thăm."
+            }
+        },
+        "blocks": {
+            "title": "Khối nội dung",
+            "empty": "Chưa có khối nào",
+            "emptyBody": "Bấm + để thêm khối đầu tiên.",
+            "emptyReadOnly": "Trang này chưa có khối nội dung nào.",
+            "add": "Thêm khối",
+            "edit": "Sửa khối",
+            "editLabel": "Sửa khối {title}",
+            "create": "Thêm khối",
+            "delete": "Xóa",
+            "deleteLabel": "Xóa khối {title}",
+            "deleteTitle": "Xóa khối “{title}”?",
+            "deleteText": "Khối này sẽ bị xóa hẳn.",
+            "untitled": "(chưa có tiêu đề)",
+            "on": "Đang hiện",
+            "off": "Đang ẩn",
+            "orderHint": "Khối có số thứ tự nhỏ hơn hiện trước.",
+            "fields": {
+                "title": "Tiêu đề",
+                "body": "Nội dung",
+                "sortOrder": "Thứ tự",
+                "enabled": "Hiện khối này trên trang"
+            },
+            "columns": {
+                "block": "Khối",
+                "order": "Thứ tự",
+                "status": "Trạng thái",
+                "actions": "Thao tác"
+            }
+        },
+        "info": {
+            "title": "Thông tin Hội Thánh",
+            "hint": "Dùng cho trang Đến thăm, trang Liên hệ và chân trang của trang công khai.",
+            "fields": {
+                "address": "Địa chỉ",
+                "serviceTimesVi": "Giờ nhóm (tiếng Việt)",
+                "serviceTimesEn": "Giờ nhóm (tiếng Anh)",
+                "phone": "Điện thoại",
+                "email": "Email",
+                "mapUrl": "Link bản đồ (https://…)",
+                "facebookUrl": "Link Facebook (https://…)",
+                "youtubeUrl": "Link YouTube (https://…)"
+            }
+        },
+        "events": {
+            "title": "Sự kiện",
+            "intro": "Các sự kiện báo cho mọi người trên trang công khai. Tách riêng với Kế hoạch và không hiện trong Lịch.",
+            "listTitle": "Sự kiện công khai",
+            "add": "Thêm sự kiện",
+            "edit": "Sửa sự kiện",
+            "editLabel": "Sửa sự kiện {title}",
+            "create": "Thêm sự kiện",
+            "delete": "Xóa",
+            "deleteLabel": "Xóa sự kiện {title}",
+            "deleteTitle": "Xóa sự kiện “{title}”?",
+            "deleteText": "Sự kiện này sẽ bị xóa hẳn.",
+            "empty": "Chưa có sự kiện nào",
+            "emptyBody": "Bấm + để thông báo sự kiện đầu tiên.",
+            "emptyReadOnly": "Chưa có sự kiện nào được thông báo.",
+            "featuredBadge": "Nổi bật",
+            "fields": {
+                "title": "Tên",
+                "description": "Mô tả",
+                "location": "Địa điểm",
+                "startsAt": "Bắt đầu",
+                "endsAt": "Kết thúc",
+                "featured": "Cho sự kiện này nổi bật ở trang chủ"
+            },
+            "columns": {
+                "event": "Sự kiện",
+                "when": "Bắt đầu",
+                "location": "Địa điểm",
+                "status": "Trạng thái",
+                "actions": "Thao tác"
+            }
+        },
+        "errors": {
+            "tooLong": "Nội dung quá dài.",
+            "httpsOnly": "Hãy nhập đường link bắt đầu bằng https://.",
+            "sortOrder": "Hãy nhập số nguyên từ 0 đến 9999.",
+            "blockRequired": "Hãy nhập tiêu đề hoặc nội dung ở ít nhất một ngôn ngữ.",
+            "titleRequired": "Hãy nhập tên ở ít nhất một ngôn ngữ.",
+            "emailInvalid": "Hãy nhập một địa chỉ email hợp lệ.",
+            "timeRequired": "Hãy nhập ngày và giờ.",
+            "endsBeforeStart": "Kết thúc đang trước bắt đầu.",
+            "publishTimeRequired": "Hãy chọn ngày và giờ đăng.",
+            "invalid": "Một số thông tin chưa hợp lệ. Hãy kiểm tra và thử lại.",
+            "notFound": "Mục này không còn nữa.",
             "failed": "Có lỗi xảy ra. Hãy thử lại."
         }
     }

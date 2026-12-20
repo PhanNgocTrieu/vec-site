@@ -271,7 +271,12 @@
             "finance": "Finance",
             "documentTypes": "Document types",
             "plans": "Plans",
-            "planCategories": "Plan categories"
+            "planCategories": "Plan categories",
+            "home": "Home Page",
+            "about": "About Us",
+            "visit": "Visit Us",
+            "contact": "Contact",
+            "events": "Events"
         },
         "breadcrumb": "Breadcrumb",
         "toastClose": "Close",
@@ -1902,6 +1907,125 @@
             "notFound": "This category no longer exists.",
             "inUse": "Plans use this category, so it cannot be deleted.",
             "failed": "Something went wrong. Please try again."
+        }
+    },
+    "PublicPages": {
+        "title": "Public pages",
+        "close": "Close",
+        "cancel": "Cancel",
+        "save": "Save",
+        "saved": "Saved.",
+        "languages": {
+            "Vi": "Vietnamese",
+            "En": "English"
+        },
+        "pages": {
+            "home": {
+                "title": "Home Page",
+                "intro": "The blocks of the public home page, in the order they will appear. Featured events are chosen in Events."
+            },
+            "about": {
+                "title": "About Us",
+                "intro": "Who the church is and what it believes: introduction, what we believe, statement of faith, vision and mission."
+            },
+            "visit": {
+                "title": "Visit Us",
+                "intro": "How to find and join the church. The church details here also appear in the footer of the public site."
+            },
+            "contact": {
+                "title": "Contact",
+                "intro": "The blocks of the Contact page. The address, phone and email come from the church details in Visit Us."
+            }
+        },
+        "blocks": {
+            "title": "Content blocks",
+            "empty": "No blocks yet",
+            "emptyBody": "Press + to add the first block.",
+            "emptyReadOnly": "This page has no blocks yet.",
+            "add": "Add a block",
+            "edit": "Edit block",
+            "editLabel": "Edit block {title}",
+            "create": "Add block",
+            "delete": "Delete",
+            "deleteLabel": "Delete block {title}",
+            "deleteTitle": "Delete the block “{title}”?",
+            "deleteText": "The block is removed for good.",
+            "untitled": "(no title)",
+            "on": "Shown",
+            "off": "Hidden",
+            "orderHint": "Blocks with a smaller order number come first.",
+            "fields": {
+                "title": "Title",
+                "body": "Text",
+                "sortOrder": "Order",
+                "enabled": "Show this block on the page"
+            },
+            "columns": {
+                "block": "Block",
+                "order": "Order",
+                "status": "Status",
+                "actions": "Actions"
+            }
+        },
+        "info": {
+            "title": "Church details",
+            "hint": "Used by Visit Us, Contact and the footer of the public site.",
+            "fields": {
+                "address": "Address",
+                "serviceTimesVi": "Service times (Vietnamese)",
+                "serviceTimesEn": "Service times (English)",
+                "phone": "Phone",
+                "email": "Email",
+                "mapUrl": "Map link (https://…)",
+                "facebookUrl": "Facebook link (https://…)",
+                "youtubeUrl": "YouTube link (https://…)"
+            }
+        },
+        "events": {
+            "title": "Events",
+            "intro": "Events announced on the public site. They are separate from Plans and do not appear in the Calendar.",
+            "listTitle": "Public events",
+            "add": "Add an event",
+            "edit": "Edit event",
+            "editLabel": "Edit event {title}",
+            "create": "Add event",
+            "delete": "Delete",
+            "deleteLabel": "Delete event {title}",
+            "deleteTitle": "Delete the event “{title}”?",
+            "deleteText": "The event is removed for good.",
+            "empty": "No events yet",
+            "emptyBody": "Press + to announce the first event.",
+            "emptyReadOnly": "No events have been announced yet.",
+            "featuredBadge": "Featured",
+            "fields": {
+                "title": "Name",
+                "description": "Description",
+                "location": "Place",
+                "startsAt": "Starts",
+                "endsAt": "Ends",
+                "featured": "Feature this event on the home page"
+            },
+            "columns": {
+                "event": "Event",
+                "when": "Starts",
+                "location": "Place",
+                "status": "Status",
+                "actions": "Actions"
+            }
+        },
+        "errors": {
+            "tooLong": "This is too long.",
+            "httpsOnly": "Enter a link that starts with https://.",
+            "sortOrder": "Enter a whole number from 0 to 9999.",
+            "blockRequired": "Enter a title or a text in at least one language.",
+            "titleRequired": "Enter a name in at least one language.",
+            "emailInvalid": "Enter a valid email address.",
+            "timeRequired": "Enter the date and time.",
+            "endsBeforeStart": "The end is before the start.",
+            "publishTimeRequired": "Choose the date and time to publish.",
+            "invalid": "Some details are not valid. Check and try again.",
+            "notFound": "This no longer exists.",
+            "failed": "Something went wrong. Try again."
         }
     }
 }
