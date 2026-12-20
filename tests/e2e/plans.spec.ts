@@ -138,7 +138,11 @@ test("a plan manager adds a plan with a task and subtasks; the PIC's progress sh
         await expect(popup.locator("[data-popup-task]")).toContainText(
             "Book the venue",
         );
-        await page.keyboard.press("Escape");
+        // "Open the plan" leaves the page; Back shows the chart without the popup.
+        await popup.getByRole("link", { name: "Open the plan" }).click();
+        await expect(page).toHaveURL(/\/admin\/plans\/[0-9a-f-]{36}$/);
+        await page.goBack();
+        await expect(chart).toBeVisible();
         await expect(popup).toBeHidden();
         const bar = await chart.locator("[data-chart-bar]").boundingBox();
         expect(bar?.width ?? 0).toBeGreaterThan(10);
