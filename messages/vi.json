@@ -1735,7 +1735,7 @@
         "tasksTitle": "Công việc",
         "tasksEmpty": {
             "title": "Chưa có công việc nào",
-            "body": "Thêm công việc đầu tiên ở dưới và chọn người phụ trách.",
+            "body": "Bấm + để thêm công việc đầu tiên và chọn người phụ trách.",
             "readOnly": "Kế hoạch này chưa có công việc."
         },
         "fields": {
@@ -1754,8 +1754,6 @@
         "edit": "Sửa",
         "delete": "Xóa",
         "cancel": "Hủy",
-        "deleteHeading": "Xóa kế hoạch này",
-        "deleteBody": "Kế hoạch cùng các công việc và việc nhỏ bên trong sẽ bị xóa hẳn.",
         "deletePlan": "Xóa kế hoạch",
         "deleteTitle": "Xóa {title}?",
         "deleteConfirm": "Kế hoạch cùng các công việc và việc nhỏ sẽ bị xóa. Không hoàn tác được.",

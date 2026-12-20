@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/table";
 import { formatDay } from "@/lib/plans/format";
 import { TaskCardRow, TaskTableRow } from "./TaskRows";
-import type { TaskView } from "./Tasks";
+import { AddTaskDialog, type TaskView } from "./Tasks";
 
 /**
  * The tasks of a plan as a table (cards on a phone): name, deadline, PIC, progress, with
@@ -24,6 +24,7 @@ export async function TaskList({
     canManage,
     userId,
     members,
+    pics,
 }: {
     planId: string;
     tasks: TaskView[];
@@ -31,6 +32,8 @@ export async function TaskList({
     /** The signed-in user: the PIC of a task works on it. */
     userId: string;
     members: { value: string; label: string }[];
+    /** The admin users a task can be given to (the add popup). */
+    pics: { value: string; label: string }[];
 }) {
     const t = await getTranslations("Plans");
     const locale = await getLocale();
@@ -50,6 +53,7 @@ export async function TaskList({
             headingId="plan-tasks"
             title={t("tasksTitle")}
             count={tasks.length}
+            actions={canManage && <AddTaskDialog planId={planId} pics={pics} />}
             empty={
                 tasks.length === 0 ? (
                     <EmptyState
