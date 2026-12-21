@@ -56,3 +56,9 @@ update public.people set
     marital_status = 'single', province = 'Kon Tum',
     major = 'Công nghệ thông tin (giả)', school = 'Trường Cao đẳng Giả'
 where id = 'bbbbbbbb-0000-4000-8000-000000000003';
+
+-- Milestones (free text, invented). Phạm Thị Hoa has none, to show the empty list.
+insert into public.person_milestones (person_id, content, happened_on) values
+    ('bbbbbbbb-0000-4000-8000-000000000001', 'Gia nhập Hội Thánh (giả)', '2019-03-10'),
+    ('bbbbbbbb-0000-4000-8000-000000000001', 'Phép báp-têm (giả)', '2020-04-12'),
+    ('bbbbbbbb-0000-4000-8000-000000000001', 'Nhận chức vụ giúp việc (giả)', null);

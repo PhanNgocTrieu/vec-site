@@ -151,7 +151,7 @@ Trigger `audit.log_change()` ghi `insert/update/delete` kèm `old_data`, `new_da
 | Trang | `/people` (danh sách, lọc), `/people/new`, `/people/[id]`, `/people/[id]/edit` |
 | Chức năng | Tìm theo tên/điện thoại/email không dấu; lọc đức tin, hoạt động, nhóm, giới tính, chưa đồng ý; thêm; sửa; cảnh báo trùng người (`possible_duplicates*`); nhóm đang tham gia; liên kết hồ sơ với tài khoản admin (`AccountLink`, `link_person_account`) |
 | Quyền | Xem: `members.view`. Thêm, sửa: `members.manage` |
-| Mã | `people/actions.ts`, `PersonForm.tsx`, `src/lib/members/{filter,lookup,group-schedule}.ts`, `src/lib/validation/person.ts` |
+| Mã | `people/actions.ts`, `people/[id]/{Milestones,MilestoneDialog,actions}`, `PersonForm.tsx`, `src/lib/members/{filter,lookup,group-schedule}.ts`, `src/lib/validation/person.ts` |
 | Dữ liệu | `people`, `group_members`, `groups` |
 | RPC / trigger | `search_people`, `person_lookup`, `possible_duplicates(_many)`, `people_before_write` (chuẩn hóa, `search_text`, `version`), `guard_person_profile`, `normalize_phone`, `search_terms`, `immutable_unaccent` |
 | Quy tắc | `faith` bắt buộc; `activity ∈ active, moved_away, deceased`; khóa lạc quan `version`; mọi thay đổi vào `audit.log` (người đọc nhật ký cần `members.view`) |

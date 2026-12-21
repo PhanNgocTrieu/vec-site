@@ -588,6 +588,7 @@
             "fullNameRequired": "Nhập họ tên (ít nhất 2 ký tự).",
             "tooLong": "Nội dung quá dài.",
             "birthDateInvalid": "Nhập ngày sinh có thật, không ở tương lai.",
+            "contentRequired": "Hãy ghi nội dung cột mốc.",
             "dateInvalid": "Nhập ngày có thật, không ở tương lai.",
             "phoneInvalid": "Nhập số điện thoại có ít nhất 8 chữ số.",
             "emailInvalid": "Nhập email hợp lệ.",
@@ -611,7 +612,29 @@
             "stillIn": "Vẫn còn trong: {list}. Gỡ ở trang nhóm nếu cần."
         },
         "profileTitle": "Hồ sơ",
+        "milestones": {
+            "add": "Thêm cột mốc",
+            "edit": "Sửa cột mốc",
+            "editLabel": "Sửa cột mốc: {content}",
+            "delete": "Xóa",
+            "deleteLabel": "Xóa cột mốc: {content}",
+            "deleteTitle": "Xóa cột mốc này?",
+            "deleteText": "\"{content}\" sẽ bị gỡ khỏi danh sách của người này.",
+            "save": "Lưu",
+            "cancel": "Hủy",
+            "close": "Đóng",
+            "actions": "Thao tác",
+            "hint": "Tự viết theo ý anh chị, ví dụ: Gia nhập Hội Thánh, Phép báp-têm.",
+            "empty": "Chưa có cột mốc nào.",
+            "emptyBody": "Bấm + để thêm cột mốc đầu tiên, ví dụ: Gia nhập Hội Thánh.",
+            "emptyReadOnly": "Chưa có cột mốc nào cho người này.",
+            "fields": {
+                "content": "Cột mốc",
+                "happenedOn": "Ngày"
+            }
+        },
         "sections": {
+            "milestones": "Cột mốc",
             "info": "Chi tiết",
             "church": "Đời sống hội thánh",
             "home": "Nơi ở",

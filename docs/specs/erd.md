@@ -32,6 +32,7 @@ erDiagram
     RESPONSIBILITIES ||--o{ USER_RESPONSIBILITIES : assigned
     PROFILES |o--o{ PROFILES : "invited_by"
     PROFILES |o--o| PEOPLE : "people.profile_id (tai khoan cua tin huu)"
+    PEOPLE ||--o{ PERSON_MILESTONES : "cascade"
     PEOPLE ||--o{ GROUP_MEMBERS : joins
     GROUPS ||--o{ GROUP_MEMBERS : has
     CHURCH_ROLES ||--o{ LEADER_ASSIGNMENTS : "restrict"
@@ -124,6 +125,12 @@ erDiagram
         smallint meeting_weekday "1-7"
         time meeting_start
         time meeting_end
+    }
+    PERSON_MILESTONES {
+        uuid id PK
+        uuid person_id FK
+        text content "tu go, toi da 300"
+        date happened_on "tuy chon"
     }
     GROUP_MEMBERS {
         uuid id PK
@@ -367,7 +374,7 @@ erDiagram
 ```
 
 - `audit.log` không có khóa ngoại (giữ được dòng khi người/bản ghi bị xóa). Chỉ ghi qua trigger `audit.log_change()`; sửa hoặc xóa bị chặn bởi `audit.prevent_change()`. Trigger này đã chừa lối cho việc xóa theo tháng (chỉ khi `audit.erasing = on` và không phải vai trò `authenticated`/`anon`/`service_role`), nhưng hàm xóa đó chưa được viết (quyết định 25).
-- Trigger `audit` gắn trên: `people`, `profiles`, `user_responsibilities`, `groups`, `group_members`, `plans`, `plan_categories`, `funds`, `money_accounts`, `finance_categories`, `finance_transactions`, `expense_requests`, `church_roles`, `leader_assignments`, `documents`, `document_types`, `posts`, `ministries`, `sermons`, `books`.
+- Trigger `audit` gắn trên: `people`, `person_milestones`, `profiles`, `user_responsibilities`, `groups`, `group_members`, `plans`, `plan_categories`, `funds`, `money_accounts`, `finance_categories`, `finance_transactions`, `expense_requests`, `church_roles`, `leader_assignments`, `documents`, `document_types`, `posts`, `ministries`, `sermons`, `books`.
 - `audit.table_permissions`: người đọc nhật ký của `people` cần thêm `members.view`, của `finance_transactions` cần `finance.view`.
 - `contact_rate_limit`: form liên hệ trên public; hàng quá 24 giờ bị xóa bởi `contact_attempt()`.
 
