@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { can, requirePermission } from "@/lib/auth/permissions";
 import { createClient } from "@/lib/supabase/server";
 import { AccountLink } from "./AccountLink";
+import { Milestones } from "./Milestones";
 
 // Admin pages render per request (see the admin layout).
 export const instant = false;
@@ -188,6 +189,8 @@ export default async function PersonPage({
                     ))}
                 </dl>
             </section>
+
+            <Milestones personId={p.id} canManage={canEdit} />
 
             {canLink && (
                 <section

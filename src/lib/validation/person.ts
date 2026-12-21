@@ -174,3 +174,16 @@ export const personColumns = (v: PersonValues) => ({
     former_church: v.formerChurch || null,
     faithful: v.faithful === "" ? null : v.faithful === "yes",
 });
+
+export const MILESTONE_MAX = 300;
+
+/** A milestone of a person: free text and an optional date (not in the future). */
+export const milestoneSchema = z.object({
+    content: z
+        .string()
+        .trim()
+        .min(1, "contentRequired")
+        .max(MILESTONE_MAX, "tooLong"),
+    happenedOn: optionalDate,
+});
+export type MilestoneInput = z.input<typeof milestoneSchema>;

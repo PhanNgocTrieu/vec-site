@@ -588,6 +588,7 @@
             "fullNameRequired": "Enter the full name (at least 2 characters).",
             "tooLong": "This is too long.",
             "birthDateInvalid": "Enter a real date of birth, not in the future.",
+            "contentRequired": "Write the milestone.",
             "dateInvalid": "Enter a real date, not in the future.",
             "phoneInvalid": "Enter a phone number with at least 8 digits.",
             "emailInvalid": "Enter a valid email address.",
@@ -611,7 +612,29 @@
             "stillIn": "Still listed in: {list}. Remove them on the group page if needed."
         },
         "profileTitle": "Profile",
+        "milestones": {
+            "add": "Add a milestone",
+            "edit": "Edit milestone",
+            "editLabel": "Edit milestone: {content}",
+            "delete": "Delete",
+            "deleteLabel": "Delete milestone: {content}",
+            "deleteTitle": "Delete this milestone?",
+            "deleteText": "\"{content}\" will be removed from this person's list.",
+            "save": "Save",
+            "cancel": "Cancel",
+            "close": "Close",
+            "actions": "Actions",
+            "hint": "Write it in your own words, for example: Joined the church, Baptism.",
+            "empty": "No milestones yet.",
+            "emptyBody": "Press + to add the first one, for example: Joined the church.",
+            "emptyReadOnly": "No milestones have been added for this person.",
+            "fields": {
+                "content": "Milestone",
+                "happenedOn": "Date"
+            }
+        },
         "sections": {
+            "milestones": "Milestones",
             "info": "Details",
             "church": "Church life",
             "home": "Where they live",

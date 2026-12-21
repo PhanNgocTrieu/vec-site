@@ -945,6 +945,42 @@ export type Database = {
                 };
                 Relationships: [];
             };
+            person_milestones: {
+                Row: {
+                    content: string;
+                    created_at: string;
+                    happened_on: string | null;
+                    id: string;
+                    person_id: string;
+                    updated_at: string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    content: string;
+                    created_at?: string;
+                    happened_on?: string | null;
+                    id?: string;
+                    person_id: string;
+                    updated_at?: string;
+                };
+                Update: {
+                    content?: string;
+                    created_at?: string;
+                    happened_on?: string | null;
+                    id?: string;
+                    person_id?: string;
+                    updated_at?: string;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "person_milestones_person_id_fkey";
+                        columns: ["person_id"];
+                        isOneToOne: false;
+                        referencedRelation: "people";
+                        referencedColumns: ["id"];
+                    },
+                ];
+            };
             plan_categories: {
                 Row: {
                     created_at: string;

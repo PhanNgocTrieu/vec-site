@@ -268,3 +268,74 @@ test("the member details are saved, shown, and a blank shows a dash", async ({
         cleanUp(name);
     }
 });
+
+test("a person's milestones are added, edited and deleted; Staff only read", async ({
+    page,
+    context,
+    baseURL,
+}, info) => {
+    const name = uniqueName(info.project.name);
+    try {
+        await signInAs(context, fakeUsers.pastoral, baseURL!);
+        await addPerson(page, name);
+        await expect(page).toHaveURL(/\/admin\/people\?done=added/);
+        const id = personId(name);
+        await page.goto(`/admin/people/${id}`);
+        await expect(page.getByText("No milestones yet.")).toBeVisible();
+
+        // Add (the "+" opens a popup that closes on save).
+        await page.getByRole("button", { name: "Add a milestone" }).click();
+        await page.getByRole("button", { name: "Save" }).click();
+        await expect(page.getByText("Write the milestone.")).toBeVisible();
+        await page
+            .getByRole("textbox", { name: /^Milestone/ })
+            .fill("Fake joined the church");
+        await page.getByLabel("Date").fill("2023-02-03");
+        await page.getByRole("button", { name: "Save" }).click();
+        await expect(page.getByRole("dialog")).toBeHidden();
+        await expect(page.locator("[data-milestone]").first()).toContainText(
+            "Fake joined the church",
+        );
+
+        // Edit.
+        await page
+            .getByRole("button", {
+                name: "Edit milestone: Fake joined the church",
+            })
+            .first()
+            .click();
+        await page
+            .getByRole("textbox", { name: /^Milestone/ })
+            .fill("Fake baptism");
+        await page.getByRole("button", { name: "Save" }).click();
+        await expect(page.getByRole("dialog")).toBeHidden();
+        await expect(page.locator("[data-milestone]").first()).toContainText(
+            "Fake baptism",
+        );
+
+        // Staff read but have no buttons; the database refuses a write.
+        await signInAs(context, fakeUsers.staffNoResponsibility, baseURL!);
+        await page.goto(`/admin/people/${id}`);
+        await expect(page.locator("[data-milestone]").first()).toContainText(
+            "Fake baptism",
+        );
+        await expect(
+            page.getByRole("button", { name: "Add a milestone" }),
+        ).toHaveCount(0);
+
+        // Delete (confirmed).
+        await signInAs(context, fakeUsers.pastoral, baseURL!);
+        await page.goto(`/admin/people/${id}`);
+        await page
+            .getByRole("button", { name: "Delete milestone: Fake baptism" })
+            .first()
+            .click();
+        await page
+            .getByRole("alertdialog")
+            .getByRole("button", { name: "Delete" })
+            .click();
+        await expect(page.getByText("No milestones yet.")).toBeVisible();
+    } finally {
+        cleanUp(name);
+    }
+});
