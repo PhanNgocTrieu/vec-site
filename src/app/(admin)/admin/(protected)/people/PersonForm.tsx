@@ -10,14 +10,24 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { NativeSelect } from "@/components/ui/native-select";
-import { ACTIVITIES, FAITHS, GENDERS } from "@/lib/members/filter";
+import {
+    ACTIVITIES,
+    BAPTISMS,
+    FAITHFULS,
+    FAITHS,
+    GENDERS,
+    MARITAL_STATUSES,
+} from "@/lib/members/filter";
 import {
     ADDRESS_MAX,
     EMAIL_MAX,
+    ETHNICITY_MAX,
     FULL_NAME_MAX,
     NOTE_MAX,
     OTHER_NAME_MAX,
     PHONE_MAX,
+    PLACE_MAX,
+    STUDY_WORK_MAX,
     personSchema,
     type PersonInput,
 } from "@/lib/validation/person";
@@ -28,7 +38,13 @@ const FIELD = `${NATIVE_FIELD} w-full`;
 
 type TextField = Exclude<
     keyof PersonInput,
-    "gender" | "faith" | "activity" | "consent"
+    | "gender"
+    | "faith"
+    | "activity"
+    | "consent"
+    | "baptism"
+    | "maritalStatus"
+    | "faithful"
 >;
 
 /**
@@ -134,7 +150,13 @@ export function PersonForm({
         </div>
     );
     const select = (
-        name: "gender" | "faith" | "activity",
+        name:
+            | "gender"
+            | "faith"
+            | "activity"
+            | "baptism"
+            | "maritalStatus"
+            | "faithful",
         options: readonly string[],
         { empty, required = false }: { empty?: string; required?: boolean },
     ) => (
@@ -239,6 +261,7 @@ export function PersonForm({
                 {text("birthDate", 10, { type: "date" })}
                 {text("phone", PHONE_MAX, { type: "tel" })}
                 {text("email", EMAIL_MAX, { type: "email" })}
+                {text("ethnicity", ETHNICITY_MAX)}
             </div>
 
             {leaving && memberships.length > 0 && (
@@ -262,6 +285,39 @@ export function PersonForm({
                 />
                 {error("address")}
             </div>
+            <h2 className="text-heading text-lg font-semibold">
+                {t("sections.church")}
+            </h2>
+            <div className="grid gap-4 sm:grid-cols-2">
+                {select("baptism", BAPTISMS, { empty: t("notGiven") })}
+                {select("faithful", FAITHFULS, { empty: t("notGiven") })}
+                {text("joinedOn", 10, { type: "date" })}
+                {text("formerChurch", STUDY_WORK_MAX)}
+                {select("maritalStatus", MARITAL_STATUSES, {
+                    empty: t("notGiven"),
+                })}
+                {text("marriedOn", 10, { type: "date" })}
+            </div>
+
+            <h2 className="text-heading text-lg font-semibold">
+                {t("sections.home")}
+            </h2>
+            <div className="grid gap-4 sm:grid-cols-2">
+                {text("village", PLACE_MAX)}
+                {text("commune", PLACE_MAX)}
+                {text("district", PLACE_MAX)}
+                {text("province", PLACE_MAX)}
+            </div>
+
+            <h2 className="text-heading text-lg font-semibold">
+                {t("sections.work")}
+            </h2>
+            <div className="grid gap-4 sm:grid-cols-2">
+                {text("major", STUDY_WORK_MAX)}
+                {text("school", STUDY_WORK_MAX)}
+                {text("occupation", STUDY_WORK_MAX)}
+            </div>
+
             <div className="flex flex-col gap-2">
                 <Label htmlFor="note">{t("fields.note")}</Label>
                 <textarea

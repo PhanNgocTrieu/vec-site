@@ -4,6 +4,10 @@
 export const FAITHS = ["believer", "non_believer"] as const;
 export const ACTIVITIES = ["active", "moved_away", "deceased"] as const;
 export const GENDERS = ["male", "female"] as const;
+export const BAPTISMS = ["baptized", "not_baptized"] as const;
+export const MARITAL_STATUSES = ["single", "married"] as const;
+/** Trung tín: "yes" / "no" in the form, true / false (null: not recorded) in the database. */
+export const FAITHFULS = ["yes", "no"] as const;
 /** The activity filter: one activity, or "all" (default: active only). */
 export const ACTIVITY_FILTERS = [...ACTIVITIES, "all"] as const;
 

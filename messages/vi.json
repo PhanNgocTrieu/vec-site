@@ -509,6 +509,18 @@
             "male": "Nam",
             "female": "Nữ"
         },
+        "baptism": {
+            "baptized": "Đã báp-têm",
+            "not_baptized": "Chưa báp-têm"
+        },
+        "faithful": {
+            "yes": "Trung tín",
+            "no": "Hiện chưa trung tín"
+        },
+        "maritalStatus": {
+            "single": "Độc thân",
+            "married": "Đã kết hôn"
+        },
         "groupRoles": {
             "lead": "Trưởng",
             "deputy": "Phó",
@@ -552,7 +564,21 @@
             "address": "Địa chỉ",
             "note": "Ghi chú",
             "consent": "Người này đã đồng ý cung cấp thông tin cho Hội Thánh.",
-            "consentOn": "Đồng ý"
+            "consentOn": "Đồng ý",
+            "ethnicity": "Dân tộc",
+            "baptism": "Báp-têm",
+            "faithful": "Trung tín",
+            "joinedOn": "Ngày tham gia Vision",
+            "formerChurch": "Hội thánh trước đây",
+            "maritalStatus": "Tình trạng hôn nhân",
+            "marriedOn": "Ngày kết hôn",
+            "village": "Thôn (làng, xóm)",
+            "commune": "Xã (phường)",
+            "district": "Huyện (quận)",
+            "province": "Tỉnh (thành phố)",
+            "major": "Chuyên ngành (sinh viên)",
+            "school": "Trường đại học, cao đẳng",
+            "occupation": "Nghề nghiệp (người đi làm)"
         },
         "hints": {
             "otherName": "Tên thường gọi hoặc tên tiếng Anh, nếu có.",
@@ -562,6 +588,7 @@
             "fullNameRequired": "Nhập họ tên (ít nhất 2 ký tự).",
             "tooLong": "Nội dung quá dài.",
             "birthDateInvalid": "Nhập ngày sinh có thật, không ở tương lai.",
+            "dateInvalid": "Nhập ngày có thật, không ở tương lai.",
             "phoneInvalid": "Nhập số điện thoại có ít nhất 8 chữ số.",
             "emailInvalid": "Nhập email hợp lệ.",
             "faithRequired": "Chọn Tín hữu hoặc Thân hữu.",
@@ -585,7 +612,10 @@
         },
         "profileTitle": "Hồ sơ",
         "sections": {
-            "info": "Thông tin",
+            "info": "Chi tiết",
+            "church": "Đời sống hội thánh",
+            "home": "Nơi ở",
+            "work": "Học tập và công việc",
             "groups": "Nhóm",
             "account": "Tài khoản admin"
         },
