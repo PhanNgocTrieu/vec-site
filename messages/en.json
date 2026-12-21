@@ -1822,7 +1822,7 @@
             "invalid": "Something in the form was not valid.",
             "notFound": "This is no longer there.",
             "failed": "Could not save. Try again.",
-            "titleRequired": "Give a title in at least one language.",
+            "titleRequired": "Enter a name for the plan.",
             "titleTooLong": "The title is too long.",
             "descriptionTooLong": "The description is too long.",
             "locationTooLong": "The place is too long.",

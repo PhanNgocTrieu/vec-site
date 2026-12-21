@@ -1822,7 +1822,7 @@
             "invalid": "Một số thông tin chưa hợp lệ.",
             "notFound": "Mục này không còn nữa.",
             "failed": "Không lưu được. Hãy thử lại.",
-            "titleRequired": "Hãy nhập tiêu đề ở ít nhất một ngôn ngữ.",
+            "titleRequired": "Hãy nhập tên kế hoạch.",
             "titleTooLong": "Tiêu đề quá dài.",
             "descriptionTooLong": "Mô tả quá dài.",
             "locationTooLong": "Địa điểm quá dài.",
