@@ -246,7 +246,8 @@ export async function TimingChart({
                                         </span>
                                         <span
                                             role="cell"
-                                            className="relative block h-full flex-1"
+                                            // Above the today line, so the line never cuts an arrow.
+                                            className="relative z-[1] block h-full flex-1"
                                         >
                                             <span
                                                 aria-hidden
