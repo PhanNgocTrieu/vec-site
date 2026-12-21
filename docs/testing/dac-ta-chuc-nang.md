@@ -183,6 +183,17 @@ Nội dung cho trang công khai sau này. Hiện **chỉ trang quản trị th�
 - **Mục vụ**: Tên, Mô tả, Ban ngành phụ trách , Thứ tự trong danh sách (0–9999), Ảnh.
 - **Tài nguyên**: hai thẻ **Bài giảng** (Tiêu đề, Tóm tắt, Người giảng, Ngày giảng, Liên kết video/âm thanh phải bắt đầu bằng `https://`) và **Sách** (Tên sách, Tác giả, Mô tả, Liên kết đọc/mua, Tệp PDF tối đa 20 MB).
 
+### 4.10b Trang công khai và Sự kiện (Vận hành)
+
+Năm mục để quản lý nội dung cho trang công khai: **Trang chủ**, **Giới thiệu**, **Đến thăm**, **Liên hệ** và **Sự kiện**. Trang công khai hiện vẫn là "Sắp ra mắt"; nội dung ở đây chưa hiện ra ngoài (sẽ làm sau, như Bài viết và Mục vụ).
+
+- **Quyền**: mọi người dùng trang quản trị đều xem được; thêm, sửa, xóa dành cho mọi chức vụ (như Bài viết).
+- **Khối nội dung** (Trang chủ, Giới thiệu, Đến thăm, Liên hệ): mỗi trang là một danh sách khối. Nút **+** ở góc phải khung "Khối nội dung" mở cửa sổ **Thêm khối**: Tiêu đề và Nội dung (tiếng Việt và tiếng Anh, cần ít nhất một trong bốn ô), **Thứ tự** (số từ 0 đến 9999, nhỏ hiện trước) và ô **Hiện khối này trên trang**. Mỗi dòng có nút bút chì **Sửa khối** (mở cửa sổ) và nút **Xóa** (có hỏi lại). Khối đang ẩn có nhãn "Đang ẩn".
+- **Đến thăm** có thêm khung **Thông tin Hội Thánh** phía trên: Địa chỉ, Giờ nhóm (Việt và Anh), Điện thoại, Email, link Bản đồ, Facebook, YouTube (link phải bắt đầu bằng `https://`; email phải đúng dạng). Bấm **Lưu**. Đây là một bộ thông tin duy nhất, dùng cho trang Đến thăm, trang Liên hệ và chân trang của trang công khai.
+- **Sự kiện**: nút **+** mở cửa sổ **Thêm sự kiện**: Tên và Mô tả (hai ngôn ngữ, cần tên ở ít nhất một), Địa điểm, Bắt đầu, Kết thúc (kết thúc không trước bắt đầu), ô **Cho sự kiện này nổi bật ở trang chủ**, và lịch đăng (Bản nháp / Đăng ngay / Hẹn giờ, giờ Việt Nam). Danh sách xếp mới nhất trước, có nhãn Bản nháp / Đã hẹn / Đã đăng và nhãn **Nổi bật**.
+- Sự kiện ở đây **không phải Kế hoạch**: không hiện trong Kế hoạch và không hiện trên Lịch. Không có đăng ký tham dự.
+- Chưa có ảnh trong khối và ảnh bìa sự kiện (làm sau).
+
 ### 4.11 Lịch (Vận hành)
 
 - Lịch tháng gồm **kế hoạch** (hiện ở mọi ngày nó kéo dài) và **giờ nhóm hằng tuần** của ban ngành và nhóm nhỏ, phân biệt bằng loại. Tháng trước / Tháng sau / Tháng này; hôm nay được đánh dấu.
