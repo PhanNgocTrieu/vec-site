@@ -110,6 +110,7 @@ Package manager: pnpm 12 (version in `packageManager`; Node 26 ships without cor
 - `pnpm db:reset`: re-apply migrations and seed from `fake-data/seed/`
 - `pnpm db:test`: pgTAP tests in `supabase/tests/`
 - `pnpm db:types`: regenerate `src/lib/supabase/database.types.ts` from Supabase local; run after every migration
+- `pnpm import:members <file.xlsx> [--sheet member_list] [--env-file <file>] [--apply]`: import the church's member list (Excel, kept outside git; `docs/private/` is git-ignored) into `people`. Without `--apply` it only reports; people already there are skipped; blanks stay null and show "-". The report names rows by Excel row number, never by name
 - `pnpm bootstrap:admin <email> "<full name>" --position <code> [--locale en|vi] [--env-file <file>]`: create the first System admin. The email is typed at run time, never written in the repo. Target: `--env-file` (e.g. a git-ignored `.env.production.local`), else the environment, else `.env.local`; a hosted target asks you to type its host name first
 - `pnpm check:no-fake-data [--env-file <file>]`: fail if the target database has `@vision-fake.test` accounts or fake people (fake email or a `fake-data/seed` id; counts only). Fails on Supabase local by design
 - `pnpm check:i18n`: compare `messages/*.json` with `en.json` (error on keys missing from English and on untranslated public-site keys, warning on other untranslated keys)

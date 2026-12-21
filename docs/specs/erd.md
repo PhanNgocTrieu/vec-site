@@ -95,6 +95,20 @@ erDiagram
         text faith "believer | non_believer"
         text activity "active | moved_away | deceased"
         text note
+        text ethnicity
+        text baptism "baptized | not_baptized"
+        bool faithful "trung tin"
+        date joined_on "tham gia Vision"
+        text former_church
+        text marital_status "single | married"
+        date married_on
+        text village
+        text commune
+        text district
+        text province
+        text major
+        text school
+        text occupation
         date consent_on
         uuid profile_id FK "tai khoan admin neu co"
         text search_text "trigger, khong dau"

@@ -509,6 +509,18 @@
             "male": "Male",
             "female": "Female"
         },
+        "baptism": {
+            "baptized": "Baptized",
+            "not_baptized": "Not yet baptized"
+        },
+        "faithful": {
+            "yes": "Faithful",
+            "no": "Not faithful at the moment"
+        },
+        "maritalStatus": {
+            "single": "Single",
+            "married": "Married"
+        },
         "groupRoles": {
             "lead": "Lead",
             "deputy": "Deputy",
@@ -552,7 +564,21 @@
             "address": "Address",
             "note": "Note",
             "consent": "This person agreed to give their details to the church.",
-            "consentOn": "Consent"
+            "consentOn": "Consent",
+            "ethnicity": "Ethnicity",
+            "baptism": "Baptism",
+            "faithful": "Trung tín",
+            "joinedOn": "Joined Vision on",
+            "formerChurch": "Former church",
+            "maritalStatus": "Marriage",
+            "marriedOn": "Married on",
+            "village": "Village / hamlet",
+            "commune": "Commune / ward",
+            "district": "District",
+            "province": "Province / city",
+            "major": "Field of study (students)",
+            "school": "University or college",
+            "occupation": "Occupation (people at work)"
         },
         "hints": {
             "otherName": "A nickname or English name, if they use one.",
@@ -562,6 +588,7 @@
             "fullNameRequired": "Enter the full name (at least 2 characters).",
             "tooLong": "This is too long.",
             "birthDateInvalid": "Enter a real date of birth, not in the future.",
+            "dateInvalid": "Enter a real date, not in the future.",
             "phoneInvalid": "Enter a phone number with at least 8 digits.",
             "emailInvalid": "Enter a valid email address.",
             "faithRequired": "Choose believer or non-believer.",
@@ -586,6 +613,9 @@
         "profileTitle": "Profile",
         "sections": {
             "info": "Details",
+            "church": "Church life",
+            "home": "Where they live",
+            "work": "Study and work",
             "groups": "Groups",
             "account": "Admin account"
         },

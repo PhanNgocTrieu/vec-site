@@ -49,6 +49,7 @@ next-env.d.ts
 
 # local-only notes (fake accounts for signing in locally; never pushed)
 /docs/reports/fake-data.md
+/docs/private/
 
 # bug screenshots: local only (assets/bugs/README.md)
 /assets/bugs/*
