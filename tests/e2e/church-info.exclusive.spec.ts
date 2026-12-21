@@ -17,7 +17,7 @@ test("the church details are saved on Visit Us; a bad link is refused", async ({
         "select phone from public.church_info",
     )[0].phone;
     try {
-        await signInAs(context, fakeUsers.deacon, baseURL!);
+        await signInAs(context, fakeUsers.sysadmin, baseURL!);
         await page.goto("/admin/pages/visit");
         await hydrated(page, "main form");
         const form = page.getByRole("form", { name: "Church details" });
