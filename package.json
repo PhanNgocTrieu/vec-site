@@ -21,6 +21,7 @@
         "check:launch": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-launch.mts",
         "bootstrap:admin": "node scripts/bootstrap-admin.mts",
         "import:members": "node scripts/import-members.mts",
+        "staging:setup": "node scripts/staging-setup.mts",
         "check:no-fake-data": "node scripts/check-no-fake-data.mts",
         "check:ui": "node scripts/check-ui.mts"
     },
