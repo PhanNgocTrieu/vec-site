@@ -1,0 +1,35 @@
+# Chức năng và Cài đặt
+
+## Chức năng: các danh mục
+
+Bốn danh mục, cùng một mẫu: danh sách → trang thêm / trang sửa → xóa có hỏi lại (chỉ khi chưa được dùng).
+
+| Mục | Đường dẫn | Ai sửa | Xóa được khi |
+|---|---|---|---|
+| Vai trò (cho Ban lãnh đạo) | `/admin/functions/roles` | Ban lãnh đạo, Quản trị hệ thống | chưa ai giữ vai trò |
+| Danh mục ban ngành | `/admin/functions/departments` | Ban lãnh đạo, Quản trị hệ thống | ban chưa từng có thành viên, chương trình, đề nghị chi (nếu không thì lưu trữ) |
+| Loại tài liệu | `/admin/functions/document-types` | Ban lãnh đạo, Quản trị hệ thống | chưa có tài liệu dùng |
+| Loại chương trình | `/admin/functions/plan-categories` | người quản lý chương trình | chưa có chương trình dùng |
+
+```mermaid
+flowchart LR
+    L["Danh sách danh mục"] -->|Thêm| N["Trang thêm: tên Việt/Anh, thứ tự…"] --> L
+    L -->|Bấm tên| E["Trang sửa"] -->|Lưu| L
+    E -->|Xóa, hỏi lại| X{"Đang được dùng?"}
+    X -->|Không| L
+    X -->|Có| M["Báo không xóa được, nói cần đổi gì trước"]
+```
+
+## Cài đặt → Người dùng (`/admin/users`, chỉ Quản trị hệ thống)
+
+```mermaid
+flowchart TD
+    L["Danh sách: họ tên, email, chức vụ, nhiệm vụ, trạng thái; lọc"] -->|Mời người dùng| I["Trang mời: họ tên*, email*, ngôn ngữ, chức vụ*, nhiệm vụ"]
+    I -->|Gửi| L2["Danh sách: Đã mời (email mời được gửi)"]
+    L -->|Bấm tên| U["Trang người dùng"]
+    U -->|Sửa họ tên, chức vụ, nhiệm vụ| U2["Có hiệu lực ở lần tải trang tiếp theo của họ"]
+    U -->|Xóa, hỏi lại| L
+```
+
+- Không tự xóa chính mình; không bỏ được người Quản trị hệ thống cuối cùng.
+- Tài khoản tester trên staging có thể tạo bằng lệnh `pnpm staging:setup` ([staging-testing.md](../guides/staging-testing.md)).
