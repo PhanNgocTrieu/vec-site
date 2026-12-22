@@ -47,7 +47,7 @@ test("System admin links an account to a person; others cannot link", async ({
             "Linked to the account Test Person.",
         );
         await expect(
-            page.getByRole("region", { name: "Details" }),
+            page.getByRole("region", { name: "Information", exact: true }),
         ).toContainText("Has an admin account");
 
         // The Users page names the person record.
