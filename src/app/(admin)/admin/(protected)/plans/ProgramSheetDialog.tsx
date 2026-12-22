@@ -35,7 +35,7 @@ export function ProgramSheetDialog({
                 </Button>
             </DialogTrigger>
             <DialogContent
-                className="max-w-3xl"
+                className="max-w-6xl"
                 closeLabel={t("chart.details.close")}
             >
                 <DialogHeader>

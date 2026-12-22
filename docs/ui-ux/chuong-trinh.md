@@ -66,31 +66,31 @@ Thứ tự diễn ra của chương trình (ví dụ Retreat: Phá băng → Há
 
 ### Bản chương trình (popup "Xem chương trình")
 
-Bản trình bày gọn để đọc, in hoặc gửi cho người tham gia. Mọi người xem được chương trình đều mở được.
+Bản trình bày gọn để đọc, in hoặc gửi cho người tham gia, **khổ ngang** (popup rộng, ảnh và PDF khổ A4 ngang). Mọi người xem được chương trình đều mở được.
 
 ```
-┌ VISION ENGLISH CHURCH · CHƯƠNG TRÌNH                     ┐
-│ Tên chương trình (to)                                    │
-│ ════════════════ (gạch vàng)                             │
-│ Thời gian              20 thg 12, 2026, 19:30–21:30      │
-│ Người phụ trách (PIC)  …                                 │
-│ Địa điểm               …                                 │
-│ Mục tiêu    …                                            │
-│ Trình tự chương trình                                    │
-│  THỜI GIAN    PHẦN CHƯƠNG TRÌNH          PIC             │
-│  T6, 13/3     Phá băng                   Fake Leader     │
-│  08:00–08:30  chi tiết…                                  │
-│               Ghi chú: …                                 │
-│ ┌ Liên hệ khi cần: tên PIC · điện thoại · email ┐        │
-│                              [Tải ảnh] [In / PDF]        │
-└──────────────────────────────────────────────────────────┘
+┌ VISION ENGLISH CHURCH · CHƯƠNG TRÌNH                                                ┐
+│ Tên chương trình (to)                                                               │
+│ ═══════════════════════ (gạch vàng)                                                 │
+│ Thời gian              20 thg 12, 2026, 19:30–21:30                                 │
+│ Người phụ trách (PIC)  …                                                            │
+│ Địa điểm               …                                                            │
+│ Mục tiêu               …                                                            │
+│ Trình tự chương trình                                                               │
+│  THỜI GIAN    PHẦN CHƯƠNG TRÌNH   CHI TIẾT                    PIC          GHI CHÚ    │
+│  T6, 13/3     Phá băng            Chơi gì, chơi ra sao…       Fake Leader  Mang bóng  │
+│  08:00–08:30                                                                        │
+│ ┌ Liên hệ khi cần: tên PIC · điện thoại · email ┐                                   │
+│                                                         [Tải ảnh] [In / PDF]        │
+└─────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
 - **Thời gian**: chương trình trong một ngày chỉ ghi ngày một lần; nhiều ngày thì ghi đủ hai mốc.
-- **PIC**: PIC của chương trình ở phần thông tin; mỗi phần trong trình tự có cột PIC riêng, luôn hiện ("-" khi chưa giao). Trên điện thoại cột PIC xuống dưới, có chữ "PIC:".
+- **Trình tự**: bảng 5 cột Thời gian (ngày nếu có, giờ) | Phần chương trình | **Chi tiết** | **PIC** | **Ghi chú**; ô trống hiện "-". Điện thoại và màn hẹp: mỗi phần là một khối dọc, mỗi ô có nhãn ("Chi tiết:", "PIC:", "Ghi chú:"), ô trống ẩn đi.
+- **PIC**: PIC của chương trình ở phần thông tin; mỗi phần trong trình tự có cột PIC riêng.
 - **Liên hệ khi cần**: PIC của chương trình; điện thoại và email lấy từ hồ sơ tín hữu gắn với tài khoản PIC (không gắn thì chỉ tên; chưa có PIC thì có câu nhắc).
-- **Tải ảnh**: tải file PNG (chiều cao theo nội dung) mang tên chương trình, cùng nội dung với popup.
-- **In / PDF**: mở `/admin/plans/[id]/print` ở tab mới, có nút **Về trang chương trình** và **In**; khi in, menu, thanh trên và các nút ẩn đi. Chọn "Lưu thành PDF" trong cửa sổ in.
+- **Tải ảnh**: file PNG khổ ngang (rộng 1754 px, tối thiểu A4 ngang; chương trình dài thì ảnh cao thêm), mang tên chương trình.
+- **In / PDF**: mở `/admin/plans/[id]/print` ở tab mới, có nút **Về trang chương trình** và **In**; trang in tự đặt **A4 ngang** (các trang in khác vẫn khổ dọc); menu, thanh trên và các nút ẩn khi in. Chọn "Lưu thành PDF".
 
 ### Công việc
 

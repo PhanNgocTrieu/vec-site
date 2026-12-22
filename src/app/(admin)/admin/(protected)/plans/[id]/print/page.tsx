@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { ChevronLeft } from "lucide-react";
 import { z } from "zod";
+import { LandscapePrint } from "@/components/admin/LandscapePrint";
 import { PrintButton } from "@/components/admin/PrintButton";
 import { Button } from "@/components/ui/button";
 import { requirePermission } from "@/lib/auth/permissions";
@@ -21,7 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /**
  * The print page of a program sheet (plans.view): the browser's "Save as PDF" makes the PDF.
- * The admin menu, header and the toolbar are hidden when printing.
+ * Printed on A4 landscape; the admin menu, header and the toolbar are hidden when printing.
  */
 export default async function ProgramSheetPrintPage({
     params,
@@ -56,7 +57,8 @@ export default async function ProgramSheetPrintPage({
                     <PrintButton label={t("sheet.print")} />
                 </div>
             </div>
-            <div className="bg-surface border-line rounded-card mx-auto w-full max-w-3xl border p-4 md:p-8 print:border-0 print:p-0">
+            <LandscapePrint />
+            <div className="bg-surface border-line rounded-card mx-auto w-full max-w-6xl border p-4 md:p-8 print:border-0 print:p-0">
                 <ProgramSheet sheet={sheet} headingLevel="h1" />
             </div>
         </div>
