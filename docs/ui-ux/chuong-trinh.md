@@ -86,7 +86,7 @@ Bản trình bày gọn để đọc, in hoặc gửi cho người tham gia, **k
 ```
 
 - **Thời gian**: chương trình trong một ngày chỉ ghi ngày một lần; nhiều ngày thì ghi đủ hai mốc.
-- **Trình tự**: bảng 5 cột Thời gian (ngày nếu có, giờ) | Phần chương trình | **Chi tiết** | **PIC** | **Ghi chú**; ô trống hiện "-". Điện thoại và màn hẹp: mỗi phần là một khối dọc, mỗi ô có nhãn ("Chi tiết:", "PIC:", "Ghi chú:"), ô trống ẩn đi.
+- **Trình tự**: bảng 5 cột Thời gian (ngày nếu có, giờ) | Phần chương trình | **Chi tiết** | **PIC** | **Ghi chú**; ô trống hiện "-". Điện thoại và màn hẹp: mỗi phần là một khối dọc, mỗi ô có nhãn ("Chi tiết:", "PIC:", "Ghi chú:"), ô trống ẩn đi. **Khi in luôn là bảng**, kể cả khi chọn khổ dọc hoặc trình duyệt bỏ qua khổ ngang (Safari).
 - **PIC**: PIC của chương trình ở phần thông tin; mỗi phần trong trình tự có cột PIC riêng.
 - **Liên hệ khi cần**: PIC của chương trình; điện thoại và email lấy từ hồ sơ tín hữu gắn với tài khoản PIC (không gắn thì chỉ tên; chưa có PIC thì có câu nhắc).
 - **Tải ảnh**: file PNG khổ ngang (rộng 1754 px, tối thiểu A4 ngang; chương trình dài thì ảnh cao thêm), mang tên chương trình.
