@@ -41,4 +41,4 @@ Do not add a Python or second toolchain for UI checks: the stack is Playwright +
 
 ## Keep `docs/ui-ux/` in step
 
-When a check follows a UI change, compare the page with its file in `docs/ui-ux/` (sections, buttons, flow) and update the file if they differ.
+When a check follows a UI change, compare the page with its file in `docs/ui-ux/` (sections, buttons, flow) and update the file if they differ, then run `pnpm docs:ui`.

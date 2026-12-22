@@ -1,5 +1,7 @@
 # UI & UX của trang quản trị
 
+> **Đọc dễ nhất:** mở file [`index.html`](index.html) trong thư mục này bằng trình duyệt (bấm đúp). Một trang có mục lục bên trái, sơ đồ được vẽ thành hình (cần mạng để vẽ sơ đồ; không có mạng thì sơ đồ hiện dạng chữ).
+
 Bản mô tả giao diện bằng chữ và sơ đồ luồng: **mỗi màn hình có gì, ai thấy, bấm vào đâu thì đi tới đâu**. Dùng để chủ dự án, người phát triển mới, tester hay người thiết kế nhìn vào là hiểu hệ thống hoạt động thế nào, không cần mở code hay chụp màn hình.
 
 - Sơ đồ viết bằng Mermaid (chữ), GitHub tự vẽ thành hình khi mở file.
@@ -7,7 +9,7 @@ Bản mô tả giao diện bằng chữ và sơ đồ luồng: **mỗi màn hìn
 
 ## Quy tắc cập nhật
 
-Mọi thay đổi giao diện (trang mới, nút mới, đổi luồng, đổi bố cục, đổi tên hiển thị) **cập nhật file tương ứng ở đây trong cùng PR**. Tài liệu này phải luôn khớp với giao diện trên `develop`.
+Mọi thay đổi giao diện (trang mới, nút mới, đổi luồng, đổi bố cục, đổi tên hiển thị) **cập nhật file `.md` tương ứng ở đây trong cùng PR**, rồi chạy `pnpm docs:ui` để sinh lại `index.html` (không sửa `index.html` bằng tay). Tài liệu này phải luôn khớp với giao diện trên `develop`.
 
 ## Mục lục
 
