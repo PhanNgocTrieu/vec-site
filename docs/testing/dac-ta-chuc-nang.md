@@ -113,7 +113,7 @@ Mọi người dùng, mở bằng tên ở cuối menu hoặc thao tác nhanh tr
 - **Cột mốc** (trong hồ sơ, thẻ "Cột mốc"): danh sách theo ngày mới nhất trước. Nút **+** mở cửa sổ thêm (nội dung tự gõ, bắt buộc, tối đa 300 ký tự; ngày không bắt buộc, không ở tương lai); nút bút chì sửa, nút Xóa có hỏi lại. Người có quyền xem hồ sơ chỉ xem, không có nút.
 - **Nhập danh sách Excel** (người triển khai, không có màn hình): `pnpm import:members <file> --apply` (hướng dẫn: `docs/guides/nhap-danh-sach-tin-huu.md`); mặc định chỉ chạy thử và báo cáo; người đã có (cùng tên và ngày sinh, hoặc cùng điện thoại) được bỏ qua.
 - **Cảnh báo trùng**: tên, điện thoại hoặc email giống một hồ sơ có sẵn thì hiện danh sách có thể trùng; chọn **Vẫn tạo mới** hoặc mở hồ sơ cũ.
-- **Hồ sơ**: thông tin, các nhóm đang tham gia, ngày đồng ý. **Sửa** thông tin.
+- **Hồ sơ**: khung **Thông tin** chia nhóm: Thông tin cá nhân, Liên hệ, Địa chỉ, Đời sống hội thánh, Học vấn và công việc, Khác (ghi chú, ngày đồng ý, tài khoản admin); rồi Cột mốc, các nhóm đang tham gia. **Sửa** thông tin.
 - Hai người cùng sửa một hồ sơ: người lưu sau được báo "Có người khác đã sửa hồ sơ này…", nội dung đã nhập vẫn còn.
 - Quản trị hệ thống: mục **Tài khoản admin** trong hồ sơ để gắn/gỡ một tài khoản admin vào người này.
 - Không xoá hồ sơ trên giao diện.

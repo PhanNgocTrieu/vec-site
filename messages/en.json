@@ -635,7 +635,7 @@
         },
         "sections": {
             "milestones": "Milestones",
-            "info": "Details",
+            "info": "Information",
             "church": "Church life",
             "home": "Where they live",
             "work": "Study and work",
@@ -651,7 +651,14 @@
         "editHeading": "Edit {name}",
         "editButton": "Edit",
         "editLabel": "Edit {name}",
-        "save": "Save"
+        "save": "Save",
+        "profile": {
+            "personal": "Personal details",
+            "contact": "Contact",
+            "address": "Address",
+            "education": "Education and work",
+            "other": "Other"
+        }
     },
     "PersonPicker": {
         "findPerson": "Find a person by name",
