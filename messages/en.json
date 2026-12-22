@@ -532,7 +532,9 @@
             "name": "Name",
             "phone": "Phone",
             "email": "Email",
-            "groups": "Groups"
+            "groups": "Groups",
+            "faithful": "Faithful",
+            "consent": "Consent"
         },
         "empty": "No one is in this list yet.",
         "emptyFiltered": "No one matches these filters.",
@@ -656,6 +658,12 @@
             "address": "Address",
             "education": "Education and work",
             "other": "Other"
+        },
+        "list": {
+            "faithfulYes": "Yes",
+            "faithfulNo": "No",
+            "consentYes": "Confirmed",
+            "consentNo": "Not confirmed"
         }
     },
     "PersonPicker": {

@@ -23,6 +23,7 @@ import {
 } from "@/components/ui/table";
 import { SearchInput } from "@/components/admin/people/SearchInput";
 import { Button } from "@/components/ui/button";
+import { StatusBadge } from "@/components/ui/status-badge";
 import { can, requirePermission } from "@/lib/auth/permissions";
 import {
     ACTIVITY_FILTERS,
@@ -120,10 +121,26 @@ async function PeopleList({
             p.activity !== "active"
                 ? t(`activity.${p.activity as "moved_away" | "deceased"}`)
                 : null,
-            p.consent_on ? null : t("unconfirmed"),
         ]
             .filter(Boolean)
             .join(" · ");
+
+    // Faithful and consent, as badges (the word says it, the colour only helps).
+    const faithful = (p: (typeof people)[number]) =>
+        p.faithful === null ? (
+            "—"
+        ) : (
+            <StatusBadge
+                tone={p.faithful ? "success" : "neutral"}
+                label={t(p.faithful ? "list.faithfulYes" : "list.faithfulNo")}
+            />
+        );
+    const consent = (p: (typeof people)[number]) => (
+        <StatusBadge
+            tone={p.consent_on ? "success" : "warning"}
+            label={t(p.consent_on ? "list.consentYes" : "list.consentNo")}
+        />
+    );
 
     const select = (
         id: keyof PeopleFilters,
@@ -297,6 +314,8 @@ async function PeopleList({
                                         "phone",
                                         "email",
                                         "groups",
+                                        "faithful",
+                                        "consent",
                                     ] as const
                                 ).map((col) => (
                                     <TableHead key={col} scope="col">
@@ -329,6 +348,18 @@ async function PeopleList({
                                         {p.email ?? "—"}
                                     </TableCell>
                                     <TableCell>{groupsOf(p.groups)}</TableCell>
+                                    <TableCell
+                                        data-person-faithful
+                                        className="whitespace-nowrap"
+                                    >
+                                        {faithful(p)}
+                                    </TableCell>
+                                    <TableCell
+                                        data-person-consent
+                                        className="whitespace-nowrap"
+                                    >
+                                        {consent(p)}
+                                    </TableCell>
                                 </TableRow>
                             ))}
                         </TableBody>
@@ -364,6 +395,14 @@ async function PeopleList({
                                             {t("columns.groups")}
                                         </dt>
                                         <dd>{groupsOf(p.groups)}</dd>
+                                        <dt className="text-ink-muted">
+                                            {t("columns.faithful")}
+                                        </dt>
+                                        <dd>{faithful(p)}</dd>
+                                        <dt className="text-ink-muted">
+                                            {t("columns.consent")}
+                                        </dt>
+                                        <dd>{consent(p)}</dd>
                                     </dl>
                                 </div>
                             </RowCard>
