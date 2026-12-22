@@ -35,7 +35,13 @@ Từ trên xuống: Họ tên*, Tên gọi khác, Đức tin*, Sinh hoạt, Gi�
 
 Đầu trang: ảnh chữ cái, họ tên, nút **Sửa** (người quản lý). Rồi các khung:
 
-1. **Chi tiết**: mọi trường, ô trống hiện "-".
+1. **Thông tin**: các trường chia thành nhóm (máy tính rộng: hai cột nhóm; điện thoại: một cột), ô trống hiện "-":
+   - **Thông tin cá nhân**: tên gọi khác, giới tính, ngày sinh, dân tộc, hôn nhân, ngày kết hôn.
+   - **Liên hệ**: điện thoại, email.
+   - **Địa chỉ**: địa chỉ, thôn, xã, huyện, tỉnh.
+   - **Đời sống hội thánh**: đức tin, sinh hoạt, báp-têm, trung tín, ngày tham gia Vision, hội thánh trước đây.
+   - **Học vấn và công việc**: trường đại học/cao đẳng, chuyên ngành, nghề nghiệp.
+   - **Khác**: ghi chú, xác nhận đồng ý, tài khoản admin.
 2. **Cột mốc**: danh sách (mới nhất trước; dòng không có ngày ở cuối). [+] mở popup: Cột mốc* (tự gõ), Ngày. Mỗi dòng [✎] (popup) và [Xóa]. Người chỉ xem không thấy nút.
 3. **Tài khoản admin** (chỉ Quản trị hệ thống): gắn/gỡ một tài khoản admin vào hồ sơ.
 4. **Nhóm**: các nhóm đang tham gia và vai trò, bấm để mở nhóm.

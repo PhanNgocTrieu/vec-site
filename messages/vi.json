@@ -635,7 +635,7 @@
         },
         "sections": {
             "milestones": "Cột mốc",
-            "info": "Chi tiết",
+            "info": "Thông tin",
             "church": "Đời sống hội thánh",
             "home": "Nơi ở",
             "work": "Học tập và công việc",
@@ -651,7 +651,14 @@
         "editHeading": "Sửa thông tin {name}",
         "editButton": "Sửa",
         "editLabel": "Sửa thông tin {name}",
-        "save": "Lưu"
+        "save": "Lưu",
+        "profile": {
+            "personal": "Thông tin cá nhân",
+            "contact": "Liên hệ",
+            "address": "Địa chỉ",
+            "education": "Học vấn và công việc",
+            "other": "Khác"
+        }
     },
     "PersonPicker": {
         "findPerson": "Tìm người theo tên",
