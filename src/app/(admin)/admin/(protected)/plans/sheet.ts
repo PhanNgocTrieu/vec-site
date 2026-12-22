@@ -30,6 +30,8 @@ export type ProgramSheetData = {
     when: string;
     address: string | null;
     goal: string | null;
+    /** The program's PIC (person in charge), by name. */
+    pic: string | null;
     items: {
         id: string;
         /** The day, for a program over several days; else null. */
@@ -113,6 +115,7 @@ export async function programSheet(
         when: formatPlanRange(plan.starts_at, plan.ends_at, locale),
         address: plan.address,
         goal: plan.goal,
+        pic: picName(plan.pic_id),
         items: items.map((r) => ({
             id: r.id,
             day: r.slot_date ? formatSlotDay(r.slot_date, locale) : null,

@@ -72,19 +72,22 @@ Bản trình bày gọn để đọc, in hoặc gửi cho người tham gia. M�
 ┌ VISION ENGLISH CHURCH · CHƯƠNG TRÌNH                     ┐
 │ Tên chương trình (to)                                    │
 │ ════════════════ (gạch vàng)                             │
-│ Thời gian   20 thg 12, 2026, 19:30–21:30                 │
-│ Địa điểm    …                                            │
+│ Thời gian              20 thg 12, 2026, 19:30–21:30      │
+│ Người phụ trách (PIC)  …                                 │
+│ Địa điểm               …                                 │
 │ Mục tiêu    …                                            │
 │ Trình tự chương trình                                    │
-│  T6, 13/3     Phá băng                                   │
+│  THỜI GIAN    PHẦN CHƯƠNG TRÌNH          PIC             │
+│  T6, 13/3     Phá băng                   Fake Leader     │
 │  08:00–08:30  chi tiết…                                  │
-│               PIC: … · Ghi chú: …                        │
+│               Ghi chú: …                                 │
 │ ┌ Liên hệ khi cần: tên PIC · điện thoại · email ┐        │
 │                              [Tải ảnh] [In / PDF]        │
 └──────────────────────────────────────────────────────────┘
 ```
 
 - **Thời gian**: chương trình trong một ngày chỉ ghi ngày một lần; nhiều ngày thì ghi đủ hai mốc.
+- **PIC**: PIC của chương trình ở phần thông tin; mỗi phần trong trình tự có cột PIC riêng, luôn hiện ("-" khi chưa giao). Trên điện thoại cột PIC xuống dưới, có chữ "PIC:".
 - **Liên hệ khi cần**: PIC của chương trình; điện thoại và email lấy từ hồ sơ tín hữu gắn với tài khoản PIC (không gắn thì chỉ tên; chưa có PIC thì có câu nhắc).
 - **Tải ảnh**: tải file PNG (chiều cao theo nội dung) mang tên chương trình, cùng nội dung với popup.
 - **In / PDF**: mở `/admin/plans/[id]/print` ở tab mới, có nút **Về trang chương trình** và **In**; khi in, menu, thanh trên và các nút ẩn đi. Chọn "Lưu thành PDF" trong cửa sổ in.

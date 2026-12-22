@@ -1966,7 +1966,8 @@
             "pdf": "In / PDF",
             "back": "Về trang chương trình",
             "printHint": "Trong cửa sổ in, chọn \"Lưu thành PDF\" để lưu file PDF.",
-            "print": "In"
+            "print": "In",
+            "pic": "Người phụ trách (PIC)"
         }
     },
     "PlanCategories": {

@@ -1966,7 +1966,8 @@
             "pdf": "Print / PDF",
             "back": "Back to the program",
             "printHint": "In the print window, choose \"Save as PDF\" to keep a PDF file.",
-            "print": "Print"
+            "print": "Print",
+            "pic": "Person in charge (PIC)"
         }
     },
     "PlanCategories": {
