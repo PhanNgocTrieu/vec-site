@@ -2,9 +2,12 @@ import { getTranslations } from "next-intl/server";
 import { cn } from "@/lib/utils";
 import type { ProgramSheetData } from "./sheet";
 
-/** The running order columns from a tablet up: time, item, details, PIC, note. */
+/**
+ * The running order columns from a tablet up, and always when printed (a portrait page is
+ * narrower than a tablet): time, item, details, PIC, note.
+ */
 const COLUMNS =
-    "gap-x-4 md:grid-cols-[7rem_minmax(0,1fr)_minmax(0,1.6fr)_8rem_minmax(0,1fr)]";
+    "gap-x-4 md:grid-cols-[7rem_minmax(0,1fr)_minmax(0,1.6fr)_8rem_minmax(0,1fr)] print:grid-cols-[6rem_minmax(0,1fr)_minmax(0,1.6fr)_7rem_minmax(0,1fr)]";
 
 /**
  * The program sheet: a clean page to read, print or share. Church name, program name, date
@@ -41,10 +44,10 @@ export async function ProgramSheet({
             data-sheet-cell={field}
             className={cn(
                 "break-words whitespace-pre-wrap",
-                !value && "max-md:hidden",
+                !value && "max-md:not-print:hidden",
             )}
         >
-            <span className="text-ink-muted md:sr-only">
+            <span className="text-ink-muted md:sr-only print:sr-only">
                 {t(`frame.fields.${field}`)}:{" "}
             </span>
             <span className={cn(strong && "font-semibold")}>
@@ -100,7 +103,7 @@ export async function ProgramSheet({
                             aria-hidden
                             className={cn(
                                 COLUMNS,
-                                "text-ink-muted border-line hidden border-b py-2 text-xs font-semibold tracking-wide uppercase md:grid",
+                                "text-ink-muted border-line hidden border-b py-2 text-xs font-semibold tracking-wide uppercase md:grid print:grid",
                             )}
                         >
                             <span>{t("frame.fields.slot")}</span>
