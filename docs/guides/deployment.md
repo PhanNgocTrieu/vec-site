@@ -50,6 +50,17 @@ Tester làm việc trên **staging** ([`staging-testing.md`](staging-testing.md)
     3. Workflow [`staging.yml`](../../.github/workflows/staging.yml) đưa migration lên database staging, rồi chuyển nhánh `staging` tới bản mới; Vercel deploy staging từ đó ([`staging-testing.md`](staging-testing.md)).
 - Vì hai việc trên chạy song song, **mỗi migration phải chạy được với cả code cũ lẫn code mới**: thêm cột hoặc bảng trước, đổi code, rồi mới xóa cái cũ ở một lần sau.
 
+### Database production được mở rộng, không bị thay toàn bộ
+
+Mỗi lần merge vào `main`, production chỉ **nhận thêm những thay đổi mới**, dữ liệu đang có được giữ nguyên:
+
+- Thay đổi cấu trúc database nằm trong các file `supabase/migrations/<thời gian>_<tên>.sql`. Supabase ghi lại file nào **đã chạy** trên mỗi database (bảng `supabase_migrations.schema_migrations`). `supabase db push` chỉ chạy **các file mới** chưa có trong danh sách đó, theo thứ tự thời gian; file đã chạy không chạy lại.
+- Migration viết theo kiểu **mở rộng**: `create table` (bảng mới), `alter table ... add column` (cột mới, để trống hoặc có giá trị mặc định cho các dòng cũ), thêm policy, quyền, hàm. Dữ liệu cũ không bị xóa hay ghi đè. Ví dụ bản 2.0.0: `people` thêm các cột chi tiết, có thêm bảng `person_milestones`, `plan_program_items`; tín hữu, tài chính, kế hoạch đã có vẫn còn nguyên.
+- **Seed không bao giờ chạy trên production** (`db push` không chạy seed; seed chỉ dùng cho local, CI và khi đặt lại staging). Sau mỗi lần deploy, workflow kiểm tra production không có dữ liệu giả.
+- Thay đổi có thể làm mất dữ liệu (xóa cột hoặc bảng, đổi kiểu dữ liệu, đổi tên) chỉ làm theo hai bước ở hai lần release: thêm cái mới và chuyển code sang dùng nó; lần sau mới xóa cái cũ, sau khi chắc không còn dữ liệu cần giữ. Đổi tên Plan thành Program (2026-12-22) vì vậy chỉ đổi chữ trên giao diện, không đổi tên bảng.
+- **Không bao giờ** sửa cấu trúc trên Supabase dashboard, không chạy `db reset` hay sửa một migration đã lên production: muốn thay đổi thì viết **migration mới**.
+- Dữ liệu (người, quỹ, giao dịch...) được thêm qua giao diện hoặc qua script như `pnpm import:members` ([nhap-danh-sach-tin-huu.md](nhap-danh-sach-tin-huu.md)), cũng chỉ thêm, không thay toàn bộ.
+
 ### Đưa migration lên staging bằng tay
 
 `staging.yml` làm việc này sau mỗi lần merge. Khi cần làm bằng tay (giữ dữ liệu đang có):
@@ -60,6 +71,9 @@ pnpm exec supabase db push --db-url "$STAGING_DATABASE_URL"
 ```
 
 ### Đặt lại staging
+
+Thường dùng `pnpm staging:setup --testers <file> --reset` ([staging-testing.md](staging-testing.md)): đặt lại, tạo lại tài khoản System admin và tester trong một lệnh. Lệnh bằng tay:
+
 
 `pnpm exec supabase db reset --remote="$STAGING_DATABASE_URL"` xóa sạch database staging rồi dựng lại từ migration kèm dữ liệu giả (dùng để dọn staging sau một đợt test). Sau đó tạo lại System admin ([mục 4](#4-script-vận-hành)) và chạy lại workflow **Deploy staging**.
 
