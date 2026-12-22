@@ -120,7 +120,7 @@ test("figures, invoices waiting, the week's plans and the funds match the databa
             figures.getByRole("link", { name: /^Cell groups/ }),
         ).toContainText(String(db.cell_groups));
         await expect(
-            figures.getByRole("link", { name: /^Plans running/ }),
+            figures.getByRole("link", { name: /^Programs running/ }),
         ).toHaveAttribute("href", "/admin/plans");
 
         const invoices = page.getByRole("region", {
@@ -133,7 +133,7 @@ test("figures, invoices waiting, the week's plans and the funds match the databa
         await expect(page).toHaveURL(/\/admin\/invoices\/[0-9a-f-]{36}$/);
         await page.goBack();
 
-        const week = page.getByRole("region", { name: "Upcoming plans" });
+        const week = page.getByRole("region", { name: "Upcoming programs" });
         await expect(
             week.getByRole("link", { name: new RegExp(`^${slug} \\(fake\\)`) }),
         ).toBeVisible();
@@ -171,7 +171,7 @@ test("Vietnamese dashboard shows the week and the funds in Vietnamese", async ({
     await signInAs(context, fakeUsers.deacon, baseURL!);
     await page.goto("/admin");
     await expect(
-        page.getByRole("region", { name: "Kế hoạch sắp tới" }),
+        page.getByRole("region", { name: "Chương trình sắp tới" }),
     ).toBeVisible();
     await expect(page.getByRole("region", { name: "Chờ duyệt" })).toBeVisible();
     const funds = page.getByRole("region", { name: "Quỹ" });

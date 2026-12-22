@@ -1,6 +1,13 @@
 import { z } from "zod";
 import { TIME_ZONE } from "@/i18n/config";
-import { ACTIVITIES, FAITHS, GENDERS } from "@/lib/members/filter";
+import {
+    ACTIVITIES,
+    BAPTISMS,
+    FAITHFULS,
+    FAITHS,
+    GENDERS,
+    MARITAL_STATUSES,
+} from "@/lib/members/filter";
 
 // Limits match the checks on public.people (migration members_core).
 export const FULL_NAME_MAX = 120;
@@ -9,6 +16,9 @@ export const PHONE_MAX = 30;
 export const EMAIL_MAX = 254;
 export const ADDRESS_MAX = 300;
 export const NOTE_MAX = 2000;
+export const ETHNICITY_MAX = 60;
+export const PLACE_MAX = 120;
+export const STUDY_WORK_MAX = 160;
 const MIN_BIRTH_DATE = "1900-01-02";
 
 /** Today's date (YYYY-MM-DD) in Vietnam time, whatever the server's clock zone. */
@@ -23,6 +33,17 @@ export const isRealDate = (v: string) =>
     isoDate.test(v) &&
     !Number.isNaN(Date.parse(`${v}T00:00:00Z`)) &&
     new Date(`${v}T00:00:00Z`).toISOString().startsWith(v);
+
+/** A date that may be left empty: a real day between 1900 and today. */
+const optionalDate = z
+    .string()
+    .trim()
+    .refine(
+        (v) =>
+            v === "" ||
+            (isRealDate(v) && v >= MIN_BIRTH_DATE && v <= todayIso()),
+        "dateInvalid",
+    );
 
 /**
  * Basic details, shared by the person form and the account page (each user's own
@@ -77,6 +98,20 @@ export const personSchema = z.object({
     faith: z.enum(["", ...FAITHS]).refine((v) => v !== "", "faithRequired"),
     activity: z.enum(ACTIVITIES),
     note: z.string().trim().max(NOTE_MAX, "tooLong"),
+    ethnicity: z.string().trim().max(ETHNICITY_MAX, "tooLong"),
+    baptism: z.enum(["", ...BAPTISMS]),
+    maritalStatus: z.enum(["", ...MARITAL_STATUSES]),
+    marriedOn: optionalDate,
+    village: z.string().trim().max(PLACE_MAX, "tooLong"),
+    commune: z.string().trim().max(PLACE_MAX, "tooLong"),
+    district: z.string().trim().max(PLACE_MAX, "tooLong"),
+    province: z.string().trim().max(PLACE_MAX, "tooLong"),
+    major: z.string().trim().max(STUDY_WORK_MAX, "tooLong"),
+    school: z.string().trim().max(STUDY_WORK_MAX, "tooLong"),
+    occupation: z.string().trim().max(STUDY_WORK_MAX, "tooLong"),
+    joinedOn: optionalDate,
+    formerChurch: z.string().trim().max(STUDY_WORK_MAX, "tooLong"),
+    faithful: z.enum(["", ...FAITHFULS]),
     /** The person agreed to give their details; ticked by default (spec US8). */
     consent: z.boolean(),
 });
@@ -95,6 +130,20 @@ export const emptyPerson = (): PersonInput => ({
     faith: "",
     activity: "active",
     note: "",
+    ethnicity: "",
+    baptism: "",
+    maritalStatus: "",
+    marriedOn: "",
+    village: "",
+    commune: "",
+    district: "",
+    province: "",
+    major: "",
+    school: "",
+    occupation: "",
+    joinedOn: "",
+    formerChurch: "",
+    faithful: "",
     consent: true,
 });
 
@@ -110,4 +159,31 @@ export const personColumns = (v: PersonValues) => ({
     faith: v.faith as (typeof FAITHS)[number],
     activity: v.activity,
     note: v.note || null,
+    ethnicity: v.ethnicity || null,
+    baptism: v.baptism || null,
+    marital_status: v.maritalStatus || null,
+    married_on: v.marriedOn || null,
+    village: v.village || null,
+    commune: v.commune || null,
+    district: v.district || null,
+    province: v.province || null,
+    major: v.major || null,
+    school: v.school || null,
+    occupation: v.occupation || null,
+    joined_on: v.joinedOn || null,
+    former_church: v.formerChurch || null,
+    faithful: v.faithful === "" ? null : v.faithful === "yes",
 });
+
+export const MILESTONE_MAX = 300;
+
+/** A milestone of a person: free text and an optional date (not in the future). */
+export const milestoneSchema = z.object({
+    content: z
+        .string()
+        .trim()
+        .min(1, "contentRequired")
+        .max(MILESTONE_MAX, "tooLong"),
+    happenedOn: optionalDate,
+});
+export type MilestoneInput = z.input<typeof milestoneSchema>;

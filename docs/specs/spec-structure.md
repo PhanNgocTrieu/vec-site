@@ -1,6 +1,7 @@
 # Website cho Hội Thánh (Vision English Church)
 
 > Trạng thái: **bản nháp v0.3 (2026-12-17), chờ chủ dự án duyệt.** Nhánh: `Whole-restructuring`.
+> v0.9 (2026-12-20): Operation thêm Home Page, About Us, Visit Us, Contact và Events để quản lý nội dung trang công khai (khối nội dung song ngữ, thông tin Hội Thánh dùng chung với Footer, Events công khai độc lập với Plans); thêm/sửa/xóa luôn qua nút, thêm và sửa mở popup (quyết định 43–49).
 > v0.8 (2026-12-20): Plans có hai tab (Overview: timing chart cuộn ngang theo ngày; List: bảng plan có lọc/sắp xếp), loại plan (Functions), trạng thái 3 màu, PIC và Object; task dạng bảng; Dashboard hiện plan 2 tháng tới; hiện phiên bản; màu theo logo; chế độ sáng/tối; một ô chọn dùng chung (quyết định 34–42).
 > v0.7 (2026-12-19): Calendar ra ngay dưới Dashboard; Events đổi thành Plans (timing chart, task, subtask); Documents có loại tài liệu và chỉ lưu PDF (quyết định 28–33).
 > v0.6 (2026-12-19): tài chính theo từng quỹ, không có sổ cái chung và không có chuyển quỹ (quyết định 27).
@@ -138,11 +139,11 @@ Mục riêng ở đầu menu, ngay dưới Dashboard, không nằm trong Operati
 
 | Mục | Mô tả | Trạng thái |
 |---|---|---|
-| **Members** | Tất cả thành viên trong Hội Thánh. **Xóa hồ sơ** người đã ngừng sinh hoạt từ 1 năm trở lên (quyết định 24) | [có sẵn] `/admin/people`; xóa hồ sơ [mới] |
+| **Members** | Tất cả thành viên trong Hội Thánh. **Xóa hồ sơ** người đã ngừng sinh hoạt từ 1 năm trở lên (quyết định 24). **Thông tin chi tiết** theo danh sách của Hội Thánh (2026-12-21): dân tộc, báp-têm, trung tín, ngày tham gia Vision, Hội thánh trước đây, hôn nhân (+ ngày kết hôn), nơi ở tách thôn/xã/huyện/tỉnh, chuyên ngành, trường, nghề nghiệp; ô chưa điền hiện "-". **Cột mốc (milestones)** (2026-12-21, thay quyết định bỏ milestones cũ): mỗi người có một danh sách cột mốc trong Hội Thánh (ví dụ "Gia nhập Hội Thánh", "Phép báp-têm"); nội dung tự gõ, không chọn từ danh sách; có ngày (không bắt buộc); thêm bằng nút "+", sửa và xóa bằng nút trên từng dòng; ai có `members.view` xem, `members.manage` sửa. **Nhập danh sách Excel** bằng lệnh `pnpm import:members` (không có màn hình nhập) | [có sẵn] `/admin/people`; xóa hồ sơ [mới] |
 | **Ban lãnh đạo (Leader Team)** | Quản lý thông tin ban lãnh đạo: Head Unit, Core Team và Staffs; là thành viên được bổ nhiệm vai trò khác (phần Roles); quản lý danh sách thông tin về vai trò của các staff | [có sẵn] `/admin/leaders` |
 | **Quỹ** | Quỹ tự trị, Quỹ truyền giáo, Quỹ kêu gọi; menu một mục Tài chính, ba thẻ: Tổng quan (danh sách quỹ và số dư; bấm một quỹ để xem tiền vào/ra của riêng quỹ đó), Báo cáo (biểu đồ theo quỹ), Cài đặt (quản lý quỹ, tài khoản tiền, loại thu chi, số dư đầu kỳ); nhập xuất In/Out theo từng quỹ, có **người dâng** và **biên nhận** (chứng từ); xuất báo cáo quỹ kèm diagram/chart. Không có bình luận, duyệt báo cáo | [có sẵn] `/admin/finance` (sổ thu chi, báo cáo, biểu đồ theo quỹ trong báo cáo quý/năm và bản in PDF) |
 | **Departments** | Quản trị thành viên ban ngành: Worship Team, Media Team, Translating Team, Treasurer Team (thông tin, **giờ nhóm** của từng ban); ban mới được thêm vào khi tạo ở Functions → Departments. Một người tham gia bao nhiêu ban cũng được. Không có kế hoạch riêng: dùng Events | [có sẵn] `/admin/departments` |
-| **Plans** | Thay Events (quyết định 28, 34–38). Trang có hai tab: **Overview** (timing chart: mỗi dòng một plan, cột là các ngày 1/1–31/12 của năm, cuộn ngang, thời lượng là thanh mũi tên start → end tô theo trạng thái; bấm plan để xem task của plan) và **List** (bảng plan: tên, bắt đầu, kết thúc, PIC, trạng thái, loại; lọc theo loại, sắp theo hạn; thêm/sửa/xóa). Plan có: tên, mô tả, loại (cài ở Functions), địa chỉ, đối tượng (chữ tự gõ), bắt đầu, kết thúc, PIC. Trạng thái chỉ có To Do / In Progress / Done (3 màu), tự tính từ tiến độ các task. Trong plan: bảng task (tên, hạn, PIC không bắt buộc, tiến độ 0–100% theo subtask) có thêm subtask, sửa, xóa, xổ xuống xem subtask | [mới] `/admin/plans` (thay `/admin/events`) |
+| **Plans** (trên giao diện gọi là **Programs / Chương trình**, quyết định 50–52) | Thay Events (quyết định 28, 34–38). Trang có hai tab: **Overview** (timing chart: mỗi dòng một plan, cột là các ngày 1/1–31/12 của năm, cuộn ngang, thời lượng là thanh mũi tên start → end tô theo trạng thái; bấm plan để xem task của plan) và **List** (bảng plan: tên, bắt đầu, kết thúc, PIC, trạng thái, loại; lọc theo loại, sắp theo hạn; thêm/sửa/xóa). Plan có: tên, mô tả, loại (cài ở Functions), địa chỉ, đối tượng (chữ tự gõ), bắt đầu, kết thúc, PIC. Trạng thái chỉ có To Do / In Progress / Done (3 màu), tự tính từ tiến độ các task. Trong plan: bảng task (tên, hạn, PIC không bắt buộc, tiến độ 0–100% theo subtask) có thêm subtask, sửa, xóa, xổ xuống xem subtask | [mới] `/admin/plans` (thay `/admin/events`) |
 | **Cell groups** | Quản lý danh sách nhóm nhỏ, **giờ nhóm** của từng nhóm. Một người tham gia bao nhiêu nhóm cũng được | [có sẵn] `/admin/cell-groups` |
 | **Documents** | Tạo, quản lý, phân loại, xuất tài liệu. Gồm hai phần: (1) **các văn bản của Hội Thánh** (Programs, Appeal...); (2) **các bản ghi được tạo**: Meeting notes, Department notes, Cell group notes... (ghi nội dung, lưu được, xuất PDF để lưu hoặc gửi; thay cho mục Meetings) | [có sẵn] `/admin/documents` (chỉ tải file, quyết định 21) |
 
@@ -152,6 +153,11 @@ Mục riêng ở đầu menu, ngay dưới Dashboard, không nằm trong Operati
 |---|---|---|
 | **Post** | Bài viết đưa ra public page: danh sách bài viết, sắp xếp thời gian đăng, tạo nội dung (poster, bài giảng, nhạc...) | [có sẵn] `/admin/posts` (trang quản trị; hiển thị public page sau, quyết định 22) |
 | **Ministries** | Thông tin mục vụ; sự kiện, hoạt động của mục vụ; thêm/sửa/xóa nội dung; lịch đăng mục vụ lên public page; danh sách mục vụ của Hội Thánh | [có sẵn] `/admin/ministries` (trang quản trị; hiển thị public page sau) |
+| **Home Page** | Nội dung trang chủ của public page: các **khối nội dung** (banner, lời chào, giới thiệu ngắn...) song ngữ, bật/tắt, đổi thứ tự. Sự kiện nổi bật trên trang chủ chọn ở Events (quyết định 43–44) | [mới] `/admin/pages/home` (hiển thị public page sau) |
+| **About Us** | Về Hội Thánh: các khối nội dung như Giới thiệu, What we believe, Statement of faith, Vision/Mission (tham khảo ligonier.org) | [mới] `/admin/pages/about` (hiển thị public page sau) |
+| **Visit Us** | Thông tin để đến tham gia: **Thông tin Hội Thánh** (địa chỉ, giờ nhóm, điện thoại, email, link bản đồ, Facebook, YouTube) và các khối nội dung. Thông tin này cũng hiện ở **Footer** của public page (quyết định 45) | [có sẵn] trang public `/visit`; quản trị [mới] `/admin/pages/visit` |
+| **Contact** | Các khối nội dung của trang Liên hệ; địa chỉ, điện thoại, email lấy từ Thông tin Hội Thánh ở Visit Us | [mới] `/admin/pages/contact` (hiển thị public page sau) |
+| **Events** | Sự kiện đưa lên public page: tên, ngày giờ bắt đầu/kết thúc, địa điểm, mô tả (song ngữ), bản nháp hoặc hẹn giờ đăng, đánh dấu **nổi bật** trên trang chủ. **Độc lập với Plans và Calendar**: ban lãnh đạo tự tạo và ghi nội dung khi chuẩn bị chương trình; không đăng ký tham dự (quyết định 46) | [mới] `/admin/events` (hiển thị public page sau) |
 | **Resources** | Sermons, Books, ... (liên quan public page) | [có sẵn] `/admin/resources` (Sermons, Books; hiển thị public page sau) |
 
 ### 3.4 Invoice  [có sẵn] `/admin/invoices`
@@ -274,6 +280,8 @@ src/
 │           ├── documents/            # Documents (Meeting notes, Department notes, Cell group notes, ...)
 │           │
 │           │   ── Operation ──
+│           ├── pages/[page]/         # home, about, visit, contact: khối nội dung (+ thông tin Hội Thánh ở visit)
+│           ├── events/               # sự kiện công khai (độc lập với plans)
 │           ├── posts/                # liên quan đến public page
 │           ├── ministries/           # liên quan đến public page
 │           ├── resources/            # liên quan đến public page
@@ -397,3 +405,19 @@ Lưu ý thêm mục Documents bao gồm 2 cái:
 40. **Phiên bản** của hệ thống hiện ở thanh bên của admin (lấy từ `package.json`).
 41. **Màu admin theo logo** (navy #1B2A4E, vàng #E0A326) và có **chế độ sáng/tối** (mỗi người chọn, nhớ trên trình duyệt).
 42. **Ô chọn (dropdown) dùng một component chung** để mũi tên không dính viền và không chỗ đúng chỗ sai.
+
+### Chốt 2026-12-20
+
+43. **Operation thêm 5 mục** để quản lý nội dung public page: **Home Page, About Us, Visit Us, Contact, Events** (tham khảo ligonier.org: What we believe, Statement of faith...). Bước đầu làm cơ bản để thấy có những gì; hiển thị lên public page làm sau, như Post, Ministries, Resources (quyết định 17, 22). Quyền như các mục Operation: mọi người dùng admin đọc, `content.manage` ghi.
+44. **Khối nội dung**: Home Page, About Us, Visit Us và Contact mỗi trang là một danh sách khối; mỗi khối có tiêu đề và nội dung (en/vi, ít nhất một ngôn ngữ), thứ tự, bật/tắt (khối tắt không hiện). Thêm, sửa, xóa khối; chưa có ảnh trong khối (làm sau).
+45. **Thông tin Hội Thánh** (một bộ duy nhất, sửa ở Visit Us): địa chỉ, giờ nhóm, điện thoại, email, link bản đồ, Facebook, YouTube. Trang Visit Us, trang Contact và Footer của public page đều lấy từ đây.
+46. **Events công khai** là dữ liệu riêng, **không nối Plans và Calendar** (Calendar vẫn chỉ lấy Plans và giờ nhóm; quyết định 28 xóa Events cũ, đây là mục mới với mục đích khác). Trường: tên và mô tả song ngữ, địa điểm, bắt đầu, kết thúc, bản nháp hoặc hẹn giờ đăng (như Post), nổi bật trên Home. Không đăng ký tham dự, không link đăng ký ở bước này.
+47. **Thêm, sửa, xóa luôn qua nút**: thêm bằng nút "+" ở góc phải khung danh sách, mở popup có biểu mẫu; sửa mở popup (hoặc trang sửa với biểu mẫu lớn); xóa có hộp xác nhận. Các nút thêm/sửa/xóa của một trang đứng gần nhau (đầu trang hoặc đầu khung). Áp dụng cho mục mới ngay; các trang cũ chuyển dần.
+48. **Phiên bản** x.y.z: tăng một lần trước mỗi lần merge `develop` vào `main` (skill `bump-version`): x tính năng mới, y sửa tính năng, z sửa lỗi; x tăng thì y, z về 0, y tăng thì z về 0. Bắt đầu từ 1.9.0.
+49. **Chưa làm ở bước này**: ảnh trong khối và ảnh bìa sự kiện, soạn nội dung có định dạng, hiển thị public page, đăng ký sự kiện.
+
+### Chốt 2026-12-22
+
+50. **Plan đổi tên thành Program** (Chương trình) trên giao diện, tài liệu và test case cho dễ hình dung (Retreat, Christmas, Worship Night...). Đường dẫn `/admin/plans`, bảng `plans`, `plan_*` và mã quyền `plans.view`/`plans.manage` giữ nguyên.
+51. **Thực trạng và Mục tiêu** của mỗi chương trình (chữ tự do, không bắt buộc), nhập ở form thêm/sửa chương trình, hiện **đầu trang** chương trình (ô trống hiện "-").
+52. **Khung chương trình (program frame)**: danh sách các phần của chương trình, mỗi dòng gồm **thời gian** (giờ bắt đầu bắt buộc, giờ kết thúc và ngày không bắt buộc; ngày dùng cho chương trình nhiều ngày), **phần chương trình** (ví dụ Phá băng, Hát thờ phượng, Đố Kinh Thánh; bắt buộc), **chi tiết** (nội dung của phần đó), **PIC** (một tài khoản admin), **ghi chú**. Sắp theo ngày rồi giờ bắt đầu. Thêm bằng nút "+", sửa bằng nút bút chì (popup), xóa có xác nhận. `plans.view` xem, `plans.manage` thêm/sửa/xóa.

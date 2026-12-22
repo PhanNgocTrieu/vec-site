@@ -217,3 +217,125 @@ test("Staff read people but cannot add or edit; the server refuses them", async 
         cleanUp(name);
     }
 });
+
+test("the member details are saved, shown, and a blank shows a dash", async ({
+    page,
+    context,
+    baseURL,
+}, info) => {
+    const name = uniqueName(info.project.name);
+    try {
+        await signInAs(context, fakeUsers.pastoral, baseURL!);
+        await addPerson(page, name);
+        await expect(page).toHaveURL(/\/admin\/people\?done=added/);
+        const id = personId(name);
+
+        // Nothing filled in: every new detail shows "-".
+        await page.goto(`/admin/people/${id}`);
+        const ethnicity = page.locator("dt", { hasText: "Ethnicity" });
+        await expect(
+            ethnicity.locator("xpath=following-sibling::dd[1]"),
+        ).toHaveText("-");
+
+        await page.goto(`/admin/people/${id}/edit`);
+        await page.getByLabel("Ethnicity").fill("Fake ethnicity");
+        await page.getByLabel("Baptism").selectOption("baptized");
+        await page.getByLabel("Trung tín").selectOption("no");
+        await page.getByLabel("Joined Vision on").fill("2024-05-06");
+        await page.getByLabel("Province / city").fill("Fake province");
+        await page.getByLabel("Joined Vision on").fill("2999-01-01");
+        await page.getByRole("button", { name: "Save" }).click();
+        await expect(
+            page.getByText("Enter a real date, not in the future."),
+        ).toBeVisible();
+        await page.getByLabel("Joined Vision on").fill("2024-05-06");
+        await page.getByRole("button", { name: "Save" }).click();
+        await expect(page).toHaveURL(/\?done=saved/);
+
+        await expect(page.getByText("Fake ethnicity")).toBeVisible();
+        await expect(
+            page.locator("dd", { hasText: /^Baptized$/ }),
+        ).toBeVisible();
+        await expect(
+            page.locator("dd", { hasText: "Not faithful at the moment" }),
+        ).toBeVisible();
+        await expect(page.getByText("Fake province")).toBeVisible();
+        const [row] = queryLocal<{ baptism: string; faithful: boolean }>(
+            `select baptism, faithful from public.people where id = '${id}'`,
+        );
+        expect(row).toEqual({ baptism: "baptized", faithful: false });
+    } finally {
+        cleanUp(name);
+    }
+});
+
+test("a person's milestones are added, edited and deleted; Staff only read", async ({
+    page,
+    context,
+    baseURL,
+}, info) => {
+    const name = uniqueName(info.project.name);
+    try {
+        await signInAs(context, fakeUsers.pastoral, baseURL!);
+        await addPerson(page, name);
+        await expect(page).toHaveURL(/\/admin\/people\?done=added/);
+        const id = personId(name);
+        await page.goto(`/admin/people/${id}`);
+        await expect(page.getByText("No milestones yet.")).toBeVisible();
+
+        // Add (the "+" opens a popup that closes on save).
+        await page.getByRole("button", { name: "Add a milestone" }).click();
+        await page.getByRole("button", { name: "Save" }).click();
+        await expect(page.getByText("Write the milestone.")).toBeVisible();
+        await page
+            .getByRole("textbox", { name: /^Milestone/ })
+            .fill("Fake joined the church");
+        await page.getByLabel("Date").fill("2023-02-03");
+        await page.getByRole("button", { name: "Save" }).click();
+        await expect(page.getByRole("dialog")).toBeHidden();
+        await expect(page.locator("[data-milestone]").first()).toContainText(
+            "Fake joined the church",
+        );
+
+        // Edit.
+        await page
+            .getByRole("button", {
+                name: "Edit milestone: Fake joined the church",
+            })
+            .first()
+            .click();
+        await page
+            .getByRole("textbox", { name: /^Milestone/ })
+            .fill("Fake baptism");
+        await page.getByRole("button", { name: "Save" }).click();
+        await expect(page.getByRole("dialog")).toBeHidden();
+        await expect(page.locator("[data-milestone]").first()).toContainText(
+            "Fake baptism",
+        );
+
+        // Staff read but have no buttons; the database refuses a write.
+        await signInAs(context, fakeUsers.staffNoResponsibility, baseURL!);
+        await page.goto(`/admin/people/${id}`);
+        await expect(page.locator("[data-milestone]").first()).toContainText(
+            "Fake baptism",
+        );
+        await expect(
+            page.getByRole("button", { name: "Add a milestone" }),
+        ).toHaveCount(0);
+
+        // Delete (confirmed).
+        await signInAs(context, fakeUsers.pastoral, baseURL!);
+        await page.goto(`/admin/people/${id}`);
+        await page
+            .getByRole("button", { name: "Delete milestone: Fake baptism" })
+            .first()
+            .click();
+        await page
+            .getByRole("alertdialog")
+            .getByRole("button", { name: "Delete" })
+            .click();
+        await expect(page.getByText("No milestones yet.")).toBeVisible();
+    } finally {
+        cleanUp(name);
+    }
+});

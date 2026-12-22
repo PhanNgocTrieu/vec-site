@@ -51,3 +51,22 @@ insert into public.plan_subtasks (id, task_id, title, assignee_id, done, sort_or
      'First rehearsal (fake)', null, false, 20),
     ('99999999-0000-4000-8000-000000000403', '99999999-0000-4000-8000-000000000301',
      'Dress rehearsal (fake)', null, false, 30);
+
+-- Situation, goal and program frame (all invented). The retreat runs over two days; the
+-- Easter picnic keeps no frame, to show the empty list.
+update public.plans set
+    situation = 'Many young people (fake) feel tired after the year and meet only on Sundays.',
+    goal = 'Rest together, pray together, and leave with one step of faith each (fake).'
+where id = '99999999-0000-4000-8000-000000000202';
+
+insert into public.plan_program_items (plan_id, slot_date, start_time, end_time, title, details, pic_id, note) values
+    ('99999999-0000-4000-8000-000000000202', date '2026-03-13', time '08:00', time '08:30',
+     'Ice breaker (fake)', 'Name game in circles of eight, then a team quiz.', 'aaaaaaaa-0000-4000-8000-000000000003', 'Bring a ball.'),
+    ('99999999-0000-4000-8000-000000000202', date '2026-03-13', time '08:30', time '09:15',
+     'Worship (fake)', 'Four songs, then a short prayer.', 'aaaaaaaa-0000-4000-8000-000000000002', null),
+    ('99999999-0000-4000-8000-000000000202', date '2026-03-13', time '09:15', time '10:00',
+     'Bible sharing (fake)', 'John 15:1-8 in small groups.', null, null),
+    ('99999999-0000-4000-8000-000000000202', date '2026-03-14', time '09:00', null,
+     'Bible quiz (fake)', null, null, 'Prizes from the youth fund (fake).'),
+    ('99999999-0000-4000-8000-000000000203', null, time '19:30', time '20:30',
+     'Worship (fake)', 'Full band.', 'aaaaaaaa-0000-4000-8000-000000000004', null);

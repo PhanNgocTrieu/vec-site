@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { can, requirePermission } from "@/lib/auth/permissions";
 import { createClient } from "@/lib/supabase/server";
 import { AccountLink } from "./AccountLink";
+import { Milestones } from "./Milestones";
 
 // Admin pages render per request (see the admin layout).
 export const instant = false;
@@ -47,7 +48,7 @@ export default async function PersonPage({
         supabase
             .from("people")
             .select(
-                "id, full_name, other_name, gender, birth_date, phone, email, address, faith, activity, note, consent_on, profile_id",
+                "id, full_name, other_name, gender, birth_date, phone, email, address, faith, activity, note, consent_on, profile_id, ethnicity, baptism, marital_status, married_on, village, commune, district, province, major, school, occupation, joined_on, former_church, faithful",
             )
             .eq("id", id)
             .maybeSingle(),
@@ -101,6 +102,33 @@ export default async function PersonPage({
         [t("fields.phone"), p.phone],
         [t("fields.email"), p.email],
         [t("fields.address"), p.address],
+        [t("fields.ethnicity"), p.ethnicity],
+        [
+            t("fields.baptism"),
+            p.baptism &&
+                t(`baptism.${p.baptism as "baptized" | "not_baptized"}`),
+        ],
+        [
+            t("fields.faithful"),
+            p.faithful === null
+                ? null
+                : t(`faithful.${p.faithful ? "yes" : "no"}`),
+        ],
+        [t("fields.joinedOn"), p.joined_on && date(p.joined_on)],
+        [t("fields.formerChurch"), p.former_church],
+        [
+            t("fields.maritalStatus"),
+            p.marital_status &&
+                t(`maritalStatus.${p.marital_status as "single" | "married"}`),
+        ],
+        [t("fields.marriedOn"), p.married_on && date(p.married_on)],
+        [t("fields.village"), p.village],
+        [t("fields.commune"), p.commune],
+        [t("fields.district"), p.district],
+        [t("fields.province"), p.province],
+        [t("fields.major"), p.major],
+        [t("fields.school"), p.school],
+        [t("fields.occupation"), p.occupation],
         [t("fields.note"), p.note],
         [
             t("consent"),
@@ -155,12 +183,14 @@ export default async function PersonPage({
                         <div key={label} className="contents">
                             <dt className="text-muted-foreground">{label}</dt>
                             <dd className="break-words whitespace-pre-line">
-                                {value || "—"}
+                                {value || "-"}
                             </dd>
                         </div>
                     ))}
                 </dl>
             </section>
+
+            <Milestones personId={p.id} canManage={canEdit} />
 
             {canLink && (
                 <section

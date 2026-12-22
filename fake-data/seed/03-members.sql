@@ -42,3 +42,23 @@ insert into public.people (
         'non_believer', 'active', '2026-04-12', null),
     ('bbbbbbbb-0000-4000-8000-000000000015', 'Nguyễn Văn Bình', null, 'male', '1995-05-05', '0900 000 015', null,
         'believer', 'active', '2026-01-10', null);
+
+-- Member details (all invented): ethnicity, baptism, marriage, home, study or work, Vision.
+-- Phạm Thị Hoa keeps every new field empty, so tests see how a blank shows ("-").
+update public.people set
+    ethnicity = 'Kinh', baptism = 'baptized', faithful = true, joined_on = '2019-03-10',
+    former_church = 'Hội thánh (giả) Một', marital_status = 'married', married_on = '2012-05-20',
+    village = 'Thôn Giả 1', commune = 'Xã Giả', district = 'Huyện Giả', province = 'Gia Lai',
+    occupation = 'Kỹ sư (giả)'
+where id = 'bbbbbbbb-0000-4000-8000-000000000001';
+update public.people set
+    ethnicity = 'Jrai', baptism = 'not_baptized', faithful = false, joined_on = '2024-01-07',
+    marital_status = 'single', province = 'Kon Tum',
+    major = 'Công nghệ thông tin (giả)', school = 'Trường Cao đẳng Giả'
+where id = 'bbbbbbbb-0000-4000-8000-000000000003';
+
+-- Milestones (free text, invented). Phạm Thị Hoa has none, to show the empty list.
+insert into public.person_milestones (person_id, content, happened_on) values
+    ('bbbbbbbb-0000-4000-8000-000000000001', 'Gia nhập Hội Thánh (giả)', '2019-03-10'),
+    ('bbbbbbbb-0000-4000-8000-000000000001', 'Phép báp-têm (giả)', '2020-04-12'),
+    ('bbbbbbbb-0000-4000-8000-000000000001', 'Nhận chức vụ giúp việc (giả)', null);

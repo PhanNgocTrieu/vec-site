@@ -109,6 +109,9 @@ Mọi người dùng, mở bằng tên ở cuối menu hoặc thao tác nhanh tr
 
 - Danh sách: Họ tên, Điện thoại, Email, Nhóm. **Tìm** theo tên, số điện thoại, email; **gõ không dấu cũng tìm được**. **Lọc thêm**: Đức tin (Tín hữu/Thân hữu), Sinh hoạt (Đang sinh hoạt/Đã chuyển đi/Đã qua đời), Giới tính, Nhóm, chỉ người chưa xác nhận đồng ý. Phân trang.
 - **Thêm người**: Họ tên (bắt buộc, ít nhất 2 ký tự), Tên gọi khác, Đức tin (bắt buộc), Sinh hoạt, Giới tính, Ngày sinh (không ở tương lai), Điện thoại (ít nhất 8 chữ số), Email, Địa chỉ, Ghi chú, ô xác nhận đồng ý cung cấp thông tin.
+- **Thông tin chi tiết** (thêm 2026-12-21, đều không bắt buộc): Dân tộc, Báp-têm (Đã/Chưa), Trung tín, Ngày tham gia Vision, Hội thánh trước đây, Hôn nhân (Độc thân/Đã kết hôn) và Ngày kết hôn, Thôn, Xã, Huyện, Tỉnh, Chuyên ngành, Trường, Nghề nghiệp. Ô chưa điền hiện dấu "-" trong hồ sơ.
+- **Cột mốc** (trong hồ sơ, thẻ "Cột mốc"): danh sách theo ngày mới nhất trước. Nút **+** mở cửa sổ thêm (nội dung tự gõ, bắt buộc, tối đa 300 ký tự; ngày không bắt buộc, không ở tương lai); nút bút chì sửa, nút Xóa có hỏi lại. Người có quyền xem hồ sơ chỉ xem, không có nút.
+- **Nhập danh sách Excel** (người triển khai, không có màn hình): `pnpm import:members <file> --apply`; mặc định chỉ chạy thử và báo cáo; người đã có (cùng tên và ngày sinh, hoặc cùng điện thoại) được bỏ qua.
 - **Cảnh báo trùng**: tên, điện thoại hoặc email giống một hồ sơ có sẵn thì hiện danh sách có thể trùng; chọn **Vẫn tạo mới** hoặc mở hồ sơ cũ.
 - **Hồ sơ**: thông tin, các nhóm đang tham gia, ngày đồng ý. **Sửa** thông tin.
 - Hai người cùng sửa một hồ sơ: người lưu sau được báo "Có người khác đã sửa hồ sơ này…", nội dung đã nhập vẫn còn.
@@ -155,7 +158,9 @@ Tài chính là **một mục** trong menu (Quản lý → Tài chính). Các tr
 - **Thành viên**: Thêm thành viên (tìm người, chọn vai trò Trưởng/Phó/Thành viên; người đã ở trong nhóm thì đổi vai trò), **Gỡ** khỏi nhóm (có hỏi lại; lưu vào "Thành viên trước đây"). Một người ở bao nhiêu nhóm cũng được. Nhóm chưa có Trưởng có cảnh báo.
 - **Lưu trữ nhóm**: chỉ khi đã gỡ hết thành viên; nhóm lưu trữ không nhận thêm người, ẩn khỏi danh sách (xem ở bộ lọc "Đã lưu trữ"), **Dùng lại** được.
 
-### 4.8 Kế hoạch (Plans, Quản lý)
+### 4.8 Chương trình (Programs, trước đây gọi là Kế hoạch; Quản lý)
+
+Từ 2026-12-22 mọi chữ "Kế hoạch / Plan" trên giao diện đổi thành "Chương trình / Program" (đường dẫn vẫn là `/admin/plans`).
 
 Trang có hai tab: **Tổng quan** và **Danh sách**.
 
@@ -163,6 +168,8 @@ Trang có hai tab: **Tổng quan** và **Danh sách**.
 - **Danh sách**: bảng kế hoạch (tên và loại, bắt đầu, kết thúc, PIC, trạng thái) và nút **Sửa / Xóa** (người có quyền quản lý). Lọc theo **loại** và **trạng thái**, sắp theo **hạn (kết thúc)**, **bắt đầu** hoặc **tên**; nút Áp dụng / Bỏ lọc.
 - **Thêm / sửa kế hoạch**: Tên (bắt buộc), Mô tả, Bắt đầu và Kết thúc (bắt buộc, kết thúc không trước bắt đầu; kế hoạch một ngày thì cùng ngày, giờ khác nhau), Địa chỉ, Đối tượng (gõ tay), Loại (chọn), PIC (chọn, không bắt buộc). **Không có trường trạng thái**: trạng thái chỉ có Chưa làm / Đang làm / Xong, tự tính từ các công việc (0% hoặc chưa có công việc = Chưa làm, 100% = Xong, còn lại = Đang làm).
 - **Loại kế hoạch** thêm/sửa/xóa ở **Chức năng → Loại kế hoạch**; loại đang có kế hoạch dùng thì không xóa được.
+- **Thực trạng và Mục tiêu**: hai ô chữ trong form thêm/sửa; hiện thành hai khung ở **đầu trang** chương trình ("-" khi trống).
+- **Khung chương trình** (trang chương trình, dưới phần thông tin): bảng Thời gian (ngày nếu có, giờ bắt đầu–kết thúc), Phần chương trình (kèm chi tiết bên dưới), PIC, Ghi chú; sắp theo ngày rồi giờ. Nút **+** mở cửa sổ thêm (giờ bắt đầu và phần chương trình bắt buộc; giờ kết thúc không trước giờ bắt đầu), nút bút chì sửa, nút **Xóa** có hỏi lại. Người chỉ có quyền xem không thấy các nút.
 - **Trang kế hoạch**: thông tin, trạng thái, tiến độ chung và **bảng công việc**: tên, hạn, PIC, tiến độ (tính từ việc nhỏ). Mỗi dòng có mũi tên **xổ xuống các việc nhỏ**, nút **Việc nhỏ** (thêm việc nhỏ ngay trong bảng), **Sửa** và **Xóa** công việc. Bấm tên công việc để mở trang của nó (ghi chú vấn đề cần thảo luận, trạng thái, việc nhỏ). Thêm công việc: bấm nút **+** ở góc phải khung Công việc, một **cửa sổ** hiện ra với Tên, Mô tả, Hạn, PIC (không bắt buộc); lưu xong cửa sổ tự đóng. Nút **Xóa kế hoạch** nằm ngay cạnh nút **Sửa** ở đầu trang. Mọi thao tác thêm, sửa, xóa đều qua nút (thêm và sửa mở cửa sổ, xóa có hỏi lại).
 - Việc nhỏ: có thể giao cho bất kỳ tín hữu đang sinh hoạt (không cần tài khoản). Người được giao không cập nhật; **PIC cập nhật**.
 - Ai có quyền xem thì xem được; Head Unit, Core Team Leader, Core Team thêm/sửa/xóa kế hoạch và công việc; PIC sửa tiến độ, ghi chú và việc nhỏ của công việc mình. Xóa có hỏi lại.
@@ -182,6 +189,17 @@ Nội dung cho trang công khai sau này. Hiện **chỉ trang quản trị th�
 - **Bài viết**: Loại (Thông báo, Poster, Bài giảng, Nhạc), Tiêu đề, Nội dung, **Ảnh bìa** (JPEG/PNG/WebP, tối đa 10 MB). Danh sách: bản nháp ở trên, rồi theo thời gian đăng.
 - **Mục vụ**: Tên, Mô tả, Ban ngành phụ trách , Thứ tự trong danh sách (0–9999), Ảnh.
 - **Tài nguyên**: hai thẻ **Bài giảng** (Tiêu đề, Tóm tắt, Người giảng, Ngày giảng, Liên kết video/âm thanh phải bắt đầu bằng `https://`) và **Sách** (Tên sách, Tác giả, Mô tả, Liên kết đọc/mua, Tệp PDF tối đa 20 MB).
+
+### 4.10b Trang công khai và Sự kiện (Vận hành)
+
+Năm mục để quản lý nội dung cho trang công khai: **Trang chủ**, **Giới thiệu**, **Đến thăm**, **Liên hệ** và **Sự kiện**. Trang công khai hiện vẫn là "Sắp ra mắt"; nội dung ở đây chưa hiện ra ngoài (sẽ làm sau, như Bài viết và Mục vụ).
+
+- **Quyền**: mọi người dùng trang quản trị đều xem được; thêm, sửa, xóa dành cho mọi chức vụ (như Bài viết).
+- **Khối nội dung** (Trang chủ, Giới thiệu, Đến thăm, Liên hệ): mỗi trang là một danh sách khối. Nút **+** ở góc phải khung "Khối nội dung" mở cửa sổ **Thêm khối**: Tiêu đề và Nội dung (tiếng Việt và tiếng Anh, cần ít nhất một trong bốn ô), **Thứ tự** (số từ 0 đến 9999, nhỏ hiện trước) và ô **Hiện khối này trên trang**. Mỗi dòng có nút bút chì **Sửa khối** (mở cửa sổ) và nút **Xóa** (có hỏi lại). Khối đang ẩn có nhãn "Đang ẩn".
+- **Đến thăm** có thêm khung **Thông tin Hội Thánh** phía trên: Địa chỉ, Giờ nhóm (Việt và Anh), Điện thoại, Email, link Bản đồ, Facebook, YouTube (link phải bắt đầu bằng `https://`; email phải đúng dạng). Bấm **Lưu**. Đây là một bộ thông tin duy nhất, dùng cho trang Đến thăm, trang Liên hệ và chân trang của trang công khai.
+- **Sự kiện**: nút **+** mở cửa sổ **Thêm sự kiện**: Tên và Mô tả (hai ngôn ngữ, cần tên ở ít nhất một), Địa điểm, Bắt đầu, Kết thúc (kết thúc không trước bắt đầu), ô **Cho sự kiện này nổi bật ở trang chủ**, và lịch đăng (Bản nháp / Đăng ngay / Hẹn giờ, giờ Việt Nam). Danh sách xếp mới nhất trước, có nhãn Bản nháp / Đã hẹn / Đã đăng và nhãn **Nổi bật**.
+- Sự kiện ở đây **không phải Kế hoạch**: không hiện trong Kế hoạch và không hiện trên Lịch. Không có đăng ký tham dự.
+- Chưa có ảnh trong khối và ảnh bìa sự kiện (làm sau).
 
 ### 4.11 Lịch (Vận hành)
 

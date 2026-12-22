@@ -37,7 +37,7 @@ export default async function EditPersonPage({
         supabase
             .from("people")
             .select(
-                "id, full_name, other_name, gender, birth_date, phone, email, address, faith, activity, note, consent_on, version",
+                "id, full_name, other_name, gender, birth_date, phone, email, address, faith, activity, note, consent_on, version, ethnicity, baptism, marital_status, married_on, village, commune, district, province, major, school, occupation, joined_on, former_church, faithful",
             )
             .eq("id", id)
             .maybeSingle(),
@@ -89,6 +89,23 @@ export default async function EditPersonPage({
                     activity: p.activity as
                         "active" | "moved_away" | "deceased",
                     note: p.note ?? "",
+                    ethnicity: p.ethnicity ?? "",
+                    baptism:
+                        (p.baptism as "baptized" | "not_baptized" | null) ?? "",
+                    maritalStatus:
+                        (p.marital_status as "single" | "married" | null) ?? "",
+                    marriedOn: p.married_on ?? "",
+                    village: p.village ?? "",
+                    commune: p.commune ?? "",
+                    district: p.district ?? "",
+                    province: p.province ?? "",
+                    major: p.major ?? "",
+                    school: p.school ?? "",
+                    occupation: p.occupation ?? "",
+                    joinedOn: p.joined_on ?? "",
+                    formerChurch: p.former_church ?? "",
+                    faithful:
+                        p.faithful === null ? "" : p.faithful ? "yes" : "no",
                     consent: p.consent_on !== null,
                 }}
             />

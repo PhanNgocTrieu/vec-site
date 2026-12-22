@@ -23,6 +23,7 @@ import {
     taskViews,
     type PlanRow,
 } from "../data";
+import { ProgramFrame } from "../ProgramFrame";
 import { TaskList } from "../TaskList";
 
 // Admin pages render per request (see the admin layout).
@@ -110,6 +111,29 @@ export default async function PlanPage({
                 }
             />
             <section
+                aria-labelledby="plan-purpose"
+                className="grid gap-4 md:grid-cols-2"
+            >
+                <h2 id="plan-purpose" className="sr-only">
+                    {t("purposeTitle")}
+                </h2>
+                {(["situation", "goal"] as const).map((key) => (
+                    <div
+                        key={key}
+                        data-purpose={key}
+                        className="border-line bg-surface rounded-card flex flex-col gap-2 border p-4 md:p-6"
+                    >
+                        <h3 className="text-heading text-lg font-semibold">
+                            {t(`fields.${key}`)}
+                        </h3>
+                        <p className="text-sm whitespace-pre-wrap">
+                            {row[key] || "-"}
+                        </p>
+                    </div>
+                ))}
+            </section>
+
+            <section
                 aria-labelledby="plan-info"
                 className="border-line bg-surface rounded-card flex flex-col gap-3 border p-4 md:p-6"
             >
@@ -174,6 +198,13 @@ export default async function PlanPage({
                     />
                 )}
             </section>
+
+            <ProgramFrame
+                supabase={supabase}
+                planId={row.id}
+                pics={pics}
+                canManage={canManage}
+            />
 
             <div className="flex flex-col gap-4">
                 <TaskList

@@ -59,6 +59,8 @@ export default async function EditPlanPage({
                 defaults={{
                     title: plan.title,
                     description: plan.description ?? "",
+                    situation: plan.situation ?? "",
+                    goal: plan.goal ?? "",
                     address: plan.address ?? "",
                     object: plan.object ?? "",
                     categoryId: plan.category_id ?? "",

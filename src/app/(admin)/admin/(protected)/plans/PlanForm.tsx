@@ -98,16 +98,27 @@ export function PlanForm({
             </div>
         );
     };
-    const area = (name: "description") => {
+    const area = (name: "description" | "situation" | "goal") => {
         const message = errors[name]?.message;
         return (
             <div className="flex flex-col gap-1.5">
                 <Label htmlFor={fid(name)}>{t(`fields.${name}`)}</Label>
+                {name !== "description" && (
+                    <p
+                        id={`${fid(name)}-hint`}
+                        className="text-muted-foreground text-sm"
+                    >
+                        {t(`hints.${name}`)}
+                    </p>
+                )}
                 <textarea
                     id={fid(name)}
                     rows={5}
                     maxLength={PLAN_DESCRIPTION_MAX}
                     className={cn(NATIVE_FIELD, "min-h-28 w-full py-2")}
+                    {...(name !== "description" && !message
+                        ? { "aria-describedby": `${fid(name)}-hint` }
+                        : {})}
                     {...aria(name, message)}
                     {...register(name)}
                 />
@@ -169,6 +180,10 @@ export function PlanForm({
                 </p>
             )}
             {text("title", PLAN_TITLE_MAX)}
+            <div className="grid gap-4 md:grid-cols-2">
+                {area("situation")}
+                {area("goal")}
+            </div>
             {area("description")}
             <div className="grid gap-4 md:grid-cols-2">
                 {time("startsAt")}

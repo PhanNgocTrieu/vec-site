@@ -17,6 +17,8 @@ export type PlanRow = {
     id: string;
     title: string;
     description: string | null;
+    situation: string | null;
+    goal: string | null;
     address: string | null;
     object: string | null;
     category_id: string | null;
@@ -26,7 +28,7 @@ export type PlanRow = {
 };
 
 export const PLAN_COLUMNS =
-    "id, title, description, address, object, category_id, pic_id, starts_at, ends_at";
+    "id, title, description, situation, goal, address, object, category_id, pic_id, starts_at, ends_at";
 
 export type Choice = { value: string; label: string };
 
@@ -72,6 +74,8 @@ export async function memberChoices(supabase: Supabase): Promise<Choice[]> {
 export function planColumns(v: {
     title: string;
     description: string;
+    situation: string;
+    goal: string;
     address: string;
     object: string;
     categoryId: string;
@@ -83,6 +87,8 @@ export function planColumns(v: {
     return {
         title: v.title,
         description: nullable(v.description),
+        situation: nullable(v.situation),
+        goal: nullable(v.goal),
         address: nullable(v.address),
         object: nullable(v.object),
         category_id: nullable(v.categoryId),
@@ -95,6 +101,8 @@ export function planColumns(v: {
 export const EMPTY_PLAN: PlanInput = {
     title: "",
     description: "",
+    situation: "",
+    goal: "",
     address: "",
     object: "",
     categoryId: "",
