@@ -27,9 +27,9 @@ flowchart TD
 
 ### Thêm / sửa người (trang biểu mẫu)
 
-Từ trên xuống: Họ tên*, Tên gọi khác, Đức tin*, Sinh hoạt, Giới tính, Ngày sinh, Điện thoại, Email, Dân tộc → **Đời sống hội thánh** (Báp-têm, Trung tín, Ngày tham gia Vision, Hội thánh trước đây, Hôn nhân, Ngày kết hôn) → **Nơi ở** (Thôn, Xã, Huyện, Tỉnh) → **Học tập và công việc** (Chuyên ngành, Trường, Nghề nghiệp) → Địa chỉ, Ghi chú → ô đồng ý cung cấp thông tin → nút Lưu.
+Cùng 6 nhóm với khung Thông tin của hồ sơ, từ trên xuống: **Thông tin cá nhân** (Họ tên*, Tên gọi khác, Giới tính, Ngày sinh, Dân tộc, Hôn nhân, Ngày kết hôn) → **Liên hệ** (Điện thoại, Email) → **Địa chỉ** (Địa chỉ, Thôn, Xã, Huyện, Tỉnh) → **Đời sống hội thánh** (Đức tin*, Sinh hoạt, Báp-têm, Trung tín, Ngày tham gia Vision, Hội thánh trước đây) → **Học vấn và công việc** (Trường, Chuyên ngành, Nghề nghiệp) → **Khác** (Ghi chú, ô đồng ý cung cấp thông tin) → nút Lưu. Mỗi nhóm có tiêu đề và đường kẻ phía trên; hai cột trên máy tính, một cột trên điện thoại.
 
-Đổi Sinh hoạt sang "Đã chuyển đi / Đã qua đời" khi người đó còn trong nhóm: hiện lời nhắc tên các nhóm (không tự gỡ).
+Đổi Sinh hoạt sang "Đã chuyển đi / Đã qua đời" khi người đó còn trong nhóm: hiện lời nhắc tên các nhóm ngay trong nhóm Đời sống hội thánh (không tự gỡ).
 
 ### Hồ sơ (`/admin/people/[id]`)
 
