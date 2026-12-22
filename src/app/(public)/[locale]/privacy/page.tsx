@@ -10,17 +10,9 @@ import type { Locale } from "@/i18n/routing";
 import { localeAlternates } from "@/lib/site";
 
 /** Change this date whenever the policy text changes. */
-const UPDATED = new Date("2026-12-06T00:00:00+07:00");
+const UPDATED = new Date("2026-12-22T00:00:00+07:00");
 
-const SECTIONS = [
-    "collect",
-    "use",
-    "where",
-    "keep",
-    "spam",
-    "cookies",
-    "rights",
-] as const;
+const SECTIONS = ["collect", "cookies", "rights"] as const;
 
 export async function generateMetadata({
     params,
@@ -34,7 +26,7 @@ export async function generateMetadata({
     };
 }
 
-/** 002 US6: what the site collects (the contact form only), where it goes, for how long. */
+/** What the public site collects (nothing: no forms), its cookies, and how to reach the church. */
 export default async function PrivacyPage({
     params,
 }: PageProps<"/[locale]/privacy">) {

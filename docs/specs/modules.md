@@ -336,15 +336,14 @@ Trang `/functions/plan-categories` (+ `new`, `[id]`; `CategoryForm.tsx`). Thêm,
 | Chưa có | Settings → Nhật ký (quyết định 25) |
 | Test | `users.spec.ts`, `invite.spec.ts`, `user-edit.spec.ts`, `last-manager.exclusive.spec.ts`, pgTAP `05-users`, `06-remove-user`, `07-keep-a-user-manager` |
 
-## 8. Public site (hiện trạng, sẽ thành "Coming soon")
+## 8. Public site ("Coming soon")
 
 | Trang | Nội dung | Dữ liệu |
 |---|---|---|
-| `/` | Giới thiệu, giờ nhóm, liên hệ | `src/content/church.ts`, `src/lib/service-times.ts` |
-| `/about`, `/visit`, `/give`, `/privacy` | Về Hội Thánh, thăm nhà thờ, dâng hiến (VietQR), quyền riêng tư | `src/content/*`, `src/lib/vietqr*.ts` |
-| `/contact` | Form liên hệ gửi email, chống spam | `contact_rate_limit`, `src/lib/contact.ts`, `email.ts` |
+| `/` | Trang "Coming soon": logo, tên, khải tượng | `messages/*.json` (`Public`, `Home`) |
+| `/privacy` | Quyền riêng tư: không thu thập gì, cookie, email liên hệ | `messages/*.json` (`Privacy`), `src/content/church.ts` |
 
-Song ngữ `/` và `/vi/...`; SEO ở `src/lib/seo.ts`; `pnpm check:launch` liệt kê việc còn lại trước khi ra mắt (nội dung `[Content needed]`, giờ nhóm, quỹ dâng). Test: `public-*.spec.ts`, `about-privacy`, `give`, `contact`, `home-visit`, `seo`.
+Song ngữ `/` và `/vi/...`; `robots.txt` luôn chặn (`src/app/robots.ts`), sitemap theo `src/lib/public-pages.ts`. Giới thiệu, Đến thăm, Dâng hiến, Liên hệ (form email, `contact_rate_limit`) đã xóa (2026-12-22). Test: `public-site`, `privacy`, `seo`, `a11y`.
 
 ## 9. Bảng đối chiếu module - quyền - dữ liệu
 

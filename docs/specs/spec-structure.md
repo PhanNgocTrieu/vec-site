@@ -60,9 +60,7 @@ Không bao giờ commit secret (repo **public**). File `.env*` bị git bỏ qua
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | `.env.local`; Vercel | Khóa công khai, RLS vẫn áp dụng |
 | `SUPABASE_SECRET_KEY` | `.env.local`; Vercel (Sensitive) | **Chỉ server** (`src/lib/supabase/admin.ts`, `server-only`). Không bao giờ có tiền tố `NEXT_PUBLIC_` |
 | `NEXT_PUBLIC_SITE_URL` | Chỉ `.env.local` | Trên Vercel lấy theo bản deploy (`src/lib/site-url.ts`) |
-| `RESEND_API_KEY` | Vercel (Sensitive) | Gửi email qua Resend (chỉ quyền gửi) |
-| `CONTACT_INBOX`, `CONTACT_FROM`, `CONTACT_RATE_SECRET` | `.env.local`; Vercel | Hộp thư nhận, địa chỉ gửi email, chuỗi bí mật chống spam |
-| `MAILPIT_URL` | Chỉ `.env.local` | Ở máy và CI, email đi vào Mailpit (hộp thư giả) |
+| `MAILPIT_URL` | Chỉ `.env.local` | Ở máy và CI, email đăng nhập đi vào Mailpit (hộp thư giả); e2e đọc ở đó |
 | `SUPABASE_AUTH_EXTERNAL_GOOGLE_*` | `supabase/.env` | Đăng nhập Google ở Supabase local |
 | `STAGING_DATABASE_URL`, `PROD_DATABASE_URL` | GitHub secrets; `.env.staging.local`, `.env.production.local` | `supabase db push`, script vận hành |
 | `ENABLE_EXPERIMENTAL_COREPACK=1` | Vercel | Dùng đúng phiên bản pnpm |
@@ -76,7 +74,6 @@ Các file liên quan: `src/lib/supabase/{env,server,browser,admin,proxy}.ts`, `s
 - Luồng: `/admin/login` → Supabase Auth → `/admin/auth/callback` → `finishSignIn()` (`src/lib/auth/sign-in.ts`): gọi `activate_current_user()`, từ chối tài khoản chưa được mời hoặc bị khóa, đồng bộ ngôn ngữ email theo hồ sơ.
 - Lỗi đăng nhập có sẵn: `code_invalid`, `link_invalid`, `not_invited`, `disabled`, `google_failed`, `session_ended`.
 - **Mẫu email song ngữ**: `supabase/templates/invite.html` (thư mời) và `magic_link.html` (mã đăng nhập), đổi nội dung theo `user_metadata.locale`.
-- Gửi email từ server (`src/lib/email.ts`): Resend trên Vercel, Mailpit ở máy; thiếu khóa trên Vercel thì báo lỗi rõ.
 - Supabase cloud (staging, production) cài tay trong dashboard: tắt sign-up, bật Confirm email, OTP 6 số / 600 giây, SMTP Resend, dán mẫu email, Site URL và Redirect URLs (chi tiết: `docs/guides/deployment.md` mục 5).
 - Kết thúc phiên khi người dùng bị xóa khỏi danh sách: `src/lib/auth/session.ts` (phần cắt phiên ngay làm lại cùng Settings → Users).
 
@@ -303,7 +300,6 @@ src/
 └── lib/
     ├── auth/                         # [giữ] permissions.ts, sign-in.ts, session.ts
     ├── supabase/                     # [giữ] client, admin (server-only), database.types.ts
-    ├── email.ts                      # [giữ] Resend / Mailpit
     └── validation/                   # [giữ] zod
 
 supabase/

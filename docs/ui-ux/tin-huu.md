@@ -21,21 +21,27 @@ flowchart TD
 
 ### Danh sách
 
-- Cột: Họ tên, Điện thoại, Email, Nhóm. Mặc định chỉ người **đang sinh hoạt**.
+- Cột: Họ tên, Điện thoại, Email, Nhóm, **Trung tín** (nhãn Có / Không, "—" khi chưa điền), **Đồng ý** (nhãn Đã xác nhận / Chưa xác nhận). Điện thoại: các cột thành dòng trong thẻ. Mặc định chỉ người **đang sinh hoạt**.
 - **Tìm** theo tên, điện thoại, email (gõ không dấu được). **Lọc thêm**: Đức tin, Sinh hoạt, Giới tính, Nhóm, chỉ người chưa xác nhận đồng ý. Phân trang. Bộ lọc nằm trên địa chỉ trang (chia sẻ được, nút Back giữ bộ lọc).
 - Nút **Thêm người** ở đầu trang (người quản lý).
 
 ### Thêm / sửa người (trang biểu mẫu)
 
-Từ trên xuống: Họ tên*, Tên gọi khác, Đức tin*, Sinh hoạt, Giới tính, Ngày sinh, Điện thoại, Email, Dân tộc → **Đời sống hội thánh** (Báp-têm, Trung tín, Ngày tham gia Vision, Hội thánh trước đây, Hôn nhân, Ngày kết hôn) → **Nơi ở** (Thôn, Xã, Huyện, Tỉnh) → **Học tập và công việc** (Chuyên ngành, Trường, Nghề nghiệp) → Địa chỉ, Ghi chú → ô đồng ý cung cấp thông tin → nút Lưu.
+Cùng 6 nhóm với khung Thông tin của hồ sơ, từ trên xuống: **Thông tin cá nhân** (Họ tên*, Tên gọi khác, Giới tính, Ngày sinh, Dân tộc, Hôn nhân, Ngày kết hôn) → **Liên hệ** (Điện thoại, Email) → **Địa chỉ** (Địa chỉ, Thôn, Xã, Huyện, Tỉnh) → **Đời sống hội thánh** (Đức tin*, Sinh hoạt, Báp-têm, Trung tín, Ngày tham gia Vision, Hội thánh trước đây) → **Học vấn và công việc** (Trường, Chuyên ngành, Nghề nghiệp) → **Khác** (Ghi chú, ô đồng ý cung cấp thông tin) → nút Lưu. Mỗi nhóm có tiêu đề và đường kẻ phía trên; hai cột trên máy tính, một cột trên điện thoại.
 
-Đổi Sinh hoạt sang "Đã chuyển đi / Đã qua đời" khi người đó còn trong nhóm: hiện lời nhắc tên các nhóm (không tự gỡ).
+Đổi Sinh hoạt sang "Đã chuyển đi / Đã qua đời" khi người đó còn trong nhóm: hiện lời nhắc tên các nhóm ngay trong nhóm Đời sống hội thánh (không tự gỡ).
 
 ### Hồ sơ (`/admin/people/[id]`)
 
 Đầu trang: ảnh chữ cái, họ tên, nút **Sửa** (người quản lý). Rồi các khung:
 
-1. **Chi tiết**: mọi trường, ô trống hiện "-".
+1. **Thông tin**: các trường chia thành nhóm (máy tính rộng: hai cột nhóm; điện thoại: một cột), ô trống hiện "-":
+   - **Thông tin cá nhân**: tên gọi khác, giới tính, ngày sinh, dân tộc, hôn nhân, ngày kết hôn.
+   - **Liên hệ**: điện thoại, email.
+   - **Địa chỉ**: địa chỉ, thôn, xã, huyện, tỉnh.
+   - **Đời sống hội thánh**: đức tin, sinh hoạt, báp-têm, trung tín, ngày tham gia Vision, hội thánh trước đây.
+   - **Học vấn và công việc**: trường đại học/cao đẳng, chuyên ngành, nghề nghiệp.
+   - **Khác**: ghi chú, xác nhận đồng ý, tài khoản admin.
 2. **Cột mốc**: danh sách (mới nhất trước; dòng không có ngày ở cuối). [+] mở popup: Cột mốc* (tự gõ), Ngày. Mỗi dòng [✎] (popup) và [Xóa]. Người chỉ xem không thấy nút.
 3. **Tài khoản admin** (chỉ Quản trị hệ thống): gắn/gỡ một tài khoản admin vào hồ sơ.
 4. **Nhóm**: các nhóm đang tham gia và vai trò, bấm để mở nhóm.

@@ -97,3 +97,21 @@ test("the list has no serious accessibility problems and fits a 360px phone", as
         await context.close();
     }
 });
+
+test("the list shows whether a person is faithful and has confirmed consent", async ({
+    page,
+    context,
+    baseURL,
+}) => {
+    // Seed: An is faithful, Long is not faithful at the moment; both confirmed consent.
+    await signInAs(context, fakeUsers.secretary, baseURL!);
+    await page.goto("/admin/people?q=an.nguyen%40vision-fake.test");
+    const row = page.locator("[data-person]:visible");
+    await expect(row).toHaveCount(1);
+    await expect(row).toContainText("Yes");
+    await expect(row).toContainText("Confirmed");
+
+    await page.goto("/admin/people?q=long.le%40vision-fake.test");
+    await expect(row).toHaveCount(1);
+    await expect(row).toContainText("No");
+});

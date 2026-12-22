@@ -84,59 +84,105 @@ export default async function PersonPage({
         format.dateTime(new Date(`${value}T12:00:00Z`), {
             dateStyle: "medium",
         });
-    const info: [string, React.ReactNode][] = [
-        [t("fields.otherName"), p.other_name],
-        [
-            t("fields.faith"),
-            t(`faith.${p.faith as "believer" | "non_believer"}`),
-        ],
-        [
-            t("fields.activity"),
-            t(`activity.${p.activity as "active" | "moved_away" | "deceased"}`),
-        ],
-        [
-            t("fields.gender"),
-            p.gender ? t(`gender.${p.gender as "male" | "female"}`) : null,
-        ],
-        [t("fields.birthDate"), p.birth_date && date(p.birth_date)],
-        [t("fields.phone"), p.phone],
-        [t("fields.email"), p.email],
-        [t("fields.address"), p.address],
-        [t("fields.ethnicity"), p.ethnicity],
-        [
-            t("fields.baptism"),
-            p.baptism &&
-                t(`baptism.${p.baptism as "baptized" | "not_baptized"}`),
-        ],
-        [
-            t("fields.faithful"),
-            p.faithful === null
-                ? null
-                : t(`faithful.${p.faithful ? "yes" : "no"}`),
-        ],
-        [t("fields.joinedOn"), p.joined_on && date(p.joined_on)],
-        [t("fields.formerChurch"), p.former_church],
-        [
-            t("fields.maritalStatus"),
-            p.marital_status &&
-                t(`maritalStatus.${p.marital_status as "single" | "married"}`),
-        ],
-        [t("fields.marriedOn"), p.married_on && date(p.married_on)],
-        [t("fields.village"), p.village],
-        [t("fields.commune"), p.commune],
-        [t("fields.district"), p.district],
-        [t("fields.province"), p.province],
-        [t("fields.major"), p.major],
-        [t("fields.school"), p.school],
-        [t("fields.occupation"), p.occupation],
-        [t("fields.note"), p.note],
-        [
-            t("consent"),
-            p.consent_on
-                ? t("consentOn", { date: date(p.consent_on) })
-                : t("unconfirmed"),
-        ],
-        [t("adminAccount"), p.profile_id ? t("hasAdminAccount") : null],
+    type Row = [string, React.ReactNode];
+    // The person's information in groups of related fields; a blank shows "-".
+    const groupsOfInfo: { key: string; title: string; rows: Row[] }[] = [
+        {
+            key: "personal",
+            title: t("profile.personal"),
+            rows: [
+                [t("fields.otherName"), p.other_name],
+                [
+                    t("fields.gender"),
+                    p.gender
+                        ? t(`gender.${p.gender as "male" | "female"}`)
+                        : null,
+                ],
+                [t("fields.birthDate"), p.birth_date && date(p.birth_date)],
+                [t("fields.ethnicity"), p.ethnicity],
+                [
+                    t("fields.maritalStatus"),
+                    p.marital_status &&
+                        t(
+                            `maritalStatus.${p.marital_status as "single" | "married"}`,
+                        ),
+                ],
+                [t("fields.marriedOn"), p.married_on && date(p.married_on)],
+            ],
+        },
+        {
+            key: "contact",
+            title: t("profile.contact"),
+            rows: [
+                [t("fields.phone"), p.phone],
+                [t("fields.email"), p.email],
+            ],
+        },
+        {
+            key: "address",
+            title: t("profile.address"),
+            rows: [
+                [t("fields.address"), p.address],
+                [t("fields.village"), p.village],
+                [t("fields.commune"), p.commune],
+                [t("fields.district"), p.district],
+                [t("fields.province"), p.province],
+            ],
+        },
+        {
+            key: "church",
+            title: t("sections.church"),
+            rows: [
+                [
+                    t("fields.faith"),
+                    t(`faith.${p.faith as "believer" | "non_believer"}`),
+                ],
+                [
+                    t("fields.activity"),
+                    t(
+                        `activity.${p.activity as "active" | "moved_away" | "deceased"}`,
+                    ),
+                ],
+                [
+                    t("fields.baptism"),
+                    p.baptism &&
+                        t(
+                            `baptism.${p.baptism as "baptized" | "not_baptized"}`,
+                        ),
+                ],
+                [
+                    t("fields.faithful"),
+                    p.faithful === null
+                        ? null
+                        : t(`faithful.${p.faithful ? "yes" : "no"}`),
+                ],
+                [t("fields.joinedOn"), p.joined_on && date(p.joined_on)],
+                [t("fields.formerChurch"), p.former_church],
+            ],
+        },
+        {
+            key: "education",
+            title: t("profile.education"),
+            rows: [
+                [t("fields.school"), p.school],
+                [t("fields.major"), p.major],
+                [t("fields.occupation"), p.occupation],
+            ],
+        },
+        {
+            key: "other",
+            title: t("profile.other"),
+            rows: [
+                [t("fields.note"), p.note],
+                [
+                    t("consent"),
+                    p.consent_on
+                        ? t("consentOn", { date: date(p.consent_on) })
+                        : t("unconfirmed"),
+                ],
+                [t("adminAccount"), p.profile_id ? t("hasAdminAccount") : null],
+            ],
+        },
     ];
 
     return (
@@ -178,16 +224,35 @@ export default async function PersonPage({
                 <h2 id="info" className="text-heading text-xl font-semibold">
                     {t("sections.info")}
                 </h2>
-                <dl className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-[auto_1fr]">
-                    {info.map(([label, value]) => (
-                        <div key={label} className="contents">
-                            <dt className="text-muted-foreground">{label}</dt>
-                            <dd className="break-words whitespace-pre-line">
-                                {value || "-"}
-                            </dd>
-                        </div>
+                <div className="grid gap-x-8 gap-y-6 lg:grid-cols-2">
+                    {groupsOfInfo.map((group) => (
+                        <section
+                            key={group.key}
+                            data-info-group={group.key}
+                            aria-labelledby={`info-${group.key}`}
+                            className="border-line flex flex-col gap-2 border-t pt-4"
+                        >
+                            <h3
+                                id={`info-${group.key}`}
+                                className="text-heading text-base font-semibold"
+                            >
+                                {group.title}
+                            </h3>
+                            <dl className="grid gap-x-4 gap-y-1.5 text-sm sm:grid-cols-[minmax(9rem,auto)_1fr]">
+                                {group.rows.map(([label, value]) => (
+                                    <div key={label} className="contents">
+                                        <dt className="text-muted-foreground">
+                                            {label}
+                                        </dt>
+                                        <dd className="break-words whitespace-pre-line">
+                                            {value || "-"}
+                                        </dd>
+                                    </div>
+                                ))}
+                            </dl>
+                        </section>
                     ))}
-                </dl>
+                </div>
             </section>
 
             <Milestones personId={p.id} canManage={canEdit} />

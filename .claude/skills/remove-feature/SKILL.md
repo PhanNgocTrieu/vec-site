@@ -1,6 +1,6 @@
 ---
 name: remove-feature
-description: Delete an old admin feature completely (pages, code, menu entry, messages, tables, functions, permissions, tests, fake data, docs) as decided in docs/specs/spec-structure.md section 9. Use whenever removing a feature that is not in spec-structure.md section 3, such as plans, visits, attendance, households, milestones, org chart or titles.
+description: Delete an old admin feature completely (pages, code, menu entry, messages, tables, functions, permissions, tests, fake data, docs) as decided in docs/specs/spec-structure.md section 9. Use whenever removing a feature that is not in spec-structure.md section 3, such as visits, attendance, households, org chart or titles.
 ---
 
 # Remove a feature completely
@@ -46,13 +46,12 @@ delete from public.permissions where code in ('<code>', ...);
 - Delete the feature's pgTAP files in `supabase/tests/` and fix any kept test that counted its permissions or rows.
 - Remove its rows from `fake-data/seed/` (keep the seed loading).
 
-Then: `pnpm db:reset && pnpm db:test && pnpm db:types`.
+Then: `pnpm exec supabase migration up && pnpm db:test && pnpm db:types` (not `db:reset` without asking: it wipes local data; skill `db-table`).
 
 ## 4. Tests and docs
 
 - Delete its e2e specs in `tests/e2e/` and fixtures only it used.
 - Delete its user guide under `docs/guides/` if any.
-- Delete its unit tests in `tests/unit/` (while that folder still exists).
 - Remove what `CLAUDE.md` and `README.md` say about it.
 - Mention it in the commit message: `refactor: remove <feature> (spec-structure.md §9)`.
 

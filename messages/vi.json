@@ -12,220 +12,25 @@
         "skipToContent": "Bỏ qua, tới nội dung",
         "backHome": "Về trang chủ",
         "footer": {
-            "services": "Giờ nhóm",
-            "contact": "Liên hệ",
-            "social": "Mạng xã hội",
             "privacy": "Chính sách quyền riêng tư"
         }
     },
-    "PublicNav": {
-        "label": "Menu chính",
-        "home": "Trang chủ",
-        "about": "Giới thiệu",
-        "visit": "Giờ nhóm",
-        "give": "Dâng hiến",
-        "contact": "Liên hệ",
-        "privacy": "Quyền riêng tư",
-        "openMenu": "Mở menu",
-        "closeMenu": "Đóng menu",
-        "menuDescription": "Các trang của website Hội Thánh."
-    },
     "Home": {
-        "ctaVisit": "Đến thăm",
-        "ctaContact": "Liên hệ",
-        "ctaGive": "Dâng hiến",
-        "servicesTitle": "Nhóm cùng chúng tôi",
-        "planVisit": "Giờ nhóm và đường đi",
-        "heroInvite": "Mời bạn đến thờ phượng cùng chúng tôi.",
-        "welcomeTitle": "Chào mừng bạn đến với gia đình Hội Thánh",
-        "entriesTitle": "Tìm đến đúng nơi",
-        "entries": {
-            "about": {
-                "title": "Về chúng tôi",
-                "body": "Câu chuyện, khải tượng, sứ mạng và niềm tin của chúng tôi."
-            },
-            "visit": {
-                "title": "Ghé thăm Hội Thánh",
-                "body": "Giờ nhóm, đường đi và những điều bạn sẽ gặp."
-            },
-            "give": {
-                "title": "Góp phần",
-                "body": "Cùng góp phần vào công việc của Hội Thánh."
-            },
-            "contact": {
-                "title": "Liên lạc",
-                "body": "Gửi lời nhắn, chúng tôi sẽ trả lời."
-            }
-        }
-    },
-    "About": {
-        "title": "Giới thiệu",
-        "description": "Hội Thánh Vision English Church là ai: câu chuyện, khải tượng, sứ mạng, giá trị cốt lõi và niềm tin.",
-        "verse": "Khải tượng của chúng tôi dựa trên Ha-ba-cúc 2:2–3: khải tượng được ghi chép rõ ràng, chờ đợi trong đức tin, và chắc chắn sẽ đến.",
-        "storyTitle": "Câu chuyện của chúng tôi",
-        "story": "Hội Thánh Vision English Church được thành lập năm 2017. Câu lạc bộ tiếng Anh Vision Café, trung tâm ngoại ngữ, Vision House và mục vụ sinh viên đều chung một mục đích: đưa mọi người đến với Hội Thánh của Chúa.",
-        "visionTitle": "Khải tượng",
-        "vision": "Hội Thánh Vision là một gia đình của những môn đồ đào tạo môn đồ, sai phái giáo sĩ và mở mang Hội Thánh của Đấng Christ.",
-        "visionPoints": {
-            "family": {
-                "title": "Một gia đình",
-                "body": "Chúng tôi sống với tinh thần của một gia đình: yêu thương, không nặng cấp bậc."
-            },
-            "disciples": {
-                "title": "Những môn đồ",
-                "body": "Chúng tôi mong mỗi thành viên là môn đồ của Chúa Giê-xu, không chỉ là tín đồ."
-            },
-            "makeDisciples": {
-                "title": "Đào tạo môn đồ",
-                "body": "Mỗi môn đồ giúp người khác trở thành môn đồ."
-            },
-            "missionaries": {
-                "title": "Sai phái giáo sĩ",
-                "body": "Chúng tôi sai phái người ra đi rao truyền Phúc Âm cho các dân tộc."
-            },
-            "plantChurch": {
-                "title": "Mở mang Hội Thánh của Đấng Christ",
-                "body": "Chúng tôi mở Hội Thánh cho Đấng Christ, không cho một hệ phái hay tổ chức nào."
-            }
-        },
-        "missionTitle": "Sứ mạng",
-        "mission": "Sứ mạng của Hội Thánh Vision là chủ động rao giảng Phúc Âm, chủ đích môn đồ hóa, tích cực huấn luyện nhân sự, và mạnh dạn sai phái giáo sĩ để mở mang vương quốc của Đức Chúa Trời.",
-        "valuesTitle": "Giá trị cốt lõi",
-        "values": {
-            "scripture": "Thẩm quyền tối thượng của Kinh Thánh",
-            "prayer": "Cầu nguyện là ưu tiên",
-            "kingdom": "Tầm nhìn về vương quốc",
-            "unity": "Hiệp một trong đa dạng",
-            "faith": "Đức tin không lay chuyển",
-            "generosity": "Rộng rãi ban cho",
-            "service": "Trung tín phục vụ",
-            "community": "Ảnh hưởng cộng đồng",
-            "learning": "Không ngừng học hỏi và sáng tạo",
-            "cultures": "Đa văn hóa và ngôn ngữ"
-        },
-        "discipleshipTitle": "Cách chúng tôi lớn lên",
-        "discipleship": {
-            "yearOne": "Chương trình đào tạo môn đồ một năm mà mọi thành viên đều tham gia, nhấn mạnh sự thực hành và truyền lại cho người khác.",
-            "yearTwo": "Chương trình hai năm dành cho nhân sự và lãnh đạo, mở cho những thành viên muốn học sâu hơn.",
-            "topics": "Các chủ đề gồm: sự bảo đảm cứu rỗi trong Đấng Christ, tâm giao với Chúa, sống với Lời Chúa, thờ phượng, và lược khảo Cựu Ước, Tân Ước."
-        },
-        "beliefsTitle": "Niềm tin cơ bản",
-        "beliefs": "[Cần nội dung]"
-    },
-    "Visit": {
-        "title": "Giờ nhóm & địa điểm",
-        "description": "Giờ nhóm, địa chỉ và đường đến Hội Thánh Vision English Church, và những điều cần biết khi đến lần đầu.",
-        "intro": "Mọi người đều được chào đón. Đây là thời gian và địa điểm nhóm họp.",
-        "servicesTitle": "Giờ nhóm",
-        "servicesSoon": "Giờ nhóm sẽ sớm được cập nhật.",
-        "services": {
-            "sunday-service": "Thờ phượng Chúa nhật"
-        },
-        "serviceLanguage": {
-            "en": "Bằng tiếng Anh",
-            "vi": "Bằng tiếng Việt",
-            "bilingual": "Song ngữ Anh và Việt"
-        },
-        "timeZoneNote": "Giờ theo giờ Việt Nam.",
-        "locationTitle": "Địa điểm",
-        "openMaps": "Mở trên Google Maps",
-        "firstVisitTitle": "Lần đầu đến thăm",
-        "firstVisit": "Hãy đến sớm khoảng 10 phút. Có chỗ gửi xe máy ngay tại nhà thờ. Buổi nhóm kéo dài khoảng 2 giờ, gồm thờ phượng bằng tiếng Anh và giảng Lời Chúa. Bạn có thể mặc thoải mái. Sau buổi nhóm, mời bạn ở lại uống trà và làm quen."
-    },
-    "Give": {
-        "title": "Dâng hiến",
-        "description": "Cách dâng hiến cho Hội Thánh Vision English Church bằng chuyển khoản, có mã VietQR cho từng quỹ.",
-        "intro": "Cảm ơn bạn đã dâng hiến cho công việc Chúa qua Hội Thánh Vision English Church. Bạn có thể dâng bằng chuyển khoản; website không nhận thanh toán.",
-        "howTo": "Quét mã bằng app ngân hàng: app sẽ điền sẵn tài khoản và nội dung chuyển khoản. Bạn tự nhập số tiền, và đối chiếu thông tin với trang này trước khi xác nhận.",
-        "empty": "Thông tin dâng hiến sẽ sớm được cập nhật.",
-        "funds": {
-            "self-support": {
-                "name": "Quỹ tự trị",
-                "description": "Dùng cho việc xây dựng và phát triển Hội Thánh."
-            },
-            "missions": {
-                "name": "Quỹ truyền giáo",
-                "description": "Dùng cho công tác truyền giáo và chứng đạo."
-            },
-            "staff": {
-                "name": "Quỹ nhân sự",
-                "description": "Dùng để chi trả cho Mục sư và nhân sự."
-            }
-        },
-        "bank": "Ngân hàng",
-        "accountNumber": "Số tài khoản",
-        "accountHolder": "Chủ tài khoản",
-        "transferNote": "Nội dung chuyển khoản",
-        "copy": "Sao chép",
-        "copyLabel": "Sao chép {field}",
-        "copied": "Đã sao chép",
-        "copyFailed": "Không sao chép được. Bạn hãy chép tay.",
-        "qrAlt": "Mã VietQR của quỹ {fund}. Quét bằng app ngân hàng.",
-        "downloadQr": "Tải ảnh QR",
-        "scamTitle": "Cảnh giác lừa đảo",
-        "scam": "Hội Thánh không bao giờ nhắn tin xin bạn chuyển khoản vào một tài khoản khác. Chỉ tin thông tin trên trang này."
-    },
-    "Contact": {
-        "title": "Liên hệ",
-        "description": "Email, số điện thoại và địa chỉ của Hội Thánh Vision English Church, và form gửi câu hỏi hoặc lời xin cầu nguyện.",
-        "intro": "Chúng tôi rất vui được nghe từ bạn. Hãy gửi tin nhắn, hoặc liên hệ trực tiếp.",
-        "infoTitle": "Liên hệ trực tiếp",
-        "emailLabel": "Email",
-        "phoneLabel": "Điện thoại",
-        "addressLabel": "Địa chỉ",
-        "socialLabel": "Mạng xã hội",
-        "formTitle": "Gửi tin nhắn",
-        "name": "Họ tên",
-        "email": "Email của bạn",
-        "emailHint": "Chúng tôi trả lời qua địa chỉ này.",
-        "topic": "Chủ đề",
-        "topicChoose": "Chọn chủ đề",
-        "topics": {
-            "first_visit": "Lần đầu đến thăm",
-            "prayer": "Xin cầu nguyện",
-            "other": "Câu hỏi khác"
-        },
-        "message": "Nội dung",
-        "consent": "Tôi đồng ý để Hội Thánh dùng thông tin tôi gửi để trả lời tôi, như trong <link>chính sách quyền riêng tư</link>.",
-        "website": "Để trống ô này",
-        "submit": "Gửi tin nhắn",
-        "sending": "Đang gửi…",
-        "sentTitle": "Cảm ơn bạn, tin nhắn đã được gửi.",
-        "sentBody": "Chúng tôi sẽ trả lời qua email của bạn sớm nhất có thể.",
-        "sendAnother": "Gửi tin nhắn khác",
-        "errors": {
-            "nameRequired": "Vui lòng nhập họ tên.",
-            "nameTooLong": "Họ tên quá dài.",
-            "emailRequired": "Vui lòng nhập email.",
-            "emailInvalid": "Vui lòng nhập đúng địa chỉ email.",
-            "topicRequired": "Vui lòng chọn chủ đề.",
-            "messageRequired": "Vui lòng nhập nội dung.",
-            "messageTooLong": "Nội dung quá dài (tối đa 5.000 ký tự).",
-            "consentRequired": "Vui lòng đồng ý với chính sách quyền riêng tư.",
-            "invalid": "Vui lòng kiểm tra lại form rồi gửi lại.",
-            "limited": "Bạn gửi quá nhiều lần, hãy thử lại sau.",
-            "failed": "Chưa gửi được tin nhắn. Bạn hãy thử lại, hoặc liên hệ trực tiếp qua email hay điện thoại."
-        }
+        "eyebrow": "Sắp ra mắt",
+        "title": "Trang web mới đang được chuẩn bị",
+        "body": "Chúng tôi đang chuẩn bị ngôi nhà mới trên mạng cho Vision English Church. Mời bạn quay lại sau."
     },
     "Privacy": {
         "title": "Chính sách quyền riêng tư",
-        "description": "Website Hội Thánh Vision English Church thu thông tin gì, để làm gì, gửi đi đâu, giữ bao lâu và cách yêu cầu xóa.",
+        "description": "Trang web Vision English Church thu thập gì (không gì cả), cookie và cách liên hệ.",
         "updated": "Cập nhật lần cuối: {date}",
         "intro": "Trang này giải thích website thu những thông tin gì và chúng tôi làm gì với thông tin đó. Chúng tôi thu ít nhất có thể.",
         "collectTitle": "Chúng tôi thu những gì",
-        "collect": "Chỉ những gì bạn nhập vào form liên hệ: họ tên, địa chỉ email, chủ đề, nội dung tin nhắn, và ngôn ngữ của trang bạn đã dùng. Bạn đọc được mọi trang của website mà không cần cung cấp thông tin cá nhân nào.",
-        "useTitle": "Để làm gì",
-        "use": "Chỉ để đọc và trả lời tin nhắn của bạn. Chúng tôi không bao giờ dùng thông tin này cho quảng cáo, không bán và không chia sẻ cho ai khác.",
-        "whereTitle": "Thông tin được gửi đi đâu",
-        "where": "Tin nhắn của bạn được gửi bằng email tới hộp thư của Hội Thánh, qua một dịch vụ gửi email (Resend). Tin nhắn không được lưu trong cơ sở dữ liệu hay nhật ký (log) của website. Lời xin cầu nguyện hay chuyện riêng bạn viết chỉ nằm trong hộp thư đó, do những người phụ trách trả lời tin nhắn đọc.",
-        "keepTitle": "Giữ trong bao lâu",
-        "keep": "Chúng tôi chỉ giữ tin nhắn trong hộp thư trong thời gian cần để trả lời và tiếp tục liên lạc với bạn. Khi bạn yêu cầu, chúng tôi xóa tin nhắn.",
-        "spamTitle": "Chống tin rác",
-        "spam": "Để hạn chế tin rác, website đếm số tin nhắn gửi đến từ cùng một kết nối. Website chỉ lưu một mã một chiều tạo từ địa chỉ IP của bạn, không bao giờ lưu chính địa chỉ đó, và xóa mã này sau 24 giờ.",
+        "collect": "Không thu thập gì. Trang web không có biểu mẫu nào và không hỏi thông tin cá nhân: bạn đọc mọi trang mà không cần cho chúng tôi biết bạn là ai.",
         "cookiesTitle": "Cookie",
         "cookies": "Trang công khai không dùng cookie quảng cáo hay theo dõi, không dùng công cụ thống kê truy cập, và không nhúng bản đồ hay video của công ty khác. Khu quản trị, chỉ dành cho người phục vụ trong Hội Thánh, dùng một cookie để giữ trạng thái đăng nhập.",
         "rightsTitle": "Quyền của bạn",
-        "rights": "Bạn có thể hỏi chúng tôi đang giữ thông tin gì về bạn, và yêu cầu sửa hoặc xóa thông tin đó.",
+        "rights": "Nếu bạn đã cung cấp thông tin của mình cho Hội Thánh theo cách khác (ví dụ khi là tín hữu), bạn có thể hỏi chúng tôi đang giữ những gì, và yêu cầu sửa hoặc xóa.",
         "contactTitle": "Liên hệ",
         "contact": "Để hỏi về chính sách này hoặc gửi yêu cầu, hãy viết cho chúng tôi:"
     },
@@ -532,7 +337,9 @@
             "name": "Họ tên",
             "phone": "Điện thoại",
             "email": "Email",
-            "groups": "Nhóm"
+            "groups": "Nhóm",
+            "faithful": "Trung tín",
+            "consent": "Đồng ý"
         },
         "empty": "Danh sách chưa có ai.",
         "emptyFiltered": "Không có ai khớp bộ lọc.",
@@ -635,10 +442,8 @@
         },
         "sections": {
             "milestones": "Cột mốc",
-            "info": "Chi tiết",
+            "info": "Thông tin",
             "church": "Đời sống hội thánh",
-            "home": "Nơi ở",
-            "work": "Học tập và công việc",
             "groups": "Nhóm",
             "account": "Tài khoản admin"
         },
@@ -651,7 +456,20 @@
         "editHeading": "Sửa thông tin {name}",
         "editButton": "Sửa",
         "editLabel": "Sửa thông tin {name}",
-        "save": "Lưu"
+        "save": "Lưu",
+        "profile": {
+            "personal": "Thông tin cá nhân",
+            "contact": "Liên hệ",
+            "address": "Địa chỉ",
+            "education": "Học vấn và công việc",
+            "other": "Khác"
+        },
+        "list": {
+            "faithfulYes": "Có",
+            "faithfulNo": "Không",
+            "consentYes": "Đã xác nhận",
+            "consentNo": "Chưa xác nhận"
+        }
     },
     "PersonPicker": {
         "findPerson": "Tìm người theo tên",
