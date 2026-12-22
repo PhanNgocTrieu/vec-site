@@ -38,3 +38,7 @@ Colors, spacing, alignment, overlapping images: these need pixels. Then:
 - say why an image is needed before reading it.
 
 Do not add a Python or second toolchain for UI checks: the stack is Playwright + TypeScript, and the checks reuse its sign-in helpers and fake accounts.
+
+## Keep `docs/ui-ux/` in step
+
+When a check follows a UI change, compare the page with its file in `docs/ui-ux/` (sections, buttons, flow) and update the file if they differ, then run `pnpm docs:ui`.

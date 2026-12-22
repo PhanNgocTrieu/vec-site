@@ -49,6 +49,7 @@ Skills for this work (`.claude/skills/`):
 - `fake-data/`: the **only** place for fake data (seed SQL, test accounts, test fixtures, sample Excel files for import). Do not put fake data anywhere else. Fake data must never be loaded into production.
 - `docs/specs/`: the spec (`spec-structure.md`, Vietnamese).
 - `docs/guides/`: guides for people (Vietnamese): `development.md`, `deployment.md`, `staging-testing.md`, `public-content.md`, `nhap-danh-sach-tin-huu.md` (importing and updating the member list), `finance/` (finance pages; no real figures or names). The root `README.md` only introduces the project and how to run it.
+- `docs/ui-ux/`: the UI & UX in words and Mermaid flow diagrams (Vietnamese, no images): principles, shared patterns, and per area what each screen shows, who sees it and where each button leads. **Every UI change (new page, button, flow, layout or visible name) updates the matching file in the same PR, then `pnpm docs:ui` regenerates `docs/ui-ux/index.html` (the page to read in a browser; never edit it by hand).**
 - `docs/testing/`: for testers (Vietnamese): `dac-ta-chuc-nang.md` (what the admin does, per feature and role), `README.md` (how to test on staging), `test-cases.xlsx` (one sheet per feature). Update them when a feature changes.
 - `docs/church/`: church documents that are already public (vision, mission...), kept as sources for site content. Never confidential material.
 - `docs/reports/`: daily work reports (history: their paths are not updated when files move).

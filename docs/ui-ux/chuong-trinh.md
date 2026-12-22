@@ -1,0 +1,73 @@
+# Chương trình (Programs)
+
+Đường dẫn `/admin/plans` (trước đây gọi là Kế hoạch). Quản lý: Head Unit, Core Team Leader, Core Team, Quản trị hệ thống. Xem: mọi người có quyền xem. PIC của một công việc cập nhật tiến độ công việc đó.
+
+## Luồng tổng
+
+```mermaid
+flowchart TD
+    T["Chương trình: tab Tổng quan (timing chart)"] -->|Bấm tên| POP["Popup chi tiết: ngày giờ, loại, PIC, tiến độ, công việc"]
+    POP -->|Mở chương trình| P["Trang chương trình"]
+    POP -->|X / Esc| T
+    P -.->|Back| T
+    T -->|tab Danh sách| L["Danh sách: lọc loại, trạng thái; sắp theo hạn, bắt đầu, tên"]
+    L -->|Bấm tên| P
+    L -->|Thêm chương trình| N["Trang Thêm chương trình"] -->|Lưu| P
+    P -->|Sửa| E["Trang Sửa"] -->|Lưu| P
+    P -->|Xóa chương trình, hỏi lại| L
+    P -->|"[+] Khung chương trình"| FR["Popup thêm phần chương trình"]
+    P -->|"[+] Công việc"| TK["Popup thêm công việc"]
+    P -->|Bấm tên công việc| TP["Trang công việc"]
+```
+
+Sau khi bấm "Mở chương trình", popup tự đóng; bấm Back quay lại timing chart không còn popup.
+
+## Tab Tổng quan: timing chart
+
+- Mỗi dòng một chương trình; cột là từng ngày 1/1–31/12; **cuộn ngang**, mở sẵn ở hôm nay (vạch mảnh). Nút Năm trước / Năm sau.
+- Thanh mũi tên từ bắt đầu đến kết thúc, màu theo trạng thái: xám **Chưa làm**, vàng **Đang làm**, xanh **Xong** (chú thích màu ở trên).
+- Trạng thái **tự tính** từ tiến độ công việc (0% hoặc chưa có công việc = Chưa làm, 100% = Xong).
+
+## Tab Danh sách
+
+Bảng: tên và loại, bắt đầu, kết thúc, PIC, trạng thái, nút Sửa / Xóa (người quản lý). Bộ lọc và sắp xếp có nút Áp dụng / Bỏ lọc.
+
+## Thêm / sửa chương trình (trang biểu mẫu)
+
+Tên* → **Thực trạng** | **Mục tiêu** (hai ô cạnh nhau, có gợi ý) → Mô tả → Bắt đầu*, Kết thúc* → Địa chỉ, Đối tượng → Loại, PIC → Lưu. Không có ô trạng thái.
+
+## Trang chương trình (`/admin/plans/[id]`)
+
+Từ trên xuống:
+
+```
+┌ Đầu trang: Tên chương trình                     [Sửa] [Xóa chương trình] ┐
+├ Thực trạng                    │ Mục tiêu                                 ┤
+├ Thông tin: trạng thái, bắt đầu, kết thúc, loại, PIC, đối tượng, địa chỉ, │
+│            mô tả, thanh tiến độ chung                                    ┤
+├ Khung chương trình · n                                              [+]  ┤
+│  Thời gian │ Phần chương trình (chi tiết bên dưới) │ PIC │ Ghi chú │ ✎ Xóa │
+├ Công việc · n                                                       [+]  ┤
+│  ▸ Tên │ Hạn │ PIC │ Tiến độ │ Việc nhỏ ✎ Xóa                              │
+└──────────────────────────────────────────────────────────────────────────┘
+```
+
+### Khung chương trình
+
+Thứ tự diễn ra của chương trình (ví dụ Retreat: Phá băng → Hát thờ phượng → Chia sẻ Kinh Thánh).
+
+- Sắp theo ngày (dòng không có ngày ở đầu) rồi giờ bắt đầu.
+- Popup thêm/sửa: **Thời gian** (Bắt đầu*, Kết thúc, Ngày: chỉ dùng cho chương trình nhiều ngày), **Phần chương trình***, **Chi tiết** (nội dung: chơi gì, chơi ra sao…), **PIC**, **Ghi chú**.
+- Lỗi trong popup: thiếu giờ bắt đầu, thiếu phần chương trình, kết thúc trước bắt đầu. Popup không đóng cho tới khi lưu được.
+- Điện thoại: mỗi dòng là một thẻ (thời gian, tên, chi tiết, PIC, ghi chú, nút).
+
+### Công việc
+
+- Bảng: mũi tên **xổ việc nhỏ**, tên (bấm mở trang công việc), hạn, PIC, tiến độ (tính từ việc nhỏ).
+- [+] mở popup: Tên*, Mô tả, Hạn, PIC.
+- Mỗi dòng: **Việc nhỏ** (thêm việc nhỏ ngay trong bảng), [✎], [Xóa].
+- **Trang công việc**: ghi chú vấn đề cần thảo luận, trạng thái (khi không có việc nhỏ), danh sách việc nhỏ (tick xong, giao cho tín hữu đang sinh hoạt). PIC và người quản lý sửa được.
+
+## Loại chương trình
+
+Ở **Chức năng → Loại chương trình** ([chuc-nang-va-cai-dat.md](chuc-nang-va-cai-dat.md)).
