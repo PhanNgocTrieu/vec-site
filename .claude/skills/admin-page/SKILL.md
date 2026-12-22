@@ -52,3 +52,7 @@ Everything for one page lives next to its `page.tsx` under `src/app/(admin)/admi
 ## 6. Done means
 
 Run skill `verify`. Do not say the page works before it passes.
+
+## UI & UX document
+
+Update the matching file in `docs/ui-ux/` in the same change (screen layout top to bottom, who sees it, buttons, flow diagram, empty and error states). Add a file and a line in `docs/ui-ux/README.md` for a new area. Text and Mermaid only, no images. Then run `pnpm docs:ui` to regenerate `docs/ui-ux/index.html` and commit it.

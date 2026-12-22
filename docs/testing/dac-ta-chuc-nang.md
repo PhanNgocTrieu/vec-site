@@ -2,7 +2,7 @@
 
 > Tài liệu này mô tả **hệ thống đang làm gì** để tester hiểu và kiểm thử trên staging. Nguồn quyết định vẫn là [`docs/specs/spec-structure.md`](../specs/spec-structure.md); khi hai tài liệu khác nhau, `spec-structure.md` đúng. Test case chi tiết: [`test-cases.xlsx`](test-cases.xlsx); cách test: [`README.md`](README.md).
 >
-> Cập nhật: 2026-12-20, theo code trên nhánh `main`.
+> Cập nhật: 2026-12-22, theo code trên nhánh `develop`.
 
 ## 1. Hệ thống là gì
 
@@ -111,7 +111,7 @@ Mọi người dùng, mở bằng tên ở cuối menu hoặc thao tác nhanh tr
 - **Thêm người**: Họ tên (bắt buộc, ít nhất 2 ký tự), Tên gọi khác, Đức tin (bắt buộc), Sinh hoạt, Giới tính, Ngày sinh (không ở tương lai), Điện thoại (ít nhất 8 chữ số), Email, Địa chỉ, Ghi chú, ô xác nhận đồng ý cung cấp thông tin.
 - **Thông tin chi tiết** (thêm 2026-12-21, đều không bắt buộc): Dân tộc, Báp-têm (Đã/Chưa), Trung tín, Ngày tham gia Vision, Hội thánh trước đây, Hôn nhân (Độc thân/Đã kết hôn) và Ngày kết hôn, Thôn, Xã, Huyện, Tỉnh, Chuyên ngành, Trường, Nghề nghiệp. Ô chưa điền hiện dấu "-" trong hồ sơ.
 - **Cột mốc** (trong hồ sơ, thẻ "Cột mốc"): danh sách theo ngày mới nhất trước. Nút **+** mở cửa sổ thêm (nội dung tự gõ, bắt buộc, tối đa 300 ký tự; ngày không bắt buộc, không ở tương lai); nút bút chì sửa, nút Xóa có hỏi lại. Người có quyền xem hồ sơ chỉ xem, không có nút.
-- **Nhập danh sách Excel** (người triển khai, không có màn hình): `pnpm import:members <file> --apply`; mặc định chỉ chạy thử và báo cáo; người đã có (cùng tên và ngày sinh, hoặc cùng điện thoại) được bỏ qua.
+- **Nhập danh sách Excel** (người triển khai, không có màn hình): `pnpm import:members <file> --apply` (hướng dẫn: `docs/guides/nhap-danh-sach-tin-huu.md`); mặc định chỉ chạy thử và báo cáo; người đã có (cùng tên và ngày sinh, hoặc cùng điện thoại) được bỏ qua.
 - **Cảnh báo trùng**: tên, điện thoại hoặc email giống một hồ sơ có sẵn thì hiện danh sách có thể trùng; chọn **Vẫn tạo mới** hoặc mở hồ sơ cũ.
 - **Hồ sơ**: thông tin, các nhóm đang tham gia, ngày đồng ý. **Sửa** thông tin.
 - Hai người cùng sửa một hồ sơ: người lưu sau được báo "Có người khác đã sửa hồ sơ này…", nội dung đã nhập vẫn còn.
@@ -170,6 +170,7 @@ Trang có hai tab: **Tổng quan** và **Danh sách**.
 - **Loại kế hoạch** thêm/sửa/xóa ở **Chức năng → Loại kế hoạch**; loại đang có kế hoạch dùng thì không xóa được.
 - **Thực trạng và Mục tiêu**: hai ô chữ trong form thêm/sửa; hiện thành hai khung ở **đầu trang** chương trình ("-" khi trống).
 - **Khung chương trình** (trang chương trình, dưới phần thông tin): bảng Thời gian (ngày nếu có, giờ bắt đầu–kết thúc), Phần chương trình (kèm chi tiết bên dưới), PIC, Ghi chú; sắp theo ngày rồi giờ. Nút **+** mở cửa sổ thêm (giờ bắt đầu và phần chương trình bắt buộc; giờ kết thúc không trước giờ bắt đầu), nút bút chì sửa, nút **Xóa** có hỏi lại. Người chỉ có quyền xem không thấy các nút.
+- **Bản chương trình**: nút **Xem chương trình** ở góc phải khung chương trình (mọi người xem được chương trình) mở cửa sổ trình bày gọn: tên Hội Thánh, tên chương trình, **Thời gian**, **Người phụ trách (PIC)**, **Địa điểm**, **Mục tiêu**, **Trình tự chương trình**: bảng khổ ngang 5 cột Thời gian (ngày nếu có và giờ), Phần chương trình, **Chi tiết**, **PIC**, **Ghi chú** ("-" khi trống; trên điện thoại mỗi phần xếp dọc, có nhãn) và **Liên hệ khi cần**: PIC của chương trình (ô PIC trong form thêm/sửa chương trình), kèm điện thoại và email nếu tài khoản PIC đã gắn với hồ sơ tín hữu. Nút **Tải ảnh** (file PNG) và **In / PDF** (mở trang in ở tab mới, khổ A4 ngang; chọn "Lưu thành PDF" trong cửa sổ in). Ảnh cũng khổ ngang.
 - **Trang kế hoạch**: thông tin, trạng thái, tiến độ chung và **bảng công việc**: tên, hạn, PIC, tiến độ (tính từ việc nhỏ). Mỗi dòng có mũi tên **xổ xuống các việc nhỏ**, nút **Việc nhỏ** (thêm việc nhỏ ngay trong bảng), **Sửa** và **Xóa** công việc. Bấm tên công việc để mở trang của nó (ghi chú vấn đề cần thảo luận, trạng thái, việc nhỏ). Thêm công việc: bấm nút **+** ở góc phải khung Công việc, một **cửa sổ** hiện ra với Tên, Mô tả, Hạn, PIC (không bắt buộc); lưu xong cửa sổ tự đóng. Nút **Xóa kế hoạch** nằm ngay cạnh nút **Sửa** ở đầu trang. Mọi thao tác thêm, sửa, xóa đều qua nút (thêm và sửa mở cửa sổ, xóa có hỏi lại).
 - Việc nhỏ: có thể giao cho bất kỳ tín hữu đang sinh hoạt (không cần tài khoản). Người được giao không cập nhật; **PIC cập nhật**.
 - Ai có quyền xem thì xem được; Head Unit, Core Team Leader, Core Team thêm/sửa/xóa kế hoạch và công việc; PIC sửa tiến độ, ghi chú và việc nhỏ của công việc mình. Xóa có hỏi lại.

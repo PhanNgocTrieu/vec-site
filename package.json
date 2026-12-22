@@ -1,6 +1,6 @@
 {
     "name": "vec-site",
-    "version": "2.0.0",
+    "version": "3.0.0",
     "private": true,
     "scripts": {
         "dev": "next dev",
@@ -21,6 +21,8 @@
         "check:launch": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-launch.mts",
         "bootstrap:admin": "node scripts/bootstrap-admin.mts",
         "import:members": "node scripts/import-members.mts",
+        "docs:ui": "node scripts/build-ui-docs.mts",
+        "staging:setup": "node scripts/staging-setup.mts",
         "check:no-fake-data": "node scripts/check-no-fake-data.mts",
         "check:ui": "node scripts/check-ui.mts"
     },

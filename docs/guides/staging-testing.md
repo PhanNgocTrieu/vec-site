@@ -1,34 +1,89 @@
 # Bản staging cho tester
 
-> Tài liệu cho chính tester (đặc tả chức năng, cách test, bộ test case): [`docs/testing/`](../testing/README.md).
+> Tài liệu cho chính tester (đặc tả chức năng, cách test, bộ test case): [`docs/testing/`](../testing/README.md). Vì sao dữ liệu không mất khi có bản mới: [du-lieu-va-moi-truong.md](du-lieu-va-moi-truong.md).
 
-Tester thử hệ thống trên **staging**: cùng code với production, nhưng database riêng với dữ liệu giả. Không tạo dữ liệu thử trên production.
+Tester thử hệ thống trên **staging**: cùng code với production, nhưng database riêng với **dữ liệu giả**. Không tạo dữ liệu thử trên production, và không đưa dữ liệu thật (danh sách tín hữu, tài chính) lên staging: tester đọc được mọi thứ trên đó.
 
-## Địa chỉ
+## Ai làm gì
 
-`https://vec-site-git-staging-trieus-projects-e9bb4e96.vercel.app`
+Tester **không tự vào được**: hệ thống chỉ cho email đã được mời đăng nhập, không có đăng ký công khai, và các tài khoản giả `@vision-fake.test` không đăng nhập được (không có hộp thư nhận mã). Đây là quy định bảo mật, không đổi cho staging.
 
-Địa chỉ cố định, không đổi giữa các lần cập nhật. Đây là nhánh `staging`; không ai sửa code trực tiếp trên nhánh này.
+Vì vậy **chủ dự án chạy một lệnh** để chuẩn bị (mục 1). Sau đó tester chỉ cần mở link, đăng nhập bằng Google và test ngay (mục 2). **Dữ liệu trên staging giữ nguyên qua mỗi bản mới** (mục 3): tester test tiếp, không làm lại từ đầu.
 
-## Bản mới lên staging khi nào
+## 1. Việc của chủ dự án: `pnpm staging:setup`
 
-Tự động, sau mỗi lần merge vào `main`. Workflow [`staging.yml`](../../.github/workflows/staging.yml):
+### 1.1 Chuẩn bị một lần
 
-1. chạy `supabase db push` lên database staging (chỉ migration; dữ liệu tester đã tạo vẫn còn);
-2. đặt nhánh `staging` bằng `main` cộng một commit trống "chore: deploy main (…) to staging", vì Vercel không deploy lại một commit đã deploy cho production;
-3. Vercel deploy nhánh `staging` sau vài phút.
+- File `.env.staging.local` (git-ignored) có `SUPABASE_URL`, `SUPABASE_SECRET_KEY` và `STAGING_DATABASE_URL` của staging ([deployment.md](deployment.md) mục 2).
+- File danh sách tester, ví dụ `docs/private/staging-testers.txt` (thư mục đã git-ignored; **không** đặt ở nơi khác trong repo vì có email thật). Mỗi dòng một người:
 
-Muốn biết đã có bản mới chưa: GitHub → Actions → **Deploy staging**, xem lần chạy mới nhất. Chạy lại bằng tay (ví dụ sau khi đặt lại staging): **Run workflow** trên `main`.
+    ```
+    # email, Họ tên, chức vụ, ngôn ngữ, admin
+    ban@gmail.com, Tên Bạn, pastoral_team, vi, admin
+    tester.a@gmail.com, Tester A, staff, vi
+    tester.b@gmail.com, Tester B, deacon, vi
+    ```
 
-Staging chỉ có code **đã merge vào `main`**. Muốn tester thử một tính năng trước khi merge thì gửi bản preview của PR đó (mỗi PR một địa chỉ riêng).
+    - Chức vụ: `pastoral_team` (Head Unit), `core_team_leader`, `deacon` (Core Team), `leader`, `staff` (Personnel). Chọn theo cột "Chức vụ thực hiện" của test case.
+    - Ngôn ngữ: `vi` hoặc `en`. Chữ `admin` ở cuối: có quyền Quản trị hệ thống. **Dòng của chính bạn luôn có `admin`.**
+    - Email là **email Google** tester dùng để đăng nhập.
 
-## Quyền vào
+### 1.2 Đầu một đợt test (staging sạch, dữ liệu giả mới)
 
-- Bản preview Vercel chỉ người đăng nhập Vercel của dự án mở được. Để tester mở mà không cần tài khoản Vercel: Vercel → project **vec-site** → **Deployments** → bản mới nhất của nhánh `staging` → **Share**, rồi gửi link đó.
-- Tài khoản: System admin đăng nhập staging, mời email của tester ở Settings → Người dùng và chọn chức vụ muốn họ thử.
-- Các tài khoản `@vision-fake.test` trong [`fake-data/`](../../fake-data/) không đăng nhập được trên staging, vì không có hộp thư nhận mã.
-- Khi Resend còn ở chế độ thử (chưa có tên miền), email chỉ tới được chủ tài khoản Resend: tester đăng nhập bằng **Google** với đúng email đã được mời.
+```bash
+pnpm staging:setup --testers docs/private/staging-testers.txt --reset --deploy
+```
 
-## Làm sạch staging
+Lệnh hỏi gõ tên host staging rồi:
 
-Dữ liệu tester tạo vẫn giữ qua các lần cập nhật. Muốn đưa staging về dữ liệu mẫu ban đầu: đặt lại database staging ([`deployment.md`](deployment.md#đặt-lại-staging)), tạo lại System admin bằng `pnpm bootstrap:admin ... --env-file .env.staging.local`, rồi mời lại tester. Đặt lại xóa hết dữ liệu và tài khoản trên staging.
+1. **đặt lại** database staging: xóa hết, chạy lại mọi migration, nạp dữ liệu giả `fake-data/seed/`;
+2. tạo tài khoản cho từng dòng trong file (không gửi email: tester đăng nhập bằng Google);
+3. chạy workflow **Deploy staging** (cần đã đăng nhập GitHub CLI `gh`);
+4. in số tín hữu, chương trình, quỹ, tài khoản trên staging để kiểm tra có dữ liệu.
+
+### 1.3 Giữa đợt test (giữ dữ liệu)
+
+Thêm tester, đổi chức vụ hoặc quyền admin: sửa file rồi chạy **không có `--reset`**:
+
+```bash
+pnpm staging:setup --testers docs/private/staging-testers.txt
+```
+
+Không xóa gì: chỉ thêm tài khoản mới và cập nhật chức vụ, ngôn ngữ, quyền admin theo file. Tester tải lại trang là có quyền mới. Người không còn trong file **không** bị xóa (gỡ ở Cài đặt → Người dùng nếu cần).
+
+### 1.4 Gửi cho tester
+
+- **Link staging**: Vercel → project **vec-site** → **Deployments** → bản mới nhất của nhánh `staging` → **Share** (để tester mở mà không cần tài khoản Vercel).
+- Lời nhắn: đăng nhập bằng **Đăng nhập bằng Google** với đúng email đã đưa vào file; tài liệu và test case ở [`docs/testing/`](../testing/README.md).
+
+## 2. Việc của tester
+
+1. Mở link staging chủ dự án gửi.
+2. Bấm **Đăng nhập bằng Google**, chọn đúng email đã báo cho chủ dự án.
+3. Làm theo [`docs/testing/README.md`](../testing/README.md).
+
+Không cần cài đặt gì, không cần tài khoản Vercel hay GitHub.
+
+## 3. Bản mới lên staging: dữ liệu giữ nguyên
+
+Tự động sau mỗi lần merge vào `main`, workflow [`staging.yml`](../../.github/workflows/staging.yml):
+
+1. chạy `supabase db push` lên database staging: **chỉ các migration mới** (thêm bảng, thêm cột). Dữ liệu đang có, kể cả mọi thứ `[TEST]` tester đã tạo và tài khoản tester, **vẫn còn**; dữ liệu giả không bị nạp lại;
+2. đặt nhánh `staging` bằng `main` cộng một commit trống, vì Vercel không deploy lại một commit đã deploy cho production;
+3. Vercel thay **code** của staging sau vài phút. Tester tải lại trang là dùng bản mới và test tiếp.
+
+Cần biết:
+
+- Tính năng mới có bảng mới thì bảng đó **trống** trên staging (dữ liệu giả chỉ nạp khi `--reset`): tester tự tạo dữ liệu `[TEST]` để thử.
+- Dữ liệu chỉ mất khi chủ dự án chạy `--reset` (chỉ làm giữa hai đợt test, báo tester trước), hoặc khi một bản mới bỏ hẳn một tính năng (dữ liệu của tính năng đó).
+- Muốn biết bản mới đã lên chưa: GitHub → Actions → **Deploy staging**.
+- Staging chỉ có code **đã merge vào `main`**. Muốn thử trước khi merge: gửi bản preview của PR (dùng chung database staging).
+- Địa chỉ cố định: `https://vec-site-git-staging-trieus-projects-e9bb4e96.vercel.app` (nhánh `staging`, không ai sửa code trực tiếp trên nhánh này).
+
+## 4. Email trên staging
+
+Khi Resend còn ở chế độ thử (chưa có tên miền), email chỉ tới được chủ tài khoản Resend. Vì vậy tester **đăng nhập bằng Google**; các test cần nhận email (mã đăng nhập, đổi email) là **Bị chặn** với tester, chủ dự án tự test các mục đó.
+
+## 5. Sau đợt test
+
+Đầu đợt sau chạy lại mục 1.2 (có `--reset`): dữ liệu `[TEST]` và tài khoản cũ bị xóa, staging về dữ liệu giả mới, tài khoản được tạo lại theo file.

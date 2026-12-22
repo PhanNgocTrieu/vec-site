@@ -201,7 +201,7 @@ export default async function PlanPage({
 
             <ProgramFrame
                 supabase={supabase}
-                planId={row.id}
+                plan={row}
                 pics={pics}
                 canManage={canManage}
             />

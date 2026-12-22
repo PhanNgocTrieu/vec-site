@@ -1950,6 +1950,24 @@
                 "picId": "PIC",
                 "note": "Note"
             }
+        },
+        "sheet": {
+            "open": "View program",
+            "heading": "Program sheet",
+            "name": "Program",
+            "when": "Date & time",
+            "address": "Address",
+            "goal": "Goal",
+            "frame": "Running order",
+            "contact": "Contact if needed",
+            "noContact": "No PIC set for this program yet.",
+            "noItems": "No program frame yet.",
+            "image": "Download image",
+            "pdf": "Print / PDF",
+            "back": "Back to the program",
+            "printHint": "In the print window, choose \"Save as PDF\" to keep a PDF file.",
+            "print": "Print",
+            "pic": "Person in charge (PIC)"
         }
     },
     "PlanCategories": {

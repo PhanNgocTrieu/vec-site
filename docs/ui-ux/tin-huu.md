@@ -1,0 +1,54 @@
+# Tín hữu và Ban lãnh đạo
+
+## Tín hữu (`/admin/people`)
+
+Quản lý: Head Unit, Core Team Leader, Core Team, Quản trị hệ thống. Xem: Leader, Staff.
+
+```mermaid
+flowchart TD
+    L["Danh sách tín hữu"] -->|Thêm người| N["Trang Thêm người"]
+    N -->|Lưu| DUP{"Có hồ sơ giống?"}
+    DUP -->|Không| L2["Về danh sách: Đã thêm người"]
+    DUP -->|Có| W["Hiện danh sách có thể trùng"]
+    W -->|Vẫn tạo mới| L2
+    W -->|Bấm tên| P
+    L -->|Bấm tên| P["Hồ sơ"]
+    P -->|Sửa| E["Trang Sửa"]
+    E -->|Lưu| P2["Về hồ sơ: Đã lưu"]
+    E -->|Người khác vừa sửa| X["Báo xung đột, giữ nội dung đã nhập, link tải lại"]
+    P -->|"[+] ở khung Cột mốc"| MS["Popup thêm cột mốc"]
+```
+
+### Danh sách
+
+- Cột: Họ tên, Điện thoại, Email, Nhóm. Mặc định chỉ người **đang sinh hoạt**.
+- **Tìm** theo tên, điện thoại, email (gõ không dấu được). **Lọc thêm**: Đức tin, Sinh hoạt, Giới tính, Nhóm, chỉ người chưa xác nhận đồng ý. Phân trang. Bộ lọc nằm trên địa chỉ trang (chia sẻ được, nút Back giữ bộ lọc).
+- Nút **Thêm người** ở đầu trang (người quản lý).
+
+### Thêm / sửa người (trang biểu mẫu)
+
+Từ trên xuống: Họ tên*, Tên gọi khác, Đức tin*, Sinh hoạt, Giới tính, Ngày sinh, Điện thoại, Email, Dân tộc → **Đời sống hội thánh** (Báp-têm, Trung tín, Ngày tham gia Vision, Hội thánh trước đây, Hôn nhân, Ngày kết hôn) → **Nơi ở** (Thôn, Xã, Huyện, Tỉnh) → **Học tập và công việc** (Chuyên ngành, Trường, Nghề nghiệp) → Địa chỉ, Ghi chú → ô đồng ý cung cấp thông tin → nút Lưu.
+
+Đổi Sinh hoạt sang "Đã chuyển đi / Đã qua đời" khi người đó còn trong nhóm: hiện lời nhắc tên các nhóm (không tự gỡ).
+
+### Hồ sơ (`/admin/people/[id]`)
+
+Đầu trang: ảnh chữ cái, họ tên, nút **Sửa** (người quản lý). Rồi các khung:
+
+1. **Chi tiết**: mọi trường, ô trống hiện "-".
+2. **Cột mốc**: danh sách (mới nhất trước; dòng không có ngày ở cuối). [+] mở popup: Cột mốc* (tự gõ), Ngày. Mỗi dòng [✎] (popup) và [Xóa]. Người chỉ xem không thấy nút.
+3. **Tài khoản admin** (chỉ Quản trị hệ thống): gắn/gỡ một tài khoản admin vào hồ sơ.
+4. **Nhóm**: các nhóm đang tham gia và vai trò, bấm để mở nhóm.
+
+Không xóa hồ sơ trên giao diện. Nhập danh sách Excel không có màn hình (lệnh `pnpm import:members`, [hướng dẫn](../guides/nhap-danh-sach-tin-huu.md)).
+
+## Ban lãnh đạo (`/admin/leaders`)
+
+Thông tin tổ chức, không cấp quyền.
+
+```mermaid
+flowchart LR
+    L["Danh sách bổ nhiệm"] -->|Bổ nhiệm| A["Tìm tín hữu → chọn vai trò*, chức danh, phụ trách, từ ngày"]
+    A --> L
+    L -->|Bấm một người| D["Trang bổ nhiệm: Sửa, Đưa ra khỏi Ban lãnh đạo (hỏi lại)"]
+```

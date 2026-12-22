@@ -1,5 +1,5 @@
 import { CalendarClock } from "lucide-react";
-import { getFormatter, getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { ConfirmDelete } from "@/components/admin/ConfirmDelete";
 import {
     DataTableCard,
@@ -15,9 +15,13 @@ import {
     TableHeader,
     TableRow,
 } from "@/components/ui/table";
+import { formatSlot } from "@/lib/plans/format";
 import type { createClient } from "@/lib/supabase/server";
 import { deleteProgramItem } from "./actions";
 import { ProgramItemDialog } from "./ProgramItemDialog";
+import { ProgramSheet } from "./ProgramSheet";
+import { ProgramSheetDialog } from "./ProgramSheetDialog";
+import { programItems, programSheet } from "./sheet";
 
 type Supabase = Awaited<ReturnType<typeof createClient>>;
 type Choice = { value: string; label: string };
@@ -25,44 +29,28 @@ type Choice = { value: string; label: string };
 /**
  * The program frame of a program (plans.view): its running order, one row per item, by day
  * and start time. plans.manage adds a row with "+", edits with the pencil, deletes with Delete.
+ * Everyone opens the program sheet ("View program"), to read it, save it as an image or PDF.
  */
 export async function ProgramFrame({
     supabase,
-    planId,
+    plan,
     pics,
     canManage,
 }: {
     supabase: Supabase;
-    planId: string;
+    plan: Parameters<typeof programSheet>[1] & { id: string };
     pics: Choice[];
     canManage: boolean;
 }) {
     const t = await getTranslations("Plans");
-    const format = await getFormatter();
-    const { data, error } = await supabase
-        .from("plan_program_items")
-        .select(
-            "id, slot_date, start_time, end_time, title, details, pic_id, note",
-        )
-        .eq("plan_id", planId)
-        .order("slot_date", { ascending: true, nullsFirst: true })
-        .order("start_time", { ascending: true })
-        .order("created_at", { ascending: true });
-    if (error) throw error;
+    const locale = await getLocale();
+    const planId = plan.id;
+    const data = await programItems(supabase, planId);
+    const sheet = await programSheet(supabase, plan, data, pics, locale);
 
     const hhmm = (v: string | null) => (v ? v.slice(0, 5) : "");
-    const slot = (r: (typeof data)[number]) => {
-        const time = r.end_time
-            ? `${hhmm(r.start_time)}–${hhmm(r.end_time)}`
-            : hhmm(r.start_time);
-        if (!r.slot_date) return time;
-        const day = format.dateTime(new Date(`${r.slot_date}T12:00:00Z`), {
-            weekday: "short",
-            day: "numeric",
-            month: "numeric",
-        });
-        return `${day} · ${time}`;
-    };
+    const slot = (r: (typeof data)[number]) =>
+        formatSlot(r.slot_date, r.start_time, r.end_time, locale);
     const picName = (id: string | null) =>
         (id && pics.find((p) => p.value === id)?.label) || "-";
     const actions = (r: (typeof data)[number]) =>
@@ -114,7 +102,14 @@ export async function ProgramFrame({
             title={t("frame.title")}
             count={data.length}
             actions={
-                canManage && <ProgramItemDialog planId={planId} pics={pics} />
+                <div className="flex items-center gap-2">
+                    <ProgramSheetDialog planId={planId}>
+                        <ProgramSheet sheet={sheet} />
+                    </ProgramSheetDialog>
+                    {canManage && (
+                        <ProgramItemDialog planId={planId} pics={pics} />
+                    )}
+                </div>
             }
             empty={
                 data.length === 0 ? (
