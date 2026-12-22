@@ -1009,6 +1009,64 @@ export type Database = {
                 };
                 Relationships: [];
             };
+            plan_program_items: {
+                Row: {
+                    created_at: string;
+                    details: string | null;
+                    end_time: string | null;
+                    id: string;
+                    note: string | null;
+                    pic_id: string | null;
+                    plan_id: string;
+                    slot_date: string | null;
+                    start_time: string;
+                    title: string;
+                    updated_at: string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    created_at?: string;
+                    details?: string | null;
+                    end_time?: string | null;
+                    id?: string;
+                    note?: string | null;
+                    pic_id?: string | null;
+                    plan_id: string;
+                    slot_date?: string | null;
+                    start_time: string;
+                    title: string;
+                    updated_at?: string;
+                };
+                Update: {
+                    created_at?: string;
+                    details?: string | null;
+                    end_time?: string | null;
+                    id?: string;
+                    note?: string | null;
+                    pic_id?: string | null;
+                    plan_id?: string;
+                    slot_date?: string | null;
+                    start_time?: string;
+                    title?: string;
+                    updated_at?: string;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "plan_program_items_pic_id_fkey";
+                        columns: ["pic_id"];
+                        isOneToOne: false;
+                        referencedRelation: "profiles";
+                        referencedColumns: ["id"];
+                    },
+                    {
+                        foreignKeyName: "plan_program_items_plan_id_fkey";
+                        columns: ["plan_id"];
+                        isOneToOne: false;
+                        referencedRelation: "plans";
+                        referencedColumns: ["id"];
+                    },
+                ];
+            };
             plan_subtasks: {
                 Row: {
                     assignee_id: string | null;
@@ -1124,9 +1182,11 @@ export type Database = {
                     created_by: string | null;
                     description: string | null;
                     ends_at: string;
+                    goal: string | null;
                     id: string;
                     object: string | null;
                     pic_id: string | null;
+                    situation: string | null;
                     starts_at: string;
                     title: string;
                     updated_at: string;
@@ -1139,9 +1199,11 @@ export type Database = {
                     created_by?: string | null;
                     description?: string | null;
                     ends_at: string;
+                    goal?: string | null;
                     id?: string;
                     object?: string | null;
                     pic_id?: string | null;
+                    situation?: string | null;
                     starts_at: string;
                     title: string;
                     updated_at?: string;
@@ -1153,9 +1215,11 @@ export type Database = {
                     created_by?: string | null;
                     description?: string | null;
                     ends_at?: string;
+                    goal?: string | null;
                     id?: string;
                     object?: string | null;
                     pic_id?: string | null;
+                    situation?: string | null;
                     starts_at?: string;
                     title?: string;
                     updated_at?: string;

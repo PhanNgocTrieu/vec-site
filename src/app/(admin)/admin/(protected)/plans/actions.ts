@@ -5,10 +5,12 @@ import { requirePermission } from "@/lib/auth/permissions";
 import { createClient } from "@/lib/supabase/server";
 import {
     planSchema,
+    programItemSchema,
     subtaskSchema,
     taskProgressSchema,
     taskSchema,
     type PlanInput,
+    type ProgramItemInput,
     type SubtaskInput,
     type TaskInput,
     type TaskProgressInput,
@@ -236,4 +238,56 @@ export async function deleteSubtask(subtaskId: string): Promise<PlanResult> {
         .select("id");
     if (error) return failure(error.code, "Delete subtask");
     return data.length ? { ok: true } : { ok: false, error: "forbidden" };
+}
+
+/** Adds a row to a program's frame (id null) or changes one (plans.manage). */
+export async function saveProgramItem(
+    planId: string,
+    id: string | null,
+    input: ProgramItemInput,
+): Promise<PlanResult> {
+    await requirePermission("plans.manage");
+    if (!isUuid(planId) || (id !== null && !isUuid(id)))
+        return { ok: false, error: "notFound" };
+    const parsed = programItemSchema.safeParse(input);
+    if (!parsed.success) return { ok: false, error: "invalid" };
+    const v = parsed.data;
+    const row = {
+        slot_date: v.slotDate || null,
+        start_time: v.startTime,
+        end_time: v.endTime || null,
+        title: v.title,
+        details: v.details || null,
+        pic_id: v.picId || null,
+        note: v.note || null,
+    };
+    const supabase = await createClient();
+    if (id === null) {
+        const { error } = await supabase
+            .from("plan_program_items")
+            .insert({ ...row, plan_id: planId });
+        return error ? failure(error.code, "Add program item") : { ok: true };
+    }
+    const { data, error } = await supabase
+        .from("plan_program_items")
+        .update(row)
+        .eq("id", id)
+        .eq("plan_id", planId)
+        .select("id");
+    if (error) return failure(error.code, "Save program item");
+    return data.length ? { ok: true } : { ok: false, error: "notFound" };
+}
+
+/** Deletes a row of a program's frame (plans.manage). */
+export async function deleteProgramItem(id: string): Promise<PlanResult> {
+    await requirePermission("plans.manage");
+    if (!isUuid(id)) return { ok: false, error: "notFound" };
+    const supabase = await createClient();
+    const { data, error } = await supabase
+        .from("plan_program_items")
+        .delete()
+        .eq("id", id)
+        .select("id");
+    if (error) return failure(error.code, "Delete program item");
+    return data.length ? { ok: true } : { ok: false, error: "notFound" };
 }

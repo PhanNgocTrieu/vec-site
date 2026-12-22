@@ -270,8 +270,8 @@
             "resources": "Resources",
             "finance": "Finance",
             "documentTypes": "Document types",
-            "plans": "Plans",
-            "planCategories": "Plan categories",
+            "plans": "Programs",
+            "planCategories": "Program categories",
             "home": "Home Page",
             "about": "About Us",
             "visit": "Visit Us",
@@ -800,7 +800,7 @@
             "membersNote": "active in the church",
             "departments": "Departments",
             "cellGroups": "Cell groups",
-            "events": "Plans running",
+            "events": "Programs running",
             "eventsNote": "in the next 30 days"
         },
         "quick": {
@@ -827,10 +827,10 @@
             "chartTitle": "Income and expense by fund, last 6 months"
         },
         "upcoming": {
-            "title": "Upcoming plans",
-            "all": "All plans",
-            "hint": "Plans running now or starting in the next 2 months, soonest first.",
-            "none": "No plan in the next 2 months.",
+            "title": "Upcoming programs",
+            "all": "All programs",
+            "hint": "Programs running now or starting in the next 2 months, soonest first.",
+            "none": "No program in the next 2 months.",
             "until": "Until {date}"
         }
     },
@@ -1348,7 +1348,7 @@
     },
     "Calendar": {
         "title": "Calendar",
-        "intro": "Plans and the weekly meetings of departments and cell groups, to avoid clashes. To change something, open its page.",
+        "intro": "Programs and the weekly meetings of departments and cell groups, to avoid clashes. To change something, open its page.",
         "monthNav": "Choose the month",
         "previous": "Previous month",
         "next": "Next month",
@@ -1361,12 +1361,12 @@
         "kinds": {
             "ministry": "Department meeting",
             "small_group": "Cell group meeting",
-            "plan": "Plan"
+            "plan": "Program"
         },
         "open": {
             "ministry": "Open the department",
             "small_group": "Open the cell group",
-            "plan": "Open the plan"
+            "plan": "Open the program"
         }
     },
     "Roles": {
@@ -1739,16 +1739,16 @@
         }
     },
     "Plans": {
-        "title": "Plans",
-        "intro": "The church's plans for the year: a timing chart, and each plan with its tasks, who is in charge, and how far they are.",
-        "addButton": "Add plan",
-        "listTitle": "All plans",
+        "title": "Programs",
+        "intro": "The church's programs for the year: a timing chart, and each program with its tasks, who is in charge, and how far they are.",
+        "addButton": "Add program",
+        "listTitle": "All programs",
         "empty": {
-            "title": "No plans yet",
-            "body": "Add a plan, for example Christmas, then give it tasks."
+            "title": "No programs yet",
+            "body": "Add a program, for example Christmas, then give it tasks."
         },
         "columns": {
-            "title": "Plan",
+            "title": "Program",
             "when": "When",
             "tasks": "Tasks",
             "progress": "Progress",
@@ -1764,37 +1764,37 @@
         "overallLabel": "Progress of {title}",
         "chart": {
             "title": "Timing chart {year}",
-            "empty": "No plans in {year}.",
+            "empty": "No programs in {year}.",
             "yearNav": "Choose the year",
             "previous": "Previous year",
             "next": "Next year",
-            "caption": "January 1 to December 31 of {year}, one column per day; scroll sideways. The thin line is today. Click a plan to see its dates and tasks.",
+            "caption": "January 1 to December 31 of {year}, one column per day; scroll sideways. The thin line is today. Click a program to see its dates and tasks.",
             "quarter": "Q{n}",
-            "name": "Plan / task",
+            "name": "Program / task",
             "done": "% done",
             "assigned": "PIC",
             "details": {
                 "close": "Close",
-                "open": "Open the plan",
+                "open": "Open the program",
                 "intro": "Dates and times are Vietnam time."
             }
         },
         "done": {
-            "added": "Plan added.",
+            "added": "Program added.",
             "saved": "Saved.",
-            "deleted": "Plan deleted."
+            "deleted": "Program deleted."
         },
-        "newHeading": "Add plan",
-        "newIntro": "Times are Vietnam time. A plan in one day starts and ends on the same day. Only the title and the dates are required.",
-        "editHeading": "Edit plan",
-        "detailTitle": "Plan",
+        "newHeading": "Add program",
+        "newIntro": "Times are Vietnam time. A program in one day starts and ends on the same day. Only the title and the dates are required.",
+        "editHeading": "Edit program",
+        "detailTitle": "Program",
         "infoTitle": "Details",
         "noDescription": "No description yet.",
         "tasksTitle": "Tasks",
         "tasksEmpty": {
             "title": "No tasks yet",
             "body": "Press + to add the first task and choose who is in charge.",
-            "readOnly": "This plan has no tasks yet."
+            "readOnly": "This program has no tasks yet."
         },
         "fields": {
             "startsAt": "Starts",
@@ -1804,17 +1804,19 @@
             "address": "Address",
             "object": "Object (who it is for)",
             "categoryId": "Category",
-            "picId": "PIC (person in charge)"
+            "picId": "PIC (person in charge)",
+            "situation": "Situation",
+            "goal": "Goal"
         },
         "timeHint": "Vietnam time. The end cannot be before the start.",
         "save": "Save",
-        "add": "Add plan",
+        "add": "Add program",
         "edit": "Edit",
         "delete": "Delete",
         "cancel": "Cancel",
-        "deletePlan": "Delete the plan",
+        "deletePlan": "Delete the program",
         "deleteTitle": "Delete {title}?",
-        "deleteConfirm": "The plan, its tasks and subtasks are deleted. This cannot be undone.",
+        "deleteConfirm": "The program, its tasks and subtasks are deleted. This cannot be undone.",
         "task": {
             "add": "Add a task",
             "addButton": "Add task",
@@ -1875,7 +1877,7 @@
             "invalid": "Something in the form was not valid.",
             "notFound": "This is no longer there.",
             "failed": "Could not save. Try again.",
-            "titleRequired": "Enter a name for the plan.",
+            "titleRequired": "Enter a name for the program.",
             "titleTooLong": "The title is too long.",
             "descriptionTooLong": "The description is too long.",
             "locationTooLong": "The place is too long.",
@@ -1887,11 +1889,13 @@
             "notesTooLong": "The notes are too long.",
             "addressTooLong": "The address is too long.",
             "objectTooLong": "The object is too long.",
-            "deadlineInvalid": "Enter a valid date."
+            "deadlineInvalid": "Enter a valid date.",
+            "startTimeRequired": "Enter the start time.",
+            "itemTitleRequired": "Enter the item, for example Ice breaker."
         },
         "subtasksDone": "{done}/{total} done",
         "tabs": {
-            "label": "Plans views",
+            "label": "Programs views",
             "overview": "Overview",
             "list": "List"
         },
@@ -1902,7 +1906,7 @@
             "legend": "Status colours"
         },
         "filter": {
-            "label": "Filter and sort plans",
+            "label": "Filter and sort programs",
             "allCategories": "All categories",
             "allStatuses": "All statuses",
             "sortBy": "Sort by",
@@ -1913,20 +1917,48 @@
             },
             "apply": "Apply",
             "clear": "Clear",
-            "noMatch": "No plan matches this filter."
+            "noMatch": "No program matches this filter."
         },
         "noCategory": "No category",
         "noPic": "No PIC yet",
         "editLabel": "Edit {title}",
-        "deleteLabel": "Delete {title}"
+        "deleteLabel": "Delete {title}",
+        "hints": {
+            "situation": "What the church and its people face now: the reason for this program.",
+            "goal": "What this program should achieve."
+        },
+        "purposeTitle": "Situation and goal",
+        "frame": {
+            "title": "Program frame",
+            "add": "Add to the program frame",
+            "edit": "Edit program frame item",
+            "editLabel": "Edit: {title}",
+            "deleteLabel": "Delete: {title}",
+            "deleteTitle": "Delete \"{title}\" from the program frame?",
+            "deleteText": "This row is removed from the program frame. This cannot be undone.",
+            "empty": "No program frame yet",
+            "emptyBody": "Press + to add the first item, for example 19:00–19:15 Ice breaker.",
+            "emptyReadOnly": "This program has no program frame yet.",
+            "slotHint": "Day only for a program over several days, such as a retreat.",
+            "fields": {
+                "slot": "Time slot",
+                "slotDate": "Day",
+                "startTime": "Start",
+                "endTime": "End",
+                "title": "Item",
+                "details": "Details",
+                "picId": "PIC",
+                "note": "Note"
+            }
+        }
     },
     "PlanCategories": {
-        "title": "Plan categories",
-        "intro": "The kinds of plan (Worship, Outreach...). Plans are filed and filtered by them. Add, rename or delete them here.",
+        "title": "Program categories",
+        "intro": "The kinds of program (Worship, Outreach...). Programs are filed and filtered by them. Add, rename or delete them here.",
         "add": "Add category",
-        "addTitle": "Add a plan category",
-        "editTitle": "Plan category",
-        "editForm": "Plan category details",
+        "addTitle": "Add a program category",
+        "editTitle": "Program category",
+        "editForm": "Program category details",
         "empty": "No categories yet.",
         "emptyBody": "Add the first category with the button above.",
         "added": "Category added.",
@@ -1936,9 +1968,9 @@
         "create": "Add category",
         "columns": {
             "name": "Category",
-            "plans": "Plans"
+            "plans": "Programs"
         },
-        "plansCount": "{count, plural, =0 {no plans} one {# plan} other {# plans}}",
+        "plansCount": "{count, plural, =0 {no programs} one {# program} other {# programs}}",
         "fields": {
             "nameVi": "Name in Vietnamese",
             "nameEn": "Name in English",
@@ -1947,7 +1979,7 @@
         "nameHint": "At least one name is needed; the other language shows it when one is missing.",
         "sortOrderHint": "Smaller numbers come first.",
         "deleteHeading": "Delete this category",
-        "deleteHint": "Only a category no plan uses can be deleted. Change those plans first.",
+        "deleteHint": "Only a category no program uses can be deleted. Change those programs first.",
         "delete": "Delete",
         "cancel": "Cancel",
         "confirmTitle": "Delete {name}?",
@@ -1958,7 +1990,7 @@
             "sortOrder": "Enter a whole number from 0 to 9999.",
             "invalid": "Some details are not valid. Check and try again.",
             "notFound": "This category no longer exists.",
-            "inUse": "Plans use this category, so it cannot be deleted.",
+            "inUse": "Programs use this category, so it cannot be deleted.",
             "failed": "Something went wrong. Please try again."
         }
     },
@@ -2036,7 +2068,7 @@
         },
         "events": {
             "title": "Events",
-            "intro": "Events announced on the public site. They are separate from Plans and do not appear in the Calendar.",
+            "intro": "Events announced on the public site. They are separate from Programs and do not appear in the Calendar.",
             "listTitle": "Public events",
             "add": "Add an event",
             "edit": "Edit event",

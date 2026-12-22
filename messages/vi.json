@@ -270,8 +270,8 @@
             "resources": "Tài nguyên",
             "finance": "Tài chính",
             "documentTypes": "Loại tài liệu",
-            "plans": "Kế hoạch",
-            "planCategories": "Loại kế hoạch",
+            "plans": "Chương trình",
+            "planCategories": "Loại chương trình",
             "home": "Trang chủ",
             "about": "Giới thiệu",
             "visit": "Đến thăm",
@@ -800,7 +800,7 @@
             "membersNote": "đang sinh hoạt",
             "departments": "Ban ngành",
             "cellGroups": "Nhóm nhỏ",
-            "events": "Kế hoạch đang diễn ra",
+            "events": "Chương trình đang diễn ra",
             "eventsNote": "trong 30 ngày tới"
         },
         "quick": {
@@ -827,10 +827,10 @@
             "chartTitle": "Thu chi theo quỹ, 6 tháng gần nhất"
         },
         "upcoming": {
-            "title": "Kế hoạch sắp tới",
-            "all": "Tất cả kế hoạch",
-            "hint": "Các kế hoạch đang diễn ra hoặc bắt đầu trong 2 tháng tới, gần nhất trước.",
-            "none": "Không có kế hoạch nào trong 2 tháng tới.",
+            "title": "Chương trình sắp tới",
+            "all": "Tất cả chương trình",
+            "hint": "Các chương trình đang diễn ra hoặc bắt đầu trong 2 tháng tới, gần nhất trước.",
+            "none": "Không có chương trình nào trong 2 tháng tới.",
             "until": "Đến {date}"
         }
     },
@@ -1348,7 +1348,7 @@
     },
     "Calendar": {
         "title": "Lịch",
-        "intro": "Kế hoạch và giờ nhóm hằng tuần của ban ngành, nhóm nhỏ, để tránh trùng lịch. Muốn sửa thì mở trang của mục đó.",
+        "intro": "Chương trình và giờ nhóm hằng tuần của ban ngành, nhóm nhỏ, để tránh trùng lịch. Muốn sửa thì mở trang của mục đó.",
         "monthNav": "Chọn tháng",
         "previous": "Tháng trước",
         "next": "Tháng sau",
@@ -1361,12 +1361,12 @@
         "kinds": {
             "ministry": "Giờ nhóm ban ngành",
             "small_group": "Giờ nhóm nhỏ",
-            "plan": "Kế hoạch"
+            "plan": "Chương trình"
         },
         "open": {
             "ministry": "Mở ban ngành",
             "small_group": "Mở nhóm nhỏ",
-            "plan": "Mở kế hoạch"
+            "plan": "Mở chương trình"
         }
     },
     "Roles": {
@@ -1739,16 +1739,16 @@
         }
     },
     "Plans": {
-        "title": "Kế hoạch",
-        "intro": "Các kế hoạch của Hội Thánh trong năm: biểu đồ thời gian, và từng kế hoạch với các việc cần làm, người phụ trách và tiến độ.",
-        "addButton": "Thêm kế hoạch",
-        "listTitle": "Tất cả kế hoạch",
+        "title": "Chương trình",
+        "intro": "Các chương trình của Hội Thánh trong năm: biểu đồ thời gian, và từng chương trình với các việc cần làm, người phụ trách và tiến độ.",
+        "addButton": "Thêm chương trình",
+        "listTitle": "Tất cả chương trình",
         "empty": {
-            "title": "Chưa có kế hoạch nào",
-            "body": "Thêm một kế hoạch, ví dụ Giáng Sinh, rồi giao các việc cần làm."
+            "title": "Chưa có chương trình nào",
+            "body": "Thêm một chương trình, ví dụ Giáng Sinh, rồi giao các việc cần làm."
         },
         "columns": {
-            "title": "Kế hoạch",
+            "title": "Chương trình",
             "when": "Thời gian",
             "tasks": "Công việc",
             "progress": "Tiến độ",
@@ -1764,57 +1764,59 @@
         "overallLabel": "Tiến độ của {title}",
         "chart": {
             "title": "Biểu đồ thời gian {year}",
-            "empty": "Năm {year} chưa có kế hoạch nào.",
+            "empty": "Năm {year} chưa có chương trình nào.",
             "yearNav": "Chọn năm",
             "previous": "Năm trước",
             "next": "Năm sau",
-            "caption": "Từ 1/1 đến 31/12 năm {year}, mỗi ngày một cột; cuộn ngang để xem. Vạch mảnh là hôm nay. Bấm tên kế hoạch để xem ngày giờ và các công việc.",
+            "caption": "Từ 1/1 đến 31/12 năm {year}, mỗi ngày một cột; cuộn ngang để xem. Vạch mảnh là hôm nay. Bấm tên chương trình để xem ngày giờ và các công việc.",
             "quarter": "Quý {n}",
-            "name": "Kế hoạch / công việc",
+            "name": "Chương trình / công việc",
             "done": "% xong",
             "assigned": "PIC",
             "details": {
                 "close": "Đóng",
-                "open": "Mở kế hoạch",
+                "open": "Mở chương trình",
                 "intro": "Ngày và giờ theo giờ Việt Nam."
             }
         },
         "done": {
-            "added": "Đã thêm kế hoạch.",
+            "added": "Đã thêm chương trình.",
             "saved": "Đã lưu.",
-            "deleted": "Đã xóa kế hoạch."
+            "deleted": "Đã xóa chương trình."
         },
-        "newHeading": "Thêm kế hoạch",
-        "newIntro": "Giờ theo giờ Việt Nam. Kế hoạch trong một ngày thì bắt đầu và kết thúc cùng ngày. Chỉ cần tên và thời gian là bắt buộc.",
-        "editHeading": "Sửa kế hoạch",
-        "detailTitle": "Kế hoạch",
+        "newHeading": "Thêm chương trình",
+        "newIntro": "Giờ theo giờ Việt Nam. Chương trình trong một ngày thì bắt đầu và kết thúc cùng ngày. Chỉ cần tên và thời gian là bắt buộc.",
+        "editHeading": "Sửa chương trình",
+        "detailTitle": "Chương trình",
         "infoTitle": "Thông tin",
         "noDescription": "Chưa có mô tả.",
         "tasksTitle": "Công việc",
         "tasksEmpty": {
             "title": "Chưa có công việc nào",
             "body": "Bấm + để thêm công việc đầu tiên và chọn người phụ trách.",
-            "readOnly": "Kế hoạch này chưa có công việc."
+            "readOnly": "Chương trình này chưa có công việc."
         },
         "fields": {
             "startsAt": "Bắt đầu",
             "endsAt": "Kết thúc",
-            "title": "Tên kế hoạch",
+            "title": "Tên chương trình",
             "description": "Mô tả",
             "address": "Địa chỉ",
             "object": "Đối tượng (dành cho ai)",
             "categoryId": "Loại",
-            "picId": "PIC (người phụ trách)"
+            "picId": "PIC (người phụ trách)",
+            "situation": "Thực trạng",
+            "goal": "Mục tiêu"
         },
         "timeHint": "Giờ Việt Nam. Kết thúc không được trước bắt đầu.",
         "save": "Lưu",
-        "add": "Thêm kế hoạch",
+        "add": "Thêm chương trình",
         "edit": "Sửa",
         "delete": "Xóa",
         "cancel": "Hủy",
-        "deletePlan": "Xóa kế hoạch",
+        "deletePlan": "Xóa chương trình",
         "deleteTitle": "Xóa {title}?",
-        "deleteConfirm": "Kế hoạch cùng các công việc và việc nhỏ sẽ bị xóa. Không hoàn tác được.",
+        "deleteConfirm": "Chương trình cùng các công việc và việc nhỏ sẽ bị xóa. Không hoàn tác được.",
         "task": {
             "add": "Thêm công việc",
             "addButton": "Thêm công việc",
@@ -1875,7 +1877,7 @@
             "invalid": "Một số thông tin chưa hợp lệ.",
             "notFound": "Mục này không còn nữa.",
             "failed": "Không lưu được. Hãy thử lại.",
-            "titleRequired": "Hãy nhập tên kế hoạch.",
+            "titleRequired": "Hãy nhập tên chương trình.",
             "titleTooLong": "Tiêu đề quá dài.",
             "descriptionTooLong": "Mô tả quá dài.",
             "locationTooLong": "Địa điểm quá dài.",
@@ -1887,11 +1889,13 @@
             "notesTooLong": "Ghi chú quá dài.",
             "addressTooLong": "Địa chỉ quá dài.",
             "objectTooLong": "Đối tượng quá dài.",
-            "deadlineInvalid": "Hãy nhập một ngày hợp lệ."
+            "deadlineInvalid": "Hãy nhập một ngày hợp lệ.",
+            "startTimeRequired": "Hãy nhập giờ bắt đầu.",
+            "itemTitleRequired": "Hãy nhập nội dung, ví dụ Phá băng."
         },
         "subtasksDone": "{done}/{total} xong",
         "tabs": {
-            "label": "Cách xem kế hoạch",
+            "label": "Cách xem chương trình",
             "overview": "Tổng quan",
             "list": "Danh sách"
         },
@@ -1902,7 +1906,7 @@
             "legend": "Màu trạng thái"
         },
         "filter": {
-            "label": "Lọc và sắp xếp kế hoạch",
+            "label": "Lọc và sắp xếp chương trình",
             "allCategories": "Mọi loại",
             "allStatuses": "Mọi trạng thái",
             "sortBy": "Sắp xếp theo",
@@ -1913,20 +1917,48 @@
             },
             "apply": "Áp dụng",
             "clear": "Bỏ lọc",
-            "noMatch": "Không có kế hoạch nào khớp bộ lọc này."
+            "noMatch": "Không có chương trình nào khớp bộ lọc này."
         },
         "noCategory": "Không có loại",
         "noPic": "Chưa có PIC",
         "editLabel": "Sửa {title}",
-        "deleteLabel": "Xóa {title}"
+        "deleteLabel": "Xóa {title}",
+        "hints": {
+            "situation": "Thực trạng Hội Thánh và mọi người đang đối diện: lý do có chương trình này.",
+            "goal": "Điều chương trình này cần đạt được."
+        },
+        "purposeTitle": "Thực trạng và mục tiêu",
+        "frame": {
+            "title": "Khung chương trình",
+            "add": "Thêm vào khung chương trình",
+            "edit": "Sửa mục trong khung chương trình",
+            "editLabel": "Sửa: {title}",
+            "deleteLabel": "Xóa: {title}",
+            "deleteTitle": "Xóa \"{title}\" khỏi khung chương trình?",
+            "deleteText": "Dòng này bị gỡ khỏi khung chương trình. Không hoàn tác được.",
+            "empty": "Chưa có khung chương trình",
+            "emptyBody": "Bấm + để thêm mục đầu tiên, ví dụ 19:00–19:15 Phá băng.",
+            "emptyReadOnly": "Chương trình này chưa có khung chương trình.",
+            "slotHint": "Chỉ chọn ngày khi chương trình kéo dài nhiều ngày, như Retreat.",
+            "fields": {
+                "slot": "Thời gian",
+                "slotDate": "Ngày",
+                "startTime": "Bắt đầu",
+                "endTime": "Kết thúc",
+                "title": "Phần chương trình",
+                "details": "Chi tiết",
+                "picId": "PIC",
+                "note": "Ghi chú"
+            }
+        }
     },
     "PlanCategories": {
-        "title": "Loại kế hoạch",
-        "intro": "Các loại kế hoạch (Thờ phượng, Truyền giảng...). Kế hoạch được phân loại và lọc theo đây. Thêm, đổi tên hoặc xóa ở đây.",
+        "title": "Loại chương trình",
+        "intro": "Các loại chương trình (Thờ phượng, Truyền giảng...). Chương trình được phân loại và lọc theo đây. Thêm, đổi tên hoặc xóa ở đây.",
         "add": "Thêm loại",
-        "addTitle": "Thêm loại kế hoạch",
-        "editTitle": "Loại kế hoạch",
-        "editForm": "Thông tin loại kế hoạch",
+        "addTitle": "Thêm loại chương trình",
+        "editTitle": "Loại chương trình",
+        "editForm": "Thông tin loại chương trình",
         "empty": "Chưa có loại nào.",
         "emptyBody": "Thêm loại đầu tiên bằng nút ở trên.",
         "added": "Đã thêm loại.",
@@ -1936,9 +1968,9 @@
         "create": "Thêm loại",
         "columns": {
             "name": "Loại",
-            "plans": "Kế hoạch"
+            "plans": "Chương trình"
         },
-        "plansCount": "{count, plural, =0 {chưa có kế hoạch} other {# kế hoạch}}",
+        "plansCount": "{count, plural, =0 {chưa có chương trình} other {# chương trình}}",
         "fields": {
             "nameVi": "Tên tiếng Việt",
             "nameEn": "Tên tiếng Anh",
@@ -1947,7 +1979,7 @@
         "nameHint": "Cần ít nhất một tên; ngôn ngữ còn lại sẽ dùng tên này khi thiếu.",
         "sortOrderHint": "Số nhỏ đứng trước.",
         "deleteHeading": "Xóa loại này",
-        "deleteHint": "Chỉ xóa được loại chưa có kế hoạch nào dùng. Hãy đổi loại của các kế hoạch đó trước.",
+        "deleteHint": "Chỉ xóa được loại chưa có chương trình nào dùng. Hãy đổi loại của các chương trình đó trước.",
         "delete": "Xóa",
         "cancel": "Hủy",
         "confirmTitle": "Xóa {name}?",
@@ -1958,7 +1990,7 @@
             "sortOrder": "Hãy nhập số nguyên từ 0 đến 9999.",
             "invalid": "Một số thông tin chưa hợp lệ. Hãy kiểm tra lại.",
             "notFound": "Loại này không còn nữa.",
-            "inUse": "Có kế hoạch đang dùng loại này nên không xóa được.",
+            "inUse": "Có chương trình đang dùng loại này nên không xóa được.",
             "failed": "Có lỗi xảy ra. Hãy thử lại."
         }
     },
@@ -2036,7 +2068,7 @@
         },
         "events": {
             "title": "Sự kiện",
-            "intro": "Các sự kiện báo cho mọi người trên trang công khai. Tách riêng với Kế hoạch và không hiện trong Lịch.",
+            "intro": "Các sự kiện báo cho mọi người trên trang công khai. Tách riêng với Chương trình và không hiện trong Lịch.",
             "listTitle": "Sự kiện công khai",
             "add": "Thêm sự kiện",
             "edit": "Sửa sự kiện",
