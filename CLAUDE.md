@@ -6,13 +6,13 @@ Public website (bilingual, English default) and internal management system for a
 
 **`docs/specs/spec-structure.md` (Vietnamese) is the single source of what to build.** The older specs were deleted; it also overrides the feature descriptions further down this file, which describe code that is being removed or rebuilt.
 
-- Focus: finish the admin area. The public site becomes a "Coming soon" page.
+- Focus: finish the admin area. The public site is a "Coming soon" page plus the privacy policy (since 2026-12-22; the old about, visit, give and contact pages and the contact form were deleted).
 - Admin menu in 6 sections: Dashboard, Management, Operation, Invoice, Functions, Settings (System admin only). Only the features in `docs/specs/spec-structure.md` section 3; permissions per role in section 4.
 - Features not in section 3 are **deleted** (code, tables, tests), not hidden: section 9.
 - No spec-driven process any more (no `spec.md`/`plan.md`/`tasks.md`, no `/sdd`): work straight from `docs/specs/spec-structure.md`. If something is missing, unclear or contradicts it, ask the owner; never add features it does not list.
 - No unit tests (Vitest removed). Checks: skill `verify`.
 
-Skills for this work (`.claude/skills/`):
+Skills for this work (`.claude/skills/`, the source; `pnpm ai:sync` copies them and these rules for other AI tools, see "AI tools" below):
 
 - `admin-page`: build or move an admin page (route, permission check, shared components, en/vi messages, menu entry).
 - `db-table`: migration with RLS, grants, audit, pgTAP test, regenerated types.
@@ -22,6 +22,10 @@ Skills for this work (`.claude/skills/`):
 - `bump-version`: raise x.y.z in `package.json` before each merge into `main`.
 
 **Resuming work in a new session:** read `docs/specs/spec-structure.md`, then `git log` on the current branch to see what is done.
+
+## AI tools
+
+Developers may use Claude Code, Cursor, Antigravity, Codex, Copilot or other agents; all follow the same rules. **Edit only `CLAUDE.md` and `.claude/skills/<name>/SKILL.md`**, then run `pnpm ai:sync`, which writes the copies: the rules block in `AGENTS.md` (between the `vec-site-rules` markers; the Next.js block there is managed by `next dev`), `.agents/skills/` (Antigravity, Codex, Gemini, Cursor) and `.cursor/rules/*.mdc`. Never edit those copies by hand; `pnpm ai:sync --check` fails when they are stale (skill `verify`). This file must stay under 24 KB (Antigravity's limit for a rules file).
 
 ## Change discipline (agreed with the owner)
 
@@ -42,9 +46,8 @@ Skills for this work (`.claude/skills/`):
 
 ## Structure
 
-- `src/app/(public)/[locale]/`: public site. Static or ISR where possible.
+- `src/app/(public)/[locale]/`: public site ("Coming soon" home and privacy policy). Static or ISR where possible.
 - `src/app/(admin)/admin/`: management area (English/Vietnamese). Authorized users only.
-- `src/app/(portal)/portal/`: member portal (phase 5).
 - `supabase/migrations/`: all schema changes as migrations. Never change the schema by hand in the dashboard.
 - `fake-data/`: the **only** place for fake data (seed SQL, test accounts, test fixtures, sample Excel files for import). Do not put fake data anywhere else. Fake data must never be loaded into production.
 - `docs/specs/`: the spec (`spec-structure.md`, Vietnamese).
@@ -99,9 +102,10 @@ Religious affiliation is sensitive personal data under Vietnamese law. Treat all
 
 ## Commands
 
-Package manager: pnpm 12 (version in `packageManager`; Node 26 ships without corepack). Setup for people: `README.md`; development, deploy, staging and public content: `docs/guides/`.
+Package manager: pnpm 12 (version in `packageManager`; Node 26 ships without corepack). Setup for people: `README.md`; development, deploy, staging and public content: `docs/guides/`. Development runs on macOS or Linux (CI is Ubuntu); Windows developers work inside WSL2 (owner, 2026-12-22): scripts stay Unix-only, no Windows-specific code or config.
 
-- `pnpm env:local`: write `.env.local` from Supabase local, including the contact-form settings (fake inbox, Mailpit) (`--force` to overwrite). Run after `pnpm db:start`
+- `pnpm dev:setup [--force-env] [--no-browser]`: first-time setup after `pnpm install` (checks Node and Docker, creates `supabase/.env` with placeholder Google values, starts Supabase local, writes `.env.local`, installs Chromium); each step skips when done; Supabase local only
+- `pnpm env:local`: write `.env.local` from Supabase local, including `MAILPIT_URL` (`--force` to overwrite). Run after `pnpm db:start`
 - `pnpm dev`: run the app at http://localhost:3000
 - `pnpm lint`: ESLint
 - `pnpm typecheck`: generate Next route types, then `tsc --noEmit`
@@ -115,8 +119,8 @@ Package manager: pnpm 12 (version in `packageManager`; Node 26 ships without cor
 - `pnpm staging:setup --testers <file> [--reset] [--deploy]`: prepare staging for testers from a git-ignored file (`email, name, position, vi|en, [admin]`): add or update accounts (no email; testers use Google); `--reset` wipes staging and loads the fake seed (asks first); never runs on production. Guide: `docs/guides/staging-testing.md`; data model for non-developers: `docs/guides/du-lieu-va-moi-truong.md`
 - `pnpm bootstrap:admin <email> "<full name>" --position <code> [--locale en|vi] [--env-file <file>]`: create the first System admin. The email is typed at run time, never written in the repo. Target: `--env-file` (e.g. a git-ignored `.env.production.local`), else the environment, else `.env.local`; a hosted target asks you to type its host name first
 - `pnpm check:no-fake-data [--env-file <file>]`: fail if the target database has `@vision-fake.test` accounts or fake people (fake email or a `fake-data/seed` id; counts only). Fails on Supabase local by design
+- `pnpm ai:sync [--check]`: copy `CLAUDE.md` and `.claude/skills/` for other AI tools (`AGENTS.md` block, `.agents/skills/`, `.cursor/rules/`); `--check` fails when stale (CI runs it)
 - `pnpm check:i18n`: compare `messages/*.json` with `en.json` (error on keys missing from English and on untranslated public-site keys, warning on other untranslated keys)
-- `pnpm check:launch`: list what still stops the public site from launching (placeholders `[Content needed]`/`[Cần nội dung]`, no service times, no giving fund). CI only warns; must pass before launch. Church facts live in `src/content/` (real public info only)
 - `pnpm check:ui <path>... [--as <fake user>] [--mobile] [--full] [--screenshot]`: text report of pages (status, redirect, horizontal scroll, cut-off text, axe, console errors, accessibility tree). Use it instead of reading screenshots (skill `ui-check`). Needs `pnpm db:start`
 - `pnpm test:e2e`: Playwright in `tests/e2e/` (desktop and mobile; `*.exclusive.spec.ts` change shared seeded accounts and run alone afterwards, in project `exclusive`). Starts `pnpm dev` itself; reads Supabase local keys from `supabase status`, so run `pnpm db:start` first. Emails are read from Mailpit via `tests/e2e/helpers/mailpit.ts`
 

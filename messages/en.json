@@ -12,220 +12,25 @@
         "skipToContent": "Skip to content",
         "backHome": "Go to the home page",
         "footer": {
-            "services": "Service times",
-            "contact": "Contact",
-            "social": "Social media",
             "privacy": "Privacy policy"
         }
     },
-    "PublicNav": {
-        "label": "Main menu",
-        "home": "Home",
-        "about": "About",
-        "visit": "Visit",
-        "give": "Give",
-        "contact": "Contact",
-        "privacy": "Privacy",
-        "openMenu": "Open menu",
-        "closeMenu": "Close menu",
-        "menuDescription": "Pages of the church website."
-    },
     "Home": {
-        "ctaVisit": "Plan your visit",
-        "ctaContact": "Contact us",
-        "ctaGive": "Give",
-        "servicesTitle": "Join us",
-        "planVisit": "Service times and directions",
-        "heroInvite": "You are warmly welcome to worship with us.",
-        "welcomeTitle": "Welcome to our church family",
-        "entriesTitle": "Find your way",
-        "entries": {
-            "about": {
-                "title": "About us",
-                "body": "Our story, vision, mission and beliefs."
-            },
-            "visit": {
-                "title": "Visit us",
-                "body": "Service times, directions and what to expect."
-            },
-            "give": {
-                "title": "Giving",
-                "body": "Take part in the work of the church."
-            },
-            "contact": {
-                "title": "Get in touch",
-                "body": "Send us a message; we will reply."
-            }
-        }
-    },
-    "About": {
-        "title": "About us",
-        "description": "Who Vision English Church is: our story, vision, mission, core values and beliefs.",
-        "verse": "Our vision rests on Habakkuk 2:2–3: a vision written down plainly, waited for in faith, and sure to come.",
-        "storyTitle": "Our story",
-        "story": "Vision English Church began in 2017. Our English club (Vision Café), language center, Vision House and campus ministry all share one aim: to bring people into God's church.",
-        "visionTitle": "Our vision",
-        "vision": "Vision Church is a family of Jesus' disciples who make disciples, send out missionaries, and plant the church of Christ.",
-        "visionPoints": {
-            "family": {
-                "title": "A family",
-                "body": "We live as a family: with love, not a ranking of who matters more."
-            },
-            "disciples": {
-                "title": "Disciples",
-                "body": "We want every member to be a disciple of Jesus, not only a believer."
-            },
-            "makeDisciples": {
-                "title": "Who make disciples",
-                "body": "Every disciple helps someone else become a disciple."
-            },
-            "missionaries": {
-                "title": "Send out missionaries",
-                "body": "We send people out to share the Gospel with other nations."
-            },
-            "plantChurch": {
-                "title": "Plant the church of Christ",
-                "body": "We plant churches for Christ, not for a denomination or an organization."
-            }
-        },
-        "missionTitle": "Our mission",
-        "mission": "The mission of Vision English Church is to preach the Gospel actively, make disciples intentionally, train workers diligently, and send out missionaries boldly, to expand the kingdom of God.",
-        "valuesTitle": "Our core values",
-        "values": {
-            "scripture": "The supreme authority of Scripture",
-            "prayer": "Prayer first",
-            "kingdom": "A Kingdom mindset",
-            "unity": "Unity in diversity",
-            "faith": "Unshakable faith",
-            "generosity": "Generous giving",
-            "service": "Faithful service",
-            "community": "Community impact",
-            "learning": "Always learning and creating",
-            "cultures": "Many cultures and languages"
-        },
-        "discipleshipTitle": "How we grow",
-        "discipleship": {
-            "yearOne": "A one-year discipleship course that every member takes, with a focus on putting it into practice and passing it on.",
-            "yearTwo": "A two-year course for workers and leaders, open to other members who want to go deeper.",
-            "topics": "Topics include assurance of salvation in Christ, intimacy with God, living with the Word, worship, and an overview of the Old and New Testaments."
-        },
-        "beliefsTitle": "What we believe",
-        "beliefs": "[Content needed]"
-    },
-    "Visit": {
-        "title": "Visit us",
-        "description": "Service times, address and directions for Vision English Church, and what to expect on your first visit.",
-        "intro": "Everyone is welcome. Here is when and where we meet.",
-        "servicesTitle": "Service times",
-        "servicesSoon": "Service times are coming soon.",
-        "services": {
-            "sunday-service": "Sunday Service"
-        },
-        "serviceLanguage": {
-            "en": "In English",
-            "vi": "In Vietnamese",
-            "bilingual": "In English and Vietnamese"
-        },
-        "timeZoneNote": "Times are Vietnam time.",
-        "locationTitle": "Location",
-        "openMaps": "Open in Google Maps",
-        "firstVisitTitle": "Your first visit",
-        "firstVisit": "Please arrive about 10 minutes early. There is motorbike parking right at the church. The service lasts about 2 hours, with worship in English and preaching from God's Word. Feel free to dress casually. After the service, stay for tea and get to know us."
-    },
-    "Give": {
-        "title": "Give",
-        "description": "How to give to Vision English Church by bank transfer, with a VietQR code for each fund.",
-        "intro": "Thank you for giving to God's work through Vision English Church. You can give by bank transfer; this website does not take payments.",
-        "howTo": "Scan a code with your banking app: it fills in the account and the transfer note. Enter the amount yourself, and check the details against this page before you confirm.",
-        "empty": "Giving details are coming soon.",
-        "funds": {
-            "self-support": {
-                "name": "Self-Support Fund",
-                "description": "For building and growing the church."
-            },
-            "missions": {
-                "name": "Missions Fund",
-                "description": "For mission work and evangelism."
-            },
-            "staff": {
-                "name": "Staff Fund",
-                "description": "To support our pastors and staff."
-            }
-        },
-        "bank": "Bank",
-        "accountNumber": "Account number",
-        "accountHolder": "Account holder",
-        "transferNote": "Transfer note",
-        "copy": "Copy",
-        "copyLabel": "Copy {field}",
-        "copied": "Copied",
-        "copyFailed": "Could not copy. Please copy it by hand.",
-        "qrAlt": "VietQR code for {fund}. Scan it with your banking app.",
-        "downloadQr": "Download QR image",
-        "scamTitle": "Beware of scams",
-        "scam": "The church will never message you asking for a transfer to a different account. Only trust the details on this page."
-    },
-    "Contact": {
-        "title": "Contact us",
-        "description": "Email, phone and address of Vision English Church, and a form to send us a question or a prayer request.",
-        "intro": "We would love to hear from you. Send us a message, or reach us directly.",
-        "infoTitle": "Reach us directly",
-        "emailLabel": "Email",
-        "phoneLabel": "Phone",
-        "addressLabel": "Address",
-        "socialLabel": "Social media",
-        "formTitle": "Send a message",
-        "name": "Your name",
-        "email": "Your email",
-        "emailHint": "We reply to this address.",
-        "topic": "Topic",
-        "topicChoose": "Choose a topic",
-        "topics": {
-            "first_visit": "Planning a first visit",
-            "prayer": "Prayer request",
-            "other": "Other question"
-        },
-        "message": "Message",
-        "consent": "I agree that the church uses what I send to answer me, as described in the <link>privacy policy</link>.",
-        "website": "Leave this field empty",
-        "submit": "Send message",
-        "sending": "Sending…",
-        "sentTitle": "Thank you, your message has been sent.",
-        "sentBody": "We will reply to your email as soon as we can.",
-        "sendAnother": "Send another message",
-        "errors": {
-            "nameRequired": "Please enter your name.",
-            "nameTooLong": "The name is too long.",
-            "emailRequired": "Please enter your email.",
-            "emailInvalid": "Please enter a valid email address.",
-            "topicRequired": "Please choose a topic.",
-            "messageRequired": "Please write a message.",
-            "messageTooLong": "The message is too long (at most 5,000 characters).",
-            "consentRequired": "Please agree to the privacy policy.",
-            "invalid": "Please check the form and try again.",
-            "limited": "You have sent too many messages. Please try again later.",
-            "failed": "Your message could not be sent. Please try again, or contact us directly by email or phone."
-        }
+        "eyebrow": "Coming soon",
+        "title": "Our new website is on its way",
+        "body": "We are preparing a new home for Vision English Church online. Please come back soon."
     },
     "Privacy": {
         "title": "Privacy policy",
-        "description": "What information the Vision English Church website collects, why, where it goes, how long it is kept, and how to ask us to delete it.",
+        "description": "What the Vision English Church website collects (nothing), cookies, and how to reach us.",
         "updated": "Last updated: {date}",
         "intro": "This page explains what information this website collects and what we do with it. We collect as little as we can.",
         "collectTitle": "What we collect",
-        "collect": "Only what you type into the contact form: your name, your email address, the topic, your message, and the language of the page you used. You can read every page of this website without giving any personal information.",
-        "useTitle": "Why we use it",
-        "use": "Only to read and answer your message. We never use it for advertising, and we never sell it or share it with anyone else.",
-        "whereTitle": "Where it goes",
-        "where": "Your message is sent by email to the church's inbox, through an email delivery service (Resend). It is not saved in the website's database or in its logs. A prayer request or anything private you write stays only in that inbox, read by the people who answer messages.",
-        "keepTitle": "How long we keep it",
-        "keep": "We keep your message in our inbox only as long as we need it to answer you and follow up. If you ask, we delete it.",
-        "spamTitle": "Protection against spam",
-        "spam": "To limit spam, the website counts how many messages arrive from the same connection. It stores a one-way code made from your IP address, never the address itself, and deletes it after 24 hours.",
+        "collect": "Nothing. This website has no forms and asks for no personal information: you can read every page without telling us who you are.",
         "cookiesTitle": "Cookies",
         "cookies": "The public website uses no advertising or tracking cookies and no analytics, and it does not embed maps or videos from other companies. The admin area, used only by church volunteers, sets a cookie to keep them signed in.",
         "rightsTitle": "Your choices",
-        "rights": "You can ask us what information we hold about you, and ask us to correct it or delete it.",
+        "rights": "If you have given the church information about yourself in another way (for example as a member), you can ask us what we hold, and ask us to correct it or delete it.",
         "contactTitle": "Contact",
         "contact": "To ask a question about this policy or to make a request, write to us:"
     },

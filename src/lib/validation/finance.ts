@@ -17,7 +17,6 @@ export const vndAmount = z
 export const FUND_NAME_MAX = 80;
 export const FUND_DESCRIPTION_MAX = 500;
 export const ACCOUNT_NAME_MAX = 80;
-export const SERVICE_NAME_MAX = 120;
 export const NOTE_MAX = 500;
 
 const name = (max: number) => z.string().trim().max(max, "tooLong");
@@ -92,42 +91,6 @@ export const openingBalanceSchema = z.object({
     amount: vndAmount,
 });
 export type OpeningBalanceInput = z.input<typeof openingBalanceSchema>;
-
-/** An offering count: the service and one total per fund (006 US2). */
-export const offeringCountSchema = z.object({
-    serviceDate: isoDate,
-    serviceName: z
-        .string()
-        .trim()
-        .min(1, "serviceNameRequired")
-        .max(SERVICE_NAME_MAX, "tooLong"),
-    note: name(NOTE_MAX),
-    lines: z
-        .array(
-            z.object({
-                fundId: z.uuid("fundRequired"),
-                amount: vndAmount,
-                /** The fund this line was saved with, when correcting a saved count. */
-                fromFundId: z.string().optional(),
-            }),
-        )
-        .min(1, "amountRequired")
-        .refine(
-            (lines) =>
-                new Set(lines.map((l) => l.fundId)).size === lines.length,
-            "fundTwice",
-        ),
-});
-export type OfferingCountInput = z.input<typeof offeringCountSchema>;
-
-/** "Does not match": what the second counter found (006 US2). */
-export const mismatchSchema = z.object({
-    note: z
-        .string()
-        .trim()
-        .min(1, "mismatchNoteRequired")
-        .max(NOTE_MAX, "tooLong"),
-});
 
 const optionalUuid = z.union([z.uuid(), z.literal("")]);
 

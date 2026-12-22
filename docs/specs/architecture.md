@@ -15,7 +15,7 @@ Ngoài phạm vi: member portal, đăng ký sự kiện, điểm danh, gia đìn
 
 | Tác nhân | Vào bằng | Làm gì |
 |---|---|---|
-| Khách (public) | trình duyệt, không đăng nhập | Xem trang công khai; gửi form liên hệ |
+| Khách (public) | trình duyệt, không đăng nhập | Xem trang công khai ("Coming soon", quyền riêng tư) |
 | Head Unit (`pastoral_team`), Core Team Leader, Core Team (`deacon`) | email được mời | Toàn quyền admin trừ Settings; duyệt Invoice |
 | Leader (`leader`), Staff (`staff`) | email được mời | Đọc Management, viết nội dung Operation, tạo Invoice |
 | System admin (responsibility) | email được mời | Mọi thứ, gồm Settings → Users |
@@ -38,8 +38,7 @@ flowchart LR
         PG[(Postgres + RLS)]
         Store[(Storage<br/>4 bucket private)]
     end
-    Web -->|gui email| Resend[Resend]
-    Auth -->|email OTP / link| Resend
+    Auth -->|email OTP / link| Resend[Resend]
     Staff -.->|dang nhap Google| Google[Google OAuth]
     Google -.-> Auth
     GH[GitHub Actions] -->|"supabase db push (main)"| PG
@@ -110,7 +109,7 @@ Quy tắc xuyên suốt (không thương lượng, từ `CLAUDE.md`):
 | `src/styles/tokens.css` | Design token; `admin-theme` (màu theo logo) và chế độ tối của admin (`ThemeToggle`, lưu ở trình duyệt) |
 | `src/lib/version.ts` | Phiên bản hiện ở thanh bên admin (`package.json`, kèm commit trên Vercel) |
 | `supabase/migrations/`, `supabase/tests/`, `supabase/templates/` | Schema, pgTAP, mẫu email song ngữ |
-| `scripts/` | `bootstrap-admin`, `check-i18n`, `check-ui`, `check-no-fake-data`, `check-launch`, `write-local-env`, `ops` |
+| `scripts/` | `bootstrap-admin`, `check-i18n`, `check-ui`, `check-no-fake-data`, `write-local-env`, `ops` |
 | `fake-data/`, `tests/e2e/` | Dữ liệu giả duy nhất; Playwright |
 
 Quy ước trong một trang admin: mã riêng của trang nằm cạnh `page.tsx` (`actions.ts`, `data.ts`, `*Form.tsx`).
@@ -190,8 +189,7 @@ Quỹ → tài khoản tiền (tiền mặt/ngân hàng) → giao dịch `income
 | Người lạ đăng nhập | `enable_signup = false`; chỉ email có `profiles`; `activate_current_user()` từ chối người chưa mời |
 | Quyền leo thang | Quyền tính từ database, kiểm lại ở server; `guard_profile_update`: người không có `users.manage` chỉ tự sửa được tên, ngôn ngữ, ảnh; luôn còn ít nhất một người giữ `users.manage` |
 | Sửa tiền ngầm | Không xóa giao dịch; hủy cần lý do; trigger guard; mọi thay đổi vào `audit.log` (không sửa/xóa được từ ứng dụng) |
-| Lộ khóa | Khóa secret chỉ server; repo public nên không commit `.env*`; `RESEND_API_KEY` chỉ quyền gửi |
-| Spam form liên hệ | `contact_rate_limit` (băm nguồn, không lưu nội dung) + `CONTACT_RATE_SECRET` |
+| Lộ khóa | Khóa secret chỉ server; repo public nên không commit `.env*` |
 | File độc hại | Bucket private, giới hạn kích thước và MIME, kiểm byte đầu, tên file là UUID |
 | Dữ liệu giả vào production | `pnpm check:no-fake-data` (chạy trong `deploy.yml`) |
 
@@ -199,7 +197,7 @@ Lưu giữ dữ liệu: nhật ký giữ 6 tháng rồi tải về và xóa tay 
 
 ## 10. Biến môi trường
 
-Chi tiết ở `spec-structure.md` mục 2.2. Tóm tắt: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (công khai); `SUPABASE_SECRET_KEY`, `RESEND_API_KEY`, `CONTACT_*` (chỉ server, Vercel Sensitive); `NEXT_PUBLIC_SITE_URL` (chỉ local); `MAILPIT_URL` (local, CI); `STAGING_DATABASE_URL`, `PROD_DATABASE_URL` (GitHub secrets).
+Chi tiết ở `spec-structure.md` mục 2.2. Tóm tắt: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (công khai); `SUPABASE_SECRET_KEY` (chỉ server, Vercel Sensitive); `NEXT_PUBLIC_SITE_URL` (chỉ local); `MAILPIT_URL` (local, CI); `STAGING_DATABASE_URL`, `PROD_DATABASE_URL` (GitHub secrets).
 
 ## 11. Triển khai và quy trình
 
@@ -214,7 +212,7 @@ flowchart LR
 
 - `main` được bảo vệ: chỉ nhận PR qua CI job "Lint, test and build". `develop` không bảo vệ trên GitHub nhưng chỉ nhận PR từ `feature/...` đã được review; CI không chạy ở đó (cũng không chạy trên `feature/...`). CI xanh thì merge ngay, không chạy lại. CI đỏ thì không merge: sửa qua PR `feature/...` vào `develop`, CI tự chạy lại trên PR `develop → main`.
 - Migration phải chạy được cùng code cũ lẫn mới (Vercel và `db push` chạy song song): thêm trước, bỏ sau.
-- CI (`ci.yml`): `format:check`, `lint`, `typecheck`, `check:i18n`, `check:launch` (chỉ cảnh báo), pgTAP (`db:test`), e2e Playwright trên bản build production.
+- CI (`ci.yml`): `format:check`, `lint`, `typecheck`, `check:i18n`, pgTAP (`db:test`), e2e Playwright trên bản build production.
 
 ## 12. Kiểm thử
 

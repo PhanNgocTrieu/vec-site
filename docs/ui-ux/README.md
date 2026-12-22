@@ -24,6 +24,7 @@ Mọi thay đổi giao diện (trang mới, nút mới, đổi luồng, đổi b
 | [nhom-va-tai-lieu.md](nhom-va-tai-lieu.md) | Ban ngành, Nhóm nhỏ, Tài liệu |
 | [van-hanh.md](van-hanh.md) | Bài viết, Mục vụ, Tài nguyên, Trang công khai, Sự kiện |
 | [chuc-nang-va-cai-dat.md](chuc-nang-va-cai-dat.md) | Chức năng (danh mục), Cài đặt → Người dùng |
+| [trang-cong-khai.md](trang-cong-khai.md) | Trang công khai: "Sắp ra mắt", quyền riêng tư, trang lỗi |
 
 ## Ký hiệu
 

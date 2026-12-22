@@ -14,7 +14,7 @@
 | Tài chính | `funds`, `money_accounts`, `finance_categories`, `finance_transactions`, `expense_requests` | Quỹ, Invoice |
 | Tài liệu | `documents`, `document_types` | Documents, Functions → Loại tài liệu |
 | Nội dung public | `posts`, `ministries`, `sermons`, `books`, `page_blocks`, `church_info`, `public_events` | Operation: Post, Ministries, Resources, Home Page, About Us, Visit Us, Contact, Events |
-| Hệ thống | `audit.log`, `audit.table_permissions`, `contact_rate_limit` | Nhật ký, chống spam form liên hệ |
+| Hệ thống | `audit.log`, `audit.table_permissions` | Nhật ký |
 
 Tổng cộng 33 bảng của dự án (31 ở schema `public`, 2 ở schema `audit`), chưa kể `auth.users` của Supabase; 4 bucket Storage (`finance-files`, `avatars`, `documents`, `content`). Mọi bảng bật RLS.
 
@@ -378,19 +378,11 @@ erDiagram
         jsonb old_data
         jsonb new_data
     }
-    CONTACT_RATE_LIMIT {
-        bigint id PK "identity"
-        uuid submission_id
-        text source_hash "bam, khong luu noi dung"
-        bool sent
-        timestamptz created_at
-    }
 ```
 
 - `audit.log` không có khóa ngoại (giữ được dòng khi người/bản ghi bị xóa). Chỉ ghi qua trigger `audit.log_change()`; sửa hoặc xóa bị chặn bởi `audit.prevent_change()`. Trigger này đã chừa lối cho việc xóa theo tháng (chỉ khi `audit.erasing = on` và không phải vai trò `authenticated`/`anon`/`service_role`), nhưng hàm xóa đó chưa được viết (quyết định 25).
 - Trigger `audit` gắn trên: `people`, `person_milestones`, `profiles`, `user_responsibilities`, `groups`, `group_members`, `plans`, `plan_categories`, `funds`, `money_accounts`, `finance_categories`, `finance_transactions`, `expense_requests`, `church_roles`, `leader_assignments`, `documents`, `document_types`, `posts`, `ministries`, `sermons`, `books`.
 - `audit.table_permissions`: người đọc nhật ký của `people` cần thêm `members.view`, của `finance_transactions` cần `finance.view`.
-- `contact_rate_limit`: form liên hệ trên public; hàng quá 24 giờ bị xóa bởi `contact_attempt()`.
 
 ## 5. Quy tắc dữ liệu quan trọng
 

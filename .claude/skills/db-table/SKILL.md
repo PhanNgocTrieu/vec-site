@@ -15,9 +15,9 @@ Religious affiliation is sensitive data under Vietnamese law. Every table ships 
 
 ## 2. Table
 
-Copy the shape of `supabase/migrations/20261212140000_events.sql`:
+Copy the shape of `supabase/migrations/20261221140000_person_milestones.sql` (table, `set_updated_at` trigger, audit trigger, RLS, policies, `audit.table_permissions`):
 
-- `id uuid primary key default gen_random_uuid()`, `created_by`, `created_at`, `updated_at`, and `version int` when two people may edit the same row (a `before insert or update` trigger fills them; see `events_before_write()`).
+- `id uuid primary key default gen_random_uuid()`, `created_by`, `created_at`, `updated_at`, and `version int` when two people may edit the same row (filled by triggers; `updated_at` by `public.set_updated_at()`).
 - Constraints in the table: `check` on lengths and allowed values, `not null`, foreign keys with an explicit `on delete`.
 - Translatable content: one column per language (`title_en`, `title_vi`), English is the fallback.
 - Money: `bigint` VND. Never `numeric`/`float`. Finance rows are never deleted: `voided_at`, `voided_by`, `void_reason` instead.
@@ -57,15 +57,17 @@ Never log free text that may hold private content.
 
 ## 6. Test: pgTAP
 
-`supabase/tests/NN-<name>.test.sql`, next free number. Copy the helpers of `supabase/tests/43-events.test.sql` (`pg_temp.act_as(<fake profile id>)`, `set local role authenticated`). Test, for each role in section 4: allowed actions succeed (`lives_ok`), forbidden ones fail with `42501` (`throws_ok`), reads return only the rows they should (`is(count)`), and constraints reject bad data. Fake accounts and ids: `fake-data/seed/`, `fake-data/fixtures/users.ts`. Fake data only, never real names or emails.
+`supabase/tests/NN-<name>.test.sql`, next free number. Copy the helpers of `supabase/tests/14-person-milestones.test.sql` (`pg_temp.act_as(<fake profile id>)`, `set local role authenticated`). Test, for each role in section 4: allowed actions succeed (`lives_ok`), forbidden ones fail with `42501` (`throws_ok`), reads return only the rows they should (`is(count)`), and constraints reject bad data. Fake accounts and ids: `fake-data/seed/`, `fake-data/fixtures/users.ts`. Fake data only, never real names or emails.
 
 ## 7. After the migration
 
 ```bash
-pnpm db:reset      # re-apply migrations + fake seed
-pnpm db:test       # pgTAP
-pnpm db:types      # regenerate src/lib/supabase/database.types.ts
+pnpm exec supabase migration up   # apply the new migration, keeping local data
+pnpm db:test                      # pgTAP
+pnpm db:types                     # regenerate src/lib/supabase/database.types.ts
 pnpm typecheck
 ```
+
+**Never run `pnpm db:reset` without asking the person you work for**: it wipes the local database, which may hold data they imported (even real member data, which must never be printed, logged or committed). Use it only on a database known to hold fake data. Never edit or delete an old migration: they already ran on staging and production.
 
 New fake rows for local work go in `fake-data/seed/` only.

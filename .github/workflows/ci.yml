@@ -49,9 +49,10 @@ jobs:
             - name: Check translations
               run: pnpm check:i18n
 
-            # 002 plan D3: placeholders are expected until launch, so this only warns.
-            - name: Launch readiness (warning only)
-              run: pnpm check:launch || echo "::warning::Public site not ready to launch yet (see pnpm check:launch)"
+            # AGENTS.md, .agents/skills and .cursor/rules are copies of CLAUDE.md and
+            # .claude/skills for other AI tools: they must match.
+            - name: AI rules in sync
+              run: pnpm ai:sync --check
 
             # Starting applies every migration and the seed in fake-data/seed/. Services the
             # tests do not use are left out to save time. Storage stays: finance receipts
@@ -63,11 +64,7 @@ jobs:
               run: pnpm db:test </dev/null
 
             # .env.local from Supabase local: the NEXT_PUBLIC_ values are built into the app.
-            # E2E_FAKE_FUNDS=1: /give shows the fake funds (fake-data/fixtures/giving.ts) so e2e
-            # can test the cards; never on Vercel (002 plan S2).
             - name: Build
-              env:
-                  E2E_FAKE_FUNDS: "1"
               run: |
                   pnpm env:local
                   pnpm build
@@ -76,8 +73,6 @@ jobs:
               run: pnpm exec playwright install --with-deps chromium
 
             - name: End-to-end tests
-              env:
-                  E2E_FAKE_FUNDS: "1"
               run: pnpm test:e2e
 
             - name: Keep test results

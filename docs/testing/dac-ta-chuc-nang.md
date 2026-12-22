@@ -235,6 +235,6 @@ Luồng: **Gửi** → **Duyệt** hoặc **Từ chối** → **Chi** (ghi kho�
 
 Không ghi lỗi cho các phần sau:
 
-- Trang công khai (trang chủ, giới thiệu, dâng hiến, liên hệ).
+- Trang công khai (chỉ còn trang "Coming soon" và trang quyền riêng tư).
 - Tốc độ tải trang (tối ưu sau), trừ khi một trang không mở được.
 - Các tính năng cũ đã bỏ: điểm danh, kế hoạch cũ theo từng nhóm (nay là Plans ở mục 4.8), thăm viếng, gia đình, cột mốc, sơ đồ tổ chức, ghi chú mục vụ, bình luận nhóm, đăng ký tham dự sự kiện, khoá sổ, kiểm đếm tiền dâng, member portal.

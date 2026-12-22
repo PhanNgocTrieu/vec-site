@@ -35,13 +35,6 @@ function pick<T extends string>(
     return allowed.includes(value as T) ? (value as T) : undefined;
 }
 
-/** A real calendar date written YYYY-MM-DD. */
-export function isIsoDate(value: string | undefined): value is string {
-    if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
-    const d = new Date(`${value}T00:00:00Z`);
-    return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === value;
-}
-
 /** Read the filters from the URL. `groups`: the group ids the user may filter by. */
 export function parsePeopleFilters(
     params: Params,

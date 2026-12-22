@@ -31,31 +31,3 @@ export function toTimeInput(iso: string): string {
     );
     return `${parts.year}-${parts.month}-${parts.day}T${parts.hour}:${parts.minute}`;
 }
-
-/** A moment for people to read, in Vietnam time and the reader's language. */
-export function formatEventTime(iso: string, locale: string): string {
-    return new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-GB", {
-        timeZone: EVENT_TIME_ZONE,
-        weekday: "short",
-        day: "numeric",
-        month: "short",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit",
-        hourCycle: "h23",
-    }).format(new Date(iso));
-}
-
-/** An address-friendly name from a title: no accents, lowercase, dashes. */
-export function slugify(text: string): string {
-    return text
-        .normalize("NFD")
-        .replace(/[̀-ͯ]/g, "")
-        .replace(/đ/g, "d")
-        .replace(/Đ/g, "D")
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-+|-+$/g, "")
-        .slice(0, 60)
-        .replace(/-+$/g, "");
-}

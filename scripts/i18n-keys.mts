@@ -31,17 +31,7 @@ export function compareMessages(source: Messages, translation: Messages) {
  * error, since public content is written once in both languages. Elsewhere (admin) it is a
  * warning and English is shown.
  */
-export const PUBLIC_NAMESPACES = [
-    "Public",
-    "PublicNav",
-    "Home",
-    "About",
-    "Visit",
-    "Give",
-    "Contact",
-    "Privacy",
-    "Seo",
-] as const;
+export const PUBLIC_NAMESPACES = ["Public", "Home", "Privacy"] as const;
 
 export function isPublicKey(key: string): boolean {
     return (PUBLIC_NAMESPACES as readonly string[]).includes(key.split(".")[0]);

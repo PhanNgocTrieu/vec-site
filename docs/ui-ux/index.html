@@ -55,6 +55,7 @@
   <a href="#f-nhom-va-tai-lieu">Ban ngành, Nhóm nhỏ, Tài liệu</a>
   <a href="#f-van-hanh">Vận hành: nội dung cho trang công khai</a>
   <a href="#f-chuc-nang-va-cai-dat">Chức năng và Cài đặt</a>
+  <a href="#f-trang-cong-khai">Trang công khai</a>
 </nav>
 <main>
 <section id="f-README">
@@ -65,7 +66,7 @@
 <h3 id="h1">Quy tắc cập nhật</h3>
 <p>Mọi thay đổi giao diện (trang mới, nút mới, đổi luồng, đổi bố cục, đổi tên hiển thị) <strong>cập nhật file <code>.md</code> tương ứng ở đây trong cùng PR</strong>, rồi chạy <code>pnpm docs:ui</code> để sinh lại <code>index.html</code> (không sửa <code>index.html</code> bằng tay). Tài liệu này phải luôn khớp với giao diện trên <code>develop</code>.</p>
 <h3 id="h2">Mục lục</h3>
-<div class="table"><table><thead><tr><th>File</th><th>Nội dung</th></tr></thead><tbody><tr><td><a href="#f-nguyen-tac">nguyen-tac.md</a></td><td>Người dùng, nguyên tắc UX, các mẫu giao diện dùng chung, màu, chữ, điện thoại, ngôn ngữ</td></tr><tr><td><a href="#f-khung-va-dang-nhap">khung-va-dang-nhap.md</a></td><td>Đăng nhập, khung trang (menu, thanh trên), trang lỗi</td></tr><tr><td><a href="#f-tong-quan">tong-quan.md</a></td><td>Dashboard, Lịch, Thông tin cá nhân</td></tr><tr><td><a href="#f-tin-huu">tin-huu.md</a></td><td>Tín hữu (danh sách, hồ sơ, cột mốc), Ban lãnh đạo</td></tr><tr><td><a href="#f-chuong-trinh">chuong-trinh.md</a></td><td>Chương trình (Programs): timing chart, danh sách, trang chương trình, khung chương trình, công việc</td></tr><tr><td><a href="#f-tai-chinh">tai-chinh.md</a></td><td>Tài chính (Tổng quan, Báo cáo, Cài đặt), Đề nghị chi</td></tr><tr><td><a href="#f-nhom-va-tai-lieu">nhom-va-tai-lieu.md</a></td><td>Ban ngành, Nhóm nhỏ, Tài liệu</td></tr><tr><td><a href="#f-van-hanh">van-hanh.md</a></td><td>Bài viết, Mục vụ, Tài nguyên, Trang công khai, Sự kiện</td></tr><tr><td><a href="#f-chuc-nang-va-cai-dat">chuc-nang-va-cai-dat.md</a></td><td>Chức năng (danh mục), Cài đặt → Người dùng</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>File</th><th>Nội dung</th></tr></thead><tbody><tr><td><a href="#f-nguyen-tac">nguyen-tac.md</a></td><td>Người dùng, nguyên tắc UX, các mẫu giao diện dùng chung, màu, chữ, điện thoại, ngôn ngữ</td></tr><tr><td><a href="#f-khung-va-dang-nhap">khung-va-dang-nhap.md</a></td><td>Đăng nhập, khung trang (menu, thanh trên), trang lỗi</td></tr><tr><td><a href="#f-tong-quan">tong-quan.md</a></td><td>Dashboard, Lịch, Thông tin cá nhân</td></tr><tr><td><a href="#f-tin-huu">tin-huu.md</a></td><td>Tín hữu (danh sách, hồ sơ, cột mốc), Ban lãnh đạo</td></tr><tr><td><a href="#f-chuong-trinh">chuong-trinh.md</a></td><td>Chương trình (Programs): timing chart, danh sách, trang chương trình, khung chương trình, công việc</td></tr><tr><td><a href="#f-tai-chinh">tai-chinh.md</a></td><td>Tài chính (Tổng quan, Báo cáo, Cài đặt), Đề nghị chi</td></tr><tr><td><a href="#f-nhom-va-tai-lieu">nhom-va-tai-lieu.md</a></td><td>Ban ngành, Nhóm nhỏ, Tài liệu</td></tr><tr><td><a href="#f-van-hanh">van-hanh.md</a></td><td>Bài viết, Mục vụ, Tài nguyên, Trang công khai, Sự kiện</td></tr><tr><td><a href="#f-chuc-nang-va-cai-dat">chuc-nang-va-cai-dat.md</a></td><td>Chức năng (danh mục), Cài đặt → Người dùng</td></tr><tr><td><a href="#f-trang-cong-khai">trang-cong-khai.md</a></td><td>Trang công khai: "Sắp ra mắt", quyền riêng tư, trang lỗi</td></tr></tbody></table></div>
 <h3 id="h3">Ký hiệu</h3>
 <ul><li><strong>[+]</strong> nút thêm hình dấu cộng ở góc phải khung danh sách; <strong>[✎]</strong> nút bút chì (sửa); <strong>[Xóa]</strong> nút xóa có hộp hỏi lại.</li><li><strong>Popup</strong>: cửa sổ nổi trên trang, đóng bằng X, Esc hoặc khi lưu xong.</li><li>"Quản lý" = người có quyền sửa của mục đó; "Xem" = chỉ đọc (không thấy nút sửa).</li></ul>
 <h3 id="h4">Bản đồ trang</h3>
@@ -361,6 +362,23 @@
     U --&gt;|Sửa họ tên, chức vụ, nhiệm vụ| U2["Có hiệu lực ở lần tải trang tiếp theo của họ"]
     U --&gt;|Xóa, hỏi lại| L</pre>
 <ul><li>Không tự xóa chính mình; không bỏ được người Quản trị hệ thống cuối cùng.</li><li>Tài khoản tester trên staging có thể tạo bằng lệnh <code>pnpm staging:setup</code> (<a href="../guides/staging-testing.md">staging-testing.md</a>).</li></ul>
+</section>
+<section id="f-trang-cong-khai">
+<h2 class="file-title">Trang công khai</h2>
+<p>Ai cũng xem được, không cần đăng nhập. Song ngữ: tiếng Anh ở <code>/</code>, tiếng Việt ở <code>/vi/...</code>. Hiện chỉ có hai trang (spec mục 1); nội dung nhập ở <a href="#f-van-hanh">Vận hành</a> chưa hiện ra đây.</p>
+<h3 id="h45">Khung trang</h3>
+<ul><li><strong>Header</strong>: logo "VEC" (về trang chủ) và nút đổi ngôn ngữ (English / Tiếng Việt, giữ nguyên trang đang xem). Không có menu.</li><li><strong>Footer</strong>: tên Hội Thánh và link "Chính sách quyền riêng tư".</li><li>Link "Bỏ qua đến nội dung" hiện khi bấm Tab lần đầu.</li></ul>
+<h3 id="h46">Trang chủ "Sắp ra mắt" (<code>/</code>, <code>/vi</code>)</h3>
+<p>Một khối nền xanh navy có họa tiết thập tự mờ, ở giữa: logo, chữ "Sắp ra mắt", tên Hội Thánh (tiêu đề chính), "Trang web mới đang được chuẩn bị", lời mời quay lại sau, khải tượng in nghiêng. Không có nút hay link nào khác.</p>
+<h3 id="h47">Chính sách quyền riêng tư (<code>/privacy</code>, <code>/vi/privacy</code>)</h3>
+<p>Các mục: Chúng tôi thu những gì (không gì cả: trang không có biểu mẫu), Cookie, Quyền của bạn, Liên hệ (link email của Hội Thánh).</p>
+<h3 id="h48">Trang không tồn tại</h3>
+<p>Mọi địa chỉ khác (kể cả <code>/about</code>, <code>/visit</code>, <code>/give</code>, <code>/contact</code> cũ) trả về trang "Không tìm thấy trang" có header, footer và link "Về trang chủ".</p>
+<pre class="mermaid">flowchart LR
+    Home["Trang chủ: Sắp ra mắt"] --&gt;|footer| Privacy["Quyền riêng tư"]
+    Home --&gt;|"đổi ngôn ngữ"| HomeVi["/vi"]
+    Privacy --&gt;|"logo"| Home
+    Other["Địa chỉ khác"] --&gt; NotFound["Không tìm thấy trang"] --&gt;|"Về trang chủ"| Home</pre>
 </section>
 </main>
 <script type="module">
