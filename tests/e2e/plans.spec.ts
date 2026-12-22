@@ -420,6 +420,9 @@ test("the program sheet popup shows the running order and saves as an image or a
     await expect(sheet.locator("[data-sheet-item]")).toContainText(
         "Worship (fake)",
     );
+    await expect(sheet.locator("[data-sheet-pic]")).toHaveText(
+        /Fake Staff No Responsibility/,
+    );
     await expect(sheet.locator("[data-sheet-contact]")).toContainText(
         "Fake Staff No Responsibility",
     );

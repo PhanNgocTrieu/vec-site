@@ -21,6 +21,7 @@ export async function ProgramSheet({
 
     const info: [string, string | null][] = [
         [t("sheet.when"), sheet.when],
+        [t("sheet.pic"), sheet.pic],
         [t("sheet.address"), sheet.address],
         [t("sheet.goal"), sheet.goal],
     ];
@@ -69,11 +70,19 @@ export async function ProgramSheet({
                     </p>
                 ) : (
                     <ol className="border-line flex flex-col border-t">
+                        <li
+                            aria-hidden
+                            className="text-ink-muted border-line hidden gap-x-4 border-b py-2 text-xs font-semibold tracking-wide uppercase sm:grid sm:grid-cols-[9rem_1fr_10rem]"
+                        >
+                            <span>{t("frame.fields.slot")}</span>
+                            <span>{t("frame.fields.title")}</span>
+                            <span>{t("frame.fields.picId")}</span>
+                        </li>
                         {sheet.items.map((item) => (
                             <li
                                 key={item.id}
                                 data-sheet-item
-                                className="border-line grid gap-x-4 gap-y-1 border-b py-3 text-sm sm:grid-cols-[9rem_1fr]"
+                                className="border-line grid gap-x-4 gap-y-1 border-b py-3 text-sm sm:grid-cols-[9rem_1fr_10rem]"
                             >
                                 <span className="tabular flex flex-col">
                                     {item.day && (
@@ -94,24 +103,21 @@ export async function ProgramSheet({
                                             {item.details}
                                         </p>
                                     )}
-                                    {(item.pic || item.note) && (
-                                        <p className="text-ink-muted break-words">
-                                            {item.pic && (
-                                                <span>
-                                                    {t("frame.fields.picId")}:{" "}
-                                                    {item.pic}
-                                                </span>
-                                            )}
-                                            {item.pic && item.note && " · "}
-                                            {item.note && (
-                                                <span className="whitespace-pre-wrap">
-                                                    {t("frame.fields.note")}:{" "}
-                                                    {item.note}
-                                                </span>
-                                            )}
+                                    {item.note && (
+                                        <p className="text-ink-muted break-words whitespace-pre-wrap">
+                                            {t("frame.fields.note")}:{" "}
+                                            {item.note}
                                         </p>
                                     )}
                                 </div>
+                                <span data-sheet-pic className="break-words">
+                                    <span className="text-ink-muted sm:sr-only">
+                                        {t("frame.fields.picId")}:{" "}
+                                    </span>
+                                    <span className="font-semibold">
+                                        {item.pic || "-"}
+                                    </span>
+                                </span>
                             </li>
                         ))}
                     </ol>

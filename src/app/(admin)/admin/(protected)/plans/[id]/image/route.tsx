@@ -10,8 +10,9 @@ import { loadProgramSheet } from "../../sheet";
 const WIDTH = 1200;
 const PAD = 64;
 const INNER = WIDTH - 2 * PAD;
-const LABEL_W = 210;
-const SLOT_W = 230;
+const LABEL_W = 290;
+const SLOT_W = 210;
+const PIC_W = 230;
 
 /**
  * Lines a text takes in a box (a generous estimate: the renderer needs the image height
@@ -45,6 +46,7 @@ export async function GET(
 
     const info: [string, string][] = [
         [t("sheet.when"), sheet.when],
+        [t("sheet.pic"), sheet.pic || "-"],
         [t("sheet.address"), sheet.address || "-"],
         [t("sheet.goal"), sheet.goal || "-"],
     ];
@@ -54,15 +56,10 @@ export async function GET(
               .join(" · ")
         : t("sheet.noContact");
     const meta = (item: (typeof sheet.items)[number]) =>
-        [
-            item.pic && `${t("frame.fields.picId")}: ${item.pic}`,
-            item.note && `${t("frame.fields.note")}: ${item.note}`,
-        ]
-            .filter(Boolean)
-            .join(" · ");
+        item.note ? `${t("frame.fields.note")}: ${item.note}` : "";
 
     // Height, from the same sizes as the layout below.
-    const itemW = INNER - SLOT_W - 24;
+    const itemW = INNER - SLOT_W - PIC_W - 48;
     const headerH = 48 + 30 + 12 + lines(sheet.title, INNER, 46) * 56 + 48;
     const infoH = info.reduce(
         (h, [, v]) => h + lines(v, INNER - LABEL_W, 24) * 35 + 14,
@@ -75,14 +72,22 @@ export async function GET(
                   lines(item.title, itemW, 26) * 36 +
                   (item.details ? lines(item.details, itemW, 22) * 32 + 6 : 0) +
                   (m ? lines(m, itemW, 20) * 29 + 6 : 0);
-              return h + 32 + Math.max(text, item.day ? 66 : 33);
+              return (
+                  h +
+                  32 +
+                  Math.max(
+                      text,
+                      item.day ? 66 : 33,
+                      lines(item.pic || "-", PIC_W, 22) * 32,
+                  )
+              );
           }, 0)
         : 40;
     const contactH = 40 + 34 + lines(contact, INNER - 48, 24) * 35;
     const height = Math.min(
         12000,
         Math.ceil(
-            headerH + 40 + infoH + 40 + 50 + itemsH + 40 + contactH + PAD,
+            headerH + 40 + infoH + 40 + 50 + 44 + itemsH + 40 + contactH + PAD,
         ),
     );
 
@@ -194,6 +199,31 @@ export async function GET(
                     >
                         {t("sheet.frame")}
                     </div>
+                    {sheet.items.length > 0 && (
+                        <div
+                            style={{
+                                display: "flex",
+                                gap: 24,
+                                padding: "12px 0",
+                                fontSize: 18,
+                                fontWeight: 700,
+                                letterSpacing: 1,
+                                textTransform: "uppercase",
+                                color: adminColors.inkMuted,
+                                borderBottom: `1px solid ${adminColors.line}`,
+                            }}
+                        >
+                            <div style={{ display: "flex", width: SLOT_W }}>
+                                {t("frame.fields.slot")}
+                            </div>
+                            <div style={{ display: "flex", width: itemW }}>
+                                {t("frame.fields.title")}
+                            </div>
+                            <div style={{ display: "flex", width: PIC_W }}>
+                                {t("frame.fields.picId")}
+                            </div>
+                        </div>
+                    )}
                     {sheet.items.length === 0 && (
                         <div
                             style={{
@@ -292,6 +322,18 @@ export async function GET(
                                             {m}
                                         </div>
                                     )}
+                                </div>
+                                <div
+                                    style={{
+                                        display: "flex",
+                                        width: PIC_W,
+                                        flexShrink: 0,
+                                        fontSize: 22,
+                                        fontWeight: 700,
+                                        lineHeight: 1.45,
+                                    }}
+                                >
+                                    {item.pic || "-"}
                                 </div>
                             </div>
                         );
