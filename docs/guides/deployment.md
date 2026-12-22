@@ -72,6 +72,9 @@ pnpm exec supabase db push --db-url "$STAGING_DATABASE_URL"
 
 ### Đặt lại staging
 
+Thường dùng `pnpm staging:setup --testers <file> --reset` ([staging-testing.md](staging-testing.md)): đặt lại, tạo lại tài khoản System admin và tester trong một lệnh. Lệnh bằng tay:
+
+
 `pnpm exec supabase db reset --remote="$STAGING_DATABASE_URL"` xóa sạch database staging rồi dựng lại từ migration kèm dữ liệu giả (dùng để dọn staging sau một đợt test). Sau đó tạo lại System admin ([mục 4](#4-script-vận-hành)) và chạy lại workflow **Deploy staging**.
 
 > **Không bao giờ chạy các lệnh trên với chuỗi kết nối production.**
