@@ -9,16 +9,18 @@ Reading a screenshot costs many tokens and still misses things (labels, roles, k
 
 ## 1. Quick look: `pnpm check:ui`
 
-Needs `pnpm db:start`. Starts or reuses `pnpm dev`, signs in as a fake account, and prints for each path:
+Needs Supabase local running (`pnpm dev:setup` once, then `pnpm db:start`) and Chromium. Starts or reuses `pnpm dev`, signs in as a fake account, and prints for each path:
 
 - HTTP status, where the page ended up (redirect to `/admin/forbidden`, login), tab title;
 - problems: untranslated message keys anywhere on the page (menu and header included, e.g. `Admin.nav.groups`), horizontal scroll (and the widest elements), cut-off text, axe serious/critical violations, console errors, 4xx/5xx responses;
 - the page's accessibility tree (headings, labels, buttons, list items, text), first 80 lines.
 
+The local database may hold real member data imported by the owner. Before reading a report of a member page, filter to fake rows (e.g. `/admin/people?q=vision-fake`); never paste real names into answers, commits or logs, and delete report files that contain them.
+
 ```bash
 pnpm check:ui /admin/people /admin/users --as secretary          # desktop 1280px
 pnpm check:ui /admin/people --as leader --mobile                  # Pixel 7, 412px
-pnpm check:ui /vi/give                                            # public page, signed out
+pnpm check:ui /vi/privacy                                         # public page, signed out
 pnpm check:ui /admin/people --as treasurer --full                 # whole tree
 ```
 

@@ -12,6 +12,7 @@ Cho người viết code trong repo này. Cài đặt nhanh: [`README.md`](../..
 6. [Quy trình đóng góp](#6-quy-trình-đóng-góp)
 7. [Quy ước](#7-quy-ước)
 8. [Sự cố hay gặp](#8-sự-cố-hay-gặp)
+9. [Dùng AI agent (Claude Code, Cursor, Antigravity...)](#9-dùng-ai-agent-claude-code-cursor-antigravity)
 
 ## 1. Cài đặt theo hệ điều hành
 
@@ -126,3 +127,20 @@ Nhánh: `main → develop → feature/...`. Chỉ `main` được bảo vệ; `d
 | e2e hay `check:ui` báo thiếu trình duyệt                                | `pnpm exec playwright install chromium`; Linux, WSL thêm `pnpm exec playwright install-deps chromium`.                                                                                                         |
 | Không nhận mã đăng nhập ở máy                                          | Mã nằm trong Mailpit (http://127.0.0.1:54324), không gửi ra email thật. Chỉ email có trong `fake-data/` (hoặc đã được mời) mới đăng nhập được.                                    |
 | `pnpm format:check` báo lỗi ở gần như mọi file (Windows)                | File bị đổi sang xuống dòng CRLF: làm việc trong WSL ([mục 1](#windows-dùng-wsl2)) và clone lại vào ổ Linux.                                                                     |
+
+## 9. Dùng AI agent (Claude Code, Cursor, Antigravity...)
+
+Mọi agent theo cùng một bộ quy tắc, dù dùng model nào:
+
+| Công cụ | Đọc quy tắc từ | Đọc skill từ |
+| --- | --- | --- |
+| Claude Code | `CLAUDE.md` | `.claude/skills/<tên>/SKILL.md` |
+| Cursor | `AGENTS.md` (và `CLAUDE.md`) | `.cursor/rules/<tên>.mdc` (agent tự nạp theo mô tả), `.agents/skills/` |
+| Antigravity | `AGENTS.md` | `.agents/skills/<tên>/SKILL.md` |
+| Codex, GitHub Copilot, Windsurf, Gemini... | `AGENTS.md` | `.agents/skills/` (công cụ nào hỗ trợ Agent Skills) |
+
+- **Chỉ sửa nguồn**: `CLAUDE.md` và `.claude/skills/<tên>/SKILL.md`. Sau đó chạy `pnpm ai:sync` để sinh lại bản cho công cụ khác: khối `vec-site-rules` trong `AGENTS.md`, `.agents/skills/`, `.cursor/rules/`. Không sửa tay các bản sinh ra.
+- `pnpm ai:sync --check` báo lỗi khi bản sinh ra cũ hơn nguồn; CI chạy lệnh này trên PR `develop → main`.
+- Khối đầu `AGENTS.md` (`nextjs-agent-rules`) do `next dev` tự ghi; để nguyên và commit cùng.
+- `CLAUDE.md` phải dưới 24 KB (Antigravity bỏ qua file quy tắc lớn hơn).
+- Thêm skill mới: tạo `.claude/skills/<tên>/SKILL.md` có frontmatter `name` và `description` (mô tả khi nào dùng), rồi `pnpm ai:sync`.

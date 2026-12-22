@@ -12,7 +12,7 @@ The source of what to build is `docs/specs/spec-structure.md` (section 3 for fea
 - Find the entry in `docs/specs/spec-structure.md` section 3 and its menu section: Dashboard, Management, Operation, Invoice, Functions, Settings (Settings: System admin only).
 - Read the role row in section 4 (`a` full, `r` read only, `n` no access) and pick the permission code(s) that express it. A permission that does not exist yet means a migration: use skill `db-table`.
 - Check whether the data already has a table (`src/lib/supabase/database.types.ts`). New table → skill `db-table` first.
-- Look at a page of the same kind already in the repo and copy its shape (for a list + form + actions: `src/app/(admin)/admin/(protected)/events/`).
+- Look at a page of the same kind already in the repo and copy its shape (list + popup form + actions: `src/app/(admin)/admin/(protected)/events/`; a larger page with sections: `plans/[id]/`).
 
 ## 2. Files
 
@@ -32,7 +32,8 @@ Everything for one page lives next to its `page.tsx` under `src/app/(admin)/admi
 
 ## 3. UI rules
 
-- Build from the shared components: `PageHeader`, `DataTableCard` (`RowCards` on phones), `PersonCell`, `EmptyState`, `DoneToast`, `StatCard`, `RowActions` (`src/components/admin/`), and `src/components/ui/` (shadcn: `button`, `input`, `select`, `table`, `alert-dialog`, `status-badge`...).
+- Build from the shared components: `PageHeader`, `DataTableCard` (`RowCards` on phones), `PersonCell`, `EmptyState`, `DoneToast`, `StatCard`, `ConfirmDelete`, `PrintButton` (`src/components/admin/`), and `src/components/ui/` (shadcn: `button`, `input`, `dialog`, `table`, `alert-dialog`, `status-badge`...). Every dropdown is `NativeSelect` (`ui/native-select.tsx`), never a bare `<select>`. Live examples: `/admin/style-guide` (System admin).
+- Admin colours have a dark mode: a new colour gets both values in `tokens.css` (`admin-theme` and `.dark`). Join Tailwind classes with `cn()`, never a template string (Prettier strips the spaces).
 - Colours, fonts, radii only from design tokens (`src/styles/tokens.css`): `bg-surface`, `text-ink`, `text-heading`, `bg-gold-soft`... No raw hex, no `bg-white`/`text-black`.
 - Volunteers use this: clear labels, an `alert-dialog` confirmation before every delete, an `EmptyState` that says what to do next.
 - Semantic HTML, every field labelled, works with the keyboard, readable at 360px wide.
@@ -55,4 +56,4 @@ Run skill `verify`. Do not say the page works before it passes.
 
 ## UI & UX document
 
-Update the matching file in `docs/ui-ux/` in the same change (screen layout top to bottom, who sees it, buttons, flow diagram, empty and error states). Add a file and a line in `docs/ui-ux/README.md` for a new area. Text and Mermaid only, no images. Then run `pnpm docs:ui` to regenerate `docs/ui-ux/index.html` and commit it.
+Update the matching file in `docs/ui-ux/` in the same change (screen layout top to bottom, who sees it, buttons, flow diagram, empty and error states). Add a file and a line in `docs/ui-ux/README.md` for a new area. Text and Mermaid only, no images. Then run `pnpm docs:ui` to regenerate `docs/ui-ux/index.html` and commit it. When the feature changes what testers check, update `docs/testing/` too (`dac-ta-chuc-nang.md`, `test-cases.xlsx`).

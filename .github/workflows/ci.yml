@@ -49,6 +49,11 @@ jobs:
             - name: Check translations
               run: pnpm check:i18n
 
+            # AGENTS.md, .agents/skills and .cursor/rules are copies of CLAUDE.md and
+            # .claude/skills for other AI tools: they must match.
+            - name: AI rules in sync
+              run: pnpm ai:sync --check
+
             # Starting applies every migration and the seed in fake-data/seed/. Services the
             # tests do not use are left out to save time. Storage stays: finance receipts
             # (006 T002) are tested end to end.

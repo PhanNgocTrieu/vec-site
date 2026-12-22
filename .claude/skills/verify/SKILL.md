@@ -1,6 +1,6 @@
 ---
 name: verify
-description: The checks to run before saying a change works (format, lint, typecheck, translations, pgTAP, check:ui in both languages, e2e once per PR). Use after every code change in this repo and before every commit or PR. Unit tests are being removed: do not write or run them.
+description: The checks to run before saying a change works (format, lint, typecheck, translations, pgTAP, check:ui in both languages, e2e once per PR, AI rule copies). Use after every code change in this repo and before every commit or PR. There are no unit tests: do not write or run them.
 ---
 
 # Verify a change
@@ -16,11 +16,15 @@ pnpm typecheck
 pnpm check:i18n      # every key in messages/en.json also in vi.json
 ```
 
-If the change touched `supabase/`: `pnpm db:reset && pnpm db:test && pnpm db:types`.
+If the change touched `supabase/`: `pnpm exec supabase migration up && pnpm db:test && pnpm db:types` (`db:reset` wipes local data: ask first; skill `db-table`).
+
+If the change touched `.claude/skills/` or `CLAUDE.md`: `pnpm ai:sync` (copies for other AI tools; `pnpm ai:sync --check` fails when they are stale).
+
+If the change touched the UI: the matching `docs/ui-ux/*.md`, then `pnpm docs:ui`.
 
 ## Every page the change adds or touches
 
-Needs `pnpm db:start` (and `pnpm env:local` once). Use skill `ui-check` for details.
+Needs Supabase local (`pnpm dev:setup` once, then `pnpm db:start`). Use skill `ui-check` for details.
 
 ```bash
 pnpm check:ui /admin/<page> /admin --as sysadmin            # English account
@@ -40,6 +44,8 @@ pnpm check:ui /admin/<page> --as sysadmin --mobile          # 412px
 pnpm test:e2e                                  # all of tests/e2e (desktop + mobile)
 pnpm build && CI=1 E2E_PORT=3100 pnpm test:e2e # only if a failure looks dev-only: CI runs against a production build
 ```
+
+The `exclusive` project (`*.exclusive.spec.ts`) runs only after every desktop and mobile test passes; when any other test fails it is silently skipped, so run it on its own: `pnpm exec playwright test --project exclusive --no-deps`. Tests that count fake rows fail when the local database holds other data: say so, do not hide it. Delete `test-results/` and e2e logs that may contain real names.
 
 Add or update an e2e spec in `tests/e2e/` for each page that changed: what a user does there, asserted on roles, text and URLs, and that a user without the permission is refused. Do not run the full e2e suite after every small step.
 

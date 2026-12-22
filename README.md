@@ -35,7 +35,7 @@ Trang web công khai và hệ thống quản trị nội bộ cho Hội Thánh *
 | [`docs/guides/nhap-danh-sach-tin-huu.md`](docs/guides/nhap-danh-sach-tin-huu.md)       | Nhập và cập nhật danh sách tín hữu từ Excel                                  |
 | [`docs/guides/finance/huong-dan-thu-quy.md`](docs/guides/finance/huong-dan-thu-quy.md) | Hướng dẫn thủ quỹ                                                            |
 | [`fake-data/README.md`](fake-data/README.md)                                           | Tài khoản thử và dữ liệu giả                                                 |
-| [`CLAUDE.md`](CLAUDE.md)                                                               | Quy tắc làm việc trong repo, cho người và AI agent                           |
+| [`CLAUDE.md`](CLAUDE.md)                                                               | Quy tắc làm việc trong repo, cho người và AI agent (bản cho Cursor, Antigravity... ở `AGENTS.md`, sinh bởi `pnpm ai:sync`) |
 | [`docs/reports/`](docs/reports/)                                                       | Báo cáo công việc hằng ngày                                                  |
 
 ## Tính năng
@@ -175,6 +175,7 @@ Mở http://localhost:3000/admin/login, nhập một email thử, ví dụ `sysa
 | `pnpm format`                | Prettier (4 dấu cách)                                                |
 | `pnpm check:i18n`            | So khớp bản dịch `messages/*.json`                                   |
 | `pnpm check:ui <path>`       | Báo cáo dạng chữ về một trang (lỗi, axe, cuộn ngang, chữ bị cắt)     |
+| `pnpm ai:sync`               | Sinh lại quy tắc và skill cho Cursor, Antigravity, Codex... từ `CLAUDE.md` và `.claude/skills/` |
 | `pnpm docs:ui`               | Sinh lại `docs/ui-ux/index.html` sau khi sửa `docs/ui-ux/*.md`       |
 | `pnpm import:members <file>` | Nhập danh sách tín hữu từ Excel ([hướng dẫn](docs/guides/nhap-danh-sach-tin-huu.md)) |
 | `pnpm staging:setup`         | Chuẩn bị staging cho tester ([hướng dẫn](docs/guides/staging-testing.md)) |
