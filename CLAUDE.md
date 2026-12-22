@@ -48,7 +48,7 @@ Skills for this work (`.claude/skills/`):
 - `supabase/migrations/`: all schema changes as migrations. Never change the schema by hand in the dashboard.
 - `fake-data/`: the **only** place for fake data (seed SQL, test accounts, test fixtures, sample Excel files for import). Do not put fake data anywhere else. Fake data must never be loaded into production.
 - `docs/specs/`: the spec (`spec-structure.md`, Vietnamese).
-- `docs/guides/`: guides for people (Vietnamese): `development.md`, `deployment.md`, `staging-testing.md`, `public-content.md`, `finance/` (finance pages; no real figures or names). The root `README.md` only introduces the project and how to run it.
+- `docs/guides/`: guides for people (Vietnamese): `development.md`, `deployment.md`, `staging-testing.md`, `public-content.md`, `nhap-danh-sach-tin-huu.md` (importing and updating the member list), `finance/` (finance pages; no real figures or names). The root `README.md` only introduces the project and how to run it.
 - `docs/testing/`: for testers (Vietnamese): `dac-ta-chuc-nang.md` (what the admin does, per feature and role), `README.md` (how to test on staging), `test-cases.xlsx` (one sheet per feature). Update them when a feature changes.
 - `docs/church/`: church documents that are already public (vision, mission...), kept as sources for site content. Never confidential material.
 - `docs/reports/`: daily work reports (history: their paths are not updated when files move).
