@@ -217,6 +217,9 @@
     P --&gt;|Sửa| E["Trang Sửa"] --&gt;|Lưu| P
     P --&gt;|Xóa chương trình, hỏi lại| L
     P --&gt;|"[+] Khung chương trình"| FR["Popup thêm phần chương trình"]
+    P --&gt;|Xem chương trình| SH["Popup bản chương trình"]
+    SH --&gt;|Tải ảnh| PNG["File PNG"]
+    SH --&gt;|"In / PDF (tab mới)"| PR["Trang in → Lưu thành PDF"]
     P --&gt;|"[+] Công việc"| TK["Popup thêm công việc"]
     P --&gt;|Bấm tên công việc| TP["Trang công việc"]</pre>
 <p>Sau khi bấm "Mở chương trình", popup tự đóng; bấm Back quay lại timing chart không còn popup.</p>
@@ -232,7 +235,7 @@
 ├ Thực trạng                    │ Mục tiêu                                 ┤
 ├ Thông tin: trạng thái, bắt đầu, kết thúc, loại, PIC, đối tượng, địa chỉ, │
 │            mô tả, thanh tiến độ chung                                    ┤
-├ Khung chương trình · n                                              [+]  ┤
+├ Khung chương trình · n                          [Xem chương trình] [+]  ┤
 │  Thời gian │ Phần chương trình (chi tiết bên dưới) │ PIC │ Ghi chú │ ✎ Xóa │
 ├ Công việc · n                                                       [+]  ┤
 │  ▸ Tên │ Hạn │ PIC │ Tiến độ │ Việc nhỏ ✎ Xóa                              │
@@ -240,14 +243,30 @@
 <h4 id="h27">Khung chương trình</h4>
 <p>Thứ tự diễn ra của chương trình (ví dụ Retreat: Phá băng → Hát thờ phượng → Chia sẻ Kinh Thánh).</p>
 <ul><li>Sắp theo ngày (dòng không có ngày ở đầu) rồi giờ bắt đầu.</li><li>Popup thêm/sửa: <strong>Thời gian</strong> (Bắt đầu*, Kết thúc, Ngày: chỉ dùng cho chương trình nhiều ngày), <strong>Phần chương trình</strong>*, <strong>Chi tiết</strong> (nội dung: chơi gì, chơi ra sao…), <strong>PIC</strong>, <strong>Ghi chú</strong>.</li><li>Lỗi trong popup: thiếu giờ bắt đầu, thiếu phần chương trình, kết thúc trước bắt đầu. Popup không đóng cho tới khi lưu được.</li><li>Điện thoại: mỗi dòng là một thẻ (thời gian, tên, chi tiết, PIC, ghi chú, nút).</li></ul>
-<h4 id="h28">Công việc</h4>
+<h4 id="h28">Bản chương trình (popup "Xem chương trình")</h4>
+<p>Bản trình bày gọn để đọc, in hoặc gửi cho người tham gia. Mọi người xem được chương trình đều mở được.</p>
+<pre class="block"><code>┌ VISION ENGLISH CHURCH · CHƯƠNG TRÌNH                     ┐
+│ Tên chương trình (to)                                    │
+│ ════════════════ (gạch vàng)                             │
+│ Thời gian   20 thg 12, 2026, 19:30–21:30                 │
+│ Địa điểm    …                                            │
+│ Mục tiêu    …                                            │
+│ Trình tự chương trình                                    │
+│  T6, 13/3     Phá băng                                   │
+│  08:00–08:30  chi tiết…                                  │
+│               PIC: … · Ghi chú: …                        │
+│ ┌ Liên hệ khi cần: tên PIC · điện thoại · email ┐        │
+│                              [Tải ảnh] [In / PDF]        │
+└──────────────────────────────────────────────────────────┘</code></pre>
+<ul><li><strong>Thời gian</strong>: chương trình trong một ngày chỉ ghi ngày một lần; nhiều ngày thì ghi đủ hai mốc.</li><li><strong>Liên hệ khi cần</strong>: PIC của chương trình; điện thoại và email lấy từ hồ sơ tín hữu gắn với tài khoản PIC (không gắn thì chỉ tên; chưa có PIC thì có câu nhắc).</li><li><strong>Tải ảnh</strong>: tải file PNG (chiều cao theo nội dung) mang tên chương trình, cùng nội dung với popup.</li><li><strong>In / PDF</strong>: mở <code>/admin/plans/[id]/print</code> ở tab mới, có nút <strong>Về trang chương trình</strong> và <strong>In</strong>; khi in, menu, thanh trên và các nút ẩn đi. Chọn "Lưu thành PDF" trong cửa sổ in.</li></ul>
+<h4 id="h29">Công việc</h4>
 <ul><li>Bảng: mũi tên <strong>xổ việc nhỏ</strong>, tên (bấm mở trang công việc), hạn, PIC, tiến độ (tính từ việc nhỏ).</li><li>[+] mở popup: Tên*, Mô tả, Hạn, PIC.</li><li>Mỗi dòng: <strong>Việc nhỏ</strong> (thêm việc nhỏ ngay trong bảng), [✎], [Xóa].</li><li><strong>Trang công việc</strong>: ghi chú vấn đề cần thảo luận, trạng thái (khi không có việc nhỏ), danh sách việc nhỏ (tick xong, giao cho tín hữu đang sinh hoạt). PIC và người quản lý sửa được.</li></ul>
-<h3 id="h29">Loại chương trình</h3>
+<h3 id="h30">Loại chương trình</h3>
 <p>Ở <strong>Chức năng → Loại chương trình</strong> (<a href="#f-chuc-nang-va-cai-dat">chuc-nang-va-cai-dat.md</a>).</p>
 </section>
 <section id="f-tai-chinh">
 <h2 class="file-title">Tài chính và Đề nghị chi</h2>
-<h3 id="h30">Tài chính (<code>/admin/finance</code>)</h3>
+<h3 id="h31">Tài chính (<code>/admin/finance</code>)</h3>
 <p>Một mục menu, ba <strong>thẻ</strong> phía trên nội dung: <strong>Tổng quan</strong>, <strong>Báo cáo</strong>, <strong>Cài đặt</strong> (Cài đặt chỉ Ban lãnh đạo và Quản trị hệ thống). Mọi người dùng admin xem được; ghi sổ: Ban lãnh đạo, Quản trị hệ thống.</p>
 <pre class="mermaid">flowchart TD
     O["Tổng quan: số dư các quỹ, thu chi năm, bảng quỹ"] --&gt;|Bấm tên quỹ| F["Chi tiết quỹ (cùng trang, ?fund=)"]
@@ -259,15 +278,15 @@
     E --&gt;|Sửa| ED["Trang sửa bút toán"]
     E --&gt;|Thêm/Thay chứng từ| E
     E --&gt;|Hủy bút toán + lý do| V["Bút toán gạch ngang, không tính số dư"]</pre>
-<h4 id="h31">Chi tiết quỹ</h4>
+<h4 id="h32">Chi tiết quỹ</h4>
 <p>Số dư của quỹ và theo từng tài khoản tiền; bút toán theo <strong>tháng</strong> (lọc tài khoản tiền, loại); dòng tổng thu/chi. Không có sổ chung của mọi quỹ, không có chuyển quỹ.</p>
-<h4 id="h32">Ghi thu chi (trang biểu mẫu, dùng nhiều trên điện thoại)</h4>
+<h4 id="h33">Ghi thu chi (trang biểu mẫu, dùng nhiều trên điện thoại)</h4>
 <p>Loại (Thu/Chi), Ngày, Quỹ, Tài khoản tiền, Số tiền (VND), Loại thu chi, Nội dung, Chứng từ (file), Người dâng (chỉ khoản thu).</p>
-<h4 id="h33">Báo cáo</h4>
+<h4 id="h34">Báo cáo</h4>
 <p>Kỳ <strong>Tháng / Quý / Năm</strong> với nút kỳ trước/sau → biểu đồ so sánh quỹ → bảng các quỹ (đầu kỳ, thu, chi, cuối kỳ) → theo loại, theo tháng → bút toán đã hủy. Nút <strong>Xuất Excel</strong> và <strong>In / PDF</strong> (bản in không có menu).</p>
-<h4 id="h34">Cài đặt</h4>
+<h4 id="h35">Cài đặt</h4>
 <p>Bốn phần, mỗi phần một danh sách và trang thêm/sửa: <strong>Quỹ</strong> (Ngưng dùng / Dùng lại, một quỹ nhận tiền dâng), <strong>Tài khoản tiền</strong> (ngân hàng chỉ 4 số cuối), <strong>Loại thu chi</strong>, <strong>Số dư đầu kỳ</strong>. Không xóa; mục ngưng dùng không chọn được cho bút toán mới.</p>
-<h3 id="h35">Đề nghị chi (<code>/admin/invoices</code>)</h3>
+<h3 id="h36">Đề nghị chi (<code>/admin/invoices</code>)</h3>
 <pre class="mermaid">flowchart LR
     G["Gửi đề nghị"] --&gt; W["Chờ duyệt"]
     W --&gt;|Người gửi hủy| X["Đã hủy"]
@@ -278,7 +297,7 @@
 </section>
 <section id="f-nhom-va-tai-lieu">
 <h2 class="file-title">Ban ngành, Nhóm nhỏ, Tài liệu</h2>
-<h3 id="h36">Ban ngành (<code>/admin/departments</code>) và Nhóm nhỏ (<code>/admin/cell-groups</code>)</h3>
+<h3 id="h37">Ban ngành (<code>/admin/departments</code>) và Nhóm nhỏ (<code>/admin/cell-groups</code>)</h3>
 <p>Quản lý: Ban lãnh đạo, Quản trị hệ thống. Xem: Leader, Staff. Ban ngành được thêm/đổi tên/xóa ở <strong>Chức năng → Danh mục ban ngành</strong>; nhóm nhỏ thêm ngay từ danh sách.</p>
 <pre class="mermaid">flowchart TD
     L["Danh sách nhóm"] --&gt;|"Thêm nhóm (nhóm nhỏ)"| N["Trang thêm nhóm"] --&gt; G
@@ -288,7 +307,7 @@
     G --&gt;|Gỡ, hỏi lại| F["Chuyển vào Thành viên trước đây"]
     G --&gt;|Lưu trữ khi hết thành viên| AR["Ẩn khỏi danh sách; bộ lọc Đã lưu trữ; Dùng lại"]</pre>
 <p>Trang nhóm: thông tin, số thành viên, Trưởng nhóm (cảnh báo khi chưa có), giờ sinh hoạt hằng tuần, danh sách thành viên và thành viên trước đây.</p>
-<h3 id="h37">Tài liệu (<code>/admin/documents</code>)</h3>
+<h3 id="h38">Tài liệu (<code>/admin/documents</code>)</h3>
 <p>Quản lý: Ban lãnh đạo, Quản trị hệ thống. Xem và tải về: mọi người có quyền xem.</p>
 <pre class="mermaid">flowchart LR
     L["Danh sách: lọc phần (Văn bản / Bản ghi) và loại"] --&gt;|Tải tài liệu lên| U["Trang tải lên: file PDF, phần, loại, tiêu đề*, ngày, liên quan, ghi chú"]
@@ -302,15 +321,15 @@
 <section id="f-van-hanh">
 <h2 class="file-title">Vận hành: nội dung cho trang công khai</h2>
 <p>Mọi người dùng admin xem; mọi chức vụ thêm/sửa/xóa. Nội dung <strong>chưa hiện ra trang công khai</strong> (trang công khai vẫn là "Sắp ra mắt").</p>
-<h3 id="h38">Mẫu chung: song ngữ và lịch đăng</h3>
+<h3 id="h39">Mẫu chung: song ngữ và lịch đăng</h3>
 <ul><li>Tiêu đề/nội dung có ô <strong>tiếng Việt</strong> và <strong>tiếng Anh</strong>; cần ít nhất một.</li><li><strong>Lịch đăng</strong>: Bản nháp / Đăng ngay / Hẹn giờ (giờ Việt Nam) → nhãn Bản nháp, Đã hẹn giờ, Đã đăng.</li></ul>
-<h3 id="h39">Bài viết, Mục vụ, Tài nguyên (trang biểu mẫu riêng, có ảnh/file)</h3>
+<h3 id="h40">Bài viết, Mục vụ, Tài nguyên (trang biểu mẫu riêng, có ảnh/file)</h3>
 <pre class="mermaid">flowchart LR
     L["Danh sách"] --&gt;|Thêm| N["Trang thêm: song ngữ, ảnh/file, lịch đăng"] --&gt; L
     L --&gt;|Bấm một dòng| E["Trang sửa"] --&gt;|Lưu| L
     E --&gt;|Xóa, hỏi lại; xóa cả ảnh/file| L</pre>
 <ul><li><strong>Bài viết</strong>: loại (Thông báo, Poster, Bài giảng, Nhạc), ảnh bìa; bản nháp ở trên.</li><li><strong>Mục vụ</strong>: tên, mô tả, ban phụ trách, thứ tự, ảnh.</li><li><strong>Tài nguyên</strong>: hai thẻ <strong>Bài giảng</strong> (người giảng, ngày, link https) và <strong>Sách</strong> (tác giả, link, PDF).</li></ul>
-<h3 id="h40">Trang chủ, Giới thiệu, Đến thăm, Liên hệ (<code>/admin/pages/...</code>)</h3>
+<h3 id="h41">Trang chủ, Giới thiệu, Đến thăm, Liên hệ (<code>/admin/pages/...</code>)</h3>
 <p>Mỗi trang là danh sách <strong>khối nội dung</strong>, thêm/sửa trong popup.</p>
 <pre class="mermaid">flowchart LR
     P["Trang (ví dụ Giới thiệu)"] --&gt;|"[+]"| A["Popup Thêm khối: tiêu đề, nội dung (Việt, Anh), thứ tự, hiện/ẩn"]
@@ -318,13 +337,13 @@
     P --&gt;|"[✎]"| E["Popup Sửa khối"] --&gt; P
     P --&gt;|"[Xóa], hỏi lại"| P</pre>
 <ul><li>Bảng khối: tên, thứ tự (nhỏ hiện trước), trạng thái (nhãn "Đang ẩn").</li><li><strong>Đến thăm</strong> có thêm khung <strong>Thông tin Hội Thánh</strong> ở trên (địa chỉ, giờ nhóm, điện thoại, email, link bản đồ, Facebook, YouTube) và nút Lưu. Một bộ duy nhất, sau này dùng cho Đến thăm, Liên hệ và chân trang.</li></ul>
-<h3 id="h41">Sự kiện (<code>/admin/events</code>)</h3>
+<h3 id="h42">Sự kiện (<code>/admin/events</code>)</h3>
 <p>Sự kiện công khai, <strong>khác Chương trình</strong> (không hiện ở Chương trình hay Lịch).</p>
 <ul><li>[+] mở popup: tên, mô tả (song ngữ), địa điểm, bắt đầu, kết thúc, <strong>Nổi bật ở trang chủ</strong>, lịch đăng.</li><li>Danh sách mới nhất trước, nhãn Bản nháp / Đã hẹn / Đã đăng và <strong>Nổi bật</strong>; mỗi dòng [✎] (popup), [Xóa].</li></ul>
 </section>
 <section id="f-chuc-nang-va-cai-dat">
 <h2 class="file-title">Chức năng và Cài đặt</h2>
-<h3 id="h42">Chức năng: các danh mục</h3>
+<h3 id="h43">Chức năng: các danh mục</h3>
 <p>Bốn danh mục, cùng một mẫu: danh sách → trang thêm / trang sửa → xóa có hỏi lại (chỉ khi chưa được dùng).</p>
 <div class="table"><table><thead><tr><th>Mục</th><th>Đường dẫn</th><th>Ai sửa</th><th>Xóa được khi</th></tr></thead><tbody><tr><td>Vai trò (cho Ban lãnh đạo)</td><td><code>/admin/functions/roles</code></td><td>Ban lãnh đạo, Quản trị hệ thống</td><td>chưa ai giữ vai trò</td></tr><tr><td>Danh mục ban ngành</td><td><code>/admin/functions/departments</code></td><td>Ban lãnh đạo, Quản trị hệ thống</td><td>ban chưa từng có thành viên, chương trình, đề nghị chi (nếu không thì lưu trữ)</td></tr><tr><td>Loại tài liệu</td><td><code>/admin/functions/document-types</code></td><td>Ban lãnh đạo, Quản trị hệ thống</td><td>chưa có tài liệu dùng</td></tr><tr><td>Loại chương trình</td><td><code>/admin/functions/plan-categories</code></td><td>người quản lý chương trình</td><td>chưa có chương trình dùng</td></tr></tbody></table></div>
 <pre class="mermaid">flowchart LR
@@ -333,7 +352,7 @@
     E --&gt;|Xóa, hỏi lại| X{"Đang được dùng?"}
     X --&gt;|Không| L
     X --&gt;|Có| M["Báo không xóa được, nói cần đổi gì trước"]</pre>
-<h3 id="h43">Cài đặt → Người dùng (<code>/admin/users</code>, chỉ Quản trị hệ thống)</h3>
+<h3 id="h44">Cài đặt → Người dùng (<code>/admin/users</code>, chỉ Quản trị hệ thống)</h3>
 <pre class="mermaid">flowchart TD
     L["Danh sách: họ tên, email, chức vụ, nhiệm vụ, trạng thái; lọc"] --&gt;|Mời người dùng| I["Trang mời: họ tên*, email*, ngôn ngữ, chức vụ*, nhiệm vụ"]
     I --&gt;|Gửi| L2["Danh sách: Đã mời (email mời được gửi)"]

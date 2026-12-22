@@ -47,3 +47,55 @@ export function formatPlanDate(iso: string, locale: string): string {
         year: "numeric",
     }).format(new Date(iso));
 }
+
+/**
+ * The time slot of a program frame item: "09:30–10:00", with the day in front when the item
+ * has one ("Wed 1/7 · 09:30–10:00"). Times come from Postgres as "hh:mm:ss".
+ */
+export function formatSlot(
+    slotDate: string | null,
+    startTime: string,
+    endTime: string | null,
+    locale: string,
+): string {
+    const time = formatSlotTime(startTime, endTime);
+    return slotDate ? `${formatSlotDay(slotDate, locale)} · ${time}` : time;
+}
+
+/** The times of a program frame item: "09:30–10:00", or "09:30" with no end. */
+export function formatSlotTime(startTime: string, endTime: string | null) {
+    const hhmm = (v: string) => v.slice(0, 5);
+    return endTime ? `${hhmm(startTime)}–${hhmm(endTime)}` : hhmm(startTime);
+}
+
+/** The day of a program frame item ("yyyy-mm-dd") as "Wed 1/7". */
+export function formatSlotDay(slotDate: string, locale: string) {
+    return new Intl.DateTimeFormat(tag(locale), {
+        timeZone: "UTC",
+        weekday: "short",
+        day: "numeric",
+        month: "numeric",
+    }).format(new Date(`${slotDate}T12:00:00Z`));
+}
+
+/**
+ * When a program runs, in Vietnam time: "20 Dec 2026, 19:30–21:30" for one day, else
+ * "20 Dec 2026, 09:00 – 21 Dec 2026, 17:00".
+ */
+export function formatPlanRange(
+    startsAt: string,
+    endsAt: string,
+    locale: string,
+): string {
+    const day = formatPlanDate(startsAt, locale);
+    if (day !== formatPlanDate(endsAt, locale))
+        return `${formatPlanTime(startsAt, locale)} – ${formatPlanTime(endsAt, locale)}`;
+    const time = (iso: string) =>
+        new Intl.DateTimeFormat(tag(locale), {
+            timeZone: EVENT_TIME_ZONE,
+            hour: "2-digit",
+            minute: "2-digit",
+            hourCycle: "h23",
+        }).format(new Date(iso));
+    return `${day}, ${time(startsAt)}–${time(endsAt)}`;
+}

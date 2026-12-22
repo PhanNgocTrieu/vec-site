@@ -16,6 +16,9 @@ flowchart TD
     P -->|Sửa| E["Trang Sửa"] -->|Lưu| P
     P -->|Xóa chương trình, hỏi lại| L
     P -->|"[+] Khung chương trình"| FR["Popup thêm phần chương trình"]
+    P -->|Xem chương trình| SH["Popup bản chương trình"]
+    SH -->|Tải ảnh| PNG["File PNG"]
+    SH -->|"In / PDF (tab mới)"| PR["Trang in → Lưu thành PDF"]
     P -->|"[+] Công việc"| TK["Popup thêm công việc"]
     P -->|Bấm tên công việc| TP["Trang công việc"]
 ```
@@ -45,7 +48,7 @@ Từ trên xuống:
 ├ Thực trạng                    │ Mục tiêu                                 ┤
 ├ Thông tin: trạng thái, bắt đầu, kết thúc, loại, PIC, đối tượng, địa chỉ, │
 │            mô tả, thanh tiến độ chung                                    ┤
-├ Khung chương trình · n                                              [+]  ┤
+├ Khung chương trình · n                          [Xem chương trình] [+]  ┤
 │  Thời gian │ Phần chương trình (chi tiết bên dưới) │ PIC │ Ghi chú │ ✎ Xóa │
 ├ Công việc · n                                                       [+]  ┤
 │  ▸ Tên │ Hạn │ PIC │ Tiến độ │ Việc nhỏ ✎ Xóa                              │
@@ -60,6 +63,31 @@ Thứ tự diễn ra của chương trình (ví dụ Retreat: Phá băng → Há
 - Popup thêm/sửa: **Thời gian** (Bắt đầu*, Kết thúc, Ngày: chỉ dùng cho chương trình nhiều ngày), **Phần chương trình***, **Chi tiết** (nội dung: chơi gì, chơi ra sao…), **PIC**, **Ghi chú**.
 - Lỗi trong popup: thiếu giờ bắt đầu, thiếu phần chương trình, kết thúc trước bắt đầu. Popup không đóng cho tới khi lưu được.
 - Điện thoại: mỗi dòng là một thẻ (thời gian, tên, chi tiết, PIC, ghi chú, nút).
+
+### Bản chương trình (popup "Xem chương trình")
+
+Bản trình bày gọn để đọc, in hoặc gửi cho người tham gia. Mọi người xem được chương trình đều mở được.
+
+```
+┌ VISION ENGLISH CHURCH · CHƯƠNG TRÌNH                     ┐
+│ Tên chương trình (to)                                    │
+│ ════════════════ (gạch vàng)                             │
+│ Thời gian   20 thg 12, 2026, 19:30–21:30                 │
+│ Địa điểm    …                                            │
+│ Mục tiêu    …                                            │
+│ Trình tự chương trình                                    │
+│  T6, 13/3     Phá băng                                   │
+│  08:00–08:30  chi tiết…                                  │
+│               PIC: … · Ghi chú: …                        │
+│ ┌ Liên hệ khi cần: tên PIC · điện thoại · email ┐        │
+│                              [Tải ảnh] [In / PDF]        │
+└──────────────────────────────────────────────────────────┘
+```
+
+- **Thời gian**: chương trình trong một ngày chỉ ghi ngày một lần; nhiều ngày thì ghi đủ hai mốc.
+- **Liên hệ khi cần**: PIC của chương trình; điện thoại và email lấy từ hồ sơ tín hữu gắn với tài khoản PIC (không gắn thì chỉ tên; chưa có PIC thì có câu nhắc).
+- **Tải ảnh**: tải file PNG (chiều cao theo nội dung) mang tên chương trình, cùng nội dung với popup.
+- **In / PDF**: mở `/admin/plans/[id]/print` ở tab mới, có nút **Về trang chương trình** và **In**; khi in, menu, thanh trên và các nút ẩn đi. Chọn "Lưu thành PDF" trong cửa sổ in.
 
 ### Công việc
 

@@ -1950,6 +1950,23 @@
                 "picId": "PIC",
                 "note": "Ghi chú"
             }
+        },
+        "sheet": {
+            "open": "Xem chương trình",
+            "heading": "Bản chương trình",
+            "name": "Chương trình",
+            "when": "Thời gian",
+            "address": "Địa điểm",
+            "goal": "Mục tiêu",
+            "frame": "Trình tự chương trình",
+            "contact": "Liên hệ khi cần",
+            "noContact": "Chương trình này chưa có PIC.",
+            "noItems": "Chưa có khung chương trình.",
+            "image": "Tải ảnh",
+            "pdf": "In / PDF",
+            "back": "Về trang chương trình",
+            "printHint": "Trong cửa sổ in, chọn \"Lưu thành PDF\" để lưu file PDF.",
+            "print": "In"
         }
     },
     "PlanCategories": {

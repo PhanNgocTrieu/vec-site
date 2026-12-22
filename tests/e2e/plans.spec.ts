@@ -392,3 +392,66 @@ test("a program has a situation and a goal at the top, and a program frame manag
         );
     }
 });
+
+test("the program sheet popup shows the running order and saves as an image or a PDF", async ({
+    page,
+    context,
+    request,
+    baseURL,
+}, testInfo) => {
+    // Seeded (fake-data/seed): one program frame item, and a PIC.
+    const planId = "99999999-0000-4000-8000-000000000203";
+    await signInAs(context, fakeUsers.sysadmin, baseURL!);
+    await page.goto(`/admin/plans/${planId}`);
+    await hydrated(page, "main button[data-sheet-open]");
+    await page.getByRole("button", { name: "View program" }).click();
+
+    const dialog = page.getByRole("dialog", { name: "Program sheet" });
+    const sheet = dialog.locator("[data-program-sheet]");
+    await expect(
+        sheet.getByRole("heading", { name: "Worship team night (fake)" }),
+    ).toBeVisible();
+    await expect(sheet).toContainText("Date & time");
+    await expect(sheet).toContainText("Fake church room");
+    await expect(sheet.locator("[data-sheet-item]")).toHaveCount(1);
+    await expect(sheet.locator("[data-sheet-item]")).toContainText(
+        "19:30–20:30",
+    );
+    await expect(sheet.locator("[data-sheet-item]")).toContainText(
+        "Worship (fake)",
+    );
+    await expect(sheet.locator("[data-sheet-contact]")).toContainText(
+        "Fake Staff No Responsibility",
+    );
+
+    // Image: a PNG file named after the program.
+    const imageHref = await dialog
+        .getByRole("link", { name: "Download image" })
+        .getAttribute("href");
+    const image = await page.request.get(imageHref!);
+    expect(image.status()).toBe(200);
+    expect(image.headers()["content-type"]).toBe("image/png");
+    expect(image.headers()["content-disposition"]).toContain("attachment");
+    const png = await image.body();
+    expect(png.subarray(1, 4).toString()).toBe("PNG");
+    await testInfo.attach("program-sheet.png", {
+        body: png,
+        contentType: "image/png",
+    });
+
+    // PDF: the print page opens in a new tab, without the menu when printed.
+    const printLink = dialog.getByRole("link", { name: "Print / PDF" });
+    await expect(printLink).toHaveAttribute("target", "_blank");
+    await page.goto((await printLink.getAttribute("href"))!);
+    await expect(
+        page.getByRole("heading", {
+            level: 1,
+            name: "Worship team night (fake)",
+        }),
+    ).toBeVisible();
+    await expect(page.getByRole("button", { name: "Print" })).toBeVisible();
+
+    // The image is for signed-in admins only.
+    const anonymous = await request.get(imageHref!, { maxRedirects: 0 });
+    expect(anonymous.headers()["content-type"]).not.toBe("image/png");
+});
