@@ -1831,6 +1831,7 @@ export type Database = {
                     consent_on: string;
                     email: string;
                     faith: string;
+                    faithful: boolean;
                     full_name: string;
                     gender: string;
                     groups: Json;

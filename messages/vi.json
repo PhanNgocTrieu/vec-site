@@ -532,7 +532,9 @@
             "name": "Họ tên",
             "phone": "Điện thoại",
             "email": "Email",
-            "groups": "Nhóm"
+            "groups": "Nhóm",
+            "faithful": "Trung tín",
+            "consent": "Đồng ý"
         },
         "empty": "Danh sách chưa có ai.",
         "emptyFiltered": "Không có ai khớp bộ lọc.",
@@ -656,6 +658,12 @@
             "address": "Địa chỉ",
             "education": "Học vấn và công việc",
             "other": "Khác"
+        },
+        "list": {
+            "faithfulYes": "Có",
+            "faithfulNo": "Không",
+            "consentYes": "Đã xác nhận",
+            "consentNo": "Chưa xác nhận"
         }
     },
     "PersonPicker": {

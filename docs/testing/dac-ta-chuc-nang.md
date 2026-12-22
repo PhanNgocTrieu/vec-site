@@ -107,7 +107,7 @@ Mọi người dùng, mở bằng tên ở cuối menu hoặc thao tác nhanh tr
 
 ### 4.4 Tín hữu (Quản lý)
 
-- Danh sách: Họ tên, Điện thoại, Email, Nhóm. **Tìm** theo tên, số điện thoại, email; **gõ không dấu cũng tìm được**. **Lọc thêm**: Đức tin (Tín hữu/Thân hữu), Sinh hoạt (Đang sinh hoạt/Đã chuyển đi/Đã qua đời), Giới tính, Nhóm, chỉ người chưa xác nhận đồng ý. Phân trang.
+- Danh sách: Họ tên, Điện thoại, Email, Nhóm, **Trung tín** (Có / Không / —), **Đồng ý** (Đã xác nhận / Chưa xác nhận). **Tìm** theo tên, số điện thoại, email; **gõ không dấu cũng tìm được**. **Lọc thêm**: Đức tin (Tín hữu/Thân hữu), Sinh hoạt (Đang sinh hoạt/Đã chuyển đi/Đã qua đời), Giới tính, Nhóm, chỉ người chưa xác nhận đồng ý. Phân trang.
 - **Thêm người**: Họ tên (bắt buộc, ít nhất 2 ký tự), Tên gọi khác, Đức tin (bắt buộc), Sinh hoạt, Giới tính, Ngày sinh (không ở tương lai), Điện thoại (ít nhất 8 chữ số), Email, Địa chỉ, Ghi chú, ô xác nhận đồng ý cung cấp thông tin.
 - **Bố cục form** (2026-12-22): cùng 6 nhóm với hồ sơ: Thông tin cá nhân, Liên hệ, Địa chỉ, Đời sống hội thánh, Học vấn và công việc, Khác.
 - **Thông tin chi tiết** (thêm 2026-12-21, đều không bắt buộc): Dân tộc, Báp-têm (Đã/Chưa), Trung tín, Ngày tham gia Vision, Hội thánh trước đây, Hôn nhân (Độc thân/Đã kết hôn) và Ngày kết hôn, Thôn, Xã, Huyện, Tỉnh, Chuyên ngành, Trường, Nghề nghiệp. Ô chưa điền hiện dấu "-" trong hồ sơ.

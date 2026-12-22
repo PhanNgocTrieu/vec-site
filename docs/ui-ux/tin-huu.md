@@ -21,7 +21,7 @@ flowchart TD
 
 ### Danh sách
 
-- Cột: Họ tên, Điện thoại, Email, Nhóm. Mặc định chỉ người **đang sinh hoạt**.
+- Cột: Họ tên, Điện thoại, Email, Nhóm, **Trung tín** (nhãn Có / Không, "—" khi chưa điền), **Đồng ý** (nhãn Đã xác nhận / Chưa xác nhận). Điện thoại: các cột thành dòng trong thẻ. Mặc định chỉ người **đang sinh hoạt**.
 - **Tìm** theo tên, điện thoại, email (gõ không dấu được). **Lọc thêm**: Đức tin, Sinh hoạt, Giới tính, Nhóm, chỉ người chưa xác nhận đồng ý. Phân trang. Bộ lọc nằm trên địa chỉ trang (chia sẻ được, nút Back giữ bộ lọc).
 - Nút **Thêm người** ở đầu trang (người quản lý).
 
