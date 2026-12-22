@@ -420,9 +420,12 @@ test("the program sheet popup shows the running order and saves as an image or a
     await expect(sheet.locator("[data-sheet-item]")).toContainText(
         "Worship (fake)",
     );
-    await expect(sheet.locator("[data-sheet-pic]")).toHaveText(
-        /Fake Staff No Responsibility/,
-    );
+    await expect(
+        sheet.locator('[data-sheet-cell="details"]:visible'),
+    ).toContainText("Full band.");
+    await expect(
+        sheet.locator('[data-sheet-cell="picId"]:visible'),
+    ).toContainText("Fake Staff No Responsibility");
     await expect(sheet.locator("[data-sheet-contact]")).toContainText(
         "Fake Staff No Responsibility",
     );
@@ -453,6 +456,12 @@ test("the program sheet popup shows the running order and saves as an image or a
         }),
     ).toBeVisible();
     await expect(page.getByRole("button", { name: "Print" })).toBeVisible();
+    await hydrated(page, "main button:not([aria-label])");
+    // Printed on A4 landscape (842 × 595 points).
+    const pdf = (await page.pdf({ preferCSSPageSize: true })).toString(
+        "latin1",
+    );
+    expect(pdf).toMatch(/MediaBox\s*\[\s*0 0 841\.\d+ 594\.\d+/);
 
     // The image is for signed-in admins only.
     const anonymous = await request.get(imageHref!, { maxRedirects: 0 });

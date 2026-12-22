@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { ImageResponse } from "next/og";
 import { z } from "zod";
@@ -7,12 +8,19 @@ import { createClient } from "@/lib/supabase/server";
 import { adminColors, brandColors } from "@/styles/brand-colors";
 import { loadProgramSheet } from "../../sheet";
 
-const WIDTH = 1200;
-const PAD = 64;
+// A4 landscape at 150 dpi (1754 × 1240); a long program makes the image taller.
+const WIDTH = 1754;
+const MIN_HEIGHT = 1240;
+const PAD = 72;
 const INNER = WIDTH - 2 * PAD;
-const LABEL_W = 290;
-const SLOT_W = 210;
+const LABEL_W = 300;
+const GAP = 28;
+// Running order columns: time, item, details, PIC, note (details takes what is left).
+const SLOT_W = 190;
+const ITEM_W = 320;
 const PIC_W = 230;
+const NOTE_W = 320;
+const DETAILS_W = INNER - SLOT_W - ITEM_W - PIC_W - NOTE_W - 4 * GAP;
 
 /**
  * Lines a text takes in a box (a generous estimate: the renderer needs the image height
@@ -25,9 +33,17 @@ function lines(text: string, width: number, size: number): number {
         .reduce((n, p) => n + Math.max(1, Math.ceil(p.length / perLine)), 0);
 }
 
+const col = (width: number, style: CSSProperties = {}): CSSProperties => ({
+    display: "flex",
+    flexDirection: "column",
+    width,
+    flexShrink: 0,
+    ...style,
+});
+
 /**
- * The program sheet as a PNG image to save or send (plans.view): the same content as the
- * "View program" popup. Never cached.
+ * The program sheet as a PNG image to save or send (plans.view), in landscape: the same
+ * content as the "View program" popup. Never cached.
  */
 export async function GET(
     _request: Request,
@@ -55,41 +71,54 @@ export async function GET(
               .filter(Boolean)
               .join(" · ")
         : t("sheet.noContact");
-    const meta = (item: (typeof sheet.items)[number]) =>
-        item.note ? `${t("frame.fields.note")}: ${item.note}` : "";
 
     // Height, from the same sizes as the layout below.
-    const itemW = INNER - SLOT_W - PIC_W - 48;
-    const headerH = 48 + 30 + 12 + lines(sheet.title, INNER, 46) * 56 + 48;
+    const headerH = 44 + 30 + 12 + lines(sheet.title, INNER, 50) * 60 + 44;
     const infoH = info.reduce(
-        (h, [, v]) => h + lines(v, INNER - LABEL_W, 24) * 35 + 14,
+        (h, [, v]) => h + lines(v, INNER - LABEL_W, 24) * 35 + 12,
         0,
     );
     const itemsH = sheet.items.length
-        ? sheet.items.reduce((h, item) => {
-              const m = meta(item);
-              const text =
-                  lines(item.title, itemW, 26) * 36 +
-                  (item.details ? lines(item.details, itemW, 22) * 32 + 6 : 0) +
-                  (m ? lines(m, itemW, 20) * 29 + 6 : 0);
-              return (
+        ? 46 +
+          sheet.items.reduce(
+              (h, item) =>
                   h +
-                  32 +
+                  30 +
                   Math.max(
-                      text,
                       item.day ? 66 : 33,
+                      lines(item.title, ITEM_W, 24) * 33,
+                      lines(item.details || "-", DETAILS_W, 22) * 32,
                       lines(item.pic || "-", PIC_W, 22) * 32,
-                  )
-              );
-          }, 0)
+                      lines(item.note || "-", NOTE_W, 22) * 32,
+                  ),
+              0,
+          )
         : 40;
     const contactH = 40 + 34 + lines(contact, INNER - 48, 24) * 35;
     const height = Math.min(
         12000,
-        Math.ceil(
-            headerH + 40 + infoH + 40 + 50 + 44 + itemsH + 40 + contactH + PAD,
+        Math.max(
+            MIN_HEIGHT,
+            Math.ceil(
+                headerH + 36 + infoH + 36 + 50 + itemsH + 36 + contactH + PAD,
+            ),
         ),
     );
+
+    const text = (size: number, style: CSSProperties = {}): CSSProperties => ({
+        display: "flex",
+        fontSize: size,
+        lineHeight: 1.45,
+        whiteSpace: "pre-wrap",
+        ...style,
+    });
+    const heads: [string, number][] = [
+        [t("frame.fields.slot"), SLOT_W],
+        [t("frame.fields.title"), ITEM_W],
+        [t("frame.fields.details"), DETAILS_W],
+        [t("frame.fields.picId"), PIC_W],
+        [t("frame.fields.note"), NOTE_W],
+    ];
 
     const image = new ImageResponse(
         <div
@@ -108,7 +137,7 @@ export async function GET(
                     display: "flex",
                     flexDirection: "column",
                     gap: 12,
-                    padding: `48px ${PAD}px`,
+                    padding: `44px ${PAD}px`,
                     background: brandColors.navy,
                     borderBottom: `8px solid ${brandColors.gold}`,
                     color: brandColors.onDark,
@@ -129,7 +158,7 @@ export async function GET(
                 <div
                     style={{
                         display: "flex",
-                        fontSize: 46,
+                        fontSize: 50,
                         fontWeight: 700,
                         lineHeight: 1.2,
                     }}
@@ -142,44 +171,29 @@ export async function GET(
                 style={{
                     display: "flex",
                     flexDirection: "column",
-                    gap: 40,
-                    padding: `40px ${PAD}px ${PAD}px`,
+                    gap: 36,
+                    padding: `36px ${PAD}px ${PAD}px`,
                 }}
             >
                 <div
                     style={{
                         display: "flex",
                         flexDirection: "column",
-                        gap: 14,
+                        gap: 12,
                     }}
                 >
                     {info.map(([label, value]) => (
-                        <div
-                            key={label}
-                            style={{
-                                display: "flex",
-                                fontSize: 24,
-                                lineHeight: 1.45,
-                            }}
-                        >
+                        <div key={label} style={{ display: "flex" }}>
                             <div
-                                style={{
-                                    display: "flex",
-                                    width: LABEL_W,
-                                    flexShrink: 0,
+                                style={col(LABEL_W, {
+                                    fontSize: 24,
                                     fontWeight: 700,
                                     color: adminColors.inkMuted,
-                                }}
+                                })}
                             >
                                 {label}
                             </div>
-                            <div
-                                style={{
-                                    display: "flex",
-                                    width: INNER - LABEL_W,
-                                    whiteSpace: "pre-wrap",
-                                }}
-                            >
+                            <div style={text(24, { width: INNER - LABEL_W })}>
                                 {value}
                             </div>
                         </div>
@@ -199,145 +213,108 @@ export async function GET(
                     >
                         {t("sheet.frame")}
                     </div>
-                    {sheet.items.length > 0 && (
+                    {sheet.items.length === 0 ? (
                         <div
-                            style={{
-                                display: "flex",
-                                gap: 24,
-                                padding: "12px 0",
-                                fontSize: 18,
-                                fontWeight: 700,
-                                letterSpacing: 1,
-                                textTransform: "uppercase",
-                                color: adminColors.inkMuted,
-                                borderBottom: `1px solid ${adminColors.line}`,
-                            }}
-                        >
-                            <div style={{ display: "flex", width: SLOT_W }}>
-                                {t("frame.fields.slot")}
-                            </div>
-                            <div style={{ display: "flex", width: itemW }}>
-                                {t("frame.fields.title")}
-                            </div>
-                            <div style={{ display: "flex", width: PIC_W }}>
-                                {t("frame.fields.picId")}
-                            </div>
-                        </div>
-                    )}
-                    {sheet.items.length === 0 && (
-                        <div
-                            style={{
-                                display: "flex",
+                            style={text(22, {
                                 paddingTop: 16,
-                                fontSize: 22,
                                 color: adminColors.inkMuted,
-                            }}
+                            })}
                         >
                             {t("sheet.noItems")}
                         </div>
-                    )}
-                    {sheet.items.map((item) => {
-                        const m = meta(item);
-                        return (
-                            <div
-                                key={item.id}
-                                style={{
-                                    display: "flex",
-                                    gap: 24,
-                                    padding: "16px 0",
-                                    borderBottom: `1px solid ${adminColors.line}`,
-                                }}
-                            >
+                    ) : (
+                        <div
+                            style={{
+                                display: "flex",
+                                gap: GAP,
+                                padding: "12px 0",
+                                background: adminColors.surfaceMuted,
+                                borderBottom: `1px solid ${adminColors.line}`,
+                            }}
+                        >
+                            {heads.map(([label, width]) => (
                                 <div
-                                    style={{
-                                        display: "flex",
-                                        flexDirection: "column",
-                                        width: SLOT_W,
-                                        flexShrink: 0,
-                                        fontSize: 24,
-                                        lineHeight: 1.35,
-                                    }}
-                                >
-                                    {item.day && (
-                                        <div
-                                            style={{
-                                                display: "flex",
-                                                color: adminColors.inkMuted,
-                                            }}
-                                        >
-                                            {item.day}
-                                        </div>
-                                    )}
-                                    <div
-                                        style={{
-                                            display: "flex",
-                                            fontWeight: 700,
-                                            color: brandColors.navy,
-                                        }}
-                                    >
-                                        {item.time}
-                                    </div>
-                                </div>
-                                <div
-                                    style={{
-                                        display: "flex",
-                                        flexDirection: "column",
-                                        gap: 6,
-                                        width: itemW,
-                                    }}
-                                >
-                                    <div
-                                        style={{
-                                            display: "flex",
-                                            fontSize: 26,
-                                            fontWeight: 700,
-                                            lineHeight: 1.35,
-                                            color: brandColors.navy,
-                                        }}
-                                    >
-                                        {item.title}
-                                    </div>
-                                    {item.details && (
-                                        <div
-                                            style={{
-                                                display: "flex",
-                                                fontSize: 22,
-                                                lineHeight: 1.45,
-                                                whiteSpace: "pre-wrap",
-                                            }}
-                                        >
-                                            {item.details}
-                                        </div>
-                                    )}
-                                    {m && (
-                                        <div
-                                            style={{
-                                                display: "flex",
-                                                fontSize: 20,
-                                                lineHeight: 1.45,
-                                                color: adminColors.inkMuted,
-                                                whiteSpace: "pre-wrap",
-                                            }}
-                                        >
-                                            {m}
-                                        </div>
-                                    )}
-                                </div>
-                                <div
-                                    style={{
-                                        display: "flex",
-                                        width: PIC_W,
-                                        flexShrink: 0,
-                                        fontSize: 22,
+                                    key={label}
+                                    style={col(width, {
+                                        fontSize: 18,
                                         fontWeight: 700,
-                                        lineHeight: 1.45,
+                                        letterSpacing: 1,
+                                        textTransform: "uppercase",
+                                        color: adminColors.inkMuted,
+                                    })}
+                                >
+                                    {label}
+                                </div>
+                            ))}
+                        </div>
+                    )}
+                    {sheet.items.map((item) => (
+                        <div
+                            key={item.id}
+                            style={{
+                                display: "flex",
+                                gap: GAP,
+                                padding: "15px 0",
+                                borderBottom: `1px solid ${adminColors.line}`,
+                            }}
+                        >
+                            <div
+                                style={col(SLOT_W, {
+                                    fontSize: 24,
+                                    lineHeight: 1.35,
+                                })}
+                            >
+                                {item.day && (
+                                    <div
+                                        style={{
+                                            display: "flex",
+                                            color: adminColors.inkMuted,
+                                        }}
+                                    >
+                                        {item.day}
+                                    </div>
+                                )}
+                                <div
+                                    style={{
+                                        display: "flex",
+                                        fontWeight: 700,
+                                        color: brandColors.navy,
                                     }}
                                 >
-                                    {item.pic || "-"}
+                                    {item.time}
                                 </div>
                             </div>
-                        );
-                    })}
+                            <div
+                                style={col(ITEM_W, {
+                                    fontSize: 24,
+                                    fontWeight: 700,
+                                    lineHeight: 1.35,
+                                    color: brandColors.navy,
+                                })}
+                            >
+                                {item.title}
+                            </div>
+                            <div style={text(22, { width: DETAILS_W })}>
+                                {item.details || "-"}
+                            </div>
+                            <div
+                                style={text(22, {
+                                    width: PIC_W,
+                                    fontWeight: 700,
+                                })}
+                            >
+                                {item.pic || "-"}
+                            </div>
+                            <div
+                                style={text(22, {
+                                    width: NOTE_W,
+                                    color: adminColors.inkMuted,
+                                })}
+                            >
+                                {item.note || "-"}
+                            </div>
+                        </div>
+                    ))}
                 </div>
 
                 <div
@@ -360,15 +337,7 @@ export async function GET(
                     >
                         {t("sheet.contact")}
                     </div>
-                    <div
-                        style={{
-                            display: "flex",
-                            fontSize: 24,
-                            lineHeight: 1.45,
-                        }}
-                    >
-                        {contact}
-                    </div>
+                    <div style={text(24)}>{contact}</div>
                 </div>
             </div>
         </div>,

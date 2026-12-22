@@ -1,5 +1,10 @@
 import { getTranslations } from "next-intl/server";
+import { cn } from "@/lib/utils";
 import type { ProgramSheetData } from "./sheet";
+
+/** The running order columns from a tablet up: time, item, details, PIC, note. */
+const COLUMNS =
+    "gap-x-4 md:grid-cols-[7rem_minmax(0,1fr)_minmax(0,1.6fr)_8rem_minmax(0,1fr)]";
 
 /**
  * The program sheet: a clean page to read, print or share. Church name, program name, date
@@ -26,6 +31,27 @@ export async function ProgramSheet({
         [t("sheet.goal"), sheet.goal],
     ];
     const contact = sheet.contact;
+    /** A cell of the running order; on a phone it says what it is ("PIC: …"). */
+    const cell = (
+        field: "details" | "picId" | "note",
+        value: string | null,
+        strong = false,
+    ) => (
+        <p
+            data-sheet-cell={field}
+            className={cn(
+                "break-words whitespace-pre-wrap",
+                !value && "max-md:hidden",
+            )}
+        >
+            <span className="text-ink-muted md:sr-only">
+                {t(`frame.fields.${field}`)}:{" "}
+            </span>
+            <span className={cn(strong && "font-semibold")}>
+                {value || "-"}
+            </span>
+        </p>
+    );
 
     return (
         <article data-program-sheet className="flex flex-col gap-5">
@@ -72,17 +98,25 @@ export async function ProgramSheet({
                     <ol className="border-line flex flex-col border-t">
                         <li
                             aria-hidden
-                            className="text-ink-muted border-line hidden gap-x-4 border-b py-2 text-xs font-semibold tracking-wide uppercase sm:grid sm:grid-cols-[9rem_1fr_10rem]"
+                            className={cn(
+                                COLUMNS,
+                                "text-ink-muted border-line hidden border-b py-2 text-xs font-semibold tracking-wide uppercase md:grid",
+                            )}
                         >
                             <span>{t("frame.fields.slot")}</span>
                             <span>{t("frame.fields.title")}</span>
+                            <span>{t("frame.fields.details")}</span>
                             <span>{t("frame.fields.picId")}</span>
+                            <span>{t("frame.fields.note")}</span>
                         </li>
                         {sheet.items.map((item) => (
                             <li
                                 key={item.id}
                                 data-sheet-item
-                                className="border-line grid gap-x-4 gap-y-1 border-b py-3 text-sm sm:grid-cols-[9rem_1fr_10rem]"
+                                className={cn(
+                                    COLUMNS,
+                                    "border-line grid gap-y-1 border-b py-3 text-sm",
+                                )}
                             >
                                 <span className="tabular flex flex-col">
                                     {item.day && (
@@ -94,30 +128,12 @@ export async function ProgramSheet({
                                         {item.time}
                                     </span>
                                 </span>
-                                <div className="flex min-w-0 flex-col gap-1">
-                                    <span className="text-heading font-semibold break-words">
-                                        {item.title}
-                                    </span>
-                                    {item.details && (
-                                        <p className="break-words whitespace-pre-wrap">
-                                            {item.details}
-                                        </p>
-                                    )}
-                                    {item.note && (
-                                        <p className="text-ink-muted break-words whitespace-pre-wrap">
-                                            {t("frame.fields.note")}:{" "}
-                                            {item.note}
-                                        </p>
-                                    )}
-                                </div>
-                                <span data-sheet-pic className="break-words">
-                                    <span className="text-ink-muted sm:sr-only">
-                                        {t("frame.fields.picId")}:{" "}
-                                    </span>
-                                    <span className="font-semibold">
-                                        {item.pic || "-"}
-                                    </span>
+                                <span className="text-heading font-semibold break-words">
+                                    {item.title}
                                 </span>
+                                {cell("details", item.details)}
+                                {cell("picId", item.pic, true)}
+                                {cell("note", item.note)}
                             </li>
                         ))}
                     </ol>
