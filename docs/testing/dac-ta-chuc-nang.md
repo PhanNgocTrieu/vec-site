@@ -158,7 +158,9 @@ Tài chính là **một mục** trong menu (Quản lý → Tài chính). Các tr
 - **Thành viên**: Thêm thành viên (tìm người, chọn vai trò Trưởng/Phó/Thành viên; người đã ở trong nhóm thì đổi vai trò), **Gỡ** khỏi nhóm (có hỏi lại; lưu vào "Thành viên trước đây"). Một người ở bao nhiêu nhóm cũng được. Nhóm chưa có Trưởng có cảnh báo.
 - **Lưu trữ nhóm**: chỉ khi đã gỡ hết thành viên; nhóm lưu trữ không nhận thêm người, ẩn khỏi danh sách (xem ở bộ lọc "Đã lưu trữ"), **Dùng lại** được.
 
-### 4.8 Kế hoạch (Plans, Quản lý)
+### 4.8 Chương trình (Programs, trước đây gọi là Kế hoạch; Quản lý)
+
+Từ 2026-12-22 mọi chữ "Kế hoạch / Plan" trên giao diện đổi thành "Chương trình / Program" (đường dẫn vẫn là `/admin/plans`).
 
 Trang có hai tab: **Tổng quan** và **Danh sách**.
 
@@ -166,6 +168,8 @@ Trang có hai tab: **Tổng quan** và **Danh sách**.
 - **Danh sách**: bảng kế hoạch (tên và loại, bắt đầu, kết thúc, PIC, trạng thái) và nút **Sửa / Xóa** (người có quyền quản lý). Lọc theo **loại** và **trạng thái**, sắp theo **hạn (kết thúc)**, **bắt đầu** hoặc **tên**; nút Áp dụng / Bỏ lọc.
 - **Thêm / sửa kế hoạch**: Tên (bắt buộc), Mô tả, Bắt đầu và Kết thúc (bắt buộc, kết thúc không trước bắt đầu; kế hoạch một ngày thì cùng ngày, giờ khác nhau), Địa chỉ, Đối tượng (gõ tay), Loại (chọn), PIC (chọn, không bắt buộc). **Không có trường trạng thái**: trạng thái chỉ có Chưa làm / Đang làm / Xong, tự tính từ các công việc (0% hoặc chưa có công việc = Chưa làm, 100% = Xong, còn lại = Đang làm).
 - **Loại kế hoạch** thêm/sửa/xóa ở **Chức năng → Loại kế hoạch**; loại đang có kế hoạch dùng thì không xóa được.
+- **Thực trạng và Mục tiêu**: hai ô chữ trong form thêm/sửa; hiện thành hai khung ở **đầu trang** chương trình ("-" khi trống).
+- **Khung chương trình** (trang chương trình, dưới phần thông tin): bảng Thời gian (ngày nếu có, giờ bắt đầu–kết thúc), Phần chương trình (kèm chi tiết bên dưới), PIC, Ghi chú; sắp theo ngày rồi giờ. Nút **+** mở cửa sổ thêm (giờ bắt đầu và phần chương trình bắt buộc; giờ kết thúc không trước giờ bắt đầu), nút bút chì sửa, nút **Xóa** có hỏi lại. Người chỉ có quyền xem không thấy các nút.
 - **Trang kế hoạch**: thông tin, trạng thái, tiến độ chung và **bảng công việc**: tên, hạn, PIC, tiến độ (tính từ việc nhỏ). Mỗi dòng có mũi tên **xổ xuống các việc nhỏ**, nút **Việc nhỏ** (thêm việc nhỏ ngay trong bảng), **Sửa** và **Xóa** công việc. Bấm tên công việc để mở trang của nó (ghi chú vấn đề cần thảo luận, trạng thái, việc nhỏ). Thêm công việc: bấm nút **+** ở góc phải khung Công việc, một **cửa sổ** hiện ra với Tên, Mô tả, Hạn, PIC (không bắt buộc); lưu xong cửa sổ tự đóng. Nút **Xóa kế hoạch** nằm ngay cạnh nút **Sửa** ở đầu trang. Mọi thao tác thêm, sửa, xóa đều qua nút (thêm và sửa mở cửa sổ, xóa có hỏi lại).
 - Việc nhỏ: có thể giao cho bất kỳ tín hữu đang sinh hoạt (không cần tài khoản). Người được giao không cập nhật; **PIC cập nhật**.
 - Ai có quyền xem thì xem được; Head Unit, Core Team Leader, Core Team thêm/sửa/xóa kế hoạch và công việc; PIC sửa tiến độ, ghi chú và việc nhỏ của công việc mình. Xóa có hỏi lại.

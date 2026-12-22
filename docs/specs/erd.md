@@ -168,6 +168,7 @@ erDiagram
 erDiagram
     PLAN_CATEGORIES |o--o{ PLANS : "restrict"
     PLANS ||--o{ PLAN_TASKS : "cascade"
+    PLANS ||--o{ PLAN_PROGRAM_ITEMS : "cascade"
     PLAN_TASKS ||--o{ PLAN_SUBTASKS : "cascade"
     PEOPLE |o--o{ PLAN_SUBTASKS : "assignee_id, set null"
     PROFILES |o--o{ PLANS : "pic_id, created_by"
@@ -190,6 +191,8 @@ erDiagram
         uuid id PK
         text title "1 ten, toi da 150"
         text description
+        text situation "thuc trang"
+        text goal "muc tieu"
         text address
         text object "doi tuong, chu tu go"
         uuid category_id FK
@@ -203,6 +206,17 @@ erDiagram
         text name_en
         text name_vi
         int sort_order
+    }
+    PLAN_PROGRAM_ITEMS {
+        uuid id PK
+        uuid plan_id FK
+        date slot_date "tuy chon, chuong trinh nhieu ngay"
+        time start_time
+        time end_time "tuy chon"
+        text title "phan chuong trinh"
+        text details
+        uuid pic_id FK "profiles"
+        text note
     }
     PLAN_TASKS {
         uuid id PK

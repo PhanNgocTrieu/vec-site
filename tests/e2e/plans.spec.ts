@@ -23,12 +23,12 @@ test("a plan manager adds a plan with a task and subtasks; the PIC's progress sh
         await signInAs(context, fakeUsers.sysadmin, baseURL!);
         await page.goto("/admin/plans?year=2030");
         await expect(
-            page.getByRole("heading", { level: 1, name: "Plans" }),
+            page.getByRole("heading", { level: 1, name: "Programs" }),
         ).toBeVisible();
-        await expect(page.getByText("No plans in 2030.")).toBeVisible();
-        await page.getByRole("link", { name: "Add plan" }).click();
+        await expect(page.getByText("No programs in 2030.")).toBeVisible();
+        await page.getByRole("link", { name: "Add program" }).click();
         await hydrated(page, "main form");
-        const form = page.getByRole("form", { name: "Add plan" });
+        const form = page.getByRole("form", { name: "Add program" });
         await form.getByLabel("Title", { exact: true }).fill(title);
         await form.getByLabel("Category").selectOption({ label: "Worship" });
         await form.getByLabel("Object (who it is for)").fill("Whole church");
@@ -37,13 +37,13 @@ test("a plan manager adds a plan with a task and subtasks; the PIC's progress sh
         // The end before the start is refused.
         await form.getByLabel("Ends", { exact: true }).fill("01/05/2030");
         await form.getByLabel("Ends, time", { exact: true }).fill("10:00");
-        await form.getByRole("button", { name: "Add plan" }).click();
+        await form.getByRole("button", { name: "Add program" }).click();
         await expect(form).toContainText("The end is before the start.");
         await form.getByLabel("Ends", { exact: true }).fill("30/06/2030");
         // A typed date counts once the field is left.
         await form.getByLabel("Ends", { exact: true }).press("Tab");
-        await form.getByRole("button", { name: "Add plan" }).click();
-        await expect(page.getByText("Plan added.")).toBeVisible();
+        await form.getByRole("button", { name: "Add program" }).click();
+        await expect(page.getByText("Program added.")).toBeVisible();
         await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
 
         // A task with its PIC.
@@ -138,8 +138,8 @@ test("a plan manager adds a plan with a task and subtasks; the PIC's progress sh
         await expect(popup.locator("[data-popup-task]")).toContainText(
             "Book the venue",
         );
-        // "Open the plan" leaves the page; Back shows the chart without the popup.
-        await popup.getByRole("link", { name: "Open the plan" }).click();
+        // "Open the program" leaves the page; Back shows the chart without the popup.
+        await popup.getByRole("link", { name: "Open the program" }).click();
         await expect(page).toHaveURL(/\/admin\/plans\/[0-9a-f-]{36}$/);
         await page.goBack();
         await expect(chart).toBeVisible();
@@ -158,7 +158,7 @@ test("a plan manager adds a plan with a task and subtasks; the PIC's progress sh
             .locator("visible=true")
             .first()
             .click();
-        await page.getByRole("button", { name: "Delete the plan" }).click();
+        await page.getByRole("button", { name: "Delete the program" }).click();
         await page
             .getByRole("alertdialog")
             .getByRole("button", { name: "Delete", exact: true })
@@ -220,7 +220,7 @@ test("a PIC works on their own task only; another reader only reads", async ({
         0,
     );
     await expect(
-        page.getByRole("button", { name: "Delete the plan" }),
+        page.getByRole("button", { name: "Delete the program" }),
     ).toHaveCount(0);
     // The other task is not theirs: read only.
     await page.goto(`/admin/plans/${PLAN}/tasks/${REHEARSAL_TASK}`);
@@ -260,11 +260,11 @@ test("plan categories are set in Functions and the list filters by status", asyn
         await signInAs(context, fakeUsers.sysadmin, baseURL!);
         await page.goto("/admin/functions/plan-categories");
         await expect(
-            page.getByRole("heading", { level: 1, name: "Plan categories" }),
+            page.getByRole("heading", { level: 1, name: "Program categories" }),
         ).toBeVisible();
         await page.getByRole("link", { name: "Add category" }).click();
         await hydrated(page, "main form");
-        const form = page.getByRole("form", { name: "Add a plan category" });
+        const form = page.getByRole("form", { name: "Add a program category" });
         await form.getByLabel("Name in English").fill(name);
         await form.getByRole("button", { name: "Add category" }).click();
         await expect(page.getByText("Category added.")).toBeVisible();
@@ -298,6 +298,97 @@ test("plan categories are set in Functions and the list filters by status", asyn
     } finally {
         queryLocal(
             `delete from public.plan_categories where name_en = '${name}' returning id`,
+        );
+    }
+});
+
+test("a program has a situation and a goal at the top, and a program frame managed through popups", async ({
+    page,
+    context,
+    baseURL,
+}, testInfo) => {
+    const tag = `${testInfo.project.name}-${Math.random().toString(36).slice(2, 7)}`;
+    const title = `Fake E2E frame ${tag}`;
+    const [plan] = queryLocal<{ id: string }>(
+        `insert into public.plans (title, starts_at, ends_at)
+         values ('${title}', '2030-07-01 08:00+07', '2030-07-02 17:00+07') returning id`,
+    );
+    try {
+        await signInAs(context, fakeUsers.sysadmin, baseURL!);
+
+        // Situation and goal: written on the edit form, shown at the top.
+        await page.goto(`/admin/plans/${plan.id}/edit`);
+        await hydrated(page, "main form");
+        await page.getByLabel("Situation").fill("Fake: the youth are tired.");
+        await page.getByLabel("Goal").fill("Fake: rest and pray together.");
+        await page.getByRole("button", { name: "Save" }).click();
+        await expect(page).not.toHaveURL(/\/edit$/);
+        await expect(page.locator('[data-purpose="situation"]')).toContainText(
+            "Fake: the youth are tired.",
+        );
+        await expect(page.locator('[data-purpose="goal"]')).toContainText(
+            "Fake: rest and pray together.",
+        );
+
+        // Program frame: empty, then add (errors first), edit, delete.
+        await expect(page.getByText("No program frame yet")).toBeVisible();
+        await hydrated(
+            page,
+            'main button[aria-label="Add to the program frame"]',
+        );
+        await page
+            .getByRole("button", { name: "Add to the program frame" })
+            .click();
+        const dialog = page.getByRole("dialog");
+        await dialog.getByRole("button", { name: "Save" }).click();
+        await expect(dialog.getByText("Enter the start time.")).toBeVisible();
+        await expect(
+            dialog.getByText("Enter the item, for example Ice breaker."),
+        ).toBeVisible();
+        await dialog.getByLabel("Start").fill("09:30");
+        await dialog.getByLabel("End").fill("09:00");
+        await dialog
+            .getByRole("textbox", { name: /^Item/ })
+            .fill("Fake ice breaker");
+        await dialog.getByLabel("Details").fill("Fake name game in circles.");
+        await dialog.getByLabel("PIC").selectOption({ label: "Fake Deacon" });
+        await dialog.getByLabel("Note").fill("Fake: bring a ball.");
+        await dialog.getByRole("button", { name: "Save" }).click();
+        await expect(
+            dialog.getByText("The end is before the start."),
+        ).toBeVisible();
+        await dialog.getByLabel("End").fill("10:00");
+        await dialog.getByRole("button", { name: "Save" }).click();
+        await expect(dialog).toBeHidden();
+        const row = page.locator("[data-frame-item]:visible");
+        await expect(row).toContainText("09:30–10:00");
+        await expect(row).toContainText("Fake ice breaker");
+        await expect(row).toContainText("Fake name game in circles.");
+        await expect(row).toContainText("Fake Deacon");
+
+        await page
+            .getByRole("button", { name: "Edit: Fake ice breaker" })
+            .locator("visible=true")
+            .click();
+        await dialog
+            .getByRole("textbox", { name: /^Item/ })
+            .fill("Fake worship");
+        await dialog.getByRole("button", { name: "Save" }).click();
+        await expect(dialog).toBeHidden();
+        await expect(row).toContainText("Fake worship");
+
+        await page
+            .getByRole("button", { name: "Delete: Fake worship" })
+            .locator("visible=true")
+            .click();
+        await page
+            .getByRole("alertdialog")
+            .getByRole("button", { name: "Delete" })
+            .click();
+        await expect(page.getByText("No program frame yet")).toBeVisible();
+    } finally {
+        queryLocal(
+            `delete from public.plans where id = '${plan.id}' returning id`,
         );
     }
 });

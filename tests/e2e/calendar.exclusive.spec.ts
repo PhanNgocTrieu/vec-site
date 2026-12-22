@@ -51,7 +51,7 @@ test("plans and meeting times on the month; click shows, double click opens", as
         await expect(selected).toContainText("Fake hall");
         await expect(page).toHaveURL(/\/admin\/calendar/);
         await expect(
-            selected.getByRole("link", { name: "Open the plan" }),
+            selected.getByRole("link", { name: "Open the program" }),
         ).toHaveAttribute("href", `/admin/plans/${event.id}`);
 
         // Double click: the page where it is edited.

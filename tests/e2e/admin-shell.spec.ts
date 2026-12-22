@@ -263,7 +263,7 @@ test("the menu is a sidebar on desktop and a drawer on mobile", async ({
             "Leader team",
             "Finance",
             "Departments",
-            "Plans",
+            "Programs",
             "Cell groups",
             "Documents",
         ]);
