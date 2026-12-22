@@ -8,7 +8,9 @@ const alternate = (page: Page, hreflang: string) =>
 const pathOf = async (page: Page, selector: string) =>
     new URL((await page.locator(selector).getAttribute("href"))!).pathname;
 
-test("English home: header, footer, title, description", async ({ page }) => {
+test("English home: header, footer, title, description, Coming soon", async ({
+    page,
+}) => {
     await page.goto("/");
     await expect(page).toHaveTitle("Vision English Church");
     await expect(page.locator('head meta[name="description"]')).toHaveAttribute(
@@ -31,9 +33,16 @@ test("English home: header, footer, title, description", async ({ page }) => {
     await expect(page.getByRole("contentinfo")).toContainText(
         "Vision English Church",
     );
-    await expect(page.getByRole("main")).toContainText(
-        "Vision Church is a family of Jesus",
+    const main = page.getByRole("main");
+    await expect(main).toContainText("Vision Church is a family of Jesus");
+    await expect(main).toContainText("Coming soon");
+    // Only the Coming soon page and the privacy policy: no menu to other pages.
+    await expect(header.getByRole("navigation", { name: "Main" })).toHaveCount(
+        0,
     );
+    for (const gone of ["/about", "/visit", "/give", "/contact"]) {
+        expect((await page.request.get(gone)).status()).toBe(404);
+    }
 });
 
 test("hreflang and canonical point to both languages", async ({ page }) => {

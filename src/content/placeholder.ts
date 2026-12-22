@@ -1,5 +1,5 @@
 // 002 plan D3: a value whose real content is not known yet. Pages show it as is, so a
-// missing piece is visible; `pnpm check:launch` lists every one that is left.
+// missing piece is visible.
 export const PLACEHOLDER_EN = "[Content needed]";
 export const PLACEHOLDER_VI = "[Cần nội dung]";
 export const PLACEHOLDERS = [PLACEHOLDER_EN, PLACEHOLDER_VI] as const;

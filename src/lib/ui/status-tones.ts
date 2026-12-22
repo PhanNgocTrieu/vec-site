@@ -33,13 +33,6 @@ export const STATUS_TONES = {
     },
     /** Groups (004). */
     group: { active: "success", archived: "neutral" },
-    /** Offering counts (006 US2, US3). */
-    offeringCount: {
-        pending: "warning",
-        mismatch: "danger",
-        confirmed: "info",
-        posted: "success",
-    },
     /** Expense requests (006 US7). */
     expenseRequest: {
         pending: "warning",

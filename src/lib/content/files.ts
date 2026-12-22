@@ -11,7 +11,6 @@ export const IMAGE_TYPES = {
     png: "image/png",
     webp: "image/webp",
 } as const;
-export type ImageType = keyof typeof IMAGE_TYPES;
 
 /** Posters are often large photos; books are PDFs. */
 export const MAX_IMAGE_BYTES = 10 * 1024 * 1024;

@@ -9,7 +9,7 @@ import "../../globals.css";
 
 // Every admin page depends on the signed-in user (session, language, permissions),
 // so admin routes render per request instead of from a prerendered shell.
-// Each admin page must also export `instant = false` (checked by tests/unit/admin-pages.test.ts).
+// Each admin page must also export `instant = false` (skill admin-page).
 export const instant = false;
 
 // Never in search results, whatever robots.txt says (002 plan D4).

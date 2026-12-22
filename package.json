@@ -18,7 +18,6 @@
         "test:e2e": "playwright test",
         "env:local": "node scripts/write-local-env.mts",
         "check:i18n": "node scripts/check-i18n.mts",
-        "check:launch": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-launch.mts",
         "bootstrap:admin": "node scripts/bootstrap-admin.mts",
         "import:members": "node scripts/import-members.mts",
         "docs:ui": "node scripts/build-ui-docs.mts",

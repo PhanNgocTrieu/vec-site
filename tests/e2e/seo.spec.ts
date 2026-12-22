@@ -1,8 +1,7 @@
 import { expect, test } from "@playwright/test";
-import { church } from "../../src/content/church";
 import { PUBLIC_PAGES } from "../../src/lib/public-pages";
 
-// 002 T010: sitemap, robots.txt, admin noindex, link previews and structured data.
+// 002 T010: sitemap, robots.txt, admin noindex and link previews.
 // Addresses in the sitemap and og:image carry the build's site URL, which may differ from
 // the server under test, so only their paths are compared or fetched.
 
@@ -46,7 +45,7 @@ test("sitemap.xml lists every public page in both languages with hreflang", asyn
     }
 });
 
-test("robots.txt blocks search engines on a build that is not production", async ({
+test("robots.txt blocks search engines while the site is Coming soon", async ({
     request,
 }) => {
     const res = await request.get("/robots.txt");
@@ -90,25 +89,5 @@ test("every public page has a link preview image in its language", async ({
         expect(res.status()).toBe(200);
         expect(res.headers()["content-type"]).toBe("image/png");
         expect((await res.body()).length).toBeGreaterThan(1000);
-    }
-});
-
-test("the home page carries Church structured data with the service times", async ({
-    page,
-}) => {
-    for (const path of ["/", "/vi"]) {
-        await page.goto(path);
-        const scripts = page.locator('script[type="application/ld+json"]');
-        await expect(scripts).toHaveCount(1);
-        const data = JSON.parse((await scripts.textContent())!);
-        expect(data["@type"]).toBe("Church");
-        expect(data.name).toBe("Vision English Church");
-        expect(pathOf(data.url)).toBe(path);
-        expect(data.openingHoursSpecification).toHaveLength(
-            church.serviceTimes.length,
-        );
-        expect(data.openingHoursSpecification[0]).toMatchObject({
-            opens: church.serviceTimes[0].time,
-        });
     }
 });

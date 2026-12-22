@@ -126,31 +126,6 @@ export type Database = {
                 };
                 Relationships: [];
             };
-            contact_rate_limit: {
-                Row: {
-                    created_at: string;
-                    id: number;
-                    sent: boolean;
-                    source_hash: string;
-                    submission_id: string;
-                };
-                ComputedFields: never;
-                Insert: {
-                    created_at?: string;
-                    id?: never;
-                    sent?: boolean;
-                    source_hash: string;
-                    submission_id: string;
-                };
-                Update: {
-                    created_at?: string;
-                    id?: never;
-                    sent?: boolean;
-                    source_hash?: string;
-                    submission_id?: string;
-                };
-                Relationships: [];
-            };
             document_types: {
                 Row: {
                     created_at: string;
@@ -1647,14 +1622,6 @@ export type Database = {
                     p_person_id: string;
                     p_role: string;
                 };
-                Returns: undefined;
-            };
-            contact_attempt: {
-                Args: { p_source_hash: string; p_submission_id: string };
-                Returns: string;
-            };
-            contact_mark_sent: {
-                Args: { p_submission_id: string };
                 Returns: undefined;
             };
             finance_actor_names: {

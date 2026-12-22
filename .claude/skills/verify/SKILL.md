@@ -45,6 +45,6 @@ Add or update an e2e spec in `tests/e2e/` for each page that changed: what a use
 
 ## Never
 
-- Write new unit tests or rely on Vitest: the owner dropped them (2026-12-17). Until `tests/unit/` and the CI step are removed, a failing old unit test about a removed feature is deleted with that feature.
+- Write new unit tests or rely on Vitest: the owner dropped them (2026-12-17). (`tests/unit/` and the Vitest CI step are gone.)
 - Commit secrets, real names, real emails or screenshots with real data. The repo is public.
 - Push to `main`: branch, push, open a PR, wait for CI.

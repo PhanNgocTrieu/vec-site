@@ -1,9 +1,8 @@
 import { Logo } from "@/components/brand/Logo";
 import { Link } from "@/i18n/navigation";
 import { LanguageSwitcher } from "./LanguageSwitcher";
-import { MobileNav } from "./MobileNav";
-import { PublicNav } from "./PublicNav";
 
+/** The public header while the site is "Coming soon": the logo and the language switch. */
 export function PublicHeader() {
     return (
         <header className="border-line bg-canvas/85 supports-[backdrop-filter]:bg-canvas/70 sticky top-0 z-40 border-b backdrop-blur">
@@ -12,13 +11,7 @@ export function PublicHeader() {
                 <Link href="/" className="rounded-md">
                     <Logo withName short size={40} />
                 </Link>
-                <div className="hidden md:block">
-                    <PublicNav layout="bar" />
-                </div>
-                <div className="flex items-center gap-1">
-                    <LanguageSwitcher />
-                    <MobileNav />
-                </div>
+                <LanguageSwitcher />
             </div>
         </header>
     );

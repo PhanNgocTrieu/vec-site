@@ -13,7 +13,7 @@ const PATHS = [
         localized(href, "en"),
         localized(href, "vi"),
     ]),
-    // The 404 page, which also shows the menu.
+    // The 404 page.
     "/no-such-page",
     "/vi/no-such-page",
 ];
@@ -39,43 +39,6 @@ for (const path of PATHS) {
         expect(await seriousViolations(page)).toEqual([]);
     });
 }
-
-test("no serious accessibility problems with the phone menu open", async ({
-    page,
-    isMobile,
-}) => {
-    test.skip(!isMobile, "the drawer menu is for small screens");
-    for (const path of ["/", "/vi"]) {
-        await page.goto(path);
-        await page
-            .getByRole("button", {
-                name: path === "/" ? "Open menu" : "Mở menu",
-            })
-            .click();
-        await expect(page.getByRole("dialog")).toBeVisible();
-        expect(await seriousViolations(page), path).toEqual([]);
-        await page.keyboard.press("Escape");
-    }
-});
-
-test("no serious accessibility problems on the contact form showing errors", async ({
-    page,
-}) => {
-    for (const [path, send] of [
-        ["/contact", "Send message"],
-        ["/vi/contact", "Gửi tin nhắn"],
-    ] as const) {
-        await page.goto(path);
-        await page
-            .getByRole("main")
-            .getByRole("button", { name: send, exact: true })
-            .click();
-        await expect(
-            page.locator('[aria-invalid="true"]').first(),
-        ).toBeVisible();
-        expect(await seriousViolations(page), path).toEqual([]);
-    }
-});
 
 test("no horizontal scrolling at 360px on any public page", async ({
     browser,

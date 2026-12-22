@@ -52,7 +52,6 @@ Then: `pnpm db:reset && pnpm db:test && pnpm db:types`.
 
 - Delete its e2e specs in `tests/e2e/` and fixtures only it used.
 - Delete its user guide under `docs/guides/` if any.
-- Delete its unit tests in `tests/unit/` (while that folder still exists).
 - Remove what `CLAUDE.md` and `README.md` say about it.
 - Mention it in the commit message: `refactor: remove <feature> (spec-structure.md §9)`.
 
