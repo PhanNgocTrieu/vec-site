@@ -26,7 +26,7 @@ Cần: Node.js 26, pnpm 12 (trường `packageManager` trong `package.json`), Do
 
 - Node 26 qua `fnm` hoặc `nvm`, rồi `npm install -g pnpm@12`.
 - Docker Engine; cho tài khoản của bạn chạy Docker không cần `sudo`: `sudo usermod -aG docker $USER`, rồi đăng xuất và đăng nhập lại (Supabase CLI gọi Docker trực tiếp).
-- Trình duyệt cho Playwright kèm thư viện hệ thống: `pnpm exec playwright install --with-deps chromium` (hỏi mật khẩu `sudo`).
+- Thư viện hệ thống cho trình duyệt của Playwright: `pnpm exec playwright install-deps chromium` (hỏi mật khẩu `sudo`; `pnpm dev:setup` chỉ cài trình duyệt).
 
 ### Windows: dùng WSL2
 
@@ -38,13 +38,13 @@ Cần: Node.js 26, pnpm 12 (trường `packageManager` trong `package.json`), Do
 4. **Clone vào ổ của Linux** (ví dụ `~/code/vec-site`), **không** vào `/mnt/c/...`: ổ Windows qua WSL rất chậm, `pnpm dev` không nhận thay đổi file, và kiểu xuống dòng dễ sai. Dùng Git của Ubuntu, không dùng Git for Windows trên thư mục này.
 5. Mở code bằng VS Code với extension **WSL** (`code .` trong Ubuntu). Trình duyệt Windows mở được `http://localhost:3000`, Studio, Mailpit như bình thường (WSL2 tự chuyển cổng).
 
-Sau đó làm tiếp các bước "Cài đặt" trong [`README.md`](../../README.md#cài-đặt).
+Sau đó: `pnpm install && pnpm dev:setup && pnpm dev` ([`README.md`](../../README.md#cài-đặt) giải thích từng bước của `dev:setup`).
 
 ## 2. Lệnh và biến môi trường
 
 Bảng lệnh thường dùng: [`README.md`](../../README.md#lệnh-thường-dùng). Danh sách đầy đủ, kể cả script vận hành: mục "Commands" trong [`CLAUDE.md`](../../CLAUDE.md). Script chạy trên staging và production: [`deployment.md`](deployment.md#4-script-vận-hành).
 
-Ở máy chỉ cần `.env.local`, do `pnpm env:local` ghi từ Supabase local (chạy lại với `--force` sau khi Supabase local đổi khóa). Mẫu và giải thích từng biến: [`.env.example`](../../.env.example); biến trên Vercel và GitHub: [`deployment.md`](deployment.md). `supabase/.env` (Google OAuth cho Supabase local) chép từ `supabase/.env.example`. Không bao giờ commit file `.env*` nào khác `.env.example`.
+Ở máy chỉ cần `.env.local`, do `pnpm dev:setup` (hoặc `pnpm env:local`) ghi từ Supabase local trên chính máy đó; không xin file này của người khác. Supabase local đổi khóa thì `pnpm dev:setup --force-env`. Mẫu và giải thích từng biến: [`.env.example`](../../.env.example); biến trên Vercel và GitHub: [`deployment.md`](deployment.md). `supabase/.env` (Google OAuth cho Supabase local) do `pnpm dev:setup` tạo với giá trị tạm. Không bao giờ commit file `.env*` nào khác `.env.example`.
 
 ## 3. Database và migration
 
@@ -120,9 +120,9 @@ Nhánh: `main → develop → feature/...`. Chỉ `main` được bảo vệ; `d
 | ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `pnpm db:start` báo không kết nối được Docker                           | Mở Docker Desktop (hoặc `sudo systemctl start docker` trên Linux); trên WSL kiểm tra WSL integration của Docker Desktop. `docker ps` phải chạy được.                              |
 | Cổng 54321–54324 hoặc 3000 đã bị dùng                                   | Một Supabase local hay `pnpm dev` khác đang chạy: `pnpm db:stop` ở thư mục kia, hoặc tắt tiến trình đang giữ cổng. Next 16 chỉ cho một `pnpm dev` trong cùng một thư mục.        |
-| App báo thiếu biến `NEXT_PUBLIC_SUPABASE_*` hoặc khóa sai               | `pnpm env:local --force` (sau `pnpm db:start`), rồi chạy lại `pnpm dev`.                                                                                                         |
+| App báo thiếu biến `NEXT_PUBLIC_SUPABASE_*` hoặc khóa sai               | `pnpm dev:setup --force-env`, rồi chạy lại `pnpm dev`.                                                                                                         |
 | Sau khi đổi nhánh hay merge, trang lỗi lạ hoặc thiếu chuỗi dịch         | `pnpm dev` còn giữ module cũ: tắt và chạy lại `pnpm dev`. Nếu vẫn lỗi, xóa thư mục `.next`.                                                                                       |
 | `pnpm build` lỗi `ENOTEMPTY` trong `.next` (macOS)                      | Finder để lại file `.DS_Store`: `find .next -name .DS_Store -delete`, hoặc xóa `.next`.                                                                                          |
-| e2e hay `check:ui` báo thiếu trình duyệt                                | `pnpm exec playwright install chromium` (Linux, WSL: thêm `--with-deps`).                                                                                                         |
+| e2e hay `check:ui` báo thiếu trình duyệt                                | `pnpm exec playwright install chromium`; Linux, WSL thêm `pnpm exec playwright install-deps chromium`.                                                                                                         |
 | Không nhận mã đăng nhập ở máy                                          | Mã nằm trong Mailpit (http://127.0.0.1:54324), không gửi ra email thật. Chỉ email có trong `fake-data/` (hoặc đã được mời) mới đăng nhập được.                                    |
 | `pnpm format:check` báo lỗi ở gần như mọi file (Windows)                | File bị đổi sang xuống dòng CRLF: làm việc trong WSL ([mục 1](#windows-dùng-wsl2)) và clone lại vào ổ Linux.                                                                     |

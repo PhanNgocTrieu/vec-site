@@ -128,13 +128,19 @@ Supabase CLI có sẵn trong dependency (`pnpm exec supabase ...`).
 git clone https://github.com/PhanNgocTrieu/vec-site.git
 cd vec-site
 pnpm install
-
-cp supabase/.env.example supabase/.env   # xem ghi chú Google bên dưới
-pnpm db:start                            # Supabase local: migration và dữ liệu giả
-pnpm env:local                           # ghi .env.local từ Supabase local
-pnpm dev                                 # http://localhost:3000
-pnpm exec playwright install chromium    # một lần, trước khi chạy e2e hay check:ui
+pnpm dev:setup     # một lần: chuẩn bị mọi thứ ở máy (xem bên dưới)
+pnpm dev           # http://localhost:3000
 ```
+
+`pnpm dev:setup` làm lần lượt, bước nào đã xong thì bỏ qua (chạy lại bao nhiêu lần cũng được):
+
+1. Kiểm tra Node 26 và Docker đang chạy (báo cách sửa theo macOS, Linux, WSL).
+2. Tạo `supabase/.env` với giá trị Google tạm (đăng nhập bằng email chạy được; muốn thử Google ở máy thì thay bằng OAuth client thật).
+3. Bật Supabase local (`supabase start`): lần đầu tải image Docker, áp mọi migration, nạp dữ liệu giả. Đang chạy rồi thì giữ nguyên dữ liệu.
+4. Ghi `.env.local` từ Supabase local. File có sẵn mà khóa không khớp thì dừng lại và báo; `pnpm dev:setup --force-env` để ghi đè.
+5. Cài Chromium cho Playwright (e2e, `check:ui`); `--no-browser` để bỏ qua.
+
+Không cần xin file `.env.local` của ai: khóa trong đó là của Supabase local trên chính máy bạn, không phải staging hay production. Làm tay từng bước: `pnpm db:start`, rồi `pnpm env:local`.
 
 | Dịch vụ          | Địa chỉ                          |
 | ---------------- | -------------------------------- |
@@ -148,8 +154,8 @@ Mở http://localhost:3000/admin/login, nhập một email thử, ví dụ `sysa
 
 ### Ghi chú
 
-- `pnpm db:start` lần đầu tải image Docker, mất vài phút.
-- **Google ở máy** (không bắt buộc): `supabase/.env` cần Client ID và secret của một OAuth client trên Google Cloud. Không thử Google thì điền tạm một chuỗi bất kỳ để Supabase local khởi động được.
+- Lần đầu bật Supabase local tải image Docker, mất vài phút.
+- **Google ở máy** (không bắt buộc): thay hai giá trị tạm trong `supabase/.env` bằng Client ID và secret của một OAuth client trên Google Cloud, rồi `pnpm db:stop && pnpm db:start`.
 - Database local chỉ nên có dữ liệu giả: dữ liệu thật ở local làm hỏng vài test đếm dữ liệu giả. `pnpm db:reset` đưa local về trạng thái sạch (**xóa hết** dữ liệu local, kể cả dữ liệu đã nhập).
 - Next 16 chỉ cho chạy một `pnpm dev` trong cùng một thư mục.
 
@@ -157,6 +163,7 @@ Mở http://localhost:3000/admin/login, nhập một email thử, ví dụ `sysa
 
 | Lệnh                         | Việc                                                                 |
 | ---------------------------- | -------------------------------------------------------------------- |
+| `pnpm dev:setup`             | Chuẩn bị máy lần đầu: Supabase local, `.env.local`, Chromium         |
 | `pnpm dev`                   | Chạy app ở máy                                                       |
 | `pnpm build`                 | Build production                                                     |
 | `pnpm db:start` / `db:stop`  | Bật / tắt Supabase local                                             |

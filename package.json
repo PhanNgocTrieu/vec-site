@@ -17,6 +17,7 @@
         "db:types": "supabase gen types --lang typescript --schema public </dev/null > src/lib/supabase/database.types.ts && prettier --write --log-level warn src/lib/supabase/database.types.ts",
         "test:e2e": "playwright test",
         "env:local": "node scripts/write-local-env.mts",
+        "dev:setup": "node scripts/dev-setup.mts",
         "check:i18n": "node scripts/check-i18n.mts",
         "bootstrap:admin": "node scripts/bootstrap-admin.mts",
         "import:members": "node scripts/import-members.mts",

@@ -100,6 +100,7 @@ Religious affiliation is sensitive personal data under Vietnamese law. Treat all
 
 Package manager: pnpm 12 (version in `packageManager`; Node 26 ships without corepack). Setup for people: `README.md`; development, deploy, staging and public content: `docs/guides/`. Development runs on macOS or Linux (CI is Ubuntu); Windows developers work inside WSL2 (owner, 2026-12-22): scripts stay Unix-only, no Windows-specific code or config.
 
+- `pnpm dev:setup [--force-env] [--no-browser]`: first-time setup after `pnpm install` (checks Node and Docker, creates `supabase/.env` with placeholder Google values, starts Supabase local, writes `.env.local`, installs Chromium); each step skips when done; Supabase local only
 - `pnpm env:local`: write `.env.local` from Supabase local, including `MAILPIT_URL` (`--force` to overwrite). Run after `pnpm db:start`
 - `pnpm dev`: run the app at http://localhost:3000
 - `pnpm lint`: ESLint
