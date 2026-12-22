@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { ChevronLeft } from "lucide-react";
+import { PrintButton } from "@/components/admin/PrintButton";
 import { Button } from "@/components/ui/button";
 import {
     Table,
@@ -19,7 +20,6 @@ import { periodQuery, reportPeriod } from "@/lib/finance/report";
 import { loadExpenses, loadReport } from "../data";
 import { periodTitle } from "../labels";
 import { PrintScroll, ReportView } from "../ReportView";
-import { PrintButton } from "./PrintButton";
 
 // Admin pages render per request (see the admin layout).
 export const instant = false;

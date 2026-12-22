@@ -9,6 +9,14 @@ export const brandColors = {
     onDark: "#ffffff",
 } as const;
 
+/** Admin text, lines and soft fill (`admin-theme` in tokens.css), for the program sheet image. */
+export const adminColors = {
+    ink: "#121826",
+    inkMuted: "#4a5468",
+    line: "#dde2ee",
+    surfaceMuted: "#eceff6",
+} as const;
+
 /** The org chart palette (--org-1 … --org-6 in tokens.css, plan D28), in order. */
 export const orgColors = [
     "#8a6314",

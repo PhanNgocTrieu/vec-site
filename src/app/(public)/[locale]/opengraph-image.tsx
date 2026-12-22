@@ -1,9 +1,8 @@
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { ImageResponse } from "next/og";
 import { routing } from "@/i18n/routing";
+import { interFonts } from "@/lib/fonts/og-fonts";
 import { brandColors } from "@/styles/brand-colors";
 
 // Link preview for every public page (Facebook, Zalo...), one per language, made at build
@@ -14,25 +13,6 @@ export const alt = "Vision English Church";
 
 export function generateStaticParams() {
     return routing.locales.map((locale) => ({ locale }));
-}
-
-// Inter (as on the site), Latin plus the Vietnamese subset so every diacritic renders.
-// woff, because the image renderer does not read woff2.
-async function interFonts() {
-    const dir = join(process.cwd(), "node_modules/@fontsource/inter/files");
-    const load = (file: string) => readFile(join(dir, file));
-    const [latin400, vi400, latin700, vi700] = await Promise.all([
-        load("inter-latin-400-normal.woff"),
-        load("inter-vietnamese-400-normal.woff"),
-        load("inter-latin-700-normal.woff"),
-        load("inter-vietnamese-700-normal.woff"),
-    ]);
-    return [
-        { name: "Inter", data: latin400, weight: 400 as const },
-        { name: "Inter", data: vi400, weight: 400 as const },
-        { name: "Inter", data: latin700, weight: 700 as const },
-        { name: "Inter", data: vi700, weight: 700 as const },
-    ];
 }
 
 export default async function OpenGraphImage({
