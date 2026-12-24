@@ -275,10 +275,12 @@
             "positionRequired": "Choose a position.",
             "invalid": "Some fields are not valid. Check the form and try again.",
             "notFound": "This user is no longer in the list.",
-            "lastManager": "Not saved: nobody else would be able to manage users. First give another active person the System admin responsibility.",
+            "adminOnly": "Not saved: only a System admin can change or remove a System admin, or give that responsibility.",
+            "lastManager": "Not saved: there would be no System admin left. First give another active person the System admin responsibility.",
             "failed": "Could not save. Nothing was changed. Please try again.",
             "self": "You cannot remove your own account."
         },
+        "systemAdminLocked": "This person is a System admin. Only another System admin can change or remove their account.",
         "removeHeading": "Remove from the admin",
         "removeHint": "They can no longer sign in, and an open session ends at their next page load. What they recorded stays. To let them back, invite them again.",
         "remove": "Remove user",

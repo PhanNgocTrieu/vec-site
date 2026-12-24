@@ -43,7 +43,7 @@ Cùng 6 nhóm với khung Thông tin của hồ sơ, từ trên xuống: **Thôn
    - **Học vấn và công việc**: trường đại học/cao đẳng, chuyên ngành, nghề nghiệp.
    - **Khác**: ghi chú, xác nhận đồng ý, tài khoản admin.
 2. **Cột mốc**: danh sách (mới nhất trước; dòng không có ngày ở cuối). [+] mở popup: Cột mốc* (tự gõ), Ngày. Mỗi dòng [✎] (popup) và [Xóa]. Người chỉ xem không thấy nút.
-3. **Tài khoản admin** (chỉ Quản trị hệ thống): gắn/gỡ một tài khoản admin vào hồ sơ.
+3. **Tài khoản admin** (Quản trị hệ thống, Quản trị viên phụ): gắn/gỡ một tài khoản admin vào hồ sơ.
 4. **Nhóm**: các nhóm đang tham gia và vai trò, bấm để mở nhóm.
 
 Không xóa hồ sơ trên giao diện. Nhập danh sách Excel không có màn hình (lệnh `pnpm import:members`, [hướng dẫn](../guides/nhap-danh-sach-tin-huu.md)).

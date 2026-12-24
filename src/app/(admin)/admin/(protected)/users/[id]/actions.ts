@@ -7,7 +7,7 @@ import { AVATAR_BUCKET } from "@/lib/users/avatar";
 import { userEditSchema, type UserEditInput } from "@/lib/validation/user-edit";
 
 export type UserActionError =
-    "invalid" | "notFound" | "lastManager" | "self" | "failed";
+    "invalid" | "notFound" | "lastManager" | "adminOnly" | "self" | "failed";
 export type UserActionResult =
     { ok: true } | { ok: false; error: UserActionError };
 
@@ -16,9 +16,12 @@ const isUuid = (id: string) => z.uuid().safeParse(id).success;
 /** Maps a database error to what the form shows; logs only the error code. */
 function failure(code: string | undefined, context: string): UserActionResult {
     switch (code) {
-        // The last active user manager would lose the right (migration keep_a_user_manager).
+        // The last active System admin would lose the right.
         case "VEC01":
             return { ok: false, error: "lastManager" };
+        // A sub-admin touched a System admin, or that responsibility (migration sub_admin).
+        case "VEC02":
+            return { ok: false, error: "adminOnly" };
         case "P0002":
             return { ok: false, error: "notFound" };
         // remove_user(): the caller tried to remove themselves.
@@ -63,7 +66,8 @@ export async function updateUser(
  * remove_user(), with the caller's session so the audit log names who did it. The Auth
  * account is deleted: they cannot sign in, and their open session ends at their next
  * page load (no profile left). Records they made stay, with no author. To let them back,
- * invite them again. Nobody removes themselves; the last user manager cannot be removed.
+ * invite them again. Nobody removes themselves; only a System admin removes a
+ * System admin, and the last one cannot be removed.
  * Their photos are deleted too (Storage policy: users.manage).
  */
 export async function removeUser(id: string): Promise<UserActionResult> {

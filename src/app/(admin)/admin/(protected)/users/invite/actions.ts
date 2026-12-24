@@ -1,8 +1,9 @@
 "use server";
 
-import { requirePermission } from "@/lib/auth/permissions";
+import { can, requirePermission } from "@/lib/auth/permissions";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
+import { SYSTEM_ADMIN } from "@/lib/users/system-admin";
 import { inviteSchema, type InviteInput } from "@/lib/validation/invite";
 
 export type InviteResult =
@@ -11,7 +12,8 @@ export type InviteResult =
 
 /**
  * Invites a user (plan section 4.2):
- * 1. the caller must hold users.manage;
+ * 1. the caller must hold users.manage, and users.manage_admins to invite a System admin
+ *    (checked before the email goes out);
  * 2. the Auth user is created and emailed with the secret key (a session cannot do this),
  *    and its email is marked confirmed: with sign-up disabled, Supabase sends sign-in codes
  *    only to confirmed users, and an invitation link would expire with the 10-minute code
@@ -25,6 +27,11 @@ export async function inviteUser(input: InviteInput): Promise<InviteResult> {
     const parsed = inviteSchema.safeParse(input);
     if (!parsed.success) return { ok: false, error: "invalid" };
     const v = parsed.data;
+    if (
+        v.responsibilityCodes.includes(SYSTEM_ADMIN) &&
+        !can(manager, "users.manage_admins")
+    )
+        return { ok: false, error: "invalid" };
 
     const supabase = await createClient();
     const { data: existing, error: lookupError } = await supabase

@@ -205,8 +205,9 @@ typedef enum {
 | `CORE_TEAM` / `CORE_SUB` | position `deacon` (hiển thị "Deacon / Core Team") |
 | `STAFF` / `DEP_STAFF`, `CG_STAFF` | position `leader` (Trưởng/Phó ban ngành, nhóm nhỏ); position `staff` (hiển thị "Personnel") |
 | `SYS_ADMIN` | responsibility `system_admin` |
+| `SUB_ADMIN` | responsibility `sub_admin` (hiển thị "Sub-admin" / "Quản trị viên phụ") |
 
-### 3.6 Settings (chỉ System admin)
+### 3.6 Settings (chỉ System admin và Sub-admin)
 
 - **Nhật ký (Audit log)**: chỉ để **sao lưu và dọn** nhật ký quá 6 tháng, không xem từng dòng (trang xem nhật ký đã bỏ). Liệt kê theo tháng các tháng đã quá 6 tháng; mỗi tháng có nút **Tải xuống (CSV)**, rồi nút **Xóa** (chỉ bật sau khi đã tải tháng đó, có hộp xác nhận). Khi có nhật ký quá 6 tháng, Dashboard của System admin hiện **cảnh báo** dẫn tới trang này. Không tự động xóa. [mới] (quyết định 25)
 - **Users**: quản lý danh sách người được mời vào admin. Email không có trong danh sách thì không vào được. Mời, sửa, **xóa khỏi danh sách**: người bị xóa không đăng nhập được nữa và phiên đang mở bị kết thúc ngay; muốn vào lại thì mời lại. [có sẵn] `/admin/users` (gồm cả xóa khỏi danh sách).
@@ -228,6 +229,7 @@ Ký hiệu: **a**: toàn quyền; **r**: chỉ đọc; **n**: không có quyền
 | CORE_TEAM | a | a | a | a (duyệt) | a | n |
 | STAFF | r | r | a | a (tạo) | r | n |
 | SYS_ADMIN | a | a | a | a | a | a |
+| SUB_ADMIN | a | a | a | a | a | a, **trừ** tài khoản System admin (quyết định 24/12/2026) |
 
 ---
 
@@ -418,3 +420,7 @@ Lưu ý thêm mục Documents bao gồm 2 cái:
 51. **Thực trạng và Mục tiêu** của mỗi chương trình (chữ tự do, không bắt buộc), nhập ở form thêm/sửa chương trình, hiện **đầu trang** chương trình (ô trống hiện "-").
 52. **Khung chương trình (program frame)**: danh sách các phần của chương trình, mỗi dòng gồm **thời gian** (giờ bắt đầu bắt buộc, giờ kết thúc và ngày không bắt buộc; ngày dùng cho chương trình nhiều ngày), **phần chương trình** (ví dụ Phá băng, Hát thờ phượng, Đố Kinh Thánh; bắt buộc), **chi tiết** (nội dung của phần đó), **PIC** (một tài khoản admin), **ghi chú**. Sắp theo ngày rồi giờ bắt đầu. Thêm bằng nút "+", sửa bằng nút bút chì (popup), xóa có xác nhận. `plans.view` xem, `plans.manage` thêm/sửa/xóa.
 53. **Bản chương trình (program sheet)** (2026-12-22): nút **Xem chương trình** ở khung chương trình mở popup trình bày gọn để đọc và gửi: tên chương trình, thời gian, PIC của chương trình, địa điểm, mục tiêu, trình tự (khung chương trình: bảng thời gian, phần chương trình, chi tiết, PIC, ghi chú), **khổ ngang** và **Liên hệ khi cần** = PIC của chương trình (tên, điện thoại và email của hồ sơ tín hữu gắn với tài khoản PIC, đọc qua RLS `members.view`; không gắn thì chỉ tên). **Tải ảnh** tạo file PNG ở máy chủ (`next/og`, không thêm thư viện); **In / PDF** mở trang in, trình duyệt "Lưu thành PDF" (như báo cáo tài chính). PIC của chương trình là trường `pic_id` đã có (không bắt buộc). Ai có `plans.view` đều xem và tải được.
+
+### Chốt 2026-12-24
+
+- **Sub-admin (Quản trị viên phụ)**: trách nhiệm mới, gắn thêm vào bất kỳ chức vụ nào. Có mọi quyền của System admin, kể cả mời, sửa, xóa người dùng và giao trách nhiệm Sub-admin, **nhưng không đứng trên System admin**: không giao hay gỡ System admin (kể cả cho chính mình), không sửa và không xóa tài khoản của System admin. Quyền tách riêng là `users.manage_admins`, chỉ System admin có; database tự chặn. Hệ thống luôn phải còn ít nhất một **System admin** (Sub-admin không tính).

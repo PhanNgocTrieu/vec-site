@@ -145,7 +145,7 @@
 │ EN | VI      │                                              │
 │ Phiên bản    │                                              │
 └──────────────┴──────────────────────────────────────────────┘</code></pre>
-<ul><li><strong>Menu trái</strong> chia 6 nhóm: (không tiêu đề) Tổng quan, Lịch; <strong>Quản lý</strong>; <strong>Vận hành</strong>; <strong>Đề nghị chi</strong>; <strong>Chức năng</strong>; <strong>Cài đặt</strong> (chỉ Quản trị hệ thống). Nhóm gập/mở, nhớ trạng thái; nhóm chứa trang đang mở luôn mở. Mục đang xem được tô sáng (kể cả khi ở trang con).</li><li>Nhóm hoặc mục không có quyền: <strong>không hiện</strong>.</li><li>Máy tính màn rộng: nút <strong>Ẩn menu / Hiện menu</strong>. Điện thoại: menu là ngăn kéo (nút "Mở menu").</li><li><strong>Cuối menu</strong>: ảnh và tên (bấm mở Thông tin cá nhân), nút ngôn ngữ <strong>EN / VI</strong> (lưu vào tài khoản), dòng <strong>Phiên bản</strong>.</li><li><strong>Thanh trên</strong>: breadcrumb, nút sáng/tối, ảnh và tên, Đăng xuất.</li><li>Khi chuyển trang: thanh tiến trình mảnh trên cùng, mục menu sáng lên ngay khi bấm.</li></ul>
+<ul><li><strong>Menu trái</strong> chia 6 nhóm: (không tiêu đề) Tổng quan, Lịch; <strong>Quản lý</strong>; <strong>Vận hành</strong>; <strong>Đề nghị chi</strong>; <strong>Chức năng</strong>; <strong>Cài đặt</strong> (Quản trị hệ thống, Quản trị viên phụ). Nhóm gập/mở, nhớ trạng thái; nhóm chứa trang đang mở luôn mở. Mục đang xem được tô sáng (kể cả khi ở trang con).</li><li>Nhóm hoặc mục không có quyền: <strong>không hiện</strong>.</li><li>Máy tính màn rộng: nút <strong>Ẩn menu / Hiện menu</strong>. Điện thoại: menu là ngăn kéo (nút "Mở menu").</li><li><strong>Cuối menu</strong>: ảnh và tên (bấm mở Thông tin cá nhân), nút ngôn ngữ <strong>EN / VI</strong> (lưu vào tài khoản), dòng <strong>Phiên bản</strong>.</li><li><strong>Thanh trên</strong>: breadcrumb, nút sáng/tối, ảnh và tên, Đăng xuất.</li><li>Khi chuyển trang: thanh tiến trình mảnh trên cùng, mục menu sáng lên ngay khi bấm.</li></ul>
 <h3 id="h13">Trang lỗi</h3>
 <div class="table"><table><thead><tr><th>Trường hợp</th><th>Màn hình</th></tr></thead><tbody><tr><td>Địa chỉ không tồn tại</td><td>"Không tìm thấy trang"</td></tr><tr><td>Không có quyền</td><td>"Không có quyền truy cập"</td></tr><tr><td>Chưa đăng nhập</td><td>chuyển về đăng nhập</td></tr><tr><td>Người dùng bị xóa</td><td>bị đăng xuất ở lần tải trang tiếp theo</td></tr></tbody></table></div>
 </section>
@@ -154,7 +154,7 @@
 <h3 id="h14">Tổng quan (<code>/admin</code>)</h3>
 <p>Trang đầu tiên sau khi đăng nhập. Mọi người dùng thấy; nội dung theo quyền.</p>
 <p>Bố cục từ trên xuống:</p>
-<ol><li><strong>Lời chào</strong> theo buổi kèm tên.</li><li><strong>Thẻ số liệu</strong> (bấm để mở mục): Tín hữu đang sinh hoạt, Ban ngành, Nhóm nhỏ, Chương trình đang diễn ra.</li><li><strong>Thao tác nhanh</strong>: Thêm người (ai sửa được tín hữu), Mời người dùng (Quản trị hệ thống), Thông tin cá nhân (mọi người).</li><li><strong>Chờ duyệt</strong>: số đề nghị chi đang chờ → Đề nghị chi.</li><li><strong>Chương trình sắp tới</strong>: đang diễn ra hoặc bắt đầu trong 2 tháng tới, gần nhất trước, có trạng thái; cuộn khi nhiều; bấm mở chương trình.</li><li><strong>Quỹ</strong>: số dư từng quỹ, thu/chi tháng này, biểu đồ thu chi 6 tháng.</li></ol>
+<ol><li><strong>Lời chào</strong> theo buổi kèm tên.</li><li><strong>Thẻ số liệu</strong> (bấm để mở mục): Tín hữu đang sinh hoạt, Ban ngành, Nhóm nhỏ, Chương trình đang diễn ra.</li><li><strong>Thao tác nhanh</strong>: Thêm người (ai sửa được tín hữu), Mời người dùng (Quản trị hệ thống, Quản trị viên phụ), Thông tin cá nhân (mọi người).</li><li><strong>Chờ duyệt</strong>: số đề nghị chi đang chờ → Đề nghị chi.</li><li><strong>Chương trình sắp tới</strong>: đang diễn ra hoặc bắt đầu trong 2 tháng tới, gần nhất trước, có trạng thái; cuộn khi nhiều; bấm mở chương trình.</li><li><strong>Quỹ</strong>: số dư từng quỹ, thu/chi tháng này, biểu đồ thu chi 6 tháng.</li></ol>
 <pre class="mermaid">flowchart LR
     D["Tổng quan"] --&gt; S["Thẻ số liệu"] --&gt; M["Trang mục tương ứng"]
     D --&gt; Q["Thao tác nhanh"] --&gt; P["Thêm người / Mời người dùng / Thông tin cá nhân"]
@@ -194,7 +194,7 @@
 <p>Đổi Sinh hoạt sang "Đã chuyển đi / Đã qua đời" khi người đó còn trong nhóm: hiện lời nhắc tên các nhóm ngay trong nhóm Đời sống hội thánh (không tự gỡ).</p>
 <h4 id="h20">Hồ sơ (<code>/admin/people/[id]</code>)</h4>
 <p>Đầu trang: ảnh chữ cái, họ tên, nút <strong>Sửa</strong> (người quản lý). Rồi các khung:</p>
-<ol><li><strong>Thông tin</strong>: các trường chia thành nhóm (máy tính rộng: hai cột nhóm; điện thoại: một cột), ô trống hiện "-": - <strong>Thông tin cá nhân</strong>: tên gọi khác, giới tính, ngày sinh, dân tộc, hôn nhân, ngày kết hôn. - <strong>Liên hệ</strong>: điện thoại, email. - <strong>Địa chỉ</strong>: địa chỉ, thôn, xã, huyện, tỉnh. - <strong>Đời sống hội thánh</strong>: đức tin, sinh hoạt, báp-têm, trung tín, ngày tham gia Vision, hội thánh trước đây. - <strong>Học vấn và công việc</strong>: trường đại học/cao đẳng, chuyên ngành, nghề nghiệp. - <strong>Khác</strong>: ghi chú, xác nhận đồng ý, tài khoản admin.</li><li><strong>Cột mốc</strong>: danh sách (mới nhất trước; dòng không có ngày ở cuối). [+] mở popup: Cột mốc* (tự gõ), Ngày. Mỗi dòng [✎] (popup) và [Xóa]. Người chỉ xem không thấy nút.</li><li><strong>Tài khoản admin</strong> (chỉ Quản trị hệ thống): gắn/gỡ một tài khoản admin vào hồ sơ.</li><li><strong>Nhóm</strong>: các nhóm đang tham gia và vai trò, bấm để mở nhóm.</li></ol>
+<ol><li><strong>Thông tin</strong>: các trường chia thành nhóm (máy tính rộng: hai cột nhóm; điện thoại: một cột), ô trống hiện "-": - <strong>Thông tin cá nhân</strong>: tên gọi khác, giới tính, ngày sinh, dân tộc, hôn nhân, ngày kết hôn. - <strong>Liên hệ</strong>: điện thoại, email. - <strong>Địa chỉ</strong>: địa chỉ, thôn, xã, huyện, tỉnh. - <strong>Đời sống hội thánh</strong>: đức tin, sinh hoạt, báp-têm, trung tín, ngày tham gia Vision, hội thánh trước đây. - <strong>Học vấn và công việc</strong>: trường đại học/cao đẳng, chuyên ngành, nghề nghiệp. - <strong>Khác</strong>: ghi chú, xác nhận đồng ý, tài khoản admin.</li><li><strong>Cột mốc</strong>: danh sách (mới nhất trước; dòng không có ngày ở cuối). [+] mở popup: Cột mốc* (tự gõ), Ngày. Mỗi dòng [✎] (popup) và [Xóa]. Người chỉ xem không thấy nút.</li><li><strong>Tài khoản admin</strong> (Quản trị hệ thống, Quản trị viên phụ): gắn/gỡ một tài khoản admin vào hồ sơ.</li><li><strong>Nhóm</strong>: các nhóm đang tham gia và vai trò, bấm để mở nhóm.</li></ol>
 <p>Không xóa hồ sơ trên giao diện. Nhập danh sách Excel không có màn hình (lệnh <code>pnpm import:members</code>, <a href="../guides/nhap-danh-sach-tin-huu.md">hướng dẫn</a>).</p>
 <h3 id="h21">Ban lãnh đạo (<code>/admin/leaders</code>)</h3>
 <p>Thông tin tổ chức, không cấp quyền.</p>
@@ -354,14 +354,14 @@
     E --&gt;|Xóa, hỏi lại| X{"Đang được dùng?"}
     X --&gt;|Không| L
     X --&gt;|Có| M["Báo không xóa được, nói cần đổi gì trước"]</pre>
-<h3 id="h44">Cài đặt → Người dùng (<code>/admin/users</code>, chỉ Quản trị hệ thống)</h3>
+<h3 id="h44">Cài đặt → Người dùng (<code>/admin/users</code>, Quản trị hệ thống và Quản trị viên phụ)</h3>
 <pre class="mermaid">flowchart TD
     L["Danh sách: họ tên, email, chức vụ, nhiệm vụ, trạng thái; lọc"] --&gt;|Mời người dùng| I["Trang mời: họ tên*, email*, ngôn ngữ, chức vụ*, nhiệm vụ"]
     I --&gt;|Gửi| L2["Danh sách: Đã mời (email mời được gửi)"]
     L --&gt;|Bấm tên| U["Trang người dùng"]
     U --&gt;|Sửa họ tên, chức vụ, nhiệm vụ| U2["Có hiệu lực ở lần tải trang tiếp theo của họ"]
     U --&gt;|Xóa, hỏi lại| L</pre>
-<ul><li>Không tự xóa chính mình; không bỏ được người Quản trị hệ thống cuối cùng.</li><li>Tài khoản tester trên staging có thể tạo bằng lệnh <code>pnpm staging:setup</code> (<a href="../guides/staging-testing.md">staging-testing.md</a>).</li></ul>
+<ul><li><strong>Quản trị viên phụ</strong> (Sub-admin) dùng các trang này như Quản trị hệ thống, trừ: ô "Quản trị hệ thống" không hiện khi mời hoặc sửa; trang của một Quản trị hệ thống chỉ có lời báo "Chỉ Quản trị hệ thống mới sửa hoặc xóa được", không có form và nút Xóa.</li><li>Không tự xóa chính mình; không bỏ được người Quản trị hệ thống cuối cùng.</li><li>Tài khoản tester trên staging có thể tạo bằng lệnh <code>pnpm staging:setup</code> (<a href="../guides/staging-testing.md">staging-testing.md</a>).</li></ul>
 </section>
 <section id="f-trang-cong-khai">
 <h2 class="file-title">Trang công khai</h2>

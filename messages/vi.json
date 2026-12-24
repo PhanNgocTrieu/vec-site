@@ -275,10 +275,12 @@
             "positionRequired": "Hãy chọn chức vụ.",
             "invalid": "Có trường chưa hợp lệ. Hãy kiểm tra lại form.",
             "notFound": "Người dùng này không còn trong danh sách.",
-            "lastManager": "Chưa lưu: sẽ không còn ai quản lý được người dùng. Hãy giao nhiệm vụ Quản trị hệ thống cho một người khác đang hoạt động trước.",
+            "adminOnly": "Chưa lưu: chỉ Quản trị hệ thống mới sửa, xóa được Quản trị hệ thống hoặc giao nhiệm vụ này.",
+            "lastManager": "Chưa lưu: sẽ không còn Quản trị hệ thống nào. Hãy giao nhiệm vụ Quản trị hệ thống cho một người khác đang hoạt động trước.",
             "failed": "Không lưu được. Chưa có gì thay đổi. Hãy thử lại.",
             "self": "Bạn không thể xóa tài khoản của chính mình."
         },
+        "systemAdminLocked": "Người này là Quản trị hệ thống. Chỉ Quản trị hệ thống mới sửa hoặc xóa được tài khoản này.",
         "removeHeading": "Xóa khỏi trang quản trị",
         "removeHint": "Người này không đăng nhập được nữa, phiên đang mở kết thúc ở lần tải trang tiếp theo. Những gì họ đã ghi vẫn còn. Muốn cho vào lại thì mời lại.",
         "remove": "Xóa người dùng",

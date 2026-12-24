@@ -1688,6 +1688,7 @@ export type Database = {
                 Returns: boolean;
             };
             immutable_unaccent: { Args: { value: string }; Returns: string };
+            is_admin_account: { Args: { p_user_id: string }; Returns: boolean };
             is_task_pic: { Args: { p_task: string }; Returns: boolean };
             link_person_account: {
                 Args: { p_person_id: string; p_profile_id?: string };

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { getLocale, getTranslations } from "next-intl/server";
-import { requirePermission } from "@/lib/auth/permissions";
+import { can, requirePermission } from "@/lib/auth/permissions";
 import { createClient } from "@/lib/supabase/server";
+import { SYSTEM_ADMIN } from "@/lib/users/system-admin";
 import { InviteForm } from "./InviteForm";
 
 // Admin pages render per request (see the admin layout).
@@ -16,7 +17,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function InvitePage() {
-    await requirePermission("users.manage");
+    const manager = await requirePermission("users.manage");
+    const canManageAdmins = can(manager, "users.manage_admins");
     const t = await getTranslations("Invite");
     const tUsers = await getTranslations("Users");
     const locale = await getLocale();
@@ -48,6 +50,7 @@ export default async function InvitePage() {
                 }))}
                 responsibilities={responsibilities
                     .data!.sort(bySortOrder)
+                    .filter((r) => canManageAdmins || r.code !== SYSTEM_ADMIN)
                     .map((r) => ({ value: r.code, label: name(r) }))}
             />
         </section>

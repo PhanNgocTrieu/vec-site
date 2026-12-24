@@ -28,7 +28,7 @@ Người dùng trang quản trị phần lớn là tình nguyện viên không r
 
 ## 2. Chức vụ và quyền
 
-Quyền của một người = **một chức vụ** + **nhiệm vụ** (hiện chỉ có một nhiệm vụ: Quản trị hệ thống). Chức vụ và nhiệm vụ do Quản trị hệ thống đặt ở **Cài đặt → Người dùng**.
+Quyền của một người = **một chức vụ** + **nhiệm vụ** (Quản trị hệ thống hoặc Quản trị viên phụ). Chức vụ và nhiệm vụ do hai nhiệm vụ này đặt ở **Cài đặt → Người dùng**.
 
 | Chức vụ (tên trên màn hình) | Nhóm quyền |
 |---|---|
@@ -38,6 +38,7 @@ Quyền của một người = **một chức vụ** + **nhiệm vụ** (hiện 
 | Trưởng/Phó nhóm | Nhân sự |
 | Nhân sự | Nhân sự |
 | + nhiệm vụ **Quản trị hệ thống** (gắn thêm cho bất kỳ chức vụ nào) | Toàn quyền, kể cả Người dùng |
+| + nhiệm vụ **Quản trị viên phụ** (Sub-admin; gắn thêm cho bất kỳ chức vụ nào) | Như Quản trị hệ thống (cột "Quản trị hệ thống" bên dưới), **trừ** giao, gỡ, sửa, xoá Quản trị hệ thống |
 
 ### Ma trận quyền
 
@@ -64,7 +65,7 @@ Ký hiệu: **Đủ** = xem, thêm, sửa, xoá; **Xem** = chỉ xem; **—** = 
 
 ## 3. Khung trang quản trị
 
-- **Menu bên trái** chia nhóm: Tổng quan; **Quản lý**; **Vận hành**; **Đề nghị chi**; **Chức năng**; **Cài đặt** (chỉ Quản trị hệ thống). Nhóm gập/mở được, nhớ trạng thái; nhóm chứa trang đang mở luôn mở. Mục không có quyền thì không hiện.
+- **Menu bên trái** chia nhóm: Tổng quan; **Quản lý**; **Vận hành**; **Đề nghị chi**; **Chức năng**; **Cài đặt** (Quản trị hệ thống, Quản trị viên phụ). Nhóm gập/mở được, nhớ trạng thái; nhóm chứa trang đang mở luôn mở. Mục không có quyền thì không hiện.
 - Trên màn hình rộng có nút **Ẩn menu / Hiện menu**. Trên điện thoại, menu là ngăn kéo mở bằng nút "Mở menu".
 - **Cuối menu**: ảnh đại diện + họ tên người đang đăng nhập (bấm vào mở Thông tin cá nhân) và nút đổi ngôn ngữ **EN / VI**.
 - **Thanh trên cùng**: đường dẫn (breadcrumb), tên và ảnh, nút **chế độ sáng/tối** (nhớ lựa chọn) và nút **Đăng xuất**.
@@ -91,7 +92,7 @@ Ký hiệu: **Đủ** = xem, thêm, sửa, xoá; **Xem** = chỉ xem; **—** = 
 
 - Lời chào theo buổi (sáng/chiều/tối) kèm tên.
 - Thẻ số liệu: **Tín hữu** (đang sinh hoạt), **Ban ngành**, **Nhóm nhỏ**, **Kế hoạch đang diễn ra** (30 ngày tới).
-- **Thao tác nhanh**: Thêm người (ai sửa được tín hữu), Mời người dùng (Quản trị hệ thống), Thông tin cá nhân (mọi người).
+- **Thao tác nhanh**: Thêm người (ai sửa được tín hữu), Mời người dùng (Quản trị hệ thống, Quản trị viên phụ), Thông tin cá nhân (mọi người).
 - **Chờ duyệt**: số đề nghị chi đang chờ, link tới Đề nghị chi.
 - **Kế hoạch sắp tới**: các kế hoạch đang diễn ra hoặc bắt đầu trong **2 tháng tới** (không hiện công việc), gần nhất trước, kèm trạng thái; cuộn được khi nhiều; bấm để mở kế hoạch.
 - **Quỹ**: số dư từng quỹ, thu/chi tháng này, biểu đồ thu chi theo quỹ 6 tháng gần nhất.
@@ -102,7 +103,7 @@ Mọi người dùng, mở bằng tên ở cuối menu hoặc thao tác nhanh tr
 
 - **Thông tin của tôi**: nếu tài khoản đã được gắn với hồ sơ tín hữu, tự sửa thông tin cơ bản của mình (điện thoại, địa chỉ…). Chưa gắn thì có lời nhắc, không có form.
 - **Ảnh của tôi**: chọn ảnh JPEG/PNG (cắt vuông ở giữa), đổi ảnh, xoá ảnh (có hỏi lại). Ảnh hiện ở thanh trên cùng và cuối menu; không có ảnh thì hiện chữ cái đầu của tên.
-- **Thiết lập tài khoản**: **Họ tên** (bắt buộc, tối đa 120 ký tự; là tên hiện khắp trang quản trị) và **Ngôn ngữ** (dùng cho trang quản trị và email, trên mọi thiết bị). Xem chức vụ, nhiệm vụ (chỉ Quản trị hệ thống đổi được).
+- **Thiết lập tài khoản**: **Họ tên** (bắt buộc, tối đa 120 ký tự; là tên hiện khắp trang quản trị) và **Ngôn ngữ** (dùng cho trang quản trị và email, trên mọi thiết bị). Xem chức vụ, nhiệm vụ (chỉ Quản trị hệ thống và Quản trị viên phụ đổi được).
 - **Đổi email**: nhập email mới → mã 6 số gửi tới email mới → nhập mã → email đổi. Email đã có người dùng hoặc trùng email cũ thì báo lỗi; xin mã liên tục thì phải chờ một phút.
 
 ### 4.4 Tín hữu (Quản lý)
@@ -224,12 +225,13 @@ Luồng: **Gửi** → **Duyệt** hoặc **Từ chối** → **Chi** (ghi kho�
 - **Vai trò**: danh mục vai trò dùng cho Ban lãnh đạo (tên Việt/Anh, mô tả, thứ tự). Thêm, sửa; **xoá chỉ khi chưa ai giữ** vai trò đó. Không liên quan quyền vào trang quản trị.
 - **Danh mục ban ngành**: thêm, đổi tên ban ngành; **xoá chỉ khi ban chưa từng có** thành viên, kế hoạch hay đề nghị chi; nếu không thì lưu trữ ban.
 
-### 4.14 Cài đặt → Người dùng (chỉ Quản trị hệ thống)
+### 4.14 Cài đặt → Người dùng (Quản trị hệ thống, Quản trị viên phụ)
 
 - Danh sách: Họ tên, Email, Chức vụ, Nhiệm vụ, Trạng thái (Đã mời / Đang hoạt động). Lọc theo chức vụ, nhiệm vụ, trạng thái.
 - **Mời người dùng**: Họ tên (bắt buộc, là tên hiện trong hệ thống và nhật ký), Email, Ngôn ngữ, **Chức vụ** (bắt buộc, chọn tay), Nhiệm vụ. Email đã có tài khoản (kể cả khác chữ hoa/thường) bị từ chối.
 - **Sửa người dùng**: họ tên, chức vụ, nhiệm vụ (hiệu lực ở lần tải trang tiếp theo của người đó).
-- **Xoá người dùng** (có hỏi lại): người đó không đăng nhập được nữa, phiên đang mở kết thúc; dữ liệu họ đã ghi vẫn còn. Không tự xoá chính mình. Không được bỏ người quản trị cuối cùng.
+- **Xoá người dùng** (có hỏi lại): người đó không đăng nhập được nữa, phiên đang mở kết thúc; dữ liệu họ đã ghi vẫn còn. Không tự xoá chính mình. Không được bỏ Quản trị hệ thống cuối cùng (Quản trị viên phụ không tính).
+- **Quản trị viên phụ** mời, sửa, xoá người dùng khác và giao được nhiệm vụ Quản trị viên phụ, nhưng không thấy ô "Quản trị hệ thống", và mở trang của một Quản trị hệ thống thì chỉ thấy lời báo, không sửa hay xoá được.
 
 ## 5. Ngoài phạm vi test
 
