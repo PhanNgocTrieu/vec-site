@@ -6,7 +6,8 @@ import type { createClient } from "@/lib/supabase/server";
 import { AddFrameButton, FrameEditor } from "./FrameEditor";
 import { ProgramSheet } from "./ProgramSheet";
 import { ProgramSheetDialog } from "./ProgramSheetDialog";
-import { framePicChoices, programFrames, programSheet } from "./sheet";
+import { picOptions } from "./pic-options";
+import { programFrames, programSheet } from "./sheet";
 
 type Supabase = Awaited<ReturnType<typeof createClient>>;
 type Choice = { value: string; label: string };
@@ -33,7 +34,7 @@ export async function ProgramFrame({
     const locale = await getLocale();
     const [frames, choices] = await Promise.all([
         programFrames(supabase, plan.id, locale),
-        canManage ? framePicChoices(supabase, locale) : null,
+        canManage ? picOptions(supabase, locale) : null,
     ]);
     const sheet = await programSheet(supabase, plan, frames, pics, locale);
 

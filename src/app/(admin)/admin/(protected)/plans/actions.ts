@@ -7,13 +7,14 @@ import {
     frameTitleSchema,
     planSchema,
     programItemPatchSchema,
-    subtaskSchema,
+    picColumns,
+    subtaskPatchSchema,
+    taskPatchSchema,
     taskProgressSchema,
-    taskSchema,
     type PlanInput,
     type ProgramItemPatch,
-    type SubtaskInput,
-    type TaskInput,
+    type SubtaskPatch,
+    type TaskPatch,
     type TaskProgressInput,
 } from "@/lib/validation/plans";
 import { planColumns } from "./data";
@@ -21,18 +22,6 @@ import { planColumns } from "./data";
 export type PlanError = "forbidden" | "invalid" | "notFound" | "failed";
 export type PlanResult<T = object> =
     ({ ok: true } & T) | { ok: false; error: PlanError };
-
-const taskColumns = (v: {
-    title: string;
-    description: string;
-    deadline: string;
-    picId: string;
-}) => ({
-    title: v.title,
-    description: v.description || null,
-    deadline: v.deadline || null,
-    pic_id: v.picId || null,
-});
 
 const isUuid = (id: string) => z.uuid().safeParse(id).success;
 
@@ -97,39 +86,42 @@ export async function deletePlan(id: string): Promise<PlanResult> {
     return data.length ? { ok: true } : { ok: false, error: "notFound" };
 }
 
-/** Adds a task (PIC and deadline optional) to a plan (plans.manage). */
-export async function createTask(
-    planId: string,
-    input: TaskInput,
-): Promise<PlanResult> {
+/** A cell as written: left alone when not sent, null when emptied. */
+const cell = (v: string | undefined) =>
+    v === undefined ? undefined : v || null;
+
+/** Adds a blank task at the end of a plan (plans.manage). */
+export async function addTask(planId: string): Promise<PlanResult> {
     await requirePermission("plans.manage");
-    const parsed = taskSchema.safeParse(input);
-    if (!parsed.success || !isUuid(planId))
-        return { ok: false, error: "invalid" };
+    if (!isUuid(planId)) return { ok: false, error: "notFound" };
     const supabase = await createClient();
-    const { error } = await supabase.from("plan_tasks").insert({
-        plan_id: planId,
-        ...taskColumns(parsed.data),
-    });
-    return error ? failure(error.code, "Create task") : { ok: true };
+    const { error } = await supabase
+        .from("plan_tasks")
+        .insert({ plan_id: planId });
+    return error ? failure(error.code, "Add task") : { ok: true };
 }
 
-/** Changes a task's title or PIC (plans.manage). */
-export async function updateTask(
+/** Saves the title, deadline or PIC of a task (plans.manage). */
+export async function saveTask(
     taskId: string,
-    input: TaskInput,
+    patch: TaskPatch,
 ): Promise<PlanResult> {
     await requirePermission("plans.manage");
-    const parsed = taskSchema.safeParse(input);
+    const parsed = taskPatchSchema.safeParse(patch);
     if (!parsed.success || !isUuid(taskId))
         return { ok: false, error: "invalid" };
+    const { title, deadline, pic } = parsed.data;
     const supabase = await createClient();
     const { data, error } = await supabase
         .from("plan_tasks")
-        .update(taskColumns(parsed.data))
+        .update({
+            title: cell(title),
+            deadline: cell(deadline),
+            ...(pic === undefined ? {} : picColumns(pic)),
+        })
         .eq("id", taskId)
         .select("id");
-    if (error) return failure(error.code, "Update task");
+    if (error) return failure(error.code, "Save task");
     return data.length ? { ok: true } : { ok: false, error: "notFound" };
 }
 
@@ -148,8 +140,8 @@ export async function deleteTask(taskId: string): Promise<PlanResult> {
 }
 
 /**
- * Saves a task's status and notes: its PIC or a plan manager (the database function checks
- * who calls). The status counts only while the task has no subtasks.
+ * Saves a task's status or notes: its PIC or a plan manager (the database function checks
+ * who calls).
  */
 export async function saveTaskProgress(
     taskId: string,
@@ -160,70 +152,49 @@ export async function saveTaskProgress(
     if (!parsed.success || !isUuid(taskId))
         return { ok: false, error: "invalid" };
     const supabase = await createClient();
+    // Null leaves the value as it is (the generated types do not say so).
     const { data, error } = await supabase.rpc("update_my_task", {
         p_task: taskId,
-        p_status: parsed.data.status,
-        p_notes: parsed.data.notes,
+        p_status: (parsed.data.status ?? null) as string,
+        p_notes: (parsed.data.notes ?? null) as string,
     });
     if (error) return failure(error.code, "Save task progress");
     return data ? { ok: true } : { ok: false, error: "notFound" };
 }
 
-/** Adds a subtask: the task's PIC or a plan manager (RLS decides). */
-export async function createSubtask(
-    taskId: string,
-    input: SubtaskInput,
-): Promise<PlanResult> {
+/** Adds a blank subtask: the task's PIC or a plan manager (RLS decides). */
+export async function addSubtask(taskId: string): Promise<PlanResult> {
     await requirePermission("plans.view");
-    const parsed = subtaskSchema.safeParse(input);
-    if (!parsed.success || !isUuid(taskId))
-        return { ok: false, error: "invalid" };
+    if (!isUuid(taskId)) return { ok: false, error: "notFound" };
     const supabase = await createClient();
-    const { error } = await supabase.from("plan_subtasks").insert({
-        task_id: taskId,
-        title: parsed.data.title,
-        assignee_id: parsed.data.assigneeId || null,
-    });
-    return error ? failure(error.code, "Create subtask") : { ok: true };
+    const { error } = await supabase
+        .from("plan_subtasks")
+        .insert({ task_id: taskId });
+    return error ? failure(error.code, "Add subtask") : { ok: true };
 }
 
-/** Changes a subtask's title or assignee (the task's PIC or a plan manager). */
-export async function updateSubtask(
+/** Saves cells of a subtask (the task's PIC or a plan manager). */
+export async function saveSubtask(
     subtaskId: string,
-    input: SubtaskInput,
+    patch: SubtaskPatch,
 ): Promise<PlanResult> {
     await requirePermission("plans.view");
-    const parsed = subtaskSchema.safeParse(input);
+    const parsed = subtaskPatchSchema.safeParse(patch);
     if (!parsed.success || !isUuid(subtaskId))
         return { ok: false, error: "invalid" };
+    const { title, assigneeId, status } = parsed.data;
     const supabase = await createClient();
     const { data, error } = await supabase
         .from("plan_subtasks")
         .update({
-            title: parsed.data.title,
-            assignee_id: parsed.data.assigneeId || null,
+            title: cell(title),
+            assignee_id: cell(assigneeId),
+            status,
         })
         .eq("id", subtaskId)
         .select("id");
-    if (error) return failure(error.code, "Update subtask");
+    if (error) return failure(error.code, "Save subtask");
     // RLS hides rows the caller may not change: nothing updated means not allowed.
-    return data.length ? { ok: true } : { ok: false, error: "forbidden" };
-}
-
-/** Ticks or unticks a subtask (the task's PIC or a plan manager). */
-export async function setSubtaskDone(
-    subtaskId: string,
-    done: boolean,
-): Promise<PlanResult> {
-    await requirePermission("plans.view");
-    if (!isUuid(subtaskId)) return { ok: false, error: "notFound" };
-    const supabase = await createClient();
-    const { data, error } = await supabase
-        .from("plan_subtasks")
-        .update({ done: Boolean(done) })
-        .eq("id", subtaskId)
-        .select("id");
-    if (error) return failure(error.code, "Tick subtask");
     return data.length ? { ok: true } : { ok: false, error: "forbidden" };
 }
 
@@ -316,15 +287,6 @@ export async function saveProgramItem(
     const parsed = programItemPatchSchema.safeParse(patch);
     if (!parsed.success) return { ok: false, error: "invalid" };
     const { startTime, endTime, title, details, pic, note } = parsed.data;
-    // Only the cells sent are written; "" clears one.
-    const cell = (v: string | undefined) =>
-        v === undefined ? undefined : v || null;
-    const picOf = (kind: "g" | "p") =>
-        pic === undefined
-            ? undefined
-            : pic.startsWith(`${kind}:`)
-              ? pic.slice(2)
-              : null;
     const supabase = await createClient();
     const { data, error } = await supabase
         .from("plan_program_items")
@@ -334,8 +296,7 @@ export async function saveProgramItem(
             title: cell(title),
             details: cell(details),
             note: cell(note),
-            pic_group_id: picOf("g"),
-            pic_person_id: picOf("p"),
+            ...(pic === undefined ? {} : picColumns(pic)),
         })
         .eq("id", id)
         .select("id");
@@ -343,20 +304,67 @@ export async function saveProgramItem(
     return data.length ? { ok: true } : { ok: false, error: "notFound" };
 }
 
-/** Moves a row one place up or down in its frame (plans.manage). */
+/** A row function of the database (plans.manage); false means the row is not there. */
+async function rowResult(
+    call: PromiseLike<{
+        data: boolean | null;
+        error: { code: string } | null;
+    }>,
+    context: string,
+): Promise<PlanResult> {
+    const { data, error } = await call;
+    if (error) return failure(error.code, context);
+    return data ? { ok: true } : { ok: false, error: "notFound" };
+}
+
+/**
+ * Moves a row one place up or down (plans.manage): inside its time slot when it shares one,
+ * else (or with `slot`) the whole slot.
+ */
 export async function moveProgramItem(
     id: string,
     up: boolean,
+    slot = false,
 ): Promise<PlanResult> {
     await requirePermission("plans.manage");
     if (!isUuid(id)) return { ok: false, error: "notFound" };
     const supabase = await createClient();
-    const { data, error } = await supabase.rpc("move_program_item", {
-        p_item: id,
-        p_up: Boolean(up),
-    });
-    if (error) return failure(error.code, "Move program item");
-    return data ? { ok: true } : { ok: false, error: "notFound" };
+    return rowResult(
+        supabase.rpc("move_program_item", {
+            p_item: id,
+            p_up: Boolean(up),
+            p_slot: Boolean(slot),
+        }),
+        "Move program item",
+    );
+}
+
+/** Adds a blank row at the end of the time slot of a row (plans.manage). */
+export async function addProgramItemInSlot(id: string): Promise<PlanResult> {
+    await requirePermission("plans.manage");
+    if (!isUuid(id)) return { ok: false, error: "notFound" };
+    const supabase = await createClient();
+    return rowResult(
+        supabase.rpc("add_program_item_in_slot", { p_item: id }),
+        "Add program item in slot",
+    );
+}
+
+/** Merges a row into the time slot above, or gives it its own slot (plans.manage). */
+export async function mergeProgramItem(
+    id: string,
+    merge: boolean,
+): Promise<PlanResult> {
+    await requirePermission("plans.manage");
+    if (!isUuid(id)) return { ok: false, error: "notFound" };
+    const supabase = await createClient();
+    return rowResult(
+        supabase.rpc("merge_program_item", {
+            p_item: id,
+            p_merge: Boolean(merge),
+        }),
+        "Merge program item",
+    );
 }
 
 /** Deletes a row of a program's frame (plans.manage). */
@@ -364,11 +372,8 @@ export async function deleteProgramItem(id: string): Promise<PlanResult> {
     await requirePermission("plans.manage");
     if (!isUuid(id)) return { ok: false, error: "notFound" };
     const supabase = await createClient();
-    const { data, error } = await supabase
-        .from("plan_program_items")
-        .delete()
-        .eq("id", id)
-        .select("id");
-    if (error) return failure(error.code, "Delete program item");
-    return data.length ? { ok: true } : { ok: false, error: "notFound" };
+    return rowResult(
+        supabase.rpc("delete_program_item", { p_item: id }),
+        "Delete program item",
+    );
 }

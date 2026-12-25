@@ -53,42 +53,63 @@ export const planSchema = z
     });
 export type PlanInput = z.input<typeof planSchema>;
 
-export const taskSchema = z.object({
-    title: z
-        .string()
-        .trim()
-        .min(1, "taskTitleRequired")
-        .max(TASK_TITLE_MAX, "taskTitleTooLong"),
-    description: z
-        .string()
-        .trim()
-        .max(PLAN_DESCRIPTION_MAX, "descriptionTooLong"),
-    /** The last day, "yyyy-mm-dd", or "" for none. */
-    deadline: z.union([
-        z.literal(""),
-        z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "deadlineInvalid"),
-    ]),
-    /** The admin user in charge ("" for nobody). */
-    picId: optionalUuid,
-});
-export type TaskInput = z.input<typeof taskSchema>;
+export const PIC_OTHER_MAX = 120;
 
-export const taskProgressSchema = z.object({
-    status: z.enum(TASK_STATUSES),
-    notes: z.string().trim().max(TASK_NOTES_MAX, "notesTooLong"),
-});
+/**
+ * A PIC as the list sends it: "" for nobody, a church member ("p:<id>"), a department or
+ * cell group ("g:<id>"), or a typed name ("o:<name>").
+ */
+export const picSchema = z
+    .string()
+    .refine(
+        (v) =>
+            v === "" ||
+            (/^[gp]:/.test(v) && z.uuid().safeParse(v.slice(2)).success) ||
+            (v.startsWith("o:") &&
+                v.slice(2).trim().length > 0 &&
+                v.slice(2).trim().length <= PIC_OTHER_MAX),
+    );
+
+/** The three PIC columns a value writes (all of them: a row has one PIC at most). */
+export function picColumns(v: string) {
+    const rest = v.slice(2);
+    return {
+        pic_group_id: v.startsWith("g:") ? rest : null,
+        pic_person_id: v.startsWith("p:") ? rest : null,
+        pic_other: v.startsWith("o:") ? rest.trim() : null,
+    };
+}
+
+const day = z.union([
+    z.literal(""),
+    z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "deadlineInvalid"),
+]);
+const taskTitle = z.string().trim().max(TASK_TITLE_MAX, "taskTitleTooLong");
+
+/** One or more cells of a task row, as typed by a plan manager ("" clears). */
+export const taskPatchSchema = z
+    .object({ title: taskTitle, deadline: day, pic: picSchema })
+    .partial();
+export type TaskPatch = z.input<typeof taskPatchSchema>;
+
+/** What a task's PIC changes too: its status and notes. */
+export const taskProgressSchema = z
+    .object({
+        status: z.enum(TASK_STATUSES),
+        notes: z.string().trim().max(TASK_NOTES_MAX, "notesTooLong"),
+    })
+    .partial();
 export type TaskProgressInput = z.input<typeof taskProgressSchema>;
 
-export const subtaskSchema = z.object({
-    title: z
-        .string()
-        .trim()
-        .min(1, "taskTitleRequired")
-        .max(TASK_TITLE_MAX, "taskTitleTooLong"),
-    /** A church member asked to help; "" for nobody in particular. */
-    assigneeId: optionalUuid,
-});
-export type SubtaskInput = z.input<typeof subtaskSchema>;
+export const subtaskPatchSchema = z
+    .object({
+        title: taskTitle,
+        /** A church member asked to help; "" for nobody in particular. */
+        assigneeId: optionalUuid,
+        status: z.enum(TASK_STATUSES),
+    })
+    .partial();
+export type SubtaskPatch = z.input<typeof subtaskPatchSchema>;
 
 /** A plan category, set in Functions → Plan categories. */
 export const categorySchema = z
@@ -130,13 +151,7 @@ export const programItemPatchSchema = z
         endTime: clock,
         title: z.string().trim().max(ITEM_TITLE_MAX, "taskTitleTooLong"),
         details: z.string().trim().max(ITEM_DETAILS_MAX, "descriptionTooLong"),
-        pic: z.union([
-            z.literal(""),
-            z
-                .string()
-                .regex(/^[gp]:/)
-                .refine((v) => z.uuid().safeParse(v.slice(2)).success),
-        ]),
+        pic: picSchema,
         note: z.string().trim().max(ITEM_NOTE_MAX, "notesTooLong"),
     })
     .partial();
