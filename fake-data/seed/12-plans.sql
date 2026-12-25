@@ -59,14 +59,27 @@ update public.plans set
     goal = 'Rest together, pray together, and leave with one step of faith each (fake).'
 where id = '99999999-0000-4000-8000-000000000202';
 
-insert into public.plan_program_items (plan_id, slot_date, start_time, end_time, title, details, pic_id, note) values
-    ('99999999-0000-4000-8000-000000000202', date '2026-03-13', time '08:00', time '08:30',
-     'Ice breaker (fake)', 'Name game in circles of eight, then a team quiz.', 'aaaaaaaa-0000-4000-8000-000000000003', 'Bring a ball.'),
-    ('99999999-0000-4000-8000-000000000202', date '2026-03-13', time '08:30', time '09:15',
-     'Worship (fake)', 'Four songs, then a short prayer.', 'aaaaaaaa-0000-4000-8000-000000000002', null),
-    ('99999999-0000-4000-8000-000000000202', date '2026-03-13', time '09:15', time '10:00',
-     'Bible sharing (fake)', 'John 15:1-8 in small groups.', null, null),
-    ('99999999-0000-4000-8000-000000000202', date '2026-03-14', time '09:00', null,
-     'Bible quiz (fake)', null, null, 'Prizes from the youth fund (fake).'),
-    ('99999999-0000-4000-8000-000000000203', null, time '19:30', time '20:30',
-     'Worship (fake)', 'Full band.', 'aaaaaaaa-0000-4000-8000-000000000004', null);
+insert into public.plan_frames (id, plan_id, title) values
+    ('ffffffff-0000-4000-8000-000000000001', '99999999-0000-4000-8000-000000000202', 'Day 1'),
+    ('ffffffff-0000-4000-8000-000000000002', '99999999-0000-4000-8000-000000000202', 'Day 2'),
+    ('ffffffff-0000-4000-8000-000000000003', '99999999-0000-4000-8000-000000000203', 'Day 1');
+
+-- The PIC of a row is a department or a leader (fake-data/seed/05-leaders.sql).
+insert into public.plan_program_items
+    (plan_id, frame_id, start_time, end_time, title, details, pic_group_id, pic_person_id, note)
+select v.plan_id::uuid, v.frame_id::uuid, v.start_time::time, v.end_time::time, v.title, v.details,
+       g.id, v.person_id::uuid, v.note
+from (values
+    (1, '99999999-0000-4000-8000-000000000202', 'ffffffff-0000-4000-8000-000000000001', '08:00', '08:30', 'Ice breaker (fake)',
+     'Name game in circles of eight, then a team quiz.', null, 'bbbbbbbb-0000-4000-8000-000000000003', 'Bring a ball.'),
+    (2, '99999999-0000-4000-8000-000000000202', 'ffffffff-0000-4000-8000-000000000001', '08:30', '09:15', 'Worship (fake)',
+     'Four songs, then a short prayer.', 'Worship Team', null, null),
+    (3, '99999999-0000-4000-8000-000000000202', 'ffffffff-0000-4000-8000-000000000001', '09:15', '10:00', 'Bible sharing (fake)',
+     'John 15:1-8 in small groups.', null, null, null),
+    (4, '99999999-0000-4000-8000-000000000202', 'ffffffff-0000-4000-8000-000000000002', '09:00', null, 'Bible quiz (fake)',
+     null, null, null, 'Prizes from the youth fund (fake).'),
+    (5, '99999999-0000-4000-8000-000000000203', 'ffffffff-0000-4000-8000-000000000003', '19:30', '20:30', 'Worship (fake)',
+     'Full band.', null, 'bbbbbbbb-0000-4000-8000-000000000002', null)
+) as v (n, plan_id, frame_id, start_time, end_time, title, details, group_name, person_id, note)
+left join public.groups g on g.name_en = v.group_name and g.kind = 'ministry'
+order by v.n;

@@ -984,18 +984,58 @@ export type Database = {
                 };
                 Relationships: [];
             };
+            plan_frames: {
+                Row: {
+                    created_at: string;
+                    id: string;
+                    plan_id: string;
+                    sort_order: number;
+                    title: string;
+                    updated_at: string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    created_at?: string;
+                    id?: string;
+                    plan_id: string;
+                    sort_order?: number;
+                    title: string;
+                    updated_at?: string;
+                };
+                Update: {
+                    created_at?: string;
+                    id?: string;
+                    plan_id?: string;
+                    sort_order?: number;
+                    title?: string;
+                    updated_at?: string;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "plan_frames_plan_id_fkey";
+                        columns: ["plan_id"];
+                        isOneToOne: false;
+                        referencedRelation: "plans";
+                        referencedColumns: ["id"];
+                    },
+                ];
+            };
             plan_program_items: {
                 Row: {
                     created_at: string;
                     details: string | null;
                     end_time: string | null;
+                    frame_id: string | null;
                     id: string;
                     note: string | null;
+                    pic_group_id: string | null;
                     pic_id: string | null;
+                    pic_person_id: string | null;
                     plan_id: string;
                     slot_date: string | null;
-                    start_time: string;
-                    title: string;
+                    sort_order: number;
+                    start_time: string | null;
+                    title: string | null;
                     updated_at: string;
                 };
                 ComputedFields: never;
@@ -1003,34 +1043,63 @@ export type Database = {
                     created_at?: string;
                     details?: string | null;
                     end_time?: string | null;
+                    frame_id?: string | null;
                     id?: string;
                     note?: string | null;
+                    pic_group_id?: string | null;
                     pic_id?: string | null;
+                    pic_person_id?: string | null;
                     plan_id: string;
                     slot_date?: string | null;
-                    start_time: string;
-                    title: string;
+                    sort_order?: number;
+                    start_time?: string | null;
+                    title?: string | null;
                     updated_at?: string;
                 };
                 Update: {
                     created_at?: string;
                     details?: string | null;
                     end_time?: string | null;
+                    frame_id?: string | null;
                     id?: string;
                     note?: string | null;
+                    pic_group_id?: string | null;
                     pic_id?: string | null;
+                    pic_person_id?: string | null;
                     plan_id?: string;
                     slot_date?: string | null;
-                    start_time?: string;
-                    title?: string;
+                    sort_order?: number;
+                    start_time?: string | null;
+                    title?: string | null;
                     updated_at?: string;
                 };
                 Relationships: [
+                    {
+                        foreignKeyName: "plan_program_items_frame";
+                        columns: ["frame_id", "plan_id"];
+                        isOneToOne: false;
+                        referencedRelation: "plan_frames";
+                        referencedColumns: ["id", "plan_id"];
+                    },
+                    {
+                        foreignKeyName: "plan_program_items_pic_group_id_fkey";
+                        columns: ["pic_group_id"];
+                        isOneToOne: false;
+                        referencedRelation: "groups";
+                        referencedColumns: ["id"];
+                    },
                     {
                         foreignKeyName: "plan_program_items_pic_id_fkey";
                         columns: ["pic_id"];
                         isOneToOne: false;
                         referencedRelation: "profiles";
+                        referencedColumns: ["id"];
+                    },
+                    {
+                        foreignKeyName: "plan_program_items_pic_person_id_fkey";
+                        columns: ["pic_person_id"];
+                        isOneToOne: false;
+                        referencedRelation: "people";
                         referencedColumns: ["id"];
                     },
                     {
@@ -1607,6 +1676,10 @@ export type Database = {
                 Args: Record<PropertyKey, never>;
                 Returns: number;
             };
+            add_program_frame: {
+                Args: { p_plan: string; p_title: string };
+                Returns: string;
+            };
             attach_expense_request_file: {
                 Args: { p_id: string; p_path: string; p_version: number };
                 Returns: undefined;
@@ -1688,10 +1761,15 @@ export type Database = {
                 Returns: boolean;
             };
             immutable_unaccent: { Args: { value: string }; Returns: string };
+            is_admin_account: { Args: { p_user_id: string }; Returns: boolean };
             is_task_pic: { Args: { p_task: string }; Returns: boolean };
             link_person_account: {
                 Args: { p_person_id: string; p_profile_id?: string };
                 Returns: undefined;
+            };
+            move_program_item: {
+                Args: { p_item: string; p_up: boolean };
+                Returns: boolean;
             };
             my_permissions: {
                 Args: Record<PropertyKey, never>;

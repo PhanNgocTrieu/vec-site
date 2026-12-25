@@ -419,14 +419,15 @@ erDiagram
 - **Quyền sửa công việc**: người có `plans.manage` sửa mọi thứ; PIC của công việc đổi trạng thái, ghi chú và thêm/sửa/xóa việc nhỏ của công việc mình (`update_my_task()`, `is_task_pic()`). Bảng `plan_tasks` không ghi nhật ký (có ghi chú tự do), chỉ `plans` và `plan_categories` được ghi.
 - **Tài liệu**: loại là dữ liệu (`document_types`), không còn danh sách cố định; loại của tài liệu phải cùng `part` với tài liệu (khóa ngoại ghép `type_id, part`). Chỉ lưu **PDF** (quyết định 33): `file_path` kết thúc `.pdf` (ràng buộc `NOT VALID`, nên dòng cũ còn đọc được).
 - **File**: đường dẫn lưu trong bảng phải khớp mẫu và (với giao dịch, đề nghị chi) thư mục con trùng `id` của dòng, nên không trỏ nhầm file của dòng khác.
-- **Luôn còn người quản lý người dùng**: trigger `ensure_user_manager_remains` chặn gỡ người cuối cùng giữ `users.manage`.
+- **Luôn còn người quản lý người dùng**: trigger `ensure_user_manager_remains` chặn gỡ System admin cuối cùng (người giữ `users.manage_admins`).
+- **Sub-admin không đứng trên System admin**: trigger `guard_admin_profile` và `guard_admin_responsibility` từ chối (`VEC02`) khi người không có `users.manage_admins` sửa, xóa tài khoản System admin hoặc giao, gỡ trách nhiệm đó.
 
 ### 5.3 Bucket Storage (đều private)
 
 | Bucket | Nội dung | Giới hạn | Ai đọc | Ai ghi |
 |---|---|---|---|---|
 | `finance-files` | biên nhận giao dịch, file đề nghị chi | 10 MB; pdf, jpg, png | theo `finance.view` / người đề nghị | `finance.record`; người đề nghị |
-| `avatars` | ảnh đại diện `<profile id>/<uuid>.jpg` | 1 MB; jpeg | người dùng admin | chính chủ; người có `users.manage` xóa ảnh người đã bị xóa |
+| `avatars` | ảnh đại diện `<profile id>/<uuid>.jpg` | 1 MB; jpeg | người dùng admin | chính chủ; người có `users.manage` xóa ảnh người đã bị xóa (ảnh của System admin: cần `users.manage_admins`) |
 | `documents` | file văn bản, bản ghi | 20 MB; chỉ pdf | `documents.view` | `documents.manage` |
 | `content` | ảnh bìa bài viết, ảnh mục vụ, PDF sách | 20 MB; jpeg, png, webp, pdf | `admin.access` | `content.manage` |
 
@@ -436,6 +437,7 @@ erDiagram
 |---|---|---|---|
 | `admin.access` | có | có | có |
 | `users.manage` | không | không | có |
+| `users.manage_admins` | không | không | có (Sub-admin: **không**) |
 | `members.view` / `.manage` | có / có | có / không | có / có |
 | `groups.view` / `.manage` | có / có | có / không | có / có |
 | `plans.view` / `.manage` (trước là `events.*`) | có / có | có / không | có / có |
@@ -446,7 +448,7 @@ erDiagram
 | `documents.view` / `.manage` | có / có | có / không | có / có |
 | `content.manage` | có | có | có |
 
-Quyền của một người = **một position** (`profiles.position_code`) cộng **các responsibility** (`user_responsibilities`; hiện chỉ có `system_admin`). Hàm `has_permission(code)` dùng cho RLS; `my_permissions()` cho giao diện.
+Quyền của một người = **một position** (`profiles.position_code`) cộng **các responsibility** (`user_responsibilities`; `system_admin` và `sub_admin`; Sub-admin có mọi quyền của cột System admin trừ `users.manage_admins`). Hàm `has_permission(code)` dùng cho RLS; `my_permissions()` cho giao diện.
 
 ## 6. Khác biệt giữa code hiện tại và `spec-structure.md`
 

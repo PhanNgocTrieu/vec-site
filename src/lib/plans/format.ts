@@ -48,34 +48,14 @@ export function formatPlanDate(iso: string, locale: string): string {
     }).format(new Date(iso));
 }
 
-/**
- * The time slot of a program frame item: "09:30–10:00", with the day in front when the item
- * has one ("Wed 1/7 · 09:30–10:00"). Times come from Postgres as "hh:mm:ss".
- */
-export function formatSlot(
-    slotDate: string | null,
-    startTime: string,
+/** The times of a program frame row: "09:30–10:00", "09:30", "–10:00" or "-". */
+export function formatSlotTime(
+    startTime: string | null,
     endTime: string | null,
-    locale: string,
-): string {
-    const time = formatSlotTime(startTime, endTime);
-    return slotDate ? `${formatSlotDay(slotDate, locale)} · ${time}` : time;
-}
-
-/** The times of a program frame item: "09:30–10:00", or "09:30" with no end. */
-export function formatSlotTime(startTime: string, endTime: string | null) {
-    const hhmm = (v: string) => v.slice(0, 5);
-    return endTime ? `${hhmm(startTime)}–${hhmm(endTime)}` : hhmm(startTime);
-}
-
-/** The day of a program frame item ("yyyy-mm-dd") as "Wed 1/7". */
-export function formatSlotDay(slotDate: string, locale: string) {
-    return new Intl.DateTimeFormat(tag(locale), {
-        timeZone: "UTC",
-        weekday: "short",
-        day: "numeric",
-        month: "numeric",
-    }).format(new Date(`${slotDate}T12:00:00Z`));
+) {
+    const hhmm = (v: string | null) => (v ? v.slice(0, 5) : "");
+    if (endTime) return `${hhmm(startTime)}–${hhmm(endTime)}`;
+    return hhmm(startTime) || "-";
 }
 
 /**

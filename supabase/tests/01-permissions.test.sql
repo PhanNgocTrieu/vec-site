@@ -4,7 +4,7 @@
 -- (Core Team), leader …03 and staff …04 (Staff), sysadmin …09 (System admin),
 -- coreleader …13 (Core Team Leader), disabled …11.
 begin;
-select plan(12);
+select plan(13);
 
 create function pg_temp.act_as(id text) returns void language sql as $$
     select set_config('request.jwt.claims', json_build_object('sub', id, 'role', 'authenticated')::text, true);
@@ -65,12 +65,17 @@ select set_eq('select public.my_permissions()',
     (select array_agg(code) from public.permissions),
     'System admin: every permission');
 
+select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000014');
+select set_eq('select public.my_permissions()',
+    (select array_agg(code) from public.permissions where code <> 'users.manage_admins'),
+    'Sub-admin: every permission except managing System admins');
+
 select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000011');
 select is((select count(*)::int from public.my_permissions()), 0,
     'a disabled account has no permission');
 
 select is((select array_agg(code order by code) from public.responsibilities),
-    array['system_admin'], 'System admin is the only responsibility');
+    array['sub_admin', 'system_admin'], 'the responsibilities are System admin and Sub-admin');
 
 select * from finish();
 rollback;

@@ -12,7 +12,8 @@
 // in the repo. One line per person, fields separated by commas, # starts a comment:
 //   email, Full name, position, language, admin
 // position: pastoral_team | core_team_leader | deacon | leader | staff; language: vi | en;
-// admin (optional): the word "admin" gives the System admin responsibility.
+// admin (optional): the word "admin" gives the System admin responsibility, "sub-admin" the
+// Sub-admin one (manages the system, but not the System admins).
 //
 // Accounts are created confirmed and without an email: testers sign in with Google (the test
 // email service only reaches its owner). Output masks emails. Refuses the production project.
@@ -90,7 +91,7 @@ const testerSchema = z.object({
     fullName: z.string().trim().min(1).max(FULL_NAME_MAX),
     position: z.enum(POSITIONS),
     locale: z.enum(["vi", "en"]),
-    admin: z.boolean(),
+    admin: z.enum(["", "admin", "sub-admin"]),
 });
 type Tester = z.infer<typeof testerSchema>;
 
@@ -110,7 +111,7 @@ if (testersFile) {
             fullName,
             position,
             locale,
-            admin: admin.toLowerCase() === "admin",
+            admin: admin.toLowerCase(),
         });
         if (parsed.success) testers.push(parsed.data);
         else
@@ -120,13 +121,13 @@ if (testersFile) {
     });
     if (problems.length)
         fail(
-            `${testersFile} has lines that cannot be read (nothing was changed):\n  ${problems.join("\n  ")}\nExpected: email, Full name, position (${POSITIONS.join(" | ")}), vi | en, [admin]`,
+            `${testersFile} has lines that cannot be read (nothing was changed):\n  ${problems.join("\n  ")}\nExpected: email, Full name, position (${POSITIONS.join(" | ")}), vi | en, [admin | sub-admin]`,
         );
     if (!testers.length) fail(`${testersFile} has no testers.`);
     const emails = testers.map((t) => t.email);
     if (new Set(emails).size !== emails.length)
         fail(`${testersFile} lists an email twice.`);
-    if (reset && !testers.some((t) => t.admin))
+    if (reset && !testers.some((t) => t.admin === "admin"))
         fail(
             "After --reset nobody could manage users: mark at least one line (yourself) with admin.",
         );
@@ -188,7 +189,7 @@ if (testers.length) {
     console.log(`\n2. Accounts (${testers.length}):`);
     let failed = 0;
     for (const t of testers) {
-        const label = `${mask(t.email)} · ${t.position}${t.admin ? " · System admin" : ""}`;
+        const label = `${mask(t.email)} · ${t.position}${t.admin === "admin" ? " · System admin" : t.admin ? " · Sub-admin" : ""}`;
         const { data: existing, error: lookupError } = await admin
             .from("profiles")
             .select("id")
@@ -246,32 +247,36 @@ if (testers.length) {
             }
         }
 
-        // System admin: add or remove, so the file is the truth.
-        const { data: has, error: readError } = await admin
+        // System admin, sub-admin: add or remove, so the file is the truth.
+        const wanted =
+            t.admin === "admin"
+                ? "system_admin"
+                : t.admin === "sub-admin"
+                  ? "sub_admin"
+                  : null;
+        const { data: held, error: readError } = await admin
             .from("user_responsibilities")
-            .select("user_id")
+            .select("responsibility_code")
             .eq("user_id", id)
-            .eq("responsibility_code", "system_admin")
-            .maybeSingle();
+            .in("responsibility_code", ["system_admin", "sub_admin"]);
         if (readError)
             fail(`Cannot read responsibilities (${readError.code}).`);
-        const change =
-            t.admin && !has
-                ? admin.from("user_responsibilities").insert({
-                      user_id: id,
-                      responsibility_code: "system_admin",
-                  })
-                : !t.admin && has
-                  ? admin
-                        .from("user_responsibilities")
-                        .delete()
-                        .eq("user_id", id)
-                        .eq("responsibility_code", "system_admin")
-                  : null;
-        const result = change ? await change : { error: null };
-        if (result.error) {
+        const codes = held.map((r) => r.responsibility_code);
+        const extra = codes.filter((code) => code !== wanted);
+        let changeError = null;
+        if (wanted && !codes.includes(wanted))
+            ({ error: changeError } = await admin
+                .from("user_responsibilities")
+                .insert({ user_id: id, responsibility_code: wanted }));
+        if (!changeError && extra.length)
+            ({ error: changeError } = await admin
+                .from("user_responsibilities")
+                .delete()
+                .eq("user_id", id)
+                .in("responsibility_code", extra));
+        if (changeError) {
             console.log(
-                `   ✗ ${label}: System admin not changed (${result.error.code})`,
+                `   ✗ ${label}: responsibility not changed (${changeError.code})`,
             );
             failed++;
             continue;

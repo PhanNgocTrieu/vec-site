@@ -1,5 +1,5 @@
 -- FAKE DATA ONLY. Loaded by `pnpm db:reset` (local) and on staging. Never on production.
--- Test accounts: one per position, a System admin, plus an edge case (invited).
+-- Test accounts: one per position, a System admin, a sub-admin, plus an edge case (invited).
 -- Some keep the names of former responsibilities (treasurer, secretary...): they now
 -- hold only their position.
 -- Every email ends in @vision-fake.test; UUIDs are fixed so tests can reference them
@@ -28,7 +28,8 @@ insert into fake_users (id, email, full_name, position_code, status, locale) val
     ('aaaaaaaa-0000-4000-8000-000000000010', 'multi@vision-fake.test', 'Fake Media And Counter', 'staff', 'active', 'en'),
     ('aaaaaaaa-0000-4000-8000-000000000012', 'invited@vision-fake.test', 'Fake Invited Leader', 'leader', 'invited', 'en'),
     -- Linked to Võ Văn Dũng (03-members.sql).
-    ('aaaaaaaa-0000-4000-8000-000000000013', 'coreleader@vision-fake.test', 'Fake Core Team Leader', 'core_team_leader', 'active', 'en');
+    ('aaaaaaaa-0000-4000-8000-000000000013', 'coreleader@vision-fake.test', 'Fake Core Team Leader', 'core_team_leader', 'active', 'en'),
+    ('aaaaaaaa-0000-4000-8000-000000000014', 'subadmin@vision-fake.test', 'Fake Sub Admin', 'staff', 'active', 'vi');
 
 -- Supabase Auth users (email sign-in by code works for active accounts in Mailpit).
 insert into auth.users (
@@ -66,4 +67,5 @@ select
 from fake_users;
 
 insert into public.user_responsibilities (user_id, responsibility_code) values
-    ('aaaaaaaa-0000-4000-8000-000000000009', 'system_admin');
+    ('aaaaaaaa-0000-4000-8000-000000000009', 'system_admin'),
+    ('aaaaaaaa-0000-4000-8000-000000000014', 'sub_admin');

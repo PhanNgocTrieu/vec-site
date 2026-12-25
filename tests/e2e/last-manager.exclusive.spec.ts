@@ -2,14 +2,14 @@ import { expect, test } from "@playwright/test";
 import { fakeUsers } from "@fake-data/fixtures/users";
 import { signInAs } from "./helpers/supabase-session";
 
-// The last user manager cannot remove their own right (database rule VEC01), and nobody
-// can remove their own account. The seeded System admin is the only user manager. It tries to change that account, so it runs in the "exclusive"
+// The last System admin cannot remove their own right (database rule VEC01), and nobody
+// can remove their own account. The seeded sub-admin does not count. It tries to change that account, so it runs in the "exclusive"
 // project, after the desktop and mobile projects (playwright.config.ts).
 test.skip(!process.env.SUPABASE_SECRET_KEY, "needs Supabase local");
 
-const LAST_MANAGER = /^Not saved: nobody else would be able to manage users\./;
+const LAST_MANAGER = /^Not saved: there would be no System admin left\./;
 
-test("the last user manager is stopped with a clear message", async ({
+test("the last System admin is stopped with a clear message", async ({
     page,
     context,
     baseURL,

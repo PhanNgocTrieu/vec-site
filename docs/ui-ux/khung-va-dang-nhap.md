@@ -41,7 +41,7 @@ flowchart TD
 └──────────────┴──────────────────────────────────────────────┘
 ```
 
-- **Menu trái** chia 6 nhóm: (không tiêu đề) Tổng quan, Lịch; **Quản lý**; **Vận hành**; **Đề nghị chi**; **Chức năng**; **Cài đặt** (chỉ Quản trị hệ thống). Nhóm gập/mở, nhớ trạng thái; nhóm chứa trang đang mở luôn mở. Mục đang xem được tô sáng (kể cả khi ở trang con).
+- **Menu trái** chia 6 nhóm: (không tiêu đề) Tổng quan, Lịch; **Quản lý**; **Vận hành**; **Đề nghị chi**; **Chức năng**; **Cài đặt** (Quản trị hệ thống, Quản trị viên phụ). Nhóm gập/mở, nhớ trạng thái; nhóm chứa trang đang mở luôn mở. Mục đang xem được tô sáng (kể cả khi ở trang con).
 - Nhóm hoặc mục không có quyền: **không hiện**.
 - Máy tính màn rộng: nút **Ẩn menu / Hiện menu**. Điện thoại: menu là ngăn kéo (nút "Mở menu").
 - **Cuối menu**: ảnh và tên (bấm mở Thông tin cá nhân), nút ngôn ngữ **EN / VI** (lưu vào tài khoản), dòng **Phiên bản**.

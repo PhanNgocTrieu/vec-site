@@ -206,3 +206,51 @@ for (const key of ["pastoral", "deacon"] as const) {
         await expect(page.getByLabel("Full name")).toHaveCount(0);
     });
 }
+
+// A sub-admin (Vietnamese account) manages users, but never stands above a System admin.
+// The database refuses it too: supabase/tests/17-sub-admin.test.sql.
+test.describe("as sub-admin", () => {
+    test.beforeEach(async ({ context, baseURL }) => {
+        await signInAs(context, fakeUsers.subAdmin, baseURL!);
+    });
+
+    test("edits and removes a user, without being offered System admin", async ({
+        page,
+    }, testInfo) => {
+        const email = fakeEmail(`edit-subadmin-${testInfo.project.name}`);
+        const id = await createTestUser(email);
+        await page.goto(`/admin/users/${id}`);
+        await expect(page.getByLabel("Quản trị viên phụ")).toBeVisible();
+        await expect(page.getByLabel("Quản trị hệ thống")).toHaveCount(0);
+        await page.getByLabel("Họ tên").fill("Test Person Edited");
+        await page.getByRole("button", { name: "Lưu thay đổi" }).click();
+        await expect(page.getByRole("main").getByRole("status")).toHaveText(
+            /^Đã lưu/,
+        );
+
+        await page.getByRole("button", { name: "Xóa người dùng" }).click();
+        await page
+            .getByRole("alertdialog")
+            .getByRole("button", { name: "Xóa", exact: true })
+            .click();
+        await expect(page).toHaveURL(/\/admin\/users$/);
+        expect(await profileStatus(id)).toBeUndefined();
+    });
+
+    test("a System admin's page is read-only", async ({ page }) => {
+        await page.goto(`/admin/users/${fakeUsers.sysadmin.id}`);
+        await expect(page.getByRole("note")).toContainText(
+            "Chỉ Quản trị hệ thống mới sửa hoặc xóa được tài khoản này.",
+        );
+        await expect(page.getByLabel("Họ tên")).toHaveCount(0);
+        await expect(
+            page.getByRole("button", { name: "Xóa người dùng" }),
+        ).toHaveCount(0);
+    });
+
+    test("cannot invite a System admin", async ({ page }) => {
+        await page.goto("/admin/users/invite");
+        await expect(page.getByLabel("Quản trị viên phụ")).toBeVisible();
+        await expect(page.getByLabel("Quản trị hệ thống")).toHaveCount(0);
+    });
+});
