@@ -7,6 +7,7 @@ import { interFonts } from "@/lib/fonts/og-fonts";
 import { createClient } from "@/lib/supabase/server";
 import { adminColors, brandColors } from "@/styles/brand-colors";
 import { loadProgramSheet } from "../../sheet";
+import { timeSlots } from "../../slots";
 
 // A4 landscape at 150 dpi (1754 × 1240); a long program makes the image taller.
 const WIDTH = 1754;
@@ -19,7 +20,7 @@ const GAP = 28;
 const SLOT_W = 190;
 const ITEM_W = 320;
 const PIC_W = 230;
-const NOTE_W = 320;
+const NOTE_W = 250;
 const DETAILS_W = INNER - SLOT_W - ITEM_W - PIC_W - NOTE_W - 4 * GAP;
 
 /**
@@ -270,54 +271,74 @@ export async function GET(
                                     </div>
                                 ))}
                             </div>
-                            {frame.items.map((item) => (
+                            {timeSlots(frame.items).map((rows) => (
                                 <div
-                                    key={item.id}
+                                    key={rows[0].id}
                                     style={{
                                         display: "flex",
                                         gap: GAP,
-                                        padding: "15px 0",
                                         borderBottom: `1px solid ${adminColors.line}`,
                                     }}
                                 >
                                     <div
                                         style={col(SLOT_W, {
+                                            paddingTop: 15,
                                             fontSize: 24,
                                             fontWeight: 700,
                                             lineHeight: 1.35,
                                             color: brandColors.navy,
                                         })}
                                     >
-                                        {item.time}
+                                        {rows[0].time}
                                     </div>
-                                    <div
-                                        style={col(ITEM_W, {
-                                            fontSize: 24,
-                                            fontWeight: 700,
-                                            lineHeight: 1.35,
-                                            color: brandColors.navy,
-                                        })}
-                                    >
-                                        {item.title || "-"}
-                                    </div>
-                                    <div style={text(22, { width: DETAILS_W })}>
-                                        {item.details || "-"}
-                                    </div>
-                                    <div
-                                        style={text(22, {
-                                            width: PIC_W,
-                                            fontWeight: 700,
-                                        })}
-                                    >
-                                        {item.pic || "-"}
-                                    </div>
-                                    <div
-                                        style={text(22, {
-                                            width: NOTE_W,
-                                            color: adminColors.inkMuted,
-                                        })}
-                                    >
-                                        {item.note || "-"}
+                                    <div style={col(INNER - SLOT_W - GAP, {})}>
+                                        {rows.map((item, i) => (
+                                            <div
+                                                key={item.id}
+                                                style={{
+                                                    display: "flex",
+                                                    gap: GAP,
+                                                    padding: "15px 0",
+                                                    borderTop: i
+                                                        ? `1px solid ${adminColors.line}`
+                                                        : "none",
+                                                }}
+                                            >
+                                                <div
+                                                    style={col(ITEM_W, {
+                                                        fontSize: 24,
+                                                        fontWeight: 700,
+                                                        lineHeight: 1.35,
+                                                        color: brandColors.navy,
+                                                    })}
+                                                >
+                                                    {item.title || "-"}
+                                                </div>
+                                                <div
+                                                    style={text(22, {
+                                                        width: DETAILS_W,
+                                                    })}
+                                                >
+                                                    {item.details || "-"}
+                                                </div>
+                                                <div
+                                                    style={text(22, {
+                                                        width: PIC_W,
+                                                        fontWeight: 700,
+                                                    })}
+                                                >
+                                                    {item.pic || "-"}
+                                                </div>
+                                                <div
+                                                    style={text(22, {
+                                                        width: NOTE_W,
+                                                        color: adminColors.inkMuted,
+                                                    })}
+                                                >
+                                                    {item.note || "-"}
+                                                </div>
+                                            </div>
+                                        ))}
                                     </div>
                                 </div>
                             ))}

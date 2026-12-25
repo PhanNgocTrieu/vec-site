@@ -2,7 +2,7 @@
 -- manages everything; the PIC (staff …04) works on their own task only; another reader
 -- (leader …03) changes nothing.
 begin;
-select plan(25);
+select plan(28);
 
 create function pg_temp.act_as(id text) returns void language sql as $$
     select set_config('request.jwt.claims', json_build_object('sub', id, 'role', 'authenticated')::text, true);
@@ -25,15 +25,15 @@ select throws_ok(
       values ('2026-12-01 09:00+07', '2026-12-02 09:00+07')$$,
     '23502', null, 'a plan needs a title');
 select lives_ok(
-    $$insert into public.plan_tasks (id, plan_id, title, pic_id)
+    $$insert into public.plan_tasks (id, plan_id, title, pic_person_id)
       values ('77777777-0000-4000-8000-0000000000b1', '77777777-0000-4000-8000-0000000000a1',
-              'Fake task', 'aaaaaaaa-0000-4000-8000-000000000004')$$,
+              'Fake task', 'bbbbbbbb-0000-4000-8000-000000000003')$$,
     'Core Team adds a task with its PIC');
 select is((select count(*)::int from public.plan_pic_choices()) > 0, true,
     'the PIC choices list the admin users');
 
 -- The PIC.
-select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000004');
+select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000003');
 select is((select count(*)::int from public.plans), (select count(*)::int from public.plans),
     'the PIC reads plans');
 select throws_ok(
@@ -44,30 +44,40 @@ select is(public.update_my_task('77777777-0000-4000-8000-0000000000b1', 'in_prog
     true, 'the PIC saves status and notes');
 select is((select notes from public.plan_tasks where id = '77777777-0000-4000-8000-0000000000b1'),
     'Talk to the choir', 'the notes are kept, trimmed');
+select is(public.update_my_task('77777777-0000-4000-8000-0000000000b1', 'done', null),
+    true, 'the PIC changes the status alone');
+select is((select status || '|' || notes from public.plan_tasks where id = '77777777-0000-4000-8000-0000000000b1'),
+    'done|Talk to the choir', 'the notes stay');
 select lives_ok(
     $$insert into public.plan_subtasks (id, task_id, title)
       values ('77777777-0000-4000-8000-0000000000c1', '77777777-0000-4000-8000-0000000000b1', 'Sub')$$,
     'the PIC adds a subtask');
 select isnt_empty(
-    $$update public.plan_subtasks set done = true
+    $$update public.plan_subtasks set status = 'done'
        where id = '77777777-0000-4000-8000-0000000000c1' returning id$$,
-    'the PIC ticks a subtask');
+    'the PIC sets a subtask''s status');
 select is_empty(
     $$update public.plan_tasks set title = 'Renamed' where id = '77777777-0000-4000-8000-0000000000b1' returning id$$,
     'the PIC does not rename the task');
 
 -- Someone else who only reads.
-select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000003');
+select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000004');
 select throws_ok(
     $$select public.update_my_task('77777777-0000-4000-8000-0000000000b1', 'done', null)$$,
     '42501', null, 'another reader cannot change the task');
 select is_empty(
-    $$update public.plan_subtasks set done = false returning id$$,
-    'another reader cannot tick a subtask');
+    $$update public.plan_subtasks set status = 'todo' returning id$$,
+    'another reader cannot change a subtask');
 select throws_ok(
     $$insert into public.plan_subtasks (task_id, title)
       values ('77777777-0000-4000-8000-0000000000b1', 'Not mine')$$,
     '42501', null, 'another reader cannot add a subtask');
+
+-- One PIC at most; a guest is a typed name; a blank task is allowed.
+select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000002');
+select throws_ok(
+    $$update public.plan_tasks set pic_other = 'Fake guest' where id = '77777777-0000-4000-8000-0000000000b1'$$,
+    '23514', null, 'a task has one PIC');
 
 -- Deleting.
 select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000002');

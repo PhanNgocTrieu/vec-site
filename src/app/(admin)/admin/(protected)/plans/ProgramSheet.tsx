@@ -1,13 +1,19 @@
 import { getTranslations } from "next-intl/server";
 import { cn } from "@/lib/utils";
 import type { ProgramSheetData } from "./sheet";
+import { timeSlots } from "./slots";
 
 /**
  * The running order columns from a tablet up, and always when printed (a portrait page is
  * narrower than a tablet): time, item, details, PIC, note.
  */
 const COLUMNS =
-    "gap-x-4 md:grid-cols-[7rem_minmax(0,1fr)_minmax(0,1.6fr)_8rem_minmax(0,1fr)] print:grid-cols-[6rem_minmax(0,1fr)_minmax(0,1.6fr)_7rem_minmax(0,1fr)]";
+    "gap-x-4 md:grid-cols-[7rem_minmax(0,1fr)_minmax(0,1.6fr)_8rem_minmax(0,0.7fr)] print:grid-cols-[6rem_minmax(0,1fr)_minmax(0,1.6fr)_7rem_minmax(0,0.7fr)]";
+/** A time slot: its time once, then its programs (the rest of `COLUMNS`). */
+const SLOT =
+    "gap-x-4 md:grid md:grid-cols-[7rem_minmax(0,1fr)] print:grid print:grid-cols-[6rem_minmax(0,1fr)]";
+const ROW_COLUMNS =
+    "gap-x-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)_8rem_minmax(0,0.7fr)] print:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)_7rem_minmax(0,0.7fr)]";
 
 /**
  * The program sheet: a clean page to read, print or share. Church name, program name, date
@@ -119,24 +125,37 @@ export async function ProgramSheet({
                                 <span>{t("frame.fields.picId")}</span>
                                 <span>{t("frame.fields.note")}</span>
                             </li>
-                            {frame.items.map((item) => (
+                            {timeSlots(frame.items).map((rows) => (
                                 <li
-                                    key={item.id}
-                                    data-sheet-item
+                                    key={rows[0].id}
+                                    data-sheet-slot
                                     className={cn(
-                                        COLUMNS,
-                                        "border-line grid gap-y-1 border-b py-3 text-sm",
+                                        SLOT,
+                                        "border-line border-b py-3 text-sm",
                                     )}
                                 >
                                     <span className="tabular text-heading font-semibold">
-                                        {item.time}
+                                        {rows[0].time}
                                     </span>
-                                    <span className="text-heading font-semibold break-words">
-                                        {item.title || "-"}
-                                    </span>
-                                    {cell("details", item.details)}
-                                    {cell("picId", item.pic, true)}
-                                    {cell("note", item.note)}
+                                    <ul className="divide-line divide-y">
+                                        {rows.map((item) => (
+                                            <li
+                                                key={item.id}
+                                                data-sheet-item
+                                                className={cn(
+                                                    ROW_COLUMNS,
+                                                    "grid gap-y-1 py-2 first:pt-0 last:pb-0",
+                                                )}
+                                            >
+                                                <span className="text-heading font-semibold break-words">
+                                                    {item.title || "-"}
+                                                </span>
+                                                {cell("details", item.details)}
+                                                {cell("picId", item.pic, true)}
+                                                {cell("note", item.note)}
+                                            </li>
+                                        ))}
+                                    </ul>
                                 </li>
                             ))}
                         </ol>

@@ -17,7 +17,6 @@ import { createClient } from "@/lib/supabase/server";
 import { deletePlan } from "../actions";
 import {
     PLAN_COLUMNS,
-    memberChoices,
     picChoices,
     planCategories,
     taskViews,
@@ -52,19 +51,19 @@ export default async function PlanPage({
     const locale = await getLocale();
 
     const supabase = await createClient();
-    const [plan, views, pics, members, categories] = await Promise.all([
+    const [plan, views, pics, categories] = await Promise.all([
         supabase.from("plans").select(PLAN_COLUMNS).eq("id", id).maybeSingle(),
-        taskViews(supabase, id),
+        taskViews(supabase, id, locale),
         picChoices(supabase),
-        memberChoices(supabase),
         planCategories(supabase, locale),
     ]);
     if (plan.error) throw plan.error;
     if (!plan.data) notFound();
     const row = plan.data as PlanRow;
 
-    const overall = planProgress(views.map((v) => v.progress));
-    const status = planStatus(overall);
+    const statuses = views.map((v) => v.status);
+    const overall = planProgress(statuses);
+    const status = planStatus(statuses);
     const title = row.title;
     const description = row.description ?? "";
     const category = categories.find((c) => c.value === row.category_id);
@@ -208,12 +207,11 @@ export default async function PlanPage({
 
             <div className="flex flex-col gap-4">
                 <TaskList
+                    supabase={supabase}
                     planId={row.id}
                     tasks={views}
                     canManage={canManage}
                     userId={user.id}
-                    members={members}
-                    pics={pics}
                 />
             </div>
         </div>

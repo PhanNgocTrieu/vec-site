@@ -36,7 +36,6 @@ import {
     planProgress,
     planStatus,
     STATUS_TONE,
-    taskProgress,
     TASK_STATUSES,
     type TaskStatus,
 } from "@/lib/plans/progress";
@@ -44,6 +43,7 @@ import { createClient } from "@/lib/supabase/server";
 import { cn } from "@/lib/utils";
 import { deletePlan } from "./actions";
 import { picChoices, planCategories } from "./data";
+import { picName as taskPic } from "./pic";
 import { TimingChart, type ChartPlan } from "./TimingChart";
 
 // Admin pages render per request (see the admin layout).
@@ -91,7 +91,7 @@ export default async function PlansPage({
     const sort: Sort = SORTS.find((s) => s === one(query.sort)) ?? "deadline";
 
     const supabase = await createClient();
-    const [plans, tasks, subs, categories, pics] = await Promise.all([
+    const [plans, tasks, categories, pics] = await Promise.all([
         supabase
             .from("plans")
             .select(
@@ -101,16 +101,16 @@ export default async function PlansPage({
             .order("starts_at"),
         supabase
             .from("plan_tasks")
-            .select("id, plan_id, title, deadline, pic_id, status, sort_order")
+            .select(
+                "id, plan_id, title, deadline, status, pic_group_id, pic_person_id, pic_other, groups(name_en, name_vi), people(full_name)",
+            )
             .order("sort_order")
             .order("created_at"),
-        supabase.from("plan_subtasks").select("task_id, done"),
         planCategories(supabase, locale),
         picChoices(supabase),
     ]);
     if (plans.error) throw plans.error;
     if (tasks.error) throw tasks.error;
-    if (subs.error) throw subs.error;
     const categoryName = new Map(categories.map((c) => [c.value, c.label]));
     const picName = new Map(pics.map((p) => [p.value, p.label]));
 
@@ -119,17 +119,13 @@ export default async function PlansPage({
             .filter((x) => x.plan_id === p.id)
             .map((x) => ({
                 id: x.id,
-                title: x.title,
+                title: x.title ?? "",
                 deadline: x.deadline,
-                pic: x.pic_id ? (picName.get(x.pic_id) ?? null) : null,
-                progress: taskProgress(
-                    x.status,
-                    subs.data
-                        .filter((s) => s.task_id === x.id)
-                        .map((s) => s.done),
-                ),
+                pic: taskPic(x, locale),
+                status: x.status as TaskStatus,
             }));
-        const progress = planProgress(own.map((x) => x.progress));
+        const statuses = own.map((x) => x.status);
+        const progress = planProgress(statuses);
         return {
             id: p.id,
             title: p.title,
@@ -144,7 +140,7 @@ export default async function PlansPage({
             pic: p.pic_id ? (picName.get(p.pic_id) ?? null) : null,
             tasks: own,
             progress,
-            status: planStatus(progress),
+            status: planStatus(statuses),
         };
     });
 

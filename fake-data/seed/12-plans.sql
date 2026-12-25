@@ -35,22 +35,27 @@ insert into public.plans (id, title, description, address, object, category_id, 
      null,
      timestamptz '2026-04-05 08:00+07', timestamptz '2026-04-05 16:00+07');
 
-insert into public.plan_tasks (id, plan_id, title, description, deadline, pic_id, status, notes, sort_order) values
+-- The PIC of a task is a member; one linked to an account works on the task.
+insert into public.plan_tasks (id, plan_id, title, deadline, pic_person_id, status, notes, sort_order)
+select v.id::uuid, v.plan_id::uuid, v.title, v.deadline::date, p.id, v.status, v.notes, v.sort_order
+from (values
     ('99999999-0000-4000-8000-000000000301', '99999999-0000-4000-8000-000000000201',
-     'Rehearsals (fake)', 'Choir and band practise together.', date '2026-12-20', 'aaaaaaaa-0000-4000-8000-000000000002', 'todo',
+     'Rehearsals (fake)', '2026-12-20', 'aaaaaaaa-0000-4000-8000-000000000002', 'todo',
      'Need to decide the rehearsal days with the choir.', 10),
     ('99999999-0000-4000-8000-000000000302', '99999999-0000-4000-8000-000000000201',
-     'Book the hall (fake)', null, date '2026-12-10', 'aaaaaaaa-0000-4000-8000-000000000004', 'in_progress', null, 20),
+     'Book the hall (fake)', '2026-12-10', 'aaaaaaaa-0000-4000-8000-000000000003', 'in_progress', null, 20),
     ('99999999-0000-4000-8000-000000000303', '99999999-0000-4000-8000-000000000202',
-     'Find the venue (fake)', null, date '2026-02-01', 'aaaaaaaa-0000-4000-8000-000000000002', 'done', null, 10);
+     'Find the venue (fake)', '2026-02-01', 'aaaaaaaa-0000-4000-8000-000000000002', 'done', null, 10)
+) as v (id, plan_id, title, deadline, account_id, status, notes, sort_order)
+left join public.people p on p.profile_id = v.account_id::uuid;
 
-insert into public.plan_subtasks (id, task_id, title, assignee_id, done, sort_order) values
+insert into public.plan_subtasks (id, task_id, title, assignee_id, status, sort_order) values
     ('99999999-0000-4000-8000-000000000401', '99999999-0000-4000-8000-000000000301',
-     'Choose the songs (fake)', 'bbbbbbbb-0000-4000-8000-000000000002', true, 10),
+     'Choose the songs (fake)', 'bbbbbbbb-0000-4000-8000-000000000002', 'done', 10),
     ('99999999-0000-4000-8000-000000000402', '99999999-0000-4000-8000-000000000301',
-     'First rehearsal (fake)', null, false, 20),
+     'First rehearsal (fake)', null, 'in_progress', 20),
     ('99999999-0000-4000-8000-000000000403', '99999999-0000-4000-8000-000000000301',
-     'Dress rehearsal (fake)', null, false, 30);
+     'Dress rehearsal (fake)', null, 'todo', 30);
 
 -- Situation, goal and program frame (all invented). The retreat runs over two days; the
 -- Easter picnic keeps no frame, to show the empty list.
