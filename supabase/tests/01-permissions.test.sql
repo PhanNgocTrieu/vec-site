@@ -32,7 +32,7 @@ select set_eq('select public.my_permissions()',
           'plans.view', 'plans.manage', 'finance.view', 'finance.record',
           'finance.manage_funds', 'finance.manage_categories', 'expense_requests.create',
           'expense_requests.review', 'documents.view', 'documents.manage',
-          'content.manage']::text[],
+          'content.manage', 'sermons.view', 'sermons.manage']::text[],
     'Head Unit: everything except Settings');
 
 select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000013');
@@ -51,7 +51,7 @@ select ok(not public.has_permission('users.manage'), 'Core Team does not manage 
 select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000003');
 select set_eq('select public.my_permissions()',
     array['admin.access', 'members.view', 'groups.view', 'plans.view', 'finance.view',
-          'expense_requests.create', 'documents.view', 'content.manage']::text[],
+          'expense_requests.create', 'documents.view', 'content.manage', 'sermons.view']::text[],
     'Staff (group lead): reads Management, sends expense requests');
 
 select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000004');

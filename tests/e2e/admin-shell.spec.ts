@@ -21,6 +21,7 @@ const USERS = "/admin/users";
 const CELL_GROUPS = "/admin/cell-groups";
 const DEPARTMENTS = "/admin/departments";
 const PLANS = "/admin/plans";
+const SERMONS = "/admin/sermons";
 const FINANCE = "/admin/finance";
 const LEDGER = "/admin/finance";
 const REQUESTS = "/admin/invoices";
@@ -52,6 +53,7 @@ const LEADERSHIP = [
     FINANCE,
     DEPARTMENTS,
     PLANS,
+    SERMONS,
     CELL_GROUPS,
     DOCUMENTS,
     POSTS,
@@ -76,6 +78,7 @@ const STAFF = [
     FINANCE,
     DEPARTMENTS,
     PLANS,
+    SERMONS,
     CELL_GROUPS,
     DOCUMENTS,
     POSTS,
@@ -264,6 +267,7 @@ test("the menu is a sidebar on desktop and a drawer on mobile", async ({
             "Finance",
             "Departments",
             "Programs",
+            "Sermon schedule",
             "Cell groups",
             "Documents",
         ]);
@@ -278,9 +282,9 @@ test("the menu is a sidebar on desktop and a drawer on mobile", async ({
     await expect(page.locator("aside")).toBeHidden();
     await openMenu.click();
     const drawer = page.getByRole("dialog");
-    // Twenty-two entries, most of them in folded sections (010 US7), and the signed-in
+    // Every entry, most of them in folded sections (010 US7), and the signed-in
     // person at the bottom, opening Personal information.
-    await expect(drawer.locator("a")).toHaveCount(24);
+    await expect(drawer.locator("a")).toHaveCount(25);
     await expect(drawer.getByRole("link")).toHaveText([
         "Dashboard",
         "Calendar",

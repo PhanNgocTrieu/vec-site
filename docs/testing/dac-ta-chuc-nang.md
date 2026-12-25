@@ -240,3 +240,7 @@ Không ghi lỗi cho các phần sau:
 - Trang công khai (chỉ còn trang "Coming soon" và trang quyền riêng tư).
 - Tốc độ tải trang (tối ưu sau), trừ khi một trang không mở được.
 - Các tính năng cũ đã bỏ: điểm danh, kế hoạch cũ theo từng nhóm (nay là Plans ở mục 4.8), thăm viếng, gia đình, cột mốc, sơ đồ tổ chức, ghi chú mục vụ, bình luận nhóm, đăng ký tham dự sự kiện, khoá sổ, kiểm đếm tiền dâng, member portal.
+
+## Lịch giảng (Quản lý → Sermon schedule)
+
+Xem theo tháng tại `/admin/sermons`: mỗi Chúa Nhật một dòng gồm ngày (tự sinh), Đề tài, Kinh Thánh, PIC, Thông dịch. Nút tháng trước, tháng này, tháng sau. Head Unit, Core Team Leader, Core Team, System admin và Sub-admin gõ thẳng vào ô, rời ô là lưu; PIC và Thông dịch gõ tự do, có gợi ý người trong Ban lãnh đạo. Leader và Staff chỉ xem.

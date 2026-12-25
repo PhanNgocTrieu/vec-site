@@ -1,0 +1,37 @@
+"use server";
+
+import { requirePermission } from "@/lib/auth/permissions";
+import { createClient } from "@/lib/supabase/server";
+import { sermonCellSchema, type SermonField } from "@/lib/validation/sermons";
+
+export type SermonResult =
+    { ok: true } | { ok: false; error: "forbidden" | "invalid" | "failed" };
+
+/** Saves one cell of a Sunday (sermons.manage; RLS checks it again). */
+export async function saveSermonCell(
+    sunday: string,
+    field: SermonField,
+    value: string,
+): Promise<SermonResult> {
+    await requirePermission("sermons.manage");
+    const parsed = sermonCellSchema.safeParse({ sunday, field, value });
+    if (!parsed.success) return { ok: false, error: "invalid" };
+    const v = parsed.data;
+    const cell = v.value || null;
+    const supabase = await createClient();
+    // The row of a Sunday appears with its first filled cell.
+    const { error } = await supabase.from("sermon_schedule").upsert(
+        {
+            sunday: v.sunday,
+            title: v.field === "title" ? cell : undefined,
+            scripture: v.field === "scripture" ? cell : undefined,
+            preacher: v.field === "preacher" ? cell : undefined,
+            interpreter: v.field === "interpreter" ? cell : undefined,
+        },
+        { onConflict: "sunday" },
+    );
+    if (!error) return { ok: true };
+    if (error.code === "42501") return { ok: false, error: "forbidden" };
+    console.error("Save sermon failed:", error.code ?? "unknown");
+    return { ok: false, error: "failed" };
+}
