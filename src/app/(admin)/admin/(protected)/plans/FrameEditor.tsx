@@ -58,8 +58,8 @@ type RowValues = Pick<
  * row buttons). The two row templates add up to the header's, so the columns line up.
  */
 const COLUMNS =
-    "xl:grid-cols-[10.5rem_minmax(0,1.2fr)_minmax(0,1.5fr)_11rem_minmax(0,0.85fr)_5.5rem] xl:gap-0";
-const SLOT = "xl:grid xl:grid-cols-[10.5rem_minmax(0,1fr)]";
+    "xl:grid-cols-[9rem_minmax(0,1.2fr)_minmax(0,1.5fr)_11rem_minmax(0,0.85fr)_5.5rem] xl:gap-0";
+const SLOT = "xl:grid xl:grid-cols-[9rem_minmax(0,1fr)]";
 const ROW_COLUMNS =
     "xl:grid-cols-[minmax(0,1.2fr)_minmax(0,1.5fr)_11rem_minmax(0,0.85fr)_5.5rem] xl:gap-0";
 
@@ -155,7 +155,7 @@ function SlotTime({ item, n }: { item: Item; n: number }) {
             type="time"
             className={cn(
                 BARE,
-                "tabular h-9 min-w-0 flex-1 px-1.5 [&::-webkit-calendar-picker-indicator]:hidden",
+                "tabular h-9 w-auto px-1 [&::-webkit-calendar-picker-indicator]:hidden",
             )}
             value={values[field]}
             aria-label={t("frame.cellLabel", {
@@ -170,7 +170,8 @@ function SlotTime({ item, n }: { item: Item; n: number }) {
     );
     return (
         <>
-            <div className="flex items-center">
+            {/* Wraps to two lines where the browser shows AM/PM. */}
+            <div className="flex flex-wrap items-center">
                 {time("startTime")}
                 <span aria-hidden className="text-ink-muted">
                     –
@@ -233,21 +234,12 @@ function Slot({
                     {t("frame.fields.slot")}
                 </span>
                 <SlotTime item={head} n={n} />
-                <div className="flex items-center justify-center gap-0.5">
-                    {shared && moveSlot(true)}
-                    {shared && moveSlot(false)}
-                    <Button
-                        type="button"
-                        variant="ghost"
-                        size="icon-sm"
-                        aria-label={add}
-                        title={add}
-                        pending={pending}
-                        onClick={() => run(() => addProgramItemInSlot(head.id))}
-                    >
-                        <Plus aria-hidden />
-                    </Button>
-                </div>
+                {shared && (
+                    <div className="flex items-center justify-center gap-0.5">
+                        {moveSlot(true)}
+                        {moveSlot(false)}
+                    </div>
+                )}
                 <ErrorText error={error} />
             </div>
             <ul className="divide-line divide-y">
@@ -259,6 +251,24 @@ function Slot({
                         up={shared ? i > 0 : !first}
                         down={shared ? i < rows.length - 1 : !last}
                         choices={choices}
+                        footer={
+                            i === rows.length - 1 && (
+                                <Button
+                                    type="button"
+                                    variant="ghost"
+                                    size="icon-sm"
+                                    className="self-start"
+                                    aria-label={add}
+                                    title={add}
+                                    pending={pending}
+                                    onClick={() =>
+                                        run(() => addProgramItemInSlot(head.id))
+                                    }
+                                >
+                                    <Plus aria-hidden />
+                                </Button>
+                            )
+                        }
                     />
                 ))}
             </ul>
@@ -273,7 +283,13 @@ function Row({
     up,
     down,
     choices,
-}: Position & { item: Item; choices: PicOptions }) {
+    footer,
+}: Position & {
+    item: Item;
+    choices: PicOptions;
+    /** Under the program: "+" on the last row of a time slot. */
+    footer?: React.ReactNode;
+}) {
     const t = useTranslations("Plans");
     const { run, pending, error } = useAction();
     const initial: RowValues = {
@@ -348,6 +364,7 @@ function Row({
             >
                 <Cell name={t("frame.fields.title")}>
                     {area("title", ITEM_TITLE_MAX)}
+                    {footer}
                 </Cell>
                 <Cell name={t("frame.fields.details")}>
                     {area("details", ITEM_DETAILS_MAX)}

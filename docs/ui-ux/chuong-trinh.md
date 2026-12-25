@@ -62,7 +62,7 @@ Thứ tự diễn ra của chương trình (ví dụ Retreat: Phá băng → Há
 - Một chương trình có nhiều **khung** (ví dụ mỗi ngày một khung). Nút **+** ở góc phải thêm ngay một khung tên "Ngày n" (sửa được) với một dòng trống; không mở popup.
 - **Sửa trực tiếp trên danh sách**: Thời gian (bắt đầu, kết thúc), **Tiết mục**, **Chi tiết**, **PIC**, **Ghi chú**; ô trống hiện "-". Rời ô là lưu. Kết thúc trước bắt đầu thì báo lỗi ngay dưới dòng và không lưu giờ đó.
 - **PIC**: một ô chọn gồm **Ban ngành**, **Cell Group**, **Tín hữu** (mọi tín hữu đang sinh hoạt) và **Khác…** (gõ tên, cho khách mời). Chỉ một PIC.
-- **Khung giờ gộp**: một khung giờ chứa nhiều tiết mục, ô Thời gian ghi một lần cho cả khung. Nút **+** dưới ô giờ thêm tiết mục cùng khung giờ; nút **mắt xích** trên dòng gộp dòng vào khung giờ phía trên (giờ riêng của dòng bị bỏ) hoặc tách ra thành khung giờ riêng. Khung giờ nhiều dòng có thêm **▲ ▼** dưới ô giờ để di chuyển cả khung; ▲ ▼ trên dòng đổi chỗ trong khung.
+- **Khung giờ gộp**: một khung giờ chứa nhiều tiết mục, ô Thời gian ghi một lần cho cả khung. Nút **+** dưới ô Tiết mục của dòng cuối khung giờ thêm một dòng cùng khung giờ (đủ Tiết mục, Chi tiết, PIC, Ghi chú); nút **mắt xích** trên dòng gộp dòng vào khung giờ phía trên (giờ riêng của dòng bị bỏ) hoặc tách ra thành khung giờ riêng. Khung giờ nhiều dòng có thêm **▲ ▼** dưới ô giờ để di chuyển cả khung; ▲ ▼ trên dòng đổi chỗ trong khung.
 - **Chi tiết** và Ghi chú xuống dòng được (Enter).
 - Thứ tự dòng do người dùng xếp bằng nút **▲ ▼** (không tự sắp theo giờ). Nút **+** trên thanh tiêu đề khung thêm dòng trống ở cuối khung.
 - Xóa dòng và xóa khung (nút thùng rác) có hỏi lại.
