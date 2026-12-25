@@ -2,7 +2,7 @@
 -- Team (deacon …02, plans.manage) adds, changes, moves and deletes; Staff (…04, plans.view)
 -- only read.
 begin;
-select plan(17);
+select plan(28);
 
 create function pg_temp.act_as(id text) returns void language sql as $$
     select set_config('request.jwt.claims', json_build_object('sub', id, 'role', 'authenticated')::text, true);
@@ -50,7 +50,39 @@ select throws_ok(
       values ('99999999-0000-4000-8000-000000000202', pg_temp.frame())$$,
     '23503', null, 'a row stays in a frame of its own plan');
 
+-- Time slots: several programs share one time (rows now: ice breaker, blank).
+create function pg_temp.slots() returns text language sql as $$
+    select string_agg(coalesce(title, '-') || ':' || coalesce(to_char(start_time, 'HH24:MI'), '')
+                      || case when same_slot then '+' else '' end, ',' order by sort_order)
+      from public.plan_program_items where frame_id = pg_temp.frame();
+$$;
+create function pg_temp.item(t text) returns uuid language sql as $$
+    select id from public.plan_program_items where frame_id = pg_temp.frame() and title = t;
+$$;
+select ok(public.add_program_item_in_slot('77777777-0000-4000-8000-0000000000f1'),
+    'Core Team adds a program in a time slot');
+update public.plan_program_items set title = 'Fake video'
+ where frame_id = pg_temp.frame() and same_slot;
+select is(pg_temp.slots(), 'Fake ice breaker:09:00,Fake video:+,-:', 'it goes to the end of the slot');
+select throws_ok(
+    $$update public.plan_program_items set start_time = '10:00' where same_slot$$,
+    '23514', null, 'a shared row has no time of its own');
+select ok(public.move_program_item(pg_temp.item('Fake video'), true), 'a row moves inside its slot');
+select is(pg_temp.slots(), 'Fake video:09:00,Fake ice breaker:+,-:', 'the time stays at the top');
+select public.move_program_item(pg_temp.item('Fake video'), false, true);
+select is(pg_temp.slots(), '-:,Fake video:09:00,Fake ice breaker:+', 'the whole slot moves');
+select ok(public.merge_program_item(pg_temp.item('Fake video'), true), 'merges a row into the slot above');
+select is(pg_temp.slots(), '-:,Fake video:+,Fake ice breaker:+', 'and drops its time');
+select public.merge_program_item(pg_temp.item('Fake video'), false);
+update public.plan_program_items set start_time = '11:00' where id = pg_temp.item('Fake video');
+select ok(public.delete_program_item(pg_temp.item('Fake video')), 'deletes the row holding the time');
+select is(pg_temp.slots(), '-:,Fake ice breaker:11:00', 'the next row takes the time over');
+-- Back to "ice breaker, blank" for the Staff checks.
+select public.move_program_item('77777777-0000-4000-8000-0000000000f1', true);
+
 select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000004');
+select is(public.delete_program_item('77777777-0000-4000-8000-0000000000f1'), false,
+    'Staff cannot delete a row');
 select is(pg_temp.order_of(), 'Fake ice breaker,-', 'Staff read the frame');
 select throws_ok(
     $$select public.add_program_frame('99999999-0000-4000-8000-000000000204', 'Fake')$$,

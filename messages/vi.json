@@ -1614,7 +1614,7 @@
         "tasksTitle": "Công việc",
         "tasksEmpty": {
             "title": "Chưa có công việc nào",
-            "body": "Bấm + để thêm công việc đầu tiên và chọn người phụ trách.",
+            "body": "Bấm \"Thêm công việc\", rồi gõ thẳng vào dòng.",
             "readOnly": "Chương trình này chưa có công việc."
         },
         "fields": {
@@ -1640,58 +1640,34 @@
         "deleteConfirm": "Chương trình cùng các công việc và việc nhỏ sẽ bị xóa. Không hoàn tác được.",
         "task": {
             "add": "Thêm công việc",
-            "addButton": "Thêm công việc",
-            "title": "Công việc",
-            "pic": "Người phụ trách (PIC)",
-            "choosePic": "Chọn…",
-            "picIs": "PIC: {name}",
-            "noPic": "Chưa có PIC (tài khoản đã bị xóa)",
-            "status": "Trạng thái",
-            "statuses": {
-                "todo": "Chưa làm",
-                "in_progress": "Đang làm",
-                "done": "Xong"
+            "row": "công việc {n}",
+            "cellLabel": "{field}, công việc {n}",
+            "fields": {
+                "task": "Công việc",
+                "deadline": "Hạn",
+                "pic": "PIC",
+                "status": "Trạng thái",
+                "subtasks": "Việc nhỏ",
+                "subtask": "Việc nhỏ",
+                "note": "Ghi chú"
             },
-            "notes": "Ghi chú: vấn đề cần thảo luận",
-            "notesHint": "Ghi các vấn đề cần đưa ra ở buổi họp tới.",
-            "noNotes": "Chưa có ghi chú.",
-            "saveProgress": "Lưu trạng thái và ghi chú",
-            "saved": "Đã lưu.",
-            "progressLabel": "Tiến độ của {title}",
-            "editLabel": "Sửa công việc {title}",
-            "editForm": "Sửa công việc",
-            "deleteLabel": "Xóa công việc {title}",
+            "showSubtasks": "{count}: xem việc nhỏ của {title}",
+            "hideSubtasks": "{count}: ẩn việc nhỏ của {title}",
+            "addSubtaskLabel": "Thêm việc nhỏ cho {title}",
+            "deleteLabel": "Xóa công việc: {title}",
             "deleteTitle": "Xóa công việc này?",
             "deleteBody": "Công việc và các việc nhỏ bên trong sẽ bị xóa.",
-            "detailTitle": "Công việc",
-            "noPicShort": "Chưa có PIC",
-            "showSubtasks": "Xem việc nhỏ của {title}",
-            "hideSubtasks": "Ẩn việc nhỏ của {title}",
-            "description": "Mô tả",
-            "deadline": "Hạn",
             "deadlineIs": "Hạn {date}",
-            "noPicOption": "Không có PIC",
-            "addSubtaskLabel": "Thêm việc nhỏ cho {title}"
+            "noPic": "Chưa có PIC (tài khoản đã bị xóa)"
         },
         "subtask": {
             "title": "Việc nhỏ",
-            "heading": "Việc nhỏ",
-            "empty": "Chưa có việc nhỏ. Chia công việc thành các bước nhỏ để theo dõi tiến độ.",
-            "add": "Thêm việc nhỏ",
-            "addButton": "Thêm",
-            "assignee": "Giao cho (không bắt buộc)",
-            "nobody": "Chưa giao cho ai",
-            "givenTo": "giao cho {name}",
-            "doneLabel": "{title}: đã xong",
-            "edit": "Sửa việc nhỏ",
-            "editLabel": "Sửa việc nhỏ {title}",
+            "row": "việc nhỏ {n}",
+            "cellLabel": "{field}, việc nhỏ {n} của {task}",
+            "noneShort": "Chưa có việc nhỏ.",
             "deleteLabel": "Xóa việc nhỏ {title}",
             "deleteTitle": "Xóa việc nhỏ này?",
-            "deleteBody": "Việc nhỏ sẽ bị xóa.",
-            "noneShort": "Chưa có việc nhỏ.",
-            "stateDone": "đã xong",
-            "stateOpen": "chưa xong",
-            "addShort": "Việc nhỏ"
+            "deleteBody": "Việc nhỏ sẽ bị xóa."
         },
         "errors": {
             "forbidden": "Bạn không được thay đổi mục này.",
@@ -1760,6 +1736,11 @@
             "row": "dòng {n}",
             "cellLabel": "{field}, dòng {n}",
             "moveUp": "Chuyển lên: {title}",
+            "moveSlotUp": "Đưa khung giờ lên: dòng {n}",
+            "moveSlotDown": "Đưa khung giờ xuống: dòng {n}",
+            "addInSlot": "Thêm tiết mục cùng khung giờ: dòng {n}",
+            "merge": "Gộp vào khung giờ phía trên: {title}",
+            "split": "Tách thành khung giờ riêng: {title}",
             "moveDown": "Chuyển xuống: {title}",
             "deleteLabel": "Xóa: {title}",
             "deleteTitle": "Xóa \"{title}\" khỏi khung chương trình?",
@@ -1776,8 +1757,6 @@
                 "picId": "PIC",
                 "note": "Ghi chú"
             },
-            "departments": "Ban ngành",
-            "leaders": "Ban lãnh đạo",
             "hideRows": "Thu gọn: {frame}",
             "showRows": "Mở ra: {frame}"
         },
@@ -1798,6 +1777,13 @@
             "printHint": "Trong cửa sổ in, chọn \"Lưu thành PDF\" để lưu file PDF.",
             "print": "In",
             "pic": "Người phụ trách (PIC)"
+        },
+        "pic": {
+            "departments": "Ban ngành",
+            "cellGroups": "Nhóm nhỏ",
+            "members": "Tín hữu",
+            "other": "Khác…",
+            "otherName": "Tên"
         }
     },
     "PlanCategories": {

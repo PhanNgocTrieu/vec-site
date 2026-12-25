@@ -1,6 +1,7 @@
 import { formatPlanRange, formatSlotTime } from "@/lib/plans/format";
 import type { createClient } from "@/lib/supabase/server";
 import { picChoices } from "./data";
+import { picName, picValue } from "./pic";
 
 type Supabase = Awaited<ReturnType<typeof createClient>>;
 type Choice = { value: string; label: string };
@@ -11,11 +12,13 @@ export type ProgramFrameData = {
     title: string;
     items: {
         id: string;
+        /** Shares the time of the row above: one time slot with several programs. */
+        sameSlot: boolean;
         startTime: string | null;
         endTime: string | null;
         title: string | null;
         details: string | null;
-        /** "g:<id>" (a department), "p:<id>" (a leader) or "". */
+        /** See `picSchema`: "", "p:<id>", "g:<id>" or "o:<name>". */
         pic: string;
         picName: string | null;
         note: string | null;
@@ -38,6 +41,7 @@ export type ProgramSheetData = {
         title: string;
         items: {
             id: string;
+            sameSlot: boolean;
             time: string;
             title: string | null;
             details: string | null;
@@ -61,7 +65,7 @@ export async function programFrames(
     const { data, error } = await supabase
         .from("plan_frames")
         .select(
-            "id, title, plan_program_items(id, start_time, end_time, title, details, note, pic_group_id, pic_person_id, groups(name_en, name_vi), people(full_name))",
+            "id, title, plan_program_items(id, same_slot, start_time, end_time, title, details, note, pic_group_id, pic_person_id, pic_other, groups(name_en, name_vi), people(full_name))",
         )
         .eq("plan_id", planId)
         .order("sort_order")
@@ -74,61 +78,16 @@ export async function programFrames(
         title: f.title,
         items: f.plan_program_items.map((r) => ({
             id: r.id,
+            sameSlot: r.same_slot,
             startTime: r.start_time,
             endTime: r.end_time,
             title: r.title,
             details: r.details,
-            pic: r.pic_group_id
-                ? `g:${r.pic_group_id}`
-                : r.pic_person_id
-                  ? `p:${r.pic_person_id}`
-                  : "",
-            picName: r.groups
-                ? pickName(r.groups, locale)
-                : (r.people?.full_name ?? null),
+            pic: picValue(r),
+            picName: picName(r, locale),
             note: r.note,
         })),
     }));
-}
-
-const pickName = (
-    g: { name_en: string | null; name_vi: string | null },
-    locale: string,
-) => (locale === "vi" ? g.name_vi || g.name_en : g.name_en || g.name_vi) ?? "";
-
-/**
- * Who a program frame row can be given to: a department, or a member of the Leader Team
- * (Management → Leader Team).
- */
-export async function framePicChoices(
-    supabase: Supabase,
-    locale: string,
-): Promise<{ departments: Choice[]; leaders: Choice[] }> {
-    const [groups, leaders] = await Promise.all([
-        supabase
-            .from("groups")
-            .select("id, name_en, name_vi")
-            .eq("kind", "ministry")
-            .is("archived_at", null),
-        supabase
-            .from("leader_assignments")
-            .select("person_id, people(full_name)"),
-    ]);
-    if (groups.error) throw groups.error;
-    if (leaders.error) throw leaders.error;
-    const byName = (a: Choice, b: Choice) =>
-        a.label.localeCompare(b.label, locale);
-    const people = new Map(
-        leaders.data.map((l) => [l.person_id, l.people?.full_name ?? ""]),
-    );
-    return {
-        departments: groups.data
-            .map((g) => ({ value: `g:${g.id}`, label: pickName(g, locale) }))
-            .sort(byName),
-        leaders: [...people]
-            .map(([id, label]) => ({ value: `p:${id}`, label }))
-            .sort(byName),
-    };
 }
 
 /**
@@ -185,6 +144,7 @@ export async function programSheet(
             title: f.title,
             items: f.items.map((r) => ({
                 id: r.id,
+                sameSlot: r.sameSlot,
                 time: formatSlotTime(r.startTime, r.endTime),
                 title: r.title,
                 details: r.details,

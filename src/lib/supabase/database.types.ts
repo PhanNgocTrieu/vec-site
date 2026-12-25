@@ -1030,8 +1030,10 @@ export type Database = {
                     note: string | null;
                     pic_group_id: string | null;
                     pic_id: string | null;
+                    pic_other: string | null;
                     pic_person_id: string | null;
                     plan_id: string;
+                    same_slot: boolean;
                     slot_date: string | null;
                     sort_order: number;
                     start_time: string | null;
@@ -1048,8 +1050,10 @@ export type Database = {
                     note?: string | null;
                     pic_group_id?: string | null;
                     pic_id?: string | null;
+                    pic_other?: string | null;
                     pic_person_id?: string | null;
                     plan_id: string;
+                    same_slot?: boolean;
                     slot_date?: string | null;
                     sort_order?: number;
                     start_time?: string | null;
@@ -1065,8 +1069,10 @@ export type Database = {
                     note?: string | null;
                     pic_group_id?: string | null;
                     pic_id?: string | null;
+                    pic_other?: string | null;
                     pic_person_id?: string | null;
                     plan_id?: string;
+                    same_slot?: boolean;
                     slot_date?: string | null;
                     sort_order?: number;
                     start_time?: string | null;
@@ -1118,8 +1124,9 @@ export type Database = {
                     done: boolean;
                     id: string;
                     sort_order: number;
+                    status: string;
                     task_id: string;
-                    title: string;
+                    title: string | null;
                     updated_at: string;
                 };
                 ComputedFields: never;
@@ -1129,8 +1136,9 @@ export type Database = {
                     done?: boolean;
                     id?: string;
                     sort_order?: number;
+                    status?: string;
                     task_id: string;
-                    title: string;
+                    title?: string | null;
                     updated_at?: string;
                 };
                 Update: {
@@ -1139,8 +1147,9 @@ export type Database = {
                     done?: boolean;
                     id?: string;
                     sort_order?: number;
+                    status?: string;
                     task_id?: string;
-                    title?: string;
+                    title?: string | null;
                     updated_at?: string;
                 };
                 Relationships: [
@@ -1167,11 +1176,14 @@ export type Database = {
                     description: string | null;
                     id: string;
                     notes: string | null;
+                    pic_group_id: string | null;
                     pic_id: string | null;
+                    pic_other: string | null;
+                    pic_person_id: string | null;
                     plan_id: string;
                     sort_order: number;
                     status: string;
-                    title: string;
+                    title: string | null;
                     updated_at: string;
                 };
                 ComputedFields: never;
@@ -1181,11 +1193,14 @@ export type Database = {
                     description?: string | null;
                     id?: string;
                     notes?: string | null;
+                    pic_group_id?: string | null;
                     pic_id?: string | null;
+                    pic_other?: string | null;
+                    pic_person_id?: string | null;
                     plan_id: string;
                     sort_order?: number;
                     status?: string;
-                    title: string;
+                    title?: string | null;
                     updated_at?: string;
                 };
                 Update: {
@@ -1194,19 +1209,36 @@ export type Database = {
                     description?: string | null;
                     id?: string;
                     notes?: string | null;
+                    pic_group_id?: string | null;
                     pic_id?: string | null;
+                    pic_other?: string | null;
+                    pic_person_id?: string | null;
                     plan_id?: string;
                     sort_order?: number;
                     status?: string;
-                    title?: string;
+                    title?: string | null;
                     updated_at?: string;
                 };
                 Relationships: [
+                    {
+                        foreignKeyName: "plan_tasks_pic_group_id_fkey";
+                        columns: ["pic_group_id"];
+                        isOneToOne: false;
+                        referencedRelation: "groups";
+                        referencedColumns: ["id"];
+                    },
                     {
                         foreignKeyName: "plan_tasks_pic_id_fkey";
                         columns: ["pic_id"];
                         isOneToOne: false;
                         referencedRelation: "profiles";
+                        referencedColumns: ["id"];
+                    },
+                    {
+                        foreignKeyName: "plan_tasks_pic_person_id_fkey";
+                        columns: ["pic_person_id"];
+                        isOneToOne: false;
+                        referencedRelation: "people";
                         referencedColumns: ["id"];
                     },
                     {
@@ -1714,6 +1746,10 @@ export type Database = {
                 Args: { p_plan: string; p_title: string };
                 Returns: string;
             };
+            add_program_item_in_slot: {
+                Args: { p_item: string };
+                Returns: boolean;
+            };
             attach_expense_request_file: {
                 Args: { p_id: string; p_path: string; p_version: number };
                 Returns: undefined;
@@ -1731,6 +1767,7 @@ export type Database = {
                 };
                 Returns: undefined;
             };
+            delete_program_item: { Args: { p_item: string }; Returns: boolean };
             finance_actor_names: {
                 Args: { p_ids: string[] };
                 Returns: {
@@ -1801,8 +1838,12 @@ export type Database = {
                 Args: { p_person_id: string; p_profile_id?: string };
                 Returns: undefined;
             };
+            merge_program_item: {
+                Args: { p_item: string; p_merge: boolean };
+                Returns: boolean;
+            };
             move_program_item: {
-                Args: { p_item: string; p_up: boolean };
+                Args: { p_item: string; p_slot?: boolean; p_up: boolean };
                 Returns: boolean;
             };
             my_permissions: {
@@ -1876,6 +1917,14 @@ export type Database = {
                     full_name: string;
                     id: string;
                     matches: string[];
+                }[];
+            };
+            program_item_slots: {
+                Args: { p_item: string };
+                Returns: {
+                    id: string;
+                    pos: number;
+                    slot: number;
                 }[];
             };
             remove_user: { Args: { p_user_id: string }; Returns: undefined };

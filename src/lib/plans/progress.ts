@@ -1,38 +1,22 @@
-// Progress of a task (spec decision 31): a task with subtasks shows the share of subtasks
-// done; one without has a status. Shared by the server pages and the task cards.
+// Statuses of tasks, subtasks and programs (owner, 2026-12-25). A task and a subtask each
+// keep their own; a program's is counted from its tasks.
 
 export const TASK_STATUSES = ["todo", "in_progress", "done"] as const;
 export type TaskStatus = (typeof TASK_STATUSES)[number];
 
-const STATUS_PERCENT: Record<TaskStatus, number> = {
-    todo: 0,
-    in_progress: 50,
-    done: 100,
-};
-
-/** 0-100 for a task; `subtasks` are the `done` flags of its subtasks. */
-export function taskProgress(status: string, subtasks: boolean[]): number {
-    if (subtasks.length)
-        return Math.round(
-            (subtasks.filter(Boolean).length / subtasks.length) * 100,
-        );
-    return STATUS_PERCENT[status as TaskStatus] ?? 0;
-}
-
-/** Average progress of a plan's tasks, or null when it has none. */
-export function planProgress(tasks: number[]): number | null {
+/** The share of a program's tasks that are done (0-100), or null when it has none. */
+export function planProgress(tasks: string[]): number | null {
     return tasks.length
-        ? Math.round(tasks.reduce((s, p) => s + p, 0) / tasks.length)
+        ? Math.round(
+              (tasks.filter((s) => s === "done").length / tasks.length) * 100,
+          )
         : null;
 }
 
-/**
- * A plan's status (spec decision 35) is not stored: no tasks or 0% is To Do, 100% is Done,
- * anything between is In Progress.
- */
-export function planStatus(progress: number | null): TaskStatus {
-    if (progress === null || progress <= 0) return "todo";
-    return progress >= 100 ? "done" : "in_progress";
+/** A program's status (not stored): all tasks done, none started, or in between. */
+export function planStatus(tasks: string[]): TaskStatus {
+    if (tasks.every((s) => s === "todo")) return "todo";
+    return tasks.every((s) => s === "done") ? "done" : "in_progress";
 }
 
 /** The colour of each status (status badge tones and chart bars): grey, amber, green. */

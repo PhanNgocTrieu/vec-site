@@ -1614,7 +1614,7 @@
         "tasksTitle": "Tasks",
         "tasksEmpty": {
             "title": "No tasks yet",
-            "body": "Press + to add the first task and choose who is in charge.",
+            "body": "Press \"Add a task\", then type straight into the row.",
             "readOnly": "This program has no tasks yet."
         },
         "fields": {
@@ -1640,58 +1640,34 @@
         "deleteConfirm": "The program, its tasks and subtasks are deleted. This cannot be undone.",
         "task": {
             "add": "Add a task",
-            "addButton": "Add task",
-            "title": "Task",
-            "pic": "Person in charge (PIC)",
-            "choosePic": "Choose…",
-            "picIs": "PIC: {name}",
-            "noPic": "No PIC (the account was removed)",
-            "status": "Status",
-            "statuses": {
-                "todo": "To do",
-                "in_progress": "In progress",
-                "done": "Done"
+            "row": "task {n}",
+            "cellLabel": "{field}, task {n}",
+            "fields": {
+                "task": "Task",
+                "deadline": "Deadline",
+                "pic": "PIC",
+                "status": "Status",
+                "subtasks": "Subtask",
+                "subtask": "Subtask",
+                "note": "Note"
             },
-            "notes": "Notes: what needs discussing",
-            "notesHint": "Write problems to bring to the next meeting.",
-            "noNotes": "No notes.",
-            "saveProgress": "Save status and notes",
-            "saved": "Saved.",
-            "progressLabel": "Progress of {title}",
-            "editLabel": "Edit task {title}",
-            "editForm": "Edit task",
-            "deleteLabel": "Delete task {title}",
+            "showSubtasks": "{count}: show the subtasks of {title}",
+            "hideSubtasks": "{count}: hide the subtasks of {title}",
+            "addSubtaskLabel": "Add a subtask to {title}",
+            "deleteLabel": "Delete the task: {title}",
             "deleteTitle": "Delete this task?",
             "deleteBody": "The task and its subtasks are deleted.",
-            "detailTitle": "Task",
-            "noPicShort": "No PIC",
-            "showSubtasks": "Show the subtasks of {title}",
-            "hideSubtasks": "Hide the subtasks of {title}",
-            "description": "Description",
-            "deadline": "Deadline",
             "deadlineIs": "Deadline {date}",
-            "noPicOption": "No PIC",
-            "addSubtaskLabel": "Add a subtask to {title}"
+            "noPic": "No PIC (the account was removed)"
         },
         "subtask": {
             "title": "Subtask",
-            "heading": "Subtasks",
-            "empty": "No subtasks. Split the task into smaller steps to follow its progress.",
-            "add": "Add a subtask",
-            "addButton": "Add",
-            "assignee": "Given to (optional)",
-            "nobody": "Nobody in particular",
-            "givenTo": "given to {name}",
-            "doneLabel": "{title}: done",
-            "edit": "Edit subtask",
-            "editLabel": "Edit subtask {title}",
+            "row": "subtask {n}",
+            "cellLabel": "{field}, subtask {n} of {task}",
+            "noneShort": "No subtasks.",
             "deleteLabel": "Delete subtask {title}",
             "deleteTitle": "Delete this subtask?",
-            "deleteBody": "The subtask is deleted.",
-            "noneShort": "No subtasks.",
-            "stateDone": "done",
-            "stateOpen": "not done",
-            "addShort": "Subtask"
+            "deleteBody": "The subtask is deleted."
         },
         "errors": {
             "forbidden": "You cannot change this.",
@@ -1760,6 +1736,11 @@
             "row": "row {n}",
             "cellLabel": "{field}, row {n}",
             "moveUp": "Move up: {title}",
+            "moveSlotUp": "Move time slot up: row {n}",
+            "moveSlotDown": "Move time slot down: row {n}",
+            "addInSlot": "Add a program in this time slot: row {n}",
+            "merge": "Merge into the time above: {title}",
+            "split": "Give its own time: {title}",
             "moveDown": "Move down: {title}",
             "deleteLabel": "Delete: {title}",
             "deleteTitle": "Delete \"{title}\" from the program frame?",
@@ -1771,13 +1752,11 @@
                 "slot": "Time",
                 "startTime": "Start",
                 "endTime": "End",
-                "title": "Item",
+                "title": "Program",
                 "details": "Details",
                 "picId": "PIC",
                 "note": "Note"
             },
-            "departments": "Departments",
-            "leaders": "Leader Team",
             "hideRows": "Hide rows: {frame}",
             "showRows": "Show rows: {frame}"
         },
@@ -1798,6 +1777,13 @@
             "printHint": "In the print window, choose \"Save as PDF\" to keep a PDF file.",
             "print": "Print",
             "pic": "Person in charge (PIC)"
+        },
+        "pic": {
+            "departments": "Departments",
+            "cellGroups": "Cell groups",
+            "members": "Members",
+            "other": "Other…",
+            "otherName": "Name"
         }
     },
     "PlanCategories": {

@@ -1,6 +1,6 @@
 # Chương trình (Programs)
 
-Đường dẫn `/admin/plans` (trước đây gọi là Kế hoạch). Quản lý: Head Unit, Core Team Leader, Core Team, Quản trị hệ thống. Xem: mọi người có quyền xem. PIC của một công việc cập nhật tiến độ công việc đó.
+Đường dẫn `/admin/plans` (trước đây gọi là Kế hoạch). Quản lý: Head Unit, Core Team Leader, Core Team, Quản trị hệ thống. Xem: mọi người có quyền xem. PIC của một công việc cập nhật trạng thái, ghi chú và việc nhỏ của công việc đó.
 
 ## Luồng tổng
 
@@ -19,8 +19,7 @@ flowchart TD
     P -->|Xem chương trình| SH["Popup bản chương trình"]
     SH -->|Tải ảnh| PNG["File PNG"]
     SH -->|"In / PDF (tab mới)"| PR["Trang in → Lưu thành PDF"]
-    P -->|"[+] Công việc"| TK["Popup thêm công việc"]
-    P -->|Bấm tên công việc| TP["Trang công việc"]
+    P -->|"[+] Công việc"| TK["Dòng công việc trống, gõ ngay trên danh sách"]
 ```
 
 Sau khi bấm "Mở chương trình", popup tự đóng; bấm Back quay lại timing chart không còn popup.
@@ -29,7 +28,7 @@ Sau khi bấm "Mở chương trình", popup tự đóng; bấm Back quay lại t
 
 - Mỗi dòng một chương trình; cột là từng ngày 1/1–31/12; **cuộn ngang**, mở sẵn ở hôm nay (vạch mảnh). Nút Năm trước / Năm sau.
 - Thanh mũi tên từ bắt đầu đến kết thúc, màu theo trạng thái: xám **Chưa làm**, vàng **Đang làm**, xanh **Xong** (chú thích màu ở trên).
-- Trạng thái **tự tính** từ tiến độ công việc (0% hoặc chưa có công việc = Chưa làm, 100% = Xong).
+- Trạng thái **tự tính** từ trạng thái công việc (chưa có công việc hoặc tất cả Chưa làm = Chưa làm, tất cả Xong = Xong, còn lại = Đang làm).
 
 ## Tab Danh sách
 
@@ -52,7 +51,7 @@ Từ trên xuống:
 │  ⌄ ▍Ngày 1  (3)                                          [🗑] [+]       │
 │  Thời gian │ Tiết mục │ Chi tiết │ PIC │ Ghi chú │ ▲ ▼ 🗑              │
 ├ Công việc · n                                                       [+]  ┤
-│  ▸ Tên │ Hạn │ PIC │ Tiến độ │ Việc nhỏ ✎ Xóa                              │
+│  Công việc │ Hạn │ PIC │ Trạng thái │ Việc nhỏ │ Ghi chú │ 🗑             │
 └──────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -62,7 +61,9 @@ Thứ tự diễn ra của chương trình (ví dụ Retreat: Phá băng → Há
 
 - Một chương trình có nhiều **khung** (ví dụ mỗi ngày một khung). Nút **+** ở góc phải thêm ngay một khung tên "Ngày n" (sửa được) với một dòng trống; không mở popup.
 - **Sửa trực tiếp trên danh sách**: Thời gian (bắt đầu, kết thúc), **Tiết mục**, **Chi tiết**, **PIC**, **Ghi chú**; ô trống hiện "-". Rời ô là lưu. Kết thúc trước bắt đầu thì báo lỗi ngay dưới dòng và không lưu giờ đó.
-- **PIC**: một **ban ngành** hoặc một người trong **Ban lãnh đạo** (Quản lý → Ban lãnh đạo).
+- **PIC**: một ô chọn gồm **Ban ngành**, **Cell Group**, **Tín hữu** (mọi tín hữu đang sinh hoạt) và **Khác…** (gõ tên, cho khách mời). Chỉ một PIC.
+- **Khung giờ gộp**: một khung giờ chứa nhiều tiết mục, ô Thời gian ghi một lần cho cả khung. Nút **+** dưới ô giờ thêm tiết mục cùng khung giờ; nút **mắt xích** trên dòng gộp dòng vào khung giờ phía trên (giờ riêng của dòng bị bỏ) hoặc tách ra thành khung giờ riêng. Khung giờ nhiều dòng có thêm **▲ ▼** dưới ô giờ để di chuyển cả khung; ▲ ▼ trên dòng đổi chỗ trong khung.
+- **Chi tiết** và Ghi chú xuống dòng được (Enter).
 - Thứ tự dòng do người dùng xếp bằng nút **▲ ▼** (không tự sắp theo giờ). Nút **+** trên thanh tiêu đề khung thêm dòng trống ở cuối khung.
 - Xóa dòng và xóa khung (nút thùng rác) có hỏi lại.
 - Trình bày dạng bảng: thanh tiêu đề mỗi khung (mũi tên thu gọn, tên khung, số dòng), hàng tên cột có biểu tượng, đường kẻ mảnh; ô nhập chỉ hiện viền khi trỏ hoặc bấm vào. Nút thêm khung ghi **+ Thêm khung chương trình**.
@@ -90,7 +91,7 @@ Bản trình bày gọn để đọc, in hoặc gửi cho người tham gia, **k
 ```
 
 - **Thời gian**: chương trình trong một ngày chỉ ghi ngày một lần; nhiều ngày thì ghi đủ hai mốc.
-- **Trình tự** (nhiều khung thì mỗi khung có tên và bảng riêng): bảng 5 cột Thời gian | Tiết mục | **Chi tiết** | **PIC** | **Ghi chú**; ô trống hiện "-". Điện thoại và màn hẹp: mỗi phần là một khối dọc, mỗi ô có nhãn ("Chi tiết:", "PIC:", "Ghi chú:"), ô trống ẩn đi. **Khi in luôn là bảng**, kể cả khi chọn khổ dọc hoặc trình duyệt bỏ qua khổ ngang (Safari).
+- **Trình tự** (nhiều khung thì mỗi khung có tên và bảng riêng): bảng 5 cột (giờ gộp ghi một lần cho các tiết mục cùng khung) Thời gian | Tiết mục | **Chi tiết** | **PIC** | **Ghi chú**; ô trống hiện "-". Điện thoại và màn hẹp: mỗi phần là một khối dọc, mỗi ô có nhãn ("Chi tiết:", "PIC:", "Ghi chú:"), ô trống ẩn đi. **Khi in luôn là bảng**, kể cả khi chọn khổ dọc hoặc trình duyệt bỏ qua khổ ngang (Safari).
 - **PIC**: PIC của chương trình ở phần thông tin; mỗi phần trong trình tự có cột PIC riêng.
 - **Liên hệ khi cần**: PIC của chương trình; điện thoại và email lấy từ hồ sơ tín hữu gắn với tài khoản PIC (không gắn thì chỉ tên; chưa có PIC thì có câu nhắc).
 - **Tải ảnh**: file PNG khổ ngang (rộng 1754 px, tối thiểu A4 ngang; chương trình dài thì ảnh cao thêm), mang tên chương trình.
@@ -98,10 +99,15 @@ Bản trình bày gọn để đọc, in hoặc gửi cho người tham gia, **k
 
 ### Công việc
 
-- Bảng: mũi tên **xổ việc nhỏ**, tên (bấm mở trang công việc), hạn, PIC, tiến độ (tính từ việc nhỏ).
-- [+] mở popup: Tên*, Mô tả, Hạn, PIC.
-- Mỗi dòng: **Việc nhỏ** (thêm việc nhỏ ngay trong bảng), [✎], [Xóa].
-- **Trang công việc**: ghi chú vấn đề cần thảo luận, trạng thái (khi không có việc nhỏ), danh sách việc nhỏ (tick xong, giao cho tín hữu đang sinh hoạt). PIC và người quản lý sửa được.
+Bảng sửa trực tiếp, trình bày giống khung chương trình; không còn popup và trang chi tiết công việc.
+
+- Cột: **Công việc**, **Hạn**, **PIC** (cùng ô chọn với khung chương trình), **Trạng thái**, **Việc nhỏ**, **Ghi chú** (vấn đề cần thảo luận), nút xóa. Ô trống hiện "-"; rời ô là lưu.
+- Nút **+** ở góc phải thêm ngay một dòng công việc trống.
+- Cột **Việc nhỏ**: số đã xong / tổng (bấm để xổ hoặc thu) và nút **+** thêm việc nhỏ ngay dưới công việc. Mỗi việc nhỏ: tên, giao cho tín hữu, trạng thái, nút xóa.
+- **Trạng thái** (công việc và việc nhỏ dùng chung một ô chọn): Chưa làm / Đang làm / Xong. Trạng thái công việc **không phụ thuộc** việc nhỏ.
+- Xóa công việc, việc nhỏ có hỏi lại.
+- Người quản lý sửa mọi ô. PIC của công việc (tín hữu có tài khoản) sửa trạng thái, ghi chú, việc nhỏ của công việc mình. Người khác chỉ đọc.
+- Màn hẹp (dưới 1280px): mỗi ô có nhãn, xếp một hoặc hai cột.
 
 ## Loại chương trình
 

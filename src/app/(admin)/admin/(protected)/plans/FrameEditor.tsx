@@ -7,20 +7,20 @@ import {
     ChevronDown,
     ChevronRight,
     Clock,
+    Link2,
     ListChecks,
     Plus,
     StickyNote,
     Trash2,
+    Unlink2,
     UserRound,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useRouter } from "next/navigation";
-import { useId, useRef, useState, useTransition } from "react";
+import { useId, useRef, useState } from "react";
 import { ConfirmDelete } from "@/components/admin/ConfirmDelete";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { NATIVE_FIELD } from "@/components/ui/native-field";
-import { NativeSelect } from "@/components/ui/native-select";
 import { cn } from "@/lib/utils";
 import {
     FRAME_TITLE_MAX,
@@ -32,32 +32,36 @@ import {
 import {
     addProgramFrame,
     addProgramItem,
+    addProgramItemInSlot,
     deleteProgramFrame,
     deleteProgramItem,
+    mergeProgramItem,
     moveProgramItem,
     renameProgramFrame,
     saveProgramItem,
-    type PlanResult,
 } from "./actions";
+import { BARE, CELL } from "./cells";
+import type { PicOptions } from "./pic";
+import { PicSelect } from "./PicSelect";
 import type { ProgramFrameData } from "./sheet";
+import { timeSlots } from "./slots";
+import { ErrorText, useAction } from "./useAction";
 
-type Choice = { value: string; label: string };
-type Choices = { departments: Choice[]; leaders: Choice[] };
 type Item = ProgramFrameData["items"][number];
-
-/** Time, item, details, PIC, note and the row buttons, side by side on a wide screen. */
-const COLUMNS =
-    "xl:grid-cols-[10.5rem_minmax(0,1.1fr)_minmax(0,1.3fr)_12rem_minmax(0,1fr)_7.5rem] xl:gap-0";
-
-/** A cell of the grid: ruled off from its neighbour on a wide screen. */
-const CELL = "xl:border-line xl:border-r xl:p-1.5";
+type RowValues = Pick<
+    Required<ProgramItemValues>,
+    "title" | "details" | "pic" | "note"
+>;
 
 /**
- * A field that reads as a cell of a table on a wide screen: its border shows only on hover
- * and focus. On a narrow screen it keeps the look of a form field.
+ * On a wide screen: the time of the slot, then its rows (program, details, PIC, note and the
+ * row buttons). The two row templates add up to the header's, so the columns line up.
  */
-const BARE =
-    "text-sm md:text-sm xl:border-transparent xl:bg-transparent xl:shadow-none xl:hover:border-input xl:focus-visible:border-ring dark:xl:bg-transparent";
+const COLUMNS =
+    "xl:grid-cols-[10.5rem_minmax(0,1.2fr)_minmax(0,1.5fr)_11rem_minmax(0,0.85fr)_5.5rem] xl:gap-0";
+const SLOT = "xl:grid xl:grid-cols-[10.5rem_minmax(0,1fr)]";
+const ROW_COLUMNS =
+    "xl:grid-cols-[minmax(0,1.2fr)_minmax(0,1.5fr)_11rem_minmax(0,0.85fr)_5.5rem] xl:gap-0";
 
 const HEADINGS = [
     ["slot", Clock],
@@ -66,56 +70,6 @@ const HEADINGS = [
     ["picId", UserRound],
     ["note", StickyNote],
 ] as const;
-
-/** "Lê Hoàng Long" → "LL", for the small round mark before a PIC. */
-const initials = (name: string) => {
-    const words = name.trim().split(/\s+/);
-    const last = words.length > 1 ? words[words.length - 1][0] : "";
-    return `${words[0]?.[0] ?? ""}${last}`.toUpperCase();
-};
-
-function PicMark({ name }: { name: string }) {
-    return (
-        <span
-            aria-hidden
-            className="bg-gold-soft text-heading flex size-6 shrink-0 items-center justify-center rounded-full text-[0.625rem] font-semibold"
-        >
-            {initials(name)}
-        </span>
-    );
-}
-
-/** Runs a server action, keeps its error, and reloads the page's data when it worked. */
-function useAction() {
-    const router = useRouter();
-    const [pending, startTransition] = useTransition();
-    const [error, setError] = useState<string | null>(null);
-    const run = (action: () => Promise<PlanResult>, onFail?: () => void) => {
-        setError(null);
-        startTransition(async () => {
-            const res = await action();
-            if (!res.ok) {
-                onFail?.();
-                return setError(res.error);
-            }
-            router.refresh();
-        });
-    };
-    return { run, pending, error, setError };
-}
-
-function ErrorText({ error }: { error: string | null }) {
-    const t = useTranslations("Plans");
-    if (!error) return null;
-    return (
-        <p
-            role="alert"
-            className="bg-danger-bg text-danger-fg rounded-md p-2 text-sm"
-        >
-            {t(`errors.${error}`)}
-        </p>
-    );
-}
 
 /** "+": a new frame, named "Day n", with one blank row. */
 export function AddFrameButton({
@@ -162,23 +116,167 @@ function Cell({ name, children }: { name: string; children: React.ReactNode }) {
     );
 }
 
-/** One row, edited in place: each cell is saved when the user leaves it. */
+type Position = {
+    /** The row's place in the frame, from 0. */
+    index: number;
+    /** Whether it can go up or down (inside its slot, or with it). */
+    up: boolean;
+    down: boolean;
+};
+
+/** The start and end of a slot, held by its first row. */
+function SlotTime({ item, n }: { item: Item; n: number }) {
+    const t = useTranslations("Plans");
+    const { run, error, setError } = useAction();
+    const initial = {
+        startTime: item.startTime?.slice(0, 5) ?? "",
+        endTime: item.endTime?.slice(0, 5) ?? "",
+    };
+    const [values, setValues] = useState(initial);
+    /** What the database holds, so leaving an untouched field saves nothing. */
+    const [saved, setSaved] = useState(initial);
+
+    /** Start and end go together: they are checked against each other. */
+    const save = () => {
+        const { startTime, endTime } = values;
+        if (startTime === saved.startTime && endTime === saved.endTime) return;
+        if (startTime && endTime && endTime < startTime)
+            return setError("endsBeforeStart");
+        setError(null);
+        const before = saved;
+        setSaved(values);
+        run(
+            () => saveProgramItem(item.id, values),
+            () => setSaved(before),
+        );
+    };
+    const time = (field: "startTime" | "endTime") => (
+        <Input
+            type="time"
+            className={cn(
+                BARE,
+                "tabular h-9 min-w-0 flex-1 px-1.5 [&::-webkit-calendar-picker-indicator]:hidden",
+            )}
+            value={values[field]}
+            aria-label={t("frame.cellLabel", {
+                field: t(`frame.fields.${field}`),
+                n,
+            })}
+            onChange={(e) =>
+                setValues((v) => ({ ...v, [field]: e.target.value }))
+            }
+            onBlur={save}
+        />
+    );
+    return (
+        <>
+            <div className="flex items-center">
+                {time("startTime")}
+                <span aria-hidden className="text-ink-muted">
+                    –
+                </span>
+                {time("endTime")}
+            </div>
+            <ErrorText error={error} />
+        </>
+    );
+}
+
+/** A time slot: its time once, beside all of its programs. */
+function Slot({
+    rows,
+    first,
+    last,
+    offset,
+    choices,
+}: {
+    rows: Item[];
+    /** The first or last slot of the frame. */
+    first: boolean;
+    last: boolean;
+    /** How many rows come before this slot. */
+    offset: number;
+    choices: PicOptions;
+}) {
+    const t = useTranslations("Plans");
+    const { run, pending, error } = useAction();
+    const head = rows[0];
+    const n = offset + 1;
+    const shared = rows.length > 1;
+    const moveSlot = (up: boolean) => {
+        const label = t(up ? "frame.moveSlotUp" : "frame.moveSlotDown", { n });
+        return (
+            <Button
+                type="button"
+                variant="ghost"
+                size="icon-sm"
+                aria-label={label}
+                title={label}
+                disabled={(up ? first : last) || pending}
+                onClick={() => run(() => moveProgramItem(head.id, up, true))}
+            >
+                {up ? <ArrowUp aria-hidden /> : <ArrowDown aria-hidden />}
+            </Button>
+        );
+    };
+    const add = t("frame.addInSlot", { n });
+    return (
+        <li data-frame-slot className={SLOT}>
+            <div
+                className={cn(
+                    "flex min-w-0 flex-col gap-1 p-3",
+                    CELL,
+                    "xl:p-1.5",
+                )}
+            >
+                <span aria-hidden className="text-ink-muted text-xs xl:hidden">
+                    {t("frame.fields.slot")}
+                </span>
+                <SlotTime item={head} n={n} />
+                <div className="flex items-center justify-center gap-0.5">
+                    {shared && moveSlot(true)}
+                    {shared && moveSlot(false)}
+                    <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon-sm"
+                        aria-label={add}
+                        title={add}
+                        pending={pending}
+                        onClick={() => run(() => addProgramItemInSlot(head.id))}
+                    >
+                        <Plus aria-hidden />
+                    </Button>
+                </div>
+                <ErrorText error={error} />
+            </div>
+            <ul className="divide-line divide-y">
+                {rows.map((item, i) => (
+                    <Row
+                        key={item.id}
+                        item={item}
+                        index={offset + i}
+                        up={shared ? i > 0 : !first}
+                        down={shared ? i < rows.length - 1 : !last}
+                        choices={choices}
+                    />
+                ))}
+            </ul>
+        </li>
+    );
+}
+
+/** One program, edited in place: each cell is saved when the user leaves it. */
 function Row({
     item,
     index,
-    count,
+    up,
+    down,
     choices,
-}: {
-    item: Item;
-    index: number;
-    count: number;
-    choices: Choices;
-}) {
+}: Position & { item: Item; choices: PicOptions }) {
     const t = useTranslations("Plans");
-    const { run, pending, error, setError } = useAction();
-    const initial: ProgramItemValues = {
-        startTime: item.startTime?.slice(0, 5) ?? "",
-        endTime: item.endTime?.slice(0, 5) ?? "",
+    const { run, pending, error } = useAction();
+    const initial: RowValues = {
         title: item.title ?? "",
         details: item.details ?? "",
         pic: item.pic,
@@ -190,32 +288,24 @@ function Row({
 
     const n = index + 1;
     const name = values.title || t("frame.row", { n });
+    const mergeLabel = t(item.sameSlot ? "frame.split" : "frame.merge", {
+        title: name,
+    });
     const label = (field: string) =>
         t("frame.cellLabel", { field: t(`frame.fields.${field}`), n });
-    const set = (field: keyof ProgramItemValues, value: string) =>
+    const set = (field: keyof RowValues, value: string) =>
         setValues((v) => ({ ...v, [field]: value }));
 
-    const send = (patch: Partial<ProgramItemValues>) => {
+    const save = (field: keyof RowValues, value: string) => {
+        if (value === saved[field]) return;
         const before = saved;
-        setSaved({ ...before, ...patch });
+        setSaved({ ...before, [field]: value });
         run(
-            () => saveProgramItem(item.id, patch),
+            () => saveProgramItem(item.id, { [field]: value }),
             () => setSaved(before),
         );
     };
-    const save = (field: keyof ProgramItemValues, value: string) => {
-        if (value !== saved[field]) send({ [field]: value });
-    };
-    /** Start and end go together: they are checked against each other. */
-    const saveTimes = () => {
-        const { startTime, endTime } = values;
-        if (startTime === saved.startTime && endTime === saved.endTime) return;
-        if (startTime && endTime && endTime < startTime)
-            return setError("endsBeforeStart");
-        setError(null);
-        send({ startTime, endTime });
-    };
-    const bind = (field: keyof ProgramItemValues) => ({
+    const bind = (field: keyof RowValues) => ({
         value: values[field],
         "aria-label": label(field),
         onChange: (e: { target: { value: string } }) =>
@@ -223,20 +313,10 @@ function Row({
         onBlur: (e: { target: { value: string } }) =>
             save(field, e.target.value),
     });
-    const time = (field: "startTime" | "endTime") => (
-        <Input
-            type="time"
-            className={cn(
-                BARE,
-                "tabular h-9 min-w-0 flex-1 px-1.5 [&::-webkit-calendar-picker-indicator]:hidden",
-            )}
-            {...bind(field)}
-            onBlur={saveTimes}
-        />
-    );
     const area = (field: "title" | "details" | "note", max: number) => (
         <textarea
-            rows={1}
+            // Browsers without field-sizing still show every line.
+            rows={values[field].split("\n").length}
             maxLength={max}
             placeholder="-"
             className={cn(
@@ -258,34 +338,14 @@ function Row({
             }
         />
     );
-    const known = [...choices.departments, ...choices.leaders].some(
-        (c) => c.value === values.pic,
-    );
-    const picLabel =
-        [...choices.departments, ...choices.leaders].find(
-            (c) => c.value === values.pic,
-        )?.label ?? item.picName;
-    const options = (list: Choice[]) =>
-        list.map((c) => (
-            <option key={c.value} value={c.value}>
-                {c.label}
-            </option>
-        ));
-
     return (
         <li data-frame-item className="hover:bg-surface-muted/40">
             <div
-                className={cn("grid gap-2 p-3 sm:grid-cols-2 xl:p-0", COLUMNS)}
+                className={cn(
+                    "grid gap-2 p-3 sm:grid-cols-2 xl:p-0",
+                    ROW_COLUMNS,
+                )}
             >
-                <Cell name={t("frame.fields.slot")}>
-                    <div className="flex items-center">
-                        {time("startTime")}
-                        <span aria-hidden className="text-ink-muted">
-                            –
-                        </span>
-                        {time("endTime")}
-                    </div>
-                </Cell>
                 <Cell name={t("frame.fields.title")}>
                     {area("title", ITEM_TITLE_MAX)}
                 </Cell>
@@ -293,46 +353,27 @@ function Row({
                     {area("details", ITEM_DETAILS_MAX)}
                 </Cell>
                 <Cell name={t("frame.fields.picId")}>
-                    <div className="flex items-center gap-1">
-                        {values.pic && picLabel && <PicMark name={picLabel} />}
-                        <NativeSelect
-                            className={cn(BARE, "h-9 w-full min-w-0 pl-2")}
-                            title={
-                                values.pic ? (picLabel ?? undefined) : undefined
-                            }
-                            aria-label={label("picId")}
-                            value={values.pic}
-                            onChange={(e) => {
-                                set("pic", e.target.value);
-                                save("pic", e.target.value);
-                            }}
-                        >
-                            <option value="">-</option>
-                            {/* No longer a department or leader: kept by name. */}
-                            {values.pic && !known && (
-                                <option value={values.pic}>
-                                    {item.picName}
-                                </option>
-                            )}
-                            <optgroup label={t("frame.departments")}>
-                                {options(choices.departments)}
-                            </optgroup>
-                            <optgroup label={t("frame.leaders")}>
-                                {options(choices.leaders)}
-                            </optgroup>
-                        </NativeSelect>
-                    </div>
+                    <PicSelect
+                        value={saved.pic}
+                        name={item.picName}
+                        options={choices}
+                        label={label("picId")}
+                        onSave={(pic) => {
+                            set("pic", pic);
+                            save("pic", pic);
+                        }}
+                    />
                 </Cell>
                 <Cell name={t("frame.fields.note")}>
                     {area("note", ITEM_NOTE_MAX)}
                 </Cell>
-                <div className="flex items-start justify-end gap-0.5 xl:p-1.5">
+                <div className="flex items-start justify-end gap-0.5 xl:grid xl:grid-cols-2 xl:content-start xl:justify-items-center xl:p-1">
                     <Button
                         type="button"
                         variant="ghost"
                         size="icon-sm"
                         aria-label={t("frame.moveUp", { title: name })}
-                        disabled={index === 0 || pending}
+                        disabled={!up || pending}
                         onClick={() =>
                             run(() => moveProgramItem(item.id, true))
                         }
@@ -344,12 +385,29 @@ function Row({
                         variant="ghost"
                         size="icon-sm"
                         aria-label={t("frame.moveDown", { title: name })}
-                        disabled={index === count - 1 || pending}
+                        disabled={!down || pending}
                         onClick={() =>
                             run(() => moveProgramItem(item.id, false))
                         }
                     >
                         <ArrowDown aria-hidden />
+                    </Button>
+                    <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon-sm"
+                        aria-label={mergeLabel}
+                        title={mergeLabel}
+                        disabled={index === 0 || pending}
+                        onClick={() =>
+                            run(() => mergeProgramItem(item.id, !item.sameSlot))
+                        }
+                    >
+                        {item.sameSlot ? (
+                            <Unlink2 aria-hidden />
+                        ) : (
+                            <Link2 aria-hidden />
+                        )}
                     </Button>
                     <ConfirmDelete
                         action={deleteProgramItem.bind(null, item.id)}
@@ -376,39 +434,45 @@ function Row({
     );
 }
 
-/** The same row for who may only read: text, "-" when empty. */
-function ReadRow({ item }: { item: Item }) {
+/** The same slot for who may only read: text, "-" when empty. */
+function ReadSlot({ rows }: { rows: Item[] }) {
     const t = useTranslations("Plans");
     const hhmm = (v: string | null) => v?.slice(0, 5) ?? "";
-    const time = item.endTime
-        ? `${hhmm(item.startTime)}–${hhmm(item.endTime)}`
-        : hhmm(item.startTime);
-    const cells: [string, string | null][] = [
-        ["slot", time],
-        ["title", item.title],
-        ["details", item.details],
-        ["picId", item.picName],
-        ["note", item.note],
-    ];
-    return (
-        <li
-            data-frame-item
-            className={cn("grid gap-1 p-3 text-sm xl:p-0", COLUMNS)}
+    const { startTime, endTime } = rows[0];
+    const time = endTime
+        ? `${hhmm(startTime)}–${hhmm(endTime)}`
+        : hhmm(startTime);
+    const cell = (field: string, value: string | null) => (
+        <p
+            key={field}
+            className={cn(
+                "break-words whitespace-pre-wrap xl:px-3 xl:py-3",
+                CELL,
+            )}
         >
-            {cells.map(([field, value]) => (
-                <p
-                    key={field}
-                    className={cn(
-                        "break-words whitespace-pre-wrap xl:px-3 xl:py-3",
-                        CELL,
-                    )}
-                >
-                    <span className="text-ink-muted xl:sr-only">
-                        {t(`frame.fields.${field}`)}:{" "}
-                    </span>
-                    {value || "-"}
-                </p>
-            ))}
+            <span className="text-ink-muted xl:sr-only">
+                {t(`frame.fields.${field}`)}:{" "}
+            </span>
+            {value || "-"}
+        </p>
+    );
+    return (
+        <li data-frame-slot className={cn("p-3 text-sm xl:p-0", SLOT)}>
+            {cell("slot", time)}
+            <ul className="divide-line divide-y">
+                {rows.map((item) => (
+                    <li
+                        key={item.id}
+                        data-frame-item
+                        className={cn("grid gap-1 py-2 xl:py-0", ROW_COLUMNS)}
+                    >
+                        {cell("title", item.title)}
+                        {cell("details", item.details)}
+                        {cell("picId", item.picName)}
+                        {cell("note", item.note)}
+                    </li>
+                ))}
+            </ul>
         </li>
     );
 }
@@ -424,7 +488,7 @@ export function FrameEditor({
 }: {
     planId: string;
     frame: ProgramFrameData;
-    choices: Choices | null;
+    choices: PicOptions | null;
 }) {
     const t = useTranslations("Plans");
     const { run, pending, error } = useAction();
@@ -432,6 +496,7 @@ export function FrameEditor({
     const [open, setOpen] = useState(true);
     const body = useId();
     const saved = useRef(frame.title);
+    const slots = timeSlots(frame.items);
 
     const rename = () => {
         const next = title.trim();
@@ -545,17 +610,18 @@ export function FrameEditor({
                     ))}
                 </div>
                 <ul className="divide-line border-line divide-y border-b">
-                    {frame.items.map((item, i) =>
+                    {slots.map((rows, i) =>
                         choices ? (
-                            <Row
-                                key={item.id}
-                                item={item}
-                                index={i}
-                                count={frame.items.length}
+                            <Slot
+                                key={rows[0].id}
+                                rows={rows}
+                                first={i === 0}
+                                last={i === slots.length - 1}
+                                offset={frame.items.indexOf(rows[0])}
                                 choices={choices}
                             />
                         ) : (
-                            <ReadRow key={item.id} item={item} />
+                            <ReadSlot key={rows[0].id} rows={rows} />
                         ),
                     )}
                 </ul>

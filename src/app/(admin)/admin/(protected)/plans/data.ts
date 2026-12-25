@@ -5,11 +5,10 @@ import type { createClient } from "@/lib/supabase/server";
 import {
     planProgress,
     planStatus,
-    taskProgress,
     type TaskStatus,
 } from "@/lib/plans/progress";
 import type { PlanInput } from "@/lib/validation/plans";
-import type { TaskView } from "./Tasks";
+import { picName, picValue, type TaskView } from "./pic";
 
 type Supabase = Awaited<ReturnType<typeof createClient>>;
 
@@ -111,72 +110,40 @@ export const EMPTY_PLAN: PlanInput = {
     endsAt: "",
 };
 
-/**
- * The tasks of a plan (or one task) with their subtasks, PIC and progress. RLS decides what
- * the user may read; the same loader serves the plan page and the task page.
- */
+/** The tasks of a plan with their subtasks and PIC (RLS decides what the user may read). */
 export async function taskViews(
     supabase: Supabase,
     planId: string,
-    taskId?: string,
+    locale: string,
 ): Promise<TaskView[]> {
-    let query = supabase
+    const { data, error } = await supabase
         .from("plan_tasks")
         .select(
-            "id, title, description, deadline, pic_id, status, notes, sort_order, created_at",
+            "id, title, deadline, status, notes, pic_group_id, pic_person_id, pic_other, groups(name_en, name_vi), people(full_name, profile_id), plan_subtasks(id, title, assignee_id, status, people(full_name))",
         )
         .eq("plan_id", planId)
         .order("sort_order")
-        .order("created_at");
-    if (taskId) query = query.eq("id", taskId);
-    const [tasks, pics, members] = await Promise.all([
-        query,
-        picChoices(supabase),
-        memberChoices(supabase),
-    ]);
-    if (tasks.error) throw tasks.error;
-
-    const ids = tasks.data.map((x) => x.id);
-    const subs = ids.length
-        ? await supabase
-              .from("plan_subtasks")
-              .select(
-                  "id, task_id, title, assignee_id, done, sort_order, created_at",
-              )
-              .in("task_id", ids)
-              .order("sort_order")
-              .order("created_at")
-        : { data: [], error: null };
-    if (subs.error) throw subs.error;
-
-    const picName = new Map(pics.map((p) => [p.value, p.label]));
-    const memberName = new Map(members.map((m) => [m.value, m.label]));
-    return tasks.data.map((task) => {
-        const own = subs.data.filter((s) => s.task_id === task.id);
-        return {
-            id: task.id,
-            title: task.title,
-            description: task.description ?? "",
-            deadline: task.deadline,
-            picId: task.pic_id,
-            picName: task.pic_id ? (picName.get(task.pic_id) ?? null) : null,
-            status: task.status as TaskStatus,
-            notes: task.notes ?? "",
-            progress: taskProgress(
-                task.status,
-                own.map((s) => s.done),
-            ),
-            subtasks: own.map((s) => ({
-                id: s.id,
-                title: s.title,
-                assigneeId: s.assignee_id,
-                assigneeName: s.assignee_id
-                    ? (memberName.get(s.assignee_id) ?? null)
-                    : null,
-                done: s.done,
-            })),
-        };
-    });
+        .order("created_at")
+        .order("sort_order", { referencedTable: "plan_subtasks" })
+        .order("created_at", { referencedTable: "plan_subtasks" });
+    if (error) throw error;
+    return data.map((task) => ({
+        id: task.id,
+        title: task.title ?? "",
+        deadline: task.deadline ?? "",
+        status: task.status as TaskStatus,
+        notes: task.notes ?? "",
+        pic: picValue(task),
+        picName: picName(task, locale),
+        picProfileId: task.people?.profile_id ?? null,
+        subtasks: task.plan_subtasks.map((s) => ({
+            id: s.id,
+            title: s.title ?? "",
+            assigneeId: s.assignee_id ?? "",
+            assigneeName: s.people?.full_name ?? null,
+            status: s.status as TaskStatus,
+        })),
+    }));
 }
 
 /** Progress (0-100 or null) and derived status of the given plans, from their tasks. */
@@ -191,31 +158,17 @@ export async function planStatuses(
     if (!planIds.length) return result;
     const tasks = await supabase
         .from("plan_tasks")
-        .select("id, plan_id, status")
+        .select("plan_id, status")
         .in("plan_id", planIds);
     if (tasks.error) throw tasks.error;
-    const ids = tasks.data.map((x) => x.id);
-    const subs = ids.length
-        ? await supabase
-              .from("plan_subtasks")
-              .select("task_id, done")
-              .in("task_id", ids)
-        : { data: [], error: null };
-    if (subs.error) throw subs.error;
     for (const id of planIds) {
-        const progress = planProgress(
-            tasks.data
-                .filter((x) => x.plan_id === id)
-                .map((x) =>
-                    taskProgress(
-                        x.status,
-                        subs.data
-                            .filter((s) => s.task_id === x.id)
-                            .map((s) => s.done),
-                    ),
-                ),
-        );
-        result.set(id, { progress, status: planStatus(progress) });
+        const own = tasks.data
+            .filter((x) => x.plan_id === id)
+            .map((x) => x.status);
+        result.set(id, {
+            progress: planProgress(own),
+            status: planStatus(own),
+        });
     }
     return result;
 }

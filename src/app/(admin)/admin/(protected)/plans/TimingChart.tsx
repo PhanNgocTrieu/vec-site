@@ -15,7 +15,7 @@ export type ChartTask = {
     title: string;
     deadline: string | null;
     pic: string | null;
-    progress: number;
+    status: TaskStatus;
 };
 
 export type ChartPlan = {
@@ -240,7 +240,7 @@ export async function TimingChart({
                                                           )
                                                         : null,
                                                     pic: x.pic,
-                                                    progress: x.progress,
+                                                    status: x.status,
                                                 }))}
                                             />
                                         </span>

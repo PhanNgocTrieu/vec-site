@@ -46,81 +46,56 @@ test("a plan manager adds a plan with a task and subtasks; the PIC's progress sh
         await expect(page.getByText("Program added.")).toBeVisible();
         await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
 
-        // A task with its PIC.
-        await hydrated(page, 'main button[aria-label="Add a task"]');
-        // Adding always goes through a button: "+" opens a popup with the form.
-        await page.getByRole("button", { name: "Add a task" }).click();
-        const add = page.getByRole("dialog").getByRole("form", {
-            name: "Add a task",
-        });
-        await add.getByLabel("Task").fill("Book the venue");
-        await add
-            .getByLabel("Person in charge (PIC)")
-            .selectOption({ label: "Fake Deacon" });
-        await add.getByRole("button", { name: "Add task" }).click();
-        // The plan lists its tasks in a table; a task opens on its own page.
-        const row = page.locator("[data-task-row]:visible").filter({
-            hasText: "Book the venue",
-        });
-        await expect(row).toContainText("Fake Deacon");
+        // A task: "+" adds a blank row, typed into directly.
+        const addTask = 'main button[aria-label="Add a task"]';
+        await hydrated(page, addTask);
+        await page.locator(addTask).click();
+        const row = page.locator("[data-task-row]");
+        await expect(row).toHaveCount(1);
+        await expect(page.getByRole("dialog")).toHaveCount(0);
+        await row.getByLabel("Task, task 1").fill("Book the venue");
+        await row.getByLabel("Task, task 1").blur();
         await row
-            .getByRole("link", { name: "Book the venue", exact: true })
-            .click();
-        await expect(page).toHaveURL(/\/tasks\//);
-        await hydrated(page, "[data-task]");
-        const task = page.locator("[data-task]").filter({
-            hasText: "Book the venue",
-        });
-        await expect(task).toContainText("PIC: Fake Deacon");
-        await expect(task.getByRole("progressbar")).toHaveAttribute(
-            "aria-valuenow",
-            "0",
-        );
+            .getByLabel("PIC, task 1", { exact: true })
+            .selectOption({ label: "Other…" });
+        await row.getByLabel("PIC, task 1: Name").fill("Fake Guest");
+        await row.getByLabel("PIC, task 1: Name").blur();
 
-        // Two subtasks, one given to a member who needs no account.
-        await task.getByRole("button", { name: "Add a subtask" }).click();
-        const sub = task.getByRole("form", { name: "Add a subtask" });
-        await sub.getByLabel("Subtask").fill("Phone the hall");
-        await sub
-            .getByLabel("Given to (optional)")
+        // Two subtasks, one given to a member; each has its own status.
+        await row
+            .getByRole("button", { name: "Add a subtask to Book the venue" })
+            .click();
+        const subs = row.locator("[data-subtask]");
+        await expect(subs).toHaveCount(1);
+        await subs.getByRole("textbox").fill("Phone the hall");
+        await subs.getByRole("textbox").blur();
+        await subs
+            .getByLabel("PIC, subtask 1 of Book the venue")
             .selectOption({ label: "Trần Thị Bích" });
-        await sub.getByRole("button", { name: "Add", exact: true }).click();
-        await expect(task).toContainText("Phone the hall");
-        await expect(task).toContainText("given to Trần Thị Bích");
-        await task.getByRole("button", { name: "Add a subtask" }).click();
-        await task
-            .getByRole("form", { name: "Add a subtask" })
-            .getByLabel("Subtask")
-            .fill("Pay the deposit");
-        await task
-            .getByRole("form", { name: "Add a subtask" })
-            .getByRole("button", { name: "Add", exact: true })
-            .click();
-        await expect(task).toContainText("Pay the deposit");
+        await subs
+            .getByLabel("Status, subtask 1 of Book the venue")
+            .selectOption("done");
+        await expect(row).toContainText("1/1");
 
-        // Ticking one of two: 50%.
-        await task
-            .getByRole("checkbox", { name: "Phone the hall: done" })
-            .click();
-        await expect(task.getByRole("progressbar")).toHaveAttribute(
-            "aria-valuenow",
-            "50",
+        // The task keeps its own status, whatever its subtasks say.
+        await expect(row.getByLabel("Status, task 1")).toHaveValue("todo");
+        await row.getByLabel("Status, task 1").selectOption("done");
+        await row.getByLabel("Note, task 1").fill("Ask about the piano.");
+        await row.getByLabel("Note, task 1").blur();
+        await expect
+            .poll(
+                () =>
+                    queryLocal<{ row: string }>(
+                        `select concat_ws('|', t.status, t.pic_other, t.notes, s.title, s.status) as row
+                         from public.plan_tasks t join public.plan_subtasks s on s.task_id = t.id
+                         where t.plan_id in (select id from public.plans where title = '${title}')`,
+                    )[0]?.row,
+            )
+            .toBe("done|Fake Guest|Ask about the piano.|Phone the hall|done");
+        await page.reload();
+        await expect(row.getByLabel("PIC, task 1: Name")).toHaveValue(
+            "Fake Guest",
         );
-
-        // Notes to discuss.
-        await task
-            .getByLabel("Notes: what needs discussing")
-            .fill("Ask if the hall has a piano.");
-        await task
-            .getByRole("button", { name: "Save status and notes" })
-            .click();
-        await expect(task.getByRole("status")).toHaveText("Saved.");
-        expect(
-            queryLocal<{ notes: string }>(
-                `select notes from public.plan_tasks where title = 'Book the venue'
-                   and plan_id in (select id from public.plans where title = '${title}')`,
-            )[0].notes,
-        ).toBe("Ask if the hall has a piano.");
 
         // The list and the chart.
         await page.goto("/admin/plans?year=2030");
@@ -147,10 +122,10 @@ test("a plan manager adds a plan with a task and subtasks; the PIC's progress sh
         const bar = await chart.locator("[data-chart-bar]").boundingBox();
         expect(bar?.width ?? 0).toBeGreaterThan(10);
         await page.goto("/admin/plans?tab=list");
-        // 50% of the tasks done: the status is In Progress.
+        // All its tasks are done: the program is Done.
         await expect(
             page.locator("[data-plan]:visible").filter({ hasText: title }),
-        ).toContainText("In Progress");
+        ).toContainText("Done");
 
         // Deleting the plan takes its tasks with it.
         await page
@@ -183,53 +158,47 @@ test("a PIC works on their own task only; another reader only reads", async ({
     browser,
 }, testInfo) => {
     test.skip(testInfo.project.name !== "desktop", "same on a phone");
-    // "Book the hall" belongs to Fake Staff No Responsibility, who is not a plan manager.
-    await signInAs(context, fakeUsers.staffNoResponsibility, baseURL!);
+    // "Book the hall" belongs to the member of the leader account, not a plan manager.
+    await signInAs(context, fakeUsers.leader, baseURL!);
     await page.goto(`/admin/plans/${PLAN}`);
-    await expect(page.locator("[data-task-row]:visible")).toHaveCount(2);
-    // The button opens the subtasks under the task, and closes them again.
-    const toggle = page
-        .getByRole("button", { name: "Show the subtasks of Rehearsals (fake)" })
-        .locator("visible=true");
+    const rows = page.locator("[data-task-row]");
+    await expect(rows).toHaveCount(2);
+    const own = page.locator(`[data-task-row="${HALL_TASK}"]`);
+    const other = page.locator(`[data-task-row="${REHEARSAL_TASK}"]`);
     await hydrated(page, "[data-task-row]");
+    // The arrow opens the subtasks under a task, and closes them again.
+    const toggle = other.getByRole("button", {
+        name: "Show the subtasks of Rehearsals (fake)",
+    });
     await toggle.click();
-    await expect(page.locator("[data-subtask-list]:visible")).toContainText(
+    await expect(other.locator("[data-subtask-list]")).toContainText(
         "First rehearsal (fake)",
     );
-    await page
-        .getByRole("button", { name: "Hide the subtasks of Rehearsals (fake)" })
-        .locator("visible=true")
+    await other
+        .getByRole("button", {
+            name: "Hide the subtasks of Rehearsals (fake)",
+        })
         .click();
-    await expect(page.locator("[data-subtask-list]:visible")).toHaveCount(0);
-    await page.goto(`/admin/plans/${PLAN}/tasks/${HALL_TASK}`);
-    const own = page
-        .locator("[data-task]")
-        .filter({ hasText: "Book the hall" });
-    await expect(own).toContainText("PIC: Fake Staff No Responsibility");
-    await hydrated(page, "[data-task]");
-    await own.getByLabel("Status").selectOption("done");
-    await own.getByRole("button", { name: "Save status and notes" }).click();
-    await expect(own.getByRole("status")).toHaveText("Saved.");
-    expect(
-        queryLocal<{ status: string }>(
-            `select status from public.plan_tasks where id = '${HALL_TASK}'`,
-        )[0].status,
-    ).toBe("done");
-    // Not a manager: no way to add tasks, edit or delete the plan.
+    await expect(other.locator("[data-subtask-list]")).toBeHidden();
+
+    // Their own task: status, note and subtasks; nothing else.
+    await own.getByRole("combobox").first().selectOption("done");
+    await expect
+        .poll(
+            () =>
+                queryLocal<{ status: string }>(
+                    `select status from public.plan_tasks where id = '${HALL_TASK}'`,
+                )[0].status,
+        )
+        .toBe("done");
+    await expect(own.getByRole("textbox")).toHaveCount(1);
+    await expect(other.getByRole("combobox")).toHaveCount(0);
+    await expect(other.getByRole("textbox")).toHaveCount(0);
     await expect(page.getByRole("button", { name: "Add a task" })).toHaveCount(
         0,
     );
     await expect(
         page.getByRole("button", { name: "Delete the program" }),
-    ).toHaveCount(0);
-    // The other task is not theirs: read only.
-    await page.goto(`/admin/plans/${PLAN}/tasks/${REHEARSAL_TASK}`);
-    const other = page.locator("[data-task]").filter({ hasText: "Rehearsals" });
-    await expect(
-        other.getByRole("button", { name: "Save status and notes" }),
-    ).toHaveCount(0);
-    await expect(
-        other.getByRole("button", { name: "Add a subtask" }),
     ).toHaveCount(0);
     await page.goto("/admin/plans/new");
     await expect(page).toHaveURL(/\/admin\/forbidden$/);
@@ -240,11 +209,12 @@ test("a PIC works on their own task only; another reader only reads", async ({
 
     // A reader who is nobody's PIC.
     const reader = await browser.newContext();
-    await signInAs(reader, fakeUsers.leader, baseURL!);
+    await signInAs(reader, fakeUsers.staffNoResponsibility, baseURL!);
     const readerPage = await reader.newPage();
-    await readerPage.goto(`/admin/plans/${PLAN}/tasks/${HALL_TASK}`);
+    await readerPage.goto(`/admin/plans/${PLAN}`);
+    await expect(readerPage.locator("[data-task-row]")).toHaveCount(2);
     await expect(
-        readerPage.getByRole("button", { name: "Save status and notes" }),
+        readerPage.locator("[data-task-row] select, [data-task-row] textarea"),
     ).toHaveCount(0);
     await reader.close();
 });
@@ -342,17 +312,17 @@ test("a program has a situation and a goal at the top, and program frames edited
         await expect(page.getByRole("dialog")).toHaveCount(0);
         const cell = (field: string, n: number) =>
             page.getByLabel(`${field}, row ${n}`, { exact: true });
-        await expect(cell("Item", 1)).toHaveValue("");
+        await expect(cell("Program", 1)).toHaveValue("");
 
         // An end before the start is refused and not saved.
         await cell("Start", 1).fill("09:30");
         await cell("End", 1).fill("09:00");
-        await cell("Item", 1).focus();
+        await cell("Program", 1).focus();
         await expect(
             frame.getByText("The end is before the start."),
         ).toBeVisible();
         await cell("End", 1).fill("10:00");
-        await cell("Item", 1).fill("Fake ice breaker");
+        await cell("Program", 1).fill("Fake ice breaker");
         await cell("Details", 1).fill("Fake name game in circles.");
         await cell("PIC", 1).selectOption({ label: "Worship Team" });
         await cell("Note", 1).fill("Fake: bring a ball.");
@@ -361,12 +331,12 @@ test("a program has a situation and a goal at the top, and program frames edited
         // Rows keep the order given: a second row, moved above the first.
         await frame.getByRole("button", { name: "Add row: Day 1" }).click();
         await expect(rows).toHaveCount(2);
-        await cell("Item", 2).fill("Fake worship");
-        await cell("Item", 2).blur();
+        await cell("Program", 2).fill("Fake worship");
+        await cell("Program", 2).blur();
         await frame
             .getByRole("button", { name: "Move up: Fake worship" })
             .click();
-        await expect(cell("Item", 1)).toHaveValue("Fake worship");
+        await expect(cell("Program", 1)).toHaveValue("Fake worship");
 
         // Everything was saved.
         await expect
@@ -381,7 +351,46 @@ test("a program has a situation and a goal at the top, and program frames edited
                 "Fake ice breaker|09:30:00|10:00:00|Fake name game in circles.|Fake: bring a ball.|t",
             ]);
         await page.reload();
-        await expect(cell("Item", 2)).toHaveValue("Fake ice breaker");
+        await expect(cell("Program", 2)).toHaveValue("Fake ice breaker");
+
+        // One time slot with two programs, merged and split again.
+        await hydrated(page, addFrame);
+        const merge = "Merge into the time above: Fake ice breaker";
+        await frame.getByRole("button", { name: merge }).click();
+        const slots = frame.locator("[data-frame-slot]");
+        await expect(slots).toHaveCount(1);
+        await expect(rows).toHaveCount(2);
+        await expect(cell("Start", 2)).toHaveCount(0);
+        await frame
+            .getByRole("button", {
+                name: "Give its own time: Fake ice breaker",
+            })
+            .click();
+        await expect(slots).toHaveCount(2);
+        await frame
+            .getByRole("button", {
+                name: "Add a program in this time slot: row 2",
+            })
+            .click();
+        await expect(rows).toHaveCount(3);
+        await expect(slots).toHaveCount(2);
+        // Details may take several lines.
+        await cell("Details", 3).fill("Fake line one\nFake line two");
+        await cell("Details", 3).blur();
+        await expect
+            .poll(
+                () =>
+                    queryLocal<{ details: string }>(
+                        `select details from public.plan_program_items where plan_id = '${plan.id}' and same_slot`,
+                    )[0]?.details,
+            )
+            .toBe("Fake line one\nFake line two");
+        await frame.getByRole("button", { name: "Delete: row 3" }).click();
+        await page
+            .getByRole("alertdialog")
+            .getByRole("button", { name: "Delete" })
+            .click();
+        await expect(rows).toHaveCount(2);
 
         // A second day, then delete a row and a frame.
         await hydrated(page, addFrame);
@@ -429,7 +438,7 @@ test("the program sheet popup shows the running order and saves as an image or a
     await expect(sheet).toContainText("Date & time");
     await expect(sheet).toContainText("Fake church room");
     await expect(sheet.locator("[data-sheet-item]")).toHaveCount(1);
-    await expect(sheet.locator("[data-sheet-item]")).toContainText(
+    await expect(sheet.locator("[data-sheet-slot]")).toContainText(
         "19:30–20:30",
     );
     await expect(sheet.locator("[data-sheet-item]")).toContainText(

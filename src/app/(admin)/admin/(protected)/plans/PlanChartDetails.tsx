@@ -50,7 +50,7 @@ export function PlanChartDetails({
         title: string;
         deadline: string | null;
         pic: string | null;
-        progress: number;
+        status: TaskStatus;
     }[];
 }) {
     const t = useTranslations("Plans");
@@ -125,7 +125,7 @@ export function PlanChartDetails({
                                     className="border-line flex flex-col gap-1 rounded-md border p-2 text-sm"
                                 >
                                     <span className="font-medium break-words">
-                                        {x.title}
+                                        {x.title || "-"}
                                     </span>
                                     <span className="text-ink-muted text-xs">
                                         {[
@@ -138,11 +138,10 @@ export function PlanChartDetails({
                                             .filter(Boolean)
                                             .join(" · ") || t("task.noPic")}
                                     </span>
-                                    <ProgressBar
-                                        value={x.progress}
-                                        label={t("task.progressLabel", {
-                                            title: x.title,
-                                        })}
+                                    <StatusBadge
+                                        tone={STATUS_TONE[x.status]}
+                                        label={t(`status.${x.status}`)}
+                                        className="self-start"
                                     />
                                 </li>
                             ))}
