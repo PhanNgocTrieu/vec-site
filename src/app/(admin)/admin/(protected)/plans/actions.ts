@@ -350,23 +350,6 @@ export async function addProgramItemInSlot(id: string): Promise<PlanResult> {
     );
 }
 
-/** Merges a row into the time slot above, or gives it its own slot (plans.manage). */
-export async function mergeProgramItem(
-    id: string,
-    merge: boolean,
-): Promise<PlanResult> {
-    await requirePermission("plans.manage");
-    if (!isUuid(id)) return { ok: false, error: "notFound" };
-    const supabase = await createClient();
-    return rowResult(
-        supabase.rpc("merge_program_item", {
-            p_item: id,
-            p_merge: Boolean(merge),
-        }),
-        "Merge program item",
-    );
-}
-
 /** Deletes a row of a program's frame (plans.manage). */
 export async function deleteProgramItem(id: string): Promise<PlanResult> {
     await requirePermission("plans.manage");

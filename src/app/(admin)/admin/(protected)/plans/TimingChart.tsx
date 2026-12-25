@@ -28,8 +28,6 @@ export type ChartPlan = {
     category: string | null;
     pic: string | null;
     status: TaskStatus;
-    /** 0-100, or null when the plan has no task yet. */
-    progress: number | null;
     tasks: ChartTask[];
 };
 
@@ -217,7 +215,6 @@ export async function TimingChart({
                                                 id={p.id}
                                                 title={p.title}
                                                 status={p.status}
-                                                progress={p.progress}
                                                 startsAt={formatPlanTime(
                                                     p.startsAt,
                                                     locale,

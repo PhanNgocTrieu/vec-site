@@ -30,9 +30,15 @@ export async function picOptions(
     return {
         departments: of("ministry"),
         cellGroups: of("small_group"),
-        members: members.map((m) => ({
-            value: `p:${m.value}`,
-            label: m.label,
-        })),
+        // A typed name must mean one record: the second of two same names gets a number.
+        members: members.map((m, i) => {
+            const before = members
+                .slice(0, i)
+                .filter((x) => x.label === m.label).length;
+            return {
+                value: `p:${m.value}`,
+                label: before ? `${m.label} (${before + 1})` : m.label,
+            };
+        }),
     };
 }

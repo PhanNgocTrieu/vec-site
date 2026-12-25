@@ -18,7 +18,6 @@ import {
 import { DoneToast } from "@/components/admin/DoneToast";
 import { EmptyState } from "@/components/admin/EmptyState";
 import { PageHeader } from "@/components/admin/PageHeader";
-import { ProgressBar } from "@/components/admin/ProgressBar";
 import { Button } from "@/components/ui/button";
 import { NativeSelect } from "@/components/ui/native-select";
 import { StatusBadge } from "@/components/ui/status-badge";
@@ -33,7 +32,6 @@ import {
 import { can, requirePermission } from "@/lib/auth/permissions";
 import { formatPlanDate, formatPlanTime } from "@/lib/plans/format";
 import {
-    planProgress,
     planStatus,
     STATUS_TONE,
     TASK_STATUSES,
@@ -125,7 +123,6 @@ export default async function PlansPage({
                 status: x.status as TaskStatus,
             }));
         const statuses = own.map((x) => x.status);
-        const progress = planProgress(statuses);
         return {
             id: p.id,
             title: p.title,
@@ -139,7 +136,6 @@ export default async function PlansPage({
                 : null,
             pic: p.pic_id ? (picName.get(p.pic_id) ?? null) : null,
             tasks: own,
-            progress,
             status: planStatus(statuses),
         };
     });
@@ -466,14 +462,6 @@ export default async function PlansPage({
                                             .filter(Boolean)
                                             .join(" · ") || "—"}
                                     </p>
-                                    {r.progress !== null && (
-                                        <ProgressBar
-                                            value={r.progress}
-                                            label={t("overallLabel", {
-                                                title: r.title,
-                                            })}
-                                        />
-                                    )}
                                     {actions(r)}
                                 </div>
                             </RowCard>

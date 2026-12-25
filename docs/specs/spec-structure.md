@@ -396,7 +396,7 @@ Lưu ý thêm mục Documents bao gồm 2 cái:
 32. **Calendar** ra ngoài, ngay dưới Dashboard, không còn trong Operation.
 33. **Documents**: chỉ lưu **PDF** (chưa làm DOCX, chưa xem trước trong trang). Thêm **Functions → Documents → loại tài liệu** để thêm, sửa, xóa các loại (category) dùng khi phân loại tài liệu.
 34. **Plans có hai tab**: Overview (timing chart) và List. Timing chart: mỗi dòng một **plan** (không vẽ task); cột là các ngày từ 1/1 đến 31/12 của năm, cuộn ngang được; thời lượng vẽ thành thanh có đầu mũi tên từ ngày bắt đầu đến kết thúc. Bấm một plan thì xem các task của plan.
-35. **Trạng thái plan chỉ có 3**: To Do, In Progress, Done, mỗi trạng thái một màu. Tự tính từ trạng thái task (chưa có task hoặc mọi task To Do = To Do; mọi task Done = Done; còn lại = In Progress); thanh tiến độ của plan là phần trăm task đã Done. Plan có **PIC** (một người dùng admin, chọn tay, không bắt buộc) và **loại** (category) cài ở **Functions → Plan categories**. Danh sách plan lọc được theo loại và trạng thái, sắp theo hạn (ngày kết thúc), tên, bắt đầu.
+35. **Trạng thái plan chỉ có 3**: To Do, In Progress, Done, mỗi trạng thái một màu. Tự tính từ trạng thái task (chưa có task hoặc mọi task To Do = To Do; mọi task Done = Done; còn lại = In Progress); không hiện thanh tiến độ, chỉ hiện trạng thái (2026-12-25). Plan có **PIC** (một người dùng admin, chọn tay, không bắt buộc) và **loại** (category) cài ở **Functions → Plan categories**. Danh sách plan lọc được theo loại và trạng thái, sắp theo hạn (ngày kết thúc), tên, bắt đầu.
 36. **Plan và task chỉ một tên, một mô tả** (không còn hai ngôn ngữ). Plan: đổi "Place" thành **Address**, đổi "For" (chọn Cả Hội Thánh/nhóm) thành **Object** (đối tượng, chữ tự gõ). Do đó **bỏ phần plan ở trang Mục vụ** (liên kết plan–nhóm không còn). Task không có loại vì nằm trong plan.
 37. **Task** (sửa 2026-12-25): công việc, **hạn (deadline)**, **PIC** (không bắt buộc), trạng thái, subtask, ghi chú. Không còn mô tả riêng (mô tả cũ được gộp vào ghi chú).
 38. **Quyền plan không đổi** (quyết định 31); loại plan do người có `plans.manage` thêm/sửa/xóa, người có `plans.view` xem.
@@ -425,10 +425,10 @@ Lưu ý thêm mục Documents bao gồm 2 cái:
 ### Chốt 2026-12-25
 
 54. **Danh sách công việc sửa trực tiếp** như khung chương trình: cột Công việc, Hạn, PIC, Trạng thái, Việc nhỏ, Ghi chú, nút xóa; rời ô là lưu. Nút "+" thêm ngay một dòng trống; thêm subtask ngay dưới task. **Bỏ trang chi tiết task** (bấm tên công việc không mở gì nữa).
-55. **PIC** của task và của dòng khung chương trình chọn như nhau: một **ban ngành**, một **Cell Group**, **bất kỳ tín hữu đang sinh hoạt** nào, hoặc **Khác** (gõ tên, cho khách mời không có trong danh sách tín hữu). Chỉ một PIC. Tín hữu có tài khoản được chọn làm PIC của task thì tự cập nhật được task đó.
+55. **PIC** của task và của dòng khung chương trình **gõ tên trên một ô**, có gợi ý **ban ngành**, **Cell Group** và **tín hữu đang sinh hoạt**; tên gõ khác gợi ý được giữ nguyên (khách mời). Chỉ một PIC. Tín hữu có tài khoản được chọn làm PIC của task thì tự cập nhật được task đó.
 56. **Một bộ trạng thái chung** To Do / In Progress / Done cho task và subtask, cùng một ô chọn trên giao diện.
 
-57. **Khung giờ gộp nhiều tiết mục** (như ô thời gian trộn trong bảng): một khung giờ chứa một hoặc nhiều dòng; thêm tiết mục vào cùng khung giờ, gộp một dòng vào khung giờ phía trên hoặc tách ra. Sửa trực tiếp, bản chương trình, trang in và ảnh đều hiện giờ một lần cho cả khung. Cột "Item" (tiếng Anh) đổi thành **Program**; **Chi tiết** viết được nhiều dòng; cột Ghi chú hẹp hơn.
+57. **Khung giờ gộp nhiều tiết mục** (như ô thời gian trộn trong bảng): một khung giờ chứa một hoặc nhiều dòng; thêm dòng phụ (subrow) vào cùng khung giờ (không còn gộp/tách dòng). Mọi thao tác của một dòng (đưa dòng lên/xuống, đưa dòng phụ lên/xuống, thêm dòng phụ, xóa) nằm trong nút "…" cuối dòng; mỗi dòng gọn trên một hàng. Sửa trực tiếp, bản chương trình, trang in và ảnh đều hiện giờ một lần cho cả khung. Cột "Item" (tiếng Anh) đổi thành **Program**; **Chi tiết** viết được nhiều dòng; cột Ghi chú hẹp hơn.
 
 ### Chốt 2026-12-24
 

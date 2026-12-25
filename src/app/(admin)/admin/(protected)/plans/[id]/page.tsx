@@ -7,12 +7,11 @@ import { z } from "zod";
 import { ConfirmDelete } from "@/components/admin/ConfirmDelete";
 import { DoneToast } from "@/components/admin/DoneToast";
 import { PageHeader } from "@/components/admin/PageHeader";
-import { ProgressBar } from "@/components/admin/ProgressBar";
 import { Button } from "@/components/ui/button";
 import { can, requirePermission } from "@/lib/auth/permissions";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { formatPlanTime } from "@/lib/plans/format";
-import { planProgress, planStatus, STATUS_TONE } from "@/lib/plans/progress";
+import { planStatus, STATUS_TONE } from "@/lib/plans/progress";
 import { createClient } from "@/lib/supabase/server";
 import { deletePlan } from "../actions";
 import {
@@ -37,7 +36,7 @@ export async function generateMetadata({
 }
 
 /**
- * One plan (plans.view): its details, and its tasks with their PIC, progress, notes and
+ * One plan (plans.view): its details, and its tasks with their PIC, status, notes and
  * subtasks. plans.manage edits the plan and its tasks; a task's PIC works on their own.
  */
 export default async function PlanPage({
@@ -62,7 +61,6 @@ export default async function PlanPage({
     const row = plan.data as PlanRow;
 
     const statuses = views.map((v) => v.status);
-    const overall = planProgress(statuses);
     const status = planStatus(statuses);
     const title = row.title;
     const description = row.description ?? "";
@@ -190,12 +188,6 @@ export default async function PlanPage({
                 <p className="text-sm whitespace-pre-wrap">
                     {description || t("noDescription")}
                 </p>
-                {overall !== null && (
-                    <ProgressBar
-                        value={overall}
-                        label={t("overallLabel", { title })}
-                    />
-                )}
             </section>
 
             <ProgramFrame

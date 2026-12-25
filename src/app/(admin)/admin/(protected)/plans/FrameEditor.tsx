@@ -2,17 +2,13 @@
 
 import {
     AlignLeft,
-    ArrowDown,
-    ArrowUp,
     ChevronDown,
     ChevronRight,
     Clock,
-    Link2,
     ListChecks,
     Plus,
     StickyNote,
     Trash2,
-    Unlink2,
     UserRound,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -32,17 +28,14 @@ import {
 import {
     addProgramFrame,
     addProgramItem,
-    addProgramItemInSlot,
     deleteProgramFrame,
-    deleteProgramItem,
-    mergeProgramItem,
-    moveProgramItem,
     renameProgramFrame,
     saveProgramItem,
 } from "./actions";
 import { BARE, CELL } from "./cells";
 import type { PicOptions } from "./pic";
-import { PicSelect } from "./PicSelect";
+import { PicInput } from "./PicInput";
+import { RowMenu, type Moves } from "./RowMenu";
 import type { ProgramFrameData } from "./sheet";
 import { timeSlots } from "./slots";
 import { ErrorText, useAction } from "./useAction";
@@ -58,10 +51,10 @@ type RowValues = Pick<
  * row buttons). The two row templates add up to the header's, so the columns line up.
  */
 const COLUMNS =
-    "xl:grid-cols-[9rem_minmax(0,1.2fr)_minmax(0,1.5fr)_11rem_minmax(0,0.85fr)_5.5rem] xl:gap-0";
+    "xl:grid-cols-[9rem_minmax(0,1.2fr)_minmax(0,1.5fr)_11rem_minmax(0,0.85fr)_3rem] xl:gap-0";
 const SLOT = "xl:grid xl:grid-cols-[9rem_minmax(0,1fr)]";
 const ROW_COLUMNS =
-    "xl:grid-cols-[minmax(0,1.2fr)_minmax(0,1.5fr)_11rem_minmax(0,0.85fr)_5.5rem] xl:gap-0";
+    "xl:grid-cols-[minmax(0,1.2fr)_minmax(0,1.5fr)_11rem_minmax(0,0.85fr)_3rem] xl:gap-0";
 
 const HEADINGS = [
     ["slot", Clock],
@@ -115,14 +108,6 @@ function Cell({ name, children }: { name: string; children: React.ReactNode }) {
         </div>
     );
 }
-
-type Position = {
-    /** The row's place in the frame, from 0. */
-    index: number;
-    /** Whether it can go up or down (inside its slot, or with it). */
-    up: boolean;
-    down: boolean;
-};
 
 /** The start and end of a slot, held by its first row. */
 function SlotTime({ item, n }: { item: Item; n: number }) {
@@ -200,27 +185,9 @@ function Slot({
     choices: PicOptions;
 }) {
     const t = useTranslations("Plans");
-    const { run, pending, error } = useAction();
     const head = rows[0];
     const n = offset + 1;
     const shared = rows.length > 1;
-    const moveSlot = (up: boolean) => {
-        const label = t(up ? "frame.moveSlotUp" : "frame.moveSlotDown", { n });
-        return (
-            <Button
-                type="button"
-                variant="ghost"
-                size="icon-sm"
-                aria-label={label}
-                title={label}
-                disabled={(up ? first : last) || pending}
-                onClick={() => run(() => moveProgramItem(head.id, up, true))}
-            >
-                {up ? <ArrowUp aria-hidden /> : <ArrowDown aria-hidden />}
-            </Button>
-        );
-    };
-    const add = t("frame.addInSlot", { n });
     return (
         <li data-frame-slot className={SLOT}>
             <div
@@ -234,13 +201,6 @@ function Slot({
                     {t("frame.fields.slot")}
                 </span>
                 <SlotTime item={head} n={n} />
-                {shared && (
-                    <div className="flex items-center justify-center gap-0.5">
-                        {moveSlot(true)}
-                        {moveSlot(false)}
-                    </div>
-                )}
-                <ErrorText error={error} />
             </div>
             <ul className="divide-line divide-y">
                 {rows.map((item, i) => (
@@ -248,27 +208,13 @@ function Slot({
                         key={item.id}
                         item={item}
                         index={offset + i}
-                        up={shared ? i > 0 : !first}
-                        down={shared ? i < rows.length - 1 : !last}
+                        moves={{
+                            row: { up: !first, down: !last },
+                            subrow: shared
+                                ? { up: i > 0, down: i < rows.length - 1 }
+                                : null,
+                        }}
                         choices={choices}
-                        footer={
-                            i === rows.length - 1 && (
-                                <Button
-                                    type="button"
-                                    variant="ghost"
-                                    size="icon-sm"
-                                    className="self-start"
-                                    aria-label={add}
-                                    title={add}
-                                    pending={pending}
-                                    onClick={() =>
-                                        run(() => addProgramItemInSlot(head.id))
-                                    }
-                                >
-                                    <Plus aria-hidden />
-                                </Button>
-                            )
-                        }
                     />
                 ))}
             </ul>
@@ -280,18 +226,17 @@ function Slot({
 function Row({
     item,
     index,
-    up,
-    down,
+    moves,
     choices,
-    footer,
-}: Position & {
+}: {
     item: Item;
+    /** The line's place in the frame, from 0. */
+    index: number;
+    moves: Moves;
     choices: PicOptions;
-    /** Under the program: "+" on the last row of a time slot. */
-    footer?: React.ReactNode;
 }) {
     const t = useTranslations("Plans");
-    const { run, pending, error } = useAction();
+    const { run, error } = useAction();
     const initial: RowValues = {
         title: item.title ?? "",
         details: item.details ?? "",
@@ -304,9 +249,6 @@ function Row({
 
     const n = index + 1;
     const name = values.title || t("frame.row", { n });
-    const mergeLabel = t(item.sameSlot ? "frame.split" : "frame.merge", {
-        title: name,
-    });
     const label = (field: string) =>
         t("frame.cellLabel", { field: t(`frame.fields.${field}`), n });
     const set = (field: keyof RowValues, value: string) =>
@@ -364,14 +306,12 @@ function Row({
             >
                 <Cell name={t("frame.fields.title")}>
                     {area("title", ITEM_TITLE_MAX)}
-                    {footer}
                 </Cell>
                 <Cell name={t("frame.fields.details")}>
                     {area("details", ITEM_DETAILS_MAX)}
                 </Cell>
                 <Cell name={t("frame.fields.picId")}>
-                    <PicSelect
-                        value={saved.pic}
+                    <PicInput
                         name={item.picName}
                         options={choices}
                         label={label("picId")}
@@ -384,62 +324,8 @@ function Row({
                 <Cell name={t("frame.fields.note")}>
                     {area("note", ITEM_NOTE_MAX)}
                 </Cell>
-                <div className="flex items-start justify-end gap-0.5 xl:grid xl:grid-cols-2 xl:content-start xl:justify-items-center xl:p-1">
-                    <Button
-                        type="button"
-                        variant="ghost"
-                        size="icon-sm"
-                        aria-label={t("frame.moveUp", { title: name })}
-                        disabled={!up || pending}
-                        onClick={() =>
-                            run(() => moveProgramItem(item.id, true))
-                        }
-                    >
-                        <ArrowUp aria-hidden />
-                    </Button>
-                    <Button
-                        type="button"
-                        variant="ghost"
-                        size="icon-sm"
-                        aria-label={t("frame.moveDown", { title: name })}
-                        disabled={!down || pending}
-                        onClick={() =>
-                            run(() => moveProgramItem(item.id, false))
-                        }
-                    >
-                        <ArrowDown aria-hidden />
-                    </Button>
-                    <Button
-                        type="button"
-                        variant="ghost"
-                        size="icon-sm"
-                        aria-label={mergeLabel}
-                        title={mergeLabel}
-                        disabled={index === 0 || pending}
-                        onClick={() =>
-                            run(() => mergeProgramItem(item.id, !item.sameSlot))
-                        }
-                    >
-                        {item.sameSlot ? (
-                            <Unlink2 aria-hidden />
-                        ) : (
-                            <Link2 aria-hidden />
-                        )}
-                    </Button>
-                    <ConfirmDelete
-                        action={deleteProgramItem.bind(null, item.id)}
-                        buttonLabel={<Trash2 aria-hidden />}
-                        label={t("frame.deleteLabel", { title: name })}
-                        title={t("frame.deleteTitle", { title: name })}
-                        text={t("frame.deleteText")}
-                        confirm={t("delete")}
-                        cancel={t("cancel")}
-                        errors={{
-                            notFound: t("errors.notFound"),
-                            failed: t("errors.failed"),
-                            forbidden: t("errors.forbidden"),
-                        }}
-                    />
+                <div className="flex items-start justify-end xl:justify-center xl:p-1.5">
+                    <RowMenu itemId={item.id} name={name} moves={moves} />
                 </div>
             </div>
             {error && (

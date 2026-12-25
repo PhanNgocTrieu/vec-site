@@ -1838,10 +1838,6 @@ export type Database = {
                 Args: { p_person_id: string; p_profile_id?: string };
                 Returns: undefined;
             };
-            merge_program_item: {
-                Args: { p_item: string; p_merge: boolean };
-                Returns: boolean;
-            };
             move_program_item: {
                 Args: { p_item: string; p_slot?: boolean; p_up: boolean };
                 Returns: boolean;
