@@ -1753,7 +1753,6 @@
             "addRowLabel": "Add row: {frame}",
             "dayName": "Day {n}",
             "name": "Frame name",
-            "deleteFrame": "Delete frame",
             "deleteFrameLabel": "Delete frame: {frame}",
             "deleteFrameTitle": "Delete \"{frame}\"?",
             "deleteFrameText": "The frame and all its rows are removed. This cannot be undone.",
@@ -1777,7 +1776,9 @@
                 "note": "Note"
             },
             "departments": "Departments",
-            "leaders": "Leader Team"
+            "leaders": "Leader Team",
+            "hideRows": "Hide rows: {frame}",
+            "showRows": "Show rows: {frame}"
         },
         "sheet": {
             "open": "View program",

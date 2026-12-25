@@ -42,7 +42,7 @@ export async function ProgramFrame({
             headingId="program-frame"
             title={t("frame.title")}
             actions={
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                     <ProgramSheetDialog planId={plan.id}>
                         <ProgramSheet sheet={sheet} />
                     </ProgramSheetDialog>

@@ -49,9 +49,8 @@ Từ trên xuống:
 ├ Thông tin: trạng thái, bắt đầu, kết thúc, loại, PIC, đối tượng, địa chỉ, │
 │            mô tả, thanh tiến độ chung                                    ┤
 ├ Khung chương trình                              [Xem chương trình] [+]  ┤
-│  [Tên khung: Ngày 1]                                     [Xóa khung]    │
-│  Thời gian │ Tiết mục │ Chi tiết │ PIC │ Ghi chú │ ▲ ▼ Xóa             │
-│  [+ Thêm mục]                                                           │
+│  ⌄ ▍Ngày 1  (3)                                          [🗑] [+]       │
+│  Thời gian │ Tiết mục │ Chi tiết │ PIC │ Ghi chú │ ▲ ▼ 🗑              │
 ├ Công việc · n                                                       [+]  ┤
 │  ▸ Tên │ Hạn │ PIC │ Tiến độ │ Việc nhỏ ✎ Xóa                              │
 └──────────────────────────────────────────────────────────────────────────┘
@@ -64,8 +63,9 @@ Thứ tự diễn ra của chương trình (ví dụ Retreat: Phá băng → Há
 - Một chương trình có nhiều **khung** (ví dụ mỗi ngày một khung). Nút **+** ở góc phải thêm ngay một khung tên "Ngày n" (sửa được) với một dòng trống; không mở popup.
 - **Sửa trực tiếp trên danh sách**: Thời gian (bắt đầu, kết thúc), **Tiết mục**, **Chi tiết**, **PIC**, **Ghi chú**; ô trống hiện "-". Rời ô là lưu. Kết thúc trước bắt đầu thì báo lỗi ngay dưới dòng và không lưu giờ đó.
 - **PIC**: một **ban ngành** hoặc một người trong **Ban lãnh đạo** (Quản lý → Ban lãnh đạo).
-- Thứ tự dòng do người dùng xếp bằng nút **▲ ▼** (không tự sắp theo giờ). **+ Thêm mục** thêm dòng trống ở cuối khung.
-- **Xóa** dòng và **Xóa khung** có hỏi lại.
+- Thứ tự dòng do người dùng xếp bằng nút **▲ ▼** (không tự sắp theo giờ). Nút **+** trên thanh tiêu đề khung thêm dòng trống ở cuối khung.
+- Xóa dòng và xóa khung (nút thùng rác) có hỏi lại.
+- Trình bày dạng bảng: thanh tiêu đề mỗi khung (mũi tên thu gọn, tên khung, số dòng), hàng tên cột có biểu tượng, đường kẻ mảnh; ô nhập chỉ hiện viền khi trỏ hoặc bấm vào. Nút thêm khung ghi **+ Thêm khung chương trình**.
 - Người chỉ có quyền xem thấy chữ, không có ô nhập và nút.
 - Màn hẹp (dưới 1280px): mỗi ô có nhãn, xếp một hoặc hai cột.
 

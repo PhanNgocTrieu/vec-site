@@ -1,9 +1,21 @@
 "use client";
 
-import { ArrowDown, ArrowUp, Plus } from "lucide-react";
+import {
+    AlignLeft,
+    ArrowDown,
+    ArrowUp,
+    ChevronDown,
+    ChevronRight,
+    Clock,
+    ListChecks,
+    Plus,
+    StickyNote,
+    Trash2,
+    UserRound,
+} from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import { useRef, useState, useTransition } from "react";
+import { useId, useRef, useState, useTransition } from "react";
 import { ConfirmDelete } from "@/components/admin/ConfirmDelete";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -35,7 +47,43 @@ type Item = ProgramFrameData["items"][number];
 
 /** Time, item, details, PIC, note and the row buttons, side by side on a wide screen. */
 const COLUMNS =
-    "gap-2 xl:grid-cols-[8rem_minmax(0,1.2fr)_minmax(0,1.3fr)_10rem_minmax(0,1fr)_7.5rem]";
+    "xl:grid-cols-[10.5rem_minmax(0,1.1fr)_minmax(0,1.3fr)_12rem_minmax(0,1fr)_7.5rem] xl:gap-0";
+
+/** A cell of the grid: ruled off from its neighbour on a wide screen. */
+const CELL = "xl:border-line xl:border-r xl:p-1.5";
+
+/**
+ * A field that reads as a cell of a table on a wide screen: its border shows only on hover
+ * and focus. On a narrow screen it keeps the look of a form field.
+ */
+const BARE =
+    "text-sm md:text-sm xl:border-transparent xl:bg-transparent xl:shadow-none xl:hover:border-input xl:focus-visible:border-ring dark:xl:bg-transparent";
+
+const HEADINGS = [
+    ["slot", Clock],
+    ["title", ListChecks],
+    ["details", AlignLeft],
+    ["picId", UserRound],
+    ["note", StickyNote],
+] as const;
+
+/** "Lê Hoàng Long" → "LL", for the small round mark before a PIC. */
+const initials = (name: string) => {
+    const words = name.trim().split(/\s+/);
+    const last = words.length > 1 ? words[words.length - 1][0] : "";
+    return `${words[0]?.[0] ?? ""}${last}`.toUpperCase();
+};
+
+function PicMark({ name }: { name: string }) {
+    return (
+        <span
+            aria-hidden
+            className="bg-gold-soft text-heading flex size-6 shrink-0 items-center justify-center rounded-full text-[0.625rem] font-semibold"
+        >
+            {initials(name)}
+        </span>
+    );
+}
 
 /** Runs a server action, keeps its error, and reloads the page's data when it worked. */
 function useAction() {
@@ -83,9 +131,7 @@ export function AddFrameButton({
         <>
             <Button
                 type="button"
-                size="icon"
                 aria-label={t("frame.addFrame")}
-                title={t("frame.addFrame")}
                 pending={pending}
                 onClick={() =>
                     run(() =>
@@ -97,6 +143,7 @@ export function AddFrameButton({
                 }
             >
                 <Plus aria-hidden />
+                {t("frame.addFrame")}
             </Button>
             <ErrorText error={error} />
         </>
@@ -106,7 +153,7 @@ export function AddFrameButton({
 /** A cell of a row; its name is shown above it on a narrow screen. */
 function Cell({ name, children }: { name: string; children: React.ReactNode }) {
     return (
-        <div className="flex min-w-0 flex-col gap-1">
+        <div className={cn("flex min-w-0 flex-col gap-1", CELL)}>
             <span aria-hidden className="text-ink-muted text-xs xl:hidden">
                 {name}
             </span>
@@ -179,7 +226,10 @@ function Row({
     const time = (field: "startTime" | "endTime") => (
         <Input
             type="time"
-            className="h-10 px-2"
+            className={cn(
+                BARE,
+                "tabular h-9 min-w-0 flex-1 px-1.5 [&::-webkit-calendar-picker-indicator]:hidden",
+            )}
             {...bind(field)}
             onBlur={saveTimes}
         />
@@ -191,7 +241,9 @@ function Row({
             placeholder="-"
             className={cn(
                 NATIVE_FIELD,
-                "field-sizing-content min-h-10 w-full resize-none py-2",
+                BARE,
+                "field-sizing-content min-h-9 w-full resize-none px-2 py-1.5",
+                field === "title" && "text-heading font-medium",
             )}
             {...bind(field)}
             // The item is one line that wraps: Enter saves instead of breaking it.
@@ -209,6 +261,10 @@ function Row({
     const known = [...choices.departments, ...choices.leaders].some(
         (c) => c.value === values.pic,
     );
+    const picLabel =
+        [...choices.departments, ...choices.leaders].find(
+            (c) => c.value === values.pic,
+        )?.label ?? item.picName;
     const options = (list: Choice[]) =>
         list.map((c) => (
             <option key={c.value} value={c.value}>
@@ -217,11 +273,18 @@ function Row({
         ));
 
     return (
-        <li data-frame-item className="flex flex-col gap-2 py-2">
-            <div className={cn("grid sm:grid-cols-2", COLUMNS)}>
+        <li data-frame-item className="hover:bg-surface-muted/40">
+            <div
+                className={cn("grid gap-2 p-3 sm:grid-cols-2 xl:p-0", COLUMNS)}
+            >
                 <Cell name={t("frame.fields.slot")}>
-                    {time("startTime")}
-                    {time("endTime")}
+                    <div className="flex items-center">
+                        {time("startTime")}
+                        <span aria-hidden className="text-ink-muted">
+                            –
+                        </span>
+                        {time("endTime")}
+                    </div>
                 </Cell>
                 <Cell name={t("frame.fields.title")}>
                     {area("title", ITEM_TITLE_MAX)}
@@ -230,32 +293,40 @@ function Row({
                     {area("details", ITEM_DETAILS_MAX)}
                 </Cell>
                 <Cell name={t("frame.fields.picId")}>
-                    <NativeSelect
-                        className="w-full"
-                        aria-label={label("picId")}
-                        value={values.pic}
-                        onChange={(e) => {
-                            set("pic", e.target.value);
-                            save("pic", e.target.value);
-                        }}
-                    >
-                        <option value="">-</option>
-                        {/* No longer a department or leader: kept by name. */}
-                        {values.pic && !known && (
-                            <option value={values.pic}>{item.picName}</option>
-                        )}
-                        <optgroup label={t("frame.departments")}>
-                            {options(choices.departments)}
-                        </optgroup>
-                        <optgroup label={t("frame.leaders")}>
-                            {options(choices.leaders)}
-                        </optgroup>
-                    </NativeSelect>
+                    <div className="flex items-center gap-1">
+                        {values.pic && picLabel && <PicMark name={picLabel} />}
+                        <NativeSelect
+                            className={cn(BARE, "h-9 w-full min-w-0 pl-2")}
+                            title={
+                                values.pic ? (picLabel ?? undefined) : undefined
+                            }
+                            aria-label={label("picId")}
+                            value={values.pic}
+                            onChange={(e) => {
+                                set("pic", e.target.value);
+                                save("pic", e.target.value);
+                            }}
+                        >
+                            <option value="">-</option>
+                            {/* No longer a department or leader: kept by name. */}
+                            {values.pic && !known && (
+                                <option value={values.pic}>
+                                    {item.picName}
+                                </option>
+                            )}
+                            <optgroup label={t("frame.departments")}>
+                                {options(choices.departments)}
+                            </optgroup>
+                            <optgroup label={t("frame.leaders")}>
+                                {options(choices.leaders)}
+                            </optgroup>
+                        </NativeSelect>
+                    </div>
                 </Cell>
                 <Cell name={t("frame.fields.note")}>
                     {area("note", ITEM_NOTE_MAX)}
                 </Cell>
-                <div className="flex items-start justify-end gap-1">
+                <div className="flex items-start justify-end gap-0.5 xl:p-1.5">
                     <Button
                         type="button"
                         variant="ghost"
@@ -282,7 +353,7 @@ function Row({
                     </Button>
                     <ConfirmDelete
                         action={deleteProgramItem.bind(null, item.id)}
-                        buttonLabel={t("delete")}
+                        buttonLabel={<Trash2 aria-hidden />}
                         label={t("frame.deleteLabel", { title: name })}
                         title={t("frame.deleteTitle", { title: name })}
                         text={t("frame.deleteText")}
@@ -296,7 +367,11 @@ function Row({
                     />
                 </div>
             </div>
-            <ErrorText error={error} />
+            {error && (
+                <div className="p-2">
+                    <ErrorText error={error} />
+                </div>
+            )}
         </li>
     );
 }
@@ -316,9 +391,18 @@ function ReadRow({ item }: { item: Item }) {
         ["note", item.note],
     ];
     return (
-        <li data-frame-item className={cn("grid py-2 text-sm", COLUMNS)}>
+        <li
+            data-frame-item
+            className={cn("grid gap-1 p-3 text-sm xl:p-0", COLUMNS)}
+        >
             {cells.map(([field, value]) => (
-                <p key={field} className="break-words whitespace-pre-wrap">
+                <p
+                    key={field}
+                    className={cn(
+                        "break-words whitespace-pre-wrap xl:px-3 xl:py-3",
+                        CELL,
+                    )}
+                >
                     <span className="text-ink-muted xl:sr-only">
                         {t(`frame.fields.${field}`)}:{" "}
                     </span>
@@ -345,6 +429,8 @@ export function FrameEditor({
     const t = useTranslations("Plans");
     const { run, pending, error } = useAction();
     const [title, setTitle] = useState(frame.title);
+    const [open, setOpen] = useState(true);
+    const body = useId();
     const saved = useRef(frame.title);
 
     const rename = () => {
@@ -359,13 +445,31 @@ export function FrameEditor({
         <section
             aria-label={title}
             data-program-frame
-            className="flex flex-col gap-2 p-4 md:px-6"
+            className="flex flex-col gap-1 px-3 py-3 md:px-4"
         >
-            <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="bg-surface-muted flex items-center gap-2 rounded-lg px-2 py-1.5">
+                <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon-sm"
+                    aria-expanded={open}
+                    aria-controls={body}
+                    aria-label={t(open ? "frame.hideRows" : "frame.showRows", {
+                        frame: title,
+                    })}
+                    onClick={() => setOpen((v) => !v)}
+                >
+                    {open ? (
+                        <ChevronDown aria-hidden />
+                    ) : (
+                        <ChevronRight aria-hidden />
+                    )}
+                </Button>
+                <span aria-hidden className="bg-gold h-5 w-1 rounded-full" />
                 {choices ? (
                     <Input
                         aria-label={t("frame.name")}
-                        className="h-10 max-w-xs font-semibold"
+                        className="hover:border-input text-heading field-sizing-content h-8 w-auto max-w-[16rem] min-w-24 border-transparent bg-transparent px-1.5 font-semibold shadow-none dark:bg-transparent"
                         maxLength={FRAME_TITLE_MAX}
                         value={title}
                         onChange={(e) => setTitle(e.target.value)}
@@ -376,66 +480,86 @@ export function FrameEditor({
                         {frame.title}
                     </h3>
                 )}
+                <span className="bg-surface text-ink-muted tabular rounded-md px-2 py-0.5 text-xs font-semibold">
+                    {frame.items.length}
+                </span>
                 {choices && (
-                    <ConfirmDelete
-                        action={deleteProgramFrame.bind(null, frame.id)}
-                        buttonLabel={t("frame.deleteFrame")}
-                        label={t("frame.deleteFrameLabel", { frame: title })}
-                        title={t("frame.deleteFrameTitle", { frame: title })}
-                        text={t("frame.deleteFrameText")}
-                        confirm={t("delete")}
-                        cancel={t("cancel")}
-                        errors={{
-                            notFound: t("errors.notFound"),
-                            failed: t("errors.failed"),
-                            forbidden: t("errors.forbidden"),
-                        }}
-                    />
-                )}
-            </div>
-            <div
-                aria-hidden
-                className={cn(
-                    "text-ink-muted border-line hidden border-b pb-1 text-xs font-semibold tracking-wide uppercase xl:grid",
-                    COLUMNS,
-                )}
-            >
-                {["slot", "title", "details", "picId", "note"].map((field) => (
-                    <span key={field}>{t(`frame.fields.${field}`)}</span>
-                ))}
-            </div>
-            <ul className="divide-line divide-y">
-                {frame.items.map((item, i) =>
-                    choices ? (
-                        <Row
-                            key={item.id}
-                            item={item}
-                            index={i}
-                            count={frame.items.length}
-                            choices={choices}
+                    <div className="ml-auto flex items-center gap-1">
+                        <ConfirmDelete
+                            action={deleteProgramFrame.bind(null, frame.id)}
+                            buttonLabel={<Trash2 aria-hidden />}
+                            label={t("frame.deleteFrameLabel", {
+                                frame: title,
+                            })}
+                            title={t("frame.deleteFrameTitle", {
+                                frame: title,
+                            })}
+                            text={t("frame.deleteFrameText")}
+                            confirm={t("delete")}
+                            cancel={t("cancel")}
+                            errors={{
+                                notFound: t("errors.notFound"),
+                                failed: t("errors.failed"),
+                                forbidden: t("errors.forbidden"),
+                            }}
                         />
-                    ) : (
-                        <ReadRow key={item.id} item={item} />
-                    ),
+                        <Button
+                            type="button"
+                            variant="ghost"
+                            size="icon-sm"
+                            aria-label={t("frame.addRowLabel", {
+                                frame: title,
+                            })}
+                            title={t("frame.addRow")}
+                            pending={pending}
+                            onClick={() => {
+                                setOpen(true);
+                                run(() => addProgramItem(planId, frame.id));
+                            }}
+                        >
+                            <Plus aria-hidden />
+                        </Button>
+                    </div>
                 )}
-            </ul>
-            {choices && (
-                <div>
-                    <Button
-                        type="button"
-                        variant="outline"
-                        size="sm"
-                        aria-label={t("frame.addRowLabel", { frame: title })}
-                        pending={pending}
-                        onClick={() =>
-                            run(() => addProgramItem(planId, frame.id))
-                        }
-                    >
-                        <Plus aria-hidden />
-                        {t("frame.addRow")}
-                    </Button>
+            </div>
+            <div id={body} hidden={!open}>
+                <div
+                    aria-hidden
+                    className={cn(
+                        "text-ink-muted border-line hidden border-b text-sm xl:grid",
+                        COLUMNS,
+                    )}
+                >
+                    {HEADINGS.map(([field, Icon]) => (
+                        <span
+                            key={field}
+                            className={cn(
+                                "flex items-center gap-2 px-3 py-2",
+                                CELL,
+                                "xl:px-3 xl:py-2",
+                            )}
+                        >
+                            <Icon className="size-4 shrink-0" />
+                            {t(`frame.fields.${field}`)}
+                        </span>
+                    ))}
                 </div>
-            )}
+                <ul className="divide-line border-line divide-y border-b">
+                    {frame.items.map((item, i) =>
+                        choices ? (
+                            <Row
+                                key={item.id}
+                                item={item}
+                                index={i}
+                                count={frame.items.length}
+                                choices={choices}
+                            />
+                        ) : (
+                            <ReadRow key={item.id} item={item} />
+                        ),
+                    )}
+                </ul>
+            </div>
             <ErrorText error={error} />
         </section>
     );
