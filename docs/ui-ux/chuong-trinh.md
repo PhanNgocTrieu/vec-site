@@ -15,7 +15,7 @@ flowchart TD
     L -->|Thêm chương trình| N["Trang Thêm chương trình"] -->|Lưu| P
     P -->|Sửa| E["Trang Sửa"] -->|Lưu| P
     P -->|Xóa chương trình, hỏi lại| L
-    P -->|"[+] Khung chương trình"| FR["Popup thêm phần chương trình"]
+    P -->|"[+] Khung chương trình"| FR["Khung mới với một dòng trống, gõ ngay trên danh sách"]
     P -->|Xem chương trình| SH["Popup bản chương trình"]
     SH -->|Tải ảnh| PNG["File PNG"]
     SH -->|"In / PDF (tab mới)"| PR["Trang in → Lưu thành PDF"]
@@ -48,8 +48,10 @@ Từ trên xuống:
 ├ Thực trạng                    │ Mục tiêu                                 ┤
 ├ Thông tin: trạng thái, bắt đầu, kết thúc, loại, PIC, đối tượng, địa chỉ, │
 │            mô tả, thanh tiến độ chung                                    ┤
-├ Khung chương trình · n                          [Xem chương trình] [+]  ┤
-│  Thời gian │ Phần chương trình (chi tiết bên dưới) │ PIC │ Ghi chú │ ✎ Xóa │
+├ Khung chương trình                              [Xem chương trình] [+]  ┤
+│  [Tên khung: Ngày 1]                                     [Xóa khung]    │
+│  Thời gian │ Tiết mục │ Chi tiết │ PIC │ Ghi chú │ ▲ ▼ Xóa             │
+│  [+ Thêm mục]                                                           │
 ├ Công việc · n                                                       [+]  ┤
 │  ▸ Tên │ Hạn │ PIC │ Tiến độ │ Việc nhỏ ✎ Xóa                              │
 └──────────────────────────────────────────────────────────────────────────┘
@@ -59,10 +61,13 @@ Từ trên xuống:
 
 Thứ tự diễn ra của chương trình (ví dụ Retreat: Phá băng → Hát thờ phượng → Chia sẻ Kinh Thánh).
 
-- Sắp theo ngày (dòng không có ngày ở đầu) rồi giờ bắt đầu.
-- Popup thêm/sửa: **Thời gian** (Bắt đầu*, Kết thúc, Ngày: chỉ dùng cho chương trình nhiều ngày), **Phần chương trình***, **Chi tiết** (nội dung: chơi gì, chơi ra sao…), **PIC**, **Ghi chú**.
-- Lỗi trong popup: thiếu giờ bắt đầu, thiếu phần chương trình, kết thúc trước bắt đầu. Popup không đóng cho tới khi lưu được.
-- Điện thoại: mỗi dòng là một thẻ (thời gian, tên, chi tiết, PIC, ghi chú, nút).
+- Một chương trình có nhiều **khung** (ví dụ mỗi ngày một khung). Nút **+** ở góc phải thêm ngay một khung tên "Ngày n" (sửa được) với một dòng trống; không mở popup.
+- **Sửa trực tiếp trên danh sách**: Thời gian (bắt đầu, kết thúc), **Tiết mục**, **Chi tiết**, **PIC**, **Ghi chú**; ô trống hiện "-". Rời ô là lưu. Kết thúc trước bắt đầu thì báo lỗi ngay dưới dòng và không lưu giờ đó.
+- **PIC**: một **ban ngành** hoặc một người trong **Ban lãnh đạo** (Quản lý → Ban lãnh đạo).
+- Thứ tự dòng do người dùng xếp bằng nút **▲ ▼** (không tự sắp theo giờ). **+ Thêm mục** thêm dòng trống ở cuối khung.
+- **Xóa** dòng và **Xóa khung** có hỏi lại.
+- Người chỉ có quyền xem thấy chữ, không có ô nhập và nút.
+- Màn hẹp (dưới 1280px): mỗi ô có nhãn, xếp một hoặc hai cột.
 
 ### Bản chương trình (popup "Xem chương trình")
 
@@ -77,16 +82,15 @@ Bản trình bày gọn để đọc, in hoặc gửi cho người tham gia, **k
 │ Địa điểm               …                                                            │
 │ Mục tiêu               …                                                            │
 │ Trình tự chương trình                                                               │
-│  THỜI GIAN    PHẦN CHƯƠNG TRÌNH   CHI TIẾT                    PIC          GHI CHÚ    │
-│  T6, 13/3     Phá băng            Chơi gì, chơi ra sao…       Fake Leader  Mang bóng  │
-│  08:00–08:30                                                                        │
+│  THỜI GIAN    TIẾT MỤC            CHI TIẾT                    PIC          GHI CHÚ    │
+│  08:00–08:30  Phá băng            Chơi gì, chơi ra sao…       Fake Leader  Mang bóng  │
 │ ┌ Liên hệ khi cần: tên PIC · điện thoại · email ┐                                   │
 │                                                         [Tải ảnh] [In / PDF]        │
 └─────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
 - **Thời gian**: chương trình trong một ngày chỉ ghi ngày một lần; nhiều ngày thì ghi đủ hai mốc.
-- **Trình tự**: bảng 5 cột Thời gian (ngày nếu có, giờ) | Phần chương trình | **Chi tiết** | **PIC** | **Ghi chú**; ô trống hiện "-". Điện thoại và màn hẹp: mỗi phần là một khối dọc, mỗi ô có nhãn ("Chi tiết:", "PIC:", "Ghi chú:"), ô trống ẩn đi. **Khi in luôn là bảng**, kể cả khi chọn khổ dọc hoặc trình duyệt bỏ qua khổ ngang (Safari).
+- **Trình tự** (nhiều khung thì mỗi khung có tên và bảng riêng): bảng 5 cột Thời gian | Tiết mục | **Chi tiết** | **PIC** | **Ghi chú**; ô trống hiện "-". Điện thoại và màn hẹp: mỗi phần là một khối dọc, mỗi ô có nhãn ("Chi tiết:", "PIC:", "Ghi chú:"), ô trống ẩn đi. **Khi in luôn là bảng**, kể cả khi chọn khổ dọc hoặc trình duyệt bỏ qua khổ ngang (Safari).
 - **PIC**: PIC của chương trình ở phần thông tin; mỗi phần trong trình tự có cột PIC riêng.
 - **Liên hệ khi cần**: PIC của chương trình; điện thoại và email lấy từ hồ sơ tín hữu gắn với tài khoản PIC (không gắn thì chỉ tên; chưa có PIC thì có câu nhắc).
 - **Tải ảnh**: file PNG khổ ngang (rộng 1754 px, tối thiểu A4 ngang; chương trình dài thì ảnh cao thêm), mang tên chương trình.

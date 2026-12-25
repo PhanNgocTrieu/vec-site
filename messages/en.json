@@ -1709,9 +1709,7 @@
             "notesTooLong": "The notes are too long.",
             "addressTooLong": "The address is too long.",
             "objectTooLong": "The object is too long.",
-            "deadlineInvalid": "Enter a valid date.",
-            "startTimeRequired": "Enter the start time.",
-            "itemTitleRequired": "Enter the item, for example Ice breaker."
+            "deadlineInvalid": "Enter a valid date."
         },
         "subtasksDone": "{done}/{total} done",
         "tabs": {
@@ -1750,26 +1748,36 @@
         "purposeTitle": "Situation and goal",
         "frame": {
             "title": "Program frame",
-            "add": "Add to the program frame",
-            "edit": "Edit program frame item",
-            "editLabel": "Edit: {title}",
+            "addFrame": "Add program frame",
+            "addRow": "Add row",
+            "addRowLabel": "Add row: {frame}",
+            "dayName": "Day {n}",
+            "name": "Frame name",
+            "deleteFrame": "Delete frame",
+            "deleteFrameLabel": "Delete frame: {frame}",
+            "deleteFrameTitle": "Delete \"{frame}\"?",
+            "deleteFrameText": "The frame and all its rows are removed. This cannot be undone.",
+            "row": "row {n}",
+            "cellLabel": "{field}, row {n}",
+            "moveUp": "Move up: {title}",
+            "moveDown": "Move down: {title}",
             "deleteLabel": "Delete: {title}",
             "deleteTitle": "Delete \"{title}\" from the program frame?",
             "deleteText": "This row is removed from the program frame. This cannot be undone.",
             "empty": "No program frame yet",
-            "emptyBody": "Press + to add the first item, for example 19:00–19:15 Ice breaker.",
+            "emptyBody": "Press + to add a frame, then type straight into its rows.",
             "emptyReadOnly": "This program has no program frame yet.",
-            "slotHint": "Day only for a program over several days, such as a retreat.",
             "fields": {
-                "slot": "Time slot",
-                "slotDate": "Day",
+                "slot": "Time",
                 "startTime": "Start",
                 "endTime": "End",
                 "title": "Item",
                 "details": "Details",
                 "picId": "PIC",
                 "note": "Note"
-            }
+            },
+            "departments": "Departments",
+            "leaders": "Leader Team"
         },
         "sheet": {
             "open": "View program",

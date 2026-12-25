@@ -4,13 +4,14 @@ import { z } from "zod";
 import { requirePermission } from "@/lib/auth/permissions";
 import { createClient } from "@/lib/supabase/server";
 import {
+    frameTitleSchema,
     planSchema,
-    programItemSchema,
+    programItemPatchSchema,
     subtaskSchema,
     taskProgressSchema,
     taskSchema,
     type PlanInput,
-    type ProgramItemInput,
+    type ProgramItemPatch,
     type SubtaskInput,
     type TaskInput,
     type TaskProgressInput,
@@ -240,42 +241,122 @@ export async function deleteSubtask(subtaskId: string): Promise<PlanResult> {
     return data.length ? { ok: true } : { ok: false, error: "forbidden" };
 }
 
-/** Adds a row to a program's frame (id null) or changes one (plans.manage). */
-export async function saveProgramItem(
+/** Adds a program frame with its first blank row (plans.manage; RLS checks it again). */
+export async function addProgramFrame(
     planId: string,
-    id: string | null,
-    input: ProgramItemInput,
+    title: string,
 ): Promise<PlanResult> {
     await requirePermission("plans.manage");
-    if (!isUuid(planId) || (id !== null && !isUuid(id)))
-        return { ok: false, error: "notFound" };
-    const parsed = programItemSchema.safeParse(input);
-    if (!parsed.success) return { ok: false, error: "invalid" };
-    const v = parsed.data;
-    const row = {
-        slot_date: v.slotDate || null,
-        start_time: v.startTime,
-        end_time: v.endTime || null,
-        title: v.title,
-        details: v.details || null,
-        pic_id: v.picId || null,
-        note: v.note || null,
-    };
+    const parsed = frameTitleSchema.safeParse(title);
+    if (!parsed.success || !isUuid(planId))
+        return { ok: false, error: "invalid" };
     const supabase = await createClient();
-    if (id === null) {
-        const { error } = await supabase
-            .from("plan_program_items")
-            .insert({ ...row, plan_id: planId });
-        return error ? failure(error.code, "Add program item") : { ok: true };
-    }
+    const { error } = await supabase.rpc("add_program_frame", {
+        p_plan: planId,
+        p_title: parsed.data,
+    });
+    return error ? failure(error.code, "Add program frame") : { ok: true };
+}
+
+/** Renames a program frame (plans.manage). */
+export async function renameProgramFrame(
+    frameId: string,
+    title: string,
+): Promise<PlanResult> {
+    await requirePermission("plans.manage");
+    const parsed = frameTitleSchema.safeParse(title);
+    if (!parsed.success || !isUuid(frameId))
+        return { ok: false, error: "invalid" };
+    const supabase = await createClient();
+    const { data, error } = await supabase
+        .from("plan_frames")
+        .update({ title: parsed.data })
+        .eq("id", frameId)
+        .select("id");
+    if (error) return failure(error.code, "Rename program frame");
+    return data.length ? { ok: true } : { ok: false, error: "notFound" };
+}
+
+/** Deletes a program frame with its rows (plans.manage). */
+export async function deleteProgramFrame(frameId: string): Promise<PlanResult> {
+    await requirePermission("plans.manage");
+    if (!isUuid(frameId)) return { ok: false, error: "notFound" };
+    const supabase = await createClient();
+    const { data, error } = await supabase
+        .from("plan_frames")
+        .delete()
+        .eq("id", frameId)
+        .select("id");
+    if (error) return failure(error.code, "Delete program frame");
+    return data.length ? { ok: true } : { ok: false, error: "notFound" };
+}
+
+/** Adds a blank row at the end of a frame (plans.manage). */
+export async function addProgramItem(
+    planId: string,
+    frameId: string,
+): Promise<PlanResult> {
+    await requirePermission("plans.manage");
+    if (!isUuid(planId) || !isUuid(frameId))
+        return { ok: false, error: "notFound" };
+    const supabase = await createClient();
+    const { error } = await supabase
+        .from("plan_program_items")
+        .insert({ plan_id: planId, frame_id: frameId });
+    return error ? failure(error.code, "Add program item") : { ok: true };
+}
+
+/** Saves the cells of a row changed in the list (plans.manage). */
+export async function saveProgramItem(
+    id: string,
+    patch: ProgramItemPatch,
+): Promise<PlanResult> {
+    await requirePermission("plans.manage");
+    if (!isUuid(id)) return { ok: false, error: "notFound" };
+    const parsed = programItemPatchSchema.safeParse(patch);
+    if (!parsed.success) return { ok: false, error: "invalid" };
+    const { startTime, endTime, title, details, pic, note } = parsed.data;
+    // Only the cells sent are written; "" clears one.
+    const cell = (v: string | undefined) =>
+        v === undefined ? undefined : v || null;
+    const picOf = (kind: "g" | "p") =>
+        pic === undefined
+            ? undefined
+            : pic.startsWith(`${kind}:`)
+              ? pic.slice(2)
+              : null;
+    const supabase = await createClient();
     const { data, error } = await supabase
         .from("plan_program_items")
-        .update(row)
+        .update({
+            start_time: cell(startTime),
+            end_time: cell(endTime),
+            title: cell(title),
+            details: cell(details),
+            note: cell(note),
+            pic_group_id: picOf("g"),
+            pic_person_id: picOf("p"),
+        })
         .eq("id", id)
-        .eq("plan_id", planId)
         .select("id");
     if (error) return failure(error.code, "Save program item");
     return data.length ? { ok: true } : { ok: false, error: "notFound" };
+}
+
+/** Moves a row one place up or down in its frame (plans.manage). */
+export async function moveProgramItem(
+    id: string,
+    up: boolean,
+): Promise<PlanResult> {
+    await requirePermission("plans.manage");
+    if (!isUuid(id)) return { ok: false, error: "notFound" };
+    const supabase = await createClient();
+    const { data, error } = await supabase.rpc("move_program_item", {
+        p_item: id,
+        p_up: Boolean(up),
+    });
+    if (error) return failure(error.code, "Move program item");
+    return data ? { ok: true } : { ok: false, error: "notFound" };
 }
 
 /** Deletes a row of a program's frame (plans.manage). */

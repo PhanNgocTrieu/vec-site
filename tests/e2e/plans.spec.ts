@@ -302,7 +302,7 @@ test("plan categories are set in Functions and the list filters by status", asyn
     }
 });
 
-test("a program has a situation and a goal at the top, and a program frame managed through popups", async ({
+test("a program has a situation and a goal at the top, and program frames edited in the list", async ({
     page,
     context,
     baseURL,
@@ -311,7 +311,7 @@ test("a program has a situation and a goal at the top, and a program frame manag
     const title = `Fake E2E frame ${tag}`;
     const [plan] = queryLocal<{ id: string }>(
         `insert into public.plans (title, starts_at, ends_at)
-         values ('${title}', '2030-07-01 08:00+07', '2030-07-02 17:00+07') returning id`,
+         values ('${title}', '2035-07-01 08:00+07', '2035-07-02 17:00+07') returning id`,
     );
     try {
         await signInAs(context, fakeUsers.sysadmin, baseURL!);
@@ -330,62 +330,77 @@ test("a program has a situation and a goal at the top, and a program frame manag
             "Fake: rest and pray together.",
         );
 
-        // Program frame: empty, then add (errors first), edit, delete.
+        // Program frames: "+" adds a frame with one blank row, typed into directly.
         await expect(page.getByText("No program frame yet")).toBeVisible();
-        await hydrated(
-            page,
-            'main button[aria-label="Add to the program frame"]',
-        );
-        await page
-            .getByRole("button", { name: "Add to the program frame" })
-            .click();
-        const dialog = page.getByRole("dialog");
-        await dialog.getByRole("button", { name: "Save" }).click();
-        await expect(dialog.getByText("Enter the start time.")).toBeVisible();
-        await expect(
-            dialog.getByText("Enter the item, for example Ice breaker."),
-        ).toBeVisible();
-        await dialog.getByLabel("Start").fill("09:30");
-        await dialog.getByLabel("End").fill("09:00");
-        await dialog
-            .getByRole("textbox", { name: /^Item/ })
-            .fill("Fake ice breaker");
-        await dialog.getByLabel("Details").fill("Fake name game in circles.");
-        await dialog.getByLabel("PIC").selectOption({ label: "Fake Deacon" });
-        await dialog.getByLabel("Note").fill("Fake: bring a ball.");
-        await dialog.getByRole("button", { name: "Save" }).click();
-        await expect(
-            dialog.getByText("The end is before the start."),
-        ).toBeVisible();
-        await dialog.getByLabel("End").fill("10:00");
-        await dialog.getByRole("button", { name: "Save" }).click();
-        await expect(dialog).toBeHidden();
-        const row = page.locator("[data-frame-item]:visible");
-        await expect(row).toContainText("09:30–10:00");
-        await expect(row).toContainText("Fake ice breaker");
-        await expect(row).toContainText("Fake name game in circles.");
-        await expect(row).toContainText("Fake Deacon");
+        const addFrame = 'main button[aria-label="Add program frame"]';
+        await hydrated(page, addFrame);
+        await page.locator(addFrame).click();
+        const frame = page.locator("[data-program-frame]");
+        const rows = frame.locator("[data-frame-item]");
+        await expect(frame.getByLabel("Frame name")).toHaveValue("Day 1");
+        await expect(rows).toHaveCount(1);
+        await expect(page.getByRole("dialog")).toHaveCount(0);
+        const cell = (field: string, n: number) =>
+            page.getByLabel(`${field}, row ${n}`, { exact: true });
+        await expect(cell("Item", 1)).toHaveValue("");
 
-        await page
-            .getByRole("button", { name: "Edit: Fake ice breaker" })
-            .locator("visible=true")
-            .click();
-        await dialog
-            .getByRole("textbox", { name: /^Item/ })
-            .fill("Fake worship");
-        await dialog.getByRole("button", { name: "Save" }).click();
-        await expect(dialog).toBeHidden();
-        await expect(row).toContainText("Fake worship");
+        // An end before the start is refused and not saved.
+        await cell("Start", 1).fill("09:30");
+        await cell("End", 1).fill("09:00");
+        await cell("Item", 1).focus();
+        await expect(
+            frame.getByText("The end is before the start."),
+        ).toBeVisible();
+        await cell("End", 1).fill("10:00");
+        await cell("Item", 1).fill("Fake ice breaker");
+        await cell("Details", 1).fill("Fake name game in circles.");
+        await cell("PIC", 1).selectOption({ label: "Worship Team" });
+        await cell("Note", 1).fill("Fake: bring a ball.");
+        await cell("Note", 1).blur();
 
+        // Rows keep the order given: a second row, moved above the first.
+        await frame.getByRole("button", { name: "Add row: Day 1" }).click();
+        await expect(rows).toHaveCount(2);
+        await cell("Item", 2).fill("Fake worship");
+        await cell("Item", 2).blur();
+        await frame
+            .getByRole("button", { name: "Move up: Fake worship" })
+            .click();
+        await expect(cell("Item", 1)).toHaveValue("Fake worship");
+
+        // Everything was saved.
+        await expect
+            .poll(() =>
+                queryLocal<{ row: string }>(
+                    `select concat_ws('|', title, start_time, end_time, details, note, (pic_group_id is not null)) as row
+                     from public.plan_program_items where plan_id = '${plan.id}' order by sort_order`,
+                ).map((r) => r.row),
+            )
+            .toEqual([
+                "Fake worship|f",
+                "Fake ice breaker|09:30:00|10:00:00|Fake name game in circles.|Fake: bring a ball.|t",
+            ]);
+        await page.reload();
+        await expect(cell("Item", 2)).toHaveValue("Fake ice breaker");
+
+        // A second day, then delete a row and a frame.
+        await hydrated(page, addFrame);
+        await page.locator(addFrame).click();
+        await expect(frame).toHaveCount(2);
         await page
             .getByRole("button", { name: "Delete: Fake worship" })
-            .locator("visible=true")
             .click();
         await page
             .getByRole("alertdialog")
             .getByRole("button", { name: "Delete" })
             .click();
-        await expect(page.getByText("No program frame yet")).toBeVisible();
+        await expect(frame.first().locator("[data-frame-item]")).toHaveCount(1);
+        await page.getByRole("button", { name: "Delete frame: Day 2" }).click();
+        await page
+            .getByRole("alertdialog")
+            .getByRole("button", { name: "Delete" })
+            .click();
+        await expect(frame).toHaveCount(1);
     } finally {
         queryLocal(
             `delete from public.plans where id = '${plan.id}' returning id`,
@@ -399,7 +414,7 @@ test("the program sheet popup shows the running order and saves as an image or a
     request,
     baseURL,
 }, testInfo) => {
-    // Seeded (fake-data/seed): one program frame item, and a PIC.
+    // Seeded (fake-data/seed): one frame with one row, and a PIC.
     const planId = "99999999-0000-4000-8000-000000000203";
     await signInAs(context, fakeUsers.sysadmin, baseURL!);
     await page.goto(`/admin/plans/${planId}`);
@@ -425,7 +440,7 @@ test("the program sheet popup shows the running order and saves as an image or a
     ).toContainText("Full band.");
     await expect(
         sheet.locator('[data-sheet-cell="picId"]:visible'),
-    ).toContainText("Fake Staff No Responsibility");
+    ).toContainText("Trần Thị Bích");
     await expect(sheet.locator("[data-sheet-contact]")).toContainText(
         "Fake Staff No Responsibility",
     );

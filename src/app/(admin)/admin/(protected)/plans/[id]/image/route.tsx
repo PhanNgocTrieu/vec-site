@@ -78,18 +78,25 @@ export async function GET(
         (h, [, v]) => h + lines(v, INNER - LABEL_W, 24) * 35 + 12,
         0,
     );
-    const itemsH = sheet.items.length
-        ? 46 +
-          sheet.items.reduce(
-              (h, item) =>
-                  h +
-                  30 +
-                  Math.max(
-                      item.day ? 66 : 33,
-                      lines(item.title, ITEM_W, 24) * 33,
-                      lines(item.details || "-", DETAILS_W, 22) * 32,
-                      lines(item.pic || "-", PIC_W, 22) * 32,
-                      lines(item.note || "-", NOTE_W, 22) * 32,
+    const named = sheet.frames.length > 1;
+    const itemsH = sheet.frames.length
+        ? sheet.frames.reduce(
+              (total, frame) =>
+                  total +
+                  (named ? lines(frame.title, INNER, 26) * 38 + 16 : 0) +
+                  46 +
+                  frame.items.reduce(
+                      (h, item) =>
+                          h +
+                          30 +
+                          Math.max(
+                              33,
+                              lines(item.title || "-", ITEM_W, 24) * 33,
+                              lines(item.details || "-", DETAILS_W, 22) * 32,
+                              lines(item.pic || "-", PIC_W, 22) * 32,
+                              lines(item.note || "-", NOTE_W, 22) * 32,
+                          ),
+                      0,
                   ),
               0,
           )
@@ -213,7 +220,7 @@ export async function GET(
                     >
                         {t("sheet.frame")}
                     </div>
-                    {sheet.items.length === 0 ? (
+                    {sheet.frames.length === 0 && (
                         <div
                             style={text(22, {
                                 paddingTop: 16,
@@ -222,97 +229,98 @@ export async function GET(
                         >
                             {t("sheet.noItems")}
                         </div>
-                    ) : (
-                        <div
-                            style={{
-                                display: "flex",
-                                gap: GAP,
-                                padding: "12px 0",
-                                background: adminColors.surfaceMuted,
-                                borderBottom: `1px solid ${adminColors.line}`,
-                            }}
-                        >
-                            {heads.map(([label, width]) => (
-                                <div
-                                    key={label}
-                                    style={col(width, {
-                                        fontSize: 18,
-                                        fontWeight: 700,
-                                        letterSpacing: 1,
-                                        textTransform: "uppercase",
-                                        color: adminColors.inkMuted,
-                                    })}
-                                >
-                                    {label}
-                                </div>
-                            ))}
-                        </div>
                     )}
-                    {sheet.items.map((item) => (
+                    {sheet.frames.map((frame) => (
                         <div
-                            key={item.id}
-                            style={{
-                                display: "flex",
-                                gap: GAP,
-                                padding: "15px 0",
-                                borderBottom: `1px solid ${adminColors.line}`,
-                            }}
+                            key={frame.id}
+                            style={{ display: "flex", flexDirection: "column" }}
                         >
-                            <div
-                                style={col(SLOT_W, {
-                                    fontSize: 24,
-                                    lineHeight: 1.35,
-                                })}
-                            >
-                                {item.day && (
-                                    <div
-                                        style={{
-                                            display: "flex",
-                                            color: adminColors.inkMuted,
-                                        }}
-                                    >
-                                        {item.day}
-                                    </div>
-                                )}
+                            {named && (
                                 <div
-                                    style={{
-                                        display: "flex",
+                                    style={text(26, {
+                                        paddingTop: 16,
                                         fontWeight: 700,
                                         color: brandColors.navy,
+                                    })}
+                                >
+                                    {frame.title}
+                                </div>
+                            )}
+                            <div
+                                style={{
+                                    display: "flex",
+                                    gap: GAP,
+                                    padding: "12px 0",
+                                    background: adminColors.surfaceMuted,
+                                    borderBottom: `1px solid ${adminColors.line}`,
+                                }}
+                            >
+                                {heads.map(([label, width]) => (
+                                    <div
+                                        key={label}
+                                        style={col(width, {
+                                            fontSize: 18,
+                                            fontWeight: 700,
+                                            letterSpacing: 1,
+                                            textTransform: "uppercase",
+                                            color: adminColors.inkMuted,
+                                        })}
+                                    >
+                                        {label}
+                                    </div>
+                                ))}
+                            </div>
+                            {frame.items.map((item) => (
+                                <div
+                                    key={item.id}
+                                    style={{
+                                        display: "flex",
+                                        gap: GAP,
+                                        padding: "15px 0",
+                                        borderBottom: `1px solid ${adminColors.line}`,
                                     }}
                                 >
-                                    {item.time}
+                                    <div
+                                        style={col(SLOT_W, {
+                                            fontSize: 24,
+                                            fontWeight: 700,
+                                            lineHeight: 1.35,
+                                            color: brandColors.navy,
+                                        })}
+                                    >
+                                        {item.time}
+                                    </div>
+                                    <div
+                                        style={col(ITEM_W, {
+                                            fontSize: 24,
+                                            fontWeight: 700,
+                                            lineHeight: 1.35,
+                                            color: brandColors.navy,
+                                        })}
+                                    >
+                                        {item.title || "-"}
+                                    </div>
+                                    <div style={text(22, { width: DETAILS_W })}>
+                                        {item.details || "-"}
+                                    </div>
+                                    <div
+                                        style={text(22, {
+                                            width: PIC_W,
+                                            fontWeight: 700,
+                                        })}
+                                    >
+                                        {item.pic || "-"}
+                                    </div>
+                                    <div
+                                        style={text(22, {
+                                            width: NOTE_W,
+                                            color: adminColors.inkMuted,
+                                        })}
+                                    >
+                                        {item.note || "-"}
+                                    </div>
                                 </div>
-                            </div>
-                            <div
-                                style={col(ITEM_W, {
-                                    fontSize: 24,
-                                    fontWeight: 700,
-                                    lineHeight: 1.35,
-                                    color: brandColors.navy,
-                                })}
-                            >
-                                {item.title}
-                            </div>
-                            <div style={text(22, { width: DETAILS_W })}>
-                                {item.details || "-"}
-                            </div>
-                            <div
-                                style={text(22, {
-                                    width: PIC_W,
-                                    fontWeight: 700,
-                                })}
-                            >
-                                {item.pic || "-"}
-                            </div>
-                            <div
-                                style={text(22, {
-                                    width: NOTE_W,
-                                    color: adminColors.inkMuted,
-                                })}
-                            >
-                                {item.note || "-"}
-                            </div>
+                            ))}
                         </div>
                     ))}
                 </div>

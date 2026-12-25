@@ -1709,9 +1709,7 @@
             "notesTooLong": "Ghi chú quá dài.",
             "addressTooLong": "Địa chỉ quá dài.",
             "objectTooLong": "Đối tượng quá dài.",
-            "deadlineInvalid": "Hãy nhập một ngày hợp lệ.",
-            "startTimeRequired": "Hãy nhập giờ bắt đầu.",
-            "itemTitleRequired": "Hãy nhập nội dung, ví dụ Phá băng."
+            "deadlineInvalid": "Hãy nhập một ngày hợp lệ."
         },
         "subtasksDone": "{done}/{total} xong",
         "tabs": {
@@ -1750,26 +1748,36 @@
         "purposeTitle": "Thực trạng và mục tiêu",
         "frame": {
             "title": "Khung chương trình",
-            "add": "Thêm vào khung chương trình",
-            "edit": "Sửa mục trong khung chương trình",
-            "editLabel": "Sửa: {title}",
+            "addFrame": "Thêm khung chương trình",
+            "addRow": "Thêm mục",
+            "addRowLabel": "Thêm mục: {frame}",
+            "dayName": "Ngày {n}",
+            "name": "Tên khung chương trình",
+            "deleteFrame": "Xóa khung",
+            "deleteFrameLabel": "Xóa khung: {frame}",
+            "deleteFrameTitle": "Xóa \"{frame}\"?",
+            "deleteFrameText": "Khung này và mọi mục trong đó bị xóa. Không hoàn tác được.",
+            "row": "dòng {n}",
+            "cellLabel": "{field}, dòng {n}",
+            "moveUp": "Chuyển lên: {title}",
+            "moveDown": "Chuyển xuống: {title}",
             "deleteLabel": "Xóa: {title}",
             "deleteTitle": "Xóa \"{title}\" khỏi khung chương trình?",
             "deleteText": "Dòng này bị gỡ khỏi khung chương trình. Không hoàn tác được.",
             "empty": "Chưa có khung chương trình",
-            "emptyBody": "Bấm + để thêm mục đầu tiên, ví dụ 19:00–19:15 Phá băng.",
+            "emptyBody": "Bấm + để thêm khung, rồi gõ thẳng vào các dòng.",
             "emptyReadOnly": "Chương trình này chưa có khung chương trình.",
-            "slotHint": "Chỉ chọn ngày khi chương trình kéo dài nhiều ngày, như Retreat.",
             "fields": {
                 "slot": "Thời gian",
-                "slotDate": "Ngày",
                 "startTime": "Bắt đầu",
                 "endTime": "Kết thúc",
-                "title": "Phần chương trình",
+                "title": "Tiết mục",
                 "details": "Chi tiết",
                 "picId": "PIC",
                 "note": "Ghi chú"
-            }
+            },
+            "departments": "Ban ngành",
+            "leaders": "Ban lãnh đạo"
         },
         "sheet": {
             "open": "Xem chương trình",

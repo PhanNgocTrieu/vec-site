@@ -93,54 +93,55 @@ export async function ProgramSheet({
                 >
                     {t("sheet.frame")}
                 </Sub>
-                {sheet.items.length === 0 ? (
+                {sheet.frames.length === 0 && (
                     <p className="text-ink-muted text-sm">
                         {t("sheet.noItems")}
                     </p>
-                ) : (
-                    <ol className="border-line flex flex-col border-t">
-                        <li
-                            aria-hidden
-                            className={cn(
-                                COLUMNS,
-                                "text-ink-muted border-line hidden border-b py-2 text-xs font-semibold tracking-wide uppercase md:grid print:grid",
-                            )}
-                        >
-                            <span>{t("frame.fields.slot")}</span>
-                            <span>{t("frame.fields.title")}</span>
-                            <span>{t("frame.fields.details")}</span>
-                            <span>{t("frame.fields.picId")}</span>
-                            <span>{t("frame.fields.note")}</span>
-                        </li>
-                        {sheet.items.map((item) => (
+                )}
+                {sheet.frames.map((frame) => (
+                    <div key={frame.id} data-sheet-frame>
+                        {sheet.frames.length > 1 && (
+                            <p className="text-heading pt-2 pb-1 font-semibold break-words">
+                                {frame.title}
+                            </p>
+                        )}
+                        <ol className="border-line flex flex-col border-t">
                             <li
-                                key={item.id}
-                                data-sheet-item
+                                aria-hidden
                                 className={cn(
                                     COLUMNS,
-                                    "border-line grid gap-y-1 border-b py-3 text-sm",
+                                    "text-ink-muted border-line hidden border-b py-2 text-xs font-semibold tracking-wide uppercase md:grid print:grid",
                                 )}
                             >
-                                <span className="tabular flex flex-col">
-                                    {item.day && (
-                                        <span className="text-ink-muted">
-                                            {item.day}
-                                        </span>
+                                <span>{t("frame.fields.slot")}</span>
+                                <span>{t("frame.fields.title")}</span>
+                                <span>{t("frame.fields.details")}</span>
+                                <span>{t("frame.fields.picId")}</span>
+                                <span>{t("frame.fields.note")}</span>
+                            </li>
+                            {frame.items.map((item) => (
+                                <li
+                                    key={item.id}
+                                    data-sheet-item
+                                    className={cn(
+                                        COLUMNS,
+                                        "border-line grid gap-y-1 border-b py-3 text-sm",
                                     )}
-                                    <span className="text-heading font-semibold">
+                                >
+                                    <span className="tabular text-heading font-semibold">
                                         {item.time}
                                     </span>
-                                </span>
-                                <span className="text-heading font-semibold break-words">
-                                    {item.title}
-                                </span>
-                                {cell("details", item.details)}
-                                {cell("picId", item.pic, true)}
-                                {cell("note", item.note)}
-                            </li>
-                        ))}
-                    </ol>
-                )}
+                                    <span className="text-heading font-semibold break-words">
+                                        {item.title || "-"}
+                                    </span>
+                                    {cell("details", item.details)}
+                                    {cell("picId", item.pic, true)}
+                                    {cell("note", item.note)}
+                                </li>
+                            ))}
+                        </ol>
+                    </div>
+                ))}
             </section>
 
             <section
