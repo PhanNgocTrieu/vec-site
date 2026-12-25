@@ -2,11 +2,7 @@ import "server-only";
 
 import { fromTimeInput } from "@/lib/events/time";
 import type { createClient } from "@/lib/supabase/server";
-import {
-    planProgress,
-    planStatus,
-    type TaskStatus,
-} from "@/lib/plans/progress";
+import { planStatus, type TaskStatus } from "@/lib/plans/progress";
 import type { PlanInput } from "@/lib/validation/plans";
 import { picName, picValue, type TaskView } from "./pic";
 
@@ -146,15 +142,12 @@ export async function taskViews(
     }));
 }
 
-/** Progress (0-100 or null) and derived status of the given plans, from their tasks. */
+/** The derived status of the given plans, from their tasks. */
 export async function planStatuses(
     supabase: Supabase,
     planIds: string[],
-): Promise<Map<string, { progress: number | null; status: TaskStatus }>> {
-    const result = new Map<
-        string,
-        { progress: number | null; status: TaskStatus }
-    >();
+): Promise<Map<string, TaskStatus>> {
+    const result = new Map<string, TaskStatus>();
     if (!planIds.length) return result;
     const tasks = await supabase
         .from("plan_tasks")
@@ -165,10 +158,7 @@ export async function planStatuses(
         const own = tasks.data
             .filter((x) => x.plan_id === id)
             .map((x) => x.status);
-        result.set(id, {
-            progress: planProgress(own),
-            status: planStatus(own),
-        });
+        result.set(id, planStatus(own));
     }
     return result;
 }

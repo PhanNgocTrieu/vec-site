@@ -87,7 +87,6 @@ export type UpcomingPlan = {
     endsAt: string;
     pic: string | null;
     status: TaskStatus;
-    progress: number | null;
 };
 
 /**
@@ -127,8 +126,7 @@ export async function loadUpcomingPlans(
             startsAt: p.starts_at,
             endsAt: p.ends_at,
             pic: p.pic_id ? (picName.get(p.pic_id) ?? null) : null,
-            status: statuses.get(p.id)?.status ?? "todo",
-            progress: statuses.get(p.id)?.progress ?? null,
+            status: statuses.get(p.id) ?? "todo",
         }));
     } catch (e) {
         console.error(

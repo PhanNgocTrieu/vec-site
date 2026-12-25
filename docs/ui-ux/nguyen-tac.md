@@ -27,7 +27,6 @@
 | **Xóa có hỏi lại** (`ConfirmDelete`) | mọi thao tác xóa | hộp thoại nêu rõ cái gì bị xóa, nút Hủy và Xóa |
 | **Trạng thái trống** (`EmptyState`) | danh sách không có dòng | biểu tượng, câu ngắn, hướng dẫn |
 | **Nhãn trạng thái** (`StatusBadge`) | trạng thái (Bản nháp, Đã đăng, Chờ duyệt, Đang làm…) | màu theo ý nghĩa: xám chưa làm/nháp, vàng đang làm/chờ, xanh xong |
-| **Thanh tiến độ** (`ProgressBar`) | công việc, chương trình | phần trăm và thanh màu |
 | **Ô chọn** (`NativeSelect`) | mọi dropdown | một kiểu chung, dùng được bằng bàn phím và trên điện thoại |
 | **Thông báo xong** (`DoneToast`) | sau khi thêm/lưu/xóa | dòng thông báo nhỏ, tự ẩn |
 

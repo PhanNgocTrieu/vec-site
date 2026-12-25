@@ -1582,7 +1582,6 @@
             "actions": "Thao tác"
         },
         "tasksCount": "{count, plural, =0 {Chưa có công việc} other {# công việc}}",
-        "overallLabel": "Tiến độ của {title}",
         "chart": {
             "title": "Biểu đồ thời gian {year}",
             "empty": "Năm {year} chưa có chương trình nào.",

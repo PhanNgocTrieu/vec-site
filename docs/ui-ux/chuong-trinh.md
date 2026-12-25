@@ -6,7 +6,7 @@
 
 ```mermaid
 flowchart TD
-    T["Chương trình: tab Tổng quan (timing chart)"] -->|Bấm tên| POP["Popup chi tiết: ngày giờ, loại, PIC, tiến độ, công việc"]
+    T["Chương trình: tab Tổng quan (timing chart)"] -->|Bấm tên| POP["Popup chi tiết: ngày giờ, loại, PIC, trạng thái, công việc"]
     POP -->|Mở chương trình| P["Trang chương trình"]
     POP -->|X / Esc| T
     P -.->|Back| T
@@ -46,7 +46,7 @@ Từ trên xuống:
 ┌ Đầu trang: Tên chương trình                     [Sửa] [Xóa chương trình] ┐
 ├ Thực trạng                    │ Mục tiêu                                 ┤
 ├ Thông tin: trạng thái, bắt đầu, kết thúc, loại, PIC, đối tượng, địa chỉ, │
-│            mô tả, thanh tiến độ chung                                    ┤
+│            mô tả (không có thanh tiến độ: chỉ có trạng thái)             ┤
 ├ Khung chương trình                              [Xem chương trình] [+]  ┤
 │  ⌄ ▍Ngày 1  (3)                                          [🗑] [+]       │
 │  Thời gian │ Tiết mục │ Chi tiết │ PIC │ Ghi chú │ …                  │
