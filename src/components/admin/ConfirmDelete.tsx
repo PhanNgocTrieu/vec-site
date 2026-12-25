@@ -37,7 +37,8 @@ export function ConfirmDelete({
     doneHref?: string;
     /** Accessible name of the button, when the visible text is not enough. */
     label?: string;
-    buttonLabel: string;
+    /** Text, or an icon (then give `label`). */
+    buttonLabel: React.ReactNode;
     title: string;
     text: string;
     confirm: string;

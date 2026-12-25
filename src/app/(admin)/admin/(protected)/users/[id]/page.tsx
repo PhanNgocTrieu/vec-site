@@ -6,8 +6,9 @@ import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { z } from "zod";
 import { StatusBadge } from "@/components/ui/status-badge";
-import { requirePermission } from "@/lib/auth/permissions";
+import { can, requirePermission } from "@/lib/auth/permissions";
 import { createClient } from "@/lib/supabase/server";
+import { SYSTEM_ADMIN } from "@/lib/users/system-admin";
 import { UserEditForm } from "./UserEditForm";
 import { RemoveUser } from "./RemoveUser";
 
@@ -22,7 +23,10 @@ export async function generateMetadata(): Promise<Metadata> {
     return { title: t("title") };
 }
 
-/** Edit one user: name, position, responsibilities; remove them (users.manage). */
+/**
+ * Edit one user: name, position, responsibilities; remove them (users.manage). A System
+ * admin is edited only by a System admin (users.manage_admins): others read a notice.
+ */
 export default async function UserPage({
     params,
 }: PageProps<"/admin/users/[id]">) {
@@ -57,6 +61,12 @@ export default async function UserPage({
     const user = profile.data;
     if (!user) notFound();
 
+    const canManageAdmins = can(manager, "users.manage_admins");
+    const locked =
+        !canManageAdmins &&
+        user.user_responsibilities.some(
+            (ur) => ur.responsibility_code === SYSTEM_ADMIN,
+        );
     const status = user.status as Status;
     const date = (value: string | null) =>
         value
@@ -107,25 +117,37 @@ export default async function UserPage({
                 </dl>
             </div>
 
-            <UserEditForm
-                userId={user.id}
-                defaults={{
-                    fullName: user.full_name,
-                    positionCode: user.position_code,
-                    responsibilityCodes: user.user_responsibilities.map(
-                        (ur) => ur.responsibility_code,
-                    ),
-                }}
-                positions={positions.data!.sort(bySortOrder).map((p) => ({
-                    value: p.code,
-                    label: name(p),
-                }))}
-                responsibilities={responsibilities
-                    .data!.sort(bySortOrder)
-                    .map((r) => ({ value: r.code, label: name(r) }))}
-            />
+            {locked ? (
+                <p
+                    role="note"
+                    className="border-line bg-surface shadow-card rounded-card max-w-xl border p-4 text-sm md:p-6"
+                >
+                    {t("systemAdminLocked")}
+                </p>
+            ) : (
+                <UserEditForm
+                    userId={user.id}
+                    defaults={{
+                        fullName: user.full_name,
+                        positionCode: user.position_code,
+                        responsibilityCodes: user.user_responsibilities.map(
+                            (ur) => ur.responsibility_code,
+                        ),
+                    }}
+                    positions={positions.data!.sort(bySortOrder).map((p) => ({
+                        value: p.code,
+                        label: name(p),
+                    }))}
+                    responsibilities={responsibilities
+                        .data!.sort(bySortOrder)
+                        .filter(
+                            (r) => canManageAdmins || r.code !== SYSTEM_ADMIN,
+                        )
+                        .map((r) => ({ value: r.code, label: name(r) }))}
+                />
+            )}
 
-            {user.id !== manager.id && (
+            {!locked && user.id !== manager.id && (
                 <RemoveUser userId={user.id} fullName={user.full_name} />
             )}
         </section>

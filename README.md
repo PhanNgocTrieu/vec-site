@@ -49,20 +49,20 @@ Menu quản trị có 6 phần, mỗi phần thu gọn được; phần chứa t
 | **Operation**  | Bài viết, Mục vụ, Tài nguyên (bài giảng, sách); nội dung trang công khai: Trang chủ, Giới thiệu, Đến thăm, Liên hệ, Sự kiện |
 | **Invoice**    | Đề nghị chi: tạo, duyệt, chi                                                             |
 | **Functions**  | Vai trò trong Hội Thánh, Danh sách ban ngành, Loại tài liệu, Loại chương trình          |
-| **Settings**   | Người dùng (chỉ System admin)                                                            |
+| **Settings**   | Người dùng (System admin, Sub-admin)                                                     |
 
 Mỗi người dùng tự sửa thông tin cơ bản, email, ảnh đại diện và ngôn ngữ của mình ở `/admin/account`.
 
 ### Phân quyền
 
-Quyền = **một chức vụ** + các **trách nhiệm** (hiện chỉ còn System admin). Ma trận đầy đủ: [`docs/specs/spec-structure.md`](docs/specs/spec-structure.md) mục 4.
+Quyền = **một chức vụ** + các **trách nhiệm** (System admin, Sub-admin: như System admin nhưng không đụng được tới System admin). Ma trận đầy đủ: [`docs/specs/spec-structure.md`](docs/specs/spec-structure.md) mục 4.
 
 | Việc                                                                          | Ai                                                    |
 | ----------------------------------------------------------------------------- | ----------------------------------------------------- |
 | Xem tín hữu, nhóm, chương trình, tài chính; gửi đề nghị chi; quản lý nội dung   | Mọi người dùng trang quản trị                         |
 | Thêm, sửa tín hữu, ban ngành, nhóm nhỏ, chương trình, tài liệu                 | Head Unit, Core Team Leader, Core Team, System admin  |
 | Ghi sổ, cài đặt quỹ, duyệt và chi đề nghị (không tự duyệt đề nghị của mình)   | Head Unit, Core Team Leader, Core Team, System admin  |
-| Mời, sửa quyền, xóa người dùng; gắn tài khoản với hồ sơ                        | System admin                                          |
+| Mời, sửa quyền, xóa người dùng; gắn tài khoản với hồ sơ                        | System admin, Sub-admin (trừ tài khoản System admin)  |
 
 Dữ liệu tài chính **không bao giờ bị xóa**: hủy kèm lý do, hoặc ngưng dùng.
 

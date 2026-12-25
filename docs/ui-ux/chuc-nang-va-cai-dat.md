@@ -20,7 +20,7 @@ flowchart LR
     X -->|Có| M["Báo không xóa được, nói cần đổi gì trước"]
 ```
 
-## Cài đặt → Người dùng (`/admin/users`, chỉ Quản trị hệ thống)
+## Cài đặt → Người dùng (`/admin/users`, Quản trị hệ thống và Quản trị viên phụ)
 
 ```mermaid
 flowchart TD
@@ -31,5 +31,6 @@ flowchart TD
     U -->|Xóa, hỏi lại| L
 ```
 
+- **Quản trị viên phụ** (Sub-admin) dùng các trang này như Quản trị hệ thống, trừ: ô "Quản trị hệ thống" không hiện khi mời hoặc sửa; trang của một Quản trị hệ thống chỉ có lời báo "Chỉ Quản trị hệ thống mới sửa hoặc xóa được", không có form và nút Xóa.
 - Không tự xóa chính mình; không bỏ được người Quản trị hệ thống cuối cùng.
 - Tài khoản tester trên staging có thể tạo bằng lệnh `pnpm staging:setup` ([staging-testing.md](../guides/staging-testing.md)).

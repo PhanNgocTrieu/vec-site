@@ -19,6 +19,7 @@ Ngoài phạm vi: member portal, đăng ký sự kiện, điểm danh, gia đìn
 | Head Unit (`pastoral_team`), Core Team Leader, Core Team (`deacon`) | email được mời | Toàn quyền admin trừ Settings; duyệt Invoice |
 | Leader (`leader`), Staff (`staff`) | email được mời | Đọc Management, viết nội dung Operation, tạo Invoice |
 | System admin (responsibility) | email được mời | Mọi thứ, gồm Settings → Users |
+| Sub-admin (responsibility) | email được mời | Như System admin, trừ việc giao, gỡ, sửa, xóa System admin |
 
 Một người = một position + các responsibility; chi tiết ở `erd.md` mục 5.4.
 
@@ -187,7 +188,7 @@ Quỹ → tài khoản tiền (tiền mặt/ngân hàng) → giao dịch `income
 |---|---|
 | Lộ dữ liệu tín hữu (nhạy cảm theo luật VN) | RLS mọi bảng; không có danh sách/liên lạc ở trang public; `audit.table_permissions` hạn chế ai đọc nhật ký |
 | Người lạ đăng nhập | `enable_signup = false`; chỉ email có `profiles`; `activate_current_user()` từ chối người chưa mời |
-| Quyền leo thang | Quyền tính từ database, kiểm lại ở server; `guard_profile_update`: người không có `users.manage` chỉ tự sửa được tên, ngôn ngữ, ảnh; luôn còn ít nhất một người giữ `users.manage` |
+| Quyền leo thang | Quyền tính từ database, kiểm lại ở server; `guard_profile_update`: người không có `users.manage` chỉ tự sửa được tên, ngôn ngữ, ảnh; Sub-admin không đụng được tới System admin (trigger, `users.manage_admins`); luôn còn ít nhất một System admin |
 | Sửa tiền ngầm | Không xóa giao dịch; hủy cần lý do; trigger guard; mọi thay đổi vào `audit.log` (không sửa/xóa được từ ứng dụng) |
 | Lộ khóa | Khóa secret chỉ server; repo public nên không commit `.env*` |
 | File độc hại | Bucket private, giới hạn kích thước và MIME, kiểm byte đầu, tên file là UUID |

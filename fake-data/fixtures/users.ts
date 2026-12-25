@@ -5,8 +5,8 @@ import { fakeEmail } from "./emails";
 
 export type Position =
     "pastoral_team" | "core_team_leader" | "deacon" | "leader" | "staff";
-/** Only System admin is left (spec-structure.md section 4). */
-export type Responsibility = "system_admin";
+/** spec-structure.md section 4. */
+export type Responsibility = "system_admin" | "sub_admin";
 
 export type FakeUser = {
     id: string;
@@ -87,5 +87,14 @@ export const fakeUsers = {
         "coreleader",
         "Fake Core Team Leader",
         "core_team_leader",
+    ),
+    subAdmin: user(
+        14,
+        "subadmin",
+        "Fake Sub Admin",
+        "staff",
+        ["sub_admin"],
+        "active",
+        "vi",
     ),
 } satisfies Record<string, FakeUser>;

@@ -8,7 +8,7 @@ Bố cục từ trên xuống:
 
 1. **Lời chào** theo buổi kèm tên.
 2. **Thẻ số liệu** (bấm để mở mục): Tín hữu đang sinh hoạt, Ban ngành, Nhóm nhỏ, Chương trình đang diễn ra.
-3. **Thao tác nhanh**: Thêm người (ai sửa được tín hữu), Mời người dùng (Quản trị hệ thống), Thông tin cá nhân (mọi người).
+3. **Thao tác nhanh**: Thêm người (ai sửa được tín hữu), Mời người dùng (Quản trị hệ thống, Quản trị viên phụ), Thông tin cá nhân (mọi người).
 4. **Chờ duyệt**: số đề nghị chi đang chờ → Đề nghị chi.
 5. **Chương trình sắp tới**: đang diễn ra hoặc bắt đầu trong 2 tháng tới, gần nhất trước, có trạng thái; cuộn khi nhiều; bấm mở chương trình.
 6. **Quỹ**: số dư từng quỹ, thu/chi tháng này, biểu đồ thu chi 6 tháng.

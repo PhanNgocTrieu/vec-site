@@ -320,7 +320,7 @@ Trang `/functions/document-types` (+ `new`, `[id]`). Thêm, sửa, xóa loại c
 
 Trang `/functions/plan-categories` (+ `new`, `[id]`; `CategoryForm.tsx`). Thêm, sửa, xóa loại kế hoạch, tên en/vi, thứ tự; loại có sẵn: Worship, Fellowship, Outreach, Training, Other. Quyền: xem `plans.view`; ghi `plans.manage`. Bảng `plan_categories`. Loại đang có kế hoạch dùng thì không xóa (quyết định 35). Test: `plans.spec.ts`, pgTAP `04-plans`.
 
-## 7. Settings (chỉ System admin)
+## 7. Settings (System admin và Sub-admin)
 
 ### 7.1 Users
 
@@ -328,13 +328,13 @@ Trang `/functions/plan-categories` (+ `new`, `[id]`; `CategoryForm.tsx`). Thêm,
 |---|---|
 | Trang | `/users`, `/users/invite`, `/users/[id]` |
 | Chức năng | Mời email vào admin (gửi email song ngữ), sửa tên/position/responsibility, **xóa khỏi danh sách** (mất đăng nhập, phiên đang mở bị kết thúc) |
-| Quyền | `users.manage` (chỉ System admin) |
+| Quyền | `users.manage` (System admin, Sub-admin); đụng tới System admin: `users.manage_admins` (chỉ System admin) |
 | Mã | `src/lib/users/{avatar,filter}.ts`, `src/lib/validation/{invite,user-edit}.ts`, `src/lib/email.ts`, `scripts/bootstrap-admin.mts` |
 | Dữ liệu | `auth.users`, `profiles`, `user_responsibilities` |
-| RPC / trigger | `update_user_access`, `remove_user`, `removing_user`, `holds_user_management`, `active_user_manager_count`, `ensure_user_manager_remains`, `link_person_account`, `unlinked_accounts`, `sync_profile_email`, `guard_profile_update` |
-| Quy tắc | Luôn còn ít nhất một người giữ `users.manage`; xóa người dùng không mất lịch sử (khóa ngoại `set null`); người đầu tiên tạo bằng `pnpm bootstrap:admin` |
+| RPC / trigger | `update_user_access`, `remove_user`, `removing_user`, `holds_user_management`, `active_user_manager_count`, `ensure_user_manager_remains`, `link_person_account`, `unlinked_accounts`, `sync_profile_email`, `guard_profile_update`, `is_admin_account`, `guard_admin_profile`, `guard_admin_responsibility` |
+| Quy tắc | Luôn còn ít nhất một System admin; Sub-admin không sửa, xóa, giao hay gỡ System admin; xóa người dùng không mất lịch sử (khóa ngoại `set null`); người đầu tiên tạo bằng `pnpm bootstrap:admin` |
 | Chưa có | Settings → Nhật ký (quyết định 25) |
-| Test | `users.spec.ts`, `invite.spec.ts`, `user-edit.spec.ts`, `last-manager.exclusive.spec.ts`, pgTAP `05-users`, `06-remove-user`, `07-keep-a-user-manager` |
+| Test | `users.spec.ts`, `invite.spec.ts`, `user-edit.spec.ts`, `last-manager.exclusive.spec.ts`, pgTAP `05-users`, `06-remove-user`, `07-keep-a-user-manager`, `17-sub-admin` |
 
 ## 8. Public site ("Coming soon")
 

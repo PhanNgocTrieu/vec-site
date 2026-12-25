@@ -112,33 +112,33 @@ export const categoryColumns = (v: z.output<typeof categorySchema>) => ({
     sort_order: Number(v.sortOrder),
 });
 
-const clock = /^([01]\d|2[0-3]):[0-5]\d$/;
+const clock = z.union([
+    z.literal(""),
+    z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "timeRequired"),
+]);
 
-/** A row of a program frame: time slot (day optional), item, details, PIC, note. */
-export const programItemSchema = z
+export const FRAME_TITLE_MAX = 80;
+export const frameTitleSchema = z.string().trim().min(1).max(FRAME_TITLE_MAX);
+
+/**
+ * One or more cells of a program frame row, as typed in the list ("" clears). `pic` is a
+ * department ("g:<id>") or a leader ("p:<id>").
+ */
+export const programItemPatchSchema = z
     .object({
-        /** "yyyy-mm-dd" for a program over several days, "" otherwise. */
-        slotDate: z.union([
-            z.literal(""),
-            z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "deadlineInvalid"),
-        ]),
-        /** "HH:MM". */
-        startTime: z.string().regex(clock, "startTimeRequired"),
-        endTime: z.union([
-            z.literal(""),
-            z.string().regex(clock, "timeRequired"),
-        ]),
-        title: z
-            .string()
-            .trim()
-            .min(1, "itemTitleRequired")
-            .max(ITEM_TITLE_MAX, "taskTitleTooLong"),
+        startTime: clock,
+        endTime: clock,
+        title: z.string().trim().max(ITEM_TITLE_MAX, "taskTitleTooLong"),
         details: z.string().trim().max(ITEM_DETAILS_MAX, "descriptionTooLong"),
-        picId: optionalUuid,
+        pic: z.union([
+            z.literal(""),
+            z
+                .string()
+                .regex(/^[gp]:/)
+                .refine((v) => z.uuid().safeParse(v.slice(2)).success),
+        ]),
         note: z.string().trim().max(ITEM_NOTE_MAX, "notesTooLong"),
     })
-    .refine((v) => v.endTime === "" || v.endTime >= v.startTime, {
-        message: "endsBeforeStart",
-        path: ["endTime"],
-    });
-export type ProgramItemInput = z.input<typeof programItemSchema>;
+    .partial();
+export type ProgramItemPatch = z.input<typeof programItemPatchSchema>;
+export type ProgramItemValues = Required<ProgramItemPatch>;

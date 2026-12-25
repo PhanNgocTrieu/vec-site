@@ -1,24 +1,25 @@
-import {
-    formatPlanRange,
-    formatSlotDay,
-    formatSlotTime,
-} from "@/lib/plans/format";
+import { formatPlanRange, formatSlotTime } from "@/lib/plans/format";
 import type { createClient } from "@/lib/supabase/server";
 import { picChoices } from "./data";
 
 type Supabase = Awaited<ReturnType<typeof createClient>>;
 type Choice = { value: string; label: string };
 
-/** A program frame row as stored. */
-export type ProgramItemRow = {
+/** A program frame and its rows, in the order the user gave them. */
+export type ProgramFrameData = {
     id: string;
-    slot_date: string | null;
-    start_time: string;
-    end_time: string | null;
     title: string;
-    details: string | null;
-    pic_id: string | null;
-    note: string | null;
+    items: {
+        id: string;
+        startTime: string | null;
+        endTime: string | null;
+        title: string | null;
+        details: string | null;
+        /** "g:<id>" (a department), "p:<id>" (a leader) or "". */
+        pic: string;
+        picName: string | null;
+        note: string | null;
+    }[];
 };
 
 /**
@@ -32,15 +33,17 @@ export type ProgramSheetData = {
     goal: string | null;
     /** The program's PIC (person in charge), by name. */
     pic: string | null;
-    items: {
+    frames: {
         id: string;
-        /** The day, for a program over several days; else null. */
-        day: string | null;
-        time: string;
         title: string;
-        details: string | null;
-        pic: string | null;
-        note: string | null;
+        items: {
+            id: string;
+            time: string;
+            title: string | null;
+            details: string | null;
+            pic: string | null;
+            note: string | null;
+        }[];
     }[];
     contact: {
         name: string;
@@ -49,22 +52,83 @@ export type ProgramSheetData = {
     } | null;
 };
 
-/** The program frame of a program, by day (rows without a day first) then start time. */
-export async function programItems(
+/** The program frames of a program with their rows (plans.view). */
+export async function programFrames(
     supabase: Supabase,
     planId: string,
-): Promise<ProgramItemRow[]> {
+    locale: string,
+): Promise<ProgramFrameData[]> {
     const { data, error } = await supabase
-        .from("plan_program_items")
+        .from("plan_frames")
         .select(
-            "id, slot_date, start_time, end_time, title, details, pic_id, note",
+            "id, title, plan_program_items(id, start_time, end_time, title, details, note, pic_group_id, pic_person_id, groups(name_en, name_vi), people(full_name))",
         )
         .eq("plan_id", planId)
-        .order("slot_date", { ascending: true, nullsFirst: true })
-        .order("start_time", { ascending: true })
-        .order("created_at", { ascending: true });
+        .order("sort_order")
+        .order("created_at")
+        .order("sort_order", { referencedTable: "plan_program_items" })
+        .order("created_at", { referencedTable: "plan_program_items" });
     if (error) throw error;
-    return data;
+    return data.map((f) => ({
+        id: f.id,
+        title: f.title,
+        items: f.plan_program_items.map((r) => ({
+            id: r.id,
+            startTime: r.start_time,
+            endTime: r.end_time,
+            title: r.title,
+            details: r.details,
+            pic: r.pic_group_id
+                ? `g:${r.pic_group_id}`
+                : r.pic_person_id
+                  ? `p:${r.pic_person_id}`
+                  : "",
+            picName: r.groups
+                ? pickName(r.groups, locale)
+                : (r.people?.full_name ?? null),
+            note: r.note,
+        })),
+    }));
+}
+
+const pickName = (
+    g: { name_en: string | null; name_vi: string | null },
+    locale: string,
+) => (locale === "vi" ? g.name_vi || g.name_en : g.name_en || g.name_vi) ?? "";
+
+/**
+ * Who a program frame row can be given to: a department, or a member of the Leader Team
+ * (Management → Leader Team).
+ */
+export async function framePicChoices(
+    supabase: Supabase,
+    locale: string,
+): Promise<{ departments: Choice[]; leaders: Choice[] }> {
+    const [groups, leaders] = await Promise.all([
+        supabase
+            .from("groups")
+            .select("id, name_en, name_vi")
+            .eq("kind", "ministry")
+            .is("archived_at", null),
+        supabase
+            .from("leader_assignments")
+            .select("person_id, people(full_name)"),
+    ]);
+    if (groups.error) throw groups.error;
+    if (leaders.error) throw leaders.error;
+    const byName = (a: Choice, b: Choice) =>
+        a.label.localeCompare(b.label, locale);
+    const people = new Map(
+        leaders.data.map((l) => [l.person_id, l.people?.full_name ?? ""]),
+    );
+    return {
+        departments: groups.data
+            .map((g) => ({ value: `g:${g.id}`, label: pickName(g, locale) }))
+            .sort(byName),
+        leaders: [...people]
+            .map(([id, label]) => ({ value: `p:${id}`, label }))
+            .sort(byName),
+    };
 }
 
 /**
@@ -104,7 +168,7 @@ export async function programSheet(
         goal: string | null;
         pic_id: string | null;
     },
-    items: ProgramItemRow[],
+    frames: ProgramFrameData[],
     pics: Choice[],
     locale: string,
 ): Promise<ProgramSheetData> {
@@ -116,14 +180,17 @@ export async function programSheet(
         address: plan.address,
         goal: plan.goal,
         pic: picName(plan.pic_id),
-        items: items.map((r) => ({
-            id: r.id,
-            day: r.slot_date ? formatSlotDay(r.slot_date, locale) : null,
-            time: formatSlotTime(r.start_time, r.end_time),
-            title: r.title,
-            details: r.details,
-            pic: picName(r.pic_id),
-            note: r.note,
+        frames: frames.map((f) => ({
+            id: f.id,
+            title: f.title,
+            items: f.items.map((r) => ({
+                id: r.id,
+                time: formatSlotTime(r.startTime, r.endTime),
+                title: r.title,
+                details: r.details,
+                pic: r.picName,
+                note: r.note,
+            })),
         })),
         contact: await picContact(supabase, plan.pic_id, pics),
     };
@@ -135,16 +202,16 @@ export async function loadProgramSheet(
     planId: string,
     locale: string,
 ): Promise<ProgramSheetData | null> {
-    const [plan, items, pics] = await Promise.all([
+    const [plan, frames, pics] = await Promise.all([
         supabase
             .from("plans")
             .select("title, starts_at, ends_at, address, goal, pic_id")
             .eq("id", planId)
             .maybeSingle(),
-        programItems(supabase, planId),
+        programFrames(supabase, planId, locale),
         picChoices(supabase),
     ]);
     if (plan.error) throw plan.error;
     if (!plan.data) return null;
-    return programSheet(supabase, plan.data, items, pics, locale);
+    return programSheet(supabase, plan.data, frames, pics, locale);
 }

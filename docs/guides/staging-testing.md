@@ -25,7 +25,7 @@ Vì vậy **chủ dự án chạy một lệnh** để chuẩn bị (mục 1). S
     ```
 
     - Chức vụ: `pastoral_team` (Head Unit), `core_team_leader`, `deacon` (Core Team), `leader`, `staff` (Personnel). Chọn theo cột "Chức vụ thực hiện" của test case.
-    - Ngôn ngữ: `vi` hoặc `en`. Chữ `admin` ở cuối: có quyền Quản trị hệ thống. **Dòng của chính bạn luôn có `admin`.**
+    - Ngôn ngữ: `vi` hoặc `en`. Chữ `admin` ở cuối: có quyền Quản trị hệ thống. Chữ `sub-admin`: Quản trị viên phụ (như admin, nhưng không sửa, xóa hay giao quyền admin). Không ghi gì: chỉ có quyền của chức vụ. **Dòng của chính bạn luôn có `admin`.**
     - Email là **email Google** tester dùng để đăng nhập.
 
 ### 1.2 Đầu một đợt test (staging sạch, dữ liệu giả mới)

@@ -145,7 +145,7 @@
 │ EN | VI      │                                              │
 │ Phiên bản    │                                              │
 └──────────────┴──────────────────────────────────────────────┘</code></pre>
-<ul><li><strong>Menu trái</strong> chia 6 nhóm: (không tiêu đề) Tổng quan, Lịch; <strong>Quản lý</strong>; <strong>Vận hành</strong>; <strong>Đề nghị chi</strong>; <strong>Chức năng</strong>; <strong>Cài đặt</strong> (chỉ Quản trị hệ thống). Nhóm gập/mở, nhớ trạng thái; nhóm chứa trang đang mở luôn mở. Mục đang xem được tô sáng (kể cả khi ở trang con).</li><li>Nhóm hoặc mục không có quyền: <strong>không hiện</strong>.</li><li>Máy tính màn rộng: nút <strong>Ẩn menu / Hiện menu</strong>. Điện thoại: menu là ngăn kéo (nút "Mở menu").</li><li><strong>Cuối menu</strong>: ảnh và tên (bấm mở Thông tin cá nhân), nút ngôn ngữ <strong>EN / VI</strong> (lưu vào tài khoản), dòng <strong>Phiên bản</strong>.</li><li><strong>Thanh trên</strong>: breadcrumb, nút sáng/tối, ảnh và tên, Đăng xuất.</li><li>Khi chuyển trang: thanh tiến trình mảnh trên cùng, mục menu sáng lên ngay khi bấm.</li></ul>
+<ul><li><strong>Menu trái</strong> chia 6 nhóm: (không tiêu đề) Tổng quan, Lịch; <strong>Quản lý</strong>; <strong>Vận hành</strong>; <strong>Đề nghị chi</strong>; <strong>Chức năng</strong>; <strong>Cài đặt</strong> (Quản trị hệ thống, Quản trị viên phụ). Nhóm gập/mở, nhớ trạng thái; nhóm chứa trang đang mở luôn mở. Mục đang xem được tô sáng (kể cả khi ở trang con).</li><li>Nhóm hoặc mục không có quyền: <strong>không hiện</strong>.</li><li>Máy tính màn rộng: nút <strong>Ẩn menu / Hiện menu</strong>. Điện thoại: menu là ngăn kéo (nút "Mở menu").</li><li><strong>Cuối menu</strong>: ảnh và tên (bấm mở Thông tin cá nhân), nút ngôn ngữ <strong>EN / VI</strong> (lưu vào tài khoản), dòng <strong>Phiên bản</strong>.</li><li><strong>Thanh trên</strong>: breadcrumb, nút sáng/tối, ảnh và tên, Đăng xuất.</li><li>Khi chuyển trang: thanh tiến trình mảnh trên cùng, mục menu sáng lên ngay khi bấm.</li></ul>
 <h3 id="h13">Trang lỗi</h3>
 <div class="table"><table><thead><tr><th>Trường hợp</th><th>Màn hình</th></tr></thead><tbody><tr><td>Địa chỉ không tồn tại</td><td>"Không tìm thấy trang"</td></tr><tr><td>Không có quyền</td><td>"Không có quyền truy cập"</td></tr><tr><td>Chưa đăng nhập</td><td>chuyển về đăng nhập</td></tr><tr><td>Người dùng bị xóa</td><td>bị đăng xuất ở lần tải trang tiếp theo</td></tr></tbody></table></div>
 </section>
@@ -154,7 +154,7 @@
 <h3 id="h14">Tổng quan (<code>/admin</code>)</h3>
 <p>Trang đầu tiên sau khi đăng nhập. Mọi người dùng thấy; nội dung theo quyền.</p>
 <p>Bố cục từ trên xuống:</p>
-<ol><li><strong>Lời chào</strong> theo buổi kèm tên.</li><li><strong>Thẻ số liệu</strong> (bấm để mở mục): Tín hữu đang sinh hoạt, Ban ngành, Nhóm nhỏ, Chương trình đang diễn ra.</li><li><strong>Thao tác nhanh</strong>: Thêm người (ai sửa được tín hữu), Mời người dùng (Quản trị hệ thống), Thông tin cá nhân (mọi người).</li><li><strong>Chờ duyệt</strong>: số đề nghị chi đang chờ → Đề nghị chi.</li><li><strong>Chương trình sắp tới</strong>: đang diễn ra hoặc bắt đầu trong 2 tháng tới, gần nhất trước, có trạng thái; cuộn khi nhiều; bấm mở chương trình.</li><li><strong>Quỹ</strong>: số dư từng quỹ, thu/chi tháng này, biểu đồ thu chi 6 tháng.</li></ol>
+<ol><li><strong>Lời chào</strong> theo buổi kèm tên.</li><li><strong>Thẻ số liệu</strong> (bấm để mở mục): Tín hữu đang sinh hoạt, Ban ngành, Nhóm nhỏ, Chương trình đang diễn ra.</li><li><strong>Thao tác nhanh</strong>: Thêm người (ai sửa được tín hữu), Mời người dùng (Quản trị hệ thống, Quản trị viên phụ), Thông tin cá nhân (mọi người).</li><li><strong>Chờ duyệt</strong>: số đề nghị chi đang chờ → Đề nghị chi.</li><li><strong>Chương trình sắp tới</strong>: đang diễn ra hoặc bắt đầu trong 2 tháng tới, gần nhất trước, có trạng thái; cuộn khi nhiều; bấm mở chương trình.</li><li><strong>Quỹ</strong>: số dư từng quỹ, thu/chi tháng này, biểu đồ thu chi 6 tháng.</li></ol>
 <pre class="mermaid">flowchart LR
     D["Tổng quan"] --&gt; S["Thẻ số liệu"] --&gt; M["Trang mục tương ứng"]
     D --&gt; Q["Thao tác nhanh"] --&gt; P["Thêm người / Mời người dùng / Thông tin cá nhân"]
@@ -194,7 +194,7 @@
 <p>Đổi Sinh hoạt sang "Đã chuyển đi / Đã qua đời" khi người đó còn trong nhóm: hiện lời nhắc tên các nhóm ngay trong nhóm Đời sống hội thánh (không tự gỡ).</p>
 <h4 id="h20">Hồ sơ (<code>/admin/people/[id]</code>)</h4>
 <p>Đầu trang: ảnh chữ cái, họ tên, nút <strong>Sửa</strong> (người quản lý). Rồi các khung:</p>
-<ol><li><strong>Thông tin</strong>: các trường chia thành nhóm (máy tính rộng: hai cột nhóm; điện thoại: một cột), ô trống hiện "-": - <strong>Thông tin cá nhân</strong>: tên gọi khác, giới tính, ngày sinh, dân tộc, hôn nhân, ngày kết hôn. - <strong>Liên hệ</strong>: điện thoại, email. - <strong>Địa chỉ</strong>: địa chỉ, thôn, xã, huyện, tỉnh. - <strong>Đời sống hội thánh</strong>: đức tin, sinh hoạt, báp-têm, trung tín, ngày tham gia Vision, hội thánh trước đây. - <strong>Học vấn và công việc</strong>: trường đại học/cao đẳng, chuyên ngành, nghề nghiệp. - <strong>Khác</strong>: ghi chú, xác nhận đồng ý, tài khoản admin.</li><li><strong>Cột mốc</strong>: danh sách (mới nhất trước; dòng không có ngày ở cuối). [+] mở popup: Cột mốc* (tự gõ), Ngày. Mỗi dòng [✎] (popup) và [Xóa]. Người chỉ xem không thấy nút.</li><li><strong>Tài khoản admin</strong> (chỉ Quản trị hệ thống): gắn/gỡ một tài khoản admin vào hồ sơ.</li><li><strong>Nhóm</strong>: các nhóm đang tham gia và vai trò, bấm để mở nhóm.</li></ol>
+<ol><li><strong>Thông tin</strong>: các trường chia thành nhóm (máy tính rộng: hai cột nhóm; điện thoại: một cột), ô trống hiện "-": - <strong>Thông tin cá nhân</strong>: tên gọi khác, giới tính, ngày sinh, dân tộc, hôn nhân, ngày kết hôn. - <strong>Liên hệ</strong>: điện thoại, email. - <strong>Địa chỉ</strong>: địa chỉ, thôn, xã, huyện, tỉnh. - <strong>Đời sống hội thánh</strong>: đức tin, sinh hoạt, báp-têm, trung tín, ngày tham gia Vision, hội thánh trước đây. - <strong>Học vấn và công việc</strong>: trường đại học/cao đẳng, chuyên ngành, nghề nghiệp. - <strong>Khác</strong>: ghi chú, xác nhận đồng ý, tài khoản admin.</li><li><strong>Cột mốc</strong>: danh sách (mới nhất trước; dòng không có ngày ở cuối). [+] mở popup: Cột mốc* (tự gõ), Ngày. Mỗi dòng [✎] (popup) và [Xóa]. Người chỉ xem không thấy nút.</li><li><strong>Tài khoản admin</strong> (Quản trị hệ thống, Quản trị viên phụ): gắn/gỡ một tài khoản admin vào hồ sơ.</li><li><strong>Nhóm</strong>: các nhóm đang tham gia và vai trò, bấm để mở nhóm.</li></ol>
 <p>Không xóa hồ sơ trên giao diện. Nhập danh sách Excel không có màn hình (lệnh <code>pnpm import:members</code>, <a href="../guides/nhap-danh-sach-tin-huu.md">hướng dẫn</a>).</p>
 <h3 id="h21">Ban lãnh đạo (<code>/admin/leaders</code>)</h3>
 <p>Thông tin tổ chức, không cấp quyền.</p>
@@ -217,7 +217,7 @@
     L --&gt;|Thêm chương trình| N["Trang Thêm chương trình"] --&gt;|Lưu| P
     P --&gt;|Sửa| E["Trang Sửa"] --&gt;|Lưu| P
     P --&gt;|Xóa chương trình, hỏi lại| L
-    P --&gt;|"[+] Khung chương trình"| FR["Popup thêm phần chương trình"]
+    P --&gt;|"[+] Khung chương trình"| FR["Khung mới với một dòng trống, gõ ngay trên danh sách"]
     P --&gt;|Xem chương trình| SH["Popup bản chương trình"]
     SH --&gt;|Tải ảnh| PNG["File PNG"]
     SH --&gt;|"In / PDF (tab mới)"| PR["Trang in → Lưu thành PDF"]
@@ -236,14 +236,15 @@
 ├ Thực trạng                    │ Mục tiêu                                 ┤
 ├ Thông tin: trạng thái, bắt đầu, kết thúc, loại, PIC, đối tượng, địa chỉ, │
 │            mô tả, thanh tiến độ chung                                    ┤
-├ Khung chương trình · n                          [Xem chương trình] [+]  ┤
-│  Thời gian │ Phần chương trình (chi tiết bên dưới) │ PIC │ Ghi chú │ ✎ Xóa │
+├ Khung chương trình                              [Xem chương trình] [+]  ┤
+│  ⌄ ▍Ngày 1  (3)                                          [🗑] [+]       │
+│  Thời gian │ Tiết mục │ Chi tiết │ PIC │ Ghi chú │ ▲ ▼ 🗑              │
 ├ Công việc · n                                                       [+]  ┤
 │  ▸ Tên │ Hạn │ PIC │ Tiến độ │ Việc nhỏ ✎ Xóa                              │
 └──────────────────────────────────────────────────────────────────────────┘</code></pre>
 <h4 id="h27">Khung chương trình</h4>
 <p>Thứ tự diễn ra của chương trình (ví dụ Retreat: Phá băng → Hát thờ phượng → Chia sẻ Kinh Thánh).</p>
-<ul><li>Sắp theo ngày (dòng không có ngày ở đầu) rồi giờ bắt đầu.</li><li>Popup thêm/sửa: <strong>Thời gian</strong> (Bắt đầu*, Kết thúc, Ngày: chỉ dùng cho chương trình nhiều ngày), <strong>Phần chương trình</strong>*, <strong>Chi tiết</strong> (nội dung: chơi gì, chơi ra sao…), <strong>PIC</strong>, <strong>Ghi chú</strong>.</li><li>Lỗi trong popup: thiếu giờ bắt đầu, thiếu phần chương trình, kết thúc trước bắt đầu. Popup không đóng cho tới khi lưu được.</li><li>Điện thoại: mỗi dòng là một thẻ (thời gian, tên, chi tiết, PIC, ghi chú, nút).</li></ul>
+<ul><li>Một chương trình có nhiều <strong>khung</strong> (ví dụ mỗi ngày một khung). Nút <strong>+</strong> ở góc phải thêm ngay một khung tên "Ngày n" (sửa được) với một dòng trống; không mở popup.</li><li><strong>Sửa trực tiếp trên danh sách</strong>: Thời gian (bắt đầu, kết thúc), <strong>Tiết mục</strong>, <strong>Chi tiết</strong>, <strong>PIC</strong>, <strong>Ghi chú</strong>; ô trống hiện "-". Rời ô là lưu. Kết thúc trước bắt đầu thì báo lỗi ngay dưới dòng và không lưu giờ đó.</li><li><strong>PIC</strong>: một <strong>ban ngành</strong> hoặc một người trong <strong>Ban lãnh đạo</strong> (Quản lý → Ban lãnh đạo).</li><li>Thứ tự dòng do người dùng xếp bằng nút <strong>▲ ▼</strong> (không tự sắp theo giờ). Nút <strong>+</strong> trên thanh tiêu đề khung thêm dòng trống ở cuối khung.</li><li>Xóa dòng và xóa khung (nút thùng rác) có hỏi lại.</li><li>Trình bày dạng bảng: thanh tiêu đề mỗi khung (mũi tên thu gọn, tên khung, số dòng), hàng tên cột có biểu tượng, đường kẻ mảnh; ô nhập chỉ hiện viền khi trỏ hoặc bấm vào. Nút thêm khung ghi <strong>+ Thêm khung chương trình</strong>.</li><li>Người chỉ có quyền xem thấy chữ, không có ô nhập và nút.</li><li>Màn hẹp (dưới 1280px): mỗi ô có nhãn, xếp một hoặc hai cột.</li></ul>
 <h4 id="h28">Bản chương trình (popup "Xem chương trình")</h4>
 <p>Bản trình bày gọn để đọc, in hoặc gửi cho người tham gia, <strong>khổ ngang</strong> (popup rộng, ảnh và PDF khổ A4 ngang). Mọi người xem được chương trình đều mở được.</p>
 <pre class="block"><code>┌ VISION ENGLISH CHURCH · CHƯƠNG TRÌNH                                                ┐
@@ -254,13 +255,12 @@
 │ Địa điểm               …                                                            │
 │ Mục tiêu               …                                                            │
 │ Trình tự chương trình                                                               │
-│  THỜI GIAN    PHẦN CHƯƠNG TRÌNH   CHI TIẾT                    PIC          GHI CHÚ    │
-│  T6, 13/3     Phá băng            Chơi gì, chơi ra sao…       Fake Leader  Mang bóng  │
-│  08:00–08:30                                                                        │
+│  THỜI GIAN    TIẾT MỤC            CHI TIẾT                    PIC          GHI CHÚ    │
+│  08:00–08:30  Phá băng            Chơi gì, chơi ra sao…       Fake Leader  Mang bóng  │
 │ ┌ Liên hệ khi cần: tên PIC · điện thoại · email ┐                                   │
 │                                                         [Tải ảnh] [In / PDF]        │
 └─────────────────────────────────────────────────────────────────────────────────────┘</code></pre>
-<ul><li><strong>Thời gian</strong>: chương trình trong một ngày chỉ ghi ngày một lần; nhiều ngày thì ghi đủ hai mốc.</li><li><strong>Trình tự</strong>: bảng 5 cột Thời gian (ngày nếu có, giờ) | Phần chương trình | <strong>Chi tiết</strong> | <strong>PIC</strong> | <strong>Ghi chú</strong>; ô trống hiện "-". Điện thoại và màn hẹp: mỗi phần là một khối dọc, mỗi ô có nhãn ("Chi tiết:", "PIC:", "Ghi chú:"), ô trống ẩn đi. <strong>Khi in luôn là bảng</strong>, kể cả khi chọn khổ dọc hoặc trình duyệt bỏ qua khổ ngang (Safari).</li><li><strong>PIC</strong>: PIC của chương trình ở phần thông tin; mỗi phần trong trình tự có cột PIC riêng.</li><li><strong>Liên hệ khi cần</strong>: PIC của chương trình; điện thoại và email lấy từ hồ sơ tín hữu gắn với tài khoản PIC (không gắn thì chỉ tên; chưa có PIC thì có câu nhắc).</li><li><strong>Tải ảnh</strong>: file PNG khổ ngang (rộng 1754 px, tối thiểu A4 ngang; chương trình dài thì ảnh cao thêm), mang tên chương trình.</li><li><strong>In / PDF</strong>: mở <code>/admin/plans/[id]/print</code> ở tab mới, có nút <strong>Về trang chương trình</strong> và <strong>In</strong>; trang in tự đặt <strong>A4 ngang</strong> (các trang in khác vẫn khổ dọc); menu, thanh trên và các nút ẩn khi in. Chọn "Lưu thành PDF".</li></ul>
+<ul><li><strong>Thời gian</strong>: chương trình trong một ngày chỉ ghi ngày một lần; nhiều ngày thì ghi đủ hai mốc.</li><li><strong>Trình tự</strong> (nhiều khung thì mỗi khung có tên và bảng riêng): bảng 5 cột Thời gian | Tiết mục | <strong>Chi tiết</strong> | <strong>PIC</strong> | <strong>Ghi chú</strong>; ô trống hiện "-". Điện thoại và màn hẹp: mỗi phần là một khối dọc, mỗi ô có nhãn ("Chi tiết:", "PIC:", "Ghi chú:"), ô trống ẩn đi. <strong>Khi in luôn là bảng</strong>, kể cả khi chọn khổ dọc hoặc trình duyệt bỏ qua khổ ngang (Safari).</li><li><strong>PIC</strong>: PIC của chương trình ở phần thông tin; mỗi phần trong trình tự có cột PIC riêng.</li><li><strong>Liên hệ khi cần</strong>: PIC của chương trình; điện thoại và email lấy từ hồ sơ tín hữu gắn với tài khoản PIC (không gắn thì chỉ tên; chưa có PIC thì có câu nhắc).</li><li><strong>Tải ảnh</strong>: file PNG khổ ngang (rộng 1754 px, tối thiểu A4 ngang; chương trình dài thì ảnh cao thêm), mang tên chương trình.</li><li><strong>In / PDF</strong>: mở <code>/admin/plans/[id]/print</code> ở tab mới, có nút <strong>Về trang chương trình</strong> và <strong>In</strong>; trang in tự đặt <strong>A4 ngang</strong> (các trang in khác vẫn khổ dọc); menu, thanh trên và các nút ẩn khi in. Chọn "Lưu thành PDF".</li></ul>
 <h4 id="h29">Công việc</h4>
 <ul><li>Bảng: mũi tên <strong>xổ việc nhỏ</strong>, tên (bấm mở trang công việc), hạn, PIC, tiến độ (tính từ việc nhỏ).</li><li>[+] mở popup: Tên*, Mô tả, Hạn, PIC.</li><li>Mỗi dòng: <strong>Việc nhỏ</strong> (thêm việc nhỏ ngay trong bảng), [✎], [Xóa].</li><li><strong>Trang công việc</strong>: ghi chú vấn đề cần thảo luận, trạng thái (khi không có việc nhỏ), danh sách việc nhỏ (tick xong, giao cho tín hữu đang sinh hoạt). PIC và người quản lý sửa được.</li></ul>
 <h3 id="h30">Loại chương trình</h3>
@@ -354,14 +354,14 @@
     E --&gt;|Xóa, hỏi lại| X{"Đang được dùng?"}
     X --&gt;|Không| L
     X --&gt;|Có| M["Báo không xóa được, nói cần đổi gì trước"]</pre>
-<h3 id="h44">Cài đặt → Người dùng (<code>/admin/users</code>, chỉ Quản trị hệ thống)</h3>
+<h3 id="h44">Cài đặt → Người dùng (<code>/admin/users</code>, Quản trị hệ thống và Quản trị viên phụ)</h3>
 <pre class="mermaid">flowchart TD
     L["Danh sách: họ tên, email, chức vụ, nhiệm vụ, trạng thái; lọc"] --&gt;|Mời người dùng| I["Trang mời: họ tên*, email*, ngôn ngữ, chức vụ*, nhiệm vụ"]
     I --&gt;|Gửi| L2["Danh sách: Đã mời (email mời được gửi)"]
     L --&gt;|Bấm tên| U["Trang người dùng"]
     U --&gt;|Sửa họ tên, chức vụ, nhiệm vụ| U2["Có hiệu lực ở lần tải trang tiếp theo của họ"]
     U --&gt;|Xóa, hỏi lại| L</pre>
-<ul><li>Không tự xóa chính mình; không bỏ được người Quản trị hệ thống cuối cùng.</li><li>Tài khoản tester trên staging có thể tạo bằng lệnh <code>pnpm staging:setup</code> (<a href="../guides/staging-testing.md">staging-testing.md</a>).</li></ul>
+<ul><li><strong>Quản trị viên phụ</strong> (Sub-admin) dùng các trang này như Quản trị hệ thống, trừ: ô "Quản trị hệ thống" không hiện khi mời hoặc sửa; trang của một Quản trị hệ thống chỉ có lời báo "Chỉ Quản trị hệ thống mới sửa hoặc xóa được", không có form và nút Xóa.</li><li>Không tự xóa chính mình; không bỏ được người Quản trị hệ thống cuối cùng.</li><li>Tài khoản tester trên staging có thể tạo bằng lệnh <code>pnpm staging:setup</code> (<a href="../guides/staging-testing.md">staging-testing.md</a>).</li></ul>
 </section>
 <section id="f-trang-cong-khai">
 <h2 class="file-title">Trang công khai</h2>

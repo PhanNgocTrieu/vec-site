@@ -16,6 +16,7 @@ import {
 export type Permission =
     | "admin.access"
     | "users.manage"
+    | "users.manage_admins"
     | "members.view"
     | "members.manage"
     | "groups.view"
