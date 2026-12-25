@@ -23,6 +23,8 @@ export type Permission =
     | "groups.manage"
     | "plans.view"
     | "plans.manage"
+    | "sermons.view"
+    | "sermons.manage"
     | "finance.view"
     | "finance.record"
     | "finance.manage_funds"

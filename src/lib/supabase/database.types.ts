@@ -1580,6 +1580,40 @@ export type Database = {
                     },
                 ];
             };
+            sermon_schedule: {
+                Row: {
+                    created_at: string;
+                    id: string;
+                    interpreter: string | null;
+                    preacher: string | null;
+                    scripture: string | null;
+                    sunday: string;
+                    title: string | null;
+                    updated_at: string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    created_at?: string;
+                    id?: string;
+                    interpreter?: string | null;
+                    preacher?: string | null;
+                    scripture?: string | null;
+                    sunday: string;
+                    title?: string | null;
+                    updated_at?: string;
+                };
+                Update: {
+                    created_at?: string;
+                    id?: string;
+                    interpreter?: string | null;
+                    preacher?: string | null;
+                    scripture?: string | null;
+                    sunday?: string;
+                    title?: string | null;
+                    updated_at?: string;
+                };
+                Relationships: [];
+            };
             sermons: {
                 Row: {
                     audio_url: string | null;
