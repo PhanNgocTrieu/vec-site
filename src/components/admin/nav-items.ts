@@ -7,6 +7,7 @@ export type NavKey =
     | "finance"
     | "departments"
     | "plans"
+    | "sermons"
     | "cellGroups"
     | "posts"
     | "ministries"
@@ -97,6 +98,12 @@ export const NAV_ITEMS: readonly (NavItem & {
         href: "/admin/plans",
         section: "management",
         permission: "plans.view",
+    },
+    {
+        key: "sermons",
+        href: "/admin/sermons",
+        section: "management",
+        permission: "sermons.view",
     },
     {
         key: "cellGroups",

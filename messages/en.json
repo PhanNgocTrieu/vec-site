@@ -81,7 +81,8 @@
             "about": "About Us",
             "visit": "Visit Us",
             "contact": "Contact",
-            "events": "Events"
+            "events": "Events",
+            "sermons": "Sermon schedule"
         },
         "breadcrumb": "Breadcrumb",
         "toastClose": "Close",
@@ -1958,6 +1959,27 @@
             "invalid": "Some details are not valid. Check and try again.",
             "notFound": "This no longer exists.",
             "failed": "Something went wrong. Try again."
+        }
+    },
+    "SermonSchedule": {
+        "title": "Sermon schedule",
+        "intro": "Who preaches each Sunday, with the title, the scripture and the interpreter.",
+        "months": "Choose the month",
+        "previous": "Previous month",
+        "next": "Next month",
+        "thisMonth": "This month",
+        "cellLabel": "{field}, {day}",
+        "fields": {
+            "sunday": "Sunday",
+            "title": "Title",
+            "scripture": "Scripture",
+            "preacher": "PIC",
+            "interpreter": "Interpreter"
+        },
+        "errors": {
+            "forbidden": "You cannot change this.",
+            "invalid": "Something was not valid.",
+            "failed": "Could not save. Try again."
         }
     }
 }

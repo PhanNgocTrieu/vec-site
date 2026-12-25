@@ -81,7 +81,8 @@
             "about": "Giới thiệu",
             "visit": "Đến thăm",
             "contact": "Liên hệ",
-            "events": "Sự kiện"
+            "events": "Sự kiện",
+            "sermons": "Lịch giảng"
         },
         "breadcrumb": "Đường dẫn",
         "toastClose": "Đóng",
@@ -1958,6 +1959,27 @@
             "invalid": "Một số thông tin chưa hợp lệ. Hãy kiểm tra và thử lại.",
             "notFound": "Mục này không còn nữa.",
             "failed": "Có lỗi xảy ra. Hãy thử lại."
+        }
+    },
+    "SermonSchedule": {
+        "title": "Lịch giảng",
+        "intro": "Mỗi Chúa Nhật: đề tài, phân đoạn Kinh Thánh, người giảng và người thông dịch.",
+        "months": "Chọn tháng",
+        "previous": "Tháng trước",
+        "next": "Tháng sau",
+        "thisMonth": "Tháng này",
+        "cellLabel": "{field}, {day}",
+        "fields": {
+            "sunday": "Chúa Nhật",
+            "title": "Đề tài",
+            "scripture": "Kinh Thánh",
+            "preacher": "PIC",
+            "interpreter": "Thông dịch"
+        },
+        "errors": {
+            "forbidden": "Bạn không được thay đổi mục này.",
+            "invalid": "Thông tin chưa hợp lệ.",
+            "failed": "Không lưu được. Hãy thử lại."
         }
     }
 }

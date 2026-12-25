@@ -106,3 +106,18 @@ Bản trình bày gọn để đọc, in hoặc gửi cho người tham gia, **k
 ## Loại chương trình
 
 Ở **Chức năng → Loại chương trình** ([chuc-nang-va-cai-dat.md](chuc-nang-va-cai-dat.md)).
+
+## Lịch giảng (`/admin/sermons`, menu Quản lý)
+
+Mọi người dùng admin xem; ban lãnh đạo (và Quản trị hệ thống) điền.
+
+```
+┌ Tháng 3 năm 2026                          [‹] [Tháng này] [›] ┐
+│ Chúa Nhật │ Đề tài │ Kinh Thánh │ PIC │ Thông dịch             │
+│ CN, 1/3   │ …      │ …          │ …   │ …                      │
+└───────────────────────────────────────────────────────────────┘
+```
+
+- Mỗi Chúa Nhật trong tháng một dòng, ngày tự sinh; ô trống hiện "-".
+- Gõ thẳng vào ô, rời ô (hoặc Enter) là lưu. PIC và Thông dịch gõ tên bất kỳ, có gợi ý người trong Ban lãnh đạo.
+- Người chỉ xem thấy chữ, không có ô nhập. Điện thoại: mỗi Chúa Nhật xếp dọc, có nhãn.
