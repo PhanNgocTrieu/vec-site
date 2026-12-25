@@ -33,7 +33,7 @@ import {
 } from "./actions";
 import { BARE, CELL } from "./cells";
 import type { Choice, PicOptions, TaskView } from "./pic";
-import { PicSelect } from "./PicSelect";
+import { PicInput } from "./PicInput";
 import { ErrorText, useAction } from "./useAction";
 
 /** Task, deadline, PIC, status, subtasks, note and the buttons, side by side. */
@@ -355,8 +355,7 @@ function TaskRow({
                 </Cell>
                 <Cell name={t("task.fields.pic")}>
                     {canManage ? (
-                        <PicSelect
-                            value={task.pic}
+                        <PicInput
                             name={task.picName}
                             options={options}
                             label={label("pic")}

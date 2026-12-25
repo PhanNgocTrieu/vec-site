@@ -49,7 +49,7 @@ Từ trên xuống:
 │            mô tả, thanh tiến độ chung                                    ┤
 ├ Khung chương trình                              [Xem chương trình] [+]  ┤
 │  ⌄ ▍Ngày 1  (3)                                          [🗑] [+]       │
-│  Thời gian │ Tiết mục │ Chi tiết │ PIC │ Ghi chú │ ▲ ▼ 🗑              │
+│  Thời gian │ Tiết mục │ Chi tiết │ PIC │ Ghi chú │ …                  │
 ├ Công việc · n                                                       [+]  ┤
 │  Công việc │ Hạn │ PIC │ Trạng thái │ Việc nhỏ │ Ghi chú │ 🗑             │
 └──────────────────────────────────────────────────────────────────────────┘
@@ -61,11 +61,11 @@ Thứ tự diễn ra của chương trình (ví dụ Retreat: Phá băng → Há
 
 - Một chương trình có nhiều **khung** (ví dụ mỗi ngày một khung). Nút **+** ở góc phải thêm ngay một khung tên "Ngày n" (sửa được) với một dòng trống; không mở popup.
 - **Sửa trực tiếp trên danh sách**: Thời gian (bắt đầu, kết thúc), **Tiết mục**, **Chi tiết**, **PIC**, **Ghi chú**; ô trống hiện "-". Rời ô là lưu. Kết thúc trước bắt đầu thì báo lỗi ngay dưới dòng và không lưu giờ đó.
-- **PIC**: một ô chọn gồm **Ban ngành**, **Cell Group**, **Tín hữu** (mọi tín hữu đang sinh hoạt) và **Khác…** (gõ tên, cho khách mời). Chỉ một PIC.
-- **Khung giờ gộp**: một khung giờ chứa nhiều tiết mục, ô Thời gian ghi một lần cho cả khung. Nút **+** dưới ô Tiết mục của dòng cuối khung giờ thêm một dòng cùng khung giờ (đủ Tiết mục, Chi tiết, PIC, Ghi chú); nút **mắt xích** trên dòng gộp dòng vào khung giờ phía trên (giờ riêng của dòng bị bỏ) hoặc tách ra thành khung giờ riêng. Khung giờ nhiều dòng có thêm **▲ ▼** dưới ô giờ để di chuyển cả khung; ▲ ▼ trên dòng đổi chỗ trong khung.
+- **PIC**: gõ tên trên một ô, có gợi ý ban ngành, Cell Group, tín hữu; tên khác giữ nguyên (khách mời). Chỉ một PIC.
+- **Một hàng một dòng**: cuối mỗi dòng chỉ có nút **…**: Đưa dòng lên / xuống (cả khung giờ), Đưa dòng phụ lên / xuống (khi có dòng phụ), Thêm dòng phụ, Xóa (có hỏi lại). Dòng phụ dùng chung ô Thời gian với dòng chính.
 - **Chi tiết** và Ghi chú xuống dòng được (Enter).
-- Thứ tự dòng do người dùng xếp bằng nút **▲ ▼** (không tự sắp theo giờ). Nút **+** trên thanh tiêu đề khung thêm dòng trống ở cuối khung.
-- Xóa dòng và xóa khung (nút thùng rác) có hỏi lại.
+- Thứ tự dòng do người dùng xếp (không tự sắp theo giờ). Nút **+** trên thanh tiêu đề khung thêm dòng mới ở cuối khung.
+- Xóa dòng (trong **…**) và xóa khung (nút thùng rác trên tiêu đề khung) có hỏi lại.
 - Trình bày dạng bảng: thanh tiêu đề mỗi khung (mũi tên thu gọn, tên khung, số dòng), hàng tên cột có biểu tượng, đường kẻ mảnh; ô nhập chỉ hiện viền khi trỏ hoặc bấm vào. Nút thêm khung ghi **+ Thêm khung chương trình**.
 - Người chỉ có quyền xem thấy chữ, không có ô nhập và nút.
 - Màn hẹp (dưới 1280px): mỗi ô có nhãn, xếp một hoặc hai cột.
@@ -101,7 +101,7 @@ Bản trình bày gọn để đọc, in hoặc gửi cho người tham gia, **k
 
 Bảng sửa trực tiếp, trình bày giống khung chương trình; không còn popup và trang chi tiết công việc.
 
-- Cột: **Công việc**, **Hạn**, **PIC** (cùng ô chọn với khung chương trình), **Trạng thái**, **Việc nhỏ**, **Ghi chú** (vấn đề cần thảo luận), nút xóa. Ô trống hiện "-"; rời ô là lưu.
+- Cột: **Công việc**, **Hạn**, **PIC** (cùng ô gõ tên với khung chương trình), **Trạng thái**, **Việc nhỏ**, **Ghi chú** (vấn đề cần thảo luận), nút xóa. Ô trống hiện "-"; rời ô là lưu.
 - Nút **+** ở góc phải thêm ngay một dòng công việc trống.
 - Cột **Việc nhỏ**: số đã xong / tổng (bấm để xổ hoặc thu) và nút **+** thêm việc nhỏ ngay dưới công việc. Mỗi việc nhỏ: tên, giao cho tín hữu, trạng thái, nút xóa.
 - **Trạng thái** (công việc và việc nhỏ dùng chung một ô chọn): Chưa làm / Đang làm / Xong. Trạng thái công việc **không phụ thuộc** việc nhỏ.
