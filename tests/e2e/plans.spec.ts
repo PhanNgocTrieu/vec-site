@@ -55,11 +55,8 @@ test("a plan manager adds a plan with a task and subtasks; the PIC's progress sh
         await expect(page.getByRole("dialog")).toHaveCount(0);
         await row.getByLabel("Task, task 1").fill("Book the venue");
         await row.getByLabel("Task, task 1").blur();
-        await row
-            .getByLabel("PIC, task 1", { exact: true })
-            .selectOption({ label: "Other…" });
-        await row.getByLabel("PIC, task 1: Name").fill("Fake Guest");
-        await row.getByLabel("PIC, task 1: Name").blur();
+        await row.getByLabel("PIC, task 1", { exact: true }).fill("Fake Guest");
+        await row.getByLabel("PIC, task 1", { exact: true }).blur();
 
         // Two subtasks, one given to a member; each has its own status.
         await row
@@ -93,9 +90,9 @@ test("a plan manager adds a plan with a task and subtasks; the PIC's progress sh
             )
             .toBe("done|Fake Guest|Ask about the piano.|Phone the hall|done");
         await page.reload();
-        await expect(row.getByLabel("PIC, task 1: Name")).toHaveValue(
-            "Fake Guest",
-        );
+        await expect(
+            row.getByLabel("PIC, task 1", { exact: true }),
+        ).toHaveValue("Fake Guest");
 
         // The list and the chart.
         await page.goto("/admin/plans?year=2030");
@@ -324,7 +321,7 @@ test("a program has a situation and a goal at the top, and program frames edited
         await cell("End", 1).fill("10:00");
         await cell("Program", 1).fill("Fake ice breaker");
         await cell("Details", 1).fill("Fake name game in circles.");
-        await cell("PIC", 1).selectOption({ label: "Worship Team" });
+        await cell("PIC", 1).fill("Worship Team");
         await cell("Note", 1).fill("Fake: bring a ball.");
         await cell("Note", 1).blur();
 
@@ -333,9 +330,13 @@ test("a program has a situation and a goal at the top, and program frames edited
         await expect(rows).toHaveCount(2);
         await cell("Program", 2).fill("Fake worship");
         await cell("Program", 2).blur();
-        await frame
-            .getByRole("button", { name: "Move up: Fake worship" })
-            .click();
+        const menu = async (name: string, item: string) => {
+            await frame
+                .getByRole("button", { name: `Actions: ${name}` })
+                .click();
+            await page.getByRole("menuitem", { name: item }).click();
+        };
+        await menu("Fake worship", "Row up");
         await expect(cell("Program", 1)).toHaveValue("Fake worship");
 
         // Everything was saved.
@@ -353,27 +354,13 @@ test("a program has a situation and a goal at the top, and program frames edited
         await page.reload();
         await expect(cell("Program", 2)).toHaveValue("Fake ice breaker");
 
-        // One time slot with two programs, merged and split again.
+        // One time slot with two programs: a subrow has no time of its own.
         await hydrated(page, addFrame);
-        const merge = "Merge into the time above: Fake ice breaker";
-        await frame.getByRole("button", { name: merge }).click();
         const slots = frame.locator("[data-frame-slot]");
-        await expect(slots).toHaveCount(1);
-        await expect(rows).toHaveCount(2);
-        await expect(cell("Start", 2)).toHaveCount(0);
-        await frame
-            .getByRole("button", {
-                name: "Give its own time: Fake ice breaker",
-            })
-            .click();
-        await expect(slots).toHaveCount(2);
-        await frame
-            .getByRole("button", {
-                name: "Add a program in this time slot: row 2",
-            })
-            .click();
+        await menu("Fake ice breaker", "Add subrow");
         await expect(rows).toHaveCount(3);
         await expect(slots).toHaveCount(2);
+        await expect(cell("Start", 3)).toHaveCount(0);
         // Details may take several lines.
         await cell("Details", 3).fill("Fake line one\nFake line two");
         await cell("Details", 3).blur();
@@ -385,7 +372,7 @@ test("a program has a situation and a goal at the top, and program frames edited
                     )[0]?.details,
             )
             .toBe("Fake line one\nFake line two");
-        await frame.getByRole("button", { name: "Delete: row 3" }).click();
+        await menu("row 3", "Delete");
         await page
             .getByRole("alertdialog")
             .getByRole("button", { name: "Delete" })
@@ -396,9 +383,7 @@ test("a program has a situation and a goal at the top, and program frames edited
         await hydrated(page, addFrame);
         await page.locator(addFrame).click();
         await expect(frame).toHaveCount(2);
-        await page
-            .getByRole("button", { name: "Delete: Fake worship" })
-            .click();
+        await menu("Fake worship", "Delete");
         await page
             .getByRole("alertdialog")
             .getByRole("button", { name: "Delete" })

@@ -1735,14 +1735,6 @@
             "deleteFrameText": "The frame and all its rows are removed. This cannot be undone.",
             "row": "row {n}",
             "cellLabel": "{field}, row {n}",
-            "moveUp": "Move up: {title}",
-            "moveSlotUp": "Move time slot up: row {n}",
-            "moveSlotDown": "Move time slot down: row {n}",
-            "addInSlot": "Add a program in this time slot: row {n}",
-            "merge": "Merge into the time above: {title}",
-            "split": "Give its own time: {title}",
-            "moveDown": "Move down: {title}",
-            "deleteLabel": "Delete: {title}",
             "deleteTitle": "Delete \"{title}\" from the program frame?",
             "deleteText": "This row is removed from the program frame. This cannot be undone.",
             "empty": "No program frame yet",
@@ -1758,7 +1750,13 @@
                 "note": "Note"
             },
             "hideRows": "Hide rows: {frame}",
-            "showRows": "Show rows: {frame}"
+            "showRows": "Show rows: {frame}",
+            "actions": "Actions: {title}",
+            "rowUp": "Row up",
+            "rowDown": "Row down",
+            "subrowUp": "Subrow up",
+            "subrowDown": "Subrow down",
+            "addSubrow": "Add subrow"
         },
         "sheet": {
             "open": "View program",
@@ -1777,13 +1775,6 @@
             "printHint": "In the print window, choose \"Save as PDF\" to keep a PDF file.",
             "print": "Print",
             "pic": "Person in charge (PIC)"
-        },
-        "pic": {
-            "departments": "Departments",
-            "cellGroups": "Cell groups",
-            "members": "Members",
-            "other": "Other…",
-            "otherName": "Name"
         }
     },
     "PlanCategories": {

@@ -1735,14 +1735,6 @@
             "deleteFrameText": "Khung này và mọi mục trong đó bị xóa. Không hoàn tác được.",
             "row": "dòng {n}",
             "cellLabel": "{field}, dòng {n}",
-            "moveUp": "Chuyển lên: {title}",
-            "moveSlotUp": "Đưa khung giờ lên: dòng {n}",
-            "moveSlotDown": "Đưa khung giờ xuống: dòng {n}",
-            "addInSlot": "Thêm tiết mục cùng khung giờ: dòng {n}",
-            "merge": "Gộp vào khung giờ phía trên: {title}",
-            "split": "Tách thành khung giờ riêng: {title}",
-            "moveDown": "Chuyển xuống: {title}",
-            "deleteLabel": "Xóa: {title}",
             "deleteTitle": "Xóa \"{title}\" khỏi khung chương trình?",
             "deleteText": "Dòng này bị gỡ khỏi khung chương trình. Không hoàn tác được.",
             "empty": "Chưa có khung chương trình",
@@ -1758,7 +1750,13 @@
                 "note": "Ghi chú"
             },
             "hideRows": "Thu gọn: {frame}",
-            "showRows": "Mở ra: {frame}"
+            "showRows": "Mở ra: {frame}",
+            "actions": "Thao tác: {title}",
+            "rowUp": "Đưa dòng lên",
+            "rowDown": "Đưa dòng xuống",
+            "subrowUp": "Đưa dòng phụ lên",
+            "subrowDown": "Đưa dòng phụ xuống",
+            "addSubrow": "Thêm dòng phụ"
         },
         "sheet": {
             "open": "Xem chương trình",
@@ -1777,13 +1775,6 @@
             "printHint": "Trong cửa sổ in, chọn \"Lưu thành PDF\" để lưu file PDF.",
             "print": "In",
             "pic": "Người phụ trách (PIC)"
-        },
-        "pic": {
-            "departments": "Ban ngành",
-            "cellGroups": "Nhóm nhỏ",
-            "members": "Tín hữu",
-            "other": "Khác…",
-            "otherName": "Tên"
         }
     },
     "PlanCategories": {

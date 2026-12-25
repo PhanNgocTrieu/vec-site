@@ -2,7 +2,7 @@
 -- Team (deacon …02, plans.manage) adds, changes, moves and deletes; Staff (…04, plans.view)
 -- only read.
 begin;
-select plan(28);
+select plan(26);
 
 create function pg_temp.act_as(id text) returns void language sql as $$
     select set_config('request.jwt.claims', json_build_object('sub', id, 'role', 'authenticated')::text, true);
@@ -71,10 +71,7 @@ select ok(public.move_program_item(pg_temp.item('Fake video'), true), 'a row mov
 select is(pg_temp.slots(), 'Fake video:09:00,Fake ice breaker:+,-:', 'the time stays at the top');
 select public.move_program_item(pg_temp.item('Fake video'), false, true);
 select is(pg_temp.slots(), '-:,Fake video:09:00,Fake ice breaker:+', 'the whole slot moves');
-select ok(public.merge_program_item(pg_temp.item('Fake video'), true), 'merges a row into the slot above');
-select is(pg_temp.slots(), '-:,Fake video:+,Fake ice breaker:+', 'and drops its time');
-select public.merge_program_item(pg_temp.item('Fake video'), false);
-update public.plan_program_items set start_time = '11:00' where id = pg_temp.item('Fake video');
+update public.plan_program_items set start_time = '11:00', end_time = null where id = pg_temp.item('Fake video');
 select ok(public.delete_program_item(pg_temp.item('Fake video')), 'deletes the row holding the time');
 select is(pg_temp.slots(), '-:,Fake ice breaker:11:00', 'the next row takes the time over');
 -- Back to "ice breaker, blank" for the Staff checks.

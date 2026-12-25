@@ -425,10 +425,10 @@ Lưu ý thêm mục Documents bao gồm 2 cái:
 ### Chốt 2026-12-25
 
 54. **Danh sách công việc sửa trực tiếp** như khung chương trình: cột Công việc, Hạn, PIC, Trạng thái, Việc nhỏ, Ghi chú, nút xóa; rời ô là lưu. Nút "+" thêm ngay một dòng trống; thêm subtask ngay dưới task. **Bỏ trang chi tiết task** (bấm tên công việc không mở gì nữa).
-55. **PIC** của task và của dòng khung chương trình chọn như nhau: một **ban ngành**, một **Cell Group**, **bất kỳ tín hữu đang sinh hoạt** nào, hoặc **Khác** (gõ tên, cho khách mời không có trong danh sách tín hữu). Chỉ một PIC. Tín hữu có tài khoản được chọn làm PIC của task thì tự cập nhật được task đó.
+55. **PIC** của task và của dòng khung chương trình **gõ tên trên một ô**, có gợi ý **ban ngành**, **Cell Group** và **tín hữu đang sinh hoạt**; tên gõ khác gợi ý được giữ nguyên (khách mời). Chỉ một PIC. Tín hữu có tài khoản được chọn làm PIC của task thì tự cập nhật được task đó.
 56. **Một bộ trạng thái chung** To Do / In Progress / Done cho task và subtask, cùng một ô chọn trên giao diện.
 
-57. **Khung giờ gộp nhiều tiết mục** (như ô thời gian trộn trong bảng): một khung giờ chứa một hoặc nhiều dòng; thêm tiết mục vào cùng khung giờ, gộp một dòng vào khung giờ phía trên hoặc tách ra. Sửa trực tiếp, bản chương trình, trang in và ảnh đều hiện giờ một lần cho cả khung. Cột "Item" (tiếng Anh) đổi thành **Program**; **Chi tiết** viết được nhiều dòng; cột Ghi chú hẹp hơn.
+57. **Khung giờ gộp nhiều tiết mục** (như ô thời gian trộn trong bảng): một khung giờ chứa một hoặc nhiều dòng; thêm dòng phụ (subrow) vào cùng khung giờ (không còn gộp/tách dòng). Mọi thao tác của một dòng (đưa dòng lên/xuống, đưa dòng phụ lên/xuống, thêm dòng phụ, xóa) nằm trong nút "…" cuối dòng; mỗi dòng gọn trên một hàng. Sửa trực tiếp, bản chương trình, trang in và ảnh đều hiện giờ một lần cho cả khung. Cột "Item" (tiếng Anh) đổi thành **Program**; **Chi tiết** viết được nhiều dòng; cột Ghi chú hẹp hơn.
 
 ### Chốt 2026-12-24
 
