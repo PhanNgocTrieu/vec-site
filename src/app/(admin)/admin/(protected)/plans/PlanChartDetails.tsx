@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { ProgressBar } from "@/components/admin/ProgressBar";
 import { Button } from "@/components/ui/button";
 import {
     Dialog,
@@ -26,7 +25,6 @@ export function PlanChartDetails({
     id,
     title,
     status,
-    progress,
     startsAt,
     endsAt,
     address,
@@ -38,7 +36,6 @@ export function PlanChartDetails({
     id: string;
     title: string;
     status: TaskStatus;
-    progress: number | null;
     startsAt: string;
     endsAt: string;
     address: string | null;
@@ -99,12 +96,6 @@ export function PlanChartDetails({
                     {row(t("fields.object"), object)}
                     {row(t("fields.address"), address)}
                 </dl>
-                {progress !== null && (
-                    <ProgressBar
-                        value={progress}
-                        label={t("overallLabel", { title })}
-                    />
-                )}
                 <section
                     aria-label={t("tasksTitle")}
                     className="flex flex-col gap-2"
