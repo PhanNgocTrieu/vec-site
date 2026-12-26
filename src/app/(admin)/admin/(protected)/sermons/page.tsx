@@ -47,7 +47,9 @@ export default async function SermonsPage({
             .select("sunday, title, scripture, preacher, interpreter")
             .in("sunday", sundays),
         canManage
-            ? supabase.from("leader_assignments").select("people(full_name)")
+            ? supabase
+                  .from("leader_assignments")
+                  .select("person_other, people(full_name)")
             : null,
     ]);
     if (schedule.error) throw schedule.error;
@@ -78,7 +80,9 @@ export default async function SermonsPage({
     });
     const names = [
         ...new Set(
-            (leaders?.data ?? []).flatMap((l) => l.people?.full_name ?? []),
+            (leaders?.data ?? []).flatMap(
+                (l) => l.people?.full_name ?? l.person_other ?? [],
+            ),
         ),
     ].sort((a, b) => a.localeCompare(b, locale));
 

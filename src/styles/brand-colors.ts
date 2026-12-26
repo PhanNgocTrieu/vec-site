@@ -16,3 +16,17 @@ export const adminColors = {
     line: "#dde2ee",
     surfaceMuted: "#eceff6",
 } as const;
+
+/** Org chart boxes (`--org-*` in tokens.css), for the chart image. */
+export const orgColors = {
+    red: "#9b1c2c",
+    blue: "#1d4ed8",
+    green: "#2b7420",
+    teal: "#0f766e",
+    brown: "#92400e",
+    pink: "#9d174d",
+    purple: "#6d5a86",
+    slate: "#56657a",
+    alert: "#c02a1a",
+    sky: "#24639a",
+} as const;
