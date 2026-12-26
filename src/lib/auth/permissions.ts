@@ -25,6 +25,7 @@ export type Permission =
     | "plans.manage"
     | "sermons.view"
     | "sermons.manage"
+    | "org_chart.manage"
     | "finance.view"
     | "finance.record"
     | "finance.manage_funds"

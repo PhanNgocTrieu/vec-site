@@ -75,7 +75,7 @@ Dữ liệu tài chính **không bao giờ bị xóa**: hủy kèm lý do, hoặ
 | Form          | react-hook-form + zod (schema dùng chung client/server)                          |
 | Song ngữ      | next-intl                                                                        |
 | Backend       | Supabase: Postgres với Row Level Security, Auth (email OTP, Google), Storage     |
-| Email         | Supabase Auth qua SMTP Resend (staging, production), Mailpit (local, CI)         |
+| Email         | Supabase Auth qua SMTP Gmail (production), Resend (staging), Mailpit (local, CI)         |
 | Kiểm thử      | pgTAP (RLS), Playwright + axe (e2e)                                              |
 | Hạ tầng       | Vercel (`sin1`), Supabase Singapore, GitHub Actions                              |
 

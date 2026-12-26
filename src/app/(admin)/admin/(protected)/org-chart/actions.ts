@@ -6,12 +6,12 @@ import { createClient } from "@/lib/supabase/server";
 
 export type OrgResult = { ok: true } | { ok: false };
 
-/** Which Core Team appointment looks after a department or cell group (groups.manage). */
+/** Which Core Team appointment looks after a department or cell group (org_chart.manage). */
 export async function setOverseer(
     groupId: string,
     overseerId: string,
 ): Promise<OrgResult> {
-    await requirePermission("groups.manage");
+    await requirePermission("org_chart.manage");
     const input = z
         .object({
             groupId: z.uuid(),
@@ -29,9 +29,9 @@ export async function setOverseer(
     return { ok: !error && data.length > 0 };
 }
 
-/** Saves the order of the boxes of one level (members.manage). */
+/** Saves the order of the boxes of one level (org_chart.manage). */
 export async function orderBoxes(ids: string[]): Promise<OrgResult> {
-    await requirePermission("members.manage");
+    await requirePermission("org_chart.manage");
     const input = z.array(z.uuid()).max(50).safeParse(ids);
     if (!input.success) return { ok: false };
     const supabase = await createClient();

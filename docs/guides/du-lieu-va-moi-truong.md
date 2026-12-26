@@ -32,10 +32,10 @@ Chi tiết kỹ thuật: [deployment.md](deployment.md), mục "Database product
 | Môi trường | Ai dùng | Dữ liệu | Có bản mới khi nào |
 |---|---|---|---|
 | **Local** (máy người phát triển) | người phát triển | dữ liệu giả, thêm danh sách thật nếu tự nhập để thử | khi người phát triển chạy lệnh |
-| **Staging** | tester | **danh sách tín hữu thật** + những gì tester tạo (`[TEST]`) | tự động sau mỗi lần merge vào `main` |
+| **Staging** | tester | những gì tester tạo (`[TEST]`), không có dữ liệu thật | tự động sau mỗi lần merge vào `main` |
 | **Production** | Hội Thánh | **dữ liệu thật** | tự động sau mỗi lần merge vào `main` |
 
-Ba database hoàn toàn tách nhau: xóa hay thử nghiệm ở local, staging không ảnh hưởng production. Staging dùng danh sách tín hữu thật (chủ dự án quyết định, 2026-12-26): tester đọc được, nên chỉ mời người được tin cậy ([staging-testing.md](staging-testing.md)).
+Ba database hoàn toàn tách nhau: xóa hay thử nghiệm ở local, staging không ảnh hưởng production. Không bao giờ đưa dữ liệu thật lên staging (tester đọc được).
 
 ## 4. Dữ liệu giả (seed)
 
@@ -50,7 +50,7 @@ Hệ quả cần biết: một tính năng mới lên staging bằng migration s
 | Merge vào `main` | tự động (`supabase db push` lên staging và production) | **giữ**, chỉ thêm cấu trúc mới |
 | Chuẩn bị tester trên staging | `pnpm staging:setup --testers <file>` | **giữ**, chỉ thêm/sửa tài khoản |
 | Nhập danh sách tín hữu | `pnpm import:members <file> --apply` | **giữ**, chỉ thêm người mới |
-| Đặt lại staging | `pnpm staging:setup --testers <file> --reset --no-fake-data` | **xóa hết** staging, để trống để nhập lại danh sách thật (hỏi trước) |
+| Đặt lại staging cho đợt test mới | `pnpm staging:setup --testers <file> --reset --no-fake-data` | **xóa hết** staging, để trống (hỏi trước) |
 | Đặt lại local | `pnpm db:reset` | **xóa hết** local, nạp lại dữ liệu giả |
 | Bỏ một tính năng | migration xóa bảng/cột (có chủ đích, ghi trong spec mục 9) | mất dữ liệu **của tính năng đó** |
 

@@ -6,8 +6,8 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { Button } from "@/components/ui/button";
 import { NativeSelect } from "@/components/ui/native-select";
-import { orderBoxes, setOverseer, type OrgResult } from "./actions";
-import type { GroupBox, LeaderBox } from "./data";
+import { orderBoxes, setOverseer, type OrgResult } from "../actions";
+import type { GroupBox, LeaderBox } from "../data";
 
 /** The chart's own settings: who oversees each group, and the order of the boxes. */
 export function ChartEditor({
@@ -38,13 +38,7 @@ export function ChartEditor({
     };
 
     return (
-        <section
-            aria-labelledby="org-edit"
-            className="border-line bg-surface rounded-card flex flex-col gap-4 border p-4 md:p-6"
-        >
-            <h2 id="org-edit" className="text-heading text-xl font-semibold">
-                {t("editTitle")}
-            </h2>
+        <div className="border-line bg-surface rounded-card flex flex-col gap-4 border p-4 md:p-6">
             {failed && (
                 <p
                     role="alert"
@@ -55,7 +49,7 @@ export function ChartEditor({
             )}
             {groups.length > 0 && (
                 <div className="flex flex-col gap-2">
-                    <h3 className="font-semibold">{t("overseers")}</h3>
+                    <h2 className="font-semibold">{t("overseers")}</h2>
                     <p className="text-ink-muted text-sm">
                         {t("overseersHint")}
                     </p>
@@ -95,9 +89,9 @@ export function ChartEditor({
                 .filter((l) => l.boxes.length > 1)
                 .map((level) => (
                     <div key={level.name} className="flex flex-col gap-2">
-                        <h3 className="font-semibold">
+                        <h2 className="font-semibold">
                             {t("order")}: {level.name}
-                        </h3>
+                        </h2>
                         <ul className="flex flex-wrap gap-2">
                             {level.boxes.map((b, i) => (
                                 <li
@@ -136,6 +130,6 @@ export function ChartEditor({
                         </ul>
                     </div>
                 ))}
-        </section>
+        </div>
     );
 }

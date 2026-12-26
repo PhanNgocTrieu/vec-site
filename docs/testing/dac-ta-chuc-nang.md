@@ -180,7 +180,7 @@ Trang có hai tab: **Tổng quan** và **Danh sách**.
 ### Sơ đồ tổ chức (Quản lý)
 
 - Tại `/admin/org-chart`: tự dựng từ Ban lãnh đạo, Ban ngành, Nhóm nhỏ; nút **Tải ảnh** (PNG).
-- Người quản lý (tín hữu và ban/nhóm) chọn **người Core Team phụ trách** từng ban/nhóm (đổi màu ô) và **thứ tự ô** Head Unit, Core Team. Nhân sự chỉ xem.
+- Nút **Sửa sơ đồ** mở trang riêng `/admin/org-chart/edit`: chọn **người Core Team phụ trách** từng ban/nhóm (đổi màu ô) và **thứ tự ô** Head Unit, Core Team. Chỉ Head Unit, Core Team Leader, System admin và Sub-admin thấy nút và vào được; Core Team, Leader, Personnel chỉ xem.
 - **Ban lãnh đạo**: ô Người gõ tên, có gợi ý tín hữu; nhận cả người không có trong danh sách tín hữu.
 
 ### 4.9 Tài liệu (Quản lý)
