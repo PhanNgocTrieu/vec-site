@@ -39,10 +39,17 @@ test("someone outside the member list shows on the chart and may oversee a group
         const box = chart.locator("[data-org-box]").filter({ hasText: group });
         await expect(box).toHaveAttribute("data-color", "purple");
 
+        await page.getByRole("link", { name: "Edit the chart" }).click();
+        await expect(page).toHaveURL("/admin/org-chart/edit");
         await hydrated(page, "main select");
+        const saved = page.waitForResponse(
+            (r) => r.request().method() === "POST" && r.ok(),
+        );
         await page
             .getByLabel(`Overseen by: ${group}`)
             .selectOption({ label: name });
+        await saved;
+        await page.goto("/admin/org-chart");
         await expect(box).not.toHaveAttribute("data-color", "purple");
 
         const image = await page.request.get("/admin/org-chart/image");
@@ -57,13 +64,21 @@ test("someone outside the member list shows on the chart and may oversee a group
     }
 });
 
-test("Staff read the chart but do not change it", async ({
-    page,
-    context,
-    baseURL,
-}) => {
-    await signInAs(context, fakeUsers.staffNoResponsibility, baseURL!);
-    await page.goto("/admin/org-chart");
-    await expect(page.locator("[data-org-chart]")).toContainText("Staff Team");
-    await expect(page.getByRole("combobox")).toHaveCount(0);
-});
+for (const [who, user] of [
+    ["Staff", fakeUsers.staffNoResponsibility],
+    ["Core Team", fakeUsers.deacon],
+] as const)
+    test(`${who} read the chart but do not change it`, async ({
+        page,
+        context,
+        baseURL,
+    }) => {
+        await signInAs(context, user, baseURL!);
+        await page.goto("/admin/org-chart");
+        await expect(page.locator("[data-org-chart]")).toBeVisible();
+        await expect(
+            page.locator('a[href="/admin/org-chart/edit"]'),
+        ).toHaveCount(0);
+        await page.goto("/admin/org-chart/edit");
+        await expect(page).toHaveURL("/admin/forbidden");
+    });

@@ -61,10 +61,10 @@ flowchart LR
 
 ## Sơ đồ tổ chức (`/admin/org-chart`, menu Quản lý)
 
-Tự dựng từ Ban lãnh đạo, Ban ngành, Nhóm nhỏ. Ai xem được tín hữu thì xem được.
+Tự dựng từ Ban lãnh đạo, Ban ngành, Nhóm nhỏ. Ai xem được tín hữu thì xem được. Nút **Sửa sơ đồ** chỉ hiện với Head Unit, Core Team Leader, System admin và Sub-admin.
 
 ```
-[Sửa nhân sự ở Ban lãnh đạo] [Tải ảnh]
+[Sửa sơ đồ] [Tải ảnh]
 ┌ Head Unit ───────────────────────────────┐ ┌ System ┐
 │ [Chức danh (Tên)]  [Chức danh (Tên)]     │ │ Admin  │
 ├ Core Team ───────────────────────────────┤ │ (Tên)  │
@@ -73,10 +73,6 @@ Tự dựng từ Ban lãnh đạo, Ban ngành, Nhóm nhỏ. Ai xem được tín
 │ Ban ngành [..][..]   Nhóm nhỏ [..][..]   │ │        │
 ├ The Assembly ────────────────────────────┤ │        │
 └──────────────────────────────────────────┘ └────────┘
-┌ Sửa sơ đồ (người quản lý) ───────────────┐
-│ Người phụ trách của từng ban/nhóm: [chọn] │
-│ Thứ tự các ô: [← Tên →]                   │
-└───────────────────────────────────────────┘
 ```
 
 - Cấp chưa có người thì ẩn; The Assembly và System Admin luôn hiện.
@@ -88,6 +84,20 @@ flowchart LR
     L["Ban lãnh đạo"] --> C["Sơ đồ tổ chức"]
     D["Ban ngành, Nhóm nhỏ"] --> C
     C -->|Tải ảnh| P["File PNG"]
+    C -->|Sửa sơ đồ| E["Trang Sửa sơ đồ"]
+    E -->|Sửa nhân sự ở Ban lãnh đạo| L
+```
+
+### Sửa sơ đồ (`/admin/org-chart/edit`)
+
+Trang riêng, chỉ Head Unit, Core Team Leader, System admin và Sub-admin vào được; người khác thấy trang không có quyền. Đường dẫn trên đầu trang đưa về sơ đồ. Mỗi thay đổi lưu ngay; lỗi thì hiện thông báo đỏ.
+
+```
+Sơ đồ tổ chức > Sửa sơ đồ      [Sửa nhân sự ở Ban lãnh đạo]
+┌───────────────────────────────────────────┐
+│ Người phụ trách của từng ban/nhóm: [chọn] │
+│ Thứ tự các ô: [← Tên →]                   │
+└───────────────────────────────────────────┘
 ```
 
 **Ban lãnh đạo, bổ nhiệm:** ô **Người** gõ tên (gợi ý tín hữu; tên khác là người ngoài danh sách, không có link hồ sơ), Vai trò, Chức danh, Phụ trách, Từ ngày.

@@ -32,7 +32,7 @@ select set_eq('select public.my_permissions()',
           'plans.view', 'plans.manage', 'finance.view', 'finance.record',
           'finance.manage_funds', 'finance.manage_categories', 'expense_requests.create',
           'expense_requests.review', 'documents.view', 'documents.manage',
-          'content.manage', 'sermons.view', 'sermons.manage']::text[],
+          'content.manage', 'sermons.view', 'sermons.manage', 'org_chart.manage']::text[],
     'Head Unit: everything except Settings');
 
 select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000013');
@@ -44,8 +44,8 @@ select set_eq('select public.my_permissions()',
 select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000002');
 select set_eq('select public.my_permissions()',
     (select array_agg(permission_code) from public.position_permissions
-      where position_code = 'pastoral_team'),
-    'Core Team: the same as Head Unit');
+      where position_code = 'pastoral_team' and permission_code <> 'org_chart.manage'),
+    'Core Team: the same as Head Unit, without the org chart');
 select ok(not public.has_permission('users.manage'), 'Core Team does not manage users');
 
 select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000003');

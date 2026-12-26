@@ -1,8 +1,9 @@
--- Org chart (owner, 2026-12-26): a leader is a member or a typed name; Core Team sets who
--- oversees a department; Staff only read; the System admin names are readable.
--- Accounts: deacon …02 (Core Team), staff …04.
+-- Org chart (owner, 2026-12-26): a leader is a member or a typed name; Head Unit and Core
+-- Team Leader (org_chart.manage) set who oversees a department and the order, Core Team does
+-- not; Staff only read; the System admin names are readable.
+-- Accounts: pastoral …01 (Head Unit), deacon …02 (Core Team), staff …04, coreleader …13.
 begin;
-select plan(8);
+select plan(13);
 
 create function pg_temp.act_as(id text) returns void language sql as $$
     select set_config('request.jwt.claims', json_build_object('sub', id, 'role', 'authenticated')::text, true);
@@ -24,10 +25,31 @@ select throws_ok(
     $$update public.leader_assignments set person_id = (select id from public.people limit 1)
        where id = '99999999-0000-4000-8000-0000000000e1'$$,
     '23514', null, 'not both');
+select throws_ok(
+    $$update public.groups set overseer_id = '99999999-0000-4000-8000-0000000000e1'
+       where name_en = 'Media Team'$$,
+    '42501', null, 'Core Team does not set who oversees');
+select throws_ok(
+    $$update public.leader_assignments set chart_order = 5
+       where id = '99999999-0000-4000-8000-0000000000e1'$$,
+    '42501', null, 'nor the order of the boxes');
+select lives_ok(
+    $$update public.groups set name_en = name_en where name_en = 'Media Team'$$,
+    'Core Team still edits the group');
+
+select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000013');
+select lives_ok(
+    $$update public.leader_assignments set chart_order = 5
+       where id = '99999999-0000-4000-8000-0000000000e1'$$,
+    'Core Team Leader orders the boxes');
+select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000001');
+select lives_ok(
+    $$update public.groups set overseer_id = null where name_en = 'Media Team'$$,
+    'Head Unit clears who oversees');
 update public.groups set overseer_id = '99999999-0000-4000-8000-0000000000e1'
  where name_en = 'Media Team';
 select is((select overseer_id from public.groups where name_en = 'Media Team'),
-    '99999999-0000-4000-8000-0000000000e1'::uuid, 'Core Team sets who oversees');
+    '99999999-0000-4000-8000-0000000000e1'::uuid, 'Head Unit sets who oversees');
 select ok((select count(*) from public.org_chart_admins()) >= 1, 'the System admin names are listed');
 
 select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000004');
@@ -39,7 +61,7 @@ select ok((select count(*) from public.org_chart_admins()) >= 1, 'Staff read the
 select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000002');
 delete from public.leader_assignments where id = '99999999-0000-4000-8000-0000000000e1';
 select is((select overseer_id from public.groups where name_en = 'Media Team'), null,
-    'ending the appointment clears it');
+    'Core Team ends the appointment: that clears it');
 
 select * from finish();
 rollback;
