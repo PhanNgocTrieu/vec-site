@@ -2004,6 +2004,10 @@
         "other": "Khác",
         "otherHint": "Vai trò của họ không thuộc khối nào trên sơ đồ, hoặc ban/nhóm của họ không còn hoạt động.",
         "editShort": "Sửa",
-        "move": "Chuyển sang đơn vị khác"
+        "move": "Chuyển sang đơn vị khác",
+        "leader": "Trưởng",
+        "makeGroupLeader": "Đặt làm trưởng: {name}",
+        "unmakeGroupLeader": "Bỏ trưởng: {name}",
+        "groupHint": "Ngôi sao đánh dấu trưởng của mỗi ban ngành, nhóm nhỏ; có thể nhiều người."
     }
 }

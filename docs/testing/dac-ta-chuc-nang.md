@@ -126,7 +126,7 @@ Mọi người dùng, mở bằng tên ở cuối menu hoặc thao tác nhanh tr
 
 - Đầu trang là **sơ đồ tổ chức**: Head Unit, Core Team, Ban nhân sự (ban ngành, nhóm nhỏ), Hội chúng, Quản trị hệ thống. Sơ đồ chỉ có **chức vụ, không có tên người**; các ô tự chia hàng và canh giữa. Nút **Tải ảnh** (PNG).
 - Dưới sơ đồ là **danh sách người từng đơn vị**: Head Unit, Core Team, từng ban ngành, từng nhóm nhỏ. Nút **+** thêm người (gõ tên, có gợi ý tín hữu, nhận cả người ngoài danh sách), chọn vai trò nếu khối có nhiều vai trò, chức danh, từ ngày. **Bút chì** sửa, **thùng rác** xóa (có hỏi lại; hồ sơ tín hữu vẫn còn). **Chuyển sang đơn vị khác** nằm trong popup sửa.
-- **Ngôi sao** ở Core Team đặt **Trưởng Core Team** (chỉ một người).
+- **Ngôi sao** đặt **trưởng** của đơn vị, đứng đầu danh sách, nền vàng: Core Team chỉ một người; mỗi ban ngành, nhóm nhỏ một hoặc nhiều người. Head Unit không đặt trưởng.
 - **Thứ tự** (mũi tên) và **người phụ trách** ban/nhóm (đổi màu ô): chỉ Head Unit, Core Team Leader, System admin, Sub-admin. Core Team thêm, sửa, xóa người. Leader, Personnel chỉ xem.
 - Thêm chức vụ vào một khối: nút **Vai trò của từng khối** → Thêm vai trò → chọn **Khối trên sơ đồ**.
 - Ban lãnh đạo chỉ là thông tin tổ chức, **không cho quyền** vào trang quản trị.

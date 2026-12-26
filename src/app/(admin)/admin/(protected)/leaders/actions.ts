@@ -196,6 +196,26 @@ export async function setCoreLeader(
     return { ok: await keepOneLeader(supabase, id, role) };
 }
 
+/**
+ * Marks someone as a leader of their department or cell group, or not any more
+ * (members.manage). A group may have several.
+ */
+export async function setGroupLeader(
+    id: string,
+    leader: boolean,
+): Promise<OrgResult> {
+    await requirePermission("members.manage");
+    if (!isUuid(id)) return { ok: false };
+    const supabase = await createClient();
+    const { data, error } = await supabase
+        .from("leader_assignments")
+        .update({ is_leader: leader })
+        .eq("id", id)
+        .select("id");
+    if (error) console.error("Set group leader failed:", error.code);
+    return { ok: !error && data.length > 0 };
+}
+
 /** Which Core Team appointment looks after a department or cell group (org_chart.manage). */
 export async function setOverseer(
     groupId: string,

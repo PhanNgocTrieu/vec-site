@@ -446,6 +446,7 @@ Lưu ý thêm mục Documents bao gồm 2 cái:
 66. **Sơ đồ tổ chức nằm trong trang Ban lãnh đạo** (thay quyết định 58, 60 và 65 về trang và menu riêng): sơ đồ ở trên, danh sách người của từng đơn vị ở dưới (Head Unit, Core Team, từng ban ngành, từng nhóm nhỏ), thêm và sửa ngay trong từng đơn vị. Người sửa được Ban lãnh đạo (`members.manage`, gồm Core Team) thêm, sửa, xóa người và đặt Trưởng Core Team; thứ tự và người phụ trách ban/nhóm vẫn chỉ Head Unit, Core Team Leader, System admin và Sub-admin (`org_chart.manage`).
 67. **Sơ đồ không có tên người**, cả trên trang và trong ảnh: chỉ có khối, chức vụ, ban ngành và nhóm nhỏ. Mỗi thành viên Core Team là một ô "Core Team A, B, C…".
 68. **Chức vụ của từng khối** là các vai trò ở Chức năng → Vai trò, có thêm "Khối trên sơ đồ". Có sẵn: Head Unit gồm Senior Pastor, Assistant Pastor, Co-worker Pastor; Core Team gồm Core Team Leader và Core Team. Vai trò chung "Head Unit" bỏ khi không còn ai giữ. Các ô tự chia hàng và canh giữa khi tăng số lượng.
+69. **Trưởng của từng đơn vị**: mỗi ban ngành, nhóm nhỏ đặt một hoặc nhiều trưởng bằng ngôi sao trong danh sách; Core Team chỉ một; Head Unit không đặt trưởng. Chuyển sang ban/nhóm khác thì thôi làm trưởng. Chỉ là thông tin tổ chức, không đổi quyền và không đổi vai trò trong danh sách thành viên của nhóm.
 
 ### Chốt 2026-12-24
 

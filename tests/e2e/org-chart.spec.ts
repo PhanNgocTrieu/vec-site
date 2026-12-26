@@ -137,6 +137,17 @@ test("Core Team changes the people, not their order or who oversees", async ({
         await dialog.getByRole("combobox", { name: "Người" }).fill(name);
         await dialog.getByRole("button", { name: "Lưu" }).click();
         await expect(list).toContainText(name);
+        // Leaders of a department are marked and first; there may be several.
+        const mine = list
+            .locator("[data-org-person]")
+            .filter({ hasText: name });
+        await mine
+            .getByRole("button", { name: `Đặt làm trưởng: ${name}` })
+            .click();
+        await expect(mine).toHaveAttribute("data-leader", "true");
+        await expect(mine).toContainText("Trưởng");
+        await mine.getByRole("button", { name: `Bỏ trưởng: ${name}` }).click();
+        await expect(mine).not.toHaveAttribute("data-leader", "true");
         await expect(
             page.getByRole("button", { name: /^Đưa (lên|xuống)/ }),
         ).toHaveCount(0);

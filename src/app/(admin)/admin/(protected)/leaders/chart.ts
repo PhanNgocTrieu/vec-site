@@ -47,7 +47,7 @@ export type UnitPerson = {
     position: string;
     title: string;
     startedOn: string;
-    /** The Core Team Leader. */
+    /** Leads this unit: the Core Team Leader, or a leader of the group. */
     leader: boolean;
 };
 
@@ -64,7 +64,7 @@ export type Choice = { value: string; label: string };
 export type LeaderTeam = {
     chart: OrgChartData;
     headUnit: UnitPerson[];
-    /** The leader first. */
+    /** Who leads the team, or a group, comes first. */
     coreTeam: UnitPerson[];
     departments: UnitGroup[];
     cellGroups: UnitGroup[];
@@ -86,7 +86,7 @@ export async function loadLeaderTeam(
         supabase
             .from("leader_assignments")
             .select(
-                "id, created_at, role_id, person_id, person_other, title, group_id, started_on, people(full_name)",
+                "id, created_at, role_id, person_id, person_other, title, group_id, is_leader, started_on, people(full_name)",
             )
             .order("chart_order")
             .order("created_at")
@@ -165,7 +165,15 @@ export async function loadLeaderTeam(
 
     // The lists: each person once, in the unit their role or group puts them.
     const inUse = new Set(groups.data.map((g) => g.id));
-    const person = (a: (typeof assignments.data)[number]): UnitPerson => ({
+    type Row = (typeof assignments.data)[number];
+    const unit = (rows: Row[], leads: (a: Row) => boolean): UnitPerson[] => {
+        const people = rows.map((a) => person(a, leads(a)));
+        return [
+            ...people.filter((p) => p.leader),
+            ...people.filter((p) => !p.leader),
+        ];
+    };
+    const person = (a: Row, leader: boolean): UnitPerson => ({
         id: a.id,
         personId: a.person_id,
         name: a.people?.full_name ?? a.person_other ?? "",
@@ -173,7 +181,7 @@ export async function loadLeaderTeam(
         position: position.get(a.id) ?? "",
         title: a.title ?? "",
         startedOn: a.started_on ?? "",
-        leader: levels.get(a.role_id) === "core_leader",
+        leader,
     });
     const groupUnits = (kind: string): UnitGroup[] =>
         groups.data
@@ -182,9 +190,10 @@ export async function loadLeaderTeam(
                 id: g.id,
                 name: pick(g),
                 overseerId: g.overseer_id ?? "",
-                people: assignments.data
-                    .filter((a) => a.group_id === g.id)
-                    .map(person),
+                people: unit(
+                    assignments.data.filter((a) => a.group_id === g.id),
+                    (a) => a.is_leader,
+                ),
             }));
     const choices = (...at: (string | null)[]): Choice[] =>
         at.flatMap(rolesAt).map((r) => ({ value: r.id, label: pick(r) }));
@@ -199,10 +208,12 @@ export async function loadLeaderTeam(
             departments: groupBoxes("ministry"),
             cellGroups: groupBoxes("small_group"),
         },
-        headUnit: rowsAt("head_unit").map(person),
-        coreTeam: [...rowsAt("core_leader"), ...rowsAt("core_team")].map(
-            person,
+        headUnit: rowsAt("head_unit").map((a) => person(a, false)),
+        coreTeam: unit(
+            [...rowsAt("core_leader"), ...rowsAt("core_team")],
+            (a) => levels.get(a.role_id) === "core_leader",
         ),
+
         departments: groupUnits("ministry"),
         cellGroups: groupUnits("small_group"),
         other: assignments.data
@@ -212,7 +223,7 @@ export async function loadLeaderTeam(
                         levels.get(a.role_id) ?? "",
                     ) && !inUse.has(a.group_id ?? ""),
             )
-            .map(person),
+            .map((a) => person(a, false)),
         positions: {
             head_unit: choices("head_unit"),
             core_team: choices("core_team", "core_leader"),

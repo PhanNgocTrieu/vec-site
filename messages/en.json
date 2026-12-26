@@ -2004,6 +2004,10 @@
         "other": "Others",
         "otherHint": "Their role has no block on the chart, or their department or cell group is no longer in use.",
         "editShort": "Edit",
-        "move": "Move to another unit"
+        "move": "Move to another unit",
+        "leader": "Leader",
+        "makeGroupLeader": "Make leader: {name}",
+        "unmakeGroupLeader": "No longer leader: {name}",
+        "groupHint": "The star marks who leads each department or cell group; there can be more than one."
     }
 }
