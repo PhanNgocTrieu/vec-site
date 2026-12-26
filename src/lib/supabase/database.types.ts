@@ -94,6 +94,7 @@ export type Database = {
             };
             church_roles: {
                 Row: {
+                    chart_level: string | null;
                     created_at: string;
                     description_en: string | null;
                     description_vi: string | null;
@@ -105,6 +106,7 @@ export type Database = {
                 };
                 ComputedFields: never;
                 Insert: {
+                    chart_level?: string | null;
                     created_at?: string;
                     description_en?: string | null;
                     description_vi?: string | null;
@@ -115,6 +117,7 @@ export type Database = {
                     updated_at?: string;
                 };
                 Update: {
+                    chart_level?: string | null;
                     created_at?: string;
                     description_en?: string | null;
                     description_vi?: string | null;
@@ -572,6 +575,7 @@ export type Database = {
                     meeting_weekday: number | null;
                     name_en: string | null;
                     name_vi: string | null;
+                    overseer_id: string | null;
                     updated_at: string;
                 };
                 ComputedFields: never;
@@ -586,6 +590,7 @@ export type Database = {
                     meeting_weekday?: number | null;
                     name_en?: string | null;
                     name_vi?: string | null;
+                    overseer_id?: string | null;
                     updated_at?: string;
                 };
                 Update: {
@@ -599,16 +604,27 @@ export type Database = {
                     meeting_weekday?: number | null;
                     name_en?: string | null;
                     name_vi?: string | null;
+                    overseer_id?: string | null;
                     updated_at?: string;
                 };
-                Relationships: [];
+                Relationships: [
+                    {
+                        foreignKeyName: "groups_overseer_id_fkey";
+                        columns: ["overseer_id"];
+                        isOneToOne: false;
+                        referencedRelation: "leader_assignments";
+                        referencedColumns: ["id"];
+                    },
+                ];
             };
             leader_assignments: {
                 Row: {
+                    chart_order: number;
                     created_at: string;
                     group_id: string | null;
                     id: string;
-                    person_id: string;
+                    person_id: string | null;
+                    person_other: string | null;
                     role_id: string;
                     started_on: string | null;
                     title: string | null;
@@ -616,20 +632,24 @@ export type Database = {
                 };
                 ComputedFields: never;
                 Insert: {
+                    chart_order?: number;
                     created_at?: string;
                     group_id?: string | null;
                     id?: string;
-                    person_id: string;
+                    person_id?: string | null;
+                    person_other?: string | null;
                     role_id: string;
                     started_on?: string | null;
                     title?: string | null;
                     updated_at?: string;
                 };
                 Update: {
+                    chart_order?: number;
                     created_at?: string;
                     group_id?: string | null;
                     id?: string;
-                    person_id?: string;
+                    person_id?: string | null;
+                    person_other?: string | null;
                     role_id?: string;
                     started_on?: string | null;
                     title?: string | null;
@@ -1862,6 +1882,10 @@ export type Database = {
             };
             my_person_id: { Args: Record<PropertyKey, never>; Returns: string };
             normalize_phone: { Args: { value: string }; Returns: string };
+            org_chart_admins: {
+                Args: Record<PropertyKey, never>;
+                Returns: string[];
+            };
             pay_expense_request: {
                 Args: {
                     p_account_id: string;

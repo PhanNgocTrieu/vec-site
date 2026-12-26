@@ -43,4 +43,4 @@ export async function groupChoices(
 }
 
 export const LEADER_COLUMNS =
-    "id, role_id, person_id, title, group_id, started_on, people(full_name), groups(name_en, name_vi)";
+    "id, role_id, person_id, person_other, title, group_id, started_on, people(full_name), groups!leader_assignments_group_id_fkey(name_en, name_vi)";

@@ -58,3 +58,36 @@ flowchart LR
     A --> L
     L -->|Bấm một người| D["Trang bổ nhiệm: Sửa, Đưa ra khỏi Ban lãnh đạo (hỏi lại)"]
 ```
+
+## Sơ đồ tổ chức (`/admin/org-chart`, menu Quản lý)
+
+Tự dựng từ Ban lãnh đạo, Ban ngành, Nhóm nhỏ. Ai xem được tín hữu thì xem được.
+
+```
+[Sửa nhân sự ở Ban lãnh đạo] [Tải ảnh]
+┌ Head Unit ───────────────────────────────┐ ┌ System ┐
+│ [Chức danh (Tên)]  [Chức danh (Tên)]     │ │ Admin  │
+├ Core Team ───────────────────────────────┤ │ (Tên)  │
+│ [Core Team] [Core Team Leader] [Core Team]│ │        │
+├ Ban nhân sự ─────────────────────────────┤ │        │
+│ Ban ngành [..][..]   Nhóm nhỏ [..][..]   │ │        │
+├ The Assembly ────────────────────────────┤ │        │
+└──────────────────────────────────────────┘ └────────┘
+┌ Sửa sơ đồ (người quản lý) ───────────────┐
+│ Người phụ trách của từng ban/nhóm: [chọn] │
+│ Thứ tự các ô: [← Tên →]                   │
+└───────────────────────────────────────────┘
+```
+
+- Cấp chưa có người thì ẩn; The Assembly và System Admin luôn hiện.
+- Màu ô ban/nhóm theo người Core Team phụ trách; chưa chọn thì màu tím.
+- Ô trên sơ đồ lấy chức danh của bổ nhiệm, không có thì lấy tên vai trò.
+
+```mermaid
+flowchart LR
+    L["Ban lãnh đạo"] --> C["Sơ đồ tổ chức"]
+    D["Ban ngành, Nhóm nhỏ"] --> C
+    C -->|Tải ảnh| P["File PNG"]
+```
+
+**Ban lãnh đạo, bổ nhiệm:** ô **Người** gõ tên (gợi ý tín hữu; tên khác là người ngoài danh sách, không có link hồ sơ), Vai trò, Chức danh, Phụ trách, Từ ngày.

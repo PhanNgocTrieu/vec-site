@@ -30,11 +30,8 @@ test("a role is added, a member appointed, edited and taken off; a role in use s
     try {
         // Management → Leader team: appoint a member to it.
         await page.goto("/admin/leaders");
-        const picker = page.getByRole("region", { name: "Appoint a member" });
-        await picker.getByLabel("Find a person").fill("Minh Khang");
-        await picker.getByRole("button", { name: "Find" }).click();
-        await picker.getByRole("button", { name: /Nguyễn Minh Khang/ }).click();
-        const form = picker.getByRole("form", { name: "Appointment" });
+        const form = page.getByRole("form", { name: "Appointment" });
+        await form.getByLabel("Person").fill("Nguyễn Minh Khang");
         await form.getByLabel("Role").selectOption({ label: role });
         await form.getByLabel("Title").fill("Fake helper");
         await form
@@ -109,9 +106,9 @@ test("Staff read the leader team and the roles in Vietnamese, without changing t
     await expect(
         page.getByRole("heading", { level: 1, name: "Ban lãnh đạo" }),
     ).toBeVisible();
-    await expect(page.getByRole("region", { name: "Core Team" })).toContainText(
-        "Nguyễn Văn An",
-    );
+    await expect(
+        page.getByRole("region", { name: "Core Team", exact: true }),
+    ).toContainText("Nguyễn Văn An");
     await expect(
         page.getByRole("region", { name: "Bổ nhiệm tín hữu" }),
     ).toHaveCount(0);

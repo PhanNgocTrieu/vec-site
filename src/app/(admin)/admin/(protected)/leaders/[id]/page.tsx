@@ -9,6 +9,7 @@ import { createClient } from "@/lib/supabase/server";
 import { removeLeader } from "../actions";
 import { groupChoices, LEADER_COLUMNS, loadRoles } from "../data";
 import { LeaderForm } from "../LeaderForm";
+import { picOptions } from "../../plans/pic-options";
 
 // Admin pages render per request (see the admin layout).
 export const instant = false;
@@ -29,7 +30,7 @@ export default async function LeaderPage({
     const locale = await getLocale();
 
     const supabase = await createClient();
-    const [{ data: leader, error }, roles, groups] = await Promise.all([
+    const [{ data: leader, error }, roles, groups, pics] = await Promise.all([
         supabase
             .from("leader_assignments")
             .select(LEADER_COLUMNS)
@@ -37,10 +38,11 @@ export default async function LeaderPage({
             .maybeSingle(),
         loadRoles(supabase, locale),
         groupChoices(supabase, locale),
+        picOptions(supabase, locale),
     ]);
     if (error) throw error;
     if (!leader) notFound();
-    const name = leader.people?.full_name ?? "";
+    const name = leader.people?.full_name ?? leader.person_other ?? "";
 
     return (
         <section className="flex flex-col gap-6">
@@ -50,9 +52,11 @@ export default async function LeaderPage({
             />
             <LeaderForm
                 leaderId={leader.id}
+                members={pics.members.map((m) => m.label)}
                 roles={roles.map((r) => ({ value: r.id, label: r.name }))}
                 groups={groups}
                 defaults={{
+                    person: name,
                     roleId: leader.role_id,
                     title: leader.title ?? "",
                     groupId: leader.group_id ?? "",

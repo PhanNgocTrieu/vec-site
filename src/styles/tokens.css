@@ -129,6 +129,18 @@
  * dark mode of the same tokens.
  */
 :root.admin-theme {
+    /* Org chart boxes, white text on each (at least 4.5:1); same in dark mode. */
+    --org-red: #9b1c2c;
+    --org-blue: #1d4ed8;
+    --org-green: #2b7420;
+    --org-teal: #0f766e;
+    --org-brown: #92400e;
+    --org-pink: #9d174d;
+    --org-purple: #6d5a86;
+    --org-slate: #56657a;
+    --org-alert: #c02a1a;
+    --org-sky: #24639a;
+
     --navy: #1b2a4e; /* the logo navy; white text 14:1 */
     --navy-strong: #111b36;
     --gold: #e0a326; /* the logo gold, accent fill; navy text on it (6.5:1) */

@@ -32,7 +32,15 @@ export const roleColumns = (v: z.output<typeof roleSchema>) => ({
     sort_order: Number(v.sortOrder),
 });
 
+export const LEADER_NAME_MAX = 120;
+
 export const leaderSchema = z.object({
+    /** Typed: a member picked from the suggestions, or any other name. */
+    person: z
+        .string()
+        .trim()
+        .min(1, "personRequired")
+        .max(LEADER_NAME_MAX, "tooLong"),
     roleId: z.uuid("roleRequired"),
     title: z.string().trim().max(LEADER_TITLE_MAX, "tooLong"),
     groupId: z.union([z.literal(""), z.uuid()]),
