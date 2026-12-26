@@ -189,7 +189,7 @@
     E --&gt;|Người khác vừa sửa| X["Báo xung đột, giữ nội dung đã nhập, link tải lại"]
     P --&gt;|"[+] ở khung Cột mốc"| MS["Popup thêm cột mốc"]</pre>
 <h4 id="h18">Danh sách</h4>
-<ul><li>Cột: Họ tên, Điện thoại, Email, Nhóm, <strong>Trung tín</strong> (nhãn Có / Không, "—" khi chưa điền), <strong>Đồng ý</strong> (nhãn Đã xác nhận / Chưa xác nhận). Điện thoại: các cột thành dòng trong thẻ. Mặc định chỉ người <strong>đang sinh hoạt</strong>.</li><li><strong>Tìm</strong> theo tên, điện thoại, email (gõ không dấu được). <strong>Lọc thêm</strong>: Đức tin, Sinh hoạt, Giới tính, Nhóm, chỉ người chưa xác nhận đồng ý. Phân trang. Bộ lọc nằm trên địa chỉ trang (chia sẻ được, nút Back giữ bộ lọc).</li><li>Đầu trang (người quản lý): nút <strong>Xuất Excel</strong> tải toàn bộ danh sách, không theo bộ lọc, cả người đã chuyển đi hay đã qua đời; nút <strong>Thêm người</strong>.</li><li>Mỗi tài khoản admin luôn có một người trong danh sách: trùng email thì gắn với người có sẵn, chưa có thì tự thêm (chỉ tên và email).</li></ul>
+<ul><li>Cột: Họ tên, Điện thoại, Email, Nhóm, <strong>Trung tín</strong> (nhãn Có / Không, "—" khi chưa điền), <strong>Đồng ý</strong> (nhãn Đã xác nhận / Chưa xác nhận). Điện thoại: các cột thành dòng trong thẻ. Mặc định chỉ người <strong>đang sinh hoạt</strong>.</li><li><strong>Khung tìm</strong>, từ trên xuống: ô <strong>Tìm</strong> (tên, điện thoại, email; gõ không dấu được; tự tìm khi ngừng gõ) → năm ô lọc <strong>Nhóm, Đức tin, Sinh hoạt, Giới tính, Đồng ý</strong>, chọn là lọc ngay, ô đang lọc có nền vàng → hàng chữ cái <strong>Tất cả, A–Z</strong> theo chữ đầu của tên gọi (Nguyễn Văn An: A), chữ không có ai thì mờ → <strong>Bỏ lọc</strong> khi đang lọc. Điện thoại: các ô lọc gập sau nút <strong>Bộ lọc (số ô đang lọc)</strong>. Bộ lọc nằm trên địa chỉ trang (chia sẻ được, nút Back giữ bộ lọc). Phân trang.</li><li>Người quản lý thấy nút <strong>Xác nhận</strong> cạnh nhãn Chưa xác nhận: bấm là đổi thành Đã xác nhận với ngày hôm nay, không hỏi lại (bỏ được ở trang Sửa).</li><li>Đầu trang (người quản lý): nút <strong>Xuất Excel</strong> tải toàn bộ danh sách, không theo bộ lọc, cả người đã chuyển đi hay đã qua đời; nút <strong>Thêm người</strong>.</li><li>Mỗi tài khoản admin luôn có một người trong danh sách: trùng email thì gắn với người có sẵn, chưa có thì tự thêm (chỉ tên và email).</li></ul>
 <h4 id="h19">Thêm / sửa người (trang biểu mẫu)</h4>
 <p>Cùng 6 nhóm với khung Thông tin của hồ sơ, từ trên xuống: <strong>Thông tin cá nhân</strong> (Họ tên*, Tên gọi khác, Giới tính, Ngày sinh, Dân tộc, Hôn nhân, Ngày kết hôn) → <strong>Liên hệ</strong> (Điện thoại, Email) → <strong>Địa chỉ</strong> (Địa chỉ, Thôn, Xã, Huyện, Tỉnh) → <strong>Đời sống hội thánh</strong> (Đức tin*, Sinh hoạt, Báp-têm, Trung tín, Ngày tham gia Vision, Hội thánh trước đây) → <strong>Học vấn và công việc</strong> (Trường, Chuyên ngành, Nghề nghiệp) → <strong>Khác</strong> (Ghi chú, ô đồng ý cung cấp thông tin) → nút Lưu. Mỗi nhóm có tiêu đề và đường kẻ phía trên; hai cột trên máy tính, một cột trên điện thoại.</p>
 <p>Đổi Sinh hoạt sang "Đã chuyển đi / Đã qua đời" khi người đó còn trong nhóm: hiện lời nhắc tên các nhóm ngay trong nhóm Đời sống hội thánh (không tự gỡ).</p>
@@ -220,14 +220,21 @@
     D["Ban ngành, Nhóm nhỏ"] --&gt; C
     C --&gt;|Tải ảnh| P["File PNG"]
     C --&gt;|Sửa sơ đồ| E["Trang Sửa sơ đồ"]
-    E --&gt;|Sửa nhân sự ở Ban lãnh đạo| L</pre>
+    E --&gt;|Thêm, sửa, xóa người| L</pre>
 <h4 id="h23">Sửa sơ đồ (<code>/admin/org-chart/edit</code>)</h4>
 <p>Trang riêng, chỉ Head Unit, Core Team Leader, System admin và Sub-admin vào được; người khác thấy trang không có quyền. Đường dẫn trên đầu trang đưa về sơ đồ. Mỗi thay đổi lưu ngay; lỗi thì hiện thông báo đỏ.</p>
-<pre class="block"><code>Sơ đồ tổ chức &gt; Sửa sơ đồ      [Sửa nhân sự ở Ban lãnh đạo]
-┌───────────────────────────────────────────┐
-│ Người phụ trách của từng ban/nhóm: [chọn] │
-│ Thứ tự các ô: [← Tên →]                   │
-└───────────────────────────────────────────┘</code></pre>
+<pre class="block"><code>Sơ đồ tổ chức &gt; Sửa sơ đồ      [Vai trò, ngày bắt đầu ở Ban lãnh đạo]
+┌ Head Unit          [+] ┐ ┌ Core Team              [+] ┐
+│ Tên            ↑ ↓ ✎ 🗑 │ │ ★ Tên (Trưởng, nền vàng) ✎ 🗑│
+│ Chức danh              │ │ ☆ Tên              ↑ ↓ ✎ 🗑 │
+└────────────────────────┘ └────────────────────────────┘
+Ban ngành
+┌ Tên ban            [+] ┐ ┌ Tên ban                [+] ┐
+│ Người phụ trách [chọn] │ │ Người phụ trách [chọn]     │
+│ Tên            ↑ ↓ ✎ 🗑 │ │ Chưa có ai.                │
+└────────────────────────┘ └────────────────────────────┘
+Nhóm nhỏ: như Ban ngành</code></pre>
+<ul><li><strong>[+]</strong> và <strong>[✎]</strong> mở popup: <strong>Người</strong> (gõ tên, gợi ý tín hữu, nhận tên ngoài danh sách), <strong>Chức danh</strong> (không bắt buộc). <strong>[🗑]</strong> hỏi lại; hồ sơ tín hữu vẫn còn.</li><li><strong>Ngôi sao</strong> ở Core Team: bấm để đặt Trưởng Core Team, người trước đó về lại thành viên; bấm lần nữa để bỏ. Không đổi quyền đăng nhập.</li><li>Mũi tên chỉ hiện khi danh sách có từ hai người; Trưởng Core Team luôn ở giữa sơ đồ nên không có mũi tên.</li></ul>
 <p><strong>Ban lãnh đạo, bổ nhiệm:</strong> ô <strong>Người</strong> gõ tên (gợi ý tín hữu; tên khác là người ngoài danh sách, không có link hồ sơ), Vai trò, Chức danh, Phụ trách, Từ ngày.</p>
 </section>
 <section id="f-chuong-trinh">

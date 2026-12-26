@@ -438,6 +438,9 @@ Lưu ý thêm mục Documents bao gồm 2 cái:
 60. **Sửa sơ đồ tổ chức** ở trang riêng (nút **Sửa sơ đồ**), chỉ Head Unit, Core Team Leader, System admin và Sub-admin (quyền `org_chart.manage`; database tự chặn). Core Team chỉ xem sơ đồ, vẫn sửa Ban lãnh đạo, ban ngành và nhóm nhỏ như cũ.
 61. **Mỗi người dùng admin luôn có tên trong Members** (2026-12-26). Khi mời một người: có tín hữu trùng **email** thì gắn tài khoản với người đó; chưa có thì tự thêm một hồ sơ chỉ gồm tên và email, các ô khác để trống. Sau này thêm hoặc nhập Excel một tín hữu có email đó, tài khoản tự chuyển sang hồ sơ thật và hồ sơ tạm mất đi. Nhiều tín hữu chung một email: chọn người trùng tên, không có thì System admin tự gắn. **Tên của tài khoản là tên của tín hữu**: chỉ sửa ở hồ sơ hoặc ở "Thông tin của tôi". Xóa người dùng không xóa hồ sơ tín hữu.
 62. **Xuất Excel** ở Members (2026-12-26): toàn bộ danh sách (cả người đã chuyển đi, đã qua đời), cùng tiêu đề cột với file nhập nên nhập lại được; không có ghi chú riêng. Chỉ người có quyền sửa tín hữu (`members.manage`) xuất được.
+63. **Tìm và lọc Members** (2026-12-26): một ô tìm, năm ô lọc áp dụng ngay khi chọn (không có nút Lọc), và **hàng chữ cái A–Z** theo chữ đầu của tên gọi (chữ cuối trong họ tên, Đ tính là D); chữ không có ai thì mờ.
+64. **Xác nhận đồng ý ngay trên danh sách** (2026-12-26): người có quyền sửa tín hữu bấm **Xác nhận** ở dòng chưa xác nhận, ghi ngày hôm đó. Bỏ xác nhận ở trang Sửa.
+65. **Trang Sửa sơ đồ là các danh sách người** (2026-12-26): Head Unit, Core Team (gồm Trưởng Core Team, đánh dấu bằng ngôi sao, chỉ một người), từng ban ngành và nhóm nhỏ. Mỗi danh sách thêm (gõ tên), sửa, xóa, đổi thứ tự tại chỗ. Dữ liệu vẫn là Ban lãnh đạo; không đổi quyền đăng nhập của ai.
 
 ### Chốt 2026-12-24
 

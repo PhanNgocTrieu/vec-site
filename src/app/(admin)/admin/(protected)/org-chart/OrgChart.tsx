@@ -126,7 +126,9 @@ export async function OrgChart({ chart }: { chart: OrgChartData }) {
                                                 key={x.id}
                                                 color={FILL[x.color]}
                                                 title={x.name}
-                                                names={x.leaders}
+                                                names={x.leaders.map(
+                                                    (l) => l.name,
+                                                )}
                                                 className="min-w-0"
                                             />
                                         ))}

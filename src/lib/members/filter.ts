@@ -1,4 +1,4 @@
-// People list filters. They live in the URL (?q=&faith=…&page=) so a filtered
+// People list filters. They live in the URL (?q=&faith=…&initial=&page=) so a filtered
 // list can be shared and the back button works. Unknown or malformed values are dropped.
 
 export const FAITHS = ["believer", "non_believer"] as const;
@@ -21,6 +21,8 @@ export type PeopleFilters = {
     gender?: (typeof GENDERS)[number];
     group?: string;
     unconfirmed?: true;
+    /** First letter of the given name (A-Z, no accents). */
+    initial?: string;
     page?: number;
 };
 
@@ -43,6 +45,7 @@ export function parsePeopleFilters(
     const q = one(params.q)?.trim().slice(0, MAX_QUERY);
     const group = one(params.group);
     const page = Number(one(params.page));
+    const initial = one(params.initial)?.toUpperCase();
     const filters: PeopleFilters = {
         q: q || undefined,
         faith: pick(one(params.faith), FAITHS),
@@ -50,6 +53,7 @@ export function parsePeopleFilters(
         gender: pick(one(params.gender), GENDERS),
         group: group && known.groups.includes(group) ? group : undefined,
         unconfirmed: one(params.unconfirmed) === "1" ? true : undefined,
+        initial: /^[A-Z]$/.test(initial ?? "") ? initial : undefined,
         page: Number.isInteger(page) && page > 1 ? page : undefined,
     };
     return Object.fromEntries(
@@ -72,6 +76,7 @@ export function searchArgs(f: PeopleFilters) {
         gender: f.gender,
         group_id: f.group,
         unconfirmed: f.unconfirmed ?? false,
+        initial: f.initial,
         page: f.page ?? 1,
         page_size: PEOPLE_PAGE_SIZE,
     };

@@ -289,9 +289,7 @@
         "count": "{count, plural, =0 {Không có ai} other {# người}}",
         "search": "Tìm",
         "searchPlaceholder": "Họ tên, số điện thoại hoặc email (gõ không dấu cũng được)",
-        "moreFilters": "Lọc thêm",
         "all": "Tất cả",
-        "apply": "Lọc",
         "clear": "Bỏ lọc",
         "activityAll": "Mọi người",
         "filters": {
@@ -299,7 +297,10 @@
             "activity": "Sinh hoạt",
             "gender": "Giới tính",
             "group": "Nhóm",
-            "unconfirmed": "Chỉ người chưa xác nhận đồng ý"
+            "anyFaith": "Mọi đức tin",
+            "anyGender": "Mọi giới tính",
+            "anyGroup": "Mọi nhóm",
+            "anyConsent": "Mọi trạng thái đồng ý"
         },
         "faith": {
             "believer": "Tín hữu",
@@ -469,7 +470,14 @@
             "faithfulYes": "Có",
             "faithfulNo": "Không",
             "consentYes": "Đã xác nhận",
-            "consentNo": "Chưa xác nhận"
+            "consentNo": "Chưa xác nhận",
+            "confirm": "Xác nhận",
+            "confirmLabel": "Xác nhận đồng ý: {name}"
+        },
+        "filterButton": "{count, plural, =0 {Bộ lọc} other {Bộ lọc (#)}}",
+        "letters": {
+            "label": "Theo chữ cái đầu của tên",
+            "hint": "Chữ cái đầu của tên gọi, tức chữ cuối trong họ tên (Nguyễn Văn An: chữ A)."
         }
     },
     "PersonPicker": {
@@ -1970,16 +1978,33 @@
         "assembly": "Hội chúng",
         "systemAdmin": "Quản trị hệ thống",
         "image": "Tải ảnh",
-        "peopleLink": "Sửa nhân sự ở Ban lãnh đạo",
+        "peopleLink": "Vai trò, ngày bắt đầu ở Ban lãnh đạo",
         "editTitle": "Sửa sơ đồ",
-        "editIntro": "Thay đổi được lưu ngay và hiện trên sơ đồ.",
-        "overseers": "Ai phụ trách từng ban ngành và nhóm nhỏ",
-        "overseersHint": "Màu đi theo người phụ trách.",
+        "editIntro": "Thêm, sửa hoặc xóa người ngay tại đây. Mỗi thay đổi được lưu ngay và hiện trên sơ đồ.",
         "overseerLabel": "Người phụ trách: {name}",
         "none": "-",
-        "order": "Thứ tự các ô",
-        "left": "Chuyển sang trái: {name}",
-        "right": "Chuyển sang phải: {name}",
-        "failed": "Không lưu được. Vui lòng thử lại."
+        "failed": "Không lưu được. Vui lòng thử lại.",
+        "coreHint": "Ngôi sao đánh dấu Trưởng Core Team, nằm giữa hàng trên sơ đồ.",
+        "overseer": "Người phụ trách",
+        "empty": "Chưa có ai.",
+        "leader": "Trưởng Core Team",
+        "makeLeader": "Đặt làm Trưởng Core Team: {name}",
+        "unmakeLeader": "Bỏ Trưởng Core Team: {name}",
+        "up": "Đưa lên: {name}",
+        "down": "Đưa xuống: {name}",
+        "add": "Thêm người: {list}",
+        "edit": "Sửa: {name}",
+        "remove": "Xóa: {name}",
+        "person": "Người",
+        "personHint": "Chọn tín hữu trong gợi ý, hoặc gõ tên bất kỳ.",
+        "personRequired": "Hãy nhập tên.",
+        "position": "Chức danh (không bắt buộc)",
+        "positionHint": "Hiện trên sơ đồ, ví dụ \"Mục sư quản nhiệm\".",
+        "save": "Lưu",
+        "close": "Đóng",
+        "cancel": "Hủy",
+        "removeTitle": "Xóa {name} khỏi {list}?",
+        "removeText": "Ô của người này không còn trên sơ đồ. Nếu là tín hữu, hồ sơ tín hữu vẫn còn.",
+        "removeConfirm": "Xóa"
     }
 }

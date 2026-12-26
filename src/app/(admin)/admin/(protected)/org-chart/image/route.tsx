@@ -188,7 +188,9 @@ export async function GET() {
                                                     g.id,
                                                     orgColors[g.color],
                                                     g.name,
-                                                    g.leaders,
+                                                    g.leaders.map(
+                                                        (l) => l.name,
+                                                    ),
                                                     boxW,
                                                 ),
                                             )}
