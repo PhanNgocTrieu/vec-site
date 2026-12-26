@@ -90,7 +90,7 @@ pnpm bootstrap:admin <email> "<Họ tên>" --position pastoral_team --locale vi 
 - Email chỉ nhập lúc chạy, không lưu ở đâu trong repo. Chức vụ bắt buộc chọn: `pastoral_team`, `deacon`, `leader` hoặc `staff`.
 - Dùng ngoặc kép thẳng `"..."`, không dùng ngoặc cong `“...”`.
 - Với project trên cloud, script in ra host đích và bắt gõ lại host đó để xác nhận.
-- Người được tạo vào `<địa chỉ trang>/admin/login`, nhận mã 6 số qua email. Khi Resend còn ở chế độ thử (chưa có tên miền), email chỉ tới được hộp thư của chủ tài khoản Resend.
+- Người được tạo vào `<địa chỉ trang>/admin/login`, nhận mã 6 số qua email. Production gửi qua Gmail của Hội Thánh (mục 5) nên tới được mọi người; staging còn dùng Resend ở chế độ thử (chưa có tên miền), email chỉ tới được hộp thư của chủ tài khoản Resend.
 
 ### Kiểm tra không có dữ liệu giả
 
@@ -108,9 +108,9 @@ pnpm check:no-fake-data --env-file .env.production.local
 | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Authentication → Sign In / Providers | Tắt **Allow new users to sign up**. Email: bật Confirm email, **tắt Secure email change** (đổi email chỉ cần mã gửi tới địa chỉ mới), **OTP length 6** (mặc định trên cloud là 8: trang đăng nhập chỉ nhận 6 số), **OTP expiry 600**             |
 | Providers → Google                  | Bật, Client ID và secret từ Google Cloud. Google Cloud: thêm redirect URI `https://<project>.supabase.co/auth/v1/callback`                                                                                                                      |
-| Authentication → SMTP               | Resend: host `smtp.resend.com`, port `465`, user `resend`, password là API key Resend                                                                                                                                                          |
+| Authentication → SMTP               | Production (từ 2026-12-26): host `smtp.gmail.com`, port `465`, user và sender là Gmail của Hội Thánh, password là App Password của chính Gmail đó (16 ký tự, bỏ dấu cách; cần bật xác minh 2 bước). Lỗi `535` trong log Auth là sai App Password. Staging: Resend, host `smtp.resend.com`, port `465`, user `resend`, password là API key Resend                                                                                                                                                          |
 | Authentication → Email Templates    | Dán tiêu đề và nội dung **Invite user**, **Magic Link** và **Change Email Address** từ [`supabase/templates/`](../../supabase/templates/); tiêu đề lấy trong `supabase/config.jsonc` (`auth.email.template`). Sửa file trong repo trước rồi dán lại |
-| Authentication → URL Configuration  | Site URL là địa chỉ của môi trường (email mời dẫn tới `{Site URL}/admin/login`). Redirect URLs: production `<địa chỉ production>/**`; staging `https://vec-site-*-trieus-projects-e9bb4e96.vercel.app/**` (mọi bản preview)                     |
+| Authentication → URL Configuration  | Site URL là địa chỉ của môi trường, không để mặc định `http://localhost:3000` (email mời dẫn tới `{Site URL}/admin/login`). Redirect URLs: production `<địa chỉ production>/**`; staging `https://vec-site-*-trieus-projects-e9bb4e96.vercel.app/**` (mọi bản preview)                     |
 
 ## 6. Checklist kiểm tra đăng nhập
 
