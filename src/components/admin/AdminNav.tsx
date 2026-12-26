@@ -25,7 +25,6 @@ import {
     Tags,
     UserStar,
     Users,
-    Network,
     UsersRound,
     type LucideIcon,
 } from "lucide-react";
@@ -53,7 +52,6 @@ const ICONS: Record<NavKey, LucideIcon> = {
     dashboard: LayoutDashboard,
     people: Contact,
     leaders: UserStar,
-    orgChart: Network,
     finance: PiggyBank,
     departments: Building2,
     plans: ChartGantt,

@@ -1,9 +1,10 @@
 -- Org chart (owner, 2026-12-26): a leader is a member or a typed name; Head Unit and Core
 -- Team Leader (org_chart.manage) set who oversees a department and the order, Core Team does
 -- not; Staff only read; the System admin names are readable.
+-- Head Unit is made of positions; a new person goes to the end of the list.
 -- Accounts: pastoral …01 (Head Unit), deacon …02 (Core Team), staff …04, coreleader …13.
 begin;
-select plan(13);
+select plan(16);
 
 create function pg_temp.act_as(id text) returns void language sql as $$
     select set_config('request.jwt.claims', json_build_object('sub', id, 'role', 'authenticated')::text, true);
@@ -18,6 +19,17 @@ select lives_ok(
     $$insert into public.leader_assignments (id, role_id, person_other)
       values ('99999999-0000-4000-8000-0000000000e1', pg_temp.role_id(), 'Fake Guest Leader')$$,
     'Core Team appoints someone outside the member list');
+select is(
+    (select chart_order from public.leader_assignments where id = '99999999-0000-4000-8000-0000000000e1'),
+    (select max(chart_order) from public.leader_assignments), 'they go to the end of the list');
+select throws_ok(
+    $$insert into public.leader_assignments (role_id, person_other, chart_order)
+      values (pg_temp.role_id(), 'Fake Guest Two', 1)$$,
+    '42501', null, 'Core Team does not choose the place of a new person');
+select is(
+    (select count(*) from public.church_roles where chart_level = 'head_unit'
+        and name_en in ('Senior Pastor', 'Assistant Pastor', 'Co-worker Pastor')),
+    3::bigint, 'Head Unit has its three positions');
 select throws_ok(
     $$insert into public.leader_assignments (role_id) values (pg_temp.role_id())$$,
     '23514', null, 'a leader has a member or a name');

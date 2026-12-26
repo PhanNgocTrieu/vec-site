@@ -19,6 +19,7 @@ export const adminColors = {
 
 /** Org chart boxes (`--org-*` in tokens.css), for the chart image. */
 export const orgColors = {
+    gold: "#856404",
     red: "#9b1c2c",
     blue: "#1d4ed8",
     green: "#2b7420",

@@ -7,6 +7,15 @@ export const ROLE_NAME_MAX = 80;
 export const ROLE_DESCRIPTION_MAX = 1000;
 export const LEADER_TITLE_MAX = 120;
 
+/** Where a role sits on the org chart (church_roles.chart_level); "": nowhere. */
+export const CHART_LEVELS = [
+    "head_unit",
+    "core_leader",
+    "core_team",
+    "department",
+    "cell_group",
+] as const;
+
 export const roleSchema = z
     .object({
         nameEn: z.string().trim().max(ROLE_NAME_MAX, "tooLong"),
@@ -17,6 +26,7 @@ export const roleSchema = z
             .string()
             .trim()
             .regex(/^\d{1,4}$/, "sortOrder"),
+        chartLevel: z.enum(["", ...CHART_LEVELS]),
     })
     .refine((v) => v.nameEn !== "" || v.nameVi !== "", {
         message: "nameRequired",
@@ -30,6 +40,7 @@ export const roleColumns = (v: z.output<typeof roleSchema>) => ({
     description_en: v.descriptionEn || null,
     description_vi: v.descriptionVi || null,
     sort_order: Number(v.sortOrder),
+    chart_level: v.chartLevel || null,
 });
 
 export const LEADER_NAME_MAX = 120;
@@ -55,5 +66,15 @@ export const leaderColumns = (v: z.output<typeof leaderSchema>) => ({
     role_id: v.roleId,
     title: v.title || null,
     group_id: v.groupId || null,
+    started_on: v.startedOn || null,
+});
+
+/** A person in a unit of the leader team page: the unit itself says the group. */
+export const unitPersonSchema = leaderSchema.omit({ groupId: true });
+export type UnitPersonInput = z.input<typeof unitPersonSchema>;
+
+export const unitPersonColumns = (v: z.output<typeof unitPersonSchema>) => ({
+    role_id: v.roleId,
+    title: v.title || null,
     started_on: v.startedOn || null,
 });
