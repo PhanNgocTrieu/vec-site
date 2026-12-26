@@ -12,6 +12,7 @@ flowchart TD
     DUP -->|Có| W["Hiện danh sách có thể trùng"]
     W -->|Vẫn tạo mới| L2
     W -->|Bấm tên| P
+    L -->|Xuất Excel| X1["File tin-huu-ngày.xlsx"]
     L -->|Bấm tên| P["Hồ sơ"]
     P -->|Sửa| E["Trang Sửa"]
     E -->|Lưu| P2["Về hồ sơ: Đã lưu"]
@@ -23,7 +24,8 @@ flowchart TD
 
 - Cột: Họ tên, Điện thoại, Email, Nhóm, **Trung tín** (nhãn Có / Không, "—" khi chưa điền), **Đồng ý** (nhãn Đã xác nhận / Chưa xác nhận). Điện thoại: các cột thành dòng trong thẻ. Mặc định chỉ người **đang sinh hoạt**.
 - **Tìm** theo tên, điện thoại, email (gõ không dấu được). **Lọc thêm**: Đức tin, Sinh hoạt, Giới tính, Nhóm, chỉ người chưa xác nhận đồng ý. Phân trang. Bộ lọc nằm trên địa chỉ trang (chia sẻ được, nút Back giữ bộ lọc).
-- Nút **Thêm người** ở đầu trang (người quản lý).
+- Đầu trang (người quản lý): nút **Xuất Excel** tải toàn bộ danh sách, không theo bộ lọc, cả người đã chuyển đi hay đã qua đời; nút **Thêm người**.
+- Mỗi tài khoản admin luôn có một người trong danh sách: trùng email thì gắn với người có sẵn, chưa có thì tự thêm (chỉ tên và email).
 
 ### Thêm / sửa người (trang biểu mẫu)
 
@@ -43,7 +45,7 @@ Cùng 6 nhóm với khung Thông tin của hồ sơ, từ trên xuống: **Thôn
    - **Học vấn và công việc**: trường đại học/cao đẳng, chuyên ngành, nghề nghiệp.
    - **Khác**: ghi chú, xác nhận đồng ý, tài khoản admin.
 2. **Cột mốc**: danh sách (mới nhất trước; dòng không có ngày ở cuối). [+] mở popup: Cột mốc* (tự gõ), Ngày. Mỗi dòng [✎] (popup) và [Xóa]. Người chỉ xem không thấy nút.
-3. **Tài khoản admin** (Quản trị hệ thống, Quản trị viên phụ): gắn/gỡ một tài khoản admin vào hồ sơ.
+3. **Tài khoản admin** (Quản trị hệ thống, Quản trị viên phụ): gắn/gỡ một tài khoản admin vào hồ sơ. Danh sách chọn gồm các tài khoản chưa gắn với hồ sơ thật. Gắn xong, tài khoản lấy tên của người này và hồ sơ tạm của tài khoản mất đi; gỡ thì tài khoản có lại một hồ sơ tạm (tên, email).
 4. **Nhóm**: các nhóm đang tham gia và vai trò, bấm để mở nhóm.
 
 Không xóa hồ sơ trên giao diện. Nhập danh sách Excel không có màn hình (lệnh `pnpm import:members`, [hướng dẫn](../guides/nhap-danh-sach-tin-huu.md)).

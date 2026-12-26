@@ -141,6 +141,9 @@ export function InviteForm({
                     {...invalid("email")}
                     {...register("email")}
                 />
+                <p className="text-muted-foreground text-sm">
+                    {t("emailHint")}
+                </p>
                 {fieldError("email")}
             </div>
 

@@ -23,7 +23,8 @@ select lives_ok(
 select is(
     (select row(full_name, position_code)::text from public.profiles
       where id = 'aaaaaaaa-0000-4000-8000-000000000004'),
-    row('Fake Renamed', 'deacon')::text, 'name trimmed, position changed');
+    row('Fake Staff No Responsibility', 'deacon')::text,
+    'position changed; the name stays the member''s');
 select is(
     (select array_agg(responsibility_code) from public.user_responsibilities
       where user_id = 'aaaaaaaa-0000-4000-8000-000000000004'),

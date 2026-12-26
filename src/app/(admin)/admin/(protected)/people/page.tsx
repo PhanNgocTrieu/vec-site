@@ -3,7 +3,7 @@ import { NativeSelect } from "@/components/ui/native-select";
 import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { Suspense } from "react";
-import { Contact, UserPlus } from "lucide-react";
+import { Contact, Download, UserPlus } from "lucide-react";
 import {
     DataTableCard,
     RowCard,
@@ -69,7 +69,7 @@ async function PeopleList({
     canAdd,
 }: {
     params: Record<string, string | string[] | undefined>;
-    /** members.manage: the add button. Editing opens from the profile. */
+    /** members.manage: the add and export buttons. Editing opens from the profile. */
     canAdd: boolean;
 }) {
     const t = await getTranslations("Members");
@@ -181,12 +181,21 @@ async function PeopleList({
                 }
                 actions={
                     canAdd && (
-                        <Button asChild>
-                            <Link href="/admin/people/new">
-                                <UserPlus aria-hidden />
-                                {t("addButton")}
-                            </Link>
-                        </Button>
+                        <>
+                            {/* A plain link: a file, not a page to navigate to. */}
+                            <Button asChild variant="outline">
+                                <a href="/admin/people/export" download>
+                                    <Download aria-hidden />
+                                    {t("exportButton")}
+                                </a>
+                            </Button>
+                            <Button asChild>
+                                <Link href="/admin/people/new">
+                                    <UserPlus aria-hidden />
+                                    {t("addButton")}
+                                </Link>
+                            </Button>
+                        </>
                     )
                 }
             />

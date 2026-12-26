@@ -1,6 +1,6 @@
 "use server";
 
-import { saveOwnProfile } from "@/lib/auth/account";
+import { saveOwnLocale } from "@/lib/auth/account";
 import { requireActiveUser } from "@/lib/auth/permissions";
 import { createClient } from "@/lib/supabase/server";
 import { AVATAR_BUCKET, AVATAR_MAX_BYTES } from "@/lib/users/avatar";
@@ -20,7 +20,7 @@ import {
 
 export type UpdateAccountResult = { ok: true } | { ok: false };
 
-/** Saves my name and language. Checked again here: the browser's validation is a convenience. */
+/** Saves my language. Checked again here: the browser's validation is a convenience. */
 export async function updateAccount(
     input: AccountInput,
 ): Promise<UpdateAccountResult> {
@@ -28,11 +28,7 @@ export async function updateAccount(
     const parsed = accountSchema.safeParse(input);
     if (!parsed.success) return { ok: false };
 
-    const { fullName, locale } = parsed.data;
-    await saveOwnProfile(user, {
-        fullName,
-        ...(locale !== user.profile.locale && { locale }),
-    });
+    await saveOwnLocale(user, parsed.data.locale);
     return { ok: true };
 }
 

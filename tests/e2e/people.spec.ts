@@ -1,14 +1,32 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { fakeUsers } from "@fake-data/fixtures/users";
+import { queryLocal } from "./helpers/db";
 import { signInAs } from "./helpers/supabase-session";
 
 // The people list (spec-structure.md 3.2): everyone with members.view reads it, Staff
-// included. Seed: fake-data/seed/03-members.sql (13 active people) and 04-groups.sql.
+// included. Seed: fake-data/seed/03-members.sql and 04-groups.sql, plus one person
+// per admin account without a member (01-users.sql).
 test.skip(!process.env.SUPABASE_SECRET_KEY, "needs Supabase local");
 
 const names = (page: Page) =>
     page.locator("[data-person]:visible [data-person-name]");
+
+/**
+ * The page counts the people in the database. Other tests add and remove accounts, and with
+ * them members, at the same time: count again until both agree.
+ */
+async function expectCount(page: Page, unit: string, where = "true") {
+    await expect(async () => {
+        const [{ n }] = queryLocal<{ n: number }>(
+            `select count(*)::int as n from public.people where ${where}`,
+        );
+        await page.reload();
+        await expect(page.getByRole("status")).toHaveText(`${n} ${unit}`, {
+            timeout: 2_000,
+        });
+    }).toPass({ timeout: 45_000 });
+}
 
 async function seriousViolations(page: Page) {
     const results = await new AxeBuilder({ page })
@@ -27,7 +45,7 @@ test("Staff search without accents and filter", async ({
     await signInAs(context, fakeUsers.secretary, baseURL!);
     await page.goto("/admin/people");
     await expect(page.getByRole("heading", { name: "Members" })).toBeVisible();
-    await expect(page.getByRole("status")).toHaveText("13 people");
+    await expectCount(page, "people", "activity = 'active'");
 
     // Typing updates the URL after a pause; no button needed.
     await page.getByLabel("Search").fill("nguyen van");
@@ -55,7 +73,7 @@ test("Staff search without accents and filter", async ({
 
     // Moved away and deceased people only appear when asked for.
     await page.goto("/admin/people?activity=all");
-    await expect(page.getByRole("status")).toHaveText("15 people");
+    await expectCount(page, "people");
     await page.getByRole("link", { name: "Clear filters" }).click();
     await expect(page).toHaveURL(/\/admin\/people$/);
 });
@@ -68,7 +86,7 @@ test("the list follows the reader's language", async ({
     await signInAs(context, fakeUsers.treasurer, baseURL!);
     await page.goto("/admin/people");
     await expect(page.getByRole("heading", { name: "Tín hữu" })).toBeVisible();
-    await expect(page.getByRole("status")).toHaveText("13 người");
+    await expectCount(page, "người", "activity = 'active'");
     expect(await seriousViolations(page)).toEqual([]);
 });
 

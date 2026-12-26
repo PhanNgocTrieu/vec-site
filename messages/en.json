@@ -128,7 +128,6 @@
     "Account": {
         "title": "Personal information",
         "settingsHeading": "Account settings",
-        "fullName": "Full name",
         "language": "Language",
         "languageHint": "Used for the admin area and for emails we send you, on every device.",
         "save": "Save",
@@ -139,8 +138,6 @@
         "none": "None",
         "managedByAdmin": "Your position and responsibilities are changed by the church administrator.",
         "errors": {
-            "nameRequired": "Enter your name.",
-            "nameTooLong": "The name is too long (at most 120 characters).",
             "failed": "Could not save. Please try again."
         },
         "emailChange": {
@@ -233,6 +230,7 @@
         "intro": "The person receives an email to sign in. They appear in the list as Invited until they sign in for the first time.",
         "fullName": "Full name",
         "email": "Email",
+        "emailHint": "If a member already has this email, the account is linked to them and takes their name. Otherwise the person is added to Members.",
         "language": "Language",
         "languageHint": "For the invitation email and the admin area. They can change it later.",
         "position": "Position",
@@ -260,7 +258,7 @@
         "invitedAt": "Invited",
         "activatedAt": "First sign-in",
         "editHeading": "Access",
-        "fullName": "Full name",
+        "nameFromMember": "The name and personal details come from <link>their member record</link>.",
         "position": "Position",
         "positionHint": "Decides what they can do, together with responsibilities. Changing the position keeps the responsibilities.",
         "responsibilities": "Responsibilities",
@@ -272,8 +270,6 @@
         "confirmText": "Their account is deleted: they cannot sign in any more. Records they made stay, without their name. This cannot be undone; to let them back, invite them again.",
         "cancel": "Cancel",
         "errors": {
-            "nameRequired": "Enter the name.",
-            "nameTooLong": "The name is too long (at most 120 characters).",
             "positionRequired": "Choose a position.",
             "invalid": "Some fields are not valid. Check the form and try again.",
             "notFound": "This user is no longer in the list.",
@@ -352,6 +348,7 @@
         "next": "Next →",
         "pageOf": "Page {page} of {pages}",
         "addButton": "Add person",
+        "exportButton": "Export Excel",
         "addTitle": "Add a person",
         "requiredHint": "Fields marked * are required.",
         "choose": "Choose…",
@@ -596,7 +593,7 @@
         "linkedTo": "Linked to the account {name}.",
         "unlink": "Unlink",
         "unlinkTitle": "Unlink this account?",
-        "unlinkBody": "The account {account} will no longer be linked to {person}. If it leads groups, it stops seeing them.",
+        "unlinkBody": "The account {account} will no longer be linked to {person}: it gets a new member record of its own, with only its name and email. If it leads groups, it stops seeing them.",
         "cancel": "Cancel",
         "noneFree": "Every admin account is already linked to a person.",
         "choose": "Link an admin account",

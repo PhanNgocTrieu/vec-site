@@ -21,17 +21,17 @@ async function endRevokedSession(supabase: Client): Promise<never> {
 }
 
 /**
- * Saves the signed-in user's own name and/or admin language, acting as that user (RLS and
- * the profile guard allow exactly these two columns; the audit log records the change).
- * A new language also goes to the cookie (login page) and to user_metadata.locale, which
- * Supabase emails read (plan section 9, S1.2). Server actions only (it may sign out).
+ * Saves the signed-in user's own admin language, acting as that user (RLS and the profile
+ * guard allow it; the audit log records the change). It also goes to the cookie (login
+ * page) and to user_metadata.locale, which Supabase emails read (plan section 9, S1.2).
+ * Server actions only (it may sign out).
  *
  * The session is checked with Supabase Auth first, so a revoked session saves nothing
  * (004 T036); the language goes to Auth before the profile for the same reason.
  */
-export async function saveOwnProfile(
+export async function saveOwnLocale(
     user: ActiveUser,
-    changes: { fullName?: string; locale?: Locale },
+    locale: Locale,
 ): Promise<void> {
     const supabase = await createClient();
     const { error: sessionError } = await supabase.auth.getUser();
@@ -39,31 +39,22 @@ export async function saveOwnProfile(
         await endRevokedSession(supabase);
     if (sessionError) throw sessionError;
 
-    if (changes.locale !== undefined) {
-        const { error: metadataError } = await supabase.auth.updateUser({
-            data: { locale: changes.locale },
-        });
-        if (isAuthSessionMissingError(metadataError))
-            await endRevokedSession(supabase);
-        if (metadataError) throw metadataError;
-    }
+    const { error: metadataError } = await supabase.auth.updateUser({
+        data: { locale },
+    });
+    if (isAuthSessionMissingError(metadataError))
+        await endRevokedSession(supabase);
+    if (metadataError) throw metadataError;
 
     const { error } = await supabase
         .from("profiles")
-        .update({
-            ...(changes.fullName !== undefined && {
-                full_name: changes.fullName,
-            }),
-            ...(changes.locale !== undefined && { locale: changes.locale }),
-        })
+        .update({ locale })
         .eq("id", user.id);
     if (error) throw error;
 
-    if (changes.locale !== undefined) {
-        (await cookies()).set(LOCALE_COOKIE, changes.locale, {
-            path: "/",
-            maxAge: 60 * 60 * 24 * 365,
-            sameSite: "lax",
-        });
-    }
+    (await cookies()).set(LOCALE_COOKIE, locale, {
+        path: "/",
+        maxAge: 60 * 60 * 24 * 365,
+        sameSite: "lax",
+    });
 }

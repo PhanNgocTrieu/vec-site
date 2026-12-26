@@ -5,15 +5,13 @@ import { queryLocal } from "./helpers/db";
 import { signInAs } from "./helpers/supabase-session";
 import { createTestUser, deleteTestUser } from "./helpers/test-users";
 
-// System admin links an admin account to a person record: the user then edits their own
-// details on /admin/account. Exclusive: it adds a person and an account, removed
+// Every account has a member record: one made from the account until System admin links it
+// to the real member; the user then edits that record on /admin/account. Exclusive: it adds a person and an account, removed
 // afterwards ("Fake T015").
 test.skip(!process.env.SUPABASE_SECRET_KEY, "needs Supabase local");
 
 const tag = Math.random().toString(36).slice(2, 8);
 const PERSON = `Fake T015 Person ${tag}`;
-const NOT_LINKED =
-    "Your account is not linked to a person in the church list yet, so there are no details to edit here. Ask the System admin to link it.";
 
 test("System admin links an account to a person; others cannot link", async ({
     browser,
@@ -28,11 +26,14 @@ test("System admin links an account to a person; others cannot link", async ({
     const userContext = await browser.newContext();
     const other = await browser.newContext();
     try {
-        // Not linked yet: no details to edit.
+        // Matched no member: the record made from the account.
         const userPage = await userContext.newPage();
         await signInAs(userContext, { email, id: account }, baseURL!);
         await userPage.goto("/admin/account");
-        await expect(userPage.getByText(NOT_LINKED)).toBeVisible();
+        const myName = userPage
+            .getByRole("region", { name: "My details" })
+            .getByLabel("Full name");
+        await expect(myName).toHaveValue("Test Person");
 
         // System admin links the account on the profile.
         const page = await admin.newPage();
@@ -43,9 +44,15 @@ test("System admin links an account to a person; others cannot link", async ({
             .getByLabel("Link an admin account")
             .selectOption({ value: account });
         await section.getByRole("button", { name: "Link" }).click();
+        // The account takes the member's name; the record made from it is gone.
         await expect(section.locator("[data-linked-account]")).toHaveText(
-            "Linked to the account Test Person.",
+            `Linked to the account ${PERSON}.`,
         );
+        expect(
+            queryLocal(
+                `select full_name, email from public.people where email = '${email}'`,
+            ),
+        ).toEqual([{ full_name: PERSON, email }]);
         await expect(
             page.getByRole("region", { name: "Information", exact: true }),
         ).toContainText("Has an admin account");
@@ -58,11 +65,8 @@ test("System admin links an account to a person; others cannot link", async ({
 
         // The user now edits their own details.
         await userPage.goto("/admin/account");
-        await expect(
-            userPage
-                .getByRole("region", { name: "My details" })
-                .getByLabel("Full name"),
-        ).toHaveValue(PERSON);
+        await expect(myName).toHaveValue(PERSON);
+        await expect(userPage.getByRole("banner")).toContainText(PERSON);
 
         // Head Unit sees the profile but no link section.
         const otherPage = await other.newPage();
@@ -90,8 +94,12 @@ test("System admin links an account to a person; others cannot link", async ({
                 .getByRole("region", { name: "Admin account" })
                 .getByLabel("Link an admin account"),
         ).toBeVisible();
-        await userPage.goto("/admin/account");
-        await expect(userPage.getByText(NOT_LINKED)).toBeVisible();
+        // The account has a record of its own again.
+        expect(
+            queryLocal(
+                `select from_account from public.people where profile_id = '${account}' and id <> '${person}'`,
+            ),
+        ).toEqual([{ from_account: true }]);
     } finally {
         queryLocal(
             `delete from public.people where id = '${person}' returning id`,

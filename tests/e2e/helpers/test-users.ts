@@ -39,10 +39,20 @@ export async function findUserId(email: string): Promise<string | undefined> {
     return users.find((u) => u.email === email)?.id;
 }
 
+/** Deletes the account and the member record the database created from it. */
 export async function deleteTestUser(email: string): Promise<void> {
     const { url, headers } = env();
+    await fetch(
+        `${url}/rest/v1/people?email=eq.${encodeURIComponent(email)}&from_account=is.true`,
+        { method: "DELETE", headers },
+    );
     const id = await findUserId(email);
     if (id) {
+        // By account too: a test may have changed the account's email.
+        await fetch(
+            `${url}/rest/v1/people?profile_id=eq.${id}&from_account=is.true`,
+            { method: "DELETE", headers },
+        );
         await fetch(`${url}/auth/v1/admin/users/${id}`, {
             method: "DELETE",
             headers,

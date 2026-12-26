@@ -42,7 +42,11 @@ test("a new responsibility changes the person's menu at their next page load", a
         page.getByRole("heading", { name: "Test Person" }),
     ).toBeVisible();
     await expect(page.getByLabel("Position")).toHaveValue("leader");
-    await page.getByLabel("Full name").fill("Test Person Edited");
+    // The name comes from the member record, linked here; this form does not change it.
+    await expect(page.getByLabel("Full name")).toHaveCount(0);
+    await expect(
+        page.getByRole("link", { name: "their member record" }),
+    ).toHaveAttribute("href", /^\/admin\/people\/[0-9a-f-]{36}$/);
     // Personnel (code staff), not Deacon: users.spec.ts checks the exact list of Deacons.
     await page.getByLabel("Position").selectOption({ label: "Personnel" });
     await page.getByLabel("System admin").check();
@@ -50,9 +54,6 @@ test("a new responsibility changes the person's menu at their next page load", a
     await expect(page.getByRole("main").getByRole("status")).toHaveText(
         /^Saved\./,
     );
-    await expect(
-        page.getByRole("heading", { name: "Test Person Edited" }),
-    ).toBeVisible();
 
     // Their open page still shows the old menu; the next load shows the new one.
     await theirPage.reload();
@@ -126,7 +127,7 @@ test("removing a user ends their session; they can no longer sign in", async ({
 
     // Their next action signs them out.
     await theirPage.getByLabel("Full name").fill("Should Not Save");
-    await theirPage.getByRole("button", { name: "Save" }).click();
+    await theirPage.getByRole("button", { name: "Save my details" }).click();
     await expect(theirPage).toHaveURL(/\/admin\/login\?error=not_invited$/);
     await theirPage.goto("/admin");
     await expect(theirPage).toHaveURL(/\/admin\/login$/);
@@ -138,6 +139,8 @@ test("removing a user ends their session; they can no longer sign in", async ({
            and action = 'delete'`,
     );
     expect(removed).toEqual([{ actor_id: fakeUsers.sysadmin.id }]);
+    // Their member record stays when the account goes; remove it here.
+    await deleteTestUser(email);
     await theirs.close();
 });
 
@@ -171,17 +174,8 @@ test("the list opens the edit page, which shows the current assignments", async 
     await expect(form.getByLabel("System admin")).not.toBeChecked();
 });
 
-test("validation and unknown users", async ({ page, context, baseURL }) => {
+test("unknown users", async ({ page, context, baseURL }) => {
     await signInAs(context, fakeUsers.sysadmin, baseURL!);
-    await page.goto(`/admin/users/${fakeUsers.leader.id}`);
-    await page.getByLabel("Full name").fill("   ");
-    await page.getByRole("button", { name: "Save changes" }).click();
-    await expect(page.getByText("Enter the name.")).toBeVisible();
-    await expect(page.getByLabel("Full name")).toHaveAttribute(
-        "aria-invalid",
-        "true",
-    );
-
     for (const id of ["not-a-uuid", "aaaaaaaa-0000-4000-8000-0000000000ff"]) {
         // The admin page streams, so a production build answers 200 with noindex, not
         // 404 (Next streaming guide, "The HTTP contract"); the dev server answers 404.
@@ -203,7 +197,7 @@ for (const key of ["pastoral", "deacon"] as const) {
         await signInAs(context, fakeUsers[key], baseURL!);
         await page.goto(`/admin/users/${fakeUsers.leader.id}`);
         await expect(page).toHaveURL(/\/admin\/forbidden$/);
-        await expect(page.getByLabel("Full name")).toHaveCount(0);
+        await expect(page.getByLabel("Position")).toHaveCount(0);
     });
 }
 
@@ -222,7 +216,7 @@ test.describe("as sub-admin", () => {
         await page.goto(`/admin/users/${id}`);
         await expect(page.getByLabel("Quản trị viên phụ")).toBeVisible();
         await expect(page.getByLabel("Quản trị hệ thống")).toHaveCount(0);
-        await page.getByLabel("Họ tên").fill("Test Person Edited");
+        await page.getByLabel("Quản trị viên phụ").check();
         await page.getByRole("button", { name: "Lưu thay đổi" }).click();
         await expect(page.getByRole("main").getByRole("status")).toHaveText(
             /^Đã lưu/,
@@ -235,6 +229,7 @@ test.describe("as sub-admin", () => {
             .click();
         await expect(page).toHaveURL(/\/admin\/users$/);
         expect(await profileStatus(id)).toBeUndefined();
+        await deleteTestUser(email);
     });
 
     test("a System admin's page is read-only", async ({ page }) => {
@@ -242,7 +237,7 @@ test.describe("as sub-admin", () => {
         await expect(page.getByRole("note")).toContainText(
             "Chỉ Quản trị hệ thống mới sửa hoặc xóa được tài khoản này.",
         );
-        await expect(page.getByLabel("Họ tên")).toHaveCount(0);
+        await expect(page.getByLabel("Chức vụ")).toHaveCount(0);
         await expect(
             page.getByRole("button", { name: "Xóa người dùng" }),
         ).toHaveCount(0);

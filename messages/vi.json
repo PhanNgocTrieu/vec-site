@@ -128,7 +128,6 @@
     "Account": {
         "title": "Thông tin cá nhân",
         "settingsHeading": "Thiết lập tài khoản",
-        "fullName": "Họ tên",
         "language": "Ngôn ngữ",
         "languageHint": "Dùng cho trang quản lý và email gửi cho bạn, trên mọi thiết bị.",
         "save": "Lưu",
@@ -139,8 +138,6 @@
         "none": "Không có",
         "managedByAdmin": "Chức vụ và nhiệm vụ của bạn do người quản trị của Hội Thánh thay đổi.",
         "errors": {
-            "nameRequired": "Hãy nhập họ tên.",
-            "nameTooLong": "Họ tên quá dài (tối đa 120 ký tự).",
             "failed": "Không lưu được. Hãy thử lại."
         },
         "emailChange": {
@@ -233,6 +230,7 @@
         "intro": "Người được mời sẽ nhận email để đăng nhập. Họ hiện trong danh sách với trạng thái Đã mời cho đến lần đăng nhập đầu tiên.",
         "fullName": "Họ tên",
         "email": "Email",
+        "emailHint": "Nếu đã có tín hữu dùng email này, tài khoản được gắn với người đó và lấy tên của họ. Nếu chưa có, hệ thống tự thêm người này vào danh sách Tín hữu.",
         "language": "Ngôn ngữ",
         "languageHint": "Dùng cho email mời và trang quản lý. Người đó có thể đổi sau.",
         "position": "Chức vụ",
@@ -260,7 +258,7 @@
         "invitedAt": "Được mời",
         "activatedAt": "Đăng nhập lần đầu",
         "editHeading": "Quyền truy cập",
-        "fullName": "Họ tên",
+        "nameFromMember": "Tên và thông tin cá nhân lấy từ <link>hồ sơ tín hữu</link> của người này.",
         "position": "Chức vụ",
         "positionHint": "Cùng với nhiệm vụ, quyết định người đó làm được gì. Đổi chức vụ không làm mất các nhiệm vụ đang giao.",
         "responsibilities": "Nhiệm vụ",
@@ -272,8 +270,6 @@
         "confirmText": "Tài khoản bị xóa: người này không đăng nhập được nữa. Các bản ghi họ đã tạo vẫn còn, không ghi tên họ. Không hoàn tác được; muốn cho vào lại thì mời lại.",
         "cancel": "Hủy",
         "errors": {
-            "nameRequired": "Hãy nhập họ tên.",
-            "nameTooLong": "Họ tên quá dài (tối đa 120 ký tự).",
             "positionRequired": "Hãy chọn chức vụ.",
             "invalid": "Có trường chưa hợp lệ. Hãy kiểm tra lại form.",
             "notFound": "Người dùng này không còn trong danh sách.",
@@ -352,6 +348,7 @@
         "next": "Sau →",
         "pageOf": "Trang {page}/{pages}",
         "addButton": "Thêm người",
+        "exportButton": "Xuất Excel",
         "addTitle": "Thêm người",
         "requiredHint": "Ô có dấu * là bắt buộc.",
         "choose": "Chọn…",
@@ -596,7 +593,7 @@
         "linkedTo": "Đã gắn với tài khoản {name}.",
         "unlink": "Gỡ gắn",
         "unlinkTitle": "Gỡ gắn tài khoản này?",
-        "unlinkBody": "Tài khoản {account} sẽ không còn gắn với {person}. Nếu đang là Trưởng/Phó nhóm, tài khoản sẽ không còn thấy nhóm đó.",
+        "unlinkBody": "Tài khoản {account} sẽ không còn gắn với {person} mà có một hồ sơ tín hữu mới của riêng nó, chỉ gồm tên và email. Nếu đang là Trưởng/Phó nhóm, tài khoản sẽ không còn thấy nhóm đó.",
         "cancel": "Hủy",
         "noneFree": "Mọi tài khoản admin đều đã gắn với một hồ sơ.",
         "choose": "Gắn một tài khoản admin",

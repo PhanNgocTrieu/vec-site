@@ -3,6 +3,13 @@
 -- Fixed UUIDs so tests can reference them:
 --   people     bbbbbbbb-0000-4000-8000-0000000000NN
 
+-- Each fake account got a member record of its own when 01-users.sql added it (migration
+-- account_person). The four below have a full record instead; the other nine keep theirs.
+delete from public.people where profile_id in (
+    'aaaaaaaa-0000-4000-8000-000000000002', 'aaaaaaaa-0000-4000-8000-000000000003',
+    'aaaaaaaa-0000-4000-8000-000000000006', 'aaaaaaaa-0000-4000-8000-000000000013'
+);
+
 insert into public.people (
     id, full_name, other_name, gender, birth_date, phone, email,
     faith, activity, consent_on, profile_id
