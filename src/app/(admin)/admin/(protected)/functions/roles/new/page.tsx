@@ -1,3 +1,4 @@
+import { FreshForm } from "@/components/admin/FreshForm";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { PageHeader } from "@/components/admin/PageHeader";
@@ -22,15 +23,17 @@ export default async function NewRolePage() {
                 title={t("addTitle")}
                 crumbs={[{ label: t("title"), href: "/admin/functions/roles" }]}
             />
-            <RoleForm
-                defaults={{
-                    nameEn: "",
-                    nameVi: "",
-                    descriptionEn: "",
-                    descriptionVi: "",
-                    sortOrder: "100",
-                }}
-            />
+            <FreshForm>
+                <RoleForm
+                    defaults={{
+                        nameEn: "",
+                        nameVi: "",
+                        descriptionEn: "",
+                        descriptionVi: "",
+                        sortOrder: "100",
+                    }}
+                />
+            </FreshForm>
         </section>
     );
 }

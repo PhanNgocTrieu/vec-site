@@ -1,3 +1,4 @@
+import { FreshForm } from "@/components/admin/FreshForm";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -52,23 +53,25 @@ export default async function EditPlanPage({
                     },
                 ]}
             />
-            <PlanForm
-                planId={plan.id}
-                categories={categories}
-                pics={pics}
-                defaults={{
-                    title: plan.title,
-                    description: plan.description ?? "",
-                    situation: plan.situation ?? "",
-                    goal: plan.goal ?? "",
-                    address: plan.address ?? "",
-                    object: plan.object ?? "",
-                    categoryId: plan.category_id ?? "",
-                    picId: plan.pic_id ?? "",
-                    startsAt: toTimeInput(plan.starts_at),
-                    endsAt: toTimeInput(plan.ends_at),
-                }}
-            />
+            <FreshForm>
+                <PlanForm
+                    planId={plan.id}
+                    categories={categories}
+                    pics={pics}
+                    defaults={{
+                        title: plan.title,
+                        description: plan.description ?? "",
+                        situation: plan.situation ?? "",
+                        goal: plan.goal ?? "",
+                        address: plan.address ?? "",
+                        object: plan.object ?? "",
+                        categoryId: plan.category_id ?? "",
+                        picId: plan.pic_id ?? "",
+                        startsAt: toTimeInput(plan.starts_at),
+                        endsAt: toTimeInput(plan.ends_at),
+                    }}
+                />
+            </FreshForm>
         </section>
     );
 }

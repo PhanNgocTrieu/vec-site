@@ -1,3 +1,4 @@
+import { FreshForm } from "@/components/admin/FreshForm";
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -43,16 +44,20 @@ export default async function InvitePage() {
                 crumbs={[{ label: tUsers("title"), href: "/admin/users" }]}
                 description={t("intro")}
             />
-            <InviteForm
-                positions={positions.data!.sort(bySortOrder).map((p) => ({
-                    value: p.code,
-                    label: name(p),
-                }))}
-                responsibilities={responsibilities
-                    .data!.sort(bySortOrder)
-                    .filter((r) => canManageAdmins || r.code !== SYSTEM_ADMIN)
-                    .map((r) => ({ value: r.code, label: name(r) }))}
-            />
+            <FreshForm>
+                <InviteForm
+                    positions={positions.data!.sort(bySortOrder).map((p) => ({
+                        value: p.code,
+                        label: name(p),
+                    }))}
+                    responsibilities={responsibilities
+                        .data!.sort(bySortOrder)
+                        .filter(
+                            (r) => canManageAdmins || r.code !== SYSTEM_ADMIN,
+                        )
+                        .map((r) => ({ value: r.code, label: name(r) }))}
+                />
+            </FreshForm>
         </section>
     );
 }

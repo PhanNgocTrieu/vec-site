@@ -1,3 +1,4 @@
+import { FreshForm } from "@/components/admin/FreshForm";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -118,12 +119,14 @@ export default async function SermonsPage({
                 }
                 // A new month starts with fresh rows.
                 cards={
-                    <SermonRows
-                        key={month}
-                        rows={rows}
-                        names={names}
-                        canManage={canManage}
-                    />
+                    <FreshForm>
+                        <SermonRows
+                            key={month}
+                            rows={rows}
+                            names={names}
+                            canManage={canManage}
+                        />
+                    </FreshForm>
                 }
             />
         </div>

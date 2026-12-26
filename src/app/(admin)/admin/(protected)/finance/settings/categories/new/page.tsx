@@ -1,3 +1,4 @@
+import { FreshForm } from "@/components/admin/FreshForm";
 import { getTranslations } from "next-intl/server";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { requirePermission } from "@/lib/auth/permissions";
@@ -18,7 +19,9 @@ export default async function NewCategoryPage() {
                     { label: t("title"), href: "/admin/finance/settings" },
                 ]}
             />
-            <CategoryForm />
+            <FreshForm>
+                <CategoryForm />
+            </FreshForm>
         </section>
     );
 }

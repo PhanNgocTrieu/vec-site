@@ -1,3 +1,4 @@
+import { FreshForm } from "@/components/admin/FreshForm";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { PageHeader } from "@/components/admin/PageHeader";
@@ -42,18 +43,20 @@ export default async function NewDocumentPage({
                 ]}
                 description={t("uploadIntro")}
             />
-            <DocumentForm
-                groups={groups}
-                types={types}
-                defaults={{
-                    part,
-                    typeId: "",
-                    title: "",
-                    description: "",
-                    documentDate: "",
-                    groupId: "",
-                }}
-            />
+            <FreshForm>
+                <DocumentForm
+                    groups={groups}
+                    types={types}
+                    defaults={{
+                        part,
+                        typeId: "",
+                        title: "",
+                        description: "",
+                        documentDate: "",
+                        groupId: "",
+                    }}
+                />
+            </FreshForm>
         </section>
     );
 }

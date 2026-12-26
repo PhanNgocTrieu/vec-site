@@ -1,3 +1,4 @@
+import { FreshForm } from "@/components/admin/FreshForm";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Download } from "lucide-react";
@@ -102,19 +103,21 @@ export default async function DocumentPage({
                     <p className="text-ink-muted text-sm break-all">
                         {details[4][1]}
                     </p>
-                    <DocumentForm
-                        documentId={doc.id}
-                        groups={groups}
-                        types={types}
-                        defaults={{
-                            part,
-                            typeId: doc.type_id,
-                            title: doc.title,
-                            description: doc.description ?? "",
-                            documentDate: doc.document_date ?? "",
-                            groupId: doc.group_id ?? "",
-                        }}
-                    />
+                    <FreshForm>
+                        <DocumentForm
+                            documentId={doc.id}
+                            groups={groups}
+                            types={types}
+                            defaults={{
+                                part,
+                                typeId: doc.type_id,
+                                title: doc.title,
+                                description: doc.description ?? "",
+                                documentDate: doc.document_date ?? "",
+                                groupId: doc.group_id ?? "",
+                            }}
+                        />
+                    </FreshForm>
                     <section
                         aria-labelledby="delete-document"
                         className="border-line bg-surface rounded-card flex max-w-xl flex-col gap-3 border p-4 md:p-6"

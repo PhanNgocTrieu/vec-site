@@ -1,3 +1,4 @@
+import { FreshForm } from "@/components/admin/FreshForm";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { PageHeader } from "@/components/admin/PageHeader";
@@ -26,7 +27,9 @@ export default async function NewRequestPage() {
                 description={t("newIntro")}
                 crumbs={[{ label: t("title"), href: "/admin/invoices" }]}
             />
-            <RequestForm groups={options} />
+            <FreshForm>
+                <RequestForm groups={options} />
+            </FreshForm>
         </section>
     );
 }

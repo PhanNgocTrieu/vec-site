@@ -1,3 +1,4 @@
+import { FreshForm } from "@/components/admin/FreshForm";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { PageHeader } from "@/components/admin/PageHeader";
@@ -32,9 +33,16 @@ export default async function NewDocumentTypePage({
                     },
                 ]}
             />
-            <DocumentTypeForm
-                defaults={{ part, nameEn: "", nameVi: "", sortOrder: "100" }}
-            />
+            <FreshForm>
+                <DocumentTypeForm
+                    defaults={{
+                        part,
+                        nameEn: "",
+                        nameVi: "",
+                        sortOrder: "100",
+                    }}
+                />
+            </FreshForm>
         </section>
     );
 }

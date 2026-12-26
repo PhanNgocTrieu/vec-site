@@ -1,3 +1,4 @@
+import { FreshForm } from "@/components/admin/FreshForm";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -203,13 +204,15 @@ export default async function GroupPage({
                 </dl>
             </section>
 
-            <GroupMembers
-                groupId={group.id}
-                groupName={name}
-                members={current}
-                canManage={canManage}
-                linkProfiles={can(user, "members.view")}
-            />
+            <FreshForm>
+                <GroupMembers
+                    groupId={group.id}
+                    groupName={name}
+                    members={current}
+                    canManage={canManage}
+                    linkProfiles={can(user, "members.view")}
+                />
+            </FreshForm>
 
             {past.length > 0 && (
                 <section

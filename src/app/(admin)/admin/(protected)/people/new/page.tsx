@@ -1,3 +1,4 @@
+import { FreshForm } from "@/components/admin/FreshForm";
 import { PageHeader } from "@/components/admin/PageHeader";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
@@ -25,7 +26,9 @@ export default async function NewPersonPage() {
                 crumbs={[{ label: t("title"), href: "/admin/people" }]}
                 description={t("requiredHint")}
             />
-            <PersonForm defaults={emptyPerson()} />
+            <FreshForm>
+                <PersonForm defaults={emptyPerson()} />
+            </FreshForm>
         </section>
     );
 }

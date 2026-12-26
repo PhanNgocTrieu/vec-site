@@ -24,7 +24,7 @@ Everything for one page lives next to its `page.tsx` under `src/app/(admin)/admi
 | `data.ts` | `import "server-only";` column lists, row types, read helpers |
 | `actions.ts` | `"use server";` each action calls the permission check again, parses input with the zod schema, writes through `createClient()` from `src/lib/supabase/server.ts` (RLS applies), returns `{ ok: true } \| { ok: false; error: <code> }`; maps Postgres codes (`42501` forbidden, `23505` duplicate, `23514`/`22023` invalid) and logs only the code, never row data |
 | `*Form.tsx` | Client component: react-hook-form + `zodResolver` with the shared schema |
-| `new/`, `[id]/` | Create and detail/edit pages, same rules |
+| `new/`, `[id]/` | Create and detail/edit pages, same rules. Wrap the form (or inline editor) of both in `FreshForm` (`src/components/admin/`): Next keeps pages just left, so it would still hold what was typed last |
 
 - Zod schemas shared by client and server: `src/lib/validation/<domain>.ts`.
 - Code shared by several pages of one domain: `src/lib/<domain>/`.

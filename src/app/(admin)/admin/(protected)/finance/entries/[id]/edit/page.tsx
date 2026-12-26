@@ -1,3 +1,4 @@
+import { FreshForm } from "@/components/admin/FreshForm";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -65,35 +66,37 @@ export default async function EditTransactionPage({
                     },
                 ]}
             />
-            <TransactionForm
-                txId={tx.id}
-                version={tx.version}
-                funds={choices.funds.filter((f) => keep(f, tx.fund_id))}
-                accounts={choices.accounts.filter((a) =>
-                    keep(a, tx.account_id),
-                )}
-                categories={choices.categories.filter((c) =>
-                    keep(c, tx.category_id),
-                )}
-                donor={
-                    tx.donor_person_id
-                        ? {
-                              id: tx.donor_person_id,
-                              name: donors.get(tx.donor_person_id) ?? "—",
-                          }
-                        : null
-                }
-                defaults={{
-                    kind: tx.kind as "income" | "expense",
-                    occurredOn: tx.occurred_on,
-                    fundId: tx.fund_id,
-                    accountId: tx.account_id,
-                    amount: formatVndNumber(tx.amount, locale),
-                    categoryId: tx.category_id ?? "",
-                    description: tx.description ?? "",
-                    donorPersonId: tx.donor_person_id ?? "",
-                }}
-            />
+            <FreshForm>
+                <TransactionForm
+                    txId={tx.id}
+                    version={tx.version}
+                    funds={choices.funds.filter((f) => keep(f, tx.fund_id))}
+                    accounts={choices.accounts.filter((a) =>
+                        keep(a, tx.account_id),
+                    )}
+                    categories={choices.categories.filter((c) =>
+                        keep(c, tx.category_id),
+                    )}
+                    donor={
+                        tx.donor_person_id
+                            ? {
+                                  id: tx.donor_person_id,
+                                  name: donors.get(tx.donor_person_id) ?? "—",
+                              }
+                            : null
+                    }
+                    defaults={{
+                        kind: tx.kind as "income" | "expense",
+                        occurredOn: tx.occurred_on,
+                        fundId: tx.fund_id,
+                        accountId: tx.account_id,
+                        amount: formatVndNumber(tx.amount, locale),
+                        categoryId: tx.category_id ?? "",
+                        description: tx.description ?? "",
+                        donorPersonId: tx.donor_person_id ?? "",
+                    }}
+                />
+            </FreshForm>
         </section>
     );
 }

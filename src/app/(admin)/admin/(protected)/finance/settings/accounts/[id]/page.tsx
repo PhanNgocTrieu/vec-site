@@ -1,3 +1,4 @@
+import { FreshForm } from "@/components/admin/FreshForm";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { z } from "zod";
@@ -35,15 +36,17 @@ export default async function EditAccountPage({
                     { label: t("title"), href: "/admin/finance/settings" },
                 ]}
             />
-            <AccountForm
-                accountId={account.id}
-                defaults={{
-                    kind: account.kind === "bank" ? "bank" : "cash",
-                    name: account.name,
-                    bankName: account.bank_name ?? "",
-                    accountLast4: account.account_last4 ?? "",
-                }}
-            />
+            <FreshForm>
+                <AccountForm
+                    accountId={account.id}
+                    defaults={{
+                        kind: account.kind === "bank" ? "bank" : "cash",
+                        name: account.name,
+                        bankName: account.bank_name ?? "",
+                        accountLast4: account.account_last4 ?? "",
+                    }}
+                />
+            </FreshForm>
         </section>
     );
 }

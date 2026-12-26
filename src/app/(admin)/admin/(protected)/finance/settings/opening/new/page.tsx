@@ -1,3 +1,4 @@
+import { FreshForm } from "@/components/admin/FreshForm";
 import { getLocale, getTranslations } from "next-intl/server";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { requirePermission } from "@/lib/auth/permissions";
@@ -42,14 +43,16 @@ export default async function NewOpeningPage() {
                 ]}
                 description={t("opening.intro")}
             />
-            <OpeningForm
-                funds={funds.data.map((f) => ({
-                    id: f.id,
-                    name: fundName(f, locale),
-                }))}
-                accounts={accounts.data}
-                today={todayInVietnam()}
-            />
+            <FreshForm>
+                <OpeningForm
+                    funds={funds.data.map((f) => ({
+                        id: f.id,
+                        name: fundName(f, locale),
+                    }))}
+                    accounts={accounts.data}
+                    today={todayInVietnam()}
+                />
+            </FreshForm>
         </section>
     );
 }
