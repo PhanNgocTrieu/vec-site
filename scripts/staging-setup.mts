@@ -156,6 +156,10 @@ if (!target.isLocal && !yes) {
     if (answer.trim() !== target.host) fail("Cancelled: nothing was changed.");
 }
 
+const admin = createClient<Database>(target.url, target.secretKey, {
+    auth: { persistSession: false, autoRefreshToken: false },
+});
+
 // --- 1. Reset (optional) --------------------------------------------------------------------
 if (reset) {
     console.log(
@@ -177,6 +181,19 @@ if (reset) {
               ];
           })();
     if (!fakeData) args.push("--no-seed");
+    // A remote reset keeps Storage, and the migrations then fail on buckets that are still
+    // there: remove them (with their files) first.
+    if (!target.isLocal) {
+        const { data: buckets, error } = await admin.storage.listBuckets();
+        if (error) fail(`Cannot read the Storage buckets (${error.name}).`);
+        for (const { id } of buckets) {
+            const emptied = await admin.storage.emptyBucket(id);
+            const removed = emptied.error
+                ? emptied
+                : await admin.storage.deleteBucket(id);
+            if (removed.error) fail(`Cannot remove the bucket ${id}.`);
+        }
+    }
     // The connection string is a secret: it is passed, never printed.
     const run = spawnSync("pnpm", args, {
         stdio: ["ignore", "ignore", "inherit"],
@@ -186,10 +203,6 @@ if (reset) {
 } else {
     console.log("\n1. Reset: skipped (the data on staging stays).");
 }
-
-const admin = createClient<Database>(target.url, target.secretKey, {
-    auth: { persistSession: false, autoRefreshToken: false },
-});
 
 // --- 2. Tester accounts ---------------------------------------------------------------------
 if (testers.length) {
