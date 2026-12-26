@@ -55,7 +55,7 @@ Không xóa gì: chỉ thêm tài khoản mới và cập nhật chức vụ, ng
 
 ### 1.4 Gửi cho tester
 
-- **Link staging**: Vercel → project **vec-site** → **Deployments** → bản mới nhất của nhánh `staging` → **Share** (để tester mở mà không cần tài khoản Vercel).
+- **Link staging**: `https://vec-site-git-staging-trieus-projects-e9bb4e96.vercel.app/admin/login` (địa chỉ cố định). Tester không cần tài khoản Vercel hay link Share: domain này nằm trong **Settings → Deployment Protection → Deployment Protection Exceptions** của project trên Vercel; các bản preview khác vẫn được bảo vệ.
 - Lời nhắn: đăng nhập bằng **Đăng nhập bằng Google** với đúng email đã đưa vào file; tài liệu và test case ở [`docs/testing/`](../testing/README.md).
 
 ## 2. Việc của tester

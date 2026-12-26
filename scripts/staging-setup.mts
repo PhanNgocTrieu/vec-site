@@ -339,5 +339,5 @@ console.log(
     `\nOn ${target.host}: ${await count("people")} people, ${await count("plans")} programs, ${await count("funds")} funds, ${await count("profiles")} accounts.`,
 );
 console.log(
-    "Next: send testers the Vercel Share link of the latest staging deployment; they sign in with Google using the email above.",
+    "Next: send testers the staging address (docs/guides/staging-testing.md, 1.4); they sign in with Google using the email above.",
 );
