@@ -80,7 +80,7 @@ pnpm import:members docs/private/member_list_2026.xlsx --env-file .env.productio
 
 - Dòng đầu tiên của lệnh luôn in **Target**: kiểm tra đúng nơi (local / hosted, tên host) trước khi gõ xác nhận.
 - Migration phải lên nơi đó trước (bảng `people` có các cột mới). Production nhận migration khi merge vào `main`.
-- **Staging**: dùng danh sách thật (chủ dự án quyết định, 2026-12-26). Tester thấy được mọi dữ liệu trên đó, nên chỉ mời người được tin cậy.
+- **Staging**: không nhập danh sách thật (chủ dự án quyết định, 2026-12-26). Tester tự thêm dữ liệu, hoặc dùng file mẫu giả trong `fake-data/`.
 
 ### 3.4 Kiểm tra sau khi nhập
 

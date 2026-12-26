@@ -16,7 +16,7 @@ Tài liệu cho người triển khai và vận hành hệ thống. Cài đặt 
 | Môi trường | Supabase                       | App                                                                         | Dữ liệu                 |
 | ---------- | ------------------------------ | --------------------------------------------------------------------------- | ----------------------- |
 | Local      | Supabase CLI trong Docker      | `pnpm dev`                                                                  | Giả (`fake-data/seed/`) |
-| Staging    | project `ahrsviqufjcniwgrbfkh` | Nhánh `staging` (địa chỉ cố định cho tester) và bản preview Vercel của mỗi PR | Thật (tín hữu)                     |
+| Staging    | project `ahrsviqufjcniwgrbfkh` | Nhánh `staging` (địa chỉ cố định cho tester) và bản preview Vercel của mỗi PR | Do tester tạo                     |
 | Production | project `cbrhzhtxvhdnzryzwtcr` | Vercel production                                                           | Thật                    |
 
 Tester làm việc trên **staging** ([`staging-testing.md`](staging-testing.md)). Không tạo dữ liệu thử trên production: dữ liệu quỹ không xóa được và mọi thay đổi đều được ghi nhật ký.
@@ -70,7 +70,7 @@ pnpm exec supabase db push --db-url "$STAGING_DATABASE_URL"
 
 ### Đặt lại staging
 
-Thường dùng `pnpm staging:setup --testers <file> --reset --no-fake-data` ([staging-testing.md](staging-testing.md)): đặt lại, tạo lại tài khoản System admin và tester trong một lệnh; sau đó nhập lại danh sách tín hữu. Lệnh bằng tay:
+Thường dùng `pnpm staging:setup --testers <file> --reset --no-fake-data` ([staging-testing.md](staging-testing.md)): đặt lại, tạo lại tài khoản System admin và tester trong một lệnh. Lệnh bằng tay:
 
 
 `pnpm exec supabase db reset --remote="$STAGING_DATABASE_URL" --no-seed` xóa sạch database staging rồi dựng lại từ migration (bỏ `--no-seed` thì nạp dữ liệu giả). Sau đó tạo lại System admin ([mục 4](#4-script-vận-hành)) và chạy lại workflow **Deploy staging**.
