@@ -1,3 +1,4 @@
+import { FreshForm } from "@/components/admin/FreshForm";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -63,20 +64,22 @@ export default async function SermonPage({
                     />
                 }
             />
-            <SermonForm
-                sermonId={s.id}
-                defaults={{
-                    titleEn: s.title_en ?? "",
-                    titleVi: s.title_vi ?? "",
-                    preacher: s.preacher ?? "",
-                    preachedOn: s.preached_on ?? "",
-                    videoUrl: s.video_url ?? "",
-                    audioUrl: s.audio_url ?? "",
-                    summaryEn: s.summary_en ?? "",
-                    summaryVi: s.summary_vi ?? "",
-                    ...publishDefaults(s.publish_at),
-                }}
-            />
+            <FreshForm>
+                <SermonForm
+                    sermonId={s.id}
+                    defaults={{
+                        titleEn: s.title_en ?? "",
+                        titleVi: s.title_vi ?? "",
+                        preacher: s.preacher ?? "",
+                        preachedOn: s.preached_on ?? "",
+                        videoUrl: s.video_url ?? "",
+                        audioUrl: s.audio_url ?? "",
+                        summaryEn: s.summary_en ?? "",
+                        summaryVi: s.summary_vi ?? "",
+                        ...publishDefaults(s.publish_at),
+                    }}
+                />
+            </FreshForm>
             <section
                 aria-labelledby="delete-sermon"
                 className="border-line bg-surface rounded-card flex max-w-2xl flex-col gap-3 border p-4 md:p-6"

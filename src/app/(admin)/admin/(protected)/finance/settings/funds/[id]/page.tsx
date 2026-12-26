@@ -1,3 +1,4 @@
+import { FreshForm } from "@/components/admin/FreshForm";
 import { getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { z } from "zod";
@@ -39,16 +40,18 @@ export default async function EditFundPage({
                     { label: t("title"), href: "/admin/finance/settings" },
                 ]}
             />
-            <FundForm
-                fundId={fund.id}
-                defaults={{
-                    nameEn: fund.name_en ?? "",
-                    nameVi: fund.name_vi ?? "",
-                    descriptionEn: fund.description_en ?? "",
-                    descriptionVi: fund.description_vi ?? "",
-                    receivesOfferings: fund.receives_offerings,
-                }}
-            />
+            <FreshForm>
+                <FundForm
+                    fundId={fund.id}
+                    defaults={{
+                        nameEn: fund.name_en ?? "",
+                        nameVi: fund.name_vi ?? "",
+                        descriptionEn: fund.description_en ?? "",
+                        descriptionVi: fund.description_vi ?? "",
+                        receivesOfferings: fund.receives_offerings,
+                    }}
+                />
+            </FreshForm>
         </section>
     );
 }

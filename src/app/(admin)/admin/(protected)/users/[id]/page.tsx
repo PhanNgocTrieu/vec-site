@@ -1,3 +1,4 @@
+import { FreshForm } from "@/components/admin/FreshForm";
 import { InitialsAvatar } from "@/components/ui/initials-avatar";
 import { avatarSrc } from "@/lib/users/avatar";
 import { PageHeader } from "@/components/admin/PageHeader";
@@ -125,26 +126,31 @@ export default async function UserPage({
                     {t("systemAdminLocked")}
                 </p>
             ) : (
-                <UserEditForm
-                    userId={user.id}
-                    defaults={{
-                        fullName: user.full_name,
-                        positionCode: user.position_code,
-                        responsibilityCodes: user.user_responsibilities.map(
-                            (ur) => ur.responsibility_code,
-                        ),
-                    }}
-                    positions={positions.data!.sort(bySortOrder).map((p) => ({
-                        value: p.code,
-                        label: name(p),
-                    }))}
-                    responsibilities={responsibilities
-                        .data!.sort(bySortOrder)
-                        .filter(
-                            (r) => canManageAdmins || r.code !== SYSTEM_ADMIN,
-                        )
-                        .map((r) => ({ value: r.code, label: name(r) }))}
-                />
+                <FreshForm>
+                    <UserEditForm
+                        userId={user.id}
+                        defaults={{
+                            fullName: user.full_name,
+                            positionCode: user.position_code,
+                            responsibilityCodes: user.user_responsibilities.map(
+                                (ur) => ur.responsibility_code,
+                            ),
+                        }}
+                        positions={positions
+                            .data!.sort(bySortOrder)
+                            .map((p) => ({
+                                value: p.code,
+                                label: name(p),
+                            }))}
+                        responsibilities={responsibilities
+                            .data!.sort(bySortOrder)
+                            .filter(
+                                (r) =>
+                                    canManageAdmins || r.code !== SYSTEM_ADMIN,
+                            )
+                            .map((r) => ({ value: r.code, label: name(r) }))}
+                    />
+                </FreshForm>
             )}
 
             {!locked && user.id !== manager.id && (

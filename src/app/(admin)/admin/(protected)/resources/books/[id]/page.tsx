@@ -1,3 +1,4 @@
+import { FreshForm } from "@/components/admin/FreshForm";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
@@ -57,19 +58,21 @@ export default async function BookPage({
                     />
                 }
             />
-            <BookForm
-                bookId={b.id}
-                defaults={{
-                    title: b.title,
-                    author: b.author ?? "",
-                    descriptionEn: b.description_en ?? "",
-                    descriptionVi: b.description_vi ?? "",
-                    linkUrl: b.link_url ?? "",
-                    filePath: b.file_path,
-                    fileName: b.file_name,
-                    ...publishDefaults(b.publish_at),
-                }}
-            />
+            <FreshForm>
+                <BookForm
+                    bookId={b.id}
+                    defaults={{
+                        title: b.title,
+                        author: b.author ?? "",
+                        descriptionEn: b.description_en ?? "",
+                        descriptionVi: b.description_vi ?? "",
+                        linkUrl: b.link_url ?? "",
+                        filePath: b.file_path,
+                        fileName: b.file_name,
+                        ...publishDefaults(b.publish_at),
+                    }}
+                />
+            </FreshForm>
             <section
                 aria-labelledby="delete-book"
                 className="border-line bg-surface rounded-card flex max-w-2xl flex-col gap-3 border p-4 md:p-6"

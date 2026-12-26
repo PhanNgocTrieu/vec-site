@@ -1,3 +1,4 @@
+import { FreshForm } from "@/components/admin/FreshForm";
 import { PageHeader } from "@/components/admin/PageHeader";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -85,22 +86,24 @@ export default async function AccountPage() {
                         <p className="text-muted-foreground max-w-2xl text-sm">
                             {tme("intro")}
                         </p>
-                        <MyDetailsForm
-                            version={person.version}
-                            defaults={{
-                                fullName: person.full_name,
-                                otherName: person.other_name ?? "",
-                                gender:
-                                    person.gender === "male" ||
-                                    person.gender === "female"
-                                        ? person.gender
-                                        : "",
-                                birthDate: person.birth_date ?? "",
-                                phone: person.phone ?? "",
-                                email: person.email ?? "",
-                                address: person.address ?? "",
-                            }}
-                        />
+                        <FreshForm>
+                            <MyDetailsForm
+                                version={person.version}
+                                defaults={{
+                                    fullName: person.full_name,
+                                    otherName: person.other_name ?? "",
+                                    gender:
+                                        person.gender === "male" ||
+                                        person.gender === "female"
+                                            ? person.gender
+                                            : "",
+                                    birthDate: person.birth_date ?? "",
+                                    phone: person.phone ?? "",
+                                    email: person.email ?? "",
+                                    address: person.address ?? "",
+                                }}
+                            />
+                        </FreshForm>
                     </>
                 ) : (
                     <p
@@ -127,12 +130,14 @@ export default async function AccountPage() {
                     fullName={user.profile.full_name}
                     avatarPath={user.profile.avatar_path}
                 />
-                <AccountForm
-                    defaults={{
-                        fullName: user.profile.full_name,
-                        locale: user.profile.locale === "vi" ? "vi" : "en",
-                    }}
-                />
+                <FreshForm>
+                    <AccountForm
+                        defaults={{
+                            fullName: user.profile.full_name,
+                            locale: user.profile.locale === "vi" ? "vi" : "en",
+                        }}
+                    />
+                </FreshForm>
 
                 <div className="flex max-w-md flex-col gap-3">
                     <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-sm">

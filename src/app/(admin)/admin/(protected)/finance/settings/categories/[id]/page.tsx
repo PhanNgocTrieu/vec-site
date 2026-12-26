@@ -1,3 +1,4 @@
+import { FreshForm } from "@/components/admin/FreshForm";
 import { getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { z } from "zod";
@@ -39,15 +40,19 @@ export default async function EditCategoryPage({
                     { label: t("title"), href: "/admin/finance/settings" },
                 ]}
             />
-            <CategoryForm
-                categoryId={category.id}
-                defaults={{
-                    direction:
-                        category.direction === "expense" ? "expense" : "income",
-                    nameEn: category.name_en ?? "",
-                    nameVi: category.name_vi ?? "",
-                }}
-            />
+            <FreshForm>
+                <CategoryForm
+                    categoryId={category.id}
+                    defaults={{
+                        direction:
+                            category.direction === "expense"
+                                ? "expense"
+                                : "income",
+                        nameEn: category.name_en ?? "",
+                        nameVi: category.name_vi ?? "",
+                    }}
+                />
+            </FreshForm>
         </section>
     );
 }

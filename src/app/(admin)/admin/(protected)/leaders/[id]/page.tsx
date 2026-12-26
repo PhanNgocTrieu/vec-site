@@ -1,3 +1,4 @@
+import { FreshForm } from "@/components/admin/FreshForm";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -50,19 +51,21 @@ export default async function LeaderPage({
                 title={name}
                 crumbs={[{ label: t("title"), href: "/admin/leaders" }]}
             />
-            <LeaderForm
-                leaderId={leader.id}
-                members={pics.members.map((m) => m.label)}
-                roles={roles.map((r) => ({ value: r.id, label: r.name }))}
-                groups={groups}
-                defaults={{
-                    person: name,
-                    roleId: leader.role_id,
-                    title: leader.title ?? "",
-                    groupId: leader.group_id ?? "",
-                    startedOn: leader.started_on ?? "",
-                }}
-            />
+            <FreshForm>
+                <LeaderForm
+                    leaderId={leader.id}
+                    members={pics.members.map((m) => m.label)}
+                    roles={roles.map((r) => ({ value: r.id, label: r.name }))}
+                    groups={groups}
+                    defaults={{
+                        person: name,
+                        roleId: leader.role_id,
+                        title: leader.title ?? "",
+                        groupId: leader.group_id ?? "",
+                        startedOn: leader.started_on ?? "",
+                    }}
+                />
+            </FreshForm>
             <section
                 aria-labelledby="remove-leader"
                 className="border-line bg-surface rounded-card flex max-w-xl flex-col gap-3 border p-4 md:p-6"

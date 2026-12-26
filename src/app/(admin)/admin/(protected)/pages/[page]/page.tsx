@@ -1,3 +1,4 @@
+import { FreshForm } from "@/components/admin/FreshForm";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { LayoutList } from "lucide-react";
@@ -123,19 +124,21 @@ export default async function PublicPageAdmin({
                 description={t(`pages.${page}.intro`)}
             />
             {info?.data && (
-                <ChurchInfoForm
-                    canManage={canManage}
-                    defaults={{
-                        address: info.data.address ?? "",
-                        serviceTimesEn: info.data.service_times_en ?? "",
-                        serviceTimesVi: info.data.service_times_vi ?? "",
-                        phone: info.data.phone ?? "",
-                        email: info.data.email ?? "",
-                        mapUrl: info.data.map_url ?? "",
-                        facebookUrl: info.data.facebook_url ?? "",
-                        youtubeUrl: info.data.youtube_url ?? "",
-                    }}
-                />
+                <FreshForm>
+                    <ChurchInfoForm
+                        canManage={canManage}
+                        defaults={{
+                            address: info.data.address ?? "",
+                            serviceTimesEn: info.data.service_times_en ?? "",
+                            serviceTimesVi: info.data.service_times_vi ?? "",
+                            phone: info.data.phone ?? "",
+                            email: info.data.email ?? "",
+                            mapUrl: info.data.map_url ?? "",
+                            facebookUrl: info.data.facebook_url ?? "",
+                            youtubeUrl: info.data.youtube_url ?? "",
+                        }}
+                    />
+                </FreshForm>
             )}
             <DataTableCard
                 headingId="page-blocks"

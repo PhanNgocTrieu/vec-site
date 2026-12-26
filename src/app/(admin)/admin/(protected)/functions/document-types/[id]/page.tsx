@@ -1,3 +1,4 @@
+import { FreshForm } from "@/components/admin/FreshForm";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -53,15 +54,17 @@ export default async function DocumentTypePage({
                     },
                 ]}
             />
-            <DocumentTypeForm
-                typeId={type.id}
-                defaults={{
-                    part,
-                    nameEn: type.name_en ?? "",
-                    nameVi: type.name_vi ?? "",
-                    sortOrder: String(type.sort_order),
-                }}
-            />
+            <FreshForm>
+                <DocumentTypeForm
+                    typeId={type.id}
+                    defaults={{
+                        part,
+                        nameEn: type.name_en ?? "",
+                        nameVi: type.name_vi ?? "",
+                        sortOrder: String(type.sort_order),
+                    }}
+                />
+            </FreshForm>
             <section
                 aria-labelledby="delete-type"
                 className="border-line bg-surface rounded-card flex max-w-xl flex-col gap-3 border p-4 md:p-6"

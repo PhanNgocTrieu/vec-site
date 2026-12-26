@@ -15,7 +15,7 @@
 5. **Giữ nội dung đã nhập**: lỗi hay xung đột (hai người cùng sửa) không làm mất những gì người dùng đã gõ.
 6. **Hai ngôn ngữ đầy đủ**: mọi chữ theo ngôn ngữ người dùng chọn (Anh/Việt); không lẫn.
 7. **Ô trống hiện "-"** trong trang xem chi tiết.
-8. **Trang thêm mới luôn mở ra trống**, không còn chữ của lần thêm trước. Riêng nút Back của trình duyệt vẫn đưa về phần đang nhập dở.
+8. **Trang thêm mới luôn mở ra trống, trang sửa luôn mở ra dữ liệu mới nhất**, không còn chữ của lần trước. Riêng nút Back của trình duyệt vẫn đưa về phần đang nhập dở.
 
 ## Mẫu giao diện dùng chung
 
