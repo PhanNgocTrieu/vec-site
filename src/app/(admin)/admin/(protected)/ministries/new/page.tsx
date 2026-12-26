@@ -1,3 +1,4 @@
+import { FreshForm } from "@/components/admin/FreshForm";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { PageHeader } from "@/components/admin/PageHeader";
@@ -28,20 +29,22 @@ export default async function NewMinistryPage() {
                 title={t("addTitle")}
                 crumbs={[{ label: t("title"), href: "/admin/ministries" }]}
             />
-            <MinistryForm
-                departments={departments}
-                defaults={{
-                    nameEn: "",
-                    nameVi: "",
-                    descriptionEn: "",
-                    descriptionVi: "",
-                    imagePath: null,
-                    groupId: "",
-                    sortOrder: "100",
-                    publishMode: "draft",
-                    publishAt: "",
-                }}
-            />
+            <FreshForm>
+                <MinistryForm
+                    departments={departments}
+                    defaults={{
+                        nameEn: "",
+                        nameVi: "",
+                        descriptionEn: "",
+                        descriptionVi: "",
+                        imagePath: null,
+                        groupId: "",
+                        sortOrder: "100",
+                        publishMode: "draft",
+                        publishAt: "",
+                    }}
+                />
+            </FreshForm>
         </section>
     );
 }

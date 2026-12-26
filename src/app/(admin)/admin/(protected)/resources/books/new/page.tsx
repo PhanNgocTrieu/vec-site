@@ -1,3 +1,4 @@
+import { FreshForm } from "@/components/admin/FreshForm";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { PageHeader } from "@/components/admin/PageHeader";
@@ -25,19 +26,21 @@ export default async function NewBookPage() {
                     { label: tr("title"), href: "/admin/resources?tab=books" },
                 ]}
             />
-            <BookForm
-                defaults={{
-                    title: "",
-                    author: "",
-                    descriptionEn: "",
-                    descriptionVi: "",
-                    linkUrl: "",
-                    filePath: null,
-                    fileName: null,
-                    publishMode: "draft",
-                    publishAt: "",
-                }}
-            />
+            <FreshForm>
+                <BookForm
+                    defaults={{
+                        title: "",
+                        author: "",
+                        descriptionEn: "",
+                        descriptionVi: "",
+                        linkUrl: "",
+                        filePath: null,
+                        fileName: null,
+                        publishMode: "draft",
+                        publishAt: "",
+                    }}
+                />
+            </FreshForm>
         </section>
     );
 }

@@ -1,3 +1,4 @@
+import { FreshForm } from "@/components/admin/FreshForm";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { PageHeader } from "@/components/admin/PageHeader";
@@ -28,20 +29,22 @@ export default async function NewSermonPage() {
                     },
                 ]}
             />
-            <SermonForm
-                defaults={{
-                    titleEn: "",
-                    titleVi: "",
-                    preacher: "",
-                    preachedOn: "",
-                    videoUrl: "",
-                    audioUrl: "",
-                    summaryEn: "",
-                    summaryVi: "",
-                    publishMode: "draft",
-                    publishAt: "",
-                }}
-            />
+            <FreshForm>
+                <SermonForm
+                    defaults={{
+                        titleEn: "",
+                        titleVi: "",
+                        preacher: "",
+                        preachedOn: "",
+                        videoUrl: "",
+                        audioUrl: "",
+                        summaryEn: "",
+                        summaryVi: "",
+                        publishMode: "draft",
+                        publishAt: "",
+                    }}
+                />
+            </FreshForm>
         </section>
     );
 }
