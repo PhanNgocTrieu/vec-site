@@ -16,37 +16,27 @@ import {
     leaderSchema,
     type LeaderInput,
 } from "@/lib/validation/leaders";
-import { addLeader, updateLeader, type LeaderActionResult } from "./actions";
-
-export type Choice = { value: string; label: string };
-
-const EMPTY: LeaderInput = {
-    person: "",
-    roleId: "",
-    title: "",
-    groupId: "",
-    startedOn: "",
-};
+import { updateLeader, type LeaderActionResult } from "./actions";
+import type { Choice } from "./chart";
 
 /**
  * Who, role, title, department or cell group and start date of an appointment. The person
- * is typed: a member from the suggestions, or any other name. With `leaderId` it changes
- * the appointment, else it adds one.
+ * is typed: a member from the suggestions, or any other name. People are added on the
+ * leader team page, in their unit.
  */
 export function LeaderForm({
     leaderId,
     members,
     roles,
     groups,
-    defaults = EMPTY,
+    defaults,
 }: {
-    leaderId?: string;
+    leaderId: string;
     /** Member names, suggested while typing. */
     members: string[];
     roles: Choice[];
     groups: Choice[];
-    defaults?: LeaderInput;
-    onDone?: () => void;
+    defaults: LeaderInput;
 }) {
     const t = useTranslations("Leaders");
     const id = useId();
@@ -67,18 +57,11 @@ export function LeaderForm({
     const onSubmit = handleSubmit((values) => {
         setResult(null);
         startTransition(async () => {
-            const res = leaderId
-                ? await updateLeader(leaderId, values)
-                : await addLeader(values);
+            const res = await updateLeader(leaderId, values);
             setResult(res);
             if (!res.ok) return;
-            if (leaderId) {
-                reset(values);
-                router.refresh();
-            } else {
-                reset(EMPTY);
-                router.push("/admin/leaders?done=added");
-            }
+            reset(values);
+            router.refresh();
         });
     });
 
@@ -101,7 +84,7 @@ export function LeaderForm({
         <form
             onSubmit={onSubmit}
             noValidate
-            aria-label={leaderId ? t("editForm") : t("appointForm")}
+            aria-label={t("editForm")}
             className="flex max-w-xl flex-col gap-4"
         >
             {result && !result.ok && (
@@ -112,7 +95,7 @@ export function LeaderForm({
                     {t(`errors.${result.error}`)}
                 </p>
             )}
-            {result?.ok && leaderId && !isDirty && (
+            {result?.ok && !isDirty && (
                 <p
                     role="status"
                     className="bg-success-bg text-success-fg rounded-md p-3 text-sm"
@@ -207,29 +190,9 @@ export function LeaderForm({
                     className="h-10 px-4"
                     pending={pending}
                 >
-                    {leaderId ? t("save") : t("appoint")}
+                    {t("save")}
                 </Button>
             </div>
         </form>
-    );
-}
-
-/** Appoint someone (members.manage). */
-export function AddLeader(props: {
-    members: string[];
-    roles: Choice[];
-    groups: Choice[];
-}) {
-    const t = useTranslations("Leaders");
-    return (
-        <section
-            aria-labelledby="add-leader"
-            className="border-line bg-surface-muted flex flex-col gap-3 rounded-md border p-3"
-        >
-            <h2 id="add-leader" className="font-semibold">
-                {t("addHeading")}
-            </h2>
-            <LeaderForm {...props} />
-        </section>
     );
 }

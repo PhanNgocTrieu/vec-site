@@ -8,6 +8,7 @@ import { PageHeader } from "@/components/admin/PageHeader";
 import { requirePermission } from "@/lib/auth/permissions";
 import { createClient } from "@/lib/supabase/server";
 import { deleteRole } from "../actions";
+import type { RoleInput } from "@/lib/validation/leaders";
 import { RoleForm } from "../RoleForm";
 
 // Admin pages render per request (see the admin layout).
@@ -32,7 +33,7 @@ export default async function RolePage({
     const { data: role, error } = await supabase
         .from("church_roles")
         .select(
-            "id, name_en, name_vi, description_en, description_vi, sort_order",
+            "id, name_en, name_vi, description_en, description_vi, sort_order, chart_level",
         )
         .eq("id", id)
         .maybeSingle();
@@ -58,6 +59,8 @@ export default async function RolePage({
                         descriptionEn: role.description_en ?? "",
                         descriptionVi: role.description_vi ?? "",
                         sortOrder: String(role.sort_order),
+                        chartLevel: (role.chart_level ??
+                            "") as RoleInput["chartLevel"],
                     }}
                 />
             </FreshForm>

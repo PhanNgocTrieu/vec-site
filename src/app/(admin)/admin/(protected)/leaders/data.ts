@@ -1,25 +1,24 @@
 import "server-only";
 import { getTranslations } from "next-intl/server";
 import { createClient } from "@/lib/supabase/server";
-import type { Choice } from "./LeaderForm";
+import type { Choice } from "./chart";
 
 type Supabase = Awaited<ReturnType<typeof createClient>>;
 
 const pick = (en: string | null, vi: string | null, locale: string) =>
     (locale === "vi" ? vi || en : en || vi) ?? "";
 
-/** The roles, in their order, for the list and the role menu. */
+/** The roles, in their order, for the role menu. */
 export async function loadRoles(supabase: Supabase, locale: string) {
     const { data, error } = await supabase
         .from("church_roles")
-        .select("id, name_en, name_vi, description_en, description_vi")
+        .select("id, name_en, name_vi")
         .order("sort_order")
         .order("name_en");
     if (error) throw error;
     return data.map((r) => ({
         id: r.id,
         name: pick(r.name_en, r.name_vi, locale),
-        description: pick(r.description_en, r.description_vi, locale),
     }));
 }
 
@@ -43,4 +42,4 @@ export async function groupChoices(
 }
 
 export const LEADER_COLUMNS =
-    "id, role_id, person_id, person_other, title, group_id, started_on, people(full_name), groups!leader_assignments_group_id_fkey(name_en, name_vi)";
+    "id, role_id, person_id, person_other, title, group_id, started_on, people(full_name)";

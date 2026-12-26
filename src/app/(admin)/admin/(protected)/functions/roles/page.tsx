@@ -22,6 +22,7 @@ import {
 } from "@/components/ui/table";
 import { can, requirePermission } from "@/lib/auth/permissions";
 import { createClient } from "@/lib/supabase/server";
+import type { CHART_LEVELS } from "@/lib/validation/leaders";
 
 // Admin pages render per request (see the admin layout).
 export const instant = false;
@@ -46,7 +47,9 @@ export default async function RolesPage() {
     const [roles, held] = await Promise.all([
         supabase
             .from("church_roles")
-            .select("id, name_en, name_vi, description_en, description_vi")
+            .select(
+                "id, name_en, name_vi, description_en, description_vi, chart_level",
+            )
             .order("sort_order")
             .order("name_en"),
         supabase.from("leader_assignments").select("role_id"),
@@ -61,6 +64,9 @@ export default async function RolesPage() {
         id: r.id,
         name: pick(r.name_en, r.name_vi),
         description: pick(r.description_en, r.description_vi),
+        block: r.chart_level
+            ? t(`blocks.${r.chart_level as (typeof CHART_LEVELS)[number]}`)
+            : "-",
         people: count(r.id),
     }));
     const name = (r: (typeof rows)[number]) =>
@@ -119,6 +125,9 @@ export default async function RolesPage() {
                                     {t("columns.name")}
                                 </TableHead>
                                 <TableHead scope="col">
+                                    {t("columns.block")}
+                                </TableHead>
+                                <TableHead scope="col">
                                     {t("columns.description")}
                                 </TableHead>
                                 <TableHead scope="col" className="text-right">
@@ -135,6 +144,7 @@ export default async function RolesPage() {
                                     >
                                         {name(r)}
                                     </th>
+                                    <TableCell>{r.block}</TableCell>
                                     <TableCell className="text-ink-muted whitespace-normal">
                                         {r.description}
                                     </TableCell>
@@ -159,6 +169,9 @@ export default async function RolesPage() {
                                             })}
                                         </span>
                                     </div>
+                                    <p className="text-ink-muted text-sm">
+                                        {t("columns.block")}: {r.block}
+                                    </p>
                                     {r.description && (
                                         <p className="text-ink-muted text-sm">
                                             {r.description}

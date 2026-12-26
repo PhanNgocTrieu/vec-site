@@ -9,7 +9,9 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { NATIVE_FIELD } from "@/components/ui/native-field";
+import { NativeSelect } from "@/components/ui/native-select";
 import {
+    CHART_LEVELS,
     ROLE_DESCRIPTION_MAX,
     ROLE_NAME_MAX,
     roleSchema,
@@ -123,6 +125,28 @@ export function RoleForm({
                     {error(name)}
                 </div>
             ))}
+            <div className="flex flex-col gap-2">
+                <Label htmlFor="chartLevel">{t("fields.chartLevel")}</Label>
+                <NativeSelect
+                    id="chartLevel"
+                    className="w-full sm:w-72"
+                    aria-describedby="chartLevel-hint"
+                    {...register("chartLevel")}
+                >
+                    <option value="">{t("noBlock")}</option>
+                    {CHART_LEVELS.map((l) => (
+                        <option key={l} value={l}>
+                            {t(`blocks.${l}`)}
+                        </option>
+                    ))}
+                </NativeSelect>
+                <p
+                    id="chartLevel-hint"
+                    className="text-muted-foreground text-sm"
+                >
+                    {t("chartLevelHint")}
+                </p>
+            </div>
             <div className="flex max-w-40 flex-col gap-2">
                 <Label htmlFor="sortOrder">{t("fields.sortOrder")}</Label>
                 <Input

@@ -11,7 +11,7 @@ $$;
 set local role authenticated;
 
 select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000004');
-select is((select count(*)::int from public.church_roles), 5, 'Staff reads the roles');
+select is((select count(*)::int from public.church_roles), 7, 'Staff reads the roles');
 select ok((select count(*) from public.leader_assignments) >= 3, 'Staff reads the leader team');
 select throws_ok(
     $$insert into public.church_roles (name_en) values ('Fake role')$$,

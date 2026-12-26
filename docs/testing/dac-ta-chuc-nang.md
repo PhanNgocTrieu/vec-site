@@ -124,9 +124,11 @@ Mọi người dùng, mở bằng tên ở cuối menu hoặc thao tác nhanh tr
 
 ### 4.5 Ban lãnh đạo (Quản lý)
 
-- Danh sách tín hữu được **bổ nhiệm** vào một vai trò: vai trò, chức danh (ví dụ "Mục sư phụ tá"), ban/nhóm phụ trách, từ ngày.
-- **Bổ nhiệm**: tìm tín hữu → chọn vai trò (bắt buộc), chức danh, phụ trách, từ ngày.
-- **Sửa** bổ nhiệm; **Đưa ra khỏi Ban lãnh đạo** (có hỏi lại; hồ sơ tín hữu vẫn còn).
+- Đầu trang là **sơ đồ tổ chức**: Head Unit, Core Team, Ban nhân sự (ban ngành, nhóm nhỏ), Hội chúng, Quản trị hệ thống. Sơ đồ chỉ có **chức vụ, không có tên người**; các ô tự chia hàng và canh giữa. Nút **Tải ảnh** (PNG).
+- Dưới sơ đồ là **danh sách người từng đơn vị**: Head Unit, Core Team, từng ban ngành, từng nhóm nhỏ. Nút **+** thêm người (gõ tên, có gợi ý tín hữu, nhận cả người ngoài danh sách), chọn vai trò nếu khối có nhiều vai trò, chức danh, từ ngày. **Bút chì** sửa, **thùng rác** xóa (có hỏi lại; hồ sơ tín hữu vẫn còn). **Chuyển sang đơn vị khác** nằm trong popup sửa.
+- **Ngôi sao** ở Core Team đặt **Trưởng Core Team** (chỉ một người).
+- **Thứ tự** (mũi tên) và **người phụ trách** ban/nhóm (đổi màu ô): chỉ Head Unit, Core Team Leader, System admin, Sub-admin. Core Team thêm, sửa, xóa người. Leader, Personnel chỉ xem.
+- Thêm chức vụ vào một khối: nút **Vai trò của từng khối** → Thêm vai trò → chọn **Khối trên sơ đồ**.
 - Ban lãnh đạo chỉ là thông tin tổ chức, **không cho quyền** vào trang quản trị.
 
 ### 4.6 Tài chính (Quản lý)
@@ -179,12 +181,6 @@ Trang có hai tab: **Tổng quan** và **Danh sách**.
 - Việc nhỏ: thêm ngay dưới công việc; có thể giao cho bất kỳ tín hữu đang sinh hoạt (không cần tài khoản). Công việc và việc nhỏ cùng ba trạng thái Chưa làm / Đang làm / Xong; trạng thái công việc không phụ thuộc việc nhỏ. Người được giao không cập nhật; **PIC cập nhật**.
 - Ai có quyền xem thì xem được; Head Unit, Core Team Leader, Core Team thêm/sửa/xóa kế hoạch và công việc; PIC của công việc (tín hữu có tài khoản) sửa trạng thái, ghi chú và việc nhỏ của công việc mình. Xóa có hỏi lại.
 
-### Sơ đồ tổ chức (Quản lý)
-
-- Tại `/admin/org-chart`: tự dựng từ Ban lãnh đạo, Ban ngành, Nhóm nhỏ; nút **Tải ảnh** (PNG).
-- Nút **Sửa sơ đồ** mở trang riêng `/admin/org-chart/edit`: danh sách người của Head Unit, Core Team, từng ban ngành và nhóm nhỏ. Mỗi danh sách **thêm** (gõ tên, có gợi ý tín hữu), **sửa**, **xóa** (có hỏi lại), **đổi thứ tự**. Ngôi sao ở Core Team đặt **Trưởng Core Team** (chỉ một người). Mỗi ban/nhóm chọn **người Core Team phụ trách** (đổi màu ô). Chỉ Head Unit, Core Team Leader, System admin và Sub-admin thấy nút và vào được; Core Team, Leader, Personnel chỉ xem.
-- **Ban lãnh đạo**: ô Người gõ tên, có gợi ý tín hữu; nhận cả người không có trong danh sách tín hữu.
-
 ### 4.9 Tài liệu (Quản lý)
 
 - Hai phần: **Văn bản Hội Thánh** và **Bản ghi**. Các loại ban đầu: Chương trình, Thư kêu gọi, Thư, Báo cáo, Khác (văn bản); Biên bản họp, Ghi chép ban ngành, Ghi chép nhóm nhỏ, Khác (bản ghi). Loại thêm/sửa/xóa ở **Chức năng → Loại tài liệu**. Lọc theo phần và loại.
@@ -230,7 +226,7 @@ Luồng: **Gửi** → **Duyệt** hoặc **Từ chối** → **Chi** (ghi kho�
 
 ### 4.13 Chức năng
 
-- **Vai trò**: danh mục vai trò dùng cho Ban lãnh đạo (tên Việt/Anh, mô tả, thứ tự). Thêm, sửa; **xoá chỉ khi chưa ai giữ** vai trò đó. Không liên quan quyền vào trang quản trị.
+- **Vai trò**: danh mục vai trò dùng cho Ban lãnh đạo (tên Việt/Anh, mô tả, thứ tự, **khối trên sơ đồ**). Thêm, sửa; **xoá chỉ khi chưa ai giữ** vai trò đó. Không liên quan quyền vào trang quản trị.
 - **Danh mục ban ngành**: thêm, đổi tên ban ngành; **xoá chỉ khi ban chưa từng có** thành viên, kế hoạch hay đề nghị chi; nếu không thì lưu trữ ban.
 
 ### 4.14 Cài đặt → Người dùng (Quản trị hệ thống, Quản trị viên phụ)

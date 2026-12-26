@@ -31,6 +31,7 @@ export default async function NewRolePage() {
                         descriptionEn: "",
                         descriptionVi: "",
                         sortOrder: "100",
+                        chartLevel: "",
                     }}
                 />
             </FreshForm>

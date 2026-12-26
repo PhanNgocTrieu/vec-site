@@ -21,21 +21,21 @@ async function add(page: Page, where: string, name: string, title = "") {
         .getByRole("button", { name: `Add a person: ${where}` })
         .click();
     const dialog = page.getByRole("dialog");
-    await dialog.getByLabel("Person", { exact: true }).fill(name);
+    await dialog.getByRole("combobox", { name: "Person" }).fill(name);
     await dialog.getByLabel("Title (optional)").fill(title);
     await dialog.getByRole("button", { name: "Save" }).click();
     await expect(dialog).toHaveCount(0);
     await expect(row(page, where, name)).toBeVisible();
 }
 
-test("Head Unit, Core Team and departments are edited as lists on the chart's page", async ({
+test("Head Unit, Core Team and departments are edited as lists under the chart", async ({
     page,
     context,
     baseURL,
 }) => {
     await signInAs(context, fakeUsers.pastoral, baseURL!);
     try {
-        await page.goto("/admin/org-chart/edit");
+        await page.goto("/admin/leaders");
 
         // Head Unit: an empty name is refused; add by typing, change, remove.
         await list(page, "Head Unit")
@@ -45,16 +45,19 @@ test("Head Unit, Core Team and departments are edited as lists on the chart's pa
             .getByRole("dialog")
             .getByRole("button", { name: "Save" })
             .click();
-        await expect(page.getByText("Enter a name.")).toBeVisible();
+        await expect(page.getByText("Type a name.")).toBeVisible();
         await page.keyboard.press("Escape");
         await add(page, "Head Unit", `${PERSON} HU`, "Fake title");
+        await expect(row(page, "Head Unit", `${PERSON} HU`)).toContainText(
+            "Senior Pastor · Fake title",
+        );
         await row(page, "Head Unit", `${PERSON} HU`)
             .getByRole("button", { name: `Edit: ${PERSON} HU` })
             .click();
         await page.getByRole("dialog").getByLabel("Title (optional)").fill("");
         await page
             .getByRole("dialog")
-            .getByLabel("Person", { exact: true })
+            .getByRole("combobox", { name: "Person" })
             .fill(`${PERSON} HU2`);
         await page
             .getByRole("dialog")
@@ -100,10 +103,10 @@ test("Head Unit, Core Team and departments are edited as lists on the chart's pa
             },
         ]);
 
-        await page.goto("/admin/org-chart");
-        const chart = page.locator("[data-org-chart]");
-        await expect(chart).toContainText(`${PERSON} CT`);
-        await expect(chart).toContainText("Ngô Quốc Bảo");
+        await expect(row(page, "Worship Team", "Ngô Quốc Bảo")).toBeVisible();
+        await expect(page.locator("[data-org-chart]")).not.toContainText(
+            PERSON,
+        );
     } finally {
         queryLocal(
             `delete from public.leader_assignments

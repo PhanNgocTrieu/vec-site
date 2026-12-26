@@ -130,6 +130,7 @@
  */
 :root.admin-theme {
     /* Org chart boxes, white text on each (at least 4.5:1); same in dark mode. */
+    --org-gold: #856404;
     --org-red: #9b1c2c;
     --org-blue: #1d4ed8;
     --org-green: #2b7420;
