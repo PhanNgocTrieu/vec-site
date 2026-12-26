@@ -2,7 +2,7 @@
 
 > Tài liệu cho chính tester (đặc tả chức năng, cách test, bộ test case): [`docs/testing/`](../testing/README.md). Vì sao dữ liệu không mất khi có bản mới: [du-lieu-va-moi-truong.md](du-lieu-va-moi-truong.md).
 
-Tester thử hệ thống trên **staging**: cùng code với production, database riêng. Từ 2026-12-26 (chủ dự án quyết định) staging dùng **danh sách tín hữu thật**, không còn dữ liệu giả. Tester đọc được mọi thứ trên đó và đây là dữ liệu tôn giáo nhạy cảm: chỉ mời người được Hội Thánh tin cậy, không chụp màn hình có thông tin thật vào issue, PR hay tài liệu, và gỡ tài khoản khi người đó thôi test. Bản preview của PR cũng dùng database này. Không tạo dữ liệu thử trên production.
+Tester thử hệ thống trên **staging**: cùng code với production, nhưng database riêng, **không có dữ liệu thật**. Từ 2026-12-26 (chủ dự án quyết định) staging để trống và tester tự thêm dữ liệu để test. Không tạo dữ liệu thử trên production, và không đưa dữ liệu thật (danh sách tín hữu, tài chính) lên staging: tester đọc được mọi thứ trên đó.
 
 ## Ai làm gì
 
@@ -28,22 +28,20 @@ Vì vậy **chủ dự án chạy một lệnh** để chuẩn bị (mục 1). S
     - Ngôn ngữ: `vi` hoặc `en`. Chữ `admin` ở cuối: có quyền Quản trị hệ thống. Chữ `sub-admin`: Quản trị viên phụ (như admin, nhưng không sửa, xóa hay giao quyền admin). Không ghi gì: chỉ có quyền của chức vụ. **Dòng của chính bạn luôn có `admin`.**
     - Email là **email Google** tester dùng để đăng nhập.
 
-### 1.2 Đặt lại staging (xóa sạch rồi nạp danh sách thật)
+### 1.2 Đầu một đợt test (staging trống)
 
 ```bash
 pnpm staging:setup --testers docs/private/staging-testers.txt --reset --no-fake-data --deploy
-pnpm import:members docs/private/<danh-sach>.xlsx --env-file .env.staging.local          # chạy thử, chỉ báo cáo
-pnpm import:members docs/private/<danh-sach>.xlsx --env-file .env.staging.local --apply  # nhập thật
 ```
 
-**Xóa là mất hẳn** mọi thứ đang có trên staging, kể cả những gì đã nhập tay. Cách nhập: [nhap-danh-sach-tin-huu.md](nhap-danh-sach-tin-huu.md).
+**Xóa là mất hẳn** mọi thứ đang có trên staging.
 
 Lệnh `staging:setup` hỏi gõ tên host staging rồi:
 
 1. **đặt lại** database staging: xóa hết, chạy lại mọi migration. `--no-fake-data` để database trống; bỏ cờ này thì nạp dữ liệu giả `fake-data/seed/`;
 2. tạo tài khoản cho từng dòng trong file (không gửi email: tester đăng nhập bằng Google);
 3. chạy workflow **Deploy staging** (cần đã đăng nhập GitHub CLI `gh`);
-4. in số tín hữu, chương trình, quỹ, tài khoản trên staging để kiểm tra có dữ liệu.
+4. in số tín hữu, chương trình, quỹ, tài khoản trên staging để kiểm tra.
 
 ### 1.3 Giữa đợt test (giữ dữ liệu)
 
@@ -90,4 +88,4 @@ Khi Resend còn ở chế độ thử (chưa có tên miền), email chỉ tới
 
 ## 5. Sau đợt test
 
-Gỡ tester không còn test ở Cài đặt → Người dùng. Muốn dọn dữ liệu `[TEST]` mà giữ danh sách thật: xóa trong app. Muốn làm lại từ đầu: mục 1.2.
+Đầu đợt sau chạy lại mục 1.2: dữ liệu và tài khoản cũ bị xóa, staging trống lại, tài khoản được tạo lại theo file.
