@@ -4,6 +4,7 @@ import { avatarSrc } from "@/lib/users/avatar";
 import { PageHeader } from "@/components/admin/PageHeader";
 import type { Metadata } from "next";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { z } from "zod";
 import { StatusBadge } from "@/components/ui/status-badge";
@@ -25,7 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * Edit one user: name, position, responsibilities; remove them (users.manage). A System
+ * Edit one user: position, responsibilities; remove them (users.manage). A System
  * admin is edited only by a System admin (users.manage_admins): others read a notice.
  */
 export default async function UserPage({
@@ -43,7 +44,7 @@ export default async function UserPage({
     const bySortOrder = (a: Named, b: Named) => a.sort_order - b.sort_order;
 
     const supabase = await createClient();
-    const [profile, positions, responsibilities] = await Promise.all([
+    const [profile, positions, responsibilities, person] = await Promise.all([
         supabase
             .from("profiles")
             .select(
@@ -55,8 +56,10 @@ export default async function UserPage({
         supabase
             .from("responsibilities")
             .select("code, name_en, name_vi, sort_order"),
+        // Their member record, which holds the name (every account has one).
+        supabase.from("people").select("id").eq("profile_id", id).maybeSingle(),
     ]);
-    for (const result of [profile, positions, responsibilities]) {
+    for (const result of [profile, positions, responsibilities, person]) {
         if (result.error) throw result.error;
     }
     const user = profile.data;
@@ -116,6 +119,20 @@ export default async function UserPage({
                         ) : null,
                     )}
                 </dl>
+                {person.data && (
+                    <p className="text-muted-foreground text-sm">
+                        {t.rich("nameFromMember", {
+                            link: (chunks) => (
+                                <Link
+                                    href={`/admin/people/${person.data!.id}`}
+                                    className="text-heading font-medium underline underline-offset-4"
+                                >
+                                    {chunks}
+                                </Link>
+                            ),
+                        })}
+                    </p>
+                )}
             </div>
 
             {locked ? (
@@ -130,7 +147,6 @@ export default async function UserPage({
                     <UserEditForm
                         userId={user.id}
                         defaults={{
-                            fullName: user.full_name,
                             positionCode: user.position_code,
                             responsibilityCodes: user.user_responsibilities.map(
                                 (ur) => ur.responsibility_code,

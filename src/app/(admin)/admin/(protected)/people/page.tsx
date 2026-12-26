@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { NativeSelect } from "@/components/ui/native-select";
 import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { Suspense } from "react";
-import { Contact, UserPlus } from "lucide-react";
+import { Contact, Download, UserPlus } from "lucide-react";
 import {
     DataTableCard,
     RowCard,
@@ -21,7 +20,10 @@ import {
     TableHeader,
     TableRow,
 } from "@/components/ui/table";
-import { SearchInput } from "@/components/admin/people/SearchInput";
+import {
+    PeopleFilterForm,
+    type FilterSelect,
+} from "@/components/admin/people/PeopleFilterForm";
 import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { can, requirePermission } from "@/lib/auth/permissions";
@@ -34,11 +36,10 @@ import {
     parsePeopleFilters,
     peopleHref,
     searchArgs,
-    type PeopleFilters,
 } from "@/lib/members/filter";
 import { createClient } from "@/lib/supabase/server";
+import { ConfirmConsent } from "./ConfirmConsent";
 import { cn } from "@/lib/utils";
-import { NATIVE_FIELD } from "@/components/ui/native-field";
 
 // Admin pages render per request (see the admin layout).
 export const instant = false;
@@ -51,7 +52,7 @@ export async function generateMetadata(): Promise<Metadata> {
 type Named = { name_en: string | null; name_vi: string | null };
 type GroupRef = Named & { id: string; role: "lead" | "deputy" | "member" };
 
-const FIELD = `${NATIVE_FIELD} h-10 w-full`;
+const ALPHABET = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"];
 
 /** Members: everyone in the church list (members.view); add for members.manage. */
 export default async function PeoplePage({
@@ -69,7 +70,7 @@ async function PeopleList({
     canAdd,
 }: {
     params: Record<string, string | string[] | undefined>;
-    /** members.manage: the add button. Editing opens from the profile. */
+    /** members.manage: the add, export and confirm buttons. Editing opens from the profile. */
     canAdd: boolean;
 }) {
     const t = await getTranslations("Members");
@@ -135,38 +136,66 @@ async function PeopleList({
                 label={t(p.faithful ? "list.faithfulYes" : "list.faithfulNo")}
             />
         );
+    // Whoever edits members confirms from the list; others read the badge.
     const consent = (p: (typeof people)[number]) => (
-        <StatusBadge
-            tone={p.consent_on ? "success" : "warning"}
-            label={t(p.consent_on ? "list.consentYes" : "list.consentNo")}
-        />
-    );
-
-    const select = (
-        id: keyof PeopleFilters,
-        label: string,
-        options: { value: string; label: string }[],
-        empty = t("all"),
-    ) => (
-        <div className="flex flex-col gap-1.5">
-            <label htmlFor={id} className="text-sm font-medium">
-                {label}
-            </label>
-            <NativeSelect
-                id={id}
-                name={id}
-                defaultValue={(filters[id] as string | undefined) ?? ""}
-                className="w-full"
-            >
-                <option value="">{empty}</option>
-                {options.map((o) => (
-                    <option key={o.value} value={o.value}>
-                        {o.label}
-                    </option>
-                ))}
-            </NativeSelect>
+        <div className="flex flex-wrap items-center gap-2">
+            <StatusBadge
+                tone={p.consent_on ? "success" : "warning"}
+                label={t(p.consent_on ? "list.consentYes" : "list.consentNo")}
+            />
+            {canAdd && !p.consent_on && (
+                <ConfirmConsent id={p.id} name={p.full_name} />
+            )}
         </div>
     );
+
+    const selects: FilterSelect[] = [
+        {
+            name: "group",
+            label: t("filters.group"),
+            value: filters.group ?? "",
+            empty: t("filters.anyGroup"),
+            options: groupList.map((g) => ({ value: g.id, label: name(g) })),
+        },
+        {
+            name: "faith",
+            label: t("filters.faith"),
+            value: filters.faith ?? "",
+            empty: t("filters.anyFaith"),
+            options: FAITHS.map((f) => ({ value: f, label: t(`faith.${f}`) })),
+        },
+        {
+            name: "activity",
+            label: t("filters.activity"),
+            value: filters.activity ?? "",
+            empty: t("activity.active"),
+            options: ACTIVITY_FILTERS.filter((a) => a !== "active").map(
+                (a) => ({
+                    value: a,
+                    label: a === "all" ? t("activityAll") : t(`activity.${a}`),
+                }),
+            ),
+        },
+        {
+            name: "gender",
+            label: t("filters.gender"),
+            value: filters.gender ?? "",
+            empty: t("filters.anyGender"),
+            options: GENDERS.map((g) => ({
+                value: g,
+                label: t(`gender.${g}`),
+            })),
+        },
+        {
+            name: "unconfirmed",
+            label: t("columns.consent"),
+            value: filters.unconfirmed ? "1" : "",
+            empty: t("filters.anyConsent"),
+            options: [{ value: "1", label: t("list.consentNo") }],
+        },
+    ];
+    // The letters that have someone; all of them when the letter itself matches no one.
+    const letters = people[0]?.initials;
     const nameSub = (p: (typeof people)[number]) =>
         [p.other_name && `(${p.other_name})`, status(p)]
             .filter(Boolean)
@@ -181,12 +210,21 @@ async function PeopleList({
                 }
                 actions={
                     canAdd && (
-                        <Button asChild>
-                            <Link href="/admin/people/new">
-                                <UserPlus aria-hidden />
-                                {t("addButton")}
-                            </Link>
-                        </Button>
+                        <>
+                            {/* A plain link: a file, not a page to navigate to. */}
+                            <Button asChild variant="outline">
+                                <a href="/admin/people/export" download>
+                                    <Download aria-hidden />
+                                    {t("exportButton")}
+                                </a>
+                            </Button>
+                            <Button asChild>
+                                <Link href="/admin/people/new">
+                                    <UserPlus aria-hidden />
+                                    {t("addButton")}
+                                </Link>
+                            </Button>
+                        </>
                     )
                 }
             />
@@ -199,86 +237,48 @@ async function PeopleList({
                 />
             </Suspense>
 
-            {/* GET form: the filters live in the URL and work without JavaScript. */}
-            <form
-                action="/admin/people"
-                className="border-line bg-surface shadow-card rounded-card flex flex-col gap-3 border p-4 md:p-6"
+            <section
+                aria-label={t("search")}
+                className="border-line bg-surface shadow-card rounded-card flex flex-col gap-3 border p-4"
             >
-                <div className="flex flex-col gap-1.5">
-                    <label htmlFor="q" className="text-sm font-medium">
-                        {t("search")}
-                    </label>
-                    <SearchInput
-                        id="q"
-                        name="q"
-                        defaultValue={filters.q}
-                        placeholder={t("searchPlaceholder")}
-                        autoComplete="off"
-                        className={FIELD}
-                    />
-                </div>
-                <details
-                    className="border-line rounded-md border p-3"
-                    open={Object.keys(filters).some(
-                        (k) => k !== "q" && k !== "page",
-                    )}
-                >
-                    <summary className="cursor-pointer text-sm font-medium">
-                        {t("moreFilters")}
-                    </summary>
-                    <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                        {select(
-                            "faith",
-                            t("filters.faith"),
-                            FAITHS.map((f) => ({
-                                value: f,
-                                label: t(`faith.${f}`),
-                            })),
-                        )}
-                        {select(
-                            "activity",
-                            t("filters.activity"),
-                            ACTIVITY_FILTERS.filter((a) => a !== "active").map(
-                                (a) => ({
-                                    value: a,
-                                    label:
-                                        a === "all"
-                                            ? t("activityAll")
-                                            : t(`activity.${a}`),
-                                }),
-                            ),
-                            t("activity.active"),
-                        )}
-                        {select(
-                            "gender",
-                            t("filters.gender"),
-                            GENDERS.map((g) => ({
-                                value: g,
-                                label: t(`gender.${g}`),
-                            })),
-                        )}
-                        {select(
-                            "group",
-                            t("filters.group"),
-                            groupList.map((g) => ({
-                                value: g.id,
-                                label: name(g),
-                            })),
-                        )}
-                        <label className="flex items-center gap-2 text-sm sm:col-span-2">
-                            <input
-                                type="checkbox"
-                                name="unconfirmed"
-                                value="1"
-                                defaultChecked={filters.unconfirmed}
-                                className="size-4"
-                            />
-                            {t("filters.unconfirmed")}
-                        </label>
-                    </div>
-                </details>
-                <div className="flex items-center gap-3">
-                    <Button type="submit">{t("apply")}</Button>
+                <PeopleFilterForm
+                    q={filters.q ?? ""}
+                    initial={filters.initial ?? ""}
+                    selects={selects}
+                />
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                    <nav
+                        aria-label={t("letters.label")}
+                        className="flex flex-wrap gap-0.5"
+                    >
+                        <Letter
+                            href={peopleHref({
+                                ...filters,
+                                initial: undefined,
+                                page: undefined,
+                            })}
+                            current={!filters.initial}
+                        >
+                            {t("all")}
+                        </Letter>
+                        {ALPHABET.map((letter) => (
+                            <Letter
+                                key={letter}
+                                href={peopleHref({
+                                    ...filters,
+                                    initial: letter,
+                                    page: undefined,
+                                })}
+                                current={filters.initial === letter}
+                                disabled={
+                                    letters !== undefined &&
+                                    !letters.includes(letter)
+                                }
+                            >
+                                {letter}
+                            </Letter>
+                        ))}
+                    </nav>
                     {filtered && (
                         <Link
                             href="/admin/people"
@@ -288,7 +288,8 @@ async function PeopleList({
                         </Link>
                     )}
                 </div>
-            </form>
+                <p className="text-ink-muted text-sm">{t("letters.hint")}</p>
+            </section>
 
             <DataTableCard
                 headingId="people-list"
@@ -439,6 +440,44 @@ async function PeopleList({
                 }
             />
         </div>
+    );
+}
+
+/** One letter of the A-Z bar; without anyone behind it, it is not a link. */
+function Letter({
+    href,
+    current,
+    disabled,
+    children,
+}: {
+    href: string;
+    current: boolean;
+    disabled?: boolean;
+    children: React.ReactNode;
+}) {
+    const className =
+        "flex h-8 min-w-7 items-center justify-center rounded-md px-1.5 text-sm font-medium";
+    return disabled && !current ? (
+        <span
+            aria-hidden
+            className={cn(className, "text-muted-foreground opacity-40")}
+        >
+            {children}
+        </span>
+    ) : (
+        <Link
+            href={href}
+            scroll={false}
+            aria-current={current ? "true" : undefined}
+            className={cn(
+                className,
+                current
+                    ? "bg-primary text-primary-foreground"
+                    : "text-heading hover:bg-surface-muted",
+            )}
+        >
+            {children}
+        </Link>
     );
 }
 

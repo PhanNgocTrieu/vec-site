@@ -6,16 +6,13 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { useForm } from "react-hook-form";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { NativeSelect } from "@/components/ui/native-select";
-import { FULL_NAME_MAX } from "@/lib/validation/account";
 import { userEditSchema, type UserEditInput } from "@/lib/validation/user-edit";
 import { updateUser, type UserActionResult } from "./actions";
 
 type Option = { value: string; label: string };
 type Defaults = {
-    fullName: string;
     positionCode: string;
     responsibilityCodes: string[];
 };
@@ -117,19 +114,6 @@ export function UserEditForm({
                     {t(`errors.${result.error}`)}
                 </p>
             )}
-
-            <div className="flex flex-col gap-2">
-                <Label htmlFor="fullName">{t("fullName")}</Label>
-                <Input
-                    id="fullName"
-                    maxLength={FULL_NAME_MAX}
-                    defaultValue={defaults.fullName}
-                    className="h-10"
-                    {...invalid("fullName")}
-                    {...register("fullName")}
-                />
-                {fieldError("fullName")}
-            </div>
 
             <div className="flex flex-col gap-2">
                 <Label htmlFor="positionCode">{t("position")}</Label>

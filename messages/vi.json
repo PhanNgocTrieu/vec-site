@@ -128,7 +128,6 @@
     "Account": {
         "title": "Thông tin cá nhân",
         "settingsHeading": "Thiết lập tài khoản",
-        "fullName": "Họ tên",
         "language": "Ngôn ngữ",
         "languageHint": "Dùng cho trang quản lý và email gửi cho bạn, trên mọi thiết bị.",
         "save": "Lưu",
@@ -139,8 +138,6 @@
         "none": "Không có",
         "managedByAdmin": "Chức vụ và nhiệm vụ của bạn do người quản trị của Hội Thánh thay đổi.",
         "errors": {
-            "nameRequired": "Hãy nhập họ tên.",
-            "nameTooLong": "Họ tên quá dài (tối đa 120 ký tự).",
             "failed": "Không lưu được. Hãy thử lại."
         },
         "emailChange": {
@@ -233,6 +230,7 @@
         "intro": "Người được mời sẽ nhận email để đăng nhập. Họ hiện trong danh sách với trạng thái Đã mời cho đến lần đăng nhập đầu tiên.",
         "fullName": "Họ tên",
         "email": "Email",
+        "emailHint": "Nếu đã có tín hữu dùng email này, tài khoản được gắn với người đó và lấy tên của họ. Nếu chưa có, hệ thống tự thêm người này vào danh sách Tín hữu.",
         "language": "Ngôn ngữ",
         "languageHint": "Dùng cho email mời và trang quản lý. Người đó có thể đổi sau.",
         "position": "Chức vụ",
@@ -260,7 +258,7 @@
         "invitedAt": "Được mời",
         "activatedAt": "Đăng nhập lần đầu",
         "editHeading": "Quyền truy cập",
-        "fullName": "Họ tên",
+        "nameFromMember": "Tên và thông tin cá nhân lấy từ <link>hồ sơ tín hữu</link> của người này.",
         "position": "Chức vụ",
         "positionHint": "Cùng với nhiệm vụ, quyết định người đó làm được gì. Đổi chức vụ không làm mất các nhiệm vụ đang giao.",
         "responsibilities": "Nhiệm vụ",
@@ -272,8 +270,6 @@
         "confirmText": "Tài khoản bị xóa: người này không đăng nhập được nữa. Các bản ghi họ đã tạo vẫn còn, không ghi tên họ. Không hoàn tác được; muốn cho vào lại thì mời lại.",
         "cancel": "Hủy",
         "errors": {
-            "nameRequired": "Hãy nhập họ tên.",
-            "nameTooLong": "Họ tên quá dài (tối đa 120 ký tự).",
             "positionRequired": "Hãy chọn chức vụ.",
             "invalid": "Có trường chưa hợp lệ. Hãy kiểm tra lại form.",
             "notFound": "Người dùng này không còn trong danh sách.",
@@ -293,9 +289,7 @@
         "count": "{count, plural, =0 {Không có ai} other {# người}}",
         "search": "Tìm",
         "searchPlaceholder": "Họ tên, số điện thoại hoặc email (gõ không dấu cũng được)",
-        "moreFilters": "Lọc thêm",
         "all": "Tất cả",
-        "apply": "Lọc",
         "clear": "Bỏ lọc",
         "activityAll": "Mọi người",
         "filters": {
@@ -303,7 +297,10 @@
             "activity": "Sinh hoạt",
             "gender": "Giới tính",
             "group": "Nhóm",
-            "unconfirmed": "Chỉ người chưa xác nhận đồng ý"
+            "anyFaith": "Mọi đức tin",
+            "anyGender": "Mọi giới tính",
+            "anyGroup": "Mọi nhóm",
+            "anyConsent": "Mọi trạng thái đồng ý"
         },
         "faith": {
             "believer": "Tín hữu",
@@ -352,6 +349,7 @@
         "next": "Sau →",
         "pageOf": "Trang {page}/{pages}",
         "addButton": "Thêm người",
+        "exportButton": "Xuất Excel",
         "addTitle": "Thêm người",
         "requiredHint": "Ô có dấu * là bắt buộc.",
         "choose": "Chọn…",
@@ -472,7 +470,14 @@
             "faithfulYes": "Có",
             "faithfulNo": "Không",
             "consentYes": "Đã xác nhận",
-            "consentNo": "Chưa xác nhận"
+            "consentNo": "Chưa xác nhận",
+            "confirm": "Xác nhận",
+            "confirmLabel": "Xác nhận đồng ý: {name}"
+        },
+        "filterButton": "{count, plural, =0 {Bộ lọc} other {Bộ lọc (#)}}",
+        "letters": {
+            "label": "Theo chữ cái đầu của tên",
+            "hint": "Chữ cái đầu của tên gọi, tức chữ cuối trong họ tên (Nguyễn Văn An: chữ A)."
         }
     },
     "PersonPicker": {
@@ -596,7 +601,7 @@
         "linkedTo": "Đã gắn với tài khoản {name}.",
         "unlink": "Gỡ gắn",
         "unlinkTitle": "Gỡ gắn tài khoản này?",
-        "unlinkBody": "Tài khoản {account} sẽ không còn gắn với {person}. Nếu đang là Trưởng/Phó nhóm, tài khoản sẽ không còn thấy nhóm đó.",
+        "unlinkBody": "Tài khoản {account} sẽ không còn gắn với {person} mà có một hồ sơ tín hữu mới của riêng nó, chỉ gồm tên và email. Nếu đang là Trưởng/Phó nhóm, tài khoản sẽ không còn thấy nhóm đó.",
         "cancel": "Hủy",
         "noneFree": "Mọi tài khoản admin đều đã gắn với một hồ sơ.",
         "choose": "Gắn một tài khoản admin",
@@ -1973,16 +1978,33 @@
         "assembly": "Hội chúng",
         "systemAdmin": "Quản trị hệ thống",
         "image": "Tải ảnh",
-        "peopleLink": "Sửa nhân sự ở Ban lãnh đạo",
+        "peopleLink": "Vai trò, ngày bắt đầu ở Ban lãnh đạo",
         "editTitle": "Sửa sơ đồ",
-        "editIntro": "Thay đổi được lưu ngay và hiện trên sơ đồ.",
-        "overseers": "Ai phụ trách từng ban ngành và nhóm nhỏ",
-        "overseersHint": "Màu đi theo người phụ trách.",
+        "editIntro": "Thêm, sửa hoặc xóa người ngay tại đây. Mỗi thay đổi được lưu ngay và hiện trên sơ đồ.",
         "overseerLabel": "Người phụ trách: {name}",
         "none": "-",
-        "order": "Thứ tự các ô",
-        "left": "Chuyển sang trái: {name}",
-        "right": "Chuyển sang phải: {name}",
-        "failed": "Không lưu được. Vui lòng thử lại."
+        "failed": "Không lưu được. Vui lòng thử lại.",
+        "coreHint": "Ngôi sao đánh dấu Trưởng Core Team, nằm giữa hàng trên sơ đồ.",
+        "overseer": "Người phụ trách",
+        "empty": "Chưa có ai.",
+        "leader": "Trưởng Core Team",
+        "makeLeader": "Đặt làm Trưởng Core Team: {name}",
+        "unmakeLeader": "Bỏ Trưởng Core Team: {name}",
+        "up": "Đưa lên: {name}",
+        "down": "Đưa xuống: {name}",
+        "add": "Thêm người: {list}",
+        "edit": "Sửa: {name}",
+        "remove": "Xóa: {name}",
+        "person": "Người",
+        "personHint": "Chọn tín hữu trong gợi ý, hoặc gõ tên bất kỳ.",
+        "personRequired": "Hãy nhập tên.",
+        "position": "Chức danh (không bắt buộc)",
+        "positionHint": "Hiện trên sơ đồ, ví dụ \"Mục sư quản nhiệm\".",
+        "save": "Lưu",
+        "close": "Đóng",
+        "cancel": "Hủy",
+        "removeTitle": "Xóa {name} khỏi {list}?",
+        "removeText": "Ô của người này không còn trên sơ đồ. Nếu là tín hữu, hồ sơ tín hữu vẫn còn.",
+        "removeConfirm": "Xóa"
     }
 }

@@ -27,10 +27,12 @@ flowchart TD
     L["Danh sách: họ tên, email, chức vụ, nhiệm vụ, trạng thái; lọc"] -->|Mời người dùng| I["Trang mời: họ tên*, email*, ngôn ngữ, chức vụ*, nhiệm vụ"]
     I -->|Gửi| L2["Danh sách: Đã mời (email mời được gửi)"]
     L -->|Bấm tên| U["Trang người dùng"]
-    U -->|Sửa họ tên, chức vụ, nhiệm vụ| U2["Có hiệu lực ở lần tải trang tiếp theo của họ"]
+    U -->|Sửa chức vụ, nhiệm vụ| U2["Có hiệu lực ở lần tải trang tiếp theo của họ"]
+    U -->|hồ sơ tín hữu| M["Hồ sơ trong Tín hữu: sửa tên, thông tin"]
     U -->|Xóa, hỏi lại| L
 ```
 
+- **Tên người dùng là tên trong Tín hữu.** Khi mời, dưới ô Email có câu giải thích: trùng email với một tín hữu thì gắn với người đó và lấy tên của họ, chưa có thì tự thêm vào Tín hữu. Trang người dùng không có ô Họ tên, chỉ có đường dẫn tới hồ sơ. Xóa người dùng không xóa hồ sơ.
 - **Quản trị viên phụ** (Sub-admin) dùng các trang này như Quản trị hệ thống, trừ: ô "Quản trị hệ thống" không hiện khi mời hoặc sửa; trang của một Quản trị hệ thống chỉ có lời báo "Chỉ Quản trị hệ thống mới sửa hoặc xóa được", không có form và nút Xóa.
 - Không tự xóa chính mình; không bỏ được người Quản trị hệ thống cuối cùng.
 - Tài khoản tester trên staging có thể tạo bằng lệnh `pnpm staging:setup` ([staging-testing.md](../guides/staging-testing.md)).

@@ -32,10 +32,10 @@ test.describe("as System admin", () => {
         for (const user of Object.values(fakeUsers)) {
             await expect(row(user.fullName)).toHaveCount(1);
         }
-        await expect(row("Fake Deacon")).toContainText(
+        await expect(row(fakeUsers.deacon.fullName)).toContainText(
             "deacon@vision-fake.test",
         );
-        await expect(row("Fake Deacon")).toContainText("Active");
+        await expect(row(fakeUsers.deacon.fullName)).toContainText("Active");
         await expect(row("Fake Staff No Responsibility")).toContainText(
             "Personnel",
         );
@@ -55,7 +55,7 @@ test.describe("as System admin", () => {
             listed(page).filter({ hasText: "Fake System Admin" }),
         ).toHaveCount(1);
         await expect(
-            listed(page).filter({ hasText: "Fake Deacon" }),
+            listed(page).filter({ hasText: fakeUsers.deacon.fullName }),
         ).toHaveCount(0);
 
         await page.getByRole("link", { name: "Clear filters" }).click();
@@ -64,7 +64,7 @@ test.describe("as System admin", () => {
     });
 
     const cases: [string, string[]][] = [
-        ["position=deacon", ["Fake Deacon"]],
+        ["position=deacon", [fakeUsers.deacon.fullName]],
         ["position=staff&responsibility=system_admin", ["Fake System Admin"]],
         ["position=leader&status=invited", ["Fake Invited Leader"]],
         ["position=pastoral_team&status=active", ["Fake Pastoral Team"]],

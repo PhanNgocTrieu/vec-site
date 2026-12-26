@@ -10,6 +10,7 @@ Hướng dẫn cho người triển khai (có quyền chạy lệnh trong thư m
 - "Đã có" nghĩa là trùng **họ tên (không phân biệt dấu, hoa thường) và ngày sinh**, hoặc trùng **số điện thoại**. Vì vậy chạy lại nhiều lần không tạo người trùng.
 - **Mặc định chỉ chạy thử**: đọc file, báo cáo, không ghi gì. Phải thêm `--apply` mới ghi.
 - Báo cáo chỉ ghi **số dòng Excel**, không in tên, để log không chứa dữ liệu cá nhân.
+- **Tài khoản admin**: người trong file có email trùng với một tài khoản admin thì tài khoản tự gắn với người đó và lấy tên trong file. Hồ sơ tạm đã tạo từ tài khoản (chỉ có tên, email) mất đi, không thành người trùng. Dòng `of which have the email of an admin account` cho biết số người này.
 - Không nhập **cột mốc**, nhóm, ban ngành, tài khoản admin: làm trên giao diện sau khi nhập.
 
 ## 2. Chuẩn bị file
@@ -28,7 +29,7 @@ Hướng dẫn cho người triển khai (có quyền chạy lệnh trong thư m
 | Địa chỉ email | Email | ô không có `@` (ví dụ "không có") được để trống, không báo lỗi |
 | Báp-têm | Báp-têm | `Rồi` = đã báp-têm, `Chưa` = chưa |
 | Trung tín | Trung tín | `x` = **hiện chưa trung tín**; ô trống = trung tín |
-| TT Hôn nhân / Tình trạng hôn nhân | Hôn nhân, Ngày kết hôn | chữ bắt đầu bằng `Kết hôn` = đã kết hôn; ngày phía sau (nếu có) thành ngày kết hôn |
+| TT Hôn nhân / Tình trạng hôn nhân | Hôn nhân, Ngày kết hôn | chữ bắt đầu bằng `Kết hôn` = đã kết hôn; ngày phía sau (nếu có) thành ngày kết hôn; `Độc thân` = độc thân |
 | Thôn | Thôn (làng, xóm) | |
 | Xã | Xã (phường) | |
 | Huyện | Huyện (quận) | |
@@ -94,7 +95,13 @@ pnpm import:members docs/private/member_list_2026.xlsx --env-file .env.productio
 - **Người đổi số điện thoại hoặc sửa ngày sinh trong file**: có thể không còn khớp với hồ sơ cũ và bị thêm thành người mới. Xem báo cáo chạy thử trước; nếu `To add` có người đáng lẽ đã có, sửa hồ sơ trên web cho khớp rồi mới `--apply`. Nếu lỡ tạo trùng, báo người có quyền quản trị kỹ thuật để gỡ (giao diện không xóa hồ sơ).
 - **Người ngừng sinh hoạt, chuyển đi**: đổi **Sinh hoạt** trên hồ sơ; xóa dòng trong file không xóa người trong database.
 
-## 5. An toàn dữ liệu
+## 5. Xuất ra Excel
+
+Trang **Members → Xuất Excel** (người sửa được tín hữu) tải file `tin-huu-<ngày>.xlsx`: toàn bộ danh sách, sheet `member_list`, cùng tiêu đề cột với bảng ở mục 2 nên lệnh nhập đọc lại được. Các cột Tên khác, Địa chỉ, Đức tin, Sinh hoạt, Ngày đồng ý chỉ để xem, lệnh nhập không đọc. Ghi chú riêng và cột mốc không có trong file.
+
+File chứa dữ liệu cá nhân của cả Hội Thánh: chỉ xuất khi cần, giữ theo mục 6.
+
+## 6. An toàn dữ liệu
 
 - File chỉ nằm trên máy người triển khai, ngoài git; xóa hoặc chuyển ra ngoài dự án khi nhập xong.
 - Không chụp màn hình, không dán tên hay báo cáo có tên vào chat, ticket, commit.

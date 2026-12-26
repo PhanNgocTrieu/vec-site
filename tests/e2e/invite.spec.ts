@@ -106,7 +106,46 @@ test.describe("as System admin", () => {
         expect(rows).toEqual([
             { table_name: "public.profiles", actor_id: fakeUsers.sysadmin.id },
         ]);
+        // They are in the member list too.
+        const people = queryLocal(
+            `select full_name, email, from_account from public.people where profile_id = '${id}'`,
+        );
+        expect(people).toEqual([
+            { full_name: "Invited Person", email, from_account: true },
+        ]);
         await deleteTestUser(email);
+    });
+
+    test("inviting a member's email links the account to them, under their name", async ({
+        page,
+    }, testInfo) => {
+        const email = fakeEmail(`invite-member-${testInfo.project.name}`);
+        const member = `Fake Invited Member ${testInfo.project.name}`;
+        await deleteTestUser(email);
+        queryLocal(
+            `delete from public.people where email = '${email}' returning id`,
+        );
+        queryLocal(
+            `insert into public.people (full_name, email, faith) values ('${member}', '${email}', 'believer') returning id`,
+        );
+        await fillInvite(page, {
+            fullName: "Typed Differently",
+            email,
+            position: "Personnel",
+        });
+        await expect(page.getByRole("status")).toContainText("Invitation sent");
+        const id = (await findUserId(email))!;
+        expect(
+            queryLocal(
+                `select a.full_name, p.full_name as member
+                 from public.profiles a join public.people p on p.profile_id = a.id
+                 where a.id = '${id}'`,
+            ),
+        ).toEqual([{ full_name: member, member }]);
+        await deleteTestUser(email);
+        queryLocal(
+            `delete from public.people where email = '${email}' returning id`,
+        );
     });
 
     test("an invited Personnel member without a responsibility gets in to the dashboard", async ({
@@ -200,6 +239,9 @@ test.describe("as System admin", () => {
             `select count(*)::int as n from public.profiles where email = '${email}'`,
         );
         expect(rows[0].n).toBe(0);
+        expect(
+            queryLocal(`select id from public.people where email = '${email}'`),
+        ).toEqual([]);
     });
 
     test("the position must be chosen by hand; required fields are checked", async ({

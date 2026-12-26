@@ -128,7 +128,6 @@
     "Account": {
         "title": "Personal information",
         "settingsHeading": "Account settings",
-        "fullName": "Full name",
         "language": "Language",
         "languageHint": "Used for the admin area and for emails we send you, on every device.",
         "save": "Save",
@@ -139,8 +138,6 @@
         "none": "None",
         "managedByAdmin": "Your position and responsibilities are changed by the church administrator.",
         "errors": {
-            "nameRequired": "Enter your name.",
-            "nameTooLong": "The name is too long (at most 120 characters).",
             "failed": "Could not save. Please try again."
         },
         "emailChange": {
@@ -233,6 +230,7 @@
         "intro": "The person receives an email to sign in. They appear in the list as Invited until they sign in for the first time.",
         "fullName": "Full name",
         "email": "Email",
+        "emailHint": "If a member already has this email, the account is linked to them and takes their name. Otherwise the person is added to Members.",
         "language": "Language",
         "languageHint": "For the invitation email and the admin area. They can change it later.",
         "position": "Position",
@@ -260,7 +258,7 @@
         "invitedAt": "Invited",
         "activatedAt": "First sign-in",
         "editHeading": "Access",
-        "fullName": "Full name",
+        "nameFromMember": "The name and personal details come from <link>their member record</link>.",
         "position": "Position",
         "positionHint": "Decides what they can do, together with responsibilities. Changing the position keeps the responsibilities.",
         "responsibilities": "Responsibilities",
@@ -272,8 +270,6 @@
         "confirmText": "Their account is deleted: they cannot sign in any more. Records they made stay, without their name. This cannot be undone; to let them back, invite them again.",
         "cancel": "Cancel",
         "errors": {
-            "nameRequired": "Enter the name.",
-            "nameTooLong": "The name is too long (at most 120 characters).",
             "positionRequired": "Choose a position.",
             "invalid": "Some fields are not valid. Check the form and try again.",
             "notFound": "This user is no longer in the list.",
@@ -293,9 +289,7 @@
         "count": "{count, plural, =0 {No one} one {# person} other {# people}}",
         "search": "Search",
         "searchPlaceholder": "Name, phone or email (accents optional)",
-        "moreFilters": "More filters",
         "all": "All",
-        "apply": "Filter",
         "clear": "Clear filters",
         "activityAll": "Everyone",
         "filters": {
@@ -303,7 +297,10 @@
             "activity": "Status",
             "gender": "Gender",
             "group": "Group",
-            "unconfirmed": "Only people whose consent is not confirmed"
+            "anyFaith": "Any faith",
+            "anyGender": "Any gender",
+            "anyGroup": "Any group",
+            "anyConsent": "Any consent"
         },
         "faith": {
             "believer": "Believer",
@@ -352,6 +349,7 @@
         "next": "Next →",
         "pageOf": "Page {page} of {pages}",
         "addButton": "Add person",
+        "exportButton": "Export Excel",
         "addTitle": "Add a person",
         "requiredHint": "Fields marked * are required.",
         "choose": "Choose…",
@@ -472,7 +470,14 @@
             "faithfulYes": "Yes",
             "faithfulNo": "No",
             "consentYes": "Confirmed",
-            "consentNo": "Not confirmed"
+            "consentNo": "Not confirmed",
+            "confirm": "Confirm",
+            "confirmLabel": "Confirm consent: {name}"
+        },
+        "filterButton": "{count, plural, =0 {Filters} other {Filters (#)}}",
+        "letters": {
+            "label": "By first letter",
+            "hint": "The letter is the first one of the last word of the name (Nguyễn Văn An: A)."
         }
     },
     "PersonPicker": {
@@ -596,7 +601,7 @@
         "linkedTo": "Linked to the account {name}.",
         "unlink": "Unlink",
         "unlinkTitle": "Unlink this account?",
-        "unlinkBody": "The account {account} will no longer be linked to {person}. If it leads groups, it stops seeing them.",
+        "unlinkBody": "The account {account} will no longer be linked to {person}: it gets a new member record of its own, with only its name and email. If it leads groups, it stops seeing them.",
         "cancel": "Cancel",
         "noneFree": "Every admin account is already linked to a person.",
         "choose": "Link an admin account",
@@ -1973,16 +1978,33 @@
         "assembly": "The Assembly",
         "systemAdmin": "System Admin",
         "image": "Download image",
-        "peopleLink": "Change people in Leader team",
+        "peopleLink": "Roles and start dates in Leader team",
         "editTitle": "Edit the chart",
-        "editIntro": "Changes are saved right away and show on the chart.",
-        "overseers": "Who oversees each department and cell group",
-        "overseersHint": "The colour follows the person.",
+        "editIntro": "Add, change or remove people here. Changes are saved right away and show on the chart.",
         "overseerLabel": "Overseen by: {name}",
         "none": "-",
-        "order": "Order of the boxes",
-        "left": "Move left: {name}",
-        "right": "Move right: {name}",
-        "failed": "Could not save. Please try again."
+        "failed": "Could not save. Please try again.",
+        "coreHint": "The star marks the Core Team Leader, shown in the middle of the chart.",
+        "overseer": "Overseen by",
+        "empty": "No one yet.",
+        "leader": "Core Team Leader",
+        "makeLeader": "Make Core Team Leader: {name}",
+        "unmakeLeader": "No longer Core Team Leader: {name}",
+        "up": "Move up: {name}",
+        "down": "Move down: {name}",
+        "add": "Add a person: {list}",
+        "edit": "Edit: {name}",
+        "remove": "Remove: {name}",
+        "person": "Person",
+        "personHint": "Pick a member from the suggestions, or type any name.",
+        "personRequired": "Enter a name.",
+        "position": "Title (optional)",
+        "positionHint": "Shown on the chart, for example \"Senior Pastor\".",
+        "save": "Save",
+        "close": "Close",
+        "cancel": "Cancel",
+        "removeTitle": "Remove {name} from {list}?",
+        "removeText": "Their box disappears from the chart. If they are in the member list, that record stays.",
+        "removeConfirm": "Remove"
     }
 }

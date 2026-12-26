@@ -101,14 +101,15 @@ Ký hiệu: **Đủ** = xem, thêm, sửa, xoá; **Xem** = chỉ xem; **—** = 
 
 Mọi người dùng, mở bằng tên ở cuối menu hoặc thao tác nhanh trên Dashboard.
 
-- **Thông tin của tôi**: nếu tài khoản đã được gắn với hồ sơ tín hữu, tự sửa thông tin cơ bản của mình (điện thoại, địa chỉ…). Chưa gắn thì có lời nhắc, không có form.
+- **Thông tin của tôi**: mỗi tài khoản có một hồ sơ trong Tín hữu; tự sửa thông tin cơ bản của mình ở đây: **Họ tên** (ít nhất 2 ký tự; cũng là tên hiện khắp trang quản trị), điện thoại, địa chỉ…
 - **Ảnh của tôi**: chọn ảnh JPEG/PNG (cắt vuông ở giữa), đổi ảnh, xoá ảnh (có hỏi lại). Ảnh hiện ở thanh trên cùng và cuối menu; không có ảnh thì hiện chữ cái đầu của tên.
-- **Thiết lập tài khoản**: **Họ tên** (bắt buộc, tối đa 120 ký tự; là tên hiện khắp trang quản trị) và **Ngôn ngữ** (dùng cho trang quản trị và email, trên mọi thiết bị). Xem chức vụ, nhiệm vụ (chỉ Quản trị hệ thống và Quản trị viên phụ đổi được).
+- **Thiết lập tài khoản**: **Ngôn ngữ** (dùng cho trang quản trị và email, trên mọi thiết bị). Xem chức vụ, nhiệm vụ (chỉ Quản trị hệ thống và Quản trị viên phụ đổi được).
 - **Đổi email**: nhập email mới → mã 6 số gửi tới email mới → nhập mã → email đổi. Email đã có người dùng hoặc trùng email cũ thì báo lỗi; xin mã liên tục thì phải chờ một phút.
 
 ### 4.4 Tín hữu (Quản lý)
 
-- Danh sách: Họ tên, Điện thoại, Email, Nhóm, **Trung tín** (Có / Không / —), **Đồng ý** (Đã xác nhận / Chưa xác nhận). **Tìm** theo tên, số điện thoại, email; **gõ không dấu cũng tìm được**. **Lọc thêm**: Đức tin (Tín hữu/Thân hữu), Sinh hoạt (Đang sinh hoạt/Đã chuyển đi/Đã qua đời), Giới tính, Nhóm, chỉ người chưa xác nhận đồng ý. Phân trang.
+- Danh sách: Họ tên, Điện thoại, Email, Nhóm, **Trung tín** (Có / Không / —), **Đồng ý** (Đã xác nhận / Chưa xác nhận). **Tìm** theo tên, số điện thoại, email; **gõ không dấu cũng tìm được**. **Lọc**, chọn là áp dụng ngay: Nhóm, Đức tin (Tín hữu/Thân hữu), Sinh hoạt (Đang sinh hoạt/Đã chuyển đi/Đã qua đời), Giới tính, Đồng ý. **Hàng chữ cái A–Z**: theo chữ đầu của tên gọi (chữ cuối trong họ tên); chữ mờ là không có ai. Phân trang.
+- **Xác nhận** đồng ý ngay trên dòng chưa xác nhận (người sửa được tín hữu); bỏ xác nhận ở trang Sửa.
 - **Thêm người**: Họ tên (bắt buộc, ít nhất 2 ký tự), Tên gọi khác, Đức tin (bắt buộc), Sinh hoạt, Giới tính, Ngày sinh (không ở tương lai), Điện thoại (ít nhất 8 chữ số), Email, Địa chỉ, Ghi chú, ô xác nhận đồng ý cung cấp thông tin.
 - **Bố cục form** (2026-12-22): cùng 6 nhóm với hồ sơ: Thông tin cá nhân, Liên hệ, Địa chỉ, Đời sống hội thánh, Học vấn và công việc, Khác.
 - **Thông tin chi tiết** (thêm 2026-12-21, đều không bắt buộc): Dân tộc, Báp-têm (Đã/Chưa), Trung tín, Ngày tham gia Vision, Hội thánh trước đây, Hôn nhân (Độc thân/Đã kết hôn) và Ngày kết hôn, Thôn, Xã, Huyện, Tỉnh, Chuyên ngành, Trường, Nghề nghiệp. Ô chưa điền hiện dấu "-" trong hồ sơ.
@@ -117,7 +118,8 @@ Mọi người dùng, mở bằng tên ở cuối menu hoặc thao tác nhanh tr
 - **Cảnh báo trùng**: tên, điện thoại hoặc email giống một hồ sơ có sẵn thì hiện danh sách có thể trùng; chọn **Vẫn tạo mới** hoặc mở hồ sơ cũ.
 - **Hồ sơ**: khung **Thông tin** chia nhóm: Thông tin cá nhân, Liên hệ, Địa chỉ, Đời sống hội thánh, Học vấn và công việc, Khác (ghi chú, ngày đồng ý, tài khoản admin); rồi Cột mốc, các nhóm đang tham gia. **Sửa** thông tin.
 - Hai người cùng sửa một hồ sơ: người lưu sau được báo "Có người khác đã sửa hồ sơ này…", nội dung đã nhập vẫn còn.
-- Quản trị hệ thống: mục **Tài khoản admin** trong hồ sơ để gắn/gỡ một tài khoản admin vào người này.
+- Quản trị hệ thống: mục **Tài khoản admin** trong hồ sơ để gắn/gỡ một tài khoản admin vào người này. Gắn xong tài khoản lấy tên của người này; hồ sơ tạm tạo từ tài khoản (chỉ tên và email) mất đi. Gỡ thì tài khoản có lại một hồ sơ tạm.
+- **Xuất Excel** (người sửa được tín hữu): tải toàn bộ danh sách, không theo bộ lọc, cả người đã chuyển đi hay đã qua đời; không có ghi chú riêng. Người chỉ xem không có nút này.
 - Không xoá hồ sơ trên giao diện.
 
 ### 4.5 Ban lãnh đạo (Quản lý)
@@ -180,7 +182,7 @@ Trang có hai tab: **Tổng quan** và **Danh sách**.
 ### Sơ đồ tổ chức (Quản lý)
 
 - Tại `/admin/org-chart`: tự dựng từ Ban lãnh đạo, Ban ngành, Nhóm nhỏ; nút **Tải ảnh** (PNG).
-- Nút **Sửa sơ đồ** mở trang riêng `/admin/org-chart/edit`: chọn **người Core Team phụ trách** từng ban/nhóm (đổi màu ô) và **thứ tự ô** Head Unit, Core Team. Chỉ Head Unit, Core Team Leader, System admin và Sub-admin thấy nút và vào được; Core Team, Leader, Personnel chỉ xem.
+- Nút **Sửa sơ đồ** mở trang riêng `/admin/org-chart/edit`: danh sách người của Head Unit, Core Team, từng ban ngành và nhóm nhỏ. Mỗi danh sách **thêm** (gõ tên, có gợi ý tín hữu), **sửa**, **xóa** (có hỏi lại), **đổi thứ tự**. Ngôi sao ở Core Team đặt **Trưởng Core Team** (chỉ một người). Mỗi ban/nhóm chọn **người Core Team phụ trách** (đổi màu ô). Chỉ Head Unit, Core Team Leader, System admin và Sub-admin thấy nút và vào được; Core Team, Leader, Personnel chỉ xem.
 - **Ban lãnh đạo**: ô Người gõ tên, có gợi ý tín hữu; nhận cả người không có trong danh sách tín hữu.
 
 ### 4.9 Tài liệu (Quản lý)
@@ -234,8 +236,8 @@ Luồng: **Gửi** → **Duyệt** hoặc **Từ chối** → **Chi** (ghi kho�
 ### 4.14 Cài đặt → Người dùng (Quản trị hệ thống, Quản trị viên phụ)
 
 - Danh sách: Họ tên, Email, Chức vụ, Nhiệm vụ, Trạng thái (Đã mời / Đang hoạt động). Lọc theo chức vụ, nhiệm vụ, trạng thái.
-- **Mời người dùng**: Họ tên (bắt buộc, là tên hiện trong hệ thống và nhật ký), Email, Ngôn ngữ, **Chức vụ** (bắt buộc, chọn tay), Nhiệm vụ. Email đã có tài khoản (kể cả khác chữ hoa/thường) bị từ chối.
-- **Sửa người dùng**: họ tên, chức vụ, nhiệm vụ (hiệu lực ở lần tải trang tiếp theo của người đó).
+- **Mời người dùng**: Họ tên (bắt buộc), Email, Ngôn ngữ, **Chức vụ** (bắt buộc, chọn tay), Nhiệm vụ. Email đã có tài khoản (kể cả khác chữ hoa/thường) bị từ chối. Có tín hữu trùng email thì tài khoản gắn với người đó và lấy tên của họ; chưa có thì người này tự được thêm vào Tín hữu.
+- **Sửa người dùng**: chức vụ, nhiệm vụ (hiệu lực ở lần tải trang tiếp theo của người đó). Tên sửa ở hồ sơ tín hữu, có đường dẫn trên trang.
 - **Xoá người dùng** (có hỏi lại): người đó không đăng nhập được nữa, phiên đang mở kết thúc; dữ liệu họ đã ghi vẫn còn. Không tự xoá chính mình. Không được bỏ Quản trị hệ thống cuối cùng (Quản trị viên phụ không tính).
 - **Quản trị viên phụ** mời, sửa, xoá người dùng khác và giao được nhiệm vụ Quản trị viên phụ, nhưng không thấy ô "Quản trị hệ thống", và mở trang của một Quản trị hệ thống thì chỉ thấy lời báo, không sửa hay xoá được.
 

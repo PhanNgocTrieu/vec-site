@@ -133,7 +133,6 @@ export default async function AccountPage() {
                 <FreshForm>
                     <AccountForm
                         defaults={{
-                            fullName: user.profile.full_name,
                             locale: user.profile.locale === "vi" ? "vi" : "en",
                         }}
                     />

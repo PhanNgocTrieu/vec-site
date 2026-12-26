@@ -7,6 +7,7 @@ import { PageHeader } from "@/components/admin/PageHeader";
 import { Button } from "@/components/ui/button";
 import { requirePermission } from "@/lib/auth/permissions";
 import { createClient } from "@/lib/supabase/server";
+import { picOptions } from "../../plans/pic-options";
 import { loadOrgChart } from "../data";
 import { ChartEditor } from "./ChartEditor";
 
@@ -19,13 +20,18 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * The chart's own settings (org_chart.manage: Head Unit, Core Team Leader, System admin and
- * Sub-admin): who oversees each group and the order of the boxes.
+ * The people of the chart (org_chart.manage: Head Unit, Core Team Leader, System admin and
+ * Sub-admin): Head Unit, Core Team and its leader, each group and who oversees it.
  */
 export default async function EditOrgChartPage() {
     await requirePermission("org_chart.manage");
     const t = await getTranslations("OrgChart");
-    const chart = await loadOrgChart(await createClient(), await getLocale());
+    const supabase = await createClient();
+    const locale = await getLocale();
+    const [chart, pics] = await Promise.all([
+        loadOrgChart(supabase, locale),
+        picOptions(supabase, locale),
+    ]);
 
     return (
         <div className="flex flex-col gap-6">
@@ -44,13 +50,12 @@ export default async function EditOrgChartPage() {
             />
             <FreshForm>
                 <ChartEditor
-                    overseers={[...chart.coreLeaders, ...chart.core]}
-                    groups={[...chart.departments, ...chart.cellGroups]}
-                    levels={[
-                        { name: t("headUnit"), boxes: chart.headUnit },
-                        // The leader stays in the middle; only the members are ordered.
-                        { name: t("coreTeam"), boxes: chart.core },
-                    ]}
+                    headUnit={chart.headUnit}
+                    coreLeaders={chart.coreLeaders}
+                    core={chart.core}
+                    departments={chart.departments}
+                    cellGroups={chart.cellGroups}
+                    members={pics.members.map((m) => m.label)}
                 />
             </FreshForm>
         </div>

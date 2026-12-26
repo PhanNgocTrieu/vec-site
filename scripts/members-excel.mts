@@ -1,6 +1,7 @@
 // Reads the church's member list (Excel) into rows for public.people. Pure functions, no
 // database access: scripts/import-members.mts writes them. Real names never go in the repo
-// or in the output: problems are reported by Excel row number and field.
+// or in the output: problems are reported by Excel row number and field. The admin's Excel
+// export (src/lib/members/export.ts) writes the same headers and values.
 
 export type PersonRow = {
     full_name: string;
@@ -11,7 +12,7 @@ export type PersonRow = {
     email: string | null;
     baptism: "baptized" | "not_baptized" | null;
     faithful: boolean;
-    marital_status: "married" | null;
+    marital_status: "single" | "married" | null;
     married_on: string | null;
     village: string | null;
     commune: string | null;
@@ -219,7 +220,7 @@ export function parseMemberSheet(rows: unknown[][]): {
         if (bap && !baptism) bad("baptism", "not Rồi or Chưa");
 
         const marriageRaw = text(cell(r, "marriage"));
-        let marital_status: "married" | null = null;
+        let marital_status: PersonRow["marital_status"] = null;
         let married_on: string | null = null;
         if (marriageRaw) {
             if (plain(marriageRaw).startsWith("ket hon")) {
@@ -227,7 +228,9 @@ export function parseMemberSheet(rows: unknown[][]): {
                 const d = marriageRaw.match(/(\d{1,2}[/-]\d{1,2}[/-]\d{2,4})/);
                 married_on = d ? toIsoDate(d[1]) : null;
                 if (d && !married_on) bad("marriage date", "not a date");
-            } else bad("marriage", "not understood");
+            } else if (plain(marriageRaw).startsWith("doc than"))
+                marital_status = "single";
+            else bad("marriage", "not understood");
         }
 
         const joinedRaw = cell(r, "joined");

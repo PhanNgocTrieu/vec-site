@@ -822,6 +822,7 @@ export type Database = {
                     faith: string;
                     faithful: boolean | null;
                     former_church: string | null;
+                    from_account: boolean;
                     full_name: string;
                     gender: string | null;
                     id: string;
@@ -856,6 +857,7 @@ export type Database = {
                     faith: string;
                     faithful?: boolean | null;
                     former_church?: string | null;
+                    from_account?: boolean;
                     full_name: string;
                     gender?: string | null;
                     id?: string;
@@ -889,6 +891,7 @@ export type Database = {
                     faith?: string;
                     faithful?: boolean | null;
                     former_church?: string | null;
+                    from_account?: boolean;
                     full_name?: string;
                     gender?: string | null;
                     id?: string;
@@ -1787,6 +1790,10 @@ export type Database = {
                 };
                 Returns: undefined;
             };
+            create_account_person: {
+                Args: { p_profile_id: string };
+                Returns: undefined;
+            };
             delete_program_item: { Args: { p_item: string }; Returns: boolean };
             finance_actor_names: {
                 Args: { p_ids: string[] };
@@ -1881,6 +1888,7 @@ export type Database = {
                 }[];
             };
             my_person_id: { Args: Record<PropertyKey, never>; Returns: string };
+            name_initial: { Args: { p_full_name: string }; Returns: string };
             normalize_phone: { Args: { value: string }; Returns: string };
             org_chart_admins: {
                 Args: Record<PropertyKey, never>;
@@ -1902,6 +1910,10 @@ export type Database = {
             pending_finance_work_count: {
                 Args: Record<PropertyKey, never>;
                 Returns: number;
+            };
+            person_for_account: {
+                Args: { p_email: string; p_full_name: string };
+                Returns: string;
             };
             person_lookup: {
                 Args: { max_results?: number; query: string };
@@ -1952,6 +1964,10 @@ export type Database = {
                 Args: Record<PropertyKey, never>;
                 Returns: boolean;
             };
+            replace_account_person: {
+                Args: { p_created_id: string; p_person_id: string };
+                Returns: undefined;
+            };
             review_expense_request: {
                 Args: {
                     p_approve: boolean;
@@ -1968,6 +1984,7 @@ export type Database = {
                     gender?: string;
                     group_id?: string;
                     include_inactive?: boolean;
+                    initial?: string;
                     page?: number;
                     page_size?: number;
                     query?: string;
@@ -1984,6 +2001,7 @@ export type Database = {
                     gender: string;
                     groups: Json;
                     id: string;
+                    initials: string[];
                     other_name: string;
                     phone: string;
                     total_count: number;

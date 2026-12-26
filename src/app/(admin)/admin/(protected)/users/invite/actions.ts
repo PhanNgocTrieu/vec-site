@@ -19,8 +19,10 @@ export type InviteResult =
  *    only to confirmed users, and an invitation link would expire with the 10-minute code
  *    lifetime. The invitation email points to the login page instead (plan section 9, S4.1);
  * 3. the profile and assignments are written with the caller's session, so RLS applies
- *    and the audit log records who invited;
- * 4. if step 3 fails, the Auth user is deleted again (its profile and assignments go with it).
+ *    and the audit log records who invited; the database links the account to the member
+ *    with this email, or creates a member from it (migration account_person);
+ * 4. if step 3 fails, the Auth user is deleted again (its profile and assignments go with it),
+ *    and so is the member record created from it.
  */
 export async function inviteUser(input: InviteInput): Promise<InviteResult> {
     const manager = await requirePermission("users.manage");
@@ -89,6 +91,13 @@ export async function inviteUser(input: InviteInput): Promise<InviteResult> {
 
     if (saved) {
         // Compensate: no half-invited user is left behind.
+        const { error: personError } = await admin
+            .from("people")
+            .delete()
+            .eq("profile_id", id)
+            .eq("from_account", true);
+        if (personError)
+            console.error("Invite rollback, member:", personError.code);
         await admin.auth.admin.deleteUser(id);
         // Log the error code only: never personal data.
         console.error("Invite rolled back:", saved.code);

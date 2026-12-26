@@ -41,7 +41,7 @@ Mở bằng tên ở cuối menu hoặc Thao tác nhanh. Bốn khung:
 
 | Khung | Làm gì |
 |---|---|
-| Thông tin của tôi | Sửa thông tin cơ bản của hồ sơ tín hữu gắn với tài khoản; chưa gắn thì có lời nhắc |
+| Thông tin của tôi | Sửa thông tin cơ bản của hồ sơ tín hữu gắn với tài khoản, gồm **Họ tên** (cũng là tên hiện trên trang quản trị) |
 | Ảnh của tôi | Chọn ảnh (cắt vuông), đổi, xóa (hỏi lại); không có ảnh thì hiện chữ cái đầu |
-| Thiết lập tài khoản | Họ tên, Ngôn ngữ; xem chức vụ, nhiệm vụ |
+| Thiết lập tài khoản | Ngôn ngữ; xem chức vụ, nhiệm vụ |
 | Đổi email | Email mới → mã 6 số gửi tới email mới → nhập mã |

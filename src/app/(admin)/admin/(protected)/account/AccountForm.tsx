@@ -6,13 +6,7 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { useForm } from "react-hook-form";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import {
-    accountSchema,
-    FULL_NAME_MAX,
-    type AccountInput,
-} from "@/lib/validation/account";
+import { accountSchema, type AccountInput } from "@/lib/validation/account";
 import { updateAccount } from "./actions";
 
 /** Language names are written in their own language, whatever the current one. */
@@ -21,16 +15,13 @@ const LANGUAGES = [
     { value: "vi", label: "Tiếng Việt" },
 ] as const;
 
+/** My language. My name is on my member record: MyDetailsForm. */
 export function AccountForm({ defaults }: { defaults: AccountInput }) {
     const t = useTranslations("Account");
     const router = useRouter();
     const [pending, startTransition] = useTransition();
     const [result, setResult] = useState<"saved" | "failed" | null>(null);
-    const {
-        register,
-        handleSubmit,
-        formState: { errors },
-    } = useForm<AccountInput>({
+    const { register, handleSubmit } = useForm<AccountInput>({
         resolver: zodResolver(accountSchema),
         defaultValues: defaults,
     });
@@ -40,12 +31,9 @@ export function AccountForm({ defaults }: { defaults: AccountInput }) {
         startTransition(async () => {
             const res = await updateAccount(values);
             setResult(res.ok ? "saved" : "failed");
-            // Show the new name in the header (a new language re-renders on its own).
             if (res.ok) router.refresh();
         });
     });
-
-    const nameError = errors.fullName?.message;
 
     return (
         <form
@@ -53,26 +41,6 @@ export function AccountForm({ defaults }: { defaults: AccountInput }) {
             noValidate
             className="flex max-w-md flex-col gap-5"
         >
-            <div className="flex flex-col gap-2">
-                <Label htmlFor="fullName">{t("fullName")}</Label>
-                <Input
-                    id="fullName"
-                    autoComplete="name"
-                    maxLength={FULL_NAME_MAX}
-                    // Also in the server HTML, so the field is filled before hydration.
-                    defaultValue={defaults.fullName}
-                    aria-invalid={nameError ? true : undefined}
-                    aria-describedby={nameError ? "fullName-error" : undefined}
-                    className="h-10"
-                    {...register("fullName")}
-                />
-                {nameError && (
-                    <p id="fullName-error" className="text-destructive text-sm">
-                        {t(`errors.${nameError}`)}
-                    </p>
-                )}
-            </div>
-
             <fieldset className="flex flex-col gap-2">
                 <legend className="mb-2 text-sm font-medium">
                     {t("language")}

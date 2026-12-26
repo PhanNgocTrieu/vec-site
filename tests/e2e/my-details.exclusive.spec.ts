@@ -69,7 +69,7 @@ test("a group lead changes their own phone: the record changes at once", async (
     }
 });
 
-test("an account without a person record sees a reminder and no form", async ({
+test("an account that matched no member edits the record created from it", async ({
     page,
     context,
     baseURL,
@@ -77,14 +77,16 @@ test("an account without a person record sees a reminder and no form", async ({
     await signInAs(context, fakeUsers.pastoral, baseURL!);
     await page.goto("/admin/account");
     const details = page.getByRole("region", { name: "My details" });
-    await expect(details.locator("[data-not-linked]")).toContainText(
-        "Ask the System admin to link it.",
+    await expect(details.getByLabel("Full name")).toHaveValue(
+        fakeUsers.pastoral.fullName,
     );
-    await expect(details.getByRole("button")).toHaveCount(0);
+    await expect(details.getByLabel("Email")).toHaveValue(
+        fakeUsers.pastoral.email,
+    );
     // The account settings are still there.
     await expect(
         page
             .getByRole("region", { name: "Account settings" })
-            .getByRole("button", { name: "Save" }),
+            .getByRole("button", { name: "Save", exact: true }),
     ).toBeVisible();
 });
