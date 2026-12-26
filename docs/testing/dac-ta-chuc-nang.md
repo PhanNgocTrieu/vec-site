@@ -177,6 +177,12 @@ Trang có hai tab: **Tổng quan** và **Danh sách**.
 - Việc nhỏ: thêm ngay dưới công việc; có thể giao cho bất kỳ tín hữu đang sinh hoạt (không cần tài khoản). Công việc và việc nhỏ cùng ba trạng thái Chưa làm / Đang làm / Xong; trạng thái công việc không phụ thuộc việc nhỏ. Người được giao không cập nhật; **PIC cập nhật**.
 - Ai có quyền xem thì xem được; Head Unit, Core Team Leader, Core Team thêm/sửa/xóa kế hoạch và công việc; PIC của công việc (tín hữu có tài khoản) sửa trạng thái, ghi chú và việc nhỏ của công việc mình. Xóa có hỏi lại.
 
+### Sơ đồ tổ chức (Quản lý)
+
+- Tại `/admin/org-chart`: tự dựng từ Ban lãnh đạo, Ban ngành, Nhóm nhỏ; nút **Tải ảnh** (PNG).
+- Người quản lý (tín hữu và ban/nhóm) chọn **người Core Team phụ trách** từng ban/nhóm (đổi màu ô) và **thứ tự ô** Head Unit, Core Team. Nhân sự chỉ xem.
+- **Ban lãnh đạo**: ô Người gõ tên, có gợi ý tín hữu; nhận cả người không có trong danh sách tín hữu.
+
 ### 4.9 Tài liệu (Quản lý)
 
 - Hai phần: **Văn bản Hội Thánh** và **Bản ghi**. Các loại ban đầu: Chương trình, Thư kêu gọi, Thư, Báo cáo, Khác (văn bản); Biên bản họp, Ghi chép ban ngành, Ghi chép nhóm nhỏ, Khác (bản ghi). Loại thêm/sửa/xóa ở **Chức năng → Loại tài liệu**. Lọc theo phần và loại.

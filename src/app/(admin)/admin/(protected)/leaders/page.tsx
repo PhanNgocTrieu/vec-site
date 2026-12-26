@@ -10,6 +10,7 @@ import { PersonCell } from "@/components/admin/PersonCell";
 import { Button } from "@/components/ui/button";
 import { can, requirePermission } from "@/lib/auth/permissions";
 import { createClient } from "@/lib/supabase/server";
+import { picOptions } from "../plans/pic-options";
 import { groupChoices, LEADER_COLUMNS, loadRoles } from "./data";
 import { AddLeader } from "./LeaderForm";
 
@@ -35,10 +36,15 @@ export default async function LeadersPage() {
     const format = await getFormatter();
 
     const supabase = await createClient();
-    const [roles, assignments, groups] = await Promise.all([
+    const [roles, assignments, groups, members] = await Promise.all([
         loadRoles(supabase, locale),
         supabase.from("leader_assignments").select(LEADER_COLUMNS),
         canManage ? groupChoices(supabase, locale) : [],
+        canManage
+            ? picOptions(supabase, locale).then((o) =>
+                  o.members.map((m) => m.label),
+              )
+            : [],
     ]);
     if (assignments.error) throw assignments.error;
     const groupName = (g: { name_en: string | null; name_vi: string | null }) =>
@@ -48,12 +54,11 @@ export default async function LeadersPage() {
         ...role,
         people: assignments.data
             .filter((a) => a.role_id === role.id)
-            .sort((a, b) =>
-                (a.people?.full_name ?? "").localeCompare(
-                    b.people?.full_name ?? "",
-                    locale,
-                ),
-            ),
+            .map((a) => ({
+                ...a,
+                name: a.people?.full_name ?? a.person_other ?? "",
+            }))
+            .sort((a, b) => a.name.localeCompare(b.name, locale)),
     }));
     const total = assignments.data.length;
 
@@ -69,6 +74,7 @@ export default async function LeadersPage() {
             {canManage && roles.length > 0 && (
                 <div className="max-w-2xl">
                     <AddLeader
+                        members={members}
                         roles={roles.map((r) => ({
                             value: r.id,
                             label: r.name,
@@ -118,9 +124,13 @@ export default async function LeadersPage() {
                                     className="border-line flex flex-wrap items-center justify-between gap-2 rounded-md border p-3"
                                 >
                                     <PersonCell
-                                        id={a.person_id}
-                                        name={a.people?.full_name ?? ""}
-                                        href={`/admin/people/${a.person_id}`}
+                                        id={a.person_id ?? a.id}
+                                        name={a.name}
+                                        href={
+                                            a.person_id
+                                                ? `/admin/people/${a.person_id}`
+                                                : undefined
+                                        }
                                         sub={[
                                             a.title,
                                             a.groups && groupName(a.groups),
@@ -149,9 +159,7 @@ export default async function LeadersPage() {
                                             <Link
                                                 href={`/admin/leaders/${a.id}`}
                                                 aria-label={t("editLabel", {
-                                                    name:
-                                                        a.people?.full_name ??
-                                                        "",
+                                                    name: a.name,
                                                 })}
                                             >
                                                 {t("edit")}

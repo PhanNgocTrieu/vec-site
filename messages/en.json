@@ -82,7 +82,8 @@
             "visit": "Visit Us",
             "contact": "Contact",
             "events": "Events",
-            "sermons": "Sermon schedule"
+            "sermons": "Sermon schedule",
+            "orgChart": "Org chart"
         },
         "breadcrumb": "Breadcrumb",
         "toastClose": "Close",
@@ -1240,7 +1241,6 @@
         "title": "Leader team",
         "intro": "Members appointed to a role, with their title and what they lead. This does not give access to the admin: that is set in Settings → Users.",
         "addHeading": "Appoint a member",
-        "appointing": "Appointing {name}.",
         "appointForm": "Appointment",
         "editForm": "Appointment",
         "editTitle": "Appointment",
@@ -1261,7 +1261,8 @@
             "role": "Role",
             "title": "Title",
             "group": "Leads",
-            "startedOn": "Since"
+            "startedOn": "Since",
+            "person": "Person"
         },
         "groupKinds": {
             "ministry": "Department",
@@ -1279,8 +1280,10 @@
             "invalidDate": "Enter a valid date.",
             "invalid": "Some details are not valid. Check and try again.",
             "notFound": "This appointment no longer exists.",
-            "failed": "Something went wrong. Please try again."
-        }
+            "failed": "Something went wrong. Please try again.",
+            "personRequired": "Type a name."
+        },
+        "personPlaceholder": "Type a name (a member, or anyone else)"
     },
     "Documents": {
         "title": "Documents",
@@ -1957,5 +1960,28 @@
             "invalid": "Something was not valid.",
             "failed": "Could not save. Try again."
         }
+    },
+    "OrgChart": {
+        "title": "Org chart",
+        "intro": "Drawn from the Leader team, Departments and Cell groups: change them there and the chart follows.",
+        "church": "Vision English Church",
+        "headUnit": "Head Unit",
+        "coreTeam": "Core Team",
+        "staffTeam": "Staff Team",
+        "departments": "Departments",
+        "cellGroups": "Cell Groups",
+        "assembly": "The Assembly",
+        "systemAdmin": "System Admin",
+        "image": "Download image",
+        "peopleLink": "Change people in Leader team",
+        "editTitle": "Edit the chart",
+        "overseers": "Who oversees each department and cell group",
+        "overseersHint": "The colour follows the person.",
+        "overseerLabel": "Overseen by: {name}",
+        "none": "-",
+        "order": "Order of the boxes",
+        "left": "Move left: {name}",
+        "right": "Move right: {name}",
+        "failed": "Could not save. Please try again."
     }
 }

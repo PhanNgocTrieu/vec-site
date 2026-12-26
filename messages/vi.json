@@ -82,7 +82,8 @@
             "visit": "Đến thăm",
             "contact": "Liên hệ",
             "events": "Sự kiện",
-            "sermons": "Lịch giảng"
+            "sermons": "Lịch giảng",
+            "orgChart": "Sơ đồ tổ chức"
         },
         "breadcrumb": "Đường dẫn",
         "toastClose": "Đóng",
@@ -1240,7 +1241,6 @@
         "title": "Ban lãnh đạo",
         "intro": "Tín hữu được bổ nhiệm vai trò, kèm chức danh và ban/nhóm phụ trách. Danh sách này không cho quyền vào trang quản trị: quyền đặt ở Settings → Người dùng.",
         "addHeading": "Bổ nhiệm tín hữu",
-        "appointing": "Bổ nhiệm {name}.",
         "appointForm": "Bổ nhiệm",
         "editForm": "Bổ nhiệm",
         "editTitle": "Bổ nhiệm",
@@ -1261,7 +1261,8 @@
             "role": "Vai trò",
             "title": "Chức danh",
             "group": "Phụ trách",
-            "startedOn": "Từ ngày"
+            "startedOn": "Từ ngày",
+            "person": "Người"
         },
         "groupKinds": {
             "ministry": "Ban ngành",
@@ -1279,8 +1280,10 @@
             "invalidDate": "Hãy nhập ngày hợp lệ.",
             "invalid": "Một số thông tin chưa hợp lệ. Hãy kiểm tra lại.",
             "notFound": "Bổ nhiệm này không còn nữa.",
-            "failed": "Có lỗi xảy ra. Hãy thử lại."
-        }
+            "failed": "Có lỗi xảy ra. Hãy thử lại.",
+            "personRequired": "Hãy gõ tên."
+        },
+        "personPlaceholder": "Gõ tên (tín hữu hoặc người khác)"
     },
     "Documents": {
         "title": "Tài liệu",
@@ -1957,5 +1960,28 @@
             "invalid": "Thông tin chưa hợp lệ.",
             "failed": "Không lưu được. Hãy thử lại."
         }
+    },
+    "OrgChart": {
+        "title": "Sơ đồ tổ chức",
+        "intro": "Dựng từ Ban lãnh đạo, Ban ngành và Nhóm nhỏ: sửa ở đó thì sơ đồ đổi theo.",
+        "church": "Vision English Church",
+        "headUnit": "Head Unit",
+        "coreTeam": "Core Team",
+        "staffTeam": "Ban nhân sự",
+        "departments": "Ban ngành",
+        "cellGroups": "Nhóm nhỏ",
+        "assembly": "Hội chúng",
+        "systemAdmin": "Quản trị hệ thống",
+        "image": "Tải ảnh",
+        "peopleLink": "Sửa nhân sự ở Ban lãnh đạo",
+        "editTitle": "Sửa sơ đồ",
+        "overseers": "Ai phụ trách từng ban ngành và nhóm nhỏ",
+        "overseersHint": "Màu đi theo người phụ trách.",
+        "overseerLabel": "Người phụ trách: {name}",
+        "none": "-",
+        "order": "Thứ tự các ô",
+        "left": "Chuyển sang trái: {name}",
+        "right": "Chuyển sang phải: {name}",
+        "failed": "Không lưu được. Vui lòng thử lại."
     }
 }

@@ -2,13 +2,11 @@
 
 import { useId, useState } from "react";
 import { Input } from "@/components/ui/input";
+import { sameName } from "@/lib/members/names";
 import { cn } from "@/lib/utils";
 import { PIC_OTHER_MAX } from "@/lib/validation/plans";
 import { BARE } from "./cells";
 import type { PicOptions } from "./pic";
-
-const same = (a: string, b: string) =>
-    a.trim().toLocaleLowerCase() === b.trim().toLocaleLowerCase();
 
 /**
  * The PIC of a task or a program frame row, typed on one line. A name picked from the
@@ -43,7 +41,7 @@ export function PicInput({
         setText(next);
         if (next === saved) return;
         setSaved(next);
-        const match = choices.find((c) => same(c.label, next));
+        const match = choices.find((c) => sameName(c.label, next));
         onSave(match ? match.value : next ? `o:${next}` : "");
     };
 

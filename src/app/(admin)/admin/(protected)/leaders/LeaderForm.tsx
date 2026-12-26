@@ -6,26 +6,22 @@ import { useRouter } from "next/navigation";
 import { useId, useState, useTransition } from "react";
 import { useForm } from "react-hook-form";
 import { DateField } from "@/components/admin/DateTimeFields";
-import { PersonPicker } from "@/components/admin/people/PersonPicker";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { NativeSelect } from "@/components/ui/native-select";
 import {
+    LEADER_NAME_MAX,
     LEADER_TITLE_MAX,
     leaderSchema,
     type LeaderInput,
 } from "@/lib/validation/leaders";
-import {
-    addLeader,
-    findLeaderCandidates,
-    updateLeader,
-    type LeaderActionResult,
-} from "./actions";
+import { addLeader, updateLeader, type LeaderActionResult } from "./actions";
 
 export type Choice = { value: string; label: string };
 
 const EMPTY: LeaderInput = {
+    person: "",
     roleId: "",
     title: "",
     groupId: "",
@@ -33,19 +29,20 @@ const EMPTY: LeaderInput = {
 };
 
 /**
- * Role, title, department or cell group and start date of an appointment. With
- * `personId` it appoints that member; with `leaderId` it changes the appointment.
+ * Who, role, title, department or cell group and start date of an appointment. The person
+ * is typed: a member from the suggestions, or any other name. With `leaderId` it changes
+ * the appointment, else it adds one.
  */
 export function LeaderForm({
-    personId,
     leaderId,
+    members,
     roles,
     groups,
     defaults = EMPTY,
-    onDone,
 }: {
-    personId?: string;
     leaderId?: string;
+    /** Member names, suggested while typing. */
+    members: string[];
     roles: Choice[];
     groups: Choice[];
     defaults?: LeaderInput;
@@ -72,15 +69,15 @@ export function LeaderForm({
         startTransition(async () => {
             const res = leaderId
                 ? await updateLeader(leaderId, values)
-                : await addLeader(personId!, values);
+                : await addLeader(values);
             setResult(res);
             if (!res.ok) return;
-            reset(values);
             if (leaderId) {
+                reset(values);
                 router.refresh();
             } else {
+                reset(EMPTY);
                 router.push("/admin/leaders?done=added");
-                onDone?.();
             }
         });
     });
@@ -123,6 +120,25 @@ export function LeaderForm({
                     {t("saved")}
                 </p>
             )}
+            <div className="flex flex-col gap-2">
+                <Label htmlFor={field("person")}>{t("fields.person")}</Label>
+                <Input
+                    id={field("person")}
+                    list={`${id}-members`}
+                    autoComplete="off"
+                    maxLength={LEADER_NAME_MAX}
+                    className="h-10"
+                    placeholder={t("personPlaceholder")}
+                    {...invalid("person")}
+                    {...register("person")}
+                />
+                <datalist id={`${id}-members`}>
+                    {members.map((m) => (
+                        <option key={m} value={m} />
+                    ))}
+                </datalist>
+                {error("person")}
+            </div>
             <div className="flex flex-col gap-2">
                 <Label htmlFor={field("roleId")}>{t("fields.role")}</Label>
                 <NativeSelect
@@ -198,31 +214,22 @@ export function LeaderForm({
     );
 }
 
-/** Find a member, then appoint them (members.manage). */
-export function AddLeader({
-    roles,
-    groups,
-}: {
+/** Appoint someone (members.manage). */
+export function AddLeader(props: {
+    members: string[];
     roles: Choice[];
     groups: Choice[];
 }) {
     const t = useTranslations("Leaders");
     return (
-        <PersonPicker heading={t("addHeading")} find={findLeaderCandidates}>
-            {(chosen, done) => (
-                <div className="flex flex-col gap-3">
-                    <p className="text-sm">
-                        {t("appointing", { name: chosen.fullName })}
-                    </p>
-                    <LeaderForm
-                        key={chosen.id}
-                        personId={chosen.id}
-                        roles={roles}
-                        groups={groups}
-                        onDone={done}
-                    />
-                </div>
-            )}
-        </PersonPicker>
+        <section
+            aria-labelledby="add-leader"
+            className="border-line bg-surface-muted flex flex-col gap-3 rounded-md border p-3"
+        >
+            <h2 id="add-leader" className="font-semibold">
+                {t("addHeading")}
+            </h2>
+            <LeaderForm {...props} />
+        </section>
     );
 }
