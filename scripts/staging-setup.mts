@@ -1,11 +1,13 @@
 // Prepares staging for a round of testing (docs/guides/staging-testing.md):
-//   pnpm staging:setup --testers <file> [--reset] [--deploy] [--env-file <file>] [--yes]
+//   pnpm staging:setup --testers <file> [--reset [--no-fake-data]] [--deploy] [--env-file <file>] [--yes]
 //
 // - Without --reset nothing is deleted: the data testers made stays, and the script only adds
 //   the accounts in the testers file or updates their position, language and System admin.
 //   Run it again whenever a tester changes position or joins.
 // - --reset wipes the staging database and rebuilds it from the migrations and the fake data
 //   in fake-data/seed/ (start of a round, or cleaning up after one). It asks first.
+// - --no-fake-data (with --reset) leaves the rebuilt database empty, for a staging that holds
+//   the real member list (import it afterwards with `pnpm import:members`).
 // - --deploy runs the "Deploy staging" workflow (needs the GitHub CLI, `gh`).
 //
 // The testers file holds real emails: keep it out of git (docs/private/ is git-ignored), never
@@ -30,11 +32,12 @@ import {
     resolveTarget,
 } from "./ops.mts";
 
-const USAGE = `Usage: pnpm staging:setup --testers <file> [--reset] [--deploy] [--env-file <file>] [--yes]
+const USAGE = `Usage: pnpm staging:setup --testers <file> [--reset [--no-fake-data]] [--deploy] [--env-file <file>] [--yes]
 
 Prepares staging for testers. Default env file: .env.staging.local.
   --testers <file>  accounts to add or update (git-ignored file, e.g. docs/private/staging-testers.txt)
   --reset           wipe staging and load the fake data again (asks first)
+  --no-fake-data    with --reset: leave the database empty (for real data)
   --deploy          run the "Deploy staging" workflow afterwards
   --yes             do not ask to type the host name (for scripts)`;
 
@@ -48,11 +51,13 @@ const argv = process.argv.slice(2).filter((a) => a !== "--");
 let testersFile: string | undefined;
 let envFile = ".env.staging.local";
 let reset = false;
+let fakeData = true;
 let deploy = false;
 let yes = false;
 for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--reset") reset = true;
+    else if (a === "--no-fake-data") fakeData = false;
     else if (a === "--deploy") deploy = true;
     else if (a === "--yes") yes = true;
     else if (a === "--testers") testersFile = argv[++i] ?? fail(USAGE);
@@ -60,6 +65,7 @@ for (let i = 0; i < argv.length; i++) {
     else fail(`Unknown argument ${a}\n\n${USAGE}`);
 }
 if (!testersFile && !reset && !deploy) fail(USAGE);
+if (!fakeData && !reset) fail("--no-fake-data only goes with --reset.");
 
 // --- Target: staging (or Supabase local to try it), never production ------------------------
 const resolved = resolveTarget(envFile, process.env, readFileOrNull);
@@ -141,7 +147,7 @@ if (!target.isLocal && !yes) {
         output: process.stdout,
     });
     const what = reset
-        ? "WIPE the staging database and load the fake data again"
+        ? `WIPE the staging database and ${fakeData ? "load the fake data again" : "leave it empty"}`
         : "update the tester accounts on staging (no data is deleted)";
     const answer = await rl.question(
         `This will ${what}. Type the host name to go on: `,
@@ -153,7 +159,7 @@ if (!target.isLocal && !yes) {
 // --- 1. Reset (optional) --------------------------------------------------------------------
 if (reset) {
     console.log(
-        "\n1. Reset: rebuilding the database from the migrations and the fake data…",
+        `\n1. Reset: rebuilding the database from the migrations${fakeData ? " and the fake data" : ", without fake data"}…`,
     );
     const args = target.isLocal
         ? ["exec", "supabase", "db", "reset"]
@@ -170,6 +176,7 @@ if (reset) {
                   "--yes",
               ];
           })();
+    if (!fakeData) args.push("--no-seed");
     // The connection string is a secret: it is passed, never printed.
     const run = spawnSync("pnpm", args, {
         stdio: ["ignore", "ignore", "inherit"],
