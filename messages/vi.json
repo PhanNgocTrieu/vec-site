@@ -1975,6 +1975,7 @@
         "image": "Tải ảnh",
         "peopleLink": "Sửa nhân sự ở Ban lãnh đạo",
         "editTitle": "Sửa sơ đồ",
+        "editIntro": "Thay đổi được lưu ngay và hiện trên sơ đồ.",
         "overseers": "Ai phụ trách từng ban ngành và nhóm nhỏ",
         "overseersHint": "Màu đi theo người phụ trách.",
         "overseerLabel": "Người phụ trách: {name}",
