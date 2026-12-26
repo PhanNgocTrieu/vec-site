@@ -37,8 +37,8 @@ function failure(code: string | undefined, context: string): UserActionResult {
 }
 
 /**
- * Changes a user's name, position and responsibilities (users.manage), in one
- * transaction through update_user_access(). The new rights apply from
+ * Changes a user's position and responsibilities (users.manage), in one transaction
+ * through update_user_access(); the name follows their member record. The new rights apply from
  * the user's next page load: every page reads them again.
  */
 export async function updateUser(
@@ -52,9 +52,16 @@ export async function updateUser(
     const v = parsed.data;
 
     const supabase = await createClient();
+    const profile = await supabase
+        .from("profiles")
+        .select("full_name")
+        .eq("id", id)
+        .maybeSingle();
+    if (profile.error) return failure(profile.error.code, "Read user");
+    if (!profile.data) return { ok: false, error: "notFound" };
     const { error } = await supabase.rpc("update_user_access", {
         target_user_id: id,
-        new_full_name: v.fullName,
+        new_full_name: profile.data.full_name,
         new_position_code: v.positionCode,
         new_responsibility_codes: v.responsibilityCodes,
     });

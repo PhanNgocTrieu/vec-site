@@ -822,6 +822,7 @@ export type Database = {
                     faith: string;
                     faithful: boolean | null;
                     former_church: string | null;
+                    from_account: boolean;
                     full_name: string;
                     gender: string | null;
                     id: string;
@@ -856,6 +857,7 @@ export type Database = {
                     faith: string;
                     faithful?: boolean | null;
                     former_church?: string | null;
+                    from_account?: boolean;
                     full_name: string;
                     gender?: string | null;
                     id?: string;
@@ -889,6 +891,7 @@ export type Database = {
                     faith?: string;
                     faithful?: boolean | null;
                     former_church?: string | null;
+                    from_account?: boolean;
                     full_name?: string;
                     gender?: string | null;
                     id?: string;
@@ -1787,6 +1790,10 @@ export type Database = {
                 };
                 Returns: undefined;
             };
+            create_account_person: {
+                Args: { p_profile_id: string };
+                Returns: undefined;
+            };
             delete_program_item: { Args: { p_item: string }; Returns: boolean };
             finance_actor_names: {
                 Args: { p_ids: string[] };
@@ -1903,6 +1910,10 @@ export type Database = {
                 Args: Record<PropertyKey, never>;
                 Returns: number;
             };
+            person_for_account: {
+                Args: { p_email: string; p_full_name: string };
+                Returns: string;
+            };
             person_lookup: {
                 Args: { max_results?: number; query: string };
                 Returns: {
@@ -1951,6 +1962,10 @@ export type Database = {
             removing_user: {
                 Args: Record<PropertyKey, never>;
                 Returns: boolean;
+            };
+            replace_account_person: {
+                Args: { p_created_id: string; p_person_id: string };
+                Returns: undefined;
             };
             review_expense_request: {
                 Args: {

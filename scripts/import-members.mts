@@ -2,7 +2,9 @@
 //   pnpm import:members <file.xlsx> [--sheet member_list] [--env-file <file>] [--apply] [--yes]
 // Without --apply nothing is written: it only reports what would happen. People who are already
 // in the database (same name and birth date, or same phone) are skipped, so it can be run again
-// after fixing the file. The file holds real personal data: keep it outside git (docs/private/
+// after fixing the file. A record that was only created from an admin account does not count:
+// the database moves the account to the imported member with the same email and removes that
+// record (migration account_person). The file holds real personal data: keep it outside git (docs/private/
 // is git-ignored) and never copy names into the repo, a log or a ticket. The report names rows
 // by Excel row number only. Uses the secret key, so audit.log records the rows with actor null.
 import { createInterface } from "node:readline/promises";
@@ -64,13 +66,18 @@ const admin = createClient<Database>(target.url, target.secretKey, {
 
 // Who is already there: name + birth date, or phone.
 const known = new Set<string>();
+const accountEmails = new Set<string>();
 for (let from = 0; ; from += 1000) {
     const { data, error } = await admin
         .from("people")
-        .select("full_name, birth_date, phone")
+        .select("full_name, birth_date, phone, email, from_account, profile_id")
         .range(from, from + 999);
     if (error) fail(`Cannot read people (${error.code}).`);
     for (const p of data) {
+        if (p.from_account && p.profile_id) {
+            if (p.email) accountEmails.add(String(p.email).toLowerCase());
+            continue;
+        }
         known.add(`n:${plain(p.full_name)}|${p.birth_date ?? ""}`);
         if (p.phone) known.add(`p:${p.phone.replace(/\D/g, "")}`);
     }
@@ -96,6 +103,9 @@ const empty = (f: keyof (typeof parsed.people)[number]["person"]) =>
     parsed.people.filter((r) => r.person[f] === null).length;
 console.log(`\nRows read: ${parsed.people.length}`);
 console.log(`To add: ${toAdd.length}`);
+console.log(
+    `  of which have the email of an admin account, linked to it: ${toAdd.filter((r) => r.person.email && accountEmails.has(r.person.email)).length}`,
+);
 console.log(
     `Skipped, already in the database (same name and birth date, or phone): ${skipped.length}${skipped.length ? ` (Excel rows ${skipped.join(", ")})` : ""}`,
 );

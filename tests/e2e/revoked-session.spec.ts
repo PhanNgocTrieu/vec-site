@@ -76,17 +76,11 @@ test("saving the language on Personal information after the session was revoked 
         await signInAs(context, { email, id }, baseURL!);
         await page.goto("/admin/account");
         await page.getByLabel("Tiếng Việt").check();
-        await page.getByLabel("Full name").fill("Fake Renamed Person");
 
         revokeSessions(id);
-        await page.getByRole("button", { name: "Save" }).click();
+        await page.getByRole("button", { name: "Save", exact: true }).click();
         await expectSignedOut(page);
         expect(await profileLocale(id)).toBe("en");
-        expect(
-            queryLocal<{ full_name: string }>(
-                `select full_name from public.profiles where id = '${id}'`,
-            )[0].full_name,
-        ).toBe("Test Person");
     } finally {
         await deleteTestUser(email);
     }

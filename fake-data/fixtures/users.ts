@@ -41,8 +41,8 @@ function user(
 
 export const fakeUsers = {
     pastoral: user(1, "pastoral", "Fake Pastoral Team", "pastoral_team"),
-    deacon: user(2, "deacon", "Fake Deacon", "deacon", [], "active", "vi"),
-    leader: user(3, "leader", "Fake Leader", "leader"),
+    deacon: user(2, "deacon", "Nguyễn Văn An", "deacon", [], "active", "vi"),
+    leader: user(3, "leader", "Lê Hoàng Long", "leader"),
     staffNoResponsibility: user(
         4,
         "staff",
@@ -58,7 +58,7 @@ export const fakeUsers = {
         "active",
         "vi",
     ),
-    secretary: user(6, "secretary", "Fake Secretary", "staff"),
+    secretary: user(6, "secretary", "Trần Thị Bích", "staff"),
     media: user(7, "media", "Fake Media", "staff"),
     counter: user(
         8,
@@ -82,12 +82,7 @@ export const fakeUsers = {
         "invited",
     ),
     // Linked to Võ Văn Dũng (03-members.sql).
-    coreLeader: user(
-        13,
-        "coreleader",
-        "Fake Core Team Leader",
-        "core_team_leader",
-    ),
+    coreLeader: user(13, "coreleader", "Võ Văn Dũng", "core_team_leader"),
     subAdmin: user(
         14,
         "subadmin",

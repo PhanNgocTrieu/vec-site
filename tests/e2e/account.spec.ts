@@ -13,7 +13,7 @@ import {
     userMetadata,
 } from "./helpers/test-users";
 
-// My account page: name, language, email (spec 3.7).
+// My account page: my details (with my name), language, email (spec 3.7).
 test.skip(!process.env.SUPABASE_SECRET_KEY, "needs Supabase local");
 
 test("switching to Vietnamese changes the whole admin and survives signing in again", async ({
@@ -30,7 +30,7 @@ test("switching to Vietnamese changes the whole admin and survives signing in ag
 
     await page.goto("/admin/account");
     await page.getByLabel("Tiếng Việt").check();
-    await page.getByRole("button", { name: "Save" }).click();
+    await page.getByRole("button", { name: "Save", exact: true }).click();
 
     // Page, menu and header all switch.
     await expect(
@@ -59,7 +59,7 @@ test("switching to Vietnamese changes the whole admin and survives signing in ag
     await deleteTestUser(email);
 });
 
-test("changing my name shows it in the header and the menu; an empty name is refused", async ({
+test("changing my name in my details shows it in the header and the menu; an empty name is refused", async ({
     page,
     context,
     baseURL,
@@ -69,16 +69,18 @@ test("changing my name shows it in the header and the menu; an empty name is ref
     await signInAs(context, { email, id }, baseURL!);
     await page.goto("/admin/account");
 
+    // One name only: the one on my member record, created with the account.
+    const details = page.getByRole("region", { name: "My details" });
+    const save = details.getByRole("button", { name: "Save my details" });
     const name = page.getByLabel("Full name");
     await expect(name).toHaveValue("Test Person");
     await name.fill("   ");
-    await page.getByRole("button", { name: "Save" }).click();
-    await expect(page.getByText("Enter your name.")).toBeVisible();
+    await save.click();
     await expect(name).toHaveAttribute("aria-invalid", "true");
 
     await name.fill("  Renamed Person  ");
-    await page.getByRole("button", { name: "Save" }).click();
-    await expect(page.getByRole("status")).toHaveText("Saved.");
+    await save.click();
+    await expect(details.getByRole("status")).toHaveText("Saved.");
     await expect(page.getByRole("banner")).toContainText("Renamed Person");
     // The bottom of the menu shows the same name (the sidebar is hidden on phones).
     await expect(page.locator('aside a[href="/admin/account"]')).toContainText(

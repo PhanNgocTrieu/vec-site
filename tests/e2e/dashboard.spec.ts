@@ -13,16 +13,20 @@ test("Core Team sees the real member count and the add shortcut", async ({
     context,
     baseURL,
 }) => {
-    const [{ active }] = queryLocal<{ active: number }>(
-        "select count(*)::int as active from public.people where activity = 'active'",
-    );
     await signInAs(context, fakeUsers.deacon, baseURL!);
     await page.goto("/admin");
     await expect(
         page.getByRole("heading", { level: 1, name: "Tổng quan" }),
     ).toBeVisible();
     const members = page.getByRole("link", { name: /^Tín hữu \d/ });
-    await expect(members).toContainText(String(active));
+    // Other tests add and remove accounts, and with them members, at the same time.
+    await expect(async () => {
+        const [{ active }] = queryLocal<{ active: number }>(
+            "select count(*)::int as active from public.people where activity = 'active'",
+        );
+        await page.reload();
+        await expect(members).toContainText(String(active), { timeout: 2_000 });
+    }).toPass({ timeout: 45_000 });
     await expect(members).toHaveAttribute("href", "/admin/people");
     await expect(page.getByRole("link", { name: /^Thêm người/ })).toBeVisible();
 });

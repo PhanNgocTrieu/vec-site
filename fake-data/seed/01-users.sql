@@ -17,18 +17,18 @@ create temporary table fake_users (
 
 insert into fake_users (id, email, full_name, position_code, status, locale) values
     ('aaaaaaaa-0000-4000-8000-000000000001', 'pastoral@vision-fake.test', 'Fake Pastoral Team', 'pastoral_team', 'active', 'en'),
-    ('aaaaaaaa-0000-4000-8000-000000000002', 'deacon@vision-fake.test', 'Fake Deacon', 'deacon', 'active', 'vi'),
-    ('aaaaaaaa-0000-4000-8000-000000000003', 'leader@vision-fake.test', 'Fake Leader', 'leader', 'active', 'en'),
+    ('aaaaaaaa-0000-4000-8000-000000000002', 'deacon@vision-fake.test', 'Nguyễn Văn An', 'deacon', 'active', 'vi'),
+    ('aaaaaaaa-0000-4000-8000-000000000003', 'leader@vision-fake.test', 'Lê Hoàng Long', 'leader', 'active', 'en'),
     ('aaaaaaaa-0000-4000-8000-000000000004', 'staff@vision-fake.test', 'Fake Staff No Responsibility', 'staff', 'active', 'en'),
     ('aaaaaaaa-0000-4000-8000-000000000005', 'treasurer@vision-fake.test', 'Fake Treasurer', 'leader', 'active', 'vi'),
-    ('aaaaaaaa-0000-4000-8000-000000000006', 'secretary@vision-fake.test', 'Fake Secretary', 'staff', 'active', 'en'),
+    ('aaaaaaaa-0000-4000-8000-000000000006', 'secretary@vision-fake.test', 'Trần Thị Bích', 'staff', 'active', 'en'),
     ('aaaaaaaa-0000-4000-8000-000000000007', 'media@vision-fake.test', 'Fake Media', 'staff', 'active', 'en'),
     ('aaaaaaaa-0000-4000-8000-000000000008', 'counter@vision-fake.test', 'Fake Offering Counter', 'staff', 'active', 'vi'),
     ('aaaaaaaa-0000-4000-8000-000000000009', 'sysadmin@vision-fake.test', 'Fake System Admin', 'staff', 'active', 'en'),
     ('aaaaaaaa-0000-4000-8000-000000000010', 'multi@vision-fake.test', 'Fake Media And Counter', 'staff', 'active', 'en'),
     ('aaaaaaaa-0000-4000-8000-000000000012', 'invited@vision-fake.test', 'Fake Invited Leader', 'leader', 'invited', 'en'),
     -- Linked to Võ Văn Dũng (03-members.sql).
-    ('aaaaaaaa-0000-4000-8000-000000000013', 'coreleader@vision-fake.test', 'Fake Core Team Leader', 'core_team_leader', 'active', 'en'),
+    ('aaaaaaaa-0000-4000-8000-000000000013', 'coreleader@vision-fake.test', 'Võ Văn Dũng', 'core_team_leader', 'active', 'en'),
     ('aaaaaaaa-0000-4000-8000-000000000014', 'subadmin@vision-fake.test', 'Fake Sub Admin', 'staff', 'active', 'vi');
 
 -- Supabase Auth users (email sign-in by code works for active accounts in Mailpit).

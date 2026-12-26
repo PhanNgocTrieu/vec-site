@@ -169,7 +169,7 @@
     C --&gt;|Bấm đúp| O["Mở trang của mục: chương trình, ban ngành hoặc nhóm nhỏ"]</pre>
 <h3 id="h16">Thông tin cá nhân (<code>/admin/account</code>)</h3>
 <p>Mở bằng tên ở cuối menu hoặc Thao tác nhanh. Bốn khung:</p>
-<div class="table"><table><thead><tr><th>Khung</th><th>Làm gì</th></tr></thead><tbody><tr><td>Thông tin của tôi</td><td>Sửa thông tin cơ bản của hồ sơ tín hữu gắn với tài khoản; chưa gắn thì có lời nhắc</td></tr><tr><td>Ảnh của tôi</td><td>Chọn ảnh (cắt vuông), đổi, xóa (hỏi lại); không có ảnh thì hiện chữ cái đầu</td></tr><tr><td>Thiết lập tài khoản</td><td>Họ tên, Ngôn ngữ; xem chức vụ, nhiệm vụ</td></tr><tr><td>Đổi email</td><td>Email mới → mã 6 số gửi tới email mới → nhập mã</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>Khung</th><th>Làm gì</th></tr></thead><tbody><tr><td>Thông tin của tôi</td><td>Sửa thông tin cơ bản của hồ sơ tín hữu gắn với tài khoản, gồm <strong>Họ tên</strong> (cũng là tên hiện trên trang quản trị)</td></tr><tr><td>Ảnh của tôi</td><td>Chọn ảnh (cắt vuông), đổi, xóa (hỏi lại); không có ảnh thì hiện chữ cái đầu</td></tr><tr><td>Thiết lập tài khoản</td><td>Ngôn ngữ; xem chức vụ, nhiệm vụ</td></tr><tr><td>Đổi email</td><td>Email mới → mã 6 số gửi tới email mới → nhập mã</td></tr></tbody></table></div>
 </section>
 <section id="f-tin-huu">
 <h2 class="file-title">Tín hữu và Ban lãnh đạo</h2>
@@ -182,19 +182,20 @@
     DUP --&gt;|Có| W["Hiện danh sách có thể trùng"]
     W --&gt;|Vẫn tạo mới| L2
     W --&gt;|Bấm tên| P
+    L --&gt;|Xuất Excel| X1["File tin-huu-ngày.xlsx"]
     L --&gt;|Bấm tên| P["Hồ sơ"]
     P --&gt;|Sửa| E["Trang Sửa"]
     E --&gt;|Lưu| P2["Về hồ sơ: Đã lưu"]
     E --&gt;|Người khác vừa sửa| X["Báo xung đột, giữ nội dung đã nhập, link tải lại"]
     P --&gt;|"[+] ở khung Cột mốc"| MS["Popup thêm cột mốc"]</pre>
 <h4 id="h18">Danh sách</h4>
-<ul><li>Cột: Họ tên, Điện thoại, Email, Nhóm, <strong>Trung tín</strong> (nhãn Có / Không, "—" khi chưa điền), <strong>Đồng ý</strong> (nhãn Đã xác nhận / Chưa xác nhận). Điện thoại: các cột thành dòng trong thẻ. Mặc định chỉ người <strong>đang sinh hoạt</strong>.</li><li><strong>Tìm</strong> theo tên, điện thoại, email (gõ không dấu được). <strong>Lọc thêm</strong>: Đức tin, Sinh hoạt, Giới tính, Nhóm, chỉ người chưa xác nhận đồng ý. Phân trang. Bộ lọc nằm trên địa chỉ trang (chia sẻ được, nút Back giữ bộ lọc).</li><li>Nút <strong>Thêm người</strong> ở đầu trang (người quản lý).</li></ul>
+<ul><li>Cột: Họ tên, Điện thoại, Email, Nhóm, <strong>Trung tín</strong> (nhãn Có / Không, "—" khi chưa điền), <strong>Đồng ý</strong> (nhãn Đã xác nhận / Chưa xác nhận). Điện thoại: các cột thành dòng trong thẻ. Mặc định chỉ người <strong>đang sinh hoạt</strong>.</li><li><strong>Tìm</strong> theo tên, điện thoại, email (gõ không dấu được). <strong>Lọc thêm</strong>: Đức tin, Sinh hoạt, Giới tính, Nhóm, chỉ người chưa xác nhận đồng ý. Phân trang. Bộ lọc nằm trên địa chỉ trang (chia sẻ được, nút Back giữ bộ lọc).</li><li>Đầu trang (người quản lý): nút <strong>Xuất Excel</strong> tải toàn bộ danh sách, không theo bộ lọc, cả người đã chuyển đi hay đã qua đời; nút <strong>Thêm người</strong>.</li><li>Mỗi tài khoản admin luôn có một người trong danh sách: trùng email thì gắn với người có sẵn, chưa có thì tự thêm (chỉ tên và email).</li></ul>
 <h4 id="h19">Thêm / sửa người (trang biểu mẫu)</h4>
 <p>Cùng 6 nhóm với khung Thông tin của hồ sơ, từ trên xuống: <strong>Thông tin cá nhân</strong> (Họ tên*, Tên gọi khác, Giới tính, Ngày sinh, Dân tộc, Hôn nhân, Ngày kết hôn) → <strong>Liên hệ</strong> (Điện thoại, Email) → <strong>Địa chỉ</strong> (Địa chỉ, Thôn, Xã, Huyện, Tỉnh) → <strong>Đời sống hội thánh</strong> (Đức tin*, Sinh hoạt, Báp-têm, Trung tín, Ngày tham gia Vision, Hội thánh trước đây) → <strong>Học vấn và công việc</strong> (Trường, Chuyên ngành, Nghề nghiệp) → <strong>Khác</strong> (Ghi chú, ô đồng ý cung cấp thông tin) → nút Lưu. Mỗi nhóm có tiêu đề và đường kẻ phía trên; hai cột trên máy tính, một cột trên điện thoại.</p>
 <p>Đổi Sinh hoạt sang "Đã chuyển đi / Đã qua đời" khi người đó còn trong nhóm: hiện lời nhắc tên các nhóm ngay trong nhóm Đời sống hội thánh (không tự gỡ).</p>
 <h4 id="h20">Hồ sơ (<code>/admin/people/[id]</code>)</h4>
 <p>Đầu trang: ảnh chữ cái, họ tên, nút <strong>Sửa</strong> (người quản lý). Rồi các khung:</p>
-<ol><li><strong>Thông tin</strong>: các trường chia thành nhóm (máy tính rộng: hai cột nhóm; điện thoại: một cột), ô trống hiện "-": - <strong>Thông tin cá nhân</strong>: tên gọi khác, giới tính, ngày sinh, dân tộc, hôn nhân, ngày kết hôn. - <strong>Liên hệ</strong>: điện thoại, email. - <strong>Địa chỉ</strong>: địa chỉ, thôn, xã, huyện, tỉnh. - <strong>Đời sống hội thánh</strong>: đức tin, sinh hoạt, báp-têm, trung tín, ngày tham gia Vision, hội thánh trước đây. - <strong>Học vấn và công việc</strong>: trường đại học/cao đẳng, chuyên ngành, nghề nghiệp. - <strong>Khác</strong>: ghi chú, xác nhận đồng ý, tài khoản admin.</li><li><strong>Cột mốc</strong>: danh sách (mới nhất trước; dòng không có ngày ở cuối). [+] mở popup: Cột mốc* (tự gõ), Ngày. Mỗi dòng [✎] (popup) và [Xóa]. Người chỉ xem không thấy nút.</li><li><strong>Tài khoản admin</strong> (Quản trị hệ thống, Quản trị viên phụ): gắn/gỡ một tài khoản admin vào hồ sơ.</li><li><strong>Nhóm</strong>: các nhóm đang tham gia và vai trò, bấm để mở nhóm.</li></ol>
+<ol><li><strong>Thông tin</strong>: các trường chia thành nhóm (máy tính rộng: hai cột nhóm; điện thoại: một cột), ô trống hiện "-": - <strong>Thông tin cá nhân</strong>: tên gọi khác, giới tính, ngày sinh, dân tộc, hôn nhân, ngày kết hôn. - <strong>Liên hệ</strong>: điện thoại, email. - <strong>Địa chỉ</strong>: địa chỉ, thôn, xã, huyện, tỉnh. - <strong>Đời sống hội thánh</strong>: đức tin, sinh hoạt, báp-têm, trung tín, ngày tham gia Vision, hội thánh trước đây. - <strong>Học vấn và công việc</strong>: trường đại học/cao đẳng, chuyên ngành, nghề nghiệp. - <strong>Khác</strong>: ghi chú, xác nhận đồng ý, tài khoản admin.</li><li><strong>Cột mốc</strong>: danh sách (mới nhất trước; dòng không có ngày ở cuối). [+] mở popup: Cột mốc* (tự gõ), Ngày. Mỗi dòng [✎] (popup) và [Xóa]. Người chỉ xem không thấy nút.</li><li><strong>Tài khoản admin</strong> (Quản trị hệ thống, Quản trị viên phụ): gắn/gỡ một tài khoản admin vào hồ sơ. Danh sách chọn gồm các tài khoản chưa gắn với hồ sơ thật. Gắn xong, tài khoản lấy tên của người này và hồ sơ tạm của tài khoản mất đi; gỡ thì tài khoản có lại một hồ sơ tạm (tên, email).</li><li><strong>Nhóm</strong>: các nhóm đang tham gia và vai trò, bấm để mở nhóm.</li></ol>
 <p>Không xóa hồ sơ trên giao diện. Nhập danh sách Excel không có màn hình (lệnh <code>pnpm import:members</code>, <a href="../guides/nhap-danh-sach-tin-huu.md">hướng dẫn</a>).</p>
 <h3 id="h21">Ban lãnh đạo (<code>/admin/leaders</code>)</h3>
 <p>Thông tin tổ chức, không cấp quyền.</p>
@@ -392,9 +393,10 @@
     L["Danh sách: họ tên, email, chức vụ, nhiệm vụ, trạng thái; lọc"] --&gt;|Mời người dùng| I["Trang mời: họ tên*, email*, ngôn ngữ, chức vụ*, nhiệm vụ"]
     I --&gt;|Gửi| L2["Danh sách: Đã mời (email mời được gửi)"]
     L --&gt;|Bấm tên| U["Trang người dùng"]
-    U --&gt;|Sửa họ tên, chức vụ, nhiệm vụ| U2["Có hiệu lực ở lần tải trang tiếp theo của họ"]
+    U --&gt;|Sửa chức vụ, nhiệm vụ| U2["Có hiệu lực ở lần tải trang tiếp theo của họ"]
+    U --&gt;|hồ sơ tín hữu| M["Hồ sơ trong Tín hữu: sửa tên, thông tin"]
     U --&gt;|Xóa, hỏi lại| L</pre>
-<ul><li><strong>Quản trị viên phụ</strong> (Sub-admin) dùng các trang này như Quản trị hệ thống, trừ: ô "Quản trị hệ thống" không hiện khi mời hoặc sửa; trang của một Quản trị hệ thống chỉ có lời báo "Chỉ Quản trị hệ thống mới sửa hoặc xóa được", không có form và nút Xóa.</li><li>Không tự xóa chính mình; không bỏ được người Quản trị hệ thống cuối cùng.</li><li>Tài khoản tester trên staging có thể tạo bằng lệnh <code>pnpm staging:setup</code> (<a href="../guides/staging-testing.md">staging-testing.md</a>).</li></ul>
+<ul><li><strong>Tên người dùng là tên trong Tín hữu.</strong> Khi mời, dưới ô Email có câu giải thích: trùng email với một tín hữu thì gắn với người đó và lấy tên của họ, chưa có thì tự thêm vào Tín hữu. Trang người dùng không có ô Họ tên, chỉ có đường dẫn tới hồ sơ. Xóa người dùng không xóa hồ sơ.</li><li><strong>Quản trị viên phụ</strong> (Sub-admin) dùng các trang này như Quản trị hệ thống, trừ: ô "Quản trị hệ thống" không hiện khi mời hoặc sửa; trang của một Quản trị hệ thống chỉ có lời báo "Chỉ Quản trị hệ thống mới sửa hoặc xóa được", không có form và nút Xóa.</li><li>Không tự xóa chính mình; không bỏ được người Quản trị hệ thống cuối cùng.</li><li>Tài khoản tester trên staging có thể tạo bằng lệnh <code>pnpm staging:setup</code> (<a href="../guides/staging-testing.md">staging-testing.md</a>).</li></ul>
 </section>
 <section id="f-trang-cong-khai">
 <h2 class="file-title">Trang công khai</h2>

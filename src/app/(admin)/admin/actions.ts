@@ -3,7 +3,7 @@
 import { hasLocale } from "next-intl";
 import { redirect } from "next/navigation";
 import { routing } from "@/i18n/routing";
-import { saveOwnProfile } from "@/lib/auth/account";
+import { saveOwnLocale } from "@/lib/auth/account";
 import { LOGIN_PATH, requireActiveUser } from "@/lib/auth/permissions";
 import { createClient } from "@/lib/supabase/server";
 
@@ -19,5 +19,5 @@ export async function setAdminLocale(formData: FormData) {
     const user = await requireActiveUser();
     const locale = String(formData.get("locale") ?? "");
     if (!hasLocale(routing.locales, locale)) return;
-    await saveOwnProfile(user, { locale });
+    await saveOwnLocale(user, locale);
 }
