@@ -26,7 +26,6 @@ const FINANCE = "/admin/finance";
 const LEDGER = "/admin/finance";
 const REQUESTS = "/admin/invoices";
 const LEADERS = "/admin/leaders";
-const ORG_CHART = "/admin/org-chart";
 const ROLES = "/admin/functions/roles";
 const DOCUMENTS = "/admin/documents";
 const POSTS = "/admin/posts";
@@ -51,7 +50,6 @@ const LEADERSHIP = [
     CALENDAR,
     PEOPLE,
     LEADERS,
-    ORG_CHART,
     FINANCE,
     DEPARTMENTS,
     PLANS,
@@ -77,7 +75,6 @@ const STAFF = [
     CALENDAR,
     PEOPLE,
     LEADERS,
-    ORG_CHART,
     FINANCE,
     DEPARTMENTS,
     PLANS,
@@ -267,7 +264,6 @@ test("the menu is a sidebar on desktop and a drawer on mobile", async ({
         await expect(management.getByRole("link")).toHaveText([
             "Members",
             "Leader team",
-            "Org chart",
             "Finance",
             "Departments",
             "Programs",
@@ -288,7 +284,7 @@ test("the menu is a sidebar on desktop and a drawer on mobile", async ({
     const drawer = page.getByRole("dialog");
     // Every entry, most of them in folded sections (010 US7), and the signed-in
     // person at the bottom, opening Personal information.
-    await expect(drawer.locator("a")).toHaveCount(26);
+    await expect(drawer.locator("a")).toHaveCount(25);
     await expect(drawer.getByRole("link")).toHaveText([
         "Dashboard",
         "Calendar",

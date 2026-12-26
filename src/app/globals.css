@@ -58,6 +58,7 @@
     /* Interface colours (010 plan D1) */
     --color-navy: var(--navy);
     --color-navy-strong: var(--navy-strong);
+    --color-org-gold: var(--org-gold);
     --color-org-red: var(--org-red);
     --color-org-blue: var(--org-blue);
     --color-org-green: var(--org-green);

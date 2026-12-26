@@ -51,66 +51,60 @@ Cùng 6 nhóm với khung Thông tin của hồ sơ, từ trên xuống: **Thôn
 
 Không xóa hồ sơ trên giao diện. Nhập danh sách Excel không có màn hình (lệnh `pnpm import:members`, [hướng dẫn](../guides/nhap-danh-sach-tin-huu.md)).
 
-## Ban lãnh đạo (`/admin/leaders`)
+## Ban lãnh đạo (`/admin/leaders`, menu Quản lý)
 
-Thông tin tổ chức, không cấp quyền.
-
-```mermaid
-flowchart LR
-    L["Danh sách bổ nhiệm"] -->|Bổ nhiệm| A["Tìm tín hữu → chọn vai trò*, chức danh, phụ trách, từ ngày"]
-    A --> L
-    L -->|Bấm một người| D["Trang bổ nhiệm: Sửa, Đưa ra khỏi Ban lãnh đạo (hỏi lại)"]
-```
-
-## Sơ đồ tổ chức (`/admin/org-chart`, menu Quản lý)
-
-Tự dựng từ Ban lãnh đạo, Ban ngành, Nhóm nhỏ. Ai xem được tín hữu thì xem được. Nút **Sửa sơ đồ** chỉ hiện với Head Unit, Core Team Leader, System admin và Sub-admin.
+Sơ đồ tổ chức theo **chức vụ** (không có tên người), dưới sơ đồ là danh sách người trong từng đơn vị. Thông tin tổ chức, không cấp quyền. Ai xem được tín hữu thì xem được.
 
 ```
-[Sửa sơ đồ] [Tải ảnh]
-┌ Head Unit ───────────────────────────────┐ ┌ System ┐
-│ [Chức danh (Tên)]  [Chức danh (Tên)]     │ │ Admin  │
-├ Core Team ───────────────────────────────┤ │ (Tên)  │
-│ [Core Team] [Core Team Leader] [Core Team]│ │        │
-├ Ban nhân sự ─────────────────────────────┤ │        │
-│ Ban ngành [..][..]   Nhóm nhỏ [..][..]   │ │        │
-├ The Assembly ────────────────────────────┤ │        │
-└──────────────────────────────────────────┘ └────────┘
-```
-
-- Cấp chưa có người thì ẩn; The Assembly và System Admin luôn hiện.
-- Màu ô ban/nhóm theo người Core Team phụ trách; chưa chọn thì màu tím.
-- Ô trên sơ đồ lấy chức danh của bổ nhiệm, không có thì lấy tên vai trò.
-
-```mermaid
-flowchart LR
-    L["Ban lãnh đạo"] --> C["Sơ đồ tổ chức"]
-    D["Ban ngành, Nhóm nhỏ"] --> C
-    C -->|Tải ảnh| P["File PNG"]
-    C -->|Sửa sơ đồ| E["Trang Sửa sơ đồ"]
-    E -->|Thêm, sửa, xóa người| L
-```
-
-### Sửa sơ đồ (`/admin/org-chart/edit`)
-
-Trang riêng, chỉ Head Unit, Core Team Leader, System admin và Sub-admin vào được; người khác thấy trang không có quyền. Đường dẫn trên đầu trang đưa về sơ đồ. Mỗi thay đổi lưu ngay; lỗi thì hiện thông báo đỏ.
-
-```
-Sơ đồ tổ chức > Sửa sơ đồ      [Vai trò, ngày bắt đầu ở Ban lãnh đạo]
+Ban lãnh đạo            [Vai trò của từng khối] [Tải ảnh]
+Sơ đồ tổ chức
+┌ Head Unit ─────────────────────────────────┐ ┌ System ┐
+│ [Mục sư phụ tá] [Mục sư quản nhiệm] [..cộng sự] │ │ Admin  │
+├ Core Team ─────────────────────────────────┤ │        │
+│ [Core Team A] [Trưởng Core Team] [Core Team B] │ │        │
+├ Ban nhân sự ───────────────────────────────┤ │        │
+│ Ban ngành [..][..]     Nhóm nhỏ [..][..]   │ │        │
+├ Hội chúng ─────────────────────────────────┤ │        │
+└────────────────────────────────────────────┘ └────────┘
 ┌ Head Unit          [+] ┐ ┌ Core Team              [+] ┐
 │ Tên            ↑ ↓ ✎ 🗑 │ │ ★ Tên (Trưởng, nền vàng) ✎ 🗑│
-│ Chức danh              │ │ ☆ Tên              ↑ ↓ ✎ 🗑 │
+│ Vai trò · chức danh · từ│ │ ☆ Tên              ↑ ↓ ✎ 🗑 │
 └────────────────────────┘ └────────────────────────────┘
+Ban nhân sự
 Ban ngành
 ┌ Tên ban            [+] ┐ ┌ Tên ban                [+] ┐
 │ Người phụ trách [chọn] │ │ Người phụ trách [chọn]     │
-│ Tên            ↑ ↓ ✎ 🗑 │ │ Chưa có ai.                │
+│ ★ Tên (Trưởng)     ✎ 🗑 │ │ Chưa có ai.                │
 └────────────────────────┘ └────────────────────────────┘
 Nhóm nhỏ: như Ban ngành
+Khác: người có vai trò không thuộc khối nào (chỉ hiện khi có)
 ```
 
-- **[+]** và **[✎]** mở popup: **Người** (gõ tên, gợi ý tín hữu, nhận tên ngoài danh sách), **Chức danh** (không bắt buộc). **[🗑]** hỏi lại; hồ sơ tín hữu vẫn còn.
-- **Ngôi sao** ở Core Team: bấm để đặt Trưởng Core Team, người trước đó về lại thành viên; bấm lần nữa để bỏ. Không đổi quyền đăng nhập.
-- Mũi tên chỉ hiện khi danh sách có từ hai người; Trưởng Core Team luôn ở giữa sơ đồ nên không có mũi tên.
+**Sơ đồ**
 
-**Ban lãnh đạo, bổ nhiệm:** ô **Người** gõ tên (gợi ý tín hữu; tên khác là người ngoài danh sách, không có link hồ sơ), Vai trò, Chức danh, Phụ trách, Từ ngày.
+- Head Unit: mỗi vai trò thuộc khối là một ô, kể cả chưa có ai; vai trò đứng đầu (thứ tự nhỏ nhất) ở giữa, màu vàng.
+- Core Team: Trưởng Core Team màu đỏ; mỗi thành viên một ô, đánh chữ A, B, C… theo thứ tự trong danh sách, mỗi ô một màu.
+- Ban ngành, nhóm nhỏ: mỗi ban/nhóm một ô, màu theo người Core Team phụ trách; chưa chọn thì màu tím.
+- **Căn hàng khi thêm ô:** các ô trong khối rộng bằng nhau, chia đều thành các hàng canh giữa (tối đa 4 ô một hàng; thẻ ban/nhóm 2 ô, trên 8 ban/nhóm thì 3 ô). Ô đứng đầu nằm giữa khi hai bên bằng nhau, nếu không thì nằm riêng một hàng phía trên. Trên điện thoại: hai ô một hàng, ô đứng đầu chiếm cả hàng đầu.
+- **Tải ảnh**: file PNG giống sơ đồ, cũng không có tên người.
+
+**Danh sách người**
+
+- **[+]** và **[✎]** mở popup: **Người*** (gõ tên, gợi ý tín hữu, nhận tên ngoài danh sách), **Vai trò** (chỉ hiện khi khối có nhiều vai trò), **Chức danh**, **Từ ngày**. Trong popup sửa có link **Chuyển sang đơn vị khác**: mở trang bổ nhiệm, đổi vai trò hoặc ban/nhóm. **[🗑]** hỏi lại; hồ sơ tín hữu vẫn còn. Mỗi thay đổi lưu ngay; lỗi hiện thông báo đỏ.
+- **Ngôi sao** đánh dấu trưởng của đơn vị (nền vàng, đứng đầu danh sách, không có mũi tên). Core Team: chỉ một người, người trước đó về lại thành viên. Ban ngành, nhóm nhỏ: một hoặc nhiều người; chuyển sang ban/nhóm khác thì thôi làm trưởng. Bấm lần nữa để bỏ. Head Unit không có ngôi sao. Không đổi quyền đăng nhập.
+- Bấm tên một tín hữu mở hồ sơ; người ngoài danh sách không có link.
+
+| Ai | Thấy gì |
+|---|---|
+| Head Unit, Core Team Leader, System admin, Sub-admin | Đủ các nút |
+| Core Team | Thêm, sửa, xóa, ngôi sao; không có mũi tên thứ tự, người phụ trách chỉ đọc |
+| Leader, Staff | Chỉ xem, tải ảnh được |
+
+```mermaid
+flowchart LR
+    B["Ban lãnh đạo: sơ đồ và danh sách"] -->|Tải ảnh| P["File PNG"]
+    B -->|"+ hoặc bút chì"| D["Popup: Người, Vai trò, Chức danh, Từ ngày"] -->|Lưu| B
+    D -->|Chuyển sang đơn vị khác| E["Trang bổ nhiệm: Sửa, Đưa ra (hỏi lại)"] --> B
+    B -->|Vai trò của từng khối| R["Chức năng → Vai trò: thêm vai trò, chọn Khối trên sơ đồ"]
+    R --> B
+```

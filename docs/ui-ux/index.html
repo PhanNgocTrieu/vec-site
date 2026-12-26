@@ -197,50 +197,46 @@
 <p>Đầu trang: ảnh chữ cái, họ tên, nút <strong>Sửa</strong> (người quản lý). Rồi các khung:</p>
 <ol><li><strong>Thông tin</strong>: các trường chia thành nhóm (máy tính rộng: hai cột nhóm; điện thoại: một cột), ô trống hiện "-": - <strong>Thông tin cá nhân</strong>: tên gọi khác, giới tính, ngày sinh, dân tộc, hôn nhân, ngày kết hôn. - <strong>Liên hệ</strong>: điện thoại, email. - <strong>Địa chỉ</strong>: địa chỉ, thôn, xã, huyện, tỉnh. - <strong>Đời sống hội thánh</strong>: đức tin, sinh hoạt, báp-têm, trung tín, ngày tham gia Vision, hội thánh trước đây. - <strong>Học vấn và công việc</strong>: trường đại học/cao đẳng, chuyên ngành, nghề nghiệp. - <strong>Khác</strong>: ghi chú, xác nhận đồng ý, tài khoản admin.</li><li><strong>Cột mốc</strong>: danh sách (mới nhất trước; dòng không có ngày ở cuối). [+] mở popup: Cột mốc* (tự gõ), Ngày. Mỗi dòng [✎] (popup) và [Xóa]. Người chỉ xem không thấy nút.</li><li><strong>Tài khoản admin</strong> (Quản trị hệ thống, Quản trị viên phụ): gắn/gỡ một tài khoản admin vào hồ sơ. Danh sách chọn gồm các tài khoản chưa gắn với hồ sơ thật. Gắn xong, tài khoản lấy tên của người này và hồ sơ tạm của tài khoản mất đi; gỡ thì tài khoản có lại một hồ sơ tạm (tên, email).</li><li><strong>Nhóm</strong>: các nhóm đang tham gia và vai trò, bấm để mở nhóm.</li></ol>
 <p>Không xóa hồ sơ trên giao diện. Nhập danh sách Excel không có màn hình (lệnh <code>pnpm import:members</code>, <a href="../guides/nhap-danh-sach-tin-huu.md">hướng dẫn</a>).</p>
-<h3 id="h21">Ban lãnh đạo (<code>/admin/leaders</code>)</h3>
-<p>Thông tin tổ chức, không cấp quyền.</p>
-<pre class="mermaid">flowchart LR
-    L["Danh sách bổ nhiệm"] --&gt;|Bổ nhiệm| A["Tìm tín hữu → chọn vai trò*, chức danh, phụ trách, từ ngày"]
-    A --&gt; L
-    L --&gt;|Bấm một người| D["Trang bổ nhiệm: Sửa, Đưa ra khỏi Ban lãnh đạo (hỏi lại)"]</pre>
-<h3 id="h22">Sơ đồ tổ chức (<code>/admin/org-chart</code>, menu Quản lý)</h3>
-<p>Tự dựng từ Ban lãnh đạo, Ban ngành, Nhóm nhỏ. Ai xem được tín hữu thì xem được. Nút <strong>Sửa sơ đồ</strong> chỉ hiện với Head Unit, Core Team Leader, System admin và Sub-admin.</p>
-<pre class="block"><code>[Sửa sơ đồ] [Tải ảnh]
-┌ Head Unit ───────────────────────────────┐ ┌ System ┐
-│ [Chức danh (Tên)]  [Chức danh (Tên)]     │ │ Admin  │
-├ Core Team ───────────────────────────────┤ │ (Tên)  │
-│ [Core Team] [Core Team Leader] [Core Team]│ │        │
-├ Ban nhân sự ─────────────────────────────┤ │        │
-│ Ban ngành [..][..]   Nhóm nhỏ [..][..]   │ │        │
-├ The Assembly ────────────────────────────┤ │        │
-└──────────────────────────────────────────┘ └────────┘</code></pre>
-<ul><li>Cấp chưa có người thì ẩn; The Assembly và System Admin luôn hiện.</li><li>Màu ô ban/nhóm theo người Core Team phụ trách; chưa chọn thì màu tím.</li><li>Ô trên sơ đồ lấy chức danh của bổ nhiệm, không có thì lấy tên vai trò.</li></ul>
-<pre class="mermaid">flowchart LR
-    L["Ban lãnh đạo"] --&gt; C["Sơ đồ tổ chức"]
-    D["Ban ngành, Nhóm nhỏ"] --&gt; C
-    C --&gt;|Tải ảnh| P["File PNG"]
-    C --&gt;|Sửa sơ đồ| E["Trang Sửa sơ đồ"]
-    E --&gt;|Thêm, sửa, xóa người| L</pre>
-<h4 id="h23">Sửa sơ đồ (<code>/admin/org-chart/edit</code>)</h4>
-<p>Trang riêng, chỉ Head Unit, Core Team Leader, System admin và Sub-admin vào được; người khác thấy trang không có quyền. Đường dẫn trên đầu trang đưa về sơ đồ. Mỗi thay đổi lưu ngay; lỗi thì hiện thông báo đỏ.</p>
-<pre class="block"><code>Sơ đồ tổ chức &gt; Sửa sơ đồ      [Vai trò, ngày bắt đầu ở Ban lãnh đạo]
+<h3 id="h21">Ban lãnh đạo (<code>/admin/leaders</code>, menu Quản lý)</h3>
+<p>Sơ đồ tổ chức theo <strong>chức vụ</strong> (không có tên người), dưới sơ đồ là danh sách người trong từng đơn vị. Thông tin tổ chức, không cấp quyền. Ai xem được tín hữu thì xem được.</p>
+<pre class="block"><code>Ban lãnh đạo            [Vai trò của từng khối] [Tải ảnh]
+Sơ đồ tổ chức
+┌ Head Unit ─────────────────────────────────┐ ┌ System ┐
+│ [Mục sư phụ tá] [Mục sư quản nhiệm] [..cộng sự] │ │ Admin  │
+├ Core Team ─────────────────────────────────┤ │        │
+│ [Core Team A] [Trưởng Core Team] [Core Team B] │ │        │
+├ Ban nhân sự ───────────────────────────────┤ │        │
+│ Ban ngành [..][..]     Nhóm nhỏ [..][..]   │ │        │
+├ Hội chúng ─────────────────────────────────┤ │        │
+└────────────────────────────────────────────┘ └────────┘
 ┌ Head Unit          [+] ┐ ┌ Core Team              [+] ┐
 │ Tên            ↑ ↓ ✎ 🗑 │ │ ★ Tên (Trưởng, nền vàng) ✎ 🗑│
-│ Chức danh              │ │ ☆ Tên              ↑ ↓ ✎ 🗑 │
+│ Vai trò · chức danh · từ│ │ ☆ Tên              ↑ ↓ ✎ 🗑 │
 └────────────────────────┘ └────────────────────────────┘
+Ban nhân sự
 Ban ngành
 ┌ Tên ban            [+] ┐ ┌ Tên ban                [+] ┐
 │ Người phụ trách [chọn] │ │ Người phụ trách [chọn]     │
-│ Tên            ↑ ↓ ✎ 🗑 │ │ Chưa có ai.                │
+│ ★ Tên (Trưởng)     ✎ 🗑 │ │ Chưa có ai.                │
 └────────────────────────┘ └────────────────────────────┘
-Nhóm nhỏ: như Ban ngành</code></pre>
-<ul><li><strong>[+]</strong> và <strong>[✎]</strong> mở popup: <strong>Người</strong> (gõ tên, gợi ý tín hữu, nhận tên ngoài danh sách), <strong>Chức danh</strong> (không bắt buộc). <strong>[🗑]</strong> hỏi lại; hồ sơ tín hữu vẫn còn.</li><li><strong>Ngôi sao</strong> ở Core Team: bấm để đặt Trưởng Core Team, người trước đó về lại thành viên; bấm lần nữa để bỏ. Không đổi quyền đăng nhập.</li><li>Mũi tên chỉ hiện khi danh sách có từ hai người; Trưởng Core Team luôn ở giữa sơ đồ nên không có mũi tên.</li></ul>
-<p><strong>Ban lãnh đạo, bổ nhiệm:</strong> ô <strong>Người</strong> gõ tên (gợi ý tín hữu; tên khác là người ngoài danh sách, không có link hồ sơ), Vai trò, Chức danh, Phụ trách, Từ ngày.</p>
+Nhóm nhỏ: như Ban ngành
+Khác: người có vai trò không thuộc khối nào (chỉ hiện khi có)</code></pre>
+<p><strong>Sơ đồ</strong></p>
+<ul><li>Head Unit: mỗi vai trò thuộc khối là một ô, kể cả chưa có ai; vai trò đứng đầu (thứ tự nhỏ nhất) ở giữa, màu vàng.</li><li>Core Team: Trưởng Core Team màu đỏ; mỗi thành viên một ô, đánh chữ A, B, C… theo thứ tự trong danh sách, mỗi ô một màu.</li><li>Ban ngành, nhóm nhỏ: mỗi ban/nhóm một ô, màu theo người Core Team phụ trách; chưa chọn thì màu tím.</li><li><strong>Căn hàng khi thêm ô:</strong> các ô trong khối rộng bằng nhau, chia đều thành các hàng canh giữa (tối đa 4 ô một hàng; thẻ ban/nhóm 2 ô, trên 8 ban/nhóm thì 3 ô). Ô đứng đầu nằm giữa khi hai bên bằng nhau, nếu không thì nằm riêng một hàng phía trên. Trên điện thoại: hai ô một hàng, ô đứng đầu chiếm cả hàng đầu.</li><li><strong>Tải ảnh</strong>: file PNG giống sơ đồ, cũng không có tên người.</li></ul>
+<p><strong>Danh sách người</strong></p>
+<ul><li><strong>[+]</strong> và <strong>[✎]</strong> mở popup: <strong>Người</strong>* (gõ tên, gợi ý tín hữu, nhận tên ngoài danh sách), <strong>Vai trò</strong> (chỉ hiện khi khối có nhiều vai trò), <strong>Chức danh</strong>, <strong>Từ ngày</strong>. Trong popup sửa có link <strong>Chuyển sang đơn vị khác</strong>: mở trang bổ nhiệm, đổi vai trò hoặc ban/nhóm. <strong>[🗑]</strong> hỏi lại; hồ sơ tín hữu vẫn còn. Mỗi thay đổi lưu ngay; lỗi hiện thông báo đỏ.</li><li><strong>Ngôi sao</strong> đánh dấu trưởng của đơn vị (nền vàng, đứng đầu danh sách, không có mũi tên). Core Team: chỉ một người, người trước đó về lại thành viên. Ban ngành, nhóm nhỏ: một hoặc nhiều người; chuyển sang ban/nhóm khác thì thôi làm trưởng. Bấm lần nữa để bỏ. Head Unit không có ngôi sao. Không đổi quyền đăng nhập.</li><li>Bấm tên một tín hữu mở hồ sơ; người ngoài danh sách không có link.</li></ul>
+<div class="table"><table><thead><tr><th>Ai</th><th>Thấy gì</th></tr></thead><tbody><tr><td>Head Unit, Core Team Leader, System admin, Sub-admin</td><td>Đủ các nút</td></tr><tr><td>Core Team</td><td>Thêm, sửa, xóa, ngôi sao; không có mũi tên thứ tự, người phụ trách chỉ đọc</td></tr><tr><td>Leader, Staff</td><td>Chỉ xem, tải ảnh được</td></tr></tbody></table></div>
+<pre class="mermaid">flowchart LR
+    B["Ban lãnh đạo: sơ đồ và danh sách"] --&gt;|Tải ảnh| P["File PNG"]
+    B --&gt;|"+ hoặc bút chì"| D["Popup: Người, Vai trò, Chức danh, Từ ngày"] --&gt;|Lưu| B
+    D --&gt;|Chuyển sang đơn vị khác| E["Trang bổ nhiệm: Sửa, Đưa ra (hỏi lại)"] --&gt; B
+    B --&gt;|Vai trò của từng khối| R["Chức năng → Vai trò: thêm vai trò, chọn Khối trên sơ đồ"]
+    R --&gt; B</pre>
 </section>
 <section id="f-chuong-trinh">
 <h2 class="file-title">Chương trình (Programs)</h2>
 <p>Đường dẫn <code>/admin/plans</code> (trước đây gọi là Kế hoạch). Quản lý: Head Unit, Core Team Leader, Core Team, Quản trị hệ thống. Xem: mọi người có quyền xem. PIC của một công việc cập nhật trạng thái, ghi chú và việc nhỏ của công việc đó.</p>
-<h3 id="h24">Luồng tổng</h3>
+<h3 id="h22">Luồng tổng</h3>
 <pre class="mermaid">flowchart TD
     T["Chương trình: tab Tổng quan (timing chart)"] --&gt;|Bấm tên| POP["Popup chi tiết: ngày giờ, loại, PIC, trạng thái, công việc"]
     POP --&gt;|Mở chương trình| P["Trang chương trình"]
@@ -257,13 +253,13 @@ Nhóm nhỏ: như Ban ngành</code></pre>
     SH --&gt;|"In / PDF (tab mới)"| PR["Trang in → Lưu thành PDF"]
     P --&gt;|"[+] Công việc"| TK["Dòng công việc trống, gõ ngay trên danh sách"]</pre>
 <p>Sau khi bấm "Mở chương trình", popup tự đóng; bấm Back quay lại timing chart không còn popup.</p>
-<h3 id="h25">Tab Tổng quan: timing chart</h3>
+<h3 id="h23">Tab Tổng quan: timing chart</h3>
 <ul><li>Mỗi dòng một chương trình; cột là từng ngày 1/1–31/12; <strong>cuộn ngang</strong>, mở sẵn ở hôm nay (vạch mảnh). Nút Năm trước / Năm sau.</li><li>Thanh mũi tên từ bắt đầu đến kết thúc, màu theo trạng thái: xám <strong>Chưa làm</strong>, vàng <strong>Đang làm</strong>, xanh <strong>Xong</strong> (chú thích màu ở trên).</li><li>Trạng thái <strong>tự tính</strong> từ trạng thái công việc (chưa có công việc hoặc tất cả Chưa làm = Chưa làm, tất cả Xong = Xong, còn lại = Đang làm).</li></ul>
-<h3 id="h26">Tab Danh sách</h3>
+<h3 id="h24">Tab Danh sách</h3>
 <p>Bảng: tên và loại, bắt đầu, kết thúc, PIC, trạng thái, nút Sửa / Xóa (người quản lý). Bộ lọc và sắp xếp có nút Áp dụng / Bỏ lọc.</p>
-<h3 id="h27">Thêm / sửa chương trình (trang biểu mẫu)</h3>
+<h3 id="h25">Thêm / sửa chương trình (trang biểu mẫu)</h3>
 <p>Tên* → <strong>Thực trạng</strong> | <strong>Mục tiêu</strong> (hai ô cạnh nhau, có gợi ý) → Mô tả → Bắt đầu*, Kết thúc* → Địa chỉ, Đối tượng → Loại, PIC → Lưu. Không có ô trạng thái.</p>
-<h3 id="h28">Trang chương trình (<code>/admin/plans/[id]</code>)</h3>
+<h3 id="h26">Trang chương trình (<code>/admin/plans/[id]</code>)</h3>
 <p>Từ trên xuống:</p>
 <pre class="block"><code>┌ Đầu trang: Tên chương trình                     [Sửa] [Xóa chương trình] ┐
 ├ Thực trạng                    │ Mục tiêu                                 ┤
@@ -275,10 +271,10 @@ Nhóm nhỏ: như Ban ngành</code></pre>
 ├ Công việc · n                                                       [+]  ┤
 │  Công việc │ Hạn │ PIC │ Trạng thái │ Việc nhỏ │ Ghi chú │ 🗑             │
 └──────────────────────────────────────────────────────────────────────────┘</code></pre>
-<h4 id="h29">Khung chương trình</h4>
+<h4 id="h27">Khung chương trình</h4>
 <p>Thứ tự diễn ra của chương trình (ví dụ Retreat: Phá băng → Hát thờ phượng → Chia sẻ Kinh Thánh).</p>
 <ul><li>Một chương trình có nhiều <strong>khung</strong> (ví dụ mỗi ngày một khung). Nút <strong>+</strong> ở góc phải thêm ngay một khung tên "Ngày n" (sửa được) với một dòng trống; không mở popup.</li><li><strong>Sửa trực tiếp trên danh sách</strong>: Thời gian (bắt đầu, kết thúc), <strong>Tiết mục</strong>, <strong>Chi tiết</strong>, <strong>PIC</strong>, <strong>Ghi chú</strong>; ô trống hiện "-". Rời ô là lưu. Kết thúc trước bắt đầu thì báo lỗi ngay dưới dòng và không lưu giờ đó.</li><li><strong>PIC</strong>: gõ tên trên một ô, có gợi ý ban ngành, Cell Group, tín hữu; tên khác giữ nguyên (khách mời). Chỉ một PIC.</li><li><strong>Một hàng một dòng</strong>: cuối mỗi dòng chỉ có nút <strong>…</strong>: Đưa dòng lên / xuống (cả khung giờ), Đưa dòng phụ lên / xuống (khi có dòng phụ), Thêm dòng phụ, Xóa (có hỏi lại). Dòng phụ dùng chung ô Thời gian với dòng chính.</li><li><strong>Chi tiết</strong> và Ghi chú xuống dòng được (Enter).</li><li>Thứ tự dòng do người dùng xếp (không tự sắp theo giờ). Nút <strong>+</strong> trên thanh tiêu đề khung thêm dòng mới ở cuối khung.</li><li>Xóa dòng (trong <strong>…</strong>) và xóa khung (nút thùng rác trên tiêu đề khung) có hỏi lại.</li><li>Trình bày dạng bảng: thanh tiêu đề mỗi khung (mũi tên thu gọn, tên khung, số dòng), hàng tên cột có biểu tượng, đường kẻ mảnh; ô nhập chỉ hiện viền khi trỏ hoặc bấm vào. Nút thêm khung ghi <strong>+ Thêm khung chương trình</strong>.</li><li>Người chỉ có quyền xem thấy chữ, không có ô nhập và nút.</li><li>Màn hẹp (dưới 1280px): mỗi ô có nhãn, xếp một hoặc hai cột.</li></ul>
-<h4 id="h30">Bản chương trình (popup "Xem chương trình")</h4>
+<h4 id="h28">Bản chương trình (popup "Xem chương trình")</h4>
 <p>Bản trình bày gọn để đọc, in hoặc gửi cho người tham gia, <strong>khổ ngang</strong> (popup rộng, ảnh và PDF khổ A4 ngang). Mọi người xem được chương trình đều mở được.</p>
 <pre class="block"><code>┌ VISION ENGLISH CHURCH · CHƯƠNG TRÌNH                                                ┐
 │ Tên chương trình (to)                                                               │
@@ -294,12 +290,12 @@ Nhóm nhỏ: như Ban ngành</code></pre>
 │                                                         [Tải ảnh] [In / PDF]        │
 └─────────────────────────────────────────────────────────────────────────────────────┘</code></pre>
 <ul><li><strong>Thời gian</strong>: chương trình trong một ngày chỉ ghi ngày một lần; nhiều ngày thì ghi đủ hai mốc.</li><li><strong>Trình tự</strong> (nhiều khung thì mỗi khung có tên và bảng riêng): bảng 5 cột (giờ gộp ghi một lần cho các tiết mục cùng khung) Thời gian | Tiết mục | <strong>Chi tiết</strong> | <strong>PIC</strong> | <strong>Ghi chú</strong>; ô trống hiện "-". Điện thoại và màn hẹp: mỗi phần là một khối dọc, mỗi ô có nhãn ("Chi tiết:", "PIC:", "Ghi chú:"), ô trống ẩn đi. <strong>Khi in luôn là bảng</strong>, kể cả khi chọn khổ dọc hoặc trình duyệt bỏ qua khổ ngang (Safari).</li><li><strong>PIC</strong>: PIC của chương trình ở phần thông tin; mỗi phần trong trình tự có cột PIC riêng.</li><li><strong>Liên hệ khi cần</strong>: PIC của chương trình; điện thoại và email lấy từ hồ sơ tín hữu gắn với tài khoản PIC (không gắn thì chỉ tên; chưa có PIC thì có câu nhắc).</li><li><strong>Tải ảnh</strong>: file PNG khổ ngang (rộng 1754 px, tối thiểu A4 ngang; chương trình dài thì ảnh cao thêm), mang tên chương trình.</li><li><strong>In / PDF</strong>: mở <code>/admin/plans/[id]/print</code> ở tab mới, có nút <strong>Về trang chương trình</strong> và <strong>In</strong>; trang in tự đặt <strong>A4 ngang</strong> (các trang in khác vẫn khổ dọc); menu, thanh trên và các nút ẩn khi in. Chọn "Lưu thành PDF".</li></ul>
-<h4 id="h31">Công việc</h4>
+<h4 id="h29">Công việc</h4>
 <p>Bảng sửa trực tiếp, trình bày giống khung chương trình; không còn popup và trang chi tiết công việc.</p>
 <ul><li>Cột: <strong>Công việc</strong>, <strong>Hạn</strong>, <strong>PIC</strong> (cùng ô gõ tên với khung chương trình), <strong>Trạng thái</strong>, <strong>Việc nhỏ</strong>, <strong>Ghi chú</strong> (vấn đề cần thảo luận), nút xóa. Ô trống hiện "-"; rời ô là lưu.</li><li>Nút <strong>+</strong> ở góc phải thêm ngay một dòng công việc trống.</li><li>Cột <strong>Việc nhỏ</strong>: số đã xong / tổng (bấm để xổ hoặc thu) và nút <strong>+</strong> thêm việc nhỏ ngay dưới công việc. Mỗi việc nhỏ: tên, giao cho tín hữu, trạng thái, nút xóa.</li><li><strong>Trạng thái</strong> (công việc và việc nhỏ dùng chung một ô chọn): Chưa làm / Đang làm / Xong. Trạng thái công việc <strong>không phụ thuộc</strong> việc nhỏ.</li><li>Xóa công việc, việc nhỏ có hỏi lại.</li><li>Người quản lý sửa mọi ô. PIC của công việc (tín hữu có tài khoản) sửa trạng thái, ghi chú, việc nhỏ của công việc mình. Người khác chỉ đọc.</li><li>Màn hẹp (dưới 1280px): mỗi ô có nhãn, xếp một hoặc hai cột.</li></ul>
-<h3 id="h32">Loại chương trình</h3>
+<h3 id="h30">Loại chương trình</h3>
 <p>Ở <strong>Chức năng → Loại chương trình</strong> (<a href="#f-chuc-nang-va-cai-dat">chuc-nang-va-cai-dat.md</a>).</p>
-<h3 id="h33">Lịch giảng (<code>/admin/sermons</code>, menu Quản lý)</h3>
+<h3 id="h31">Lịch giảng (<code>/admin/sermons</code>, menu Quản lý)</h3>
 <p>Mọi người dùng admin xem; ban lãnh đạo (và Quản trị hệ thống) điền.</p>
 <pre class="block"><code>┌ Tháng 3 năm 2026                          [‹] [Tháng này] [›] ┐
 │ Chúa Nhật │ Đề tài │ Kinh Thánh │ PIC │ Thông dịch             │
@@ -309,7 +305,7 @@ Nhóm nhỏ: như Ban ngành</code></pre>
 </section>
 <section id="f-tai-chinh">
 <h2 class="file-title">Tài chính và Đề nghị chi</h2>
-<h3 id="h34">Tài chính (<code>/admin/finance</code>)</h3>
+<h3 id="h32">Tài chính (<code>/admin/finance</code>)</h3>
 <p>Một mục menu, ba <strong>thẻ</strong> phía trên nội dung: <strong>Tổng quan</strong>, <strong>Báo cáo</strong>, <strong>Cài đặt</strong> (Cài đặt chỉ Ban lãnh đạo và Quản trị hệ thống). Mọi người dùng admin xem được; ghi sổ: Ban lãnh đạo, Quản trị hệ thống.</p>
 <pre class="mermaid">flowchart TD
     O["Tổng quan: số dư các quỹ, thu chi năm, bảng quỹ"] --&gt;|Bấm tên quỹ| F["Chi tiết quỹ (cùng trang, ?fund=)"]
@@ -321,15 +317,15 @@ Nhóm nhỏ: như Ban ngành</code></pre>
     E --&gt;|Sửa| ED["Trang sửa bút toán"]
     E --&gt;|Thêm/Thay chứng từ| E
     E --&gt;|Hủy bút toán + lý do| V["Bút toán gạch ngang, không tính số dư"]</pre>
-<h4 id="h35">Chi tiết quỹ</h4>
+<h4 id="h33">Chi tiết quỹ</h4>
 <p>Số dư của quỹ và theo từng tài khoản tiền; bút toán theo <strong>tháng</strong> (lọc tài khoản tiền, loại); dòng tổng thu/chi. Không có sổ chung của mọi quỹ, không có chuyển quỹ.</p>
-<h4 id="h36">Ghi thu chi (trang biểu mẫu, dùng nhiều trên điện thoại)</h4>
+<h4 id="h34">Ghi thu chi (trang biểu mẫu, dùng nhiều trên điện thoại)</h4>
 <p>Loại (Thu/Chi), Ngày, Quỹ, Tài khoản tiền, Số tiền (VND), Loại thu chi, Nội dung, Chứng từ (file), Người dâng (chỉ khoản thu).</p>
-<h4 id="h37">Báo cáo</h4>
+<h4 id="h35">Báo cáo</h4>
 <p>Kỳ <strong>Tháng / Quý / Năm</strong> với nút kỳ trước/sau → biểu đồ so sánh quỹ → bảng các quỹ (đầu kỳ, thu, chi, cuối kỳ) → theo loại, theo tháng → bút toán đã hủy. Nút <strong>Xuất Excel</strong> và <strong>In / PDF</strong> (bản in không có menu).</p>
-<h4 id="h38">Cài đặt</h4>
+<h4 id="h36">Cài đặt</h4>
 <p>Bốn phần, mỗi phần một danh sách và trang thêm/sửa: <strong>Quỹ</strong> (Ngưng dùng / Dùng lại, một quỹ nhận tiền dâng), <strong>Tài khoản tiền</strong> (ngân hàng chỉ 4 số cuối), <strong>Loại thu chi</strong>, <strong>Số dư đầu kỳ</strong>. Không xóa; mục ngưng dùng không chọn được cho bút toán mới.</p>
-<h3 id="h39">Đề nghị chi (<code>/admin/invoices</code>)</h3>
+<h3 id="h37">Đề nghị chi (<code>/admin/invoices</code>)</h3>
 <pre class="mermaid">flowchart LR
     G["Gửi đề nghị"] --&gt; W["Chờ duyệt"]
     W --&gt;|Người gửi hủy| X["Đã hủy"]
@@ -340,7 +336,7 @@ Nhóm nhỏ: như Ban ngành</code></pre>
 </section>
 <section id="f-nhom-va-tai-lieu">
 <h2 class="file-title">Ban ngành, Nhóm nhỏ, Tài liệu</h2>
-<h3 id="h40">Ban ngành (<code>/admin/departments</code>) và Nhóm nhỏ (<code>/admin/cell-groups</code>)</h3>
+<h3 id="h38">Ban ngành (<code>/admin/departments</code>) và Nhóm nhỏ (<code>/admin/cell-groups</code>)</h3>
 <p>Quản lý: Ban lãnh đạo, Quản trị hệ thống. Xem: Leader, Staff. Ban ngành được thêm/đổi tên/xóa ở <strong>Chức năng → Danh mục ban ngành</strong>; nhóm nhỏ thêm ngay từ danh sách.</p>
 <pre class="mermaid">flowchart TD
     L["Danh sách nhóm"] --&gt;|"Thêm nhóm (nhóm nhỏ)"| N["Trang thêm nhóm"] --&gt; G
@@ -350,7 +346,7 @@ Nhóm nhỏ: như Ban ngành</code></pre>
     G --&gt;|Gỡ, hỏi lại| F["Chuyển vào Thành viên trước đây"]
     G --&gt;|Lưu trữ khi hết thành viên| AR["Ẩn khỏi danh sách; bộ lọc Đã lưu trữ; Dùng lại"]</pre>
 <p>Trang nhóm: thông tin, số thành viên, Trưởng nhóm (cảnh báo khi chưa có), giờ sinh hoạt hằng tuần, danh sách thành viên và thành viên trước đây.</p>
-<h3 id="h41">Tài liệu (<code>/admin/documents</code>)</h3>
+<h3 id="h39">Tài liệu (<code>/admin/documents</code>)</h3>
 <p>Quản lý: Ban lãnh đạo, Quản trị hệ thống. Xem và tải về: mọi người có quyền xem.</p>
 <pre class="mermaid">flowchart LR
     L["Danh sách: lọc phần (Văn bản / Bản ghi) và loại"] --&gt;|Tải tài liệu lên| U["Trang tải lên: file PDF, phần, loại, tiêu đề*, ngày, liên quan, ghi chú"]
@@ -364,15 +360,15 @@ Nhóm nhỏ: như Ban ngành</code></pre>
 <section id="f-van-hanh">
 <h2 class="file-title">Vận hành: nội dung cho trang công khai</h2>
 <p>Mọi người dùng admin xem; mọi chức vụ thêm/sửa/xóa. Nội dung <strong>chưa hiện ra trang công khai</strong> (trang công khai vẫn là "Sắp ra mắt").</p>
-<h3 id="h42">Mẫu chung: song ngữ và lịch đăng</h3>
+<h3 id="h40">Mẫu chung: song ngữ và lịch đăng</h3>
 <ul><li>Tiêu đề/nội dung có ô <strong>tiếng Việt</strong> và <strong>tiếng Anh</strong>; cần ít nhất một.</li><li><strong>Lịch đăng</strong>: Bản nháp / Đăng ngay / Hẹn giờ (giờ Việt Nam) → nhãn Bản nháp, Đã hẹn giờ, Đã đăng.</li></ul>
-<h3 id="h43">Bài viết, Mục vụ, Tài nguyên (trang biểu mẫu riêng, có ảnh/file)</h3>
+<h3 id="h41">Bài viết, Mục vụ, Tài nguyên (trang biểu mẫu riêng, có ảnh/file)</h3>
 <pre class="mermaid">flowchart LR
     L["Danh sách"] --&gt;|Thêm| N["Trang thêm: song ngữ, ảnh/file, lịch đăng"] --&gt; L
     L --&gt;|Bấm một dòng| E["Trang sửa"] --&gt;|Lưu| L
     E --&gt;|Xóa, hỏi lại; xóa cả ảnh/file| L</pre>
 <ul><li><strong>Bài viết</strong>: loại (Thông báo, Poster, Bài giảng, Nhạc), ảnh bìa; bản nháp ở trên.</li><li><strong>Mục vụ</strong>: tên, mô tả, ban phụ trách, thứ tự, ảnh.</li><li><strong>Tài nguyên</strong>: hai thẻ <strong>Bài giảng</strong> (người giảng, ngày, link https) và <strong>Sách</strong> (tác giả, link, PDF).</li></ul>
-<h3 id="h44">Trang chủ, Giới thiệu, Đến thăm, Liên hệ (<code>/admin/pages/...</code>)</h3>
+<h3 id="h42">Trang chủ, Giới thiệu, Đến thăm, Liên hệ (<code>/admin/pages/...</code>)</h3>
 <p>Mỗi trang là danh sách <strong>khối nội dung</strong>, thêm/sửa trong popup.</p>
 <pre class="mermaid">flowchart LR
     P["Trang (ví dụ Giới thiệu)"] --&gt;|"[+]"| A["Popup Thêm khối: tiêu đề, nội dung (Việt, Anh), thứ tự, hiện/ẩn"]
@@ -380,22 +376,23 @@ Nhóm nhỏ: như Ban ngành</code></pre>
     P --&gt;|"[✎]"| E["Popup Sửa khối"] --&gt; P
     P --&gt;|"[Xóa], hỏi lại"| P</pre>
 <ul><li>Bảng khối: tên, thứ tự (nhỏ hiện trước), trạng thái (nhãn "Đang ẩn").</li><li><strong>Đến thăm</strong> có thêm khung <strong>Thông tin Hội Thánh</strong> ở trên (địa chỉ, giờ nhóm, điện thoại, email, link bản đồ, Facebook, YouTube) và nút Lưu. Một bộ duy nhất, sau này dùng cho Đến thăm, Liên hệ và chân trang.</li></ul>
-<h3 id="h45">Sự kiện (<code>/admin/events</code>)</h3>
+<h3 id="h43">Sự kiện (<code>/admin/events</code>)</h3>
 <p>Sự kiện công khai, <strong>khác Chương trình</strong> (không hiện ở Chương trình hay Lịch).</p>
 <ul><li>[+] mở popup: tên, mô tả (song ngữ), địa điểm, bắt đầu, kết thúc, <strong>Nổi bật ở trang chủ</strong>, lịch đăng.</li><li>Danh sách mới nhất trước, nhãn Bản nháp / Đã hẹn / Đã đăng và <strong>Nổi bật</strong>; mỗi dòng [✎] (popup), [Xóa].</li></ul>
 </section>
 <section id="f-chuc-nang-va-cai-dat">
 <h2 class="file-title">Chức năng và Cài đặt</h2>
-<h3 id="h46">Chức năng: các danh mục</h3>
+<h3 id="h44">Chức năng: các danh mục</h3>
 <p>Bốn danh mục, cùng một mẫu: danh sách → trang thêm / trang sửa → xóa có hỏi lại (chỉ khi chưa được dùng).</p>
 <div class="table"><table><thead><tr><th>Mục</th><th>Đường dẫn</th><th>Ai sửa</th><th>Xóa được khi</th></tr></thead><tbody><tr><td>Vai trò (cho Ban lãnh đạo)</td><td><code>/admin/functions/roles</code></td><td>Ban lãnh đạo, Quản trị hệ thống</td><td>chưa ai giữ vai trò</td></tr><tr><td>Danh mục ban ngành</td><td><code>/admin/functions/departments</code></td><td>Ban lãnh đạo, Quản trị hệ thống</td><td>ban chưa từng có thành viên, chương trình, đề nghị chi (nếu không thì lưu trữ)</td></tr><tr><td>Loại tài liệu</td><td><code>/admin/functions/document-types</code></td><td>Ban lãnh đạo, Quản trị hệ thống</td><td>chưa có tài liệu dùng</td></tr><tr><td>Loại chương trình</td><td><code>/admin/functions/plan-categories</code></td><td>người quản lý chương trình</td><td>chưa có chương trình dùng</td></tr></tbody></table></div>
+<p>Vai trò có thêm ô <strong>Khối trên sơ đồ</strong> (Không, Head Unit, Core Team (trưởng), Core Team, Ban ngành, Nhóm nhỏ): vai trò của Head Unit và Core Team hiện thành ô trên sơ đồ ở Ban lãnh đạo; danh sách có cột <strong>Khối</strong>.</p>
 <pre class="mermaid">flowchart LR
     L["Danh sách danh mục"] --&gt;|Thêm| N["Trang thêm: tên Việt/Anh, thứ tự…"] --&gt; L
     L --&gt;|Bấm tên| E["Trang sửa"] --&gt;|Lưu| L
     E --&gt;|Xóa, hỏi lại| X{"Đang được dùng?"}
     X --&gt;|Không| L
     X --&gt;|Có| M["Báo không xóa được, nói cần đổi gì trước"]</pre>
-<h3 id="h47">Cài đặt → Người dùng (<code>/admin/users</code>, Quản trị hệ thống và Quản trị viên phụ)</h3>
+<h3 id="h45">Cài đặt → Người dùng (<code>/admin/users</code>, Quản trị hệ thống và Quản trị viên phụ)</h3>
 <pre class="mermaid">flowchart TD
     L["Danh sách: họ tên, email, chức vụ, nhiệm vụ, trạng thái; lọc"] --&gt;|Mời người dùng| I["Trang mời: họ tên*, email*, ngôn ngữ, chức vụ*, nhiệm vụ"]
     I --&gt;|Gửi| L2["Danh sách: Đã mời (email mời được gửi)"]
@@ -408,13 +405,13 @@ Nhóm nhỏ: như Ban ngành</code></pre>
 <section id="f-trang-cong-khai">
 <h2 class="file-title">Trang công khai</h2>
 <p>Ai cũng xem được, không cần đăng nhập. Song ngữ: tiếng Anh ở <code>/</code>, tiếng Việt ở <code>/vi/...</code>. Hiện chỉ có hai trang (spec mục 1); nội dung nhập ở <a href="#f-van-hanh">Vận hành</a> chưa hiện ra đây.</p>
-<h3 id="h48">Khung trang</h3>
+<h3 id="h46">Khung trang</h3>
 <ul><li><strong>Header</strong>: logo "VEC" (về trang chủ) và nút đổi ngôn ngữ (English / Tiếng Việt, giữ nguyên trang đang xem). Không có menu.</li><li><strong>Footer</strong>: tên Hội Thánh và link "Chính sách quyền riêng tư".</li><li>Link "Bỏ qua đến nội dung" hiện khi bấm Tab lần đầu.</li></ul>
-<h3 id="h49">Trang chủ "Sắp ra mắt" (<code>/</code>, <code>/vi</code>)</h3>
+<h3 id="h47">Trang chủ "Sắp ra mắt" (<code>/</code>, <code>/vi</code>)</h3>
 <p>Một khối nền xanh navy có họa tiết thập tự mờ, ở giữa: logo, chữ "Sắp ra mắt", tên Hội Thánh (tiêu đề chính), "Trang web mới đang được chuẩn bị", lời mời quay lại sau, khải tượng in nghiêng. Không có nút hay link nào khác.</p>
-<h3 id="h50">Chính sách quyền riêng tư (<code>/privacy</code>, <code>/vi/privacy</code>)</h3>
+<h3 id="h48">Chính sách quyền riêng tư (<code>/privacy</code>, <code>/vi/privacy</code>)</h3>
 <p>Các mục: Chúng tôi thu những gì (không gì cả: trang không có biểu mẫu), Cookie, Quyền của bạn, Liên hệ (link email của Hội Thánh).</p>
-<h3 id="h51">Trang không tồn tại</h3>
+<h3 id="h49">Trang không tồn tại</h3>
 <p>Mọi địa chỉ khác (kể cả <code>/about</code>, <code>/visit</code>, <code>/give</code>, <code>/contact</code> cũ) trả về trang "Không tìm thấy trang" có header, footer và link "Về trang chủ".</p>
 <pre class="mermaid">flowchart LR
     Home["Trang chủ: Sắp ra mắt"] --&gt;|footer| Privacy["Quyền riêng tư"]

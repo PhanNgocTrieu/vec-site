@@ -82,8 +82,7 @@
             "visit": "Visit Us",
             "contact": "Contact",
             "events": "Events",
-            "sermons": "Sermon schedule",
-            "orgChart": "Org chart"
+            "sermons": "Sermon schedule"
         },
         "breadcrumb": "Breadcrumb",
         "toastClose": "Close",
@@ -1214,7 +1213,8 @@
         "columns": {
             "name": "Role",
             "description": "Description",
-            "people": "People"
+            "people": "People",
+            "block": "Block"
         },
         "peopleCount": "{count, plural, =0 {nobody} one {# person} other {# people}}",
         "fields": {
@@ -1222,7 +1222,8 @@
             "nameEn": "Name in English",
             "descriptionVi": "Description in Vietnamese",
             "descriptionEn": "Description in English",
-            "sortOrder": "Order in the list"
+            "sortOrder": "Order in the list",
+            "chartLevel": "Block on the org chart"
         },
         "nameHint": "At least one name is needed; the other language shows it when one is missing.",
         "sortOrderHint": "Smaller numbers come first.",
@@ -1240,28 +1241,28 @@
             "notFound": "This role no longer exists.",
             "inUse": "Someone in the leader team holds this role, so it cannot be deleted.",
             "failed": "Something went wrong. Please try again."
+        },
+        "noBlock": "None",
+        "chartLevelHint": "Head Unit and Core Team show this role as a box on the chart. In a department or cell group it is the role people get there.",
+        "blocks": {
+            "head_unit": "Head Unit",
+            "core_leader": "Core Team (leader)",
+            "core_team": "Core Team",
+            "department": "Departments",
+            "cell_group": "Cell groups"
         }
     },
     "Leaders": {
         "title": "Leader team",
-        "intro": "Members appointed to a role, with their title and what they lead. This does not give access to the admin: that is set in Settings → Users.",
-        "addHeading": "Appoint a member",
-        "appointForm": "Appointment",
+        "intro": "The org chart of positions, then the people of each unit. This does not give access to the admin: that is set in Settings → Users.",
         "editForm": "Appointment",
         "editTitle": "Appointment",
-        "appoint": "Appoint",
         "save": "Save",
         "saved": "Saved.",
-        "added": "Member appointed.",
         "removed": "Taken off the leader team.",
-        "edit": "Edit",
-        "editLabel": "Edit the appointment of {name}",
-        "since": "since {date}",
         "chooseRole": "Choose a role",
         "noGroup": "None",
         "titlePlaceholder": "For example: Assistant pastor",
-        "empty": "Nobody in the leader team yet.",
-        "emptyBody": "Find a member above and appoint them to a role.",
         "fields": {
             "role": "Role",
             "title": "Title",
@@ -1288,7 +1289,8 @@
             "failed": "Something went wrong. Please try again.",
             "personRequired": "Type a name."
         },
-        "personPlaceholder": "Type a name (a member, or anyone else)"
+        "personPlaceholder": "Type a name (a member, or anyone else)",
+        "rolesLink": "Roles of each block"
     },
     "Documents": {
         "title": "Documents",
@@ -1968,7 +1970,6 @@
     },
     "OrgChart": {
         "title": "Org chart",
-        "intro": "Drawn from the Leader team, Departments and Cell groups: change them there and the chart follows.",
         "church": "Vision English Church",
         "headUnit": "Head Unit",
         "coreTeam": "Core Team",
@@ -1978,16 +1979,12 @@
         "assembly": "The Assembly",
         "systemAdmin": "System Admin",
         "image": "Download image",
-        "peopleLink": "Roles and start dates in Leader team",
-        "editTitle": "Edit the chart",
-        "editIntro": "Add, change or remove people here. Changes are saved right away and show on the chart.",
         "overseerLabel": "Overseen by: {name}",
         "none": "-",
         "failed": "Could not save. Please try again.",
-        "coreHint": "The star marks the Core Team Leader, shown in the middle of the chart.",
+        "coreHint": "The star marks the Core Team Leader, in the middle of the chart.",
         "overseer": "Overseen by",
         "empty": "No one yet.",
-        "leader": "Core Team Leader",
         "makeLeader": "Make Core Team Leader: {name}",
         "unmakeLeader": "No longer Core Team Leader: {name}",
         "up": "Move up: {name}",
@@ -1995,16 +1992,22 @@
         "add": "Add a person: {list}",
         "edit": "Edit: {name}",
         "remove": "Remove: {name}",
-        "person": "Person",
-        "personHint": "Pick a member from the suggestions, or type any name.",
-        "personRequired": "Enter a name.",
         "position": "Title (optional)",
-        "positionHint": "Shown on the chart, for example \"Senior Pastor\".",
         "save": "Save",
         "close": "Close",
         "cancel": "Cancel",
         "removeTitle": "Remove {name} from {list}?",
-        "removeText": "Their box disappears from the chart. If they are in the member list, that record stays.",
-        "removeConfirm": "Remove"
+        "removeText": "They leave this unit. If they are in the member list, that record stays.",
+        "removeConfirm": "Remove",
+        "since": "Since (optional)",
+        "sinceDate": "since {date}",
+        "other": "Others",
+        "otherHint": "Their role has no block on the chart, or their department or cell group is no longer in use.",
+        "editShort": "Edit",
+        "move": "Move to another unit",
+        "leader": "Leader",
+        "makeGroupLeader": "Make leader: {name}",
+        "unmakeGroupLeader": "No longer leader: {name}",
+        "groupHint": "The star marks who leads each department or cell group; there can be more than one."
     }
 }

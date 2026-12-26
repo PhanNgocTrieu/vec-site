@@ -11,6 +11,8 @@ Bốn danh mục, cùng một mẫu: danh sách → trang thêm / trang sửa �
 | Loại tài liệu | `/admin/functions/document-types` | Ban lãnh đạo, Quản trị hệ thống | chưa có tài liệu dùng |
 | Loại chương trình | `/admin/functions/plan-categories` | người quản lý chương trình | chưa có chương trình dùng |
 
+Vai trò có thêm ô **Khối trên sơ đồ** (Không, Head Unit, Core Team (trưởng), Core Team, Ban ngành, Nhóm nhỏ): vai trò của Head Unit và Core Team hiện thành ô trên sơ đồ ở Ban lãnh đạo; danh sách có cột **Khối**.
+
 ```mermaid
 flowchart LR
     L["Danh sách danh mục"] -->|Thêm| N["Trang thêm: tên Việt/Anh, thứ tự…"] --> L

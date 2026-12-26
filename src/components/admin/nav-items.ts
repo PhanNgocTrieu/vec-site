@@ -4,7 +4,6 @@ export type NavKey =
     | "dashboard"
     | "people"
     | "leaders"
-    | "orgChart"
     | "finance"
     | "departments"
     | "plans"
@@ -73,17 +72,10 @@ export const NAV_ITEMS: readonly (NavItem & {
         section: "management",
         permission: "members.view",
     },
-    // Members appointed to a role (3.2); information, not permissions.
+    // The org chart and the people of each unit (3.2); information, not permissions.
     {
         key: "leaders",
         href: "/admin/leaders",
-        section: "management",
-        permission: "members.view",
-    },
-    // Drawn from the leader team, departments and cell groups (owner, 2026-12-26).
-    {
-        key: "orgChart",
-        href: "/admin/org-chart",
         section: "management",
         permission: "members.view",
     },
