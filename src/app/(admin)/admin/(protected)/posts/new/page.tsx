@@ -1,3 +1,4 @@
+import { FreshForm } from "@/components/admin/FreshForm";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { PageHeader } from "@/components/admin/PageHeader";
@@ -22,18 +23,20 @@ export default async function NewPostPage() {
                 title={t("addTitle")}
                 crumbs={[{ label: t("title"), href: "/admin/posts" }]}
             />
-            <PostForm
-                defaults={{
-                    kind: "announcement",
-                    titleEn: "",
-                    titleVi: "",
-                    bodyEn: "",
-                    bodyVi: "",
-                    coverPath: null,
-                    publishMode: "draft",
-                    publishAt: "",
-                }}
-            />
+            <FreshForm>
+                <PostForm
+                    defaults={{
+                        kind: "announcement",
+                        titleEn: "",
+                        titleVi: "",
+                        bodyEn: "",
+                        bodyVi: "",
+                        coverPath: null,
+                        publishMode: "draft",
+                        publishAt: "",
+                    }}
+                />
+            </FreshForm>
         </section>
     );
 }

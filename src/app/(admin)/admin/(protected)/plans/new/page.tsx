@@ -1,3 +1,4 @@
+import { FreshForm } from "@/components/admin/FreshForm";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { PageHeader } from "@/components/admin/PageHeader";
@@ -31,11 +32,13 @@ export default async function NewPlanPage() {
                 description={t("newIntro")}
                 crumbs={[{ label: t("title"), href: "/admin/plans" }]}
             />
-            <PlanForm
-                defaults={EMPTY_PLAN}
-                categories={categories}
-                pics={pics}
-            />
+            <FreshForm>
+                <PlanForm
+                    defaults={EMPTY_PLAN}
+                    categories={categories}
+                    pics={pics}
+                />
+            </FreshForm>
         </section>
     );
 }

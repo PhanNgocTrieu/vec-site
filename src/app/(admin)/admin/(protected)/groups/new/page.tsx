@@ -1,3 +1,4 @@
+import { FreshForm } from "@/components/admin/FreshForm";
 import { PageHeader } from "@/components/admin/PageHeader";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
@@ -44,17 +45,19 @@ export default async function NewGroupPage({
                 ]}
                 description={t("addIntro")}
             />
-            <GroupForm
-                defaults={{
-                    kind,
-                    nameEn: "",
-                    nameVi: "",
-                    description: "",
-                    meetingWeekday: "",
-                    meetingStart: "",
-                    meetingEnd: "",
-                }}
-            />
+            <FreshForm>
+                <GroupForm
+                    defaults={{
+                        kind,
+                        nameEn: "",
+                        nameVi: "",
+                        description: "",
+                        meetingWeekday: "",
+                        meetingStart: "",
+                        meetingEnd: "",
+                    }}
+                />
+            </FreshForm>
         </section>
     );
 }

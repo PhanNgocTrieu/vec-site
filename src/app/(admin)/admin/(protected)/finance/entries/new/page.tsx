@@ -1,3 +1,4 @@
+import { FreshForm } from "@/components/admin/FreshForm";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { PageHeader } from "@/components/admin/PageHeader";
@@ -43,21 +44,23 @@ export default async function NewTransactionPage({
                         : [{ label: t("title"), href: "/admin/finance" }]
                 }
             />
-            <TransactionForm
-                funds={funds}
-                accounts={accounts}
-                categories={choices.categories.filter((c) => !c.archived)}
-                defaults={{
-                    kind: kind === "expense" ? "expense" : "income",
-                    occurredOn: todayInVietnam(),
-                    fundId: fromFund?.id ?? funds[0]?.id ?? "",
-                    accountId: accounts[0]?.id ?? "",
-                    amount: "",
-                    categoryId: "",
-                    description: "",
-                    donorPersonId: "",
-                }}
-            />
+            <FreshForm>
+                <TransactionForm
+                    funds={funds}
+                    accounts={accounts}
+                    categories={choices.categories.filter((c) => !c.archived)}
+                    defaults={{
+                        kind: kind === "expense" ? "expense" : "income",
+                        occurredOn: todayInVietnam(),
+                        fundId: fromFund?.id ?? funds[0]?.id ?? "",
+                        accountId: accounts[0]?.id ?? "",
+                        amount: "",
+                        categoryId: "",
+                        description: "",
+                        donorPersonId: "",
+                    }}
+                />
+            </FreshForm>
         </section>
     );
 }
