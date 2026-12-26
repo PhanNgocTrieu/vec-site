@@ -1,3 +1,4 @@
+import { FreshForm } from "@/components/admin/FreshForm";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -48,16 +49,18 @@ export default async function RolePage({
                 title={name}
                 crumbs={[{ label: t("title"), href: "/admin/functions/roles" }]}
             />
-            <RoleForm
-                roleId={role.id}
-                defaults={{
-                    nameEn: role.name_en ?? "",
-                    nameVi: role.name_vi ?? "",
-                    descriptionEn: role.description_en ?? "",
-                    descriptionVi: role.description_vi ?? "",
-                    sortOrder: String(role.sort_order),
-                }}
-            />
+            <FreshForm>
+                <RoleForm
+                    roleId={role.id}
+                    defaults={{
+                        nameEn: role.name_en ?? "",
+                        nameVi: role.name_vi ?? "",
+                        descriptionEn: role.description_en ?? "",
+                        descriptionVi: role.description_vi ?? "",
+                        sortOrder: String(role.sort_order),
+                    }}
+                />
+            </FreshForm>
             <section
                 aria-labelledby="delete-role"
                 className="border-line bg-surface rounded-card flex max-w-xl flex-col gap-3 border p-4 md:p-6"

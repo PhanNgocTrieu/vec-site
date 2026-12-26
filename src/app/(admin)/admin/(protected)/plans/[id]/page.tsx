@@ -1,3 +1,4 @@
+import { FreshForm } from "@/components/admin/FreshForm";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -190,21 +191,25 @@ export default async function PlanPage({
                 </p>
             </section>
 
-            <ProgramFrame
-                supabase={supabase}
-                plan={row}
-                pics={pics}
-                canManage={canManage}
-            />
+            <FreshForm>
+                <ProgramFrame
+                    supabase={supabase}
+                    plan={row}
+                    pics={pics}
+                    canManage={canManage}
+                />
+            </FreshForm>
 
             <div className="flex flex-col gap-4">
-                <TaskList
-                    supabase={supabase}
-                    planId={row.id}
-                    tasks={views}
-                    canManage={canManage}
-                    userId={user.id}
-                />
+                <FreshForm>
+                    <TaskList
+                        supabase={supabase}
+                        planId={row.id}
+                        tasks={views}
+                        canManage={canManage}
+                        userId={user.id}
+                    />
+                </FreshForm>
             </div>
         </div>
     );

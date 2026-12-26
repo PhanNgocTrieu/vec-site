@@ -1,3 +1,4 @@
+import { FreshForm } from "@/components/admin/FreshForm";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { UserStar } from "lucide-react";
@@ -41,15 +42,17 @@ export default async function EditOrgChartPage() {
                     </Button>
                 }
             />
-            <ChartEditor
-                overseers={[...chart.coreLeaders, ...chart.core]}
-                groups={[...chart.departments, ...chart.cellGroups]}
-                levels={[
-                    { name: t("headUnit"), boxes: chart.headUnit },
-                    // The leader stays in the middle; only the members are ordered.
-                    { name: t("coreTeam"), boxes: chart.core },
-                ]}
-            />
+            <FreshForm>
+                <ChartEditor
+                    overseers={[...chart.coreLeaders, ...chart.core]}
+                    groups={[...chart.departments, ...chart.cellGroups]}
+                    levels={[
+                        { name: t("headUnit"), boxes: chart.headUnit },
+                        // The leader stays in the middle; only the members are ordered.
+                        { name: t("coreTeam"), boxes: chart.core },
+                    ]}
+                />
+            </FreshForm>
         </div>
     );
 }

@@ -1,3 +1,4 @@
+import { FreshForm } from "@/components/admin/FreshForm";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -61,20 +62,22 @@ export default async function PostPage({
             />
             {canManage ? (
                 <>
-                    <PostForm
-                        postId={post.id}
-                        defaults={{
-                            kind: POST_KINDS.includes(post.kind as PostKind)
-                                ? (post.kind as PostKind)
-                                : "announcement",
-                            titleEn: post.title_en ?? "",
-                            titleVi: post.title_vi ?? "",
-                            bodyEn: post.body_en ?? "",
-                            bodyVi: post.body_vi ?? "",
-                            coverPath: post.cover_path,
-                            ...publishDefaults(post.publish_at),
-                        }}
-                    />
+                    <FreshForm>
+                        <PostForm
+                            postId={post.id}
+                            defaults={{
+                                kind: POST_KINDS.includes(post.kind as PostKind)
+                                    ? (post.kind as PostKind)
+                                    : "announcement",
+                                titleEn: post.title_en ?? "",
+                                titleVi: post.title_vi ?? "",
+                                bodyEn: post.body_en ?? "",
+                                bodyVi: post.body_vi ?? "",
+                                coverPath: post.cover_path,
+                                ...publishDefaults(post.publish_at),
+                            }}
+                        />
+                    </FreshForm>
                     <section
                         aria-labelledby="delete-post"
                         className="border-line bg-surface rounded-card flex max-w-2xl flex-col gap-3 border p-4 md:p-6"

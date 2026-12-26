@@ -1,3 +1,4 @@
+import { FreshForm } from "@/components/admin/FreshForm";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -78,19 +79,21 @@ export default async function EditGroupPage({
                 >
                     {t("details")}
                 </h2>
-                <GroupForm
-                    groupId={group.id}
-                    defaults={{
-                        kind,
-                        nameEn: group.name_en ?? "",
-                        nameVi: group.name_vi ?? "",
-                        description: group.description ?? "",
-                        meetingWeekday:
-                            meeting === null ? "" : String(meeting.weekday),
-                        meetingStart: meeting?.start ?? "",
-                        meetingEnd: meeting?.end ?? "",
-                    }}
-                />
+                <FreshForm>
+                    <GroupForm
+                        groupId={group.id}
+                        defaults={{
+                            kind,
+                            nameEn: group.name_en ?? "",
+                            nameVi: group.name_vi ?? "",
+                            description: group.description ?? "",
+                            meetingWeekday:
+                                meeting === null ? "" : String(meeting.weekday),
+                            meetingStart: meeting?.start ?? "",
+                            meetingEnd: meeting?.end ?? "",
+                        }}
+                    />
+                </FreshForm>
             </section>
             <section
                 aria-labelledby="archive"

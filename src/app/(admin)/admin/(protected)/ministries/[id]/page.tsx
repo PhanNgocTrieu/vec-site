@@ -1,3 +1,4 @@
+import { FreshForm } from "@/components/admin/FreshForm";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -67,20 +68,22 @@ export default async function MinistryPage({
                 }
             />
             {canManage ? (
-                <MinistryForm
-                    ministryId={m.id}
-                    departments={departments}
-                    defaults={{
-                        nameEn: m.name_en ?? "",
-                        nameVi: m.name_vi ?? "",
-                        descriptionEn: m.description_en ?? "",
-                        descriptionVi: m.description_vi ?? "",
-                        imagePath: m.image_path,
-                        groupId: m.group_id ?? "",
-                        sortOrder: String(m.sort_order),
-                        ...publishDefaults(m.publish_at),
-                    }}
-                />
+                <FreshForm>
+                    <MinistryForm
+                        ministryId={m.id}
+                        departments={departments}
+                        defaults={{
+                            nameEn: m.name_en ?? "",
+                            nameVi: m.name_vi ?? "",
+                            descriptionEn: m.description_en ?? "",
+                            descriptionVi: m.description_vi ?? "",
+                            imagePath: m.image_path,
+                            groupId: m.group_id ?? "",
+                            sortOrder: String(m.sort_order),
+                            ...publishDefaults(m.publish_at),
+                        }}
+                    />
+                </FreshForm>
             ) : (
                 <article className="border-line bg-surface rounded-card flex max-w-2xl flex-col gap-3 border p-4 md:p-6">
                     {m.image_path && (
