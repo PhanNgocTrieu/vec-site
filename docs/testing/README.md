@@ -10,7 +10,7 @@ Dành cho tester thử trang quản trị của Hội Thánh trên **staging** t
 ## 1. Chuẩn bị
 
 1. **Đọc** [`dac-ta-chuc-nang.md`](dac-ta-chuc-nang.md), ít nhất mục 1–3 và mục 5 (ngoài phạm vi).
-2. **Nhận link staging** từ chủ dự án (link Share của Vercel), dạng `https://vec-site-git-staging-….vercel.app`. Đây là bản thử, không có dữ liệu thật; **không test trên production** (`vec-site.vercel.app`).
+2. **Nhận link staging** `https://vec-site-git-staging-trieus-projects-e9bb4e96.vercel.app/admin/login` (không cần tài khoản Vercel). Đây là bản thử, không có dữ liệu thật; **không test trên production** (`vec-site.vercel.app`).
 3. **Gửi chủ dự án email Google** của bạn và cho biết bạn test với chức vụ nào. Bạn không tự đăng nhập được cho tới khi chủ dự án mời email đó (hệ thống không có đăng ký công khai); chủ dự án báo khi đã mời. Sau đó đăng nhập bằng nút **Đăng nhập bằng Google** với đúng email đó: test được ngay. Staging bắt đầu trống: mục nào trong test case cần dữ liệu có sẵn thì tự tạo dữ liệu `[TEST]` trước.
 4. **Tải** `test-cases.xlsx`, lưu thành bản của bạn (ví dụ `test-cases-<tên>-<ngày>.xlsx`), mở bằng Excel hoặc Google Sheets.
 5. Đổi ngôn ngữ sang **VI** ở cuối menu bên trái (test case viết theo giao diện tiếng Việt).
