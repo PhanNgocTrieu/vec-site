@@ -14,6 +14,7 @@ import {
     orderPeople,
     removeLeader,
     setCoreLeader,
+    setGroupLeader,
     setOverseer,
     updateUnitPerson,
     type OrgResult,
@@ -33,8 +34,8 @@ type Shared = {
 };
 
 /**
- * The people of each unit under the chart: Head Unit, Core Team (its leader starred), then
- * each department and cell group with who oversees it. Every change is saved at once.
+ * The people of each unit under the chart: Head Unit, Core Team, then each
+ * department and cell group with who oversees it. Who leads a team or group is starred and first. Every change is saved at once.
  */
 export function UnitLists({
     team,
@@ -105,6 +106,7 @@ export function UnitLists({
                             groupId={g.id}
                             positions={positions}
                             people={g.people}
+                            star="group"
                         >
                             {overseer(g)}
                         </PeopleList>
@@ -136,7 +138,7 @@ export function UnitLists({
                     title={t("coreTeam")}
                     positions={team.positions.core_team}
                     people={team.coreTeam}
-                    starred
+                    star="core"
                 >
                     {rights.canManage && (
                         <p className="text-ink-muted text-sm">
@@ -156,6 +158,11 @@ export function UnitLists({
                     >
                         {t("staffTeam")}
                     </h2>
+                    {rights.canManage && (
+                        <p className="text-ink-muted -mt-2 text-sm">
+                            {t("groupHint")}
+                        </p>
+                    )}
                     {groupLists(
                         t("departments"),
                         team.positions.department,
@@ -193,7 +200,7 @@ function PeopleList({
     groupId = null,
     positions,
     people,
-    starred = false,
+    star,
     editOnPage = false,
     members,
     canManage,
@@ -207,25 +214,28 @@ function PeopleList({
     groupId?: string | null;
     positions: Choice[];
     people: UnitPerson[];
-    /** Core Team: its leader is marked, first, and not ordered (the middle of the chart). */
-    starred?: boolean;
+    /**
+     * Who leads the unit is marked, first, and not ordered. Set with the star button: one in
+     * the Core Team, any number in a group. Head Unit has none.
+     */
+    star?: "core" | "group";
     editOnPage?: boolean;
     children?: React.ReactNode;
 }) {
     const t = useTranslations("OrgChart");
     const format = useFormatter();
     const headingId = useId();
-    const ordered = starred ? people.filter((p) => !p.leader) : people;
+    const ordered = people.filter((p) => !p.leader);
     const move = (from: number, by: number) => {
         const ids = ordered.map((p) => p.id);
         [ids[from], ids[from + by]] = [ids[from + by], ids[from]];
         run(() => orderPeople(ids));
     };
     const row = (p: UnitPerson) => {
-        const leader = starred && p.leader;
+        const { leader } = p;
         const i = ordered.indexOf(p);
         const details = [
-            p.position,
+            star === "group" && leader ? t("leader") : p.position,
             p.title,
             p.startedOn &&
                 t("sinceDate", {
@@ -262,19 +272,37 @@ function PeopleList({
                     </p>
                 </div>
                 <div className="ml-auto flex items-center">
-                    {starred && canManage && (
+                    {leader && !canManage && (
+                        <span className="grid size-8 place-items-center">
+                            <Star
+                                aria-hidden
+                                className="fill-gold text-gold-text size-4"
+                            />
+                        </span>
+                    )}
+                    {star && canManage && (
                         <Button
                             type="button"
                             variant="ghost"
                             size="icon-sm"
                             aria-label={t(
-                                leader ? "unmakeLeader" : "makeLeader",
+                                star === "group"
+                                    ? leader
+                                        ? "unmakeGroupLeader"
+                                        : "makeGroupLeader"
+                                    : leader
+                                      ? "unmakeLeader"
+                                      : "makeLeader",
                                 { name: p.name },
                             )}
                             aria-pressed={leader}
                             disabled={pending}
                             onClick={() =>
-                                run(() => setCoreLeader(p.id, !leader))
+                                run(() =>
+                                    star === "group"
+                                        ? setGroupLeader(p.id, !leader)
+                                        : setCoreLeader(p.id, !leader),
+                                )
                             }
                         >
                             <Star

@@ -66,6 +66,13 @@ test("Head Unit, Core Team and departments are edited as lists under the chart",
         const renamed = row(page, "Head Unit", `${PERSON} HU2`);
         await expect(renamed).toBeVisible();
         await expect(renamed).not.toContainText("Fake title");
+        // Head Unit has no leader to mark.
+        await expect(
+            list(page, "Head Unit").locator("[data-leader]"),
+        ).toHaveCount(0);
+        await expect(
+            list(page, "Head Unit").getByRole("button", { name: /leader/i }),
+        ).toHaveCount(0);
         await renamed
             .getByRole("button", { name: `Remove: ${PERSON} HU2` })
             .click();

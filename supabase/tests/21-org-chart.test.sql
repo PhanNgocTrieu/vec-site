@@ -4,7 +4,7 @@
 -- Head Unit is made of positions; a new person goes to the end of the list.
 -- Accounts: pastoral …01 (Head Unit), deacon …02 (Core Team), staff …04, coreleader …13.
 begin;
-select plan(16);
+select plan(20);
 
 create function pg_temp.act_as(id text) returns void language sql as $$
     select set_config('request.jwt.claims', json_build_object('sub', id, 'role', 'authenticated')::text, true);
@@ -70,7 +70,25 @@ select is((select overseer_id from public.groups where name_en = 'Media Team'),
     '99999999-0000-4000-8000-0000000000e1'::uuid, 'Staff cannot change who oversees');
 select ok((select count(*) from public.org_chart_admins()) >= 1, 'Staff read the names too');
 
+select is_empty(
+    $$update public.leader_assignments set is_leader = false where is_leader returning id$$,
+    'Staff cannot change who leads');
+
 select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000002');
+select throws_ok(
+    $$update public.leader_assignments set is_leader = true
+       where id = '99999999-0000-4000-8000-0000000000e1'$$,
+    '23514', null, 'a leader leads a department or cell group');
+update public.leader_assignments set group_id = (select id from public.groups where name_en = 'Media Team')
+ where id = '99999999-0000-4000-8000-0000000000e1';
+select lives_ok(
+    $$update public.leader_assignments set is_leader = true
+       where id = '99999999-0000-4000-8000-0000000000e1'$$,
+    'Core Team marks the leader of a department');
+update public.leader_assignments set group_id = (select id from public.groups where name_en = 'Worship Team')
+ where id = '99999999-0000-4000-8000-0000000000e1';
+select is((select is_leader from public.leader_assignments where id = '99999999-0000-4000-8000-0000000000e1'),
+    false, 'moved to another department, they do not lead it');
 delete from public.leader_assignments where id = '99999999-0000-4000-8000-0000000000e1';
 select is((select overseer_id from public.groups where name_en = 'Media Team'), null,
     'Core Team ends the appointment: that clears it');

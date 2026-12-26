@@ -74,7 +74,7 @@ Ban nhân sự
 Ban ngành
 ┌ Tên ban            [+] ┐ ┌ Tên ban                [+] ┐
 │ Người phụ trách [chọn] │ │ Người phụ trách [chọn]     │
-│ Tên            ↑ ↓ ✎ 🗑 │ │ Chưa có ai.                │
+│ ★ Tên (Trưởng)     ✎ 🗑 │ │ Chưa có ai.                │
 └────────────────────────┘ └────────────────────────────┘
 Nhóm nhỏ: như Ban ngành
 Khác: người có vai trò không thuộc khối nào (chỉ hiện khi có)
@@ -91,7 +91,7 @@ Khác: người có vai trò không thuộc khối nào (chỉ hiện khi có)
 **Danh sách người**
 
 - **[+]** và **[✎]** mở popup: **Người*** (gõ tên, gợi ý tín hữu, nhận tên ngoài danh sách), **Vai trò** (chỉ hiện khi khối có nhiều vai trò), **Chức danh**, **Từ ngày**. Trong popup sửa có link **Chuyển sang đơn vị khác**: mở trang bổ nhiệm, đổi vai trò hoặc ban/nhóm. **[🗑]** hỏi lại; hồ sơ tín hữu vẫn còn. Mỗi thay đổi lưu ngay; lỗi hiện thông báo đỏ.
-- **Ngôi sao** ở Core Team: đặt Trưởng Core Team, người trước đó về lại thành viên; bấm lần nữa để bỏ. Không đổi quyền đăng nhập.
+- **Ngôi sao** đánh dấu trưởng của đơn vị (nền vàng, đứng đầu danh sách, không có mũi tên). Core Team: chỉ một người, người trước đó về lại thành viên. Ban ngành, nhóm nhỏ: một hoặc nhiều người; chuyển sang ban/nhóm khác thì thôi làm trưởng. Bấm lần nữa để bỏ. Head Unit không có ngôi sao. Không đổi quyền đăng nhập.
 - Bấm tên một tín hữu mở hồ sơ; người ngoài danh sách không có link.
 
 | Ai | Thấy gì |

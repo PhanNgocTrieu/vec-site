@@ -623,6 +623,7 @@ export type Database = {
                     created_at: string;
                     group_id: string | null;
                     id: string;
+                    is_leader: boolean;
                     person_id: string | null;
                     person_other: string | null;
                     role_id: string;
@@ -636,6 +637,7 @@ export type Database = {
                     created_at?: string;
                     group_id?: string | null;
                     id?: string;
+                    is_leader?: boolean;
                     person_id?: string | null;
                     person_other?: string | null;
                     role_id: string;
@@ -648,6 +650,7 @@ export type Database = {
                     created_at?: string;
                     group_id?: string | null;
                     id?: string;
+                    is_leader?: boolean;
                     person_id?: string | null;
                     person_other?: string | null;
                     role_id?: string;

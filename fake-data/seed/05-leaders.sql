@@ -21,5 +21,8 @@ from (values
 ) as v (id, role_name, person_id, person_other, title, chart_order)
 join public.church_roles r on r.name_en = v.role_name;
 
+-- Who leads their department or cell group.
+update public.leader_assignments set is_leader = true where group_id is not null;
+
 update public.groups set overseer_id = 'abababab-0000-4000-8000-000000000003'
  where name_en = 'Worship Team';
