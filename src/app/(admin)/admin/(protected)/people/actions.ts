@@ -128,3 +128,20 @@ export async function updatePerson(
     if (!data.length) return { ok: false, error: "stale" };
     return { ok: true, id };
 }
+
+/**
+ * Records that a member has agreed to their data being kept, as of today (members.manage).
+ * Someone already confirmed keeps their date.
+ */
+export async function confirmConsent(id: string): Promise<{ ok: boolean }> {
+    await requirePermission("members.manage");
+    if (!isUuid(id)) return { ok: false };
+    const supabase = await createClient();
+    const { error } = await supabase
+        .from("people")
+        .update({ consent_on: todayIso() })
+        .eq("id", id)
+        .is("consent_on", null);
+    if (error) console.error("Confirm consent failed:", error.code);
+    return { ok: !error };
+}

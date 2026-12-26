@@ -1888,6 +1888,7 @@ export type Database = {
                 }[];
             };
             my_person_id: { Args: Record<PropertyKey, never>; Returns: string };
+            name_initial: { Args: { p_full_name: string }; Returns: string };
             normalize_phone: { Args: { value: string }; Returns: string };
             org_chart_admins: {
                 Args: Record<PropertyKey, never>;
@@ -1983,6 +1984,7 @@ export type Database = {
                     gender?: string;
                     group_id?: string;
                     include_inactive?: boolean;
+                    initial?: string;
                     page?: number;
                     page_size?: number;
                     query?: string;
@@ -1999,6 +2001,7 @@ export type Database = {
                     gender: string;
                     groups: Json;
                     id: string;
+                    initials: string[];
                     other_name: string;
                     phone: string;
                     total_count: number;

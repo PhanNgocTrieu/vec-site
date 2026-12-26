@@ -17,6 +17,8 @@ export type LeaderBox = {
     id: string;
     /** The title of the appointment, else the role. */
     title: string;
+    /** The title as typed, "" when the role stands in. */
+    ownTitle: string;
     name: string;
     color: OrgColor;
 };
@@ -25,7 +27,7 @@ export type GroupBox = {
     id: string;
     name: string;
     /** Who leads it (leader team), if anyone. */
-    leaders: string[];
+    leaders: { id: string; name: string; ownTitle: string }[];
     /** The Core Team appointment looking after it, or "". */
     overseerId: string;
     color: OrgColor;
@@ -87,6 +89,7 @@ export async function loadOrgChart(
     const box = (a: (typeof rows)[number], color: OrgColor): LeaderBox => ({
         id: a.id,
         title: a.title || (a.church_roles ? pick(a.church_roles) : ""),
+        ownTitle: a.title ?? "",
         name: a.name,
         color: colors.get(a.id) ?? color,
     });
@@ -98,7 +101,11 @@ export async function loadOrgChart(
                 name: pick(g),
                 leaders: rows
                     .filter((a) => a.group_id === g.id)
-                    .map((a) => a.name),
+                    .map((a) => ({
+                        id: a.id,
+                        name: a.name,
+                        ownTitle: a.title ?? "",
+                    })),
                 overseerId: g.overseer_id ?? "",
                 color: colors.get(g.overseer_id ?? "") ?? "purple",
             }));

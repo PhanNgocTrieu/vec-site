@@ -2,16 +2,13 @@
 
 import { z } from "zod";
 import { requirePermission } from "@/lib/auth/permissions";
-import { sameName } from "@/lib/members/names";
 import { createClient } from "@/lib/supabase/server";
 import {
     leaderColumns,
     leaderSchema,
     type LeaderInput,
 } from "@/lib/validation/leaders";
-import { picOptions } from "../plans/pic-options";
-
-type Supabase = Awaited<ReturnType<typeof createClient>>;
+import { leaderPerson } from "./person";
 
 export type LeaderActionError = "invalid" | "notFound" | "failed";
 export type LeaderActionResult =
@@ -28,15 +25,6 @@ function failure(
         return { ok: false, error: "invalid" };
     console.error(`${context} failed:`, code ?? "unknown");
     return { ok: false, error: "failed" };
-}
-
-/** The member a typed name stands for, or the name itself (someone outside the list). */
-async function leaderPerson(supabase: Supabase, name: string) {
-    const { members } = await picOptions(supabase, "en");
-    const match = members.find((m) => sameName(m.label, name));
-    return match
-        ? { person_id: match.value.slice(2), person_other: null }
-        : { person_id: null, person_other: name };
 }
 
 /** Appoints a member, or a typed name, to a role (members.manage). */

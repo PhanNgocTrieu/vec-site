@@ -23,7 +23,8 @@ flowchart TD
 ### Danh sách
 
 - Cột: Họ tên, Điện thoại, Email, Nhóm, **Trung tín** (nhãn Có / Không, "—" khi chưa điền), **Đồng ý** (nhãn Đã xác nhận / Chưa xác nhận). Điện thoại: các cột thành dòng trong thẻ. Mặc định chỉ người **đang sinh hoạt**.
-- **Tìm** theo tên, điện thoại, email (gõ không dấu được). **Lọc thêm**: Đức tin, Sinh hoạt, Giới tính, Nhóm, chỉ người chưa xác nhận đồng ý. Phân trang. Bộ lọc nằm trên địa chỉ trang (chia sẻ được, nút Back giữ bộ lọc).
+- **Khung tìm**, từ trên xuống: ô **Tìm** (tên, điện thoại, email; gõ không dấu được; tự tìm khi ngừng gõ) → năm ô lọc **Nhóm, Đức tin, Sinh hoạt, Giới tính, Đồng ý**, chọn là lọc ngay, ô đang lọc có nền vàng → hàng chữ cái **Tất cả, A–Z** theo chữ đầu của tên gọi (Nguyễn Văn An: A), chữ không có ai thì mờ → **Bỏ lọc** khi đang lọc. Điện thoại: các ô lọc gập sau nút **Bộ lọc (số ô đang lọc)**. Bộ lọc nằm trên địa chỉ trang (chia sẻ được, nút Back giữ bộ lọc). Phân trang.
+- Người quản lý thấy nút **Xác nhận** cạnh nhãn Chưa xác nhận: bấm là đổi thành Đã xác nhận với ngày hôm nay, không hỏi lại (bỏ được ở trang Sửa).
 - Đầu trang (người quản lý): nút **Xuất Excel** tải toàn bộ danh sách, không theo bộ lọc, cả người đã chuyển đi hay đã qua đời; nút **Thêm người**.
 - Mỗi tài khoản admin luôn có một người trong danh sách: trùng email thì gắn với người có sẵn, chưa có thì tự thêm (chỉ tên và email).
 
@@ -87,7 +88,7 @@ flowchart LR
     D["Ban ngành, Nhóm nhỏ"] --> C
     C -->|Tải ảnh| P["File PNG"]
     C -->|Sửa sơ đồ| E["Trang Sửa sơ đồ"]
-    E -->|Sửa nhân sự ở Ban lãnh đạo| L
+    E -->|Thêm, sửa, xóa người| L
 ```
 
 ### Sửa sơ đồ (`/admin/org-chart/edit`)
@@ -95,11 +96,21 @@ flowchart LR
 Trang riêng, chỉ Head Unit, Core Team Leader, System admin và Sub-admin vào được; người khác thấy trang không có quyền. Đường dẫn trên đầu trang đưa về sơ đồ. Mỗi thay đổi lưu ngay; lỗi thì hiện thông báo đỏ.
 
 ```
-Sơ đồ tổ chức > Sửa sơ đồ      [Sửa nhân sự ở Ban lãnh đạo]
-┌───────────────────────────────────────────┐
-│ Người phụ trách của từng ban/nhóm: [chọn] │
-│ Thứ tự các ô: [← Tên →]                   │
-└───────────────────────────────────────────┘
+Sơ đồ tổ chức > Sửa sơ đồ      [Vai trò, ngày bắt đầu ở Ban lãnh đạo]
+┌ Head Unit          [+] ┐ ┌ Core Team              [+] ┐
+│ Tên            ↑ ↓ ✎ 🗑 │ │ ★ Tên (Trưởng, nền vàng) ✎ 🗑│
+│ Chức danh              │ │ ☆ Tên              ↑ ↓ ✎ 🗑 │
+└────────────────────────┘ └────────────────────────────┘
+Ban ngành
+┌ Tên ban            [+] ┐ ┌ Tên ban                [+] ┐
+│ Người phụ trách [chọn] │ │ Người phụ trách [chọn]     │
+│ Tên            ↑ ↓ ✎ 🗑 │ │ Chưa có ai.                │
+└────────────────────────┘ └────────────────────────────┘
+Nhóm nhỏ: như Ban ngành
 ```
+
+- **[+]** và **[✎]** mở popup: **Người** (gõ tên, gợi ý tín hữu, nhận tên ngoài danh sách), **Chức danh** (không bắt buộc). **[🗑]** hỏi lại; hồ sơ tín hữu vẫn còn.
+- **Ngôi sao** ở Core Team: bấm để đặt Trưởng Core Team, người trước đó về lại thành viên; bấm lần nữa để bỏ. Không đổi quyền đăng nhập.
+- Mũi tên chỉ hiện khi danh sách có từ hai người; Trưởng Core Team luôn ở giữa sơ đồ nên không có mũi tên.
 
 **Ban lãnh đạo, bổ nhiệm:** ô **Người** gõ tên (gợi ý tín hữu; tên khác là người ngoài danh sách, không có link hồ sơ), Vai trò, Chức danh, Phụ trách, Từ ngày.

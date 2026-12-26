@@ -108,7 +108,8 @@ Mọi người dùng, mở bằng tên ở cuối menu hoặc thao tác nhanh tr
 
 ### 4.4 Tín hữu (Quản lý)
 
-- Danh sách: Họ tên, Điện thoại, Email, Nhóm, **Trung tín** (Có / Không / —), **Đồng ý** (Đã xác nhận / Chưa xác nhận). **Tìm** theo tên, số điện thoại, email; **gõ không dấu cũng tìm được**. **Lọc thêm**: Đức tin (Tín hữu/Thân hữu), Sinh hoạt (Đang sinh hoạt/Đã chuyển đi/Đã qua đời), Giới tính, Nhóm, chỉ người chưa xác nhận đồng ý. Phân trang.
+- Danh sách: Họ tên, Điện thoại, Email, Nhóm, **Trung tín** (Có / Không / —), **Đồng ý** (Đã xác nhận / Chưa xác nhận). **Tìm** theo tên, số điện thoại, email; **gõ không dấu cũng tìm được**. **Lọc**, chọn là áp dụng ngay: Nhóm, Đức tin (Tín hữu/Thân hữu), Sinh hoạt (Đang sinh hoạt/Đã chuyển đi/Đã qua đời), Giới tính, Đồng ý. **Hàng chữ cái A–Z**: theo chữ đầu của tên gọi (chữ cuối trong họ tên); chữ mờ là không có ai. Phân trang.
+- **Xác nhận** đồng ý ngay trên dòng chưa xác nhận (người sửa được tín hữu); bỏ xác nhận ở trang Sửa.
 - **Thêm người**: Họ tên (bắt buộc, ít nhất 2 ký tự), Tên gọi khác, Đức tin (bắt buộc), Sinh hoạt, Giới tính, Ngày sinh (không ở tương lai), Điện thoại (ít nhất 8 chữ số), Email, Địa chỉ, Ghi chú, ô xác nhận đồng ý cung cấp thông tin.
 - **Bố cục form** (2026-12-22): cùng 6 nhóm với hồ sơ: Thông tin cá nhân, Liên hệ, Địa chỉ, Đời sống hội thánh, Học vấn và công việc, Khác.
 - **Thông tin chi tiết** (thêm 2026-12-21, đều không bắt buộc): Dân tộc, Báp-têm (Đã/Chưa), Trung tín, Ngày tham gia Vision, Hội thánh trước đây, Hôn nhân (Độc thân/Đã kết hôn) và Ngày kết hôn, Thôn, Xã, Huyện, Tỉnh, Chuyên ngành, Trường, Nghề nghiệp. Ô chưa điền hiện dấu "-" trong hồ sơ.
@@ -181,7 +182,7 @@ Trang có hai tab: **Tổng quan** và **Danh sách**.
 ### Sơ đồ tổ chức (Quản lý)
 
 - Tại `/admin/org-chart`: tự dựng từ Ban lãnh đạo, Ban ngành, Nhóm nhỏ; nút **Tải ảnh** (PNG).
-- Nút **Sửa sơ đồ** mở trang riêng `/admin/org-chart/edit`: chọn **người Core Team phụ trách** từng ban/nhóm (đổi màu ô) và **thứ tự ô** Head Unit, Core Team. Chỉ Head Unit, Core Team Leader, System admin và Sub-admin thấy nút và vào được; Core Team, Leader, Personnel chỉ xem.
+- Nút **Sửa sơ đồ** mở trang riêng `/admin/org-chart/edit`: danh sách người của Head Unit, Core Team, từng ban ngành và nhóm nhỏ. Mỗi danh sách **thêm** (gõ tên, có gợi ý tín hữu), **sửa**, **xóa** (có hỏi lại), **đổi thứ tự**. Ngôi sao ở Core Team đặt **Trưởng Core Team** (chỉ một người). Mỗi ban/nhóm chọn **người Core Team phụ trách** (đổi màu ô). Chỉ Head Unit, Core Team Leader, System admin và Sub-admin thấy nút và vào được; Core Team, Leader, Personnel chỉ xem.
 - **Ban lãnh đạo**: ô Người gõ tên, có gợi ý tín hữu; nhận cả người không có trong danh sách tín hữu.
 
 ### 4.9 Tài liệu (Quản lý)

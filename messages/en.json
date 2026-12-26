@@ -289,9 +289,7 @@
         "count": "{count, plural, =0 {No one} one {# person} other {# people}}",
         "search": "Search",
         "searchPlaceholder": "Name, phone or email (accents optional)",
-        "moreFilters": "More filters",
         "all": "All",
-        "apply": "Filter",
         "clear": "Clear filters",
         "activityAll": "Everyone",
         "filters": {
@@ -299,7 +297,10 @@
             "activity": "Status",
             "gender": "Gender",
             "group": "Group",
-            "unconfirmed": "Only people whose consent is not confirmed"
+            "anyFaith": "Any faith",
+            "anyGender": "Any gender",
+            "anyGroup": "Any group",
+            "anyConsent": "Any consent"
         },
         "faith": {
             "believer": "Believer",
@@ -469,7 +470,14 @@
             "faithfulYes": "Yes",
             "faithfulNo": "No",
             "consentYes": "Confirmed",
-            "consentNo": "Not confirmed"
+            "consentNo": "Not confirmed",
+            "confirm": "Confirm",
+            "confirmLabel": "Confirm consent: {name}"
+        },
+        "filterButton": "{count, plural, =0 {Filters} other {Filters (#)}}",
+        "letters": {
+            "label": "By first letter",
+            "hint": "The letter is the first one of the last word of the name (Nguyễn Văn An: A)."
         }
     },
     "PersonPicker": {
@@ -1970,16 +1978,33 @@
         "assembly": "The Assembly",
         "systemAdmin": "System Admin",
         "image": "Download image",
-        "peopleLink": "Change people in Leader team",
+        "peopleLink": "Roles and start dates in Leader team",
         "editTitle": "Edit the chart",
-        "editIntro": "Changes are saved right away and show on the chart.",
-        "overseers": "Who oversees each department and cell group",
-        "overseersHint": "The colour follows the person.",
+        "editIntro": "Add, change or remove people here. Changes are saved right away and show on the chart.",
         "overseerLabel": "Overseen by: {name}",
         "none": "-",
-        "order": "Order of the boxes",
-        "left": "Move left: {name}",
-        "right": "Move right: {name}",
-        "failed": "Could not save. Please try again."
+        "failed": "Could not save. Please try again.",
+        "coreHint": "The star marks the Core Team Leader, shown in the middle of the chart.",
+        "overseer": "Overseen by",
+        "empty": "No one yet.",
+        "leader": "Core Team Leader",
+        "makeLeader": "Make Core Team Leader: {name}",
+        "unmakeLeader": "No longer Core Team Leader: {name}",
+        "up": "Move up: {name}",
+        "down": "Move down: {name}",
+        "add": "Add a person: {list}",
+        "edit": "Edit: {name}",
+        "remove": "Remove: {name}",
+        "person": "Person",
+        "personHint": "Pick a member from the suggestions, or type any name.",
+        "personRequired": "Enter a name.",
+        "position": "Title (optional)",
+        "positionHint": "Shown on the chart, for example \"Senior Pastor\".",
+        "save": "Save",
+        "close": "Close",
+        "cancel": "Cancel",
+        "removeTitle": "Remove {name} from {list}?",
+        "removeText": "Their box disappears from the chart. If they are in the member list, that record stays.",
+        "removeConfirm": "Remove"
     }
 }
