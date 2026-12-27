@@ -27,11 +27,13 @@ export async function saveSermonCell(
             scripture: v.field === "scripture" ? cell : undefined,
             preacher: v.field === "preacher" ? cell : undefined,
             interpreter: v.field === "interpreter" ? cell : undefined,
+            logistics: v.field === "logistics" ? cell : undefined,
+            welcoming: v.field === "welcoming" ? cell : undefined,
         },
         { onConflict: "sunday" },
     );
     if (!error) return { ok: true };
     if (error.code === "42501") return { ok: false, error: "forbidden" };
-    console.error("Save sermon failed:", error.code ?? "unknown");
+    console.error("Save schedule failed:", error.code ?? "unknown");
     return { ok: false, error: "failed" };
 }
