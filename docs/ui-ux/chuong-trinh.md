@@ -122,11 +122,9 @@ Lịch phân công                             [‹] [Tháng này] [›]
 ┌ Phân công · Tháng 3 năm 2026 ────────────────────────────────┐
 │ Chúa Nhật │ Người giảng │ Thông dịch │ Hậu cần │ Chào đón     │
 │ CN, 1/3   │ …           │ …          │ …       │ …            │
-├ Bài giảng · Tháng 3 năm 2026 ────────────────────────────────┤
-│ Chúa Nhật │ Đề tài │ Kinh Thánh                               │
 └───────────────────────────────────────────────────────────────┘
 ```
 
-- Mỗi Chúa Nhật trong tháng một dòng, ngày tự sinh; ô trống hiện "-". Nút tháng ở đầu trang đổi cả hai bảng.
-- Gõ thẳng vào ô, rời ô (hoặc Enter) là lưu. Bảng Phân công: gõ tên bất kỳ, ghi được nhiều tên, có gợi ý người trong Ban lãnh đạo.
+- Mỗi Chúa Nhật trong tháng một dòng, ngày tự sinh; ô trống hiện "-". Nút tháng ở đầu trang.
+- Gõ thẳng vào ô, rời ô (hoặc Enter) là lưu. Gõ tên bất kỳ, ghi được nhiều tên, có gợi ý người trong Ban lãnh đạo.
 - Người chỉ xem thấy chữ, không có ô nhập. Điện thoại: mỗi Chúa Nhật xếp dọc, có nhãn.

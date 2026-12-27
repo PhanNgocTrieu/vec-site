@@ -26,8 +26,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /**
  * Management → Schedule (spec 3.2, decision 74): every Sunday of a month, who is responsible
- * for what (preacher, interpreter, logistics, welcoming), then the title and scripture of the
- * sermon. sermons.view reads, sermons.manage types straight into the lists.
+ * for what (preacher, interpreter, logistics, welcoming). sermons.view reads, sermons.manage
+ * types straight into the list.
  */
 export default async function SermonsPage({
     searchParams,
@@ -46,9 +46,7 @@ export default async function SermonsPage({
     const [schedule, leaders] = await Promise.all([
         supabase
             .from("sermon_schedule")
-            .select(
-                "sunday, title, scripture, preacher, interpreter, logistics, welcoming",
-            )
+            .select("sunday, preacher, interpreter, logistics, welcoming")
             .in("sunday", sundays),
         canManage
             ? supabase
@@ -76,8 +74,6 @@ export default async function SermonsPage({
                 day: "numeric",
                 month: "numeric",
             }),
-            title: found?.title ?? "",
-            scripture: found?.scripture ?? "",
             preacher: found?.preacher ?? "",
             interpreter: found?.interpreter ?? "",
             logistics: found?.logistics ?? "",
@@ -122,30 +118,24 @@ export default async function SermonsPage({
                     </nav>
                 }
             />
-            {(["responsibility", "sermon"] as const).map((table) => (
-                <DataTableCard
-                    key={table}
-                    headingId={`schedule-${table}`}
-                    title={t("tableTitle", {
-                        table: t(`tables.${table}`),
-                        month:
-                            monthName.charAt(0).toUpperCase() +
-                            monthName.slice(1),
-                    })}
-                    // A new month starts with fresh rows.
-                    cards={
-                        <FreshForm>
-                            <SermonRows
-                                key={month}
-                                table={table}
-                                rows={rows}
-                                names={names}
-                                canManage={canManage}
-                            />
-                        </FreshForm>
-                    }
-                />
-            ))}
+            <DataTableCard
+                headingId="schedule-month"
+                title={t("tableTitle", {
+                    month:
+                        monthName.charAt(0).toUpperCase() + monthName.slice(1),
+                })}
+                // A new month starts with fresh rows.
+                cards={
+                    <FreshForm>
+                        <SermonRows
+                            key={month}
+                            rows={rows}
+                            names={names}
+                            canManage={canManage}
+                        />
+                    </FreshForm>
+                }
+            />
         </div>
     );
 }
