@@ -82,7 +82,7 @@
             "visit": "Visit Us",
             "contact": "Contact",
             "events": "Events",
-            "sermons": "Sermon schedule"
+            "sermons": "Schedule"
         },
         "breadcrumb": "Breadcrumb",
         "toastClose": "Close",
@@ -1964,25 +1964,32 @@
         }
     },
     "SermonSchedule": {
-        "title": "Sermon schedule",
-        "intro": "Who preaches each Sunday, with the title, the scripture and the interpreter.",
+        "title": "Schedule",
+        "intro": "Who is responsible for what each Sunday, and the title and scripture of the sermon.",
         "months": "Choose the month",
         "previous": "Previous month",
         "next": "Next month",
         "thisMonth": "This month",
         "cellLabel": "{field}, {day}",
         "fields": {
-            "sunday": "Sunday",
+            "sunday": "Sunday date",
             "title": "Title",
             "scripture": "Scripture",
-            "preacher": "PIC",
-            "interpreter": "Interpreter"
+            "preacher": "Preacher",
+            "interpreter": "Interpreter",
+            "logistics": "Logistics",
+            "welcoming": "Welcoming"
         },
         "errors": {
             "forbidden": "You cannot change this.",
             "invalid": "Something was not valid.",
             "failed": "Could not save. Try again."
-        }
+        },
+        "tables": {
+            "responsibility": "Responsibility",
+            "sermon": "Sermon"
+        },
+        "tableTitle": "{table} · {month}"
     },
     "OrgChart": {
         "title": "Org chart",

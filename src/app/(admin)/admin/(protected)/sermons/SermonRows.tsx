@@ -2,7 +2,9 @@
 
 import {
     BookOpen,
+    Boxes,
     CalendarDays,
+    HeartHandshake,
     Languages,
     Type,
     UserRound,
@@ -11,7 +13,12 @@ import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
-import { SERMON_MAX, type SermonField } from "@/lib/validation/sermons";
+import {
+    RESPONSIBILITY_FIELDS,
+    SERMON_FIELDS,
+    SERMON_MAX,
+    type SermonField,
+} from "@/lib/validation/sermons";
 import { saveSermonCell } from "./actions";
 
 export type SermonRowData = {
@@ -20,19 +27,39 @@ export type SermonRowData = {
     day: string;
 } & Record<SermonField, string>;
 
-const FIELDS: SermonField[] = ["title", "scripture", "preacher", "interpreter"];
 const ICONS = {
     title: Type,
     scripture: BookOpen,
     preacher: UserRound,
     interpreter: Languages,
+    logistics: Boxes,
+    welcoming: HeartHandshake,
 };
 
-const COLUMNS =
-    "lg:grid-cols-[8.5rem_minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)] lg:gap-0";
+/** The two tables of the page: their fields and column widths. */
+const TABLES = {
+    responsibility: {
+        fields: RESPONSIBILITY_FIELDS,
+        columns: "lg:grid-cols-[8.5rem_repeat(4,minmax(0,1fr))] lg:gap-0",
+    },
+    sermon: {
+        fields: SERMON_FIELDS,
+        columns: "lg:grid-cols-[8.5rem_minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-0",
+    },
+};
+type TableName = keyof typeof TABLES;
 const CELL = "lg:border-line lg:border-r lg:last:border-r-0 lg:p-1.5";
 
-function Row({ row, canManage }: { row: SermonRowData; canManage: boolean }) {
+function Row({
+    row,
+    table,
+    canManage,
+}: {
+    row: SermonRowData;
+    table: TableName;
+    canManage: boolean;
+}) {
+    const { fields, columns } = TABLES[table];
     const t = useTranslations("SermonSchedule");
     const [pending, startTransition] = useTransition();
     const [values, setValues] = useState(row);
@@ -56,7 +83,7 @@ function Row({ row, canManage }: { row: SermonRowData; canManage: boolean }) {
 
     return (
         <li data-sunday={row.sunday} aria-busy={pending}>
-            <div className={cn("grid gap-2 p-3 lg:p-0", COLUMNS)}>
+            <div className={cn("grid gap-2 p-3 lg:p-0", columns)}>
                 <p
                     className={cn(
                         "text-heading tabular font-semibold",
@@ -66,7 +93,7 @@ function Row({ row, canManage }: { row: SermonRowData; canManage: boolean }) {
                 >
                     {row.day}
                 </p>
-                {FIELDS.map((field) => (
+                {fields.map((field) => (
                     <div
                         key={field}
                         className={cn("flex min-w-0 flex-col gap-1", CELL)}
@@ -84,8 +111,7 @@ function Row({ row, canManage }: { row: SermonRowData; canManage: boolean }) {
                                     day: row.day,
                                 })}
                                 list={
-                                    field === "preacher" ||
-                                    field === "interpreter"
+                                    table === "responsibility"
                                         ? "people-suggestions"
                                         : undefined
                                 }
@@ -127,21 +153,24 @@ function Row({ row, canManage }: { row: SermonRowData; canManage: boolean }) {
 
 /**
  * The Sundays of a month, filled in cell by cell (sermons.manage); text only for readers.
- * `names` are suggestions for the preacher and the interpreter: any name can be typed.
+ * `names` are suggestions for the people responsible: any name can be typed.
  */
 export function SermonRows({
+    table,
     rows,
-    names,
+    names = [],
     canManage,
 }: {
+    table: TableName;
     rows: SermonRowData[];
-    names: string[];
+    names?: string[];
     canManage: boolean;
 }) {
     const t = useTranslations("SermonSchedule");
+    const { fields, columns } = TABLES[table];
     return (
         <div className="border-line border-t">
-            {canManage && (
+            {canManage && table === "responsibility" && (
                 <datalist id="people-suggestions">
                     {names.map((name) => (
                         <option key={name} value={name} />
@@ -152,10 +181,10 @@ export function SermonRows({
                 aria-hidden
                 className={cn(
                     "text-ink-muted border-line hidden border-b text-sm lg:grid",
-                    COLUMNS,
+                    columns,
                 )}
             >
-                {(["sunday", ...FIELDS] as const).map((field) => {
+                {(["sunday", ...fields] as const).map((field) => {
                     const Icon =
                         field === "sunday" ? CalendarDays : ICONS[field];
                     return (
@@ -175,7 +204,12 @@ export function SermonRows({
             </div>
             <ul className="divide-line divide-y">
                 {rows.map((row) => (
-                    <Row key={row.sunday} row={row} canManage={canManage} />
+                    <Row
+                        key={row.sunday}
+                        row={row}
+                        table={table}
+                        canManage={canManage}
+                    />
                 ))}
             </ul>
         </div>

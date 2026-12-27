@@ -82,7 +82,7 @@
             "visit": "Đến thăm",
             "contact": "Liên hệ",
             "events": "Sự kiện",
-            "sermons": "Lịch giảng"
+            "sermons": "Lịch phân công"
         },
         "breadcrumb": "Đường dẫn",
         "toastClose": "Đóng",
@@ -1964,8 +1964,8 @@
         }
     },
     "SermonSchedule": {
-        "title": "Lịch giảng",
-        "intro": "Mỗi Chúa Nhật: đề tài, phân đoạn Kinh Thánh, người giảng và người thông dịch.",
+        "title": "Lịch phân công",
+        "intro": "Mỗi Chúa Nhật ai phụ trách việc gì, cùng đề tài và phân đoạn Kinh Thánh của bài giảng.",
         "months": "Chọn tháng",
         "previous": "Tháng trước",
         "next": "Tháng sau",
@@ -1975,14 +1975,21 @@
             "sunday": "Chúa Nhật",
             "title": "Đề tài",
             "scripture": "Kinh Thánh",
-            "preacher": "PIC",
-            "interpreter": "Thông dịch"
+            "preacher": "Người giảng",
+            "interpreter": "Thông dịch",
+            "logistics": "Hậu cần",
+            "welcoming": "Chào đón"
         },
         "errors": {
             "forbidden": "Bạn không được thay đổi mục này.",
             "invalid": "Thông tin chưa hợp lệ.",
             "failed": "Không lưu được. Hãy thử lại."
-        }
+        },
+        "tables": {
+            "responsibility": "Phân công",
+            "sermon": "Bài giảng"
+        },
+        "tableTitle": "{table} · {month}"
     },
     "OrgChart": {
         "title": "Sơ đồ tổ chức",
