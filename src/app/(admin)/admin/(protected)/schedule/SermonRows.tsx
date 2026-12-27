@@ -5,6 +5,7 @@ import {
     CalendarDays,
     HeartHandshake,
     Languages,
+    Music,
     UserRound,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -25,13 +26,14 @@ export type SermonRowData = {
 } & Record<SermonField, string>;
 
 const ICONS = {
+    worship_leader: Music,
     preacher: UserRound,
     interpreter: Languages,
     logistics: Boxes,
     welcoming: HeartHandshake,
 };
 
-const COLUMNS = "lg:grid-cols-[8.5rem_repeat(4,minmax(0,1fr))] lg:gap-0";
+const COLUMNS = "lg:grid-cols-[8.5rem_repeat(5,minmax(0,1fr))] lg:gap-0";
 const CELL = "lg:border-line lg:border-r lg:last:border-r-0 lg:p-1.5";
 
 function Row({ row, canManage }: { row: SermonRowData; canManage: boolean }) {
@@ -88,7 +90,10 @@ function Row({ row, canManage }: { row: SermonRowData; canManage: boolean }) {
                                 list="people-suggestions"
                                 maxLength={SERMON_MAX[field]}
                                 placeholder="-"
-                                className="lg:hover:border-input lg:focus-visible:border-ring h-9 text-sm md:text-sm lg:border-transparent lg:bg-transparent lg:shadow-none dark:lg:bg-transparent"
+                                // Room for a full name: no space kept for the suggestions arrow (they
+                                // show while typing); the whole text on hover.
+                                title={values[field] || undefined}
+                                className="lg:hover:border-input lg:focus-visible:border-ring h-9 text-sm text-ellipsis md:text-sm lg:border-transparent lg:bg-transparent lg:px-1.5 lg:shadow-none dark:lg:bg-transparent [&::-webkit-calendar-picker-indicator]:hidden!"
                                 value={values[field]}
                                 onChange={(e) =>
                                     setValues((v) => ({
