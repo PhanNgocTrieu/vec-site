@@ -82,31 +82,40 @@ function Row({ row, canManage }: { row: SermonRowData; canManage: boolean }) {
                             {t(`fields.${field}`)}
                         </span>
                         {canManage ? (
-                            <Input
-                                aria-label={t("cellLabel", {
-                                    field: t(`fields.${field}`),
-                                    day: row.day,
-                                })}
-                                list="people-suggestions"
-                                maxLength={SERMON_MAX[field]}
-                                placeholder="-"
-                                // Room for a full name: no space kept for the suggestions arrow (they
-                                // show while typing); the whole text on hover.
-                                title={values[field] || undefined}
-                                className="lg:hover:border-input lg:focus-visible:border-ring h-9 text-sm text-ellipsis md:text-sm lg:border-transparent lg:bg-transparent lg:px-1.5 lg:shadow-none dark:lg:bg-transparent [&::-webkit-calendar-picker-indicator]:hidden!"
-                                value={values[field]}
-                                onChange={(e) =>
-                                    setValues((v) => ({
-                                        ...v,
-                                        [field]: e.target.value,
-                                    }))
-                                }
-                                onBlur={() => save(field)}
-                                onKeyDown={(e) => {
-                                    if (e.key === "Enter")
-                                        e.currentTarget.blur();
-                                }}
-                            />
+                            // The text wraps, so a long name shows in full; the field lies
+                            // over it and appears while typing.
+                            <div className="group relative">
+                                <span
+                                    aria-hidden
+                                    className={cn(
+                                        "border-input group-hover:border-input block min-h-9 rounded-md border px-3 py-1.5 text-sm break-words group-focus-within:invisible lg:border-transparent lg:px-1.5",
+                                        !values[field] && "text-ink-muted",
+                                    )}
+                                >
+                                    {values[field] || "-"}
+                                </span>
+                                <Input
+                                    aria-label={t("cellLabel", {
+                                        field: t(`fields.${field}`),
+                                        day: row.day,
+                                    })}
+                                    list="people-suggestions"
+                                    maxLength={SERMON_MAX[field]}
+                                    className="absolute inset-0 h-full text-sm opacity-0 focus:opacity-100 md:text-sm lg:px-1.5 [&::-webkit-calendar-picker-indicator]:hidden!"
+                                    value={values[field]}
+                                    onChange={(e) =>
+                                        setValues((v) => ({
+                                            ...v,
+                                            [field]: e.target.value,
+                                        }))
+                                    }
+                                    onBlur={() => save(field)}
+                                    onKeyDown={(e) => {
+                                        if (e.key === "Enter")
+                                            e.currentTarget.blur();
+                                    }}
+                                />
+                            </div>
                         ) : (
                             <p className="text-sm break-words lg:px-1.5 lg:py-1.5">
                                 {values[field] || "-"}
