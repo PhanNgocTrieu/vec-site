@@ -27,7 +27,7 @@ test("the schedule lists who does what each Sunday of a month, and is typed into
     clear();
     try {
         await signInAs(context, fakeUsers.deacon, baseURL!);
-        await page.goto(`/admin/sermons?month=${month}`);
+        await page.goto(`/admin/schedule?month=${month}`);
         const table = page.getByRole("region", {
             name: /^(Phân công|Responsibility)/,
         });
@@ -62,7 +62,11 @@ test("the schedule lists who does what each Sunday of a month, and is typed into
         // Staff read it, with nothing to type into.
         await context.clearCookies();
         await signInAs(context, fakeUsers.staffNoResponsibility, baseURL!);
+        // The old address still leads here, on the same month.
         await page.goto(`/admin/sermons?month=${month}`);
+        await expect(page).toHaveURL(
+            new RegExp(`/admin/schedule\\?month=${month}$`),
+        );
         await expect(rows.first()).toContainText("Fake Greeter");
         await expect(page.locator("[data-sunday] input")).toHaveCount(0);
     } finally {

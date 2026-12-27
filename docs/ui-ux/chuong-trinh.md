@@ -113,7 +113,7 @@ Bảng sửa trực tiếp, trình bày giống khung chương trình; không c�
 
 Ở **Chức năng → Loại chương trình** ([chuc-nang-va-cai-dat.md](chuc-nang-va-cai-dat.md)).
 
-## Lịch phân công (`/admin/sermons`, menu Quản lý → Schedule)
+## Lịch phân công (`/admin/schedule`, menu Quản lý → Schedule)
 
 Mọi người dùng admin xem; ban lãnh đạo (và Quản trị hệ thống) điền.
 
