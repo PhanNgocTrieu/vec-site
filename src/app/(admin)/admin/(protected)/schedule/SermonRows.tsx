@@ -1,17 +1,21 @@
 "use client";
 
 import {
-    BookOpen,
+    Boxes,
     CalendarDays,
+    HeartHandshake,
     Languages,
-    Type,
     UserRound,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
-import { SERMON_MAX, type SermonField } from "@/lib/validation/sermons";
+import {
+    SCHEDULE_FIELDS,
+    SERMON_MAX,
+    type SermonField,
+} from "@/lib/validation/sermons";
 import { saveSermonCell } from "./actions";
 
 export type SermonRowData = {
@@ -20,16 +24,14 @@ export type SermonRowData = {
     day: string;
 } & Record<SermonField, string>;
 
-const FIELDS: SermonField[] = ["title", "scripture", "preacher", "interpreter"];
 const ICONS = {
-    title: Type,
-    scripture: BookOpen,
     preacher: UserRound,
     interpreter: Languages,
+    logistics: Boxes,
+    welcoming: HeartHandshake,
 };
 
-const COLUMNS =
-    "lg:grid-cols-[8.5rem_minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)] lg:gap-0";
+const COLUMNS = "lg:grid-cols-[8.5rem_repeat(4,minmax(0,1fr))] lg:gap-0";
 const CELL = "lg:border-line lg:border-r lg:last:border-r-0 lg:p-1.5";
 
 function Row({ row, canManage }: { row: SermonRowData; canManage: boolean }) {
@@ -66,7 +68,7 @@ function Row({ row, canManage }: { row: SermonRowData; canManage: boolean }) {
                 >
                     {row.day}
                 </p>
-                {FIELDS.map((field) => (
+                {SCHEDULE_FIELDS.map((field) => (
                     <div
                         key={field}
                         className={cn("flex min-w-0 flex-col gap-1", CELL)}
@@ -83,12 +85,7 @@ function Row({ row, canManage }: { row: SermonRowData; canManage: boolean }) {
                                     field: t(`fields.${field}`),
                                     day: row.day,
                                 })}
-                                list={
-                                    field === "preacher" ||
-                                    field === "interpreter"
-                                        ? "people-suggestions"
-                                        : undefined
-                                }
+                                list="people-suggestions"
                                 maxLength={SERMON_MAX[field]}
                                 placeholder="-"
                                 className="lg:hover:border-input lg:focus-visible:border-ring h-9 text-sm md:text-sm lg:border-transparent lg:bg-transparent lg:shadow-none dark:lg:bg-transparent"
@@ -127,7 +124,7 @@ function Row({ row, canManage }: { row: SermonRowData; canManage: boolean }) {
 
 /**
  * The Sundays of a month, filled in cell by cell (sermons.manage); text only for readers.
- * `names` are suggestions for the preacher and the interpreter: any name can be typed.
+ * `names` are suggestions for the people responsible: any name can be typed.
  */
 export function SermonRows({
     rows,
@@ -155,7 +152,7 @@ export function SermonRows({
                     COLUMNS,
                 )}
             >
-                {(["sunday", ...FIELDS] as const).map((field) => {
+                {(["sunday", ...SCHEDULE_FIELDS] as const).map((field) => {
                     const Icon =
                         field === "sunday" ? CalendarDays : ICONS[field];
                     return (

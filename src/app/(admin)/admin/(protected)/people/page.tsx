@@ -25,6 +25,8 @@ import {
     type FilterSelect,
 } from "@/components/admin/people/PeopleFilterForm";
 import { Button } from "@/components/ui/button";
+import { SameEmailWarning } from "@/components/admin/people/SameEmailWarning";
+import { peopleWithSameEmail } from "@/lib/members/same-email";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { can, requirePermission } from "@/lib/auth/permissions";
 import {
@@ -39,6 +41,7 @@ import {
 } from "@/lib/members/filter";
 import { createClient } from "@/lib/supabase/server";
 import { ConfirmConsent } from "./ConfirmConsent";
+import { DeletePerson } from "./DeletePerson";
 import { cn } from "@/lib/utils";
 
 // Admin pages render per request (see the admin layout).
@@ -63,14 +66,14 @@ export default async function PeoplePage({
     return <PeopleList params={params} canAdd={can(user, "members.manage")} />;
 }
 
-const DONE = ["added"] as const;
+const DONE = ["added", "deleted"] as const;
 
 async function PeopleList({
     params,
     canAdd,
 }: {
     params: Record<string, string | string[] | undefined>;
-    /** members.manage: the add, export and confirm buttons. Editing opens from the profile. */
+    /** members.manage: the add, export, confirm and delete buttons, and the same-email warning. Editing opens from the profile. */
     canAdd: boolean;
 }) {
     const t = await getTranslations("Members");
@@ -97,7 +100,10 @@ async function PeopleList({
     const filters = parsePeopleFilters(params, {
         groups: groupList.map((g) => g.id),
     });
-    const result = await supabase.rpc("search_people", searchArgs(filters));
+    const [result, sameEmail] = await Promise.all([
+        supabase.rpc("search_people", searchArgs(filters)),
+        canAdd ? peopleWithSameEmail(supabase) : [],
+    ]);
     if (result.error) throw result.error;
     const people = result.data;
     const total = Number(people[0]?.total_count ?? 0);
@@ -147,6 +153,20 @@ async function PeopleList({
                 <ConfirmConsent id={p.id} name={p.full_name} />
             )}
         </div>
+    );
+
+    // Back to the same list; the page before when this was the last row of its page.
+    const listHref = peopleHref({
+        ...filters,
+        page: people.length === 1 && page > 1 ? page - 1 : filters.page,
+    });
+    const remove = (p: (typeof people)[number]) => (
+        <DeletePerson
+            icon
+            id={p.id}
+            name={p.full_name}
+            doneHref={`${listHref}${listHref.includes("?") ? "&" : "?"}done=deleted`}
+        />
     );
 
     const selects: FilterSelect[] = [
@@ -237,6 +257,8 @@ async function PeopleList({
                 />
             </Suspense>
 
+            <SameEmailWarning shared={sameEmail} />
+
             <section
                 aria-label={t("search")}
                 className="border-line bg-surface shadow-card rounded-card flex flex-col gap-3 border p-4"
@@ -323,6 +345,13 @@ async function PeopleList({
                                         {t(`columns.${col}`)}
                                     </TableHead>
                                 ))}
+                                {canAdd && (
+                                    <TableHead scope="col">
+                                        <span className="sr-only">
+                                            {t("columns.actions")}
+                                        </span>
+                                    </TableHead>
+                                )}
                             </TableRow>
                         </TableHeader>
                         <TableBody>
@@ -361,6 +390,9 @@ async function PeopleList({
                                     >
                                         {consent(p)}
                                     </TableCell>
+                                    {canAdd && (
+                                        <TableCell>{remove(p)}</TableCell>
+                                    )}
                                 </TableRow>
                             ))}
                         </TableBody>
@@ -405,6 +437,7 @@ async function PeopleList({
                                         </dt>
                                         <dd>{consent(p)}</dd>
                                     </dl>
+                                    {canAdd && remove(p)}
                                 </div>
                             </RowCard>
                         ))}

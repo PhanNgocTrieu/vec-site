@@ -21,7 +21,7 @@ const USERS = "/admin/users";
 const CELL_GROUPS = "/admin/cell-groups";
 const DEPARTMENTS = "/admin/departments";
 const PLANS = "/admin/plans";
-const SERMONS = "/admin/sermons";
+const SERMONS = "/admin/schedule";
 const FINANCE = "/admin/finance";
 const LEDGER = "/admin/finance";
 const REQUESTS = "/admin/invoices";
@@ -267,7 +267,7 @@ test("the menu is a sidebar on desktop and a drawer on mobile", async ({
             "Finance",
             "Departments",
             "Programs",
-            "Sermon schedule",
+            "Schedule",
             "Cell groups",
             "Documents",
         ]);

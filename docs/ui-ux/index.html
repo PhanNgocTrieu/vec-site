@@ -184,19 +184,23 @@
     W --&gt;|Bấm tên| P
     L --&gt;|Xuất Excel| X1["File tin-huu-ngày.xlsx"]
     L --&gt;|Bấm tên| P["Hồ sơ"]
+    L --&gt;|Thùng rác, hỏi lại| XO{"Gắn tài khoản admin?"}
+    P --&gt;|Xóa, hỏi lại| XO
+    XO --&gt;|Không| L3["Về danh sách: Đã xóa tín hữu"]
+    XO --&gt;|Có| XK["Không xóa, chỉ cách làm"]
     P --&gt;|Sửa| E["Trang Sửa"]
     E --&gt;|Lưu| P2["Về hồ sơ: Đã lưu"]
     E --&gt;|Người khác vừa sửa| X["Báo xung đột, giữ nội dung đã nhập, link tải lại"]
     P --&gt;|"[+] ở khung Cột mốc"| MS["Popup thêm cột mốc"]</pre>
 <h4 id="h18">Danh sách</h4>
-<ul><li>Cột: Họ tên, Điện thoại, Email, Nhóm, <strong>Trung tín</strong> (nhãn Có / Không, "—" khi chưa điền), <strong>Đồng ý</strong> (nhãn Đã xác nhận / Chưa xác nhận). Điện thoại: các cột thành dòng trong thẻ. Mặc định chỉ người <strong>đang sinh hoạt</strong>.</li><li><strong>Khung tìm</strong>, từ trên xuống: ô <strong>Tìm</strong> (tên, điện thoại, email; gõ không dấu được; tự tìm khi ngừng gõ) → năm ô lọc <strong>Nhóm, Đức tin, Sinh hoạt, Giới tính, Đồng ý</strong>, chọn là lọc ngay, ô đang lọc có nền vàng → hàng chữ cái <strong>Tất cả, A–Z</strong> theo chữ đầu của tên gọi (Nguyễn Văn An: A), chữ không có ai thì mờ → <strong>Bỏ lọc</strong> khi đang lọc. Điện thoại: các ô lọc gập sau nút <strong>Bộ lọc (số ô đang lọc)</strong>. Bộ lọc nằm trên địa chỉ trang (chia sẻ được, nút Back giữ bộ lọc). Phân trang.</li><li>Người quản lý thấy nút <strong>Xác nhận</strong> cạnh nhãn Chưa xác nhận: bấm là đổi thành Đã xác nhận với ngày hôm nay, không hỏi lại (bỏ được ở trang Sửa).</li><li>Đầu trang (người quản lý): nút <strong>Xuất Excel</strong> tải toàn bộ danh sách, không theo bộ lọc, cả người đã chuyển đi hay đã qua đời; nút <strong>Thêm người</strong>.</li><li>Mỗi tài khoản admin luôn có một người trong danh sách: trùng email thì gắn với người có sẵn, chưa có thì tự thêm (chỉ tên và email).</li></ul>
+<ul><li>Cột: Họ tên, Điện thoại, Email, Nhóm, <strong>Trung tín</strong> (nhãn Có / Không, "—" khi chưa điền), <strong>Đồng ý</strong> (nhãn Đã xác nhận / Chưa xác nhận). Điện thoại: các cột thành dòng trong thẻ. Mặc định chỉ người <strong>đang sinh hoạt</strong>.</li><li><strong>Khung tìm</strong>, từ trên xuống: ô <strong>Tìm</strong> (tên, điện thoại, email; gõ không dấu được; tự tìm khi ngừng gõ) → năm ô lọc <strong>Nhóm, Đức tin, Sinh hoạt, Giới tính, Đồng ý</strong>, chọn là lọc ngay, ô đang lọc có nền vàng → hàng chữ cái <strong>Tất cả, A–Z</strong> theo chữ đầu của tên gọi (Nguyễn Văn An: A), chữ không có ai thì mờ → <strong>Bỏ lọc</strong> khi đang lọc. Điện thoại: các ô lọc gập sau nút <strong>Bộ lọc (số ô đang lọc)</strong>. Bộ lọc nằm trên địa chỉ trang (chia sẻ được, nút Back giữ bộ lọc). Phân trang.</li><li>Người quản lý thấy nút <strong>Xác nhận</strong> cạnh nhãn Chưa xác nhận: bấm là đổi thành Đã xác nhận với ngày hôm nay, không hỏi lại (bỏ được ở trang Sửa).</li><li>Đầu trang (người quản lý): nút <strong>Xuất Excel</strong> tải toàn bộ danh sách, không theo bộ lọc, cả người đã chuyển đi hay đã qua đời; nút <strong>Thêm người</strong>.</li><li><strong>Cảnh báo chung email</strong> (người quản lý): khung vàng trên ô tìm khi có từ hai tín hữu cùng một email, ghi email và tên từng người (bấm để mở hồ sơ) để xem có bị nhập trùng không. Chỉ nhắc, không tự gộp hay xóa; người trong gia đình dùng chung email thì bỏ qua. Trang hồ sơ cũng hiện khung này, chỉ với email của người đó.</li><li>Mỗi tài khoản admin luôn có một người trong danh sách: trùng email thì gắn với người có sẵn, chưa có thì tự thêm (chỉ tên và email).</li></ul>
 <h4 id="h19">Thêm / sửa người (trang biểu mẫu)</h4>
 <p>Cùng 6 nhóm với khung Thông tin của hồ sơ, từ trên xuống: <strong>Thông tin cá nhân</strong> (Họ tên*, Tên gọi khác, Giới tính, Ngày sinh, Dân tộc, Hôn nhân, Ngày kết hôn) → <strong>Liên hệ</strong> (Điện thoại, Email) → <strong>Địa chỉ</strong> (Địa chỉ, Thôn, Xã, Huyện, Tỉnh) → <strong>Đời sống hội thánh</strong> (Đức tin*, Sinh hoạt, Báp-têm, Trung tín, Ngày tham gia Vision, Hội thánh trước đây) → <strong>Học vấn và công việc</strong> (Trường, Chuyên ngành, Nghề nghiệp) → <strong>Khác</strong> (Ghi chú, ô đồng ý cung cấp thông tin) → nút Lưu. Mỗi nhóm có tiêu đề và đường kẻ phía trên; hai cột trên máy tính, một cột trên điện thoại.</p>
 <p>Đổi Sinh hoạt sang "Đã chuyển đi / Đã qua đời" khi người đó còn trong nhóm: hiện lời nhắc tên các nhóm ngay trong nhóm Đời sống hội thánh (không tự gỡ).</p>
 <h4 id="h20">Hồ sơ (<code>/admin/people/[id]</code>)</h4>
 <p>Đầu trang: ảnh chữ cái, họ tên, nút <strong>Sửa</strong> (người quản lý). Rồi các khung:</p>
 <ol><li><strong>Thông tin</strong>: các trường chia thành nhóm (máy tính rộng: hai cột nhóm; điện thoại: một cột), ô trống hiện "-": - <strong>Thông tin cá nhân</strong>: tên gọi khác, giới tính, ngày sinh, dân tộc, hôn nhân, ngày kết hôn. - <strong>Liên hệ</strong>: điện thoại, email. - <strong>Địa chỉ</strong>: địa chỉ, thôn, xã, huyện, tỉnh. - <strong>Đời sống hội thánh</strong>: đức tin, sinh hoạt, báp-têm, trung tín, ngày tham gia Vision, hội thánh trước đây. - <strong>Học vấn và công việc</strong>: trường đại học/cao đẳng, chuyên ngành, nghề nghiệp. - <strong>Khác</strong>: ghi chú, xác nhận đồng ý, tài khoản admin.</li><li><strong>Cột mốc</strong>: danh sách (mới nhất trước; dòng không có ngày ở cuối). [+] mở popup: Cột mốc* (tự gõ), Ngày. Mỗi dòng [✎] (popup) và [Xóa]. Người chỉ xem không thấy nút.</li><li><strong>Tài khoản admin</strong> (Quản trị hệ thống, Quản trị viên phụ): gắn/gỡ một tài khoản admin vào hồ sơ. Danh sách chọn gồm các tài khoản chưa gắn với hồ sơ thật. Gắn xong, tài khoản lấy tên của người này và hồ sơ tạm của tài khoản mất đi; gỡ thì tài khoản có lại một hồ sơ tạm (tên, email).</li><li><strong>Nhóm</strong>: các nhóm đang tham gia và vai trò, bấm để mở nhóm.</li></ol>
-<p>Không xóa hồ sơ trên giao diện. Nhập danh sách Excel không có màn hình (lệnh <code>pnpm import:members</code>, <a href="../guides/nhap-danh-sach-tin-huu.md">hướng dẫn</a>).</p>
+<p><strong>Xóa hồ sơ</strong> (người quản lý): biểu tượng thùng rác ở cuối mỗi dòng danh sách và nút <strong>Xóa</strong> đầu trang hồ sơ, luôn hỏi lại và nói rõ những gì mất theo (cột mốc, các nhóm, Ban lãnh đạo, PIC) và những gì giữ lại (khoản dâng, chỉ bỏ tên). Xóa xong về danh sách, báo "Đã xóa tín hữu." Hồ sơ đang gắn tài khoản admin thì không xóa, dòng báo đỏ chỉ cách làm: gắn tài khoản sang hồ sơ kia, hoặc xóa người dùng trước. Nhập danh sách Excel không có màn hình (lệnh <code>pnpm import:members</code>, <a href="../guides/nhap-danh-sach-tin-huu.md">hướng dẫn</a>).</p>
 <h3 id="h21">Ban lãnh đạo (<code>/admin/leaders</code>, menu Quản lý)</h3>
 <p>Sơ đồ tổ chức theo <strong>chức vụ</strong> (không có tên người), dưới sơ đồ là danh sách người trong từng đơn vị. Thông tin tổ chức, không cấp quyền. Ai xem được tín hữu thì xem được.</p>
 <pre class="block"><code>Ban lãnh đạo            [Vai trò của từng khối] [Tải ảnh]
@@ -295,13 +299,14 @@ Khác: người có vai trò không thuộc khối nào (chỉ hiện khi có)</
 <ul><li>Cột: <strong>Công việc</strong>, <strong>Hạn</strong>, <strong>PIC</strong> (cùng ô gõ tên với khung chương trình), <strong>Trạng thái</strong>, <strong>Việc nhỏ</strong>, <strong>Ghi chú</strong> (vấn đề cần thảo luận), nút xóa. Ô trống hiện "-"; rời ô là lưu.</li><li>Nút <strong>+</strong> ở góc phải thêm ngay một dòng công việc trống.</li><li>Cột <strong>Việc nhỏ</strong>: số đã xong / tổng (bấm để xổ hoặc thu) và nút <strong>+</strong> thêm việc nhỏ ngay dưới công việc. Mỗi việc nhỏ: tên, giao cho tín hữu, trạng thái, nút xóa.</li><li><strong>Trạng thái</strong> (công việc và việc nhỏ dùng chung một ô chọn): Chưa làm / Đang làm / Xong. Trạng thái công việc <strong>không phụ thuộc</strong> việc nhỏ.</li><li>Xóa công việc, việc nhỏ có hỏi lại.</li><li>Người quản lý sửa mọi ô. PIC của công việc (tín hữu có tài khoản) sửa trạng thái, ghi chú, việc nhỏ của công việc mình. Người khác chỉ đọc.</li><li>Màn hẹp (dưới 1280px): mỗi ô có nhãn, xếp một hoặc hai cột.</li></ul>
 <h3 id="h30">Loại chương trình</h3>
 <p>Ở <strong>Chức năng → Loại chương trình</strong> (<a href="#f-chuc-nang-va-cai-dat">chuc-nang-va-cai-dat.md</a>).</p>
-<h3 id="h31">Lịch giảng (<code>/admin/sermons</code>, menu Quản lý)</h3>
+<h3 id="h31">Lịch phân công (<code>/admin/schedule</code>, menu Quản lý → Schedule)</h3>
 <p>Mọi người dùng admin xem; ban lãnh đạo (và Quản trị hệ thống) điền.</p>
-<pre class="block"><code>┌ Tháng 3 năm 2026                          [‹] [Tháng này] [›] ┐
-│ Chúa Nhật │ Đề tài │ Kinh Thánh │ PIC │ Thông dịch             │
-│ CN, 1/3   │ …      │ …          │ …   │ …                      │
+<pre class="block"><code>Lịch phân công                             [‹] [Tháng này] [›]
+┌ Phân công · Tháng 3 năm 2026 ────────────────────────────────┐
+│ Chúa Nhật │ Người giảng │ Thông dịch │ Hậu cần │ Chào đón     │
+│ CN, 1/3   │ …           │ …          │ …       │ …            │
 └───────────────────────────────────────────────────────────────┘</code></pre>
-<ul><li>Mỗi Chúa Nhật trong tháng một dòng, ngày tự sinh; ô trống hiện "-".</li><li>Gõ thẳng vào ô, rời ô (hoặc Enter) là lưu. PIC và Thông dịch gõ tên bất kỳ, có gợi ý người trong Ban lãnh đạo.</li><li>Người chỉ xem thấy chữ, không có ô nhập. Điện thoại: mỗi Chúa Nhật xếp dọc, có nhãn.</li></ul>
+<ul><li>Mỗi Chúa Nhật trong tháng một dòng, ngày tự sinh; ô trống hiện "-". Nút tháng ở đầu trang.</li><li>Gõ thẳng vào ô, rời ô (hoặc Enter) là lưu. Gõ tên bất kỳ, ghi được nhiều tên, có gợi ý người trong Ban lãnh đạo.</li><li>Người chỉ xem thấy chữ, không có ô nhập. Điện thoại: mỗi Chúa Nhật xếp dọc, có nhãn.</li></ul>
 </section>
 <section id="f-tai-chinh">
 <h2 class="file-title">Tài chính và Đề nghị chi</h2>
@@ -338,14 +343,17 @@ Khác: người có vai trò không thuộc khối nào (chỉ hiện khi có)</
 <h2 class="file-title">Ban ngành, Nhóm nhỏ, Tài liệu</h2>
 <h3 id="h38">Ban ngành (<code>/admin/departments</code>) và Nhóm nhỏ (<code>/admin/cell-groups</code>)</h3>
 <p>Quản lý: Ban lãnh đạo, Quản trị hệ thống. Xem: Leader, Staff. Ban ngành được thêm/đổi tên/xóa ở <strong>Chức năng → Danh mục ban ngành</strong>; nhóm nhỏ thêm ngay từ danh sách.</p>
+<p><strong>Danh sách là một bảng, mỗi ban ngành (nhóm nhỏ) một cột.</strong> Đầu cột: tên (bấm để mở trang nhóm), số thành viên, chữ đỏ "Chưa có Trưởng" khi thiếu. Dưới là tên từng thành viên, Trưởng và Phó đứng trước, có nhãn vai trò; bấm tên mở hồ sơ. Cuối cột, người quản lý có ô <strong>Thêm thành viên</strong>: gõ tên, chọn người, ô vai trò và nút thêm hiện ra. Nhiều nhóm thì bảng cuộn ngang. Điện thoại: mỗi nhóm một khối, xếp dọc. Bộ lọc "Đã lưu trữ" hiện các nhóm cũ dạng thẻ.</p>
 <pre class="mermaid">flowchart TD
-    L["Danh sách nhóm"] --&gt;|"Thêm nhóm (nhóm nhỏ)"| N["Trang thêm nhóm"] --&gt; G
+    L["Bảng: mỗi nhóm một cột"] --&gt;|"Thêm nhóm (nhóm nhỏ)"| N["Trang thêm nhóm"] --&gt; G
     L --&gt;|Bấm tên| G["Trang nhóm"]
+    L --&gt;|Ô cuối cột| A
     G --&gt;|Sửa| E["Trang sửa: tên, mô tả, giờ sinh hoạt"]
-    G --&gt;|Thêm thành viên| A["Tìm người → vai trò Trưởng/Phó/Thành viên"]
+    G --&gt;|Dòng cuối danh sách thành viên| A["Gõ tên → chọn người → vai trò Trưởng/Phó/Thành viên → Thêm vào nhóm"]
     G --&gt;|Gỡ, hỏi lại| F["Chuyển vào Thành viên trước đây"]
     G --&gt;|Lưu trữ khi hết thành viên| AR["Ẩn khỏi danh sách; bộ lọc Đã lưu trữ; Dùng lại"]</pre>
 <p>Trang nhóm: thông tin, số thành viên, Trưởng nhóm (cảnh báo khi chưa có), giờ sinh hoạt hằng tuần, danh sách thành viên và thành viên trước đây.</p>
+<p><strong>Thêm thành viên ngay trong danh sách</strong>: dòng cuối danh sách luôn có ô gõ tên (không dấu cũng được), ô vai trò và nút <strong>Thêm vào nhóm</strong>. Gõ tên thì gợi ý hiện ngay dưới ô; chọn bằng chuột hoặc phím mũi tên và Enter. Thêm xong, ô trống lại để thêm người tiếp theo. Người đã ở trong nhóm được ghi rõ và chỉ đổi vai trò. Không ai trùng tên: báo "Không tìm thấy ai có tên này". Người chỉ xem và nhóm đã lưu trữ không có dòng này.</p>
 <h3 id="h39">Tài liệu (<code>/admin/documents</code>)</h3>
 <p>Quản lý: Ban lãnh đạo, Quản trị hệ thống. Xem và tải về: mọi người có quyền xem.</p>
 <pre class="mermaid">flowchart LR

@@ -82,7 +82,7 @@
             "visit": "Đến thăm",
             "contact": "Liên hệ",
             "events": "Sự kiện",
-            "sermons": "Lịch giảng"
+            "sermons": "Lịch phân công"
         },
         "breadcrumb": "Đường dẫn",
         "toastClose": "Đóng",
@@ -299,7 +299,7 @@
             "anyFaith": "Mọi đức tin",
             "anyGender": "Mọi giới tính",
             "anyGroup": "Mọi nhóm",
-            "anyConsent": "Mọi trạng thái đồng ý"
+            "anyConsent": "Đồng ý: tất cả"
         },
         "faith": {
             "believer": "Tín hữu",
@@ -339,7 +339,8 @@
             "email": "Email",
             "groups": "Nhóm",
             "faithful": "Trung tín",
-            "consent": "Đồng ý"
+            "consent": "Đồng ý",
+            "actions": "Thao tác"
         },
         "empty": "Danh sách chưa có ai.",
         "emptyFiltered": "Không có ai khớp bộ lọc.",
@@ -358,7 +359,8 @@
         "reload": "Tải lại để xem bản mới nhất",
         "done": {
             "added": "Đã thêm người.",
-            "saved": "Đã lưu."
+            "saved": "Đã lưu.",
+            "deleted": "Đã xóa tín hữu."
         },
         "fields": {
             "fullName": "Họ tên",
@@ -477,6 +479,18 @@
         "letters": {
             "label": "Theo chữ cái đầu của tên",
             "hint": "Chữ cái đầu của tên gọi, tức chữ cuối trong họ tên (Nguyễn Văn An: chữ A)."
+        },
+        "sameEmail": {
+            "title": "Có tín hữu dùng chung email. Xem thử có ai bị nhập trùng không.",
+            "hint": "Người trong một gia đình có thể dùng chung email, khi đó không cần làm gì."
+        },
+        "delete": {
+            "button": "Xóa",
+            "cancel": "Hủy",
+            "label": "Xóa {name}",
+            "title": "Xóa {name}?",
+            "text": "Xóa hẳn hồ sơ, cột mốc, tên trong các nhóm và trong Ban lãnh đạo của người này. Công việc người này làm PIC sẽ không còn PIC. Khoản dâng vẫn giữ trong quỹ, chỉ bỏ tên người dâng.",
+            "hasAccount": "Hồ sơ này đang gắn với một tài khoản admin nên chưa xóa. Nếu người này còn một hồ sơ khác, mở hồ sơ đó và gắn tài khoản vào ở mục “Tài khoản admin”. Nếu không, xóa người dùng trước ở Cài đặt → Người dùng."
         }
     },
     "PersonPicker": {
@@ -524,11 +538,10 @@
         "saved": "Đã lưu.",
         "archivedNotice": "Nhóm này đã lưu trữ: không nhận thêm thành viên. Lịch sử vẫn giữ.",
         "archivedNoAdd": "Dùng lại nhóm để thêm người.",
-        "addMember": "Thêm người",
         "role": "Vai trò",
         "roleOf": "Vai trò của {name}",
         "addToGroup": "Thêm vào nhóm",
-        "alreadyIn": "(đã ở trong nhóm: sẽ đổi vai trò)",
+        "alreadyIn": "{name} đã ở trong nhóm: sẽ đổi vai trò.",
         "remove": "Gỡ",
         "removeLabel": "Gỡ {name} khỏi nhóm",
         "removeTitle": "Gỡ khỏi nhóm?",
@@ -579,10 +592,9 @@
         },
         "addInFunctions": "Thêm hoặc xoá ban ngành ở <link>Functions → Danh mục ban ngành</link>.",
         "addMemberButton": "Thêm thành viên",
-        "addMemberIntro": "Tìm người theo tên, rồi chọn vai trò trong nhóm.",
         "editInfo": "Sửa thông tin",
         "archiveHeading": "Lưu trữ",
-        "noMembersHint": "Thêm người đầu tiên bằng nút “Thêm thành viên” ở trên.",
+        "noMembersHint": "Gõ tên ở dưới để thêm người đầu tiên.",
         "sinceDate": "Từ {date}",
         "columns": {
             "member": "Thành viên",
@@ -594,7 +606,11 @@
             "memberCount": "Số thành viên",
             "leads": "Trưởng nhóm",
             "noDescription": "Chưa có mô tả."
-        }
+        },
+        "inGroup": "(đã ở trong nhóm)",
+        "memberAdded": "Đã thêm {name}.",
+        "addMemberPlaceholder": "Gõ tên để thêm người",
+        "addMemberTo": "Thêm thành viên vào {group}"
     },
     "AccountLink": {
         "linkedTo": "Đã gắn với tài khoản {name}.",
@@ -1948,8 +1964,8 @@
         }
     },
     "SermonSchedule": {
-        "title": "Lịch giảng",
-        "intro": "Mỗi Chúa Nhật: đề tài, phân đoạn Kinh Thánh, người giảng và người thông dịch.",
+        "title": "Lịch phân công",
+        "intro": "Mỗi Chúa Nhật ai phụ trách việc gì.",
         "months": "Chọn tháng",
         "previous": "Tháng trước",
         "next": "Tháng sau",
@@ -1957,16 +1973,17 @@
         "cellLabel": "{field}, {day}",
         "fields": {
             "sunday": "Chúa Nhật",
-            "title": "Đề tài",
-            "scripture": "Kinh Thánh",
-            "preacher": "PIC",
-            "interpreter": "Thông dịch"
+            "preacher": "Người giảng",
+            "interpreter": "Thông dịch",
+            "logistics": "Hậu cần",
+            "welcoming": "Chào đón"
         },
         "errors": {
             "forbidden": "Bạn không được thay đổi mục này.",
             "invalid": "Thông tin chưa hợp lệ.",
             "failed": "Không lưu được. Hãy thử lại."
-        }
+        },
+        "tableTitle": "Phân công · {month}"
     },
     "OrgChart": {
         "title": "Sơ đồ tổ chức",

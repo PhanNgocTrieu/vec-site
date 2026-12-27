@@ -1643,32 +1643,38 @@ export type Database = {
                     created_at: string;
                     id: string;
                     interpreter: string | null;
+                    logistics: string | null;
                     preacher: string | null;
                     scripture: string | null;
                     sunday: string;
                     title: string | null;
                     updated_at: string;
+                    welcoming: string | null;
                 };
                 ComputedFields: never;
                 Insert: {
                     created_at?: string;
                     id?: string;
                     interpreter?: string | null;
+                    logistics?: string | null;
                     preacher?: string | null;
                     scripture?: string | null;
                     sunday: string;
                     title?: string | null;
                     updated_at?: string;
+                    welcoming?: string | null;
                 };
                 Update: {
                     created_at?: string;
                     id?: string;
                     interpreter?: string | null;
+                    logistics?: string | null;
                     preacher?: string | null;
                     scripture?: string | null;
                     sunday?: string;
                     title?: string | null;
                     updated_at?: string;
+                    welcoming?: string | null;
                 };
                 Relationships: [];
             };

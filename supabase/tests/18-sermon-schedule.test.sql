@@ -1,7 +1,7 @@
 -- Sermon schedule (owner, 2026-12-25): every admin reads; who manages programs writes.
 -- Accounts: deacon …02 (sermons.manage), staff …04 (sermons.view only).
 begin;
-select plan(8);
+select plan(10);
 
 create function pg_temp.act_as(id text) returns void language sql as $$
     select set_config('request.jwt.claims', json_build_object('sub', id, 'role', 'authenticated')::text, true);
@@ -13,7 +13,7 @@ select lives_ok(
     $$insert into public.sermon_schedule (sunday, title) values ('2045-01-01', 'Fake title')$$,
     'Core Team fills a Sunday');
 select lives_ok(
-    $$update public.sermon_schedule set preacher = 'Fake preacher' where sunday = '2045-01-01'$$,
+    $$update public.sermon_schedule set preacher = 'Fake preacher', logistics = 'Fake One, Fake Two', welcoming = 'Fake Greeter' where sunday = '2045-01-01'$$,
     'and changes it');
 select throws_ok(
     $$insert into public.sermon_schedule (sunday) values ('2045-01-02')$$,
@@ -33,7 +33,14 @@ update public.sermon_schedule set title = 'Changed' where sunday = '2045-01-01';
 select is(
     (select title from public.sermon_schedule where sunday = '2045-01-01'),
     'Fake title', 'Staff cannot change');
+update public.sermon_schedule set welcoming = 'Changed' where sunday = '2045-01-01';
+select is(
+    (select concat_ws('|', logistics, welcoming) from public.sermon_schedule where sunday = '2045-01-01'),
+    'Fake One, Fake Two|Fake Greeter', 'Staff read logistics and welcoming, and cannot change them');
 reset role;
+select throws_ok(
+    $$update public.sermon_schedule set logistics = repeat('x', 201) where sunday = '2045-01-01'$$,
+    '23514', null, 'logistics is at most 200 characters');
 select ok(
     (select count(*) from audit.log where table_name = 'public.sermon_schedule') >= 2,
     'changes are in the audit log');

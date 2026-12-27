@@ -120,7 +120,8 @@ Mọi người dùng, mở bằng tên ở cuối menu hoặc thao tác nhanh tr
 - Hai người cùng sửa một hồ sơ: người lưu sau được báo "Có người khác đã sửa hồ sơ này…", nội dung đã nhập vẫn còn.
 - Quản trị hệ thống: mục **Tài khoản admin** trong hồ sơ để gắn/gỡ một tài khoản admin vào người này. Gắn xong tài khoản lấy tên của người này; hồ sơ tạm tạo từ tài khoản (chỉ tên và email) mất đi. Gỡ thì tài khoản có lại một hồ sơ tạm.
 - **Xuất Excel** (người sửa được tín hữu): tải toàn bộ danh sách, không theo bộ lọc, cả người đã chuyển đi hay đã qua đời; không có ghi chú riêng. Người chỉ xem không có nút này.
-- Không xoá hồ sơ trên giao diện.
+- **Xóa hồ sơ** (người sửa được tín hữu, mọi hồ sơ): thùng rác ở mỗi dòng danh sách hoặc nút **Xóa** trong hồ sơ, có hỏi lại. Mất theo: cột mốc, tên trong nhóm và Ban lãnh đạo, PIC của công việc. Khoản dâng giữ nguyên, chỉ bỏ tên người dâng. Hồ sơ đang gắn **tài khoản admin** thì không xóa được, có hướng dẫn.
+- **Cảnh báo chung email** (người quản lý): khi hai tín hữu trở lên có cùng email, đầu trang Tín hữu và trang hồ sơ của họ hiện khung vàng ghi email và tên từng người (bấm để mở) để xem có bị trùng không. Chỉ nhắc, không tự gộp hay xóa.
 
 ### 4.5 Ban lãnh đạo (Quản lý)
 
@@ -161,7 +162,8 @@ Tài chính là **một mục** trong menu (Quản lý → Tài chính). Các tr
 - **Ban ngành**: danh sách ban (Worship Team, Media Team…). Thêm, đổi tên, xoá ban ở **Chức năng → Danh mục ban ngành** (4.13).
 - **Nhóm nhỏ**: danh sách nhóm; **Thêm nhóm** (tên Việt/Anh, cần ít nhất một tên; mô tả).
 - Trang một nhóm/ban: thông tin, số thành viên, Trưởng nhóm, **giờ sinh hoạt** hằng tuần (thứ, giờ bắt đầu, kết thúc; để trống cả ba nếu không cố định; kết thúc phải sau bắt đầu).
-- **Thành viên**: Thêm thành viên (tìm người, chọn vai trò Trưởng/Phó/Thành viên; người đã ở trong nhóm thì đổi vai trò), **Gỡ** khỏi nhóm (có hỏi lại; lưu vào "Thành viên trước đây"). Một người ở bao nhiêu nhóm cũng được. Nhóm chưa có Trưởng có cảnh báo.
+- **Danh sách** ở cả hai trang là bảng, **mỗi ban ngành (nhóm nhỏ) một cột**: tên, số thành viên, "Chưa có Trưởng" nếu thiếu, rồi tên từng thành viên (Trưởng, Phó đứng trước). Người quản lý thêm thành viên ngay ở ô cuối mỗi cột. Điện thoại: mỗi nhóm một khối.
+- **Thành viên**: thêm ngay ở dòng cuối danh sách (gõ tên, chọn người trong gợi ý, chọn vai trò Trưởng/Phó/Thành viên, bấm **Thêm vào nhóm**; người đã ở trong nhóm thì đổi vai trò), **Gỡ** khỏi nhóm (có hỏi lại; lưu vào "Thành viên trước đây"). Một người ở bao nhiêu nhóm cũng được. Nhóm chưa có Trưởng có cảnh báo.
 - **Lưu trữ nhóm**: chỉ khi đã gỡ hết thành viên; nhóm lưu trữ không nhận thêm người, ẩn khỏi danh sách (xem ở bộ lọc "Đã lưu trữ"), **Dùng lại** được.
 
 ### 4.8 Chương trình (Programs, trước đây gọi là Kế hoạch; Quản lý)
@@ -245,6 +247,6 @@ Không ghi lỗi cho các phần sau:
 - Tốc độ tải trang (tối ưu sau), trừ khi một trang không mở được.
 - Các tính năng cũ đã bỏ: điểm danh, kế hoạch cũ theo từng nhóm (nay là Plans ở mục 4.8), thăm viếng, gia đình, cột mốc, sơ đồ tổ chức, ghi chú mục vụ, bình luận nhóm, đăng ký tham dự sự kiện, khoá sổ, kiểm đếm tiền dâng, member portal.
 
-## Lịch giảng (Quản lý → Sermon schedule)
+## Lịch phân công (Quản lý → Schedule)
 
-Xem theo tháng tại `/admin/sermons`: mỗi Chúa Nhật một dòng gồm ngày (tự sinh), Đề tài, Kinh Thánh, PIC, Thông dịch. Nút tháng trước, tháng này, tháng sau. Head Unit, Core Team Leader, Core Team, System admin và Sub-admin gõ thẳng vào ô, rời ô là lưu; PIC và Thông dịch gõ tự do, có gợi ý người trong Ban lãnh đạo. Leader và Staff chỉ xem.
+Xem theo tháng tại `/admin/schedule`, mỗi Chúa Nhật một dòng, ngày tự sinh. Bảng **Phân công** (Responsibility): Chúa Nhật, Người giảng, Thông dịch, Hậu cần, Chào đón. Nút tháng trước, tháng này, tháng sau. Head Unit, Core Team Leader, Core Team, System admin và Sub-admin gõ thẳng vào ô, rời ô là lưu; các ô tên gõ tự do, ghi được nhiều tên, có gợi ý người trong Ban lãnh đạo. Leader và Staff chỉ xem.

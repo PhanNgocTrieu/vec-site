@@ -113,17 +113,18 @@ Bảng sửa trực tiếp, trình bày giống khung chương trình; không c�
 
 Ở **Chức năng → Loại chương trình** ([chuc-nang-va-cai-dat.md](chuc-nang-va-cai-dat.md)).
 
-## Lịch giảng (`/admin/sermons`, menu Quản lý)
+## Lịch phân công (`/admin/schedule`, menu Quản lý → Schedule)
 
 Mọi người dùng admin xem; ban lãnh đạo (và Quản trị hệ thống) điền.
 
 ```
-┌ Tháng 3 năm 2026                          [‹] [Tháng này] [›] ┐
-│ Chúa Nhật │ Đề tài │ Kinh Thánh │ PIC │ Thông dịch             │
-│ CN, 1/3   │ …      │ …          │ …   │ …                      │
+Lịch phân công                             [‹] [Tháng này] [›]
+┌ Phân công · Tháng 3 năm 2026 ────────────────────────────────┐
+│ Chúa Nhật │ Người giảng │ Thông dịch │ Hậu cần │ Chào đón     │
+│ CN, 1/3   │ …           │ …          │ …       │ …            │
 └───────────────────────────────────────────────────────────────┘
 ```
 
-- Mỗi Chúa Nhật trong tháng một dòng, ngày tự sinh; ô trống hiện "-".
-- Gõ thẳng vào ô, rời ô (hoặc Enter) là lưu. PIC và Thông dịch gõ tên bất kỳ, có gợi ý người trong Ban lãnh đạo.
+- Mỗi Chúa Nhật trong tháng một dòng, ngày tự sinh; ô trống hiện "-". Nút tháng ở đầu trang.
+- Gõ thẳng vào ô, rời ô (hoặc Enter) là lưu. Gõ tên bất kỳ, ghi được nhiều tên, có gợi ý người trong Ban lãnh đạo.
 - Người chỉ xem thấy chữ, không có ô nhập. Điện thoại: mỗi Chúa Nhật xếp dọc, có nhãn.

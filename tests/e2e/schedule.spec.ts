@@ -6,7 +6,7 @@ import { signInAs } from "./helpers/supabase-session";
 
 test.skip(!process.env.SUPABASE_SECRET_KEY, "needs Supabase local");
 
-test("the sermon schedule lists the Sundays of a month and is typed into", async ({
+test("the schedule lists who does what each Sunday of a month, and is typed into", async ({
     page,
     context,
     baseURL,
@@ -15,7 +15,7 @@ test("the sermon schedule lists the Sundays of a month and is typed into", async
     const month = testInfo.project.name === "desktop" ? "2041-09" : "2041-12";
     const sundays = () =>
         queryLocal<{ row: string }>(
-            `select concat_ws('|', sunday, title, scripture, preacher, interpreter) as row
+            `select concat_ws('|', sunday, preacher, interpreter, logistics, welcoming) as row
              from public.sermon_schedule where to_char(sunday, 'YYYY-MM') = '${month}'
              order by sunday`,
         ).map((r) => r.row);
@@ -27,32 +27,47 @@ test("the sermon schedule lists the Sundays of a month and is typed into", async
     clear();
     try {
         await signInAs(context, fakeUsers.deacon, baseURL!);
-        await page.goto(`/admin/sermons?month=${month}`);
-        const rows = page.locator("[data-sunday]");
+        await page.goto(`/admin/schedule?month=${month}`);
+        const table = page.getByRole("region", {
+            name: /^(Phân công|Responsibility)/,
+        });
+        const rows = table.locator("[data-sunday]");
         await expect(rows).toHaveCount(5);
         await hydrated(page, "[data-sunday] input");
-        const first = rows.first().locator("input");
-        await first.nth(0).fill("Fake sermon");
-        await first.nth(1).fill("Fake 1:1");
-        await first.nth(2).fill("Fake Guest");
-        await first.nth(3).fill("Fake Interpreter");
-        await first.nth(3).blur();
         const day = `${month}-01`;
+        // The columns in the order the owner gave.
+        const typed = {
+            "Người giảng": "Fake Guest",
+            "Thông dịch": "Fake Interpreter",
+            "Hậu cần": "Fake One, Fake Two",
+            "Chào đón": "Fake Greeter",
+        };
+        const cells = rows.first().getByRole("combobox");
+        await expect(cells).toHaveCount(4);
+        for (const [i, [field, value]] of Object.entries(typed).entries()) {
+            await expect(cells.nth(i)).toHaveAccessibleName(
+                new RegExp(`^${field}, `),
+            );
+            await cells.nth(i).fill(value);
+        }
+        await cells.last().blur();
         await expect
             .poll(sundays)
             .toEqual([
-                `${day}|Fake sermon|Fake 1:1|Fake Guest|Fake Interpreter`,
+                `${day}|Fake Guest|Fake Interpreter|Fake One, Fake Two|Fake Greeter`,
             ]);
         await page.reload();
-        await expect(rows.first().locator("input").first()).toHaveValue(
-            "Fake sermon",
-        );
+        await expect(cells.nth(2)).toHaveValue("Fake One, Fake Two");
 
         // Staff read it, with nothing to type into.
         await context.clearCookies();
         await signInAs(context, fakeUsers.staffNoResponsibility, baseURL!);
+        // The old address still leads here, on the same month.
         await page.goto(`/admin/sermons?month=${month}`);
-        await expect(rows.first()).toContainText("Fake Guest");
+        await expect(page).toHaveURL(
+            new RegExp(`/admin/schedule\\?month=${month}$`),
+        );
+        await expect(rows.first()).toContainText("Fake Greeter");
         await expect(page.locator("[data-sunday] input")).toHaveCount(0);
     } finally {
         clear();

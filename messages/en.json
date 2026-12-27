@@ -82,7 +82,7 @@
             "visit": "Visit Us",
             "contact": "Contact",
             "events": "Events",
-            "sermons": "Sermon schedule"
+            "sermons": "Schedule"
         },
         "breadcrumb": "Breadcrumb",
         "toastClose": "Close",
@@ -339,7 +339,8 @@
             "email": "Email",
             "groups": "Groups",
             "faithful": "Faithful",
-            "consent": "Consent"
+            "consent": "Consent",
+            "actions": "Actions"
         },
         "empty": "No one is in this list yet.",
         "emptyFiltered": "No one matches these filters.",
@@ -358,7 +359,8 @@
         "reload": "Reload to see the latest version",
         "done": {
             "added": "Person added.",
-            "saved": "Saved."
+            "saved": "Saved.",
+            "deleted": "Person deleted."
         },
         "fields": {
             "fullName": "Full name",
@@ -477,6 +479,18 @@
         "letters": {
             "label": "By first letter",
             "hint": "The letter is the first one of the last word of the name (Nguyễn Văn An: A)."
+        },
+        "sameEmail": {
+            "title": "Some members share an email. Check whether someone was entered twice.",
+            "hint": "People of one family may share an email: then there is nothing to do."
+        },
+        "delete": {
+            "button": "Delete",
+            "cancel": "Cancel",
+            "label": "Delete {name}",
+            "title": "Delete {name}?",
+            "text": "Their record, milestones, groups and place in the Leader team are deleted for good. Tasks they are PIC of have no PIC any more. Donations stay in the funds, without the donor's name.",
+            "hasAccount": "This record is linked to an admin account, so it was not deleted. If the person has another record, open that one and link the account to it under “Admin account”. Otherwise remove the user first in Settings → Users."
         }
     },
     "PersonPicker": {
@@ -524,11 +538,10 @@
         "saved": "Saved.",
         "archivedNotice": "This group is archived: it takes no new members. Its history stays.",
         "archivedNoAdd": "Use the group again to add people.",
-        "addMember": "Add a person",
         "role": "Role",
         "roleOf": "Role of {name}",
         "addToGroup": "Add to group",
-        "alreadyIn": "(already in this group: their role will change)",
+        "alreadyIn": "{name} is already in this group: their role will change.",
         "remove": "Remove",
         "removeLabel": "Remove {name} from the group",
         "removeTitle": "Remove from group?",
@@ -579,10 +592,9 @@
         },
         "addInFunctions": "Add or delete departments in <link>Functions → Department list</link>.",
         "addMemberButton": "Add member",
-        "addMemberIntro": "Find the person by name, then choose their role in the group.",
         "editInfo": "Edit information",
         "archiveHeading": "Archive",
-        "noMembersHint": "Add the first one with “Add member” at the top.",
+        "noMembersHint": "Type a name below to add the first one.",
         "sinceDate": "Since {date}",
         "columns": {
             "member": "Member",
@@ -594,7 +606,11 @@
             "memberCount": "Members",
             "leads": "Lead",
             "noDescription": "No description yet."
-        }
+        },
+        "inGroup": "(already in this group)",
+        "memberAdded": "{name} was added.",
+        "addMemberPlaceholder": "Type a name to add someone",
+        "addMemberTo": "Add a member to {group}"
     },
     "AccountLink": {
         "linkedTo": "Linked to the account {name}.",
@@ -1948,25 +1964,26 @@
         }
     },
     "SermonSchedule": {
-        "title": "Sermon schedule",
-        "intro": "Who preaches each Sunday, with the title, the scripture and the interpreter.",
+        "title": "Schedule",
+        "intro": "Who is responsible for what each Sunday.",
         "months": "Choose the month",
         "previous": "Previous month",
         "next": "Next month",
         "thisMonth": "This month",
         "cellLabel": "{field}, {day}",
         "fields": {
-            "sunday": "Sunday",
-            "title": "Title",
-            "scripture": "Scripture",
-            "preacher": "PIC",
-            "interpreter": "Interpreter"
+            "sunday": "Sunday date",
+            "preacher": "Preacher",
+            "interpreter": "Interpreter",
+            "logistics": "Logistics",
+            "welcoming": "Welcoming"
         },
         "errors": {
             "forbidden": "You cannot change this.",
             "invalid": "Something was not valid.",
             "failed": "Could not save. Try again."
-        }
+        },
+        "tableTitle": "Responsibility · {month}"
     },
     "OrgChart": {
         "title": "Org chart",
