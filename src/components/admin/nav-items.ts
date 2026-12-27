@@ -101,7 +101,7 @@ export const NAV_ITEMS: readonly (NavItem & {
     },
     {
         key: "sermons",
-        href: "/admin/sermons",
+        href: "/admin/schedule",
         section: "management",
         permission: "sermons.view",
     },
