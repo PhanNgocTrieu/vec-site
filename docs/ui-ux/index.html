@@ -184,6 +184,10 @@
     W --&gt;|Bấm tên| P
     L --&gt;|Xuất Excel| X1["File tin-huu-ngày.xlsx"]
     L --&gt;|Bấm tên| P["Hồ sơ"]
+    L --&gt;|Thùng rác, hỏi lại| XO{"Gắn tài khoản admin?"}
+    P --&gt;|Xóa, hỏi lại| XO
+    XO --&gt;|Không| L3["Về danh sách: Đã xóa tín hữu"]
+    XO --&gt;|Có| XK["Không xóa, chỉ cách làm"]
     P --&gt;|Sửa| E["Trang Sửa"]
     E --&gt;|Lưu| P2["Về hồ sơ: Đã lưu"]
     E --&gt;|Người khác vừa sửa| X["Báo xung đột, giữ nội dung đã nhập, link tải lại"]
@@ -196,7 +200,7 @@
 <h4 id="h20">Hồ sơ (<code>/admin/people/[id]</code>)</h4>
 <p>Đầu trang: ảnh chữ cái, họ tên, nút <strong>Sửa</strong> (người quản lý). Rồi các khung:</p>
 <ol><li><strong>Thông tin</strong>: các trường chia thành nhóm (máy tính rộng: hai cột nhóm; điện thoại: một cột), ô trống hiện "-": - <strong>Thông tin cá nhân</strong>: tên gọi khác, giới tính, ngày sinh, dân tộc, hôn nhân, ngày kết hôn. - <strong>Liên hệ</strong>: điện thoại, email. - <strong>Địa chỉ</strong>: địa chỉ, thôn, xã, huyện, tỉnh. - <strong>Đời sống hội thánh</strong>: đức tin, sinh hoạt, báp-têm, trung tín, ngày tham gia Vision, hội thánh trước đây. - <strong>Học vấn và công việc</strong>: trường đại học/cao đẳng, chuyên ngành, nghề nghiệp. - <strong>Khác</strong>: ghi chú, xác nhận đồng ý, tài khoản admin.</li><li><strong>Cột mốc</strong>: danh sách (mới nhất trước; dòng không có ngày ở cuối). [+] mở popup: Cột mốc* (tự gõ), Ngày. Mỗi dòng [✎] (popup) và [Xóa]. Người chỉ xem không thấy nút.</li><li><strong>Tài khoản admin</strong> (Quản trị hệ thống, Quản trị viên phụ): gắn/gỡ một tài khoản admin vào hồ sơ. Danh sách chọn gồm các tài khoản chưa gắn với hồ sơ thật. Gắn xong, tài khoản lấy tên của người này và hồ sơ tạm của tài khoản mất đi; gỡ thì tài khoản có lại một hồ sơ tạm (tên, email).</li><li><strong>Nhóm</strong>: các nhóm đang tham gia và vai trò, bấm để mở nhóm.</li></ol>
-<p>Không xóa hồ sơ trên giao diện. Nhập danh sách Excel không có màn hình (lệnh <code>pnpm import:members</code>, <a href="../guides/nhap-danh-sach-tin-huu.md">hướng dẫn</a>).</p>
+<p><strong>Xóa hồ sơ</strong> (người quản lý): biểu tượng thùng rác ở cuối mỗi dòng danh sách và nút <strong>Xóa</strong> đầu trang hồ sơ, luôn hỏi lại và nói rõ những gì mất theo (cột mốc, các nhóm, Ban lãnh đạo, PIC) và những gì giữ lại (khoản dâng, chỉ bỏ tên). Xóa xong về danh sách, báo "Đã xóa tín hữu." Hồ sơ đang gắn tài khoản admin thì không xóa, dòng báo đỏ chỉ cách làm: gắn tài khoản sang hồ sơ kia, hoặc xóa người dùng trước. Nhập danh sách Excel không có màn hình (lệnh <code>pnpm import:members</code>, <a href="../guides/nhap-danh-sach-tin-huu.md">hướng dẫn</a>).</p>
 <h3 id="h21">Ban lãnh đạo (<code>/admin/leaders</code>, menu Quản lý)</h3>
 <p>Sơ đồ tổ chức theo <strong>chức vụ</strong> (không có tên người), dưới sơ đồ là danh sách người trong từng đơn vị. Thông tin tổ chức, không cấp quyền. Ai xem được tín hữu thì xem được.</p>
 <pre class="block"><code>Ban lãnh đạo            [Vai trò của từng khối] [Tải ảnh]
