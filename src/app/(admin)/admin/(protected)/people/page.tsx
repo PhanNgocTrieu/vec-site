@@ -25,6 +25,8 @@ import {
     type FilterSelect,
 } from "@/components/admin/people/PeopleFilterForm";
 import { Button } from "@/components/ui/button";
+import { SameEmailWarning } from "@/components/admin/people/SameEmailWarning";
+import { peopleWithSameEmail } from "@/lib/members/same-email";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { can, requirePermission } from "@/lib/auth/permissions";
 import {
@@ -70,7 +72,7 @@ async function PeopleList({
     canAdd,
 }: {
     params: Record<string, string | string[] | undefined>;
-    /** members.manage: the add, export and confirm buttons. Editing opens from the profile. */
+    /** members.manage: the add, export and confirm buttons, and the same-email warning. Editing opens from the profile. */
     canAdd: boolean;
 }) {
     const t = await getTranslations("Members");
@@ -97,7 +99,10 @@ async function PeopleList({
     const filters = parsePeopleFilters(params, {
         groups: groupList.map((g) => g.id),
     });
-    const result = await supabase.rpc("search_people", searchArgs(filters));
+    const [result, sameEmail] = await Promise.all([
+        supabase.rpc("search_people", searchArgs(filters)),
+        canAdd ? peopleWithSameEmail(supabase) : [],
+    ]);
     if (result.error) throw result.error;
     const people = result.data;
     const total = Number(people[0]?.total_count ?? 0);
@@ -236,6 +241,8 @@ async function PeopleList({
                     )}
                 />
             </Suspense>
+
+            <SameEmailWarning shared={sameEmail} />
 
             <section
                 aria-label={t("search")}

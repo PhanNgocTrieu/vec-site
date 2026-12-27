@@ -449,6 +449,7 @@ Lưu ý thêm mục Documents bao gồm 2 cái:
 69. **Trưởng của từng đơn vị**: mỗi ban ngành, nhóm nhỏ đặt một hoặc nhiều trưởng bằng ngôi sao trong danh sách; Core Team chỉ một; Head Unit không đặt trưởng. Chuyển sang ban/nhóm khác thì thôi làm trưởng. Chỉ là thông tin tổ chức, không đổi quyền và không đổi vai trò trong danh sách thành viên của nhóm.
 70. **Thêm thành viên ban ngành và nhóm nhỏ ngay trong danh sách**: dòng cuối danh sách thành viên có ô gõ tên, vai trò và nút thêm; bỏ nút ở đầu trang và ngăn bên phải.
 71. **Trang Departments và Cell groups là một bảng thành viên**: mỗi ban ngành (nhóm nhỏ) là một cột, thành viên ở dưới, thêm người ngay ở cuối cột. Thay các thẻ nhóm; nhóm đã lưu trữ vẫn là thẻ.
+72. **Cảnh báo tín hữu chung email**: người sửa được tín hữu thấy cảnh báo ở Members và ở hồ sơ khi hai người trở lên có cùng email, để tự xem có bị trùng không. Hệ thống không tự gộp hay xóa.
 
 ### Chốt 2026-12-24
 

@@ -26,6 +26,7 @@ flowchart TD
 - **Khung tìm**, từ trên xuống: ô **Tìm** (tên, điện thoại, email; gõ không dấu được; tự tìm khi ngừng gõ) → năm ô lọc **Nhóm, Đức tin, Sinh hoạt, Giới tính, Đồng ý**, chọn là lọc ngay, ô đang lọc có nền vàng → hàng chữ cái **Tất cả, A–Z** theo chữ đầu của tên gọi (Nguyễn Văn An: A), chữ không có ai thì mờ → **Bỏ lọc** khi đang lọc. Điện thoại: các ô lọc gập sau nút **Bộ lọc (số ô đang lọc)**. Bộ lọc nằm trên địa chỉ trang (chia sẻ được, nút Back giữ bộ lọc). Phân trang.
 - Người quản lý thấy nút **Xác nhận** cạnh nhãn Chưa xác nhận: bấm là đổi thành Đã xác nhận với ngày hôm nay, không hỏi lại (bỏ được ở trang Sửa).
 - Đầu trang (người quản lý): nút **Xuất Excel** tải toàn bộ danh sách, không theo bộ lọc, cả người đã chuyển đi hay đã qua đời; nút **Thêm người**.
+- **Cảnh báo chung email** (người quản lý): khung vàng trên ô tìm khi có từ hai tín hữu cùng một email, ghi email và tên từng người (bấm để mở hồ sơ) để xem có bị nhập trùng không. Chỉ nhắc, không tự gộp hay xóa; người trong gia đình dùng chung email thì bỏ qua. Trang hồ sơ cũng hiện khung này, chỉ với email của người đó.
 - Mỗi tài khoản admin luôn có một người trong danh sách: trùng email thì gắn với người có sẵn, chưa có thì tự thêm (chỉ tên và email).
 
 ### Thêm / sửa người (trang biểu mẫu)

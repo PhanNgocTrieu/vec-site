@@ -6,6 +6,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
+import { SameEmailWarning } from "@/components/admin/people/SameEmailWarning";
+import { peopleWithSameEmail } from "@/lib/members/same-email";
 import { can, requirePermission } from "@/lib/auth/permissions";
 import { createClient } from "@/lib/supabase/server";
 import { AccountLink } from "./AccountLink";
@@ -78,6 +80,8 @@ export default async function PersonPage({
     if (!person.data) notFound();
     if (groups.error) throw groups.error;
     const p = person.data;
+    const sameEmail =
+        canEdit && p.email ? await peopleWithSameEmail(supabase, p.email) : [];
 
     const date = (value: string) =>
         // Noon UTC: the same calendar day in Vietnam whatever the server's zone.
@@ -216,6 +220,8 @@ export default async function PersonPage({
                     {t("done.saved")}
                 </p>
             )}
+
+            <SameEmailWarning shared={sameEmail} currentId={p.id} />
 
             <section
                 aria-labelledby="info"
