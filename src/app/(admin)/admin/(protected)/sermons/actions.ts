@@ -23,8 +23,6 @@ export async function saveSermonCell(
     const { error } = await supabase.from("sermon_schedule").upsert(
         {
             sunday: v.sunday,
-            title: v.field === "title" ? cell : undefined,
-            scripture: v.field === "scripture" ? cell : undefined,
             preacher: v.field === "preacher" ? cell : undefined,
             interpreter: v.field === "interpreter" ? cell : undefined,
             logistics: v.field === "logistics" ? cell : undefined,

@@ -1965,7 +1965,7 @@
     },
     "SermonSchedule": {
         "title": "Lịch phân công",
-        "intro": "Mỗi Chúa Nhật ai phụ trách việc gì, cùng đề tài và phân đoạn Kinh Thánh của bài giảng.",
+        "intro": "Mỗi Chúa Nhật ai phụ trách việc gì.",
         "months": "Chọn tháng",
         "previous": "Tháng trước",
         "next": "Tháng sau",
@@ -1973,8 +1973,6 @@
         "cellLabel": "{field}, {day}",
         "fields": {
             "sunday": "Chúa Nhật",
-            "title": "Đề tài",
-            "scripture": "Kinh Thánh",
             "preacher": "Người giảng",
             "interpreter": "Thông dịch",
             "logistics": "Hậu cần",
@@ -1985,11 +1983,7 @@
             "invalid": "Thông tin chưa hợp lệ.",
             "failed": "Không lưu được. Hãy thử lại."
         },
-        "tables": {
-            "responsibility": "Phân công",
-            "sermon": "Bài giảng"
-        },
-        "tableTitle": "{table} · {month}"
+        "tableTitle": "Phân công · {month}"
     },
     "OrgChart": {
         "title": "Sơ đồ tổ chức",

@@ -1965,7 +1965,7 @@
     },
     "SermonSchedule": {
         "title": "Schedule",
-        "intro": "Who is responsible for what each Sunday, and the title and scripture of the sermon.",
+        "intro": "Who is responsible for what each Sunday.",
         "months": "Choose the month",
         "previous": "Previous month",
         "next": "Next month",
@@ -1973,8 +1973,6 @@
         "cellLabel": "{field}, {day}",
         "fields": {
             "sunday": "Sunday date",
-            "title": "Title",
-            "scripture": "Scripture",
             "preacher": "Preacher",
             "interpreter": "Interpreter",
             "logistics": "Logistics",
@@ -1985,11 +1983,7 @@
             "invalid": "Something was not valid.",
             "failed": "Could not save. Try again."
         },
-        "tables": {
-            "responsibility": "Responsibility",
-            "sermon": "Sermon"
-        },
-        "tableTitle": "{table} · {month}"
+        "tableTitle": "Responsibility · {month}"
     },
     "OrgChart": {
         "title": "Org chart",
