@@ -23,7 +23,7 @@ function addPerson(name: string): string {
 async function addToGroup(page: Page, name: string, role: string) {
     const add = page
         .getByRole("region", { name: /^Members/ })
-        .getByRole("form", { name: "Add member" });
+        .getByRole("form", { name: /^Add a member to/ });
     await add.getByLabel("Find a person by name").fill(name);
     await add.getByRole("option", { name }).click();
     await add.getByLabel("Role").selectOption({ label: role });
@@ -66,9 +66,13 @@ test("the Head Unit creates a cell group, adds a lead and a member, and archives
 
         // The list: lead, count; Cell groups and Departments are separate lists.
         await page.goto("/admin/cell-groups");
-        const row = page.locator("[data-group]").filter({ hasText: group });
-        await expect(row).toContainText("2 members");
-        await expect(row).toContainText(`Lead: Fake T012 Lead ${tag}`);
+        const table = page.getByRole("table", { name: "Cell groups" });
+        await expect(
+            table.getByRole("columnheader", { name: `${group} 2 members` }),
+        ).toBeVisible();
+        await expect(
+            table.getByRole("cell", { name: `Fake T012 Lead ${tag} Lead` }),
+        ).toBeVisible();
         await page.goto("/admin/departments");
         await expect(page.getByText(group)).toHaveCount(0);
 
@@ -116,7 +120,7 @@ test("the Head Unit creates a cell group, adds a lead and a member, and archives
         ).toBeVisible();
         // Archived: nobody can be added, and it leaves the list.
         await expect(
-            page.getByRole("form", { name: "Add member" }),
+            page.getByRole("form", { name: /^Add a member to/ }),
         ).toHaveCount(0);
         await page.goto("/admin/cell-groups");
         await expect(page.getByText(group)).toHaveCount(0);
@@ -147,6 +151,9 @@ test("Staff view groups but do not change them", async ({
         await expect(page.getByRole("link", { name: "Add group" })).toHaveCount(
             0,
         );
+        // The columns show the people, without the field to add one.
+        await expect(page.getByRole("columnheader").first()).toBeVisible();
+        await expect(page.getByRole("combobox")).toHaveCount(0);
     }
     // The department list in Functions: read only.
     await page.goto("/admin/functions/departments");
@@ -166,7 +173,7 @@ test("Staff view groups but do not change them", async ({
             page.getByRole("region", { name: "Information" }),
         ).toBeVisible();
         await expect(
-            page.getByRole("form", { name: "Add member" }),
+            page.getByRole("form", { name: /^Add a member to/ }),
         ).toHaveCount(0);
         await expect(
             page.getByRole("link", { name: "Edit information" }),
@@ -193,7 +200,7 @@ test("a person may be in any number of cell groups", async ({
         await page.goto(`/admin/groups/${HAI_CHAU}`);
         await addToGroup(page, name, "Member");
         // Again, with the keyboard only: already in, so only the role changes.
-        const add = page.getByRole("form", { name: "Add member" });
+        const add = page.getByRole("form", { name: /^Add a member to/ });
         await add.getByLabel("Find a person by name").fill(name);
         await expect(add.getByRole("option", { name })).toContainText(
             "(already in this group)",
@@ -224,6 +231,66 @@ test("a person may be in any number of cell groups", async ({
                 `select count(*)::int as n from public.group_members where person_id = '${person}' and ended_on is null`,
             )[0].n,
         ).toBe(2);
+    } finally {
+        queryLocal(
+            `delete from public.people where id = '${person}' returning id`,
+        );
+    }
+});
+
+test("the lists show one column per group, and people are added at its foot", async ({
+    page,
+    context,
+    baseURL,
+}) => {
+    const name = `Fake column ${tag}`;
+    const person = addPerson(name);
+    const media = queryLocal<{ id: string }>(
+        "select id from public.groups where name_en = 'Media Team'",
+    )[0].id;
+    /** Adds through the field of one column; the name then shows in that column only. */
+    async function addInColumn(group: string) {
+        const table = page.getByRole("table");
+        const form = page.getByRole("form", {
+            name: `Add a member to ${group}`,
+        });
+        await expect(form.getByLabel("Role")).toHaveCount(0);
+        await form.getByLabel("Find a person by name").fill(name);
+        await form.getByRole("option", { name }).click();
+        await form.getByLabel("Role").selectOption({ label: "Deputy" });
+        await form.getByRole("button", { name: "Add to group" }).click();
+        await expect(form.getByRole("status")).toHaveText(`${name} was added.`);
+        const cell = table.getByRole("cell", { name: `${name} Deputy` });
+        await expect(cell).toHaveCount(1);
+        const column = await cell.evaluate(
+            (td) =>
+                (td as HTMLTableCellElement).closest("table")!.tHead!.rows[0]
+                    .cells[(td as HTMLTableCellElement).cellIndex].textContent,
+        );
+        expect(column).toContain(group);
+    }
+    try {
+        await signInAs(context, fakeUsers.pastoral, baseURL!);
+        await page.goto("/admin/departments");
+        await addInColumn("Media Team");
+        await page.goto("/admin/cell-groups");
+        await addInColumn("Hai Chau group (fake)");
+        expect(
+            queryLocal<{ group_id: string }>(
+                `select group_id from public.group_members where person_id = '${person}' and role = 'deputy' and ended_on is null`,
+            )
+                .map((r) => r.group_id)
+                .sort(),
+        ).toEqual([media, HAI_CHAU].sort());
+
+        // A phone: one block per group, with the same field.
+        await page.setViewportSize({ width: 390, height: 844 });
+        await expect(page.getByRole("table")).toHaveCount(0);
+        await expect(
+            page.getByRole("form", {
+                name: "Add a member to Hai Chau group (fake)",
+            }),
+        ).toBeVisible();
     } finally {
         queryLocal(
             `delete from public.people where id = '${person}' returning id`,

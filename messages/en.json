@@ -595,7 +595,8 @@
         },
         "inGroup": "(already in this group)",
         "memberAdded": "{name} was added.",
-        "addMemberPlaceholder": "Type a name to add someone"
+        "addMemberPlaceholder": "Type a name to add someone",
+        "addMemberTo": "Add a member to {group}"
     },
     "AccountLink": {
         "linkedTo": "Linked to the account {name}.",

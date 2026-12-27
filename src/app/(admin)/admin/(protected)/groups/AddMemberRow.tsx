@@ -11,21 +11,26 @@ import { NativeSelect } from "@/components/ui/native-select";
 import type { PersonChoice } from "@/lib/members/lookup";
 import { cn } from "@/lib/utils";
 import { GROUP_ROLES, type GroupRole } from "@/lib/validation/group";
-import { findPeople, setGroupRole, type GroupActionResult } from "../actions";
+import { findPeople, setGroupRole, type GroupActionResult } from "./actions";
 
 /** Waits for a pause in typing before asking the server. */
 const SEARCH_DELAY_MS = 250;
 
 /**
  * The last row of the members list (owner, 2026-12-27): type a name, pick the person among
- * the suggestions, choose the role, add. It stays ready for the next person.
+ * the suggestions, choose the role, add. It stays ready for the next person. `compact` is for
+ * the foot of a column in the list of groups: role and button only once someone is chosen.
  */
 export function AddMemberRow({
     groupId,
+    groupName,
     memberIds,
+    compact = false,
 }: {
     groupId: string;
+    groupName: string;
     memberIds: string[];
+    compact?: boolean;
 }) {
     const t = useTranslations("Groups");
     const tm = useTranslations("Members");
@@ -113,7 +118,7 @@ export function AddMemberRow({
 
     return (
         <form
-            aria-label={t("addMemberButton")}
+            aria-label={t("addMemberTo", { group: groupName })}
             onSubmit={add}
             className="flex w-full flex-col gap-2"
         >
@@ -134,33 +139,48 @@ export function AddMemberRow({
                     value={query}
                     onChange={(e) => type(e.target.value)}
                     onKeyDown={onKeyDown}
-                    placeholder={t("addMemberPlaceholder")}
+                    placeholder={
+                        compact
+                            ? t("addMemberButton")
+                            : t("addMemberPlaceholder")
+                    }
                     autoComplete="off"
-                    className="h-10 w-full sm:w-auto sm:min-w-56 sm:flex-1"
+                    className={cn(
+                        "h-10 w-full",
+                        !compact && "sm:w-auto sm:min-w-56 sm:flex-1",
+                    )}
                 />
-                <Label htmlFor={`${id}-role`} className="sr-only">
-                    {t("role")}
-                </Label>
-                <NativeSelect
-                    id={`${id}-role`}
-                    value={role}
-                    onChange={(e) => setRole(e.target.value as GroupRole)}
-                >
-                    {GROUP_ROLES.map((r) => (
-                        <option key={r} value={r}>
-                            {tm(`groupRoles.${r}`)}
-                        </option>
-                    ))}
-                </NativeSelect>
-                <Button
-                    type="submit"
-                    className="h-10 px-4"
-                    pending={pending}
-                    disabled={!chosen}
-                >
-                    <UserPlus aria-hidden />
-                    {t("addToGroup")}
-                </Button>
+                {(!compact || chosen) && (
+                    <>
+                        <Label htmlFor={`${id}-role`} className="sr-only">
+                            {t("role")}
+                        </Label>
+                        <NativeSelect
+                            id={`${id}-role`}
+                            value={role}
+                            onChange={(e) =>
+                                setRole(e.target.value as GroupRole)
+                            }
+                        >
+                            {GROUP_ROLES.map((r) => (
+                                <option key={r} value={r}>
+                                    {tm(`groupRoles.${r}`)}
+                                </option>
+                            ))}
+                        </NativeSelect>
+                        <Button
+                            type="submit"
+                            className="h-10 px-4"
+                            pending={pending}
+                            disabled={!chosen}
+                            aria-label={t("addToGroup")}
+                            title={compact ? t("addToGroup") : undefined}
+                        >
+                            <UserPlus aria-hidden />
+                            {!compact && t("addToGroup")}
+                        </Button>
+                    </>
+                )}
             </div>
             {open && (
                 <ul

@@ -161,6 +161,7 @@ Tài chính là **một mục** trong menu (Quản lý → Tài chính). Các tr
 - **Ban ngành**: danh sách ban (Worship Team, Media Team…). Thêm, đổi tên, xoá ban ở **Chức năng → Danh mục ban ngành** (4.13).
 - **Nhóm nhỏ**: danh sách nhóm; **Thêm nhóm** (tên Việt/Anh, cần ít nhất một tên; mô tả).
 - Trang một nhóm/ban: thông tin, số thành viên, Trưởng nhóm, **giờ sinh hoạt** hằng tuần (thứ, giờ bắt đầu, kết thúc; để trống cả ba nếu không cố định; kết thúc phải sau bắt đầu).
+- **Danh sách** ở cả hai trang là bảng, **mỗi ban ngành (nhóm nhỏ) một cột**: tên, số thành viên, "Chưa có Trưởng" nếu thiếu, rồi tên từng thành viên (Trưởng, Phó đứng trước). Người quản lý thêm thành viên ngay ở ô cuối mỗi cột. Điện thoại: mỗi nhóm một khối.
 - **Thành viên**: thêm ngay ở dòng cuối danh sách (gõ tên, chọn người trong gợi ý, chọn vai trò Trưởng/Phó/Thành viên, bấm **Thêm vào nhóm**; người đã ở trong nhóm thì đổi vai trò), **Gỡ** khỏi nhóm (có hỏi lại; lưu vào "Thành viên trước đây"). Một người ở bao nhiêu nhóm cũng được. Nhóm chưa có Trưởng có cảnh báo.
 - **Lưu trữ nhóm**: chỉ khi đã gỡ hết thành viên; nhóm lưu trữ không nhận thêm người, ẩn khỏi danh sách (xem ở bộ lọc "Đã lưu trữ"), **Dùng lại** được.
 

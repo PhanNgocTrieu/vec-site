@@ -3,7 +3,7 @@
 import { UsersRound } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import { useId, useState, useTransition } from "react";
+import { useId, useOptimistic, useState, useTransition } from "react";
 import {
     DataTableCard,
     RowCard,
@@ -40,7 +40,7 @@ import {
     setGroupRole,
     type GroupActionResult,
 } from "../actions";
-import { AddMemberRow } from "./AddMemberRow";
+import { AddMemberRow } from "../AddMemberRow";
 import { cn } from "@/lib/utils";
 
 export type GroupMember = {
@@ -198,6 +198,7 @@ export function GroupMembers({
                 canAdd ? (
                     <AddMemberRow
                         groupId={groupId}
+                        groupName={groupName}
                         memberIds={members.map((m) => m.personId)}
                     />
                 ) : undefined
@@ -225,8 +226,13 @@ function MemberControls({
     const [pending, startTransition] = useTransition();
     const [result, setResult] = useState<GroupActionResult | null>(null);
 
+    // Shows the new role while saving, then what the server holds (also after "Add" below
+    // changed the role of someone already in the group, or after a refusal).
+    const [shownRole, showRole] = useOptimistic(member.role);
+
     const run = (role: GroupRole | null) =>
         startTransition(async () => {
+            if (role) showRole(role);
             const res = await setGroupRole(groupId, member.personId, role);
             setResult(res);
             router.refresh();
@@ -247,7 +253,7 @@ function MemberControls({
                     <NativeSelect
                         id={id}
 
-                        defaultValue={member.role}
+                        value={shownRole}
                         disabled={pending}
                         onChange={(e) => run(e.target.value as GroupRole)}
                     >

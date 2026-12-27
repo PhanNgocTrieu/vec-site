@@ -338,9 +338,11 @@ Khác: người có vai trò không thuộc khối nào (chỉ hiện khi có)</
 <h2 class="file-title">Ban ngành, Nhóm nhỏ, Tài liệu</h2>
 <h3 id="h38">Ban ngành (<code>/admin/departments</code>) và Nhóm nhỏ (<code>/admin/cell-groups</code>)</h3>
 <p>Quản lý: Ban lãnh đạo, Quản trị hệ thống. Xem: Leader, Staff. Ban ngành được thêm/đổi tên/xóa ở <strong>Chức năng → Danh mục ban ngành</strong>; nhóm nhỏ thêm ngay từ danh sách.</p>
+<p><strong>Danh sách là một bảng, mỗi ban ngành (nhóm nhỏ) một cột.</strong> Đầu cột: tên (bấm để mở trang nhóm), số thành viên, chữ đỏ "Chưa có Trưởng" khi thiếu. Dưới là tên từng thành viên, Trưởng và Phó đứng trước, có nhãn vai trò; bấm tên mở hồ sơ. Cuối cột, người quản lý có ô <strong>Thêm thành viên</strong>: gõ tên, chọn người, ô vai trò và nút thêm hiện ra. Nhiều nhóm thì bảng cuộn ngang. Điện thoại: mỗi nhóm một khối, xếp dọc. Bộ lọc "Đã lưu trữ" hiện các nhóm cũ dạng thẻ.</p>
 <pre class="mermaid">flowchart TD
-    L["Danh sách nhóm"] --&gt;|"Thêm nhóm (nhóm nhỏ)"| N["Trang thêm nhóm"] --&gt; G
+    L["Bảng: mỗi nhóm một cột"] --&gt;|"Thêm nhóm (nhóm nhỏ)"| N["Trang thêm nhóm"] --&gt; G
     L --&gt;|Bấm tên| G["Trang nhóm"]
+    L --&gt;|Ô cuối cột| A
     G --&gt;|Sửa| E["Trang sửa: tên, mô tả, giờ sinh hoạt"]
     G --&gt;|Dòng cuối danh sách thành viên| A["Gõ tên → chọn người → vai trò Trưởng/Phó/Thành viên → Thêm vào nhóm"]
     G --&gt;|Gỡ, hỏi lại| F["Chuyển vào Thành viên trước đây"]
