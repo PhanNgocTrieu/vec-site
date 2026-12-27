@@ -12,6 +12,7 @@ import { can, requirePermission } from "@/lib/auth/permissions";
 import { createClient } from "@/lib/supabase/server";
 import { AccountLink } from "./AccountLink";
 import { Milestones } from "./Milestones";
+import { DeletePerson } from "../DeletePerson";
 
 // Admin pages render per request (see the admin layout).
 export const instant = false;
@@ -199,16 +200,23 @@ export default async function PersonPage({
                 }
                 actions={
                     canEdit && (
-                        <Button asChild>
-                            <Link
-                                href={`/admin/people/${p.id}/edit`}
-                                aria-label={t("editLabel", {
-                                    name: p.full_name,
-                                })}
-                            >
-                                {t("editButton")}
-                            </Link>
-                        </Button>
+                        <>
+                            <Button asChild>
+                                <Link
+                                    href={`/admin/people/${p.id}/edit`}
+                                    aria-label={t("editLabel", {
+                                        name: p.full_name,
+                                    })}
+                                >
+                                    {t("editButton")}
+                                </Link>
+                            </Button>
+                            <DeletePerson
+                                id={p.id}
+                                name={p.full_name}
+                                doneHref="/admin/people?done=deleted"
+                            />
+                        </>
                     )
                 }
             />

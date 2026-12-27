@@ -41,6 +41,7 @@ import {
 } from "@/lib/members/filter";
 import { createClient } from "@/lib/supabase/server";
 import { ConfirmConsent } from "./ConfirmConsent";
+import { DeletePerson } from "./DeletePerson";
 import { cn } from "@/lib/utils";
 
 // Admin pages render per request (see the admin layout).
@@ -65,14 +66,14 @@ export default async function PeoplePage({
     return <PeopleList params={params} canAdd={can(user, "members.manage")} />;
 }
 
-const DONE = ["added"] as const;
+const DONE = ["added", "deleted"] as const;
 
 async function PeopleList({
     params,
     canAdd,
 }: {
     params: Record<string, string | string[] | undefined>;
-    /** members.manage: the add, export and confirm buttons, and the same-email warning. Editing opens from the profile. */
+    /** members.manage: the add, export, confirm and delete buttons, and the same-email warning. Editing opens from the profile. */
     canAdd: boolean;
 }) {
     const t = await getTranslations("Members");
@@ -152,6 +153,20 @@ async function PeopleList({
                 <ConfirmConsent id={p.id} name={p.full_name} />
             )}
         </div>
+    );
+
+    // Back to the same list; the page before when this was the last row of its page.
+    const listHref = peopleHref({
+        ...filters,
+        page: people.length === 1 && page > 1 ? page - 1 : filters.page,
+    });
+    const remove = (p: (typeof people)[number]) => (
+        <DeletePerson
+            icon
+            id={p.id}
+            name={p.full_name}
+            doneHref={`${listHref}${listHref.includes("?") ? "&" : "?"}done=deleted`}
+        />
     );
 
     const selects: FilterSelect[] = [
@@ -330,6 +345,13 @@ async function PeopleList({
                                         {t(`columns.${col}`)}
                                     </TableHead>
                                 ))}
+                                {canAdd && (
+                                    <TableHead scope="col">
+                                        <span className="sr-only">
+                                            {t("columns.actions")}
+                                        </span>
+                                    </TableHead>
+                                )}
                             </TableRow>
                         </TableHeader>
                         <TableBody>
@@ -368,6 +390,9 @@ async function PeopleList({
                                     >
                                         {consent(p)}
                                     </TableCell>
+                                    {canAdd && (
+                                        <TableCell>{remove(p)}</TableCell>
+                                    )}
                                 </TableRow>
                             ))}
                         </TableBody>
@@ -412,6 +437,7 @@ async function PeopleList({
                                         </dt>
                                         <dd>{consent(p)}</dd>
                                     </dl>
+                                    {canAdd && remove(p)}
                                 </div>
                             </RowCard>
                         ))}

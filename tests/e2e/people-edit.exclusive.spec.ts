@@ -6,7 +6,7 @@ import { signInAs } from "./helpers/supabase-session";
 
 // Add and edit a person (spec-structure.md 3.2, 4): Head Unit, Core Team and System admin
 // add and edit people directly; Staff only read. People made here are named "Fake T009 …"
-// and removed afterwards (directly in the database: the app never deletes people).
+// and removed afterwards (directly in the database).
 test.skip(!process.env.SUPABASE_SECRET_KEY, "needs Supabase local");
 
 const PREFIX = "Fake T009";

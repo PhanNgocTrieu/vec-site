@@ -299,7 +299,7 @@
             "anyFaith": "Mọi đức tin",
             "anyGender": "Mọi giới tính",
             "anyGroup": "Mọi nhóm",
-            "anyConsent": "Mọi trạng thái đồng ý"
+            "anyConsent": "Đồng ý: tất cả"
         },
         "faith": {
             "believer": "Tín hữu",
@@ -339,7 +339,8 @@
             "email": "Email",
             "groups": "Nhóm",
             "faithful": "Trung tín",
-            "consent": "Đồng ý"
+            "consent": "Đồng ý",
+            "actions": "Thao tác"
         },
         "empty": "Danh sách chưa có ai.",
         "emptyFiltered": "Không có ai khớp bộ lọc.",
@@ -358,7 +359,8 @@
         "reload": "Tải lại để xem bản mới nhất",
         "done": {
             "added": "Đã thêm người.",
-            "saved": "Đã lưu."
+            "saved": "Đã lưu.",
+            "deleted": "Đã xóa tín hữu."
         },
         "fields": {
             "fullName": "Họ tên",
@@ -481,6 +483,14 @@
         "sameEmail": {
             "title": "Có tín hữu dùng chung email. Xem thử có ai bị nhập trùng không.",
             "hint": "Người trong một gia đình có thể dùng chung email, khi đó không cần làm gì."
+        },
+        "delete": {
+            "button": "Xóa",
+            "cancel": "Hủy",
+            "label": "Xóa {name}",
+            "title": "Xóa {name}?",
+            "text": "Xóa hẳn hồ sơ, cột mốc, tên trong các nhóm và trong Ban lãnh đạo của người này. Công việc người này làm PIC sẽ không còn PIC. Khoản dâng vẫn giữ trong quỹ, chỉ bỏ tên người dâng.",
+            "hasAccount": "Hồ sơ này đang gắn với một tài khoản admin nên chưa xóa. Nếu người này còn một hồ sơ khác, mở hồ sơ đó và gắn tài khoản vào ở mục “Tài khoản admin”. Nếu không, xóa người dùng trước ở Cài đặt → Người dùng."
         }
     },
     "PersonPicker": {

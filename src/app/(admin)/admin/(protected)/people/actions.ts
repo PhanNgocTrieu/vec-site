@@ -145,3 +145,33 @@ export async function confirmConsent(id: string): Promise<{ ok: boolean }> {
     if (error) console.error("Confirm consent failed:", error.code);
     return { ok: !error };
 }
+
+/**
+ * Deletes a person's record (members.manage), whatever their activity (spec decision 73). A
+ * record linked to an admin account stays: RLS deletes nothing, and the page says why.
+ */
+export async function deletePerson(
+    id: string,
+): Promise<
+    { ok: true } | { ok: false; error: "notFound" | "hasAccount" | "failed" }
+> {
+    await requirePermission("members.manage");
+    if (!isUuid(id)) return { ok: false, error: "notFound" };
+    const supabase = await createClient();
+    const { data, error } = await supabase
+        .from("people")
+        .delete()
+        .eq("id", id)
+        .select("id");
+    if (error) {
+        console.error("Delete person failed:", error.code);
+        return { ok: false, error: "failed" };
+    }
+    if (data.length) return { ok: true };
+    const { data: kept } = await supabase
+        .from("people")
+        .select("profile_id")
+        .eq("id", id)
+        .maybeSingle();
+    return { ok: false, error: kept?.profile_id ? "hasAccount" : "notFound" };
+}

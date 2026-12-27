@@ -191,7 +191,9 @@ test("whoever edits members confirms consent from the list; others only read it"
             .click();
         await expect(row).not.toContainText("Not confirmed");
         await expect(row).toContainText("Confirmed");
-        await expect(row.getByRole("button")).toHaveCount(0);
+        await expect(
+            row.getByRole("button", { name: /^Confirm consent/ }),
+        ).toHaveCount(0);
         const [saved] = queryLocal<{ ok: boolean }>(
             `select consent_on is not null as ok from public.people where full_name = '${name}'`,
         );

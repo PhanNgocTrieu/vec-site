@@ -14,6 +14,10 @@ flowchart TD
     W -->|Bấm tên| P
     L -->|Xuất Excel| X1["File tin-huu-ngày.xlsx"]
     L -->|Bấm tên| P["Hồ sơ"]
+    L -->|Thùng rác, hỏi lại| XO{"Gắn tài khoản admin?"}
+    P -->|Xóa, hỏi lại| XO
+    XO -->|Không| L3["Về danh sách: Đã xóa tín hữu"]
+    XO -->|Có| XK["Không xóa, chỉ cách làm"]
     P -->|Sửa| E["Trang Sửa"]
     E -->|Lưu| P2["Về hồ sơ: Đã lưu"]
     E -->|Người khác vừa sửa| X["Báo xung đột, giữ nội dung đã nhập, link tải lại"]
@@ -50,7 +54,7 @@ Cùng 6 nhóm với khung Thông tin của hồ sơ, từ trên xuống: **Thôn
 3. **Tài khoản admin** (Quản trị hệ thống, Quản trị viên phụ): gắn/gỡ một tài khoản admin vào hồ sơ. Danh sách chọn gồm các tài khoản chưa gắn với hồ sơ thật. Gắn xong, tài khoản lấy tên của người này và hồ sơ tạm của tài khoản mất đi; gỡ thì tài khoản có lại một hồ sơ tạm (tên, email).
 4. **Nhóm**: các nhóm đang tham gia và vai trò, bấm để mở nhóm.
 
-Không xóa hồ sơ trên giao diện. Nhập danh sách Excel không có màn hình (lệnh `pnpm import:members`, [hướng dẫn](../guides/nhap-danh-sach-tin-huu.md)).
+**Xóa hồ sơ** (người quản lý): biểu tượng thùng rác ở cuối mỗi dòng danh sách và nút **Xóa** đầu trang hồ sơ, luôn hỏi lại và nói rõ những gì mất theo (cột mốc, các nhóm, Ban lãnh đạo, PIC) và những gì giữ lại (khoản dâng, chỉ bỏ tên). Xóa xong về danh sách, báo "Đã xóa tín hữu." Hồ sơ đang gắn tài khoản admin thì không xóa, dòng báo đỏ chỉ cách làm: gắn tài khoản sang hồ sơ kia, hoặc xóa người dùng trước. Nhập danh sách Excel không có màn hình (lệnh `pnpm import:members`, [hướng dẫn](../guides/nhap-danh-sach-tin-huu.md)).
 
 ## Ban lãnh đạo (`/admin/leaders`, menu Quản lý)
 
