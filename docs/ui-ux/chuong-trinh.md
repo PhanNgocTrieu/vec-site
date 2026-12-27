@@ -120,8 +120,8 @@ Mọi người dùng admin xem; ban lãnh đạo (và Quản trị hệ thống)
 ```
 Lịch phân công                             [‹] [Tháng này] [›]
 ┌ Phân công · Tháng 3 năm 2026 ────────────────────────────────┐
-│ Chúa Nhật │ Người giảng │ Thông dịch │ Hậu cần │ Chào đón     │
-│ CN, 1/3   │ …           │ …          │ …       │ …            │
+│ Chúa Nhật │ Dẫn thờ phượng │ Người giảng │ Thông dịch │ Hậu cần │ Chào đón │
+│ CN, 1/3   │ …              │ …           │ …          │ …       │ …        │
 └───────────────────────────────────────────────────────────────┘
 ```
 

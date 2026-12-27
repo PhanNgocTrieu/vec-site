@@ -1973,6 +1973,7 @@
         "cellLabel": "{field}, {day}",
         "fields": {
             "sunday": "Chúa Nhật",
+            "worship_leader": "Dẫn thờ phượng",
             "preacher": "Người giảng",
             "interpreter": "Thông dịch",
             "logistics": "Hậu cần",

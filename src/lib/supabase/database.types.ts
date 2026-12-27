@@ -1650,6 +1650,7 @@ export type Database = {
                     title: string | null;
                     updated_at: string;
                     welcoming: string | null;
+                    worship_leader: string | null;
                 };
                 ComputedFields: never;
                 Insert: {
@@ -1663,6 +1664,7 @@ export type Database = {
                     title?: string | null;
                     updated_at?: string;
                     welcoming?: string | null;
+                    worship_leader?: string | null;
                 };
                 Update: {
                     created_at?: string;
@@ -1675,6 +1677,7 @@ export type Database = {
                     title?: string | null;
                     updated_at?: string;
                     welcoming?: string | null;
+                    worship_leader?: string | null;
                 };
                 Relationships: [];
             };
