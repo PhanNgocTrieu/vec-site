@@ -7,8 +7,14 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { can, requirePermission } from "@/lib/auth/permissions";
 import { createClient } from "@/lib/supabase/server";
-import type { GroupKind } from "@/lib/validation/group";
+import {
+    GROUP_ROLES,
+    type GroupKind,
+    type GroupRole,
+} from "@/lib/validation/group";
 import { cn } from "@/lib/utils";
+import { FreshForm } from "@/components/admin/FreshForm";
+import { GroupTable } from "./GroupTable";
 
 type Named = { name_en: string | null; name_vi: string | null };
 
@@ -19,9 +25,9 @@ export const GROUP_LIST_PATH: Record<GroupKind, string> = {
 };
 
 /**
- * One kind of group: cell groups or departments, with member count, lead names and a
- * warning when a group has no lead. Everyone with groups.view sees every group; groups.manage
- * adds one. Archived groups on request (?archived=1). Used by /admin/cell-groups and
+ * One kind of group: cell groups or departments, each a column with its people (GroupTable). Everyone with groups.view sees every group; groups.manage
+ * adds one. Archived groups, which have no members, as cards on request
+ * (?archived=1). Used by /admin/cell-groups and
  * /admin/departments.
  */
 export async function GroupList({
@@ -34,7 +40,6 @@ export async function GroupList({
     const user = await requirePermission("groups.view");
     const canManage = can(user, "groups.manage");
     const t = await getTranslations("Groups");
-    const tm = await getTranslations("Members");
     const locale = await getLocale();
     const showArchived = archived;
     const path = GROUP_LIST_PATH[kind];
@@ -61,17 +66,22 @@ export async function GroupList({
     const current = roster.data.filter((m) => m.ended_on === null);
     const groups = data
         .map((g) => {
-            const members = current.filter((m) => m.group_id === g.id);
-            return {
-                ...g,
-                memberCount: members.length,
-                leads: members
-                    .filter((m) => m.role === "lead")
-                    .map((m) => m.full_name)
-                    .sort((a, b) => a.localeCompare(b, locale)),
-            };
+            const members = current
+                .filter((m) => m.group_id === g.id)
+                .map((m) => ({
+                    personId: m.person_id,
+                    fullName: m.full_name,
+                    role: m.role as GroupRole,
+                }))
+                .sort(
+                    (a, b) =>
+                        GROUP_ROLES.indexOf(a.role) -
+                            GROUP_ROLES.indexOf(b.role) ||
+                        a.fullName.localeCompare(b.fullName, locale),
+                );
+            return { id: g.id, name: name(g), members };
         })
-        .sort((a, b) => name(a).localeCompare(name(b), locale));
+        .sort((a, b) => a.name.localeCompare(b.name, locale));
 
     const pill = (href: string, active: boolean, label: string) => (
         <Link
@@ -136,6 +146,15 @@ export async function GroupList({
                 <div className="border-line bg-surface rounded-card border">
                     <EmptyState icon={UsersRound} title={t("empty")} />
                 </div>
+            ) : !showArchived ? (
+                <FreshForm>
+                    <GroupTable
+                        title={t(`listTitle.${kind}`)}
+                        groups={groups}
+                        canManage={canManage}
+                        linkProfiles={can(user, "members.view")}
+                    />
+                </FreshForm>
             ) : (
                 <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                     {groups.map((g) => (
@@ -145,37 +164,22 @@ export async function GroupList({
                             className="border-line bg-surface shadow-card rounded-card flex flex-col gap-3 border p-4 text-sm transition-shadow hover:shadow-md"
                         >
                             <div className="flex items-start gap-3">
-                                <InitialsAvatar id={g.id} name={name(g)} />
+                                <InitialsAvatar id={g.id} name={g.name} />
                                 <div className="flex min-w-0 flex-col">
                                     <Link
                                         href={`/admin/groups/${g.id}`}
                                         data-group-name
                                         className="text-heading font-semibold break-words underline-offset-4 hover:underline"
                                     >
-                                        {name(g)}
+                                        {g.name}
                                     </Link>
                                     <span className="text-ink-muted">
                                         {t("memberCount", {
-                                            count: g.memberCount,
+                                            count: g.members.length,
                                         })}
                                     </span>
                                 </div>
                             </div>
-                            {g.leads.length > 0 ? (
-                                <p>
-                                    {tm("groupRoles.lead")}:{" "}
-                                    {g.leads.join(", ")}
-                                </p>
-                            ) : (
-                                !g.archived_at && (
-                                    <p
-                                        data-no-lead
-                                        className="text-danger-fg font-medium"
-                                    >
-                                        {t("noLead")}
-                                    </p>
-                                )
-                            )}
                         </li>
                     ))}
                 </ul>
