@@ -121,6 +121,7 @@ Mọi người dùng, mở bằng tên ở cuối menu hoặc thao tác nhanh tr
 - Quản trị hệ thống: mục **Tài khoản admin** trong hồ sơ để gắn/gỡ một tài khoản admin vào người này. Gắn xong tài khoản lấy tên của người này; hồ sơ tạm tạo từ tài khoản (chỉ tên và email) mất đi. Gỡ thì tài khoản có lại một hồ sơ tạm.
 - **Xuất Excel** (người sửa được tín hữu): tải toàn bộ danh sách, không theo bộ lọc, cả người đã chuyển đi hay đã qua đời; không có ghi chú riêng. Người chỉ xem không có nút này.
 - Không xoá hồ sơ trên giao diện.
+- **Cảnh báo chung email** (người quản lý): khi hai tín hữu trở lên có cùng email, đầu trang Tín hữu và trang hồ sơ của họ hiện khung vàng ghi email và tên từng người (bấm để mở) để xem có bị trùng không. Chỉ nhắc, không tự gộp hay xóa.
 
 ### 4.5 Ban lãnh đạo (Quản lý)
 
