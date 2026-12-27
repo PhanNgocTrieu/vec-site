@@ -524,11 +524,10 @@
         "saved": "Đã lưu.",
         "archivedNotice": "Nhóm này đã lưu trữ: không nhận thêm thành viên. Lịch sử vẫn giữ.",
         "archivedNoAdd": "Dùng lại nhóm để thêm người.",
-        "addMember": "Thêm người",
         "role": "Vai trò",
         "roleOf": "Vai trò của {name}",
         "addToGroup": "Thêm vào nhóm",
-        "alreadyIn": "(đã ở trong nhóm: sẽ đổi vai trò)",
+        "alreadyIn": "{name} đã ở trong nhóm: sẽ đổi vai trò.",
         "remove": "Gỡ",
         "removeLabel": "Gỡ {name} khỏi nhóm",
         "removeTitle": "Gỡ khỏi nhóm?",
@@ -579,10 +578,9 @@
         },
         "addInFunctions": "Thêm hoặc xoá ban ngành ở <link>Functions → Danh mục ban ngành</link>.",
         "addMemberButton": "Thêm thành viên",
-        "addMemberIntro": "Tìm người theo tên, rồi chọn vai trò trong nhóm.",
         "editInfo": "Sửa thông tin",
         "archiveHeading": "Lưu trữ",
-        "noMembersHint": "Thêm người đầu tiên bằng nút “Thêm thành viên” ở trên.",
+        "noMembersHint": "Gõ tên ở dưới để thêm người đầu tiên.",
         "sinceDate": "Từ {date}",
         "columns": {
             "member": "Thành viên",
@@ -594,7 +592,10 @@
             "memberCount": "Số thành viên",
             "leads": "Trưởng nhóm",
             "noDescription": "Chưa có mô tả."
-        }
+        },
+        "inGroup": "(đã ở trong nhóm)",
+        "memberAdded": "Đã thêm {name}.",
+        "addMemberPlaceholder": "Gõ tên để thêm người"
     },
     "AccountLink": {
         "linkedTo": "Đã gắn với tài khoản {name}.",

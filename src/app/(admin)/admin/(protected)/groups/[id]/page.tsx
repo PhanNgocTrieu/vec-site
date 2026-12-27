@@ -19,7 +19,7 @@ import {
 } from "@/lib/validation/group";
 import { meetingOf } from "@/lib/members/group-schedule";
 import { GROUP_LIST_PATH } from "../GroupList";
-import { AddMemberButton, GroupMembers } from "./GroupMembers";
+import { GroupMembers } from "./GroupMembers";
 
 // Admin pages render per request (see the admin layout).
 export const instant = false;
@@ -31,7 +31,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /**
  * One group (owner, 2026-12-18): its information on top, the members table below, then
- * past members. groups.manage adds people ("Add member", a side panel), changes roles,
+ * past members. groups.manage adds people (the last row of the table), changes roles,
  * takes people out, and edits the details on their own page ("Edit information");
  * groups.view reads.
  */
@@ -142,20 +142,12 @@ export default async function GroupPage({
                 description={t(`kind.${group.kind as GroupKind}`)}
                 actions={
                     canManage && (
-                        <>
-                            {!archived && (
-                                <AddMemberButton
-                                    groupId={group.id}
-                                    members={current}
-                                />
-                            )}
-                            <Button asChild variant="outline">
-                                <Link href={`/admin/groups/${group.id}/edit`}>
-                                    <Pencil aria-hidden />
-                                    {t("editInfo")}
-                                </Link>
-                            </Button>
-                        </>
+                        <Button asChild variant="outline">
+                            <Link href={`/admin/groups/${group.id}/edit`}>
+                                <Pencil aria-hidden />
+                                {t("editInfo")}
+                            </Link>
+                        </Button>
                     )
                 }
             />
@@ -210,6 +202,7 @@ export default async function GroupPage({
                     groupName={name}
                     members={current}
                     canManage={canManage}
+                    canAdd={canManage && !archived}
                     linkProfiles={can(user, "members.view")}
                 />
             </FreshForm>

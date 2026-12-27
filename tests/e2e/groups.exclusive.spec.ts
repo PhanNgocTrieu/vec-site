@@ -19,18 +19,18 @@ function addPerson(name: string): string {
     )[0].id;
 }
 
-/** "Add member" opens a side panel to find the person and choose the role. */
+/** The last row of the members list: type the name, pick the person, choose the role. */
 async function addToGroup(page: Page, name: string, role: string) {
-    await page.getByRole("button", { name: "Add member" }).click();
     const add = page
-        .getByRole("dialog")
-        .getByRole("region", { name: "Add a person" });
+        .getByRole("region", { name: /^Members/ })
+        .getByRole("form", { name: "Add member" });
     await add.getByLabel("Find a person by name").fill(name);
-    await add.getByRole("button", { name: "Find" }).click();
-    await add.getByRole("button", { name: `Choose ${name}` }).click();
+    await add.getByRole("option", { name }).click();
     await add.getByLabel("Role").selectOption({ label: role });
     await add.getByRole("button", { name: "Add to group" }).click();
-    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await expect(add.getByRole("status")).toHaveText(`${name} was added.`);
+    // Ready for the next person.
+    await expect(add.getByLabel("Find a person by name")).toHaveValue("");
     await expect(
         page.getByRole("region", { name: /^Members/ }).getByRole("link", {
             name,
@@ -116,7 +116,7 @@ test("the Head Unit creates a cell group, adds a lead and a member, and archives
         ).toBeVisible();
         // Archived: nobody can be added, and it leaves the list.
         await expect(
-            page.getByRole("button", { name: "Add member" }),
+            page.getByRole("form", { name: "Add member" }),
         ).toHaveCount(0);
         await page.goto("/admin/cell-groups");
         await expect(page.getByText(group)).toHaveCount(0);
@@ -166,7 +166,7 @@ test("Staff view groups but do not change them", async ({
             page.getByRole("region", { name: "Information" }),
         ).toBeVisible();
         await expect(
-            page.getByRole("button", { name: "Add member" }),
+            page.getByRole("form", { name: "Add member" }),
         ).toHaveCount(0);
         await expect(
             page.getByRole("link", { name: "Edit information" }),
@@ -192,6 +192,33 @@ test("a person may be in any number of cell groups", async ({
         await signInAs(context, fakeUsers.pastoral, baseURL!);
         await page.goto(`/admin/groups/${HAI_CHAU}`);
         await addToGroup(page, name, "Member");
+        // Again, with the keyboard only: already in, so only the role changes.
+        const add = page.getByRole("form", { name: "Add member" });
+        await add.getByLabel("Find a person by name").fill(name);
+        await expect(add.getByRole("option", { name })).toContainText(
+            "(already in this group)",
+        );
+        await page.keyboard.press("ArrowDown");
+        await page.keyboard.press("Enter");
+        await expect(add.getByRole("status")).toContainText(
+            "their role will change",
+        );
+        await add.getByLabel("Role").selectOption({ label: "Deputy" });
+        await add.getByRole("button", { name: "Add to group" }).click();
+        await expect(
+            page
+                .locator("[data-member]:visible")
+                .filter({ hasText: name })
+                .getByRole("combobox"),
+        ).toHaveValue("deputy");
+        // A name nobody has.
+        await add.getByLabel("Find a person by name").fill(`Nobody ${tag}`);
+        await expect(add.getByRole("status")).toHaveText(
+            "No one found with this name.",
+        );
+        await expect(
+            add.getByRole("button", { name: "Add to group" }),
+        ).toBeDisabled();
         expect(
             queryLocal<{ n: number }>(
                 `select count(*)::int as n from public.group_members where person_id = '${person}' and ended_on is null`,

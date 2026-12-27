@@ -524,11 +524,10 @@
         "saved": "Saved.",
         "archivedNotice": "This group is archived: it takes no new members. Its history stays.",
         "archivedNoAdd": "Use the group again to add people.",
-        "addMember": "Add a person",
         "role": "Role",
         "roleOf": "Role of {name}",
         "addToGroup": "Add to group",
-        "alreadyIn": "(already in this group: their role will change)",
+        "alreadyIn": "{name} is already in this group: their role will change.",
         "remove": "Remove",
         "removeLabel": "Remove {name} from the group",
         "removeTitle": "Remove from group?",
@@ -579,10 +578,9 @@
         },
         "addInFunctions": "Add or delete departments in <link>Functions → Department list</link>.",
         "addMemberButton": "Add member",
-        "addMemberIntro": "Find the person by name, then choose their role in the group.",
         "editInfo": "Edit information",
         "archiveHeading": "Archive",
-        "noMembersHint": "Add the first one with “Add member” at the top.",
+        "noMembersHint": "Type a name below to add the first one.",
         "sinceDate": "Since {date}",
         "columns": {
             "member": "Member",
@@ -594,7 +592,10 @@
             "memberCount": "Members",
             "leads": "Lead",
             "noDescription": "No description yet."
-        }
+        },
+        "inGroup": "(already in this group)",
+        "memberAdded": "{name} was added.",
+        "addMemberPlaceholder": "Type a name to add someone"
     },
     "AccountLink": {
         "linkedTo": "Linked to the account {name}.",
