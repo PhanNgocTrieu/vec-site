@@ -60,6 +60,8 @@ export type AnnouncementCard = {
     title: string;
     time: string;
     location: string;
+    /** What it says; line breaks are kept. */
+    content: string;
     /** The image file, when the card has one. */
     path: string | null;
 };
@@ -372,7 +374,9 @@ export function AnnouncementBoard({
                     <DialogContent
                         closeLabel={t("close")}
                         aria-describedby={undefined}
-                        className={cn(viewed?.path && "max-w-2xl")}
+                        className={cn(
+                            (viewed?.path || viewed?.content) && "max-w-2xl",
+                        )}
                         onCloseAutoFocus={(e) => {
                             // Opened from code, not from a trigger: back to the card.
                             if (popup.kind === "add") return;
@@ -417,6 +421,11 @@ export function AnnouncementBoard({
                                                 ),
                                         )}
                                     </dl>
+                                )}
+                                {popup.card.content && (
+                                    <p className="text-ink break-words whitespace-pre-line">
+                                        {popup.card.content}
+                                    </p>
                                 )}
                                 {popup.card.path && (
                                     // eslint-disable-next-line @next/next/no-img-element

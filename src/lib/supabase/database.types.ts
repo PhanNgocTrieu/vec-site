@@ -1469,6 +1469,7 @@ export type Database = {
             };
             schedule_announcements: {
                 Row: {
+                    content: string | null;
                     created_at: string;
                     created_by: string | null;
                     file_path: string | null;
@@ -1481,6 +1482,7 @@ export type Database = {
                 };
                 ComputedFields: never;
                 Insert: {
+                    content?: string | null;
                     created_at?: string;
                     created_by?: string | null;
                     file_path?: string | null;
@@ -1492,6 +1494,7 @@ export type Database = {
                     updated_at?: string;
                 };
                 Update: {
+                    content?: string | null;
                     created_at?: string;
                     created_by?: string | null;
                     file_path?: string | null;

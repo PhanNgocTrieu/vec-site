@@ -2,7 +2,7 @@
 -- admin sees them; who fills in the schedule writes them.
 -- Accounts: deacon …02 (sermons.manage), leader …03 and staff …04 (sermons.view only).
 begin;
-select plan(23);
+select plan(25);
 
 create function pg_temp.act_as(id text) returns void language sql as $$
     select set_config('request.jwt.claims', json_build_object('sub', id, 'role', 'authenticated')::text, true);
@@ -15,9 +15,9 @@ select lives_ok(
     $$insert into public.schedule_announcements (sunday, title) values ('2045-01-01', 'Fake picnic')$$,
     'Core Team adds a card with only a title');
 select lives_ok(
-    $$insert into public.schedule_announcements (sunday, title, time_text, location, file_path)
-      values ('2045-01-01', 'Fake camp', 'Sat, 19:00', 'Fake hall', 'f1f1f1f1-0000-4000-8000-000000000001.jpg')$$,
-    'or with a time, a place and an image');
+    $$insert into public.schedule_announcements (sunday, title, time_text, location, content, file_path)
+      values ('2045-01-01', 'Fake camp', 'Sat, 19:00', 'Fake hall', 'Fake details', 'f1f1f1f1-0000-4000-8000-000000000001.jpg')$$,
+    'or with a time, a place, a content and an image');
 select is(
     (select created_by from public.schedule_announcements where title = 'Fake camp'),
     'aaaaaaaa-0000-4000-8000-000000000002'::uuid, 'who added it is recorded');
@@ -27,6 +27,12 @@ select throws_ok(
 select throws_ok(
     $$insert into public.schedule_announcements (sunday, title) values ('2045-01-01', '  ')$$,
     '23514', null, 'and is not blank');
+select isnt_empty(
+    $$update public.schedule_announcements set content = 'Fake new details' where title = 'Fake camp' returning id$$,
+    'Core Team changes the content');
+select throws_ok(
+    $$insert into public.schedule_announcements (sunday, title, content) values ('2045-01-01', 'Fake', repeat('x', 5001))$$,
+    '23514', null, 'which is at most 5000 characters');
 select throws_ok(
     $$insert into public.schedule_announcements (sunday, title) values ('2045-01-02', 'Fake')$$,
     '23514', null, 'only Sundays');
@@ -88,7 +94,7 @@ reset role;
 select is(
     (select count(*)::int from audit.log where table_name = 'public.schedule_announcements'
         and coalesce(new_data, old_data) ->> 'title' = 'Fake camp'),
-    3, 'adding, moving and deleting are in the audit log');
+    4, 'adding, moving, changing and deleting are in the audit log');
 select is(
     (select count(*)::int from audit.log where table_name = 'public.schedule_logistics'
         and new_data ->> 'month' = '2045-01-01'),

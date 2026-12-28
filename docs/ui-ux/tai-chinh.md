@@ -6,9 +6,8 @@ Nơi **lưu file báo cáo tài chính theo tháng**. Không ghi thu chi, không
 
 ```mermaid
 flowchart TD
-    L["Danh sách một năm, theo tháng"] -->|"Mũi tên trái / phải"| Y["Năm trước / năm sau"]
-    L -->|"+"| A["Popup Tải báo cáo lên"]
-    A -->|"Tải lên"| T["Danh sách của năm đã chọn + thông báo Đã tải báo cáo lên"]
+    L["Danh sách theo năm, theo tháng"] -->|"+"| A["Popup Tải báo cáo lên"]
+    A -->|"Tải lên"| T["Danh sách + thông báo Đã tải báo cáo lên"]
     L -->|"Tải về"| F["File gốc"]
     L -->|"Bút chì"| E["Popup Sửa báo cáo"] -->|"Lưu"| L
     L -->|"Xoá"| C["Hỏi lại"] -->|"Xoá"| L
@@ -17,8 +16,8 @@ flowchart TD
 Bố cục từ trên xuống:
 
 1. Tiêu đề và một dòng giới thiệu.
-2. Khung **Báo cáo năm …** kèm số file; bên phải: mũi tên đổi năm và nút **+** (chỉ người quản lý).
-3. Mỗi **tháng** một hàng, tháng gần nhất ở trên. Tháng chưa có file ghi "Chưa có file."; tháng chưa tới không hiện. Mỗi file: tiêu đề, ghi chú, loại và dung lượng, người tải lên, ngày giờ; bên phải (dưới, trên điện thoại): **Tải về**, bút chì, **Xoá**.
+2. Khung **Danh sách báo cáo** kèm số file; bên phải: nút **+** (chỉ người quản lý).
+3. Mỗi **năm** một nhóm, năm mới nhất ở trên; trong năm, mỗi **tháng** một hàng, tháng mới nhất ở trên. **Chỉ hiện tháng đã có file.** Chưa có file nào thì ghi "Chưa có báo cáo nào.". Mỗi file: tiêu đề, ghi chú, loại và dung lượng, người tải lên, ngày giờ; bên phải (dưới, trên điện thoại): **Tải về**, bút chì, **Xoá**.
 
 **Popup tải lên**: File* (PDF hoặc Excel, tối đa 20 MB), Tháng, Năm (chọn sẵn tháng này), Tiêu đề* (lấy sẵn tên file), Ghi chú. **Popup sửa** không đổi được file: muốn thay file thì xóa rồi tải lại. File sai loại, đổi đuôi hoặc quá lớn: báo lỗi ngay trong popup, thông tin đã nhập vẫn còn.
 

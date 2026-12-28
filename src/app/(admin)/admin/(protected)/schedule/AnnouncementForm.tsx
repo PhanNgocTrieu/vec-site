@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { NATIVE_FIELD } from "@/components/ui/native-field";
 import {
     ANNOUNCEMENTS_BUCKET,
     announcementSrc,
@@ -19,6 +20,7 @@ import {
 } from "@/lib/sermons/announcement-files";
 import { shrinkImage } from "@/lib/sermons/shrink-image";
 import { uploadToSignedLink } from "@/lib/storage/upload-client";
+import { cn } from "@/lib/utils";
 import {
     ANNOUNCEMENT_MAX,
     announcementSchema,
@@ -79,6 +81,7 @@ export function AnnouncementForm({
             title: card?.title ?? "",
             time: card?.time ?? "",
             location: card?.location ?? "",
+            content: card?.content ?? "",
         },
     });
 
@@ -107,27 +110,33 @@ export function AnnouncementForm({
         else onSaved();
     });
 
-    const field = (name: "title" | "time" | "location") => {
+    const field = (name: keyof AnnouncementInput) => {
         const id = `announcement-${name}`;
         const message = errors[name]?.message;
         const hint = name === "time";
+        const props = {
+            id,
+            maxLength: ANNOUNCEMENT_MAX[name],
+            "aria-invalid": message ? (true as const) : undefined,
+            "aria-describedby": message
+                ? `${id}-error`
+                : hint
+                  ? `${id}-hint`
+                  : undefined,
+            ...register(name),
+        };
         return (
             <div className="flex flex-col gap-2">
                 <Label htmlFor={id}>{t(`fields.${name}`)}</Label>
-                <Input
-                    id={id}
-                    maxLength={ANNOUNCEMENT_MAX[name]}
-                    required={name === "title"}
-                    aria-invalid={message ? true : undefined}
-                    aria-describedby={
-                        message
-                            ? `${id}-error`
-                            : hint
-                              ? `${id}-hint`
-                              : undefined
-                    }
-                    {...register(name)}
-                />
+                {name === "content" ? (
+                    <textarea
+                        rows={5}
+                        className={cn(NATIVE_FIELD, "w-full py-2")}
+                        {...props}
+                    />
+                ) : (
+                    <Input required={name === "title"} {...props} />
+                )}
                 {message ? (
                     <p id={`${id}-error`} className="text-destructive text-sm">
                         {t(`errors.${message}`)}
@@ -171,6 +180,7 @@ export function AnnouncementForm({
                 {field("title")}
                 {field("time")}
                 {field("location")}
+                {field("content")}
                 <div className="flex flex-col gap-2">
                     <Label htmlFor="announcement-image">
                         {t("fields.image")}

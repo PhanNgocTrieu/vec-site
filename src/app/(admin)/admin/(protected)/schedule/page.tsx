@@ -79,7 +79,9 @@ export default async function SchedulePage({
                 .eq("kind", "small_group"),
             supabase
                 .from("schedule_announcements")
-                .select("id, sunday, title, time_text, location, file_path")
+                .select(
+                    "id, sunday, title, time_text, location, content, file_path",
+                )
                 .in("sunday", sundays)
                 .order("created_at"),
         ]);
@@ -243,6 +245,7 @@ export default async function SchedulePage({
                             title: a.title,
                             time: a.time_text ?? "",
                             location: a.location ?? "",
+                            content: a.content ?? "",
                             path: a.file_path,
                         }))}
                         canManage={canManage}

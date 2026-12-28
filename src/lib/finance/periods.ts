@@ -4,12 +4,3 @@ export function todayInVietnam(now = new Date()): string {
         timeZone: "Asia/Ho_Chi_Minh",
     }).format(now);
 }
-
-/** A year from a search parameter, or the fallback when missing or out of range. */
-export function yearParam(
-    value: string | string[] | undefined,
-    fallback: number,
-) {
-    const n = Number(Array.isArray(value) ? value[0] : value);
-    return Number.isInteger(n) && n >= 2000 && n <= 2200 ? n : fallback;
-}

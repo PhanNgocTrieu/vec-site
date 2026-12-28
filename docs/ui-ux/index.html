@@ -323,7 +323,7 @@ Khác: người có vai trò không thuộc khối nào (chỉ hiện khi có)</
 │ ⠿ Tiêu đề  … │ ⠿ Tiêu đề  … │              │              │
 │ ⠿ Tiêu đề  … │              │              │              │
 └───────────────────────────────────────────────────────────┘</code></pre>
-<ul><li>Mỗi Chúa Nhật một cột (4 hoặc 5 cột tùy tháng), điện thoại xếp dọc. Mỗi thông báo là một thẻ có tiêu đề; thẻ có ảnh thì thêm biểu tượng ảnh.</li><li><strong>Bấm vào thẻ</strong>: popup hiện tiêu đề, ngày giờ, địa điểm và ảnh (chỉ mục nào có), kèm nút <strong>Sửa</strong>.</li><li><strong>[+]</strong> ở đầu cột: popup thêm thẻ. Tiêu đề bắt buộc; ngày giờ (ghi chữ tự do), địa điểm, ảnh không bắt buộc. Ảnh được thu nhỏ trước khi gửi.</li><li><strong>[…]</strong> trên thẻ: Sửa, Chép sang tuần sau, Chép sang…, Chuyển sang… (chọn Chúa Nhật, có cả Chúa Nhật đầu tháng sau), Xóa (có hỏi lại).</li><li><strong>Kéo thả</strong> thẻ sang cột khác bằng chuột; cột nhận thẻ đổi nền vàng nhạt. Điện thoại dùng <strong>Chuyển sang…</strong>.</li><li>Người chỉ xem: bấm xem được thẻ, không có [+], […] và không kéo được.</li></ul>
+<ul><li>Mỗi Chúa Nhật một cột (4 hoặc 5 cột tùy tháng), điện thoại xếp dọc. Mỗi thông báo là một thẻ có tiêu đề; thẻ có ảnh thì thêm biểu tượng ảnh.</li><li><strong>Bấm vào thẻ</strong>: popup hiện tiêu đề, ngày giờ, địa điểm, nội dung (giữ nguyên xuống dòng) và ảnh (chỉ mục nào có), kèm nút <strong>Sửa</strong>.</li><li><strong>[+]</strong> ở đầu cột: popup thêm thẻ. Tiêu đề bắt buộc; ngày giờ (ghi chữ tự do), địa điểm, nội dung (ô nhiều dòng), ảnh không bắt buộc. Ảnh được thu nhỏ trước khi gửi.</li><li><strong>[…]</strong> trên thẻ: Sửa, Chép sang tuần sau, Chép sang…, Chuyển sang… (chọn Chúa Nhật, có cả Chúa Nhật đầu tháng sau), Xóa (có hỏi lại).</li><li><strong>Kéo thả</strong> thẻ sang cột khác bằng chuột; cột nhận thẻ đổi nền vàng nhạt. Điện thoại dùng <strong>Chuyển sang…</strong>.</li><li>Người chỉ xem: bấm xem được thẻ, không có [+], […] và không kéo được.</li></ul>
 <pre class="mermaid">flowchart LR
     A[Schedule: các cột Chúa Nhật] --&gt;|bấm thẻ| B[Popup nội dung]
     B --&gt;|Sửa| C[Popup biểu mẫu]
@@ -337,14 +337,13 @@ Khác: người có vai trò không thuộc khối nào (chỉ hiện khi có)</
 <h3 id="h35">Tài chính (<code>/admin/finance</code>)</h3>
 <p>Nơi <strong>lưu file báo cáo tài chính theo tháng</strong>. Không ghi thu chi, không có quỹ. Mọi người dùng admin xem và tải về; tải lên, sửa, xóa: Ban lãnh đạo, Quản trị hệ thống, Quản trị viên phụ.</p>
 <pre class="mermaid">flowchart TD
-    L["Danh sách một năm, theo tháng"] --&gt;|"Mũi tên trái / phải"| Y["Năm trước / năm sau"]
-    L --&gt;|"+"| A["Popup Tải báo cáo lên"]
-    A --&gt;|"Tải lên"| T["Danh sách của năm đã chọn + thông báo Đã tải báo cáo lên"]
+    L["Danh sách theo năm, theo tháng"] --&gt;|"+"| A["Popup Tải báo cáo lên"]
+    A --&gt;|"Tải lên"| T["Danh sách + thông báo Đã tải báo cáo lên"]
     L --&gt;|"Tải về"| F["File gốc"]
     L --&gt;|"Bút chì"| E["Popup Sửa báo cáo"] --&gt;|"Lưu"| L
     L --&gt;|"Xoá"| C["Hỏi lại"] --&gt;|"Xoá"| L</pre>
 <p>Bố cục từ trên xuống:</p>
-<ol><li>Tiêu đề và một dòng giới thiệu.</li><li>Khung <strong>Báo cáo năm …</strong> kèm số file; bên phải: mũi tên đổi năm và nút <strong>+</strong> (chỉ người quản lý).</li><li>Mỗi <strong>tháng</strong> một hàng, tháng gần nhất ở trên. Tháng chưa có file ghi "Chưa có file."; tháng chưa tới không hiện. Mỗi file: tiêu đề, ghi chú, loại và dung lượng, người tải lên, ngày giờ; bên phải (dưới, trên điện thoại): <strong>Tải về</strong>, bút chì, <strong>Xoá</strong>.</li></ol>
+<ol><li>Tiêu đề và một dòng giới thiệu.</li><li>Khung <strong>Danh sách báo cáo</strong> kèm số file; bên phải: nút <strong>+</strong> (chỉ người quản lý).</li><li>Mỗi <strong>năm</strong> một nhóm, năm mới nhất ở trên; trong năm, mỗi <strong>tháng</strong> một hàng, tháng mới nhất ở trên. <strong>Chỉ hiện tháng đã có file.</strong> Chưa có file nào thì ghi "Chưa có báo cáo nào.". Mỗi file: tiêu đề, ghi chú, loại và dung lượng, người tải lên, ngày giờ; bên phải (dưới, trên điện thoại): <strong>Tải về</strong>, bút chì, <strong>Xoá</strong>.</li></ol>
 <p><strong>Popup tải lên</strong>: File* (PDF hoặc Excel, tối đa 20 MB), Tháng, Năm (chọn sẵn tháng này), Tiêu đề* (lấy sẵn tên file), Ghi chú. <strong>Popup sửa</strong> không đổi được file: muốn thay file thì xóa rồi tải lại. File sai loại, đổi đuôi hoặc quá lớn: báo lỗi ngay trong popup, thông tin đã nhập vẫn còn.</p>
 <h3 id="h36">Đề nghị chi (<code>/admin/invoices</code>)</h3>
 <pre class="mermaid">flowchart LR

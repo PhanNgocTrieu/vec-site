@@ -153,8 +153,8 @@ Lịch phân công                             [‹] [Tháng này] [›]
 ```
 
 - Mỗi Chúa Nhật một cột (4 hoặc 5 cột tùy tháng), điện thoại xếp dọc. Mỗi thông báo là một thẻ có tiêu đề; thẻ có ảnh thì thêm biểu tượng ảnh.
-- **Bấm vào thẻ**: popup hiện tiêu đề, ngày giờ, địa điểm và ảnh (chỉ mục nào có), kèm nút **Sửa**.
-- **[+]** ở đầu cột: popup thêm thẻ. Tiêu đề bắt buộc; ngày giờ (ghi chữ tự do), địa điểm, ảnh không bắt buộc. Ảnh được thu nhỏ trước khi gửi.
+- **Bấm vào thẻ**: popup hiện tiêu đề, ngày giờ, địa điểm, nội dung (giữ nguyên xuống dòng) và ảnh (chỉ mục nào có), kèm nút **Sửa**.
+- **[+]** ở đầu cột: popup thêm thẻ. Tiêu đề bắt buộc; ngày giờ (ghi chữ tự do), địa điểm, nội dung (ô nhiều dòng), ảnh không bắt buộc. Ảnh được thu nhỏ trước khi gửi.
 - **[…]** trên thẻ: Sửa, Chép sang tuần sau, Chép sang…, Chuyển sang… (chọn Chúa Nhật, có cả Chúa Nhật đầu tháng sau), Xóa (có hỏi lại).
 - **Kéo thả** thẻ sang cột khác bằng chuột; cột nhận thẻ đổi nền vàng nhạt. Điện thoại dùng **Chuyển sang…**.
 - Người chỉ xem: bấm xem được thẻ, không có [+], […] và không kéo được.

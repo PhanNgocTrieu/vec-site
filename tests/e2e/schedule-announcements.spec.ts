@@ -159,6 +159,9 @@ test("announcement cards are added, opened, edited, copied, moved and deleted; S
         await dialog.getByRole("button", { name: "Edit" }).click();
         await dialog.getByLabel("Date and time").fill("Sat 7/6, 08:00");
         await dialog.getByLabel("Location").fill("Fake park");
+        await dialog
+            .getByLabel("Content")
+            .fill("Bring a fake lunch.\nGames after noon.");
         await dialog.getByLabel("Image").setInputFiles({
             name: "notes.png",
             mimeType: "image/png",
@@ -184,6 +187,11 @@ test("announcement cards are added, opened, edited, copied, moved and deleted; S
             .click();
         await expect(dialog).toContainText("Sat 7/6, 08:00");
         await expect(dialog).toContainText("Fake park");
+        // Line breaks are kept.
+        await expect(dialog.getByText("Bring a fake lunch.")).toHaveText(
+            "Bring a fake lunch.\nGames after noon.",
+            { useInnerText: true },
+        );
         const picture = dialog.getByRole("img");
         await expect
             .poll(() =>
@@ -206,10 +214,18 @@ test("announcement cards are added, opened, edited, copied, moved and deleted; S
         await expect(cardsOf(0)).toHaveCount(1);
         const paths = rows().map((r) => r.file_path);
         expect(new Set(paths).size).toBe(2);
+        expect(
+            queryLocal<{ n: number }>(
+                `select count(distinct content)::int as n from public.schedule_announcements
+                 where ${inMonths} and content like 'Bring a fake lunch.%'
+                 having count(*) = 2`,
+            ),
+        ).toEqual([{ n: 1 }]);
         expect(files()).toBe(2);
 
         // Move the copy one week on: dragged with a mouse, from the menu on a phone.
-        if (desktop) await cardsOf(1).dragTo(columns.nth(2));
+        // Several mouse moves, as by hand: a single one may not be seen as dragging over.
+        if (desktop) await cardsOf(1).dragTo(columns.nth(2), { steps: 10 });
         else {
             const third = await columns.nth(2).getByRole("heading").innerText();
             await cardsOf(1)
