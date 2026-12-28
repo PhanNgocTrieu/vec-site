@@ -1640,6 +1640,7 @@
         "cellLabel": "{field}, {day}",
         "fields": {
             "sunday": "Chúa Nhật",
+            "opening_prayer": "Cầu nguyện khai lễ",
             "worship_leader": "Dẫn thờ phượng",
             "preacher": "Người giảng",
             "interpreter": "Thông dịch",

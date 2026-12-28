@@ -1640,6 +1640,7 @@
         "cellLabel": "{field}, {day}",
         "fields": {
             "sunday": "Sunday date",
+            "opening_prayer": "Opening prayer",
             "worship_leader": "Worship leader",
             "preacher": "Preacher",
             "interpreter": "Interpreter",

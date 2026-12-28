@@ -1473,6 +1473,7 @@ export type Database = {
                     id: string;
                     interpreter: string | null;
                     logistics: string | null;
+                    opening_prayer: string | null;
                     preacher: string | null;
                     scripture: string | null;
                     sunday: string;
@@ -1487,6 +1488,7 @@ export type Database = {
                     id?: string;
                     interpreter?: string | null;
                     logistics?: string | null;
+                    opening_prayer?: string | null;
                     preacher?: string | null;
                     scripture?: string | null;
                     sunday: string;
@@ -1500,6 +1502,7 @@ export type Database = {
                     id?: string;
                     interpreter?: string | null;
                     logistics?: string | null;
+                    opening_prayer?: string | null;
                     preacher?: string | null;
                     scripture?: string | null;
                     sunday?: string;

@@ -3,6 +3,7 @@
 import {
     Boxes,
     CalendarDays,
+    HandHeart,
     HeartHandshake,
     Languages,
     Music,
@@ -26,6 +27,7 @@ export type SermonRowData = {
 } & Record<SermonField, string>;
 
 const ICONS = {
+    opening_prayer: HandHeart,
     worship_leader: Music,
     preacher: UserRound,
     interpreter: Languages,
@@ -33,7 +35,7 @@ const ICONS = {
     welcoming: HeartHandshake,
 };
 
-const COLUMNS = "lg:grid-cols-[8.5rem_repeat(5,minmax(0,1fr))] lg:gap-0";
+const COLUMNS = "lg:grid-cols-[8.5rem_repeat(6,minmax(0,1fr))] lg:gap-0";
 const CELL = "lg:border-line lg:border-r lg:last:border-r-0 lg:p-1.5";
 
 function Row({ row, canManage }: { row: SermonRowData; canManage: boolean }) {
@@ -178,7 +180,8 @@ export function SermonRows({
                                 "lg:px-3 lg:py-2",
                             )}
                         >
-                            <Icon className="size-4 shrink-0" />
+                            {/* No room for it next to the name on a narrow screen. */}
+                            <Icon className="hidden size-4 shrink-0 xl:block" />
                             {t(`fields.${field}`)}
                         </span>
                     );
