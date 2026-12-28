@@ -249,6 +249,7 @@ function PeopleList({
         return (
             <li
                 key={p.id}
+                data-row
                 data-org-person
                 data-leader={leader || undefined}
                 className={cn(

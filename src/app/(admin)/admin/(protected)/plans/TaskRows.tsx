@@ -186,7 +186,7 @@ function SubtaskRow({
         });
     const known = members.some((m) => m.value === `p:${who}`);
     return (
-        <li data-subtask={subtask.id} className="bg-surface-muted/40">
+        <li data-row data-subtask={subtask.id} className="bg-surface-muted/40">
             <div className={cn("grid gap-2 p-3 xl:p-0", COLUMNS)}>
                 <Cell name={t("subtask.title")} className="xl:pl-8">
                     {canWork ? (
@@ -312,7 +312,7 @@ function TaskRow({
     const total = task.subtasks.length;
 
     return (
-        <li data-task-row={task.id}>
+        <li data-row data-task-row={task.id}>
             <div
                 className={cn(
                     "hover:bg-surface-muted/40 grid gap-2 p-3 sm:grid-cols-2 xl:p-0",

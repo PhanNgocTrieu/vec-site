@@ -36,7 +36,10 @@ export function DeleteDepartment({ id, name }: { id: string; name: string }) {
     };
 
     return (
-        <div className="flex flex-col items-end gap-2">
+        <div
+            data-leaving={pending || undefined}
+            className="flex flex-col items-end gap-2"
+        >
             <AlertDialog>
                 <AlertDialogTrigger asChild>
                     <Button

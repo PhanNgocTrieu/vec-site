@@ -33,6 +33,21 @@
 
 Xem các mẫu này trực tiếp ở `/admin/style-guide` (System admin).
 
+## Chuyển động
+
+Nhẹ và ngắn (dưới 1/4 giây), chỉ để người dùng thấy việc gì vừa xảy ra; không đổi màu, chữ hay bố cục.
+
+| Chỗ | Chuyển động |
+|---|---|
+| Popup, hộp hỏi lại, menu, ô chọn ngày | hiện dần và lớn nhẹ từ nút vừa bấm (popup ở giữa màn hình); đóng nhanh hơn mở |
+| Dòng mới trong danh sách | hiện dần vào chỗ của nó |
+| Dòng đang bị xóa | mờ đi trong lúc xóa rồi biến mất; nếu không xóa được thì hiện rõ lại kèm lý do |
+| Chuyển tab (Chương trình, Tài nguyên…) | màu tab đổi dần, nội dung mới hiện dần |
+| Mở một mục của menu bên trái | danh sách mở ra từ từ; gấp lại thì ngay lập tức |
+| Thông báo xong | trượt lên khi hiện, trượt xuống và mờ dần khi tắt |
+
+Ai bật **giảm chuyển động** trên máy (Reduce motion) thì mọi thứ hiện ngay, không chuyển động. Thời gian lấy từ `--motion-*` trong `src/styles/tokens.css`; dòng danh sách tự làm (không dùng bảng hay thẻ chung) thì thêm `data-row`.
+
 ## Màu và chữ
 
 - Màu theo logo: **navy** (màu chính) và **vàng** (nhấn). Không dùng mã màu trực tiếp trong component; mọi màu, font, bo góc lấy từ `src/styles/tokens.css`.

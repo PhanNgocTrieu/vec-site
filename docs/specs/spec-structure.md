@@ -455,6 +455,7 @@ Lưu ý thêm mục Documents bao gồm 2 cái:
 ### Chốt 2026-12-28
 
 76. **Tài chính chỉ lưu file báo cáo** (thay quyết định 15, 26, 27): trang Tài chính là danh sách file báo cáo **theo tháng** (PDF, Excel), tải lên, tải về, sửa thông tin, xóa. **Bỏ hẳn** quỹ, tài khoản tiền, loại thu chi, sổ thu chi, người dâng, biên nhận, số dư đầu kỳ, báo cáo tự tính, cài đặt tài chính, và phần Quỹ ở Dashboard. **Đề nghị chi** giữ gửi và duyệt; bước chi chỉ là **đánh dấu đã chi** (số tiền, ngày chi). Quyền: `finance.view` xem, `finance.manage` tải lên, sửa, xóa và đánh dấu đã chi; bỏ `finance.record`, `finance.manage_funds`, `finance.manage_categories`.
+77. **Chuyển động nhẹ trong trang quản trị**: mở và đóng popup, menu; dòng mới, dòng đang xóa; chuyển tab; thông báo đã lưu. Màu, chữ và bố cục giữ nguyên; tắt hết khi máy bật giảm chuyển động. Chi tiết: `docs/ui-ux/nguyen-tac.md`.
 
 ### Chốt 2026-12-24
 

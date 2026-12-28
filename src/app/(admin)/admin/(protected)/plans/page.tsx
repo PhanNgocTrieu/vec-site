@@ -169,7 +169,7 @@ export default async function PlansPage({
                             }
                             aria-current={id === tab ? "page" : undefined}
                             className={cn(
-                                "focus-visible:ring-ring -mb-px block rounded-t-md border-b-2 px-4 py-2.5 text-sm font-medium outline-none focus-visible:ring-2",
+                                "focus-visible:ring-ring -mb-px block rounded-t-md border-b-2 px-4 py-2.5 text-sm font-medium transition-colors duration-(--motion-base) outline-none focus-visible:ring-2",
                                 id === tab
                                     ? "border-gold text-heading"
                                     : "text-ink-muted hover:text-heading border-transparent",
@@ -209,30 +209,32 @@ export default async function PlansPage({
                 {header}
                 {toast}
                 {tabs}
-                <nav
-                    aria-label={t("chart.yearNav")}
-                    className="flex items-center gap-2"
-                >
-                    {nav(
-                        year - 1,
-                        t("chart.previous"),
-                        <ChevronLeft aria-hidden />,
-                    )}
-                    <span className="text-heading tabular min-w-16 text-center font-semibold">
-                        {year}
-                    </span>
-                    {nav(
-                        year + 1,
-                        t("chart.next"),
-                        <ChevronRight aria-hidden />,
-                    )}
-                </nav>
-                <TimingChart
-                    year={year}
-                    locale={locale}
-                    plans={inYear}
-                    now={new Date()}
-                />
+                <TabPanel key="overview">
+                    <nav
+                        aria-label={t("chart.yearNav")}
+                        className="flex items-center gap-2"
+                    >
+                        {nav(
+                            year - 1,
+                            t("chart.previous"),
+                            <ChevronLeft aria-hidden />,
+                        )}
+                        <span className="text-heading tabular min-w-16 text-center font-semibold">
+                            {year}
+                        </span>
+                        {nav(
+                            year + 1,
+                            t("chart.next"),
+                            <ChevronRight aria-hidden />,
+                        )}
+                    </nav>
+                    <TimingChart
+                        year={year}
+                        locale={locale}
+                        plans={inYear}
+                        now={new Date()}
+                    />
+                </TabPanel>
             </div>
         );
     }
@@ -290,185 +292,204 @@ export default async function PlansPage({
             {header}
             {toast}
             {tabs}
-            <form
-                method="get"
-                action="/admin/plans"
-                aria-label={t("filter.label")}
-                className="flex flex-wrap items-end gap-3"
-            >
-                <input type="hidden" name="tab" value="list" />
-                <div className="flex flex-col gap-1.5">
-                    <label htmlFor="f-category" className="text-sm font-medium">
-                        {t("fields.categoryId")}
-                    </label>
-                    <NativeSelect
-                        id="f-category"
-                        name="category"
-                        defaultValue={categoryFilter}
-                        className="w-48"
-                    >
-                        <option value="">{t("filter.allCategories")}</option>
-                        {categories.map((c) => (
-                            <option key={c.value} value={c.value}>
-                                {c.label}
+            <TabPanel key="list">
+                <form
+                    method="get"
+                    action="/admin/plans"
+                    aria-label={t("filter.label")}
+                    className="flex flex-wrap items-end gap-3"
+                >
+                    <input type="hidden" name="tab" value="list" />
+                    <div className="flex flex-col gap-1.5">
+                        <label
+                            htmlFor="f-category"
+                            className="text-sm font-medium"
+                        >
+                            {t("fields.categoryId")}
+                        </label>
+                        <NativeSelect
+                            id="f-category"
+                            name="category"
+                            defaultValue={categoryFilter}
+                            className="w-48"
+                        >
+                            <option value="">
+                                {t("filter.allCategories")}
                             </option>
-                        ))}
-                    </NativeSelect>
-                </div>
-                <div className="flex flex-col gap-1.5">
-                    <label htmlFor="f-status" className="text-sm font-medium">
-                        {t("columns.status")}
-                    </label>
-                    <NativeSelect
-                        id="f-status"
-                        name="status"
-                        defaultValue={statusFilter ?? ""}
-                        className="w-44"
-                    >
-                        <option value="">{t("filter.allStatuses")}</option>
-                        {TASK_STATUSES.map((s) => (
-                            <option key={s} value={s}>
-                                {t(`status.${s}`)}
-                            </option>
-                        ))}
-                    </NativeSelect>
-                </div>
-                <div className="flex flex-col gap-1.5">
-                    <label htmlFor="f-sort" className="text-sm font-medium">
-                        {t("filter.sortBy")}
-                    </label>
-                    <NativeSelect
-                        id="f-sort"
-                        name="sort"
-                        defaultValue={sort}
-                        className="w-44"
-                    >
-                        {SORTS.map((s) => (
-                            <option key={s} value={s}>
-                                {t(`filter.sorts.${s}`)}
-                            </option>
-                        ))}
-                    </NativeSelect>
-                </div>
-                <Button type="submit" variant="outline">
-                    {t("filter.apply")}
-                </Button>
-                {filtered && (
-                    <Button asChild variant="ghost">
-                        <Link href="/admin/plans?tab=list">
-                            {t("filter.clear")}
-                        </Link>
+                            {categories.map((c) => (
+                                <option key={c.value} value={c.value}>
+                                    {c.label}
+                                </option>
+                            ))}
+                        </NativeSelect>
+                    </div>
+                    <div className="flex flex-col gap-1.5">
+                        <label
+                            htmlFor="f-status"
+                            className="text-sm font-medium"
+                        >
+                            {t("columns.status")}
+                        </label>
+                        <NativeSelect
+                            id="f-status"
+                            name="status"
+                            defaultValue={statusFilter ?? ""}
+                            className="w-44"
+                        >
+                            <option value="">{t("filter.allStatuses")}</option>
+                            {TASK_STATUSES.map((s) => (
+                                <option key={s} value={s}>
+                                    {t(`status.${s}`)}
+                                </option>
+                            ))}
+                        </NativeSelect>
+                    </div>
+                    <div className="flex flex-col gap-1.5">
+                        <label htmlFor="f-sort" className="text-sm font-medium">
+                            {t("filter.sortBy")}
+                        </label>
+                        <NativeSelect
+                            id="f-sort"
+                            name="sort"
+                            defaultValue={sort}
+                            className="w-44"
+                        >
+                            {SORTS.map((s) => (
+                                <option key={s} value={s}>
+                                    {t(`filter.sorts.${s}`)}
+                                </option>
+                            ))}
+                        </NativeSelect>
+                    </div>
+                    <Button type="submit" variant="outline">
+                        {t("filter.apply")}
                     </Button>
-                )}
-            </form>
-            <DataTableCard
-                headingId="plans-list"
-                title={t("listTitle")}
-                count={shown.length}
-                empty={
-                    shown.length === 0 ? (
-                        <EmptyState
-                            icon={ListChecks}
-                            headingLevel="h3"
-                            title={
-                                filtered
-                                    ? t("filter.noMatch")
-                                    : t("empty.title")
-                            }
-                            body={
-                                !filtered && canManage
-                                    ? t("empty.body")
-                                    : undefined
-                            }
-                        />
-                    ) : undefined
-                }
-                table={
-                    <Table>
-                        <TableHeader>
-                            <TableRow>
-                                <TableHead>{t("columns.title")}</TableHead>
-                                <TableHead>{t("columns.start")}</TableHead>
-                                <TableHead>{t("columns.end")}</TableHead>
-                                <TableHead>{t("columns.pic")}</TableHead>
-                                <TableHead>{t("columns.status")}</TableHead>
-                                {canManage && (
-                                    <TableHead className="text-right">
-                                        <span className="sr-only">
-                                            {t("columns.actions")}
-                                        </span>
-                                    </TableHead>
-                                )}
-                            </TableRow>
-                        </TableHeader>
-                        <TableBody>
+                    {filtered && (
+                        <Button asChild variant="ghost">
+                            <Link href="/admin/plans?tab=list">
+                                {t("filter.clear")}
+                            </Link>
+                        </Button>
+                    )}
+                </form>
+                <DataTableCard
+                    headingId="plans-list"
+                    title={t("listTitle")}
+                    count={shown.length}
+                    empty={
+                        shown.length === 0 ? (
+                            <EmptyState
+                                icon={ListChecks}
+                                headingLevel="h3"
+                                title={
+                                    filtered
+                                        ? t("filter.noMatch")
+                                        : t("empty.title")
+                                }
+                                body={
+                                    !filtered && canManage
+                                        ? t("empty.body")
+                                        : undefined
+                                }
+                            />
+                        ) : undefined
+                    }
+                    table={
+                        <Table>
+                            <TableHeader>
+                                <TableRow>
+                                    <TableHead>{t("columns.title")}</TableHead>
+                                    <TableHead>{t("columns.start")}</TableHead>
+                                    <TableHead>{t("columns.end")}</TableHead>
+                                    <TableHead>{t("columns.pic")}</TableHead>
+                                    <TableHead>{t("columns.status")}</TableHead>
+                                    {canManage && (
+                                        <TableHead className="text-right">
+                                            <span className="sr-only">
+                                                {t("columns.actions")}
+                                            </span>
+                                        </TableHead>
+                                    )}
+                                </TableRow>
+                            </TableHeader>
+                            <TableBody>
+                                {shown.map((r) => (
+                                    <TableRow key={r.id} data-plan={r.id}>
+                                        <TableCell className="max-w-64 font-medium">
+                                            <Link
+                                                href={`/admin/plans/${r.id}`}
+                                                title={r.title}
+                                                className="block truncate underline underline-offset-4"
+                                            >
+                                                {r.title}
+                                            </Link>
+                                            {r.category && (
+                                                <span className="text-ink-muted block text-xs font-normal">
+                                                    {r.category}
+                                                </span>
+                                            )}
+                                        </TableCell>
+                                        <TableCell className="whitespace-nowrap">
+                                            {formatPlanDate(r.startsAt, locale)}
+                                        </TableCell>
+                                        <TableCell className="whitespace-nowrap">
+                                            {formatPlanDate(r.endsAt, locale)}
+                                        </TableCell>
+                                        <TableCell className="max-w-48 break-words">
+                                            {r.pic ?? "—"}
+                                        </TableCell>
+                                        <TableCell>
+                                            {statusBadge(r.status)}
+                                        </TableCell>
+                                        {canManage && (
+                                            <TableCell>{actions(r)}</TableCell>
+                                        )}
+                                    </TableRow>
+                                ))}
+                            </TableBody>
+                        </Table>
+                    }
+                    cards={
+                        <RowCards>
                             {shown.map((r) => (
-                                <TableRow key={r.id} data-plan={r.id}>
-                                    <TableCell className="max-w-64 font-medium">
+                                <RowCard key={r.id}>
+                                    <div
+                                        data-plan={r.id}
+                                        className="flex flex-col gap-1"
+                                    >
                                         <Link
                                             href={`/admin/plans/${r.id}`}
-                                            title={r.title}
-                                            className="block truncate underline underline-offset-4"
+                                            className="font-semibold break-words underline underline-offset-4"
                                         >
                                             {r.title}
                                         </Link>
-                                        {r.category && (
-                                            <span className="text-ink-muted block text-xs font-normal">
-                                                {r.category}
-                                            </span>
-                                        )}
-                                    </TableCell>
-                                    <TableCell className="whitespace-nowrap">
-                                        {formatPlanDate(r.startsAt, locale)}
-                                    </TableCell>
-                                    <TableCell className="whitespace-nowrap">
-                                        {formatPlanDate(r.endsAt, locale)}
-                                    </TableCell>
-                                    <TableCell className="max-w-48 break-words">
-                                        {r.pic ?? "—"}
-                                    </TableCell>
-                                    <TableCell>
-                                        {statusBadge(r.status)}
-                                    </TableCell>
-                                    {canManage && (
-                                        <TableCell>{actions(r)}</TableCell>
-                                    )}
-                                </TableRow>
+                                        <div>{statusBadge(r.status)}</div>
+                                        <p className="text-sm">
+                                            {formatPlanTime(r.startsAt, locale)}{" "}
+                                            → {formatPlanTime(r.endsAt, locale)}
+                                        </p>
+                                        <p className="text-ink-muted text-sm">
+                                            {[r.category, r.pic]
+                                                .filter(Boolean)
+                                                .join(" · ") || "—"}
+                                        </p>
+                                        {actions(r)}
+                                    </div>
+                                </RowCard>
                             ))}
-                        </TableBody>
-                    </Table>
-                }
-                cards={
-                    <RowCards>
-                        {shown.map((r) => (
-                            <RowCard key={r.id}>
-                                <div
-                                    data-plan={r.id}
-                                    className="flex flex-col gap-1"
-                                >
-                                    <Link
-                                        href={`/admin/plans/${r.id}`}
-                                        className="font-semibold break-words underline underline-offset-4"
-                                    >
-                                        {r.title}
-                                    </Link>
-                                    <div>{statusBadge(r.status)}</div>
-                                    <p className="text-sm">
-                                        {formatPlanTime(r.startsAt, locale)} →{" "}
-                                        {formatPlanTime(r.endsAt, locale)}
-                                    </p>
-                                    <p className="text-ink-muted text-sm">
-                                        {[r.category, r.pic]
-                                            .filter(Boolean)
-                                            .join(" · ") || "—"}
-                                    </p>
-                                    {actions(r)}
-                                </div>
-                            </RowCard>
-                        ))}
-                    </RowCards>
-                }
-            />
+                        </RowCards>
+                    }
+                />
+            </TabPanel>
+        </div>
+    );
+}
+
+/** What a tab shows: fades in when the tab changes (each tab has its own key). */
+function TabPanel({ children }: { children: React.ReactNode }) {
+    return (
+        <div className="animate-in fade-in-0 flex flex-col gap-6 duration-(--motion-slow) ease-out">
+            {children}
         </div>
     );
 }

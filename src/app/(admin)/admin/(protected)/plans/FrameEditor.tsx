@@ -297,7 +297,7 @@ function Row({
         />
     );
     return (
-        <li data-frame-item className="hover:bg-surface-muted/40">
+        <li data-row data-frame-item className="hover:bg-surface-muted/40">
             <div
                 className={cn(
                     "grid gap-2 p-3 sm:grid-cols-2 xl:p-0",
@@ -411,6 +411,7 @@ export function FrameEditor({
 
     return (
         <section
+            data-row
             aria-label={title}
             data-program-frame
             className="flex flex-col gap-1 px-3 py-3 md:px-4"

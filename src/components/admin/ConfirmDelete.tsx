@@ -19,7 +19,8 @@ import { Button } from "@/components/ui/button";
  * A delete button that asks first (volunteers use the admin: every delete is confirmed).
  * `action` is a server action already bound to the row; on success the page goes to
  * `doneHref` (with a ?done= message) or refreshes. Texts come translated from the page;
- * `errors` maps the action's error codes to messages.
+ * `errors` maps the action's error codes to messages. While it runs, the row it sits in
+ * fades (`data-leaving`, globals.css).
  */
 export function ConfirmDelete({
     action,
@@ -64,7 +65,10 @@ export function ConfirmDelete({
     };
 
     return (
-        <div className="flex flex-col items-start gap-2">
+        <div
+            data-leaving={pending || undefined}
+            className="flex flex-col items-start gap-2"
+        >
             <AlertDialog>
                 <AlertDialogTrigger asChild>
                     <Button

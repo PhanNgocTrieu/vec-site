@@ -159,6 +159,50 @@
     }
 }
 
+/* Light motion (spec decision 77): short, only as feedback. A row of a list (a table row,
+   or anything marked `data-row`) fades in when it appears, and fades while it is being
+   deleted: the delete button inside it carries `data-leaving`. Only the row itself, not
+   the rows around it. A refused delete brings the row back. */
+@layer components {
+    tbody > [data-slot="table-row"],
+    [data-row] {
+        animation: row-in var(--motion-slow) var(--motion-ease);
+    }
+    tbody > [data-slot="table-row"]:has([data-leaving]),
+    [data-row]:has([data-leaving]):not(:has([data-row] [data-leaving])) {
+        animation: row-out var(--motion-slow) var(--motion-ease) forwards;
+    }
+    /* A menu section someone just opened. Browsers that cannot animate to `auto` only fade. */
+    [data-unfold] {
+        interpolate-size: allow-keywords;
+        animation: unfold var(--motion-base) var(--motion-ease);
+    }
+}
+@keyframes row-in {
+    from {
+        opacity: 0;
+        translate: 0 -4px;
+    }
+}
+@keyframes row-out {
+    to {
+        opacity: 0.35;
+    }
+}
+@keyframes unfold {
+    from {
+        height: 0;
+        min-height: 0;
+        opacity: 0;
+        overflow: clip;
+    }
+    to {
+        height: auto;
+        min-height: 0;
+        overflow: clip;
+    }
+}
+
 /* Reduced motion (010 US1, plan D4): no slide, scale or fade, wherever it comes from. */
 @media (prefers-reduced-motion: reduce) {
     *,

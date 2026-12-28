@@ -34,7 +34,7 @@ function PopoverContent({
                 align={align}
                 sideOffset={sideOffset}
                 className={cn(
-                    "bg-popover text-popover-foreground border-line data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 z-50 rounded-lg border p-3 shadow-lg outline-none",
+                    "bg-popover text-popover-foreground border-line data-open:animate-in data-open:fade-in-0 data-open:zoom-in-96 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-98 z-50 origin-(--radix-popover-content-transform-origin) rounded-lg border p-3 shadow-lg duration-(--motion-base) ease-out outline-none data-closed:duration-(--motion-fast)",
                     className,
                 )}
                 {...props}
