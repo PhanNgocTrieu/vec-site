@@ -28,7 +28,7 @@
 | `seed/01-users.sql` | 12 tài khoản thử trong Supabase Auth và `profiles` (bảng bên dưới) |
 | `seed/03-members.sql` | Người giả (`bbbbbbbb-…-0000000000NN`), bốn người gắn với tài khoản thử |
 | `seed/04-groups.sql` | Nhóm nhỏ giả (`dddddddd-…`) và thành viên của ban ngành, nhóm nhỏ |
-| `seed/10-finance.sql` | Quỹ, tài khoản tiền, loại thu chi, bút toán (tháng 11/2026, có một khoản đã hủy) và đề nghị chi giả (`eeeeeeee-…`) |
+| `seed/10-finance.sql` | Đề nghị chi giả, mỗi trạng thái một dòng (`eeeeeeee-…`) |
 | `seed/12-plans.sql` | Plan giả (id `99999999-…-0000000002NN`), task (…03NN) và subtask (…04NN): chương trình Giáng Sinh, tĩnh tâm, đêm Ban Thờ Phượng, dã ngoại |
 
 ## Tài khoản thử

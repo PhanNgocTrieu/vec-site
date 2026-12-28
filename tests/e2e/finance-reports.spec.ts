@@ -1,285 +1,174 @@
-import { readFileSync } from "node:fs";
-import { expect, test, type Page } from "@playwright/test";
-import { readSheet } from "read-excel-file/node";
+import { randomUUID } from "node:crypto";
+import { expect, test } from "@playwright/test";
 import { fakeUsers } from "@fake-data/fixtures/users";
-import { signInAs } from "./helpers/supabase-session";
+import { queryLocal } from "./helpers/db";
+import { hydrated } from "./helpers/hydration";
+import { signInAs, signedInClient } from "./helpers/supabase-session";
 
-// Finance reports. Other tests write only into their own funds or into the current month,
-// so the numbers of November 2026 in the fake seed never move.
-// General fund in November: opening entries 25,000,000; income 5,500,000; spending
-// 4,800,000 (1,000,000 of it written as a move to Missions); closing 25,700,000; one gift voided.
+// Finance (spec 3.2, decision 76): report files by month. Head Unit / Core Team upload,
+// edit and delete; Staff read and download. Each project works in its own past year, which
+// holds nothing else.
 test.skip(!process.env.SUPABASE_SECRET_KEY, "needs Supabase local");
 
-const GENERAL = "eeeeeeee-0000-4000-8000-000000000101";
-const NOVEMBER = "/admin/finance/reports?period=month&month=2026-11";
+const BUCKET = "finance-reports";
+const PDF = Buffer.from(
+    "%PDF-1.4\n1 0 obj << >> endobj\ntrailer << >>\n%%EOF\n",
+);
+const XLSX_MIME =
+    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+/** The first bytes of a ZIP file, which every .xlsx is. */
+const XLSX = Buffer.from([0x50, 0x4b, 0x03, 0x04, 0, 0, 0, 0, 0, 0, 0, 0]);
 
-async function download(page: Page, link: string) {
-    const [file] = await Promise.all([
-        page.waitForEvent("download"),
-        page.getByRole("link", { name: link }).click(),
-    ]);
-    const path = await file.path();
-    const rows = (await readSheet(readFileSync(path))) as unknown[][];
-    return { name: file.suggestedFilename(), rows };
-}
-
-test("Staff read a month: funds, categories, voided entries", async ({
+test("upload a report under a month, download, move and delete it", async ({
     page,
     context,
     baseURL,
-}) => {
-    await signInAs(context, fakeUsers.treasurer, baseURL!);
-    await page.goto("/admin/finance/reports");
+}, testInfo) => {
+    const title = `Báo cáo thử ${testInfo.project.name} ${Date.now()}`;
+    const year = testInfo.project.name === "mobile" ? 2002 : 2001;
+    await signInAs(context, fakeUsers.deacon, baseURL!);
+    await page.goto(`/admin/finance?year=${year}`);
+    await hydrated(page, "main");
     await expect(
-        page.getByRole("heading", { name: "Báo cáo tài chính", level: 1 }),
+        page.getByRole("heading", { level: 1, name: "Tài chính" }),
     ).toBeVisible();
-    await expect(
-        page.getByRole("link", { name: "Tháng", exact: true }),
-    ).toHaveAttribute("aria-current", "true");
+    // A past year lists its 12 months, with or without a file.
+    await expect(page.locator("[data-month]")).toHaveCount(12);
 
-    await page.goto(NOVEMBER);
-    const funds = page.getByRole("region", { name: /Các quỹ/ });
-    const general = funds
-        .locator(`[data-fund="${GENERAL}"]`)
-        .locator("visible=true");
-    if (await general.count()) {
-        // Wide screens: the table row.
-        await expect(general).toContainText("25.000.000");
-        await expect(general).toContainText("5.500.000");
-        await expect(general).toContainText("3.800.000");
-        await expect(general).toContainText("25.700.000");
-    } else {
-        // Phones: the card.
-        await expect(funds).toContainText("25.700.000");
-    }
-    await expect(
-        page.getByRole("region", { name: "Thu theo loại" }),
-    ).toContainText("Dâng hiến khác");
-    await expect(
-        page.getByRole("region", { name: /Bút toán đã hủy/ }),
-    ).toContainText("Nhập trùng với khoản ngày 10/11.");
-});
+    await page.getByRole("button", { name: "Tải báo cáo lên" }).click();
+    const dialog = page.getByRole("dialog");
+    await dialog.getByLabel("Tháng").selectOption("3");
+    await expect(dialog.getByLabel("Năm")).toHaveValue(String(year));
+    await dialog.getByRole("button", { name: "Tải lên" }).click();
+    await expect(dialog.getByText("Nhập tiêu đề.")).toBeVisible();
+    await dialog.getByLabel("Tiêu đề").fill(title);
+    await dialog.getByRole("button", { name: "Tải lên" }).click();
+    await expect(dialog.getByRole("alert")).toHaveText("Chọn file để tải lên.");
 
-test("Excel files: the monthly report and the expenses of a quarter, with numbers that add up", async ({
-    page,
-    context,
-    baseURL,
-}) => {
-    await signInAs(context, fakeUsers.pastoral, baseURL!);
-    await page.goto(NOVEMBER);
-    const report = await download(page, "Export Excel");
-    expect(report.name).toBe("Finance report 2026-11.xlsx");
-    const rows = report.rows;
-    expect(rows[0][0]).toBe("Vision English Church");
-    expect(rows[1][0]).toBe("Finance report: November 2026");
-    expect(rows[3][0]).toBe("Exported by Fake Pastoral Team");
-    const head = rows.findIndex((r) => r[0] === "Fund");
-    expect(rows[head]).toEqual([
-        "Fund",
-        "Opening balance (VND)",
-        "Opening entries (VND)",
-        "Income (VND)",
-        "Spending (VND)",
-        "Closing balance (VND)",
-    ]);
-    const general = rows.find((r) => r[0] === "General fund (fake)");
-    expect(general).toEqual([
-        "General fund (fake)",
-        0,
-        25_000_000,
-        5_500_000,
-        4_800_000,
-        25_700_000,
-    ]);
-    expect(rows.some((r) => r[5] === "Nhập trùng với khoản ngày 10/11.")).toBe(
-        true,
-    );
-
-    await page.goto(
-        "/admin/finance/reports?period=quarter&year=2026&quarter=4",
-    );
-    const expenses = await download(page, "Quarter expenses (Excel)");
-    expect(expenses.name).toBe("Expenses 2026-Q4.xlsx");
-    const lines = expenses.rows.slice(
-        expenses.rows.findIndex((r) => r[0] === "Date") + 1,
-    );
-    const total = lines.at(-1)!;
-    expect(total[0]).toBe("Total");
-    const items = lines.slice(0, -1);
-    expect(items.find((r) => r[4] === "November venue rent (fake)")?.[5]).toBe(
-        3_000_000,
-    );
-    expect(items.reduce((s, r) => s + (r[5] as number), 0)).toBe(total[5]);
-    expect(items[0][0]).toBeInstanceOf(Date);
-});
-
-test("the Vietnamese file has a Vietnamese name (spike S3)", async ({
-    page,
-    context,
-    baseURL,
-}) => {
-    await signInAs(context, fakeUsers.treasurer, baseURL!);
-    await page.goto(NOVEMBER);
-    const file = await download(page, "Xuất Excel");
-    expect(file.name).toBe("Báo cáo tài chính 2026-11.xlsx");
-    expect(file.rows[1][0]).toBe("Báo cáo tài chính: tháng 11 năm 2026");
-    expect(file.rows.some((r) => r[0] === "Quỹ tự trị (giả)")).toBe(true);
-});
-
-test("the print page names the church, period and exporter, and prints without the menu", async ({
-    page,
-    context,
-    baseURL,
-}) => {
-    await signInAs(context, fakeUsers.pastoral, baseURL!);
-    await page.goto(NOVEMBER);
-    await page.getByRole("link", { name: "Print / PDF" }).click();
-    await expect(page).toHaveURL(
-        /\/admin\/finance\/reports\/print\?kind=report/,
-    );
-    const main = page.getByRole("main");
-    await expect(main).toContainText("Vision English Church");
-    await expect(
-        page.getByRole("heading", {
-            name: "Finance report: November 2026",
-            level: 1,
-        }),
-    ).toBeVisible();
-    await expect(main).toContainText("Exported by Fake Pastoral Team");
-    await expect(
-        main.getByRole("table", { name: /Opening balance, income/ }),
-    ).toContainText("25,700,000");
-    const printButton = page.getByRole("button", {
-        name: "Print or save as PDF",
+    // A file whose bytes do not match its name is refused.
+    await dialog.getByLabel("File", { exact: true }).setInputFiles({
+        name: "thang-3.xlsx",
+        mimeType: XLSX_MIME,
+        buffer: Buffer.from("not an Excel file at all"),
     });
-    await expect(printButton).toBeVisible();
+    await dialog.getByRole("button", { name: "Tải lên" }).click();
+    await expect(dialog.getByRole("alert")).toContainText("Không nhận file");
 
-    await page.emulateMedia({ media: "print" });
-    await expect(printButton).toBeHidden();
-    await expect(page.locator("header[data-print=hide]")).toBeHidden();
-    await expect(
-        page.getByRole("heading", { name: "Finance report: November 2026" }),
-    ).toBeVisible();
-
-    // The quarter's expenses, for the church.
-    await page.emulateMedia({ media: "screen" });
-    await page.goto(
-        "/admin/finance/reports/print?kind=expenses&period=quarter&year=2026&quarter=4",
-    );
-    await expect(
-        page.getByRole("heading", {
-            name: "Expenses: Quarter 4, 2026",
-            level: 1,
-        }),
-    ).toBeVisible();
-    await expect(page.getByRole("main")).toContainText(
-        "November venue rent (fake)",
-    );
-});
-
-test("the year: a chart, twelve months and one fund at a time", async ({
-    page,
-    context,
-    baseURL,
-}) => {
-    await signInAs(context, fakeUsers.pastoral, baseURL!);
-    await page.goto(NOVEMBER);
-    await page.getByRole("link", { name: "Year", exact: true }).click();
-    await expect(page).toHaveURL(/period=year&year=2026/);
-    await expect(
-        page.getByRole("heading", { name: "Income and spending by month" }),
-    ).toBeVisible();
-    // November has money: its bars have a height; January has none.
-    const november = await page
-        .locator('[data-bars="2026-11-01"] [data-print="color"]')
-        .first()
-        .boundingBox();
-    expect(november?.height ?? 0).toBeGreaterThan(20);
-    const january = await page
-        .locator('[data-bars="2026-01-01"] [data-print="color"]')
-        .first()
-        .boundingBox();
-    expect(january?.height ?? 0).toBe(0);
-    const months = page.getByRole("region", { name: /^By month/ });
-    await expect(months.locator("tbody tr[data-month]")).toHaveCount(12);
-    await months.getByRole("link", { name: "Missions fund (fake)" }).click();
-    await expect(
-        page.getByRole("heading", { name: "By month: Missions fund (fake)" }),
-    ).toBeVisible();
-    await expect(
+    await dialog.getByLabel("File", { exact: true }).setInputFiles({
+        name: "thang-3.xlsx",
+        mimeType: XLSX_MIME,
+        buffer: XLSX,
+    });
+    await dialog.getByRole("button", { name: "Tải lên" }).click();
+    await expect(page.getByRole("status")).toHaveText("Đã tải báo cáo lên.");
+    await expect(dialog).toBeHidden();
+    const inMonth = (month: number) =>
         page
-            .getByRole("region", { name: /^By month/ })
-            .locator('[data-month="2026-11-01"]'),
-    ).toContainText("300,000");
-    // Back to a quarter keeps the year.
-    await page.getByRole("link", { name: "Quarter", exact: true }).click();
-    await expect(page).toHaveURL(/period=quarter&year=2026&quarter=4/);
+            .locator(`[data-month="${month}"] [data-report]`)
+            .filter({ hasText: title });
+    await expect(inMonth(3)).toContainText("XLSX");
+    await expect(inMonth(3)).toContainText(fakeUsers.deacon.fullName);
+
+    // The download is the file itself, under its own name.
+    const [{ id, file_path }] = queryLocal<{ id: string; file_path: string }>(
+        `select id, file_path from public.finance_reports where title = '${title}'`,
+    );
+    const file = await page.request.get(`/admin/finance/${id}/file`);
+    expect(file.status()).toBe(200);
+    expect(await file.body()).toEqual(XLSX);
+    expect(file.headers()["content-disposition"]).toContain("thang-3.xlsx");
+
+    // Edit: another month and a note; the file stays.
+    await page.getByRole("button", { name: `Sửa ${title}` }).click();
+    await dialog.getByLabel("Tháng").selectOption("4");
+    await dialog.getByLabel("Ghi chú").fill("Bản đã duyệt");
+    await dialog.getByRole("button", { name: "Lưu" }).click();
+    await expect(page.getByRole("status")).toHaveText("Đã lưu báo cáo.");
+    await expect(inMonth(4)).toContainText("Bản đã duyệt");
+    await expect(inMonth(3)).toHaveCount(0);
+
+    await page.getByRole("button", { name: `Xoá ${title}` }).click();
+    await page
+        .getByRole("alertdialog")
+        .getByRole("button", { name: "Xoá" })
+        .click();
+    await expect(inMonth(4)).toHaveCount(0);
+    expect(
+        queryLocal<{ n: number }>(
+            `select count(*)::int as n from storage.objects
+              where bucket_id = '${BUCKET}' and name = '${file_path}'`,
+        )[0].n,
+    ).toBe(0);
 });
 
-test("a quarter and its print page chart each fund; a month has no fund chart", async ({
+test("Staff read and download reports but do not change them", async ({
     page,
     context,
     baseURL,
-}) => {
-    await signInAs(context, fakeUsers.pastoral, baseURL!);
-    await page.goto(NOVEMBER);
-    await expect(
-        page.getByRole("region", { name: "Income and expense by fund" }),
-    ).toHaveCount(0);
-
-    await page.goto(
-        "/admin/finance/reports?period=quarter&year=2026&quarter=4",
-    );
-    const byFund = page.getByRole("region", {
-        name: "Income and expense by fund",
+}, testInfo) => {
+    const title = `Fake yearly report ${testInfo.project.name} ${Date.now()}`;
+    const year = testInfo.project.name === "mobile" ? 2004 : 2003;
+    const path = `${randomUUID()}.pdf`;
+    const { supabase: core } = await signedInClient(fakeUsers.deacon);
+    const upload = await core.storage
+        .from(BUCKET)
+        .upload(path, PDF, { contentType: "application/pdf" });
+    expect(upload.error).toBeNull();
+    const added = await core.from("finance_reports").insert({
+        month: `${year}-12-01`,
+        title,
+        file_path: path,
+        file_name: "year.pdf",
+        file_size: PDF.length,
     });
-    const general = byFund.getByRole("figure", { name: "General fund (fake)" });
-    await expect(
-        byFund.getByRole("figure", { name: "Missions fund (fake)" }),
-    ).toBeVisible();
-    // November has money in the General fund: its bars have a height.
-    const bar = await general
-        .locator('[data-bars="2026-11-01"] [data-print="color"]')
-        .first()
-        .boundingBox();
-    expect(bar?.height ?? 0).toBeGreaterThan(20);
-    await general.getByText("Show the figures").click();
-    const november = general.getByRole("row", { name: /^November/ });
-    await expect(november).toContainText("5,500,000");
-    await expect(november).toContainText("4,800,000");
+    expect(added.error).toBeNull();
 
-    await page.goto(
-        "/admin/finance/reports/print?kind=report&period=quarter&year=2026&quarter=4",
-    );
-    const printed = page.getByRole("region", {
-        name: "Income and expense by fund",
-    });
-    await expect(
-        printed.getByRole("figure", { name: "General fund (fake)" }),
-    ).toBeVisible();
-    // The print page has the numbers in its tables already.
-    await expect(printed.getByText("Show the figures")).toHaveCount(0);
+    try {
+        await signInAs(context, fakeUsers.leader, baseURL!);
+        await page.goto(`/admin/finance?year=${year}`);
+        const link = page.getByRole("link", { name: `Download ${title}` });
+        await expect(link).toBeVisible();
+        const file = await page.request.get((await link.getAttribute("href"))!);
+        expect(file.status()).toBe(200);
+        expect(await file.body()).toEqual(PDF);
+        const main = page.getByRole("main");
+        await expect(
+            main.getByRole("button", { name: /Upload|Edit|Delete/ }),
+        ).toHaveCount(0);
+
+        // Neither the bucket nor the table takes anything from them.
+        const { supabase: lead } = await signedInClient(fakeUsers.leader);
+        const refused = await lead.storage
+            .from(BUCKET)
+            .upload(`${randomUUID()}.pdf`, PDF, {
+                contentType: "application/pdf",
+            });
+        expect(refused.error).toMatchObject({ statusCode: "403" });
+        const row = await lead.from("finance_reports").insert({
+            month: `${year}-12-01`,
+            title,
+            file_path: `${randomUUID()}.pdf`,
+            file_name: "x.pdf",
+            file_size: 1,
+        });
+        expect(row.error?.code).toBe("42501");
+
+        // The bucket is private: no public link works.
+        const publicUrl = lead.storage.from(BUCKET).getPublicUrl(path)
+            .data.publicUrl;
+        expect((await fetch(publicUrl)).ok).toBe(false);
+    } finally {
+        await core.from("finance_reports").delete().eq("title", title);
+        await core.storage.from(BUCKET).remove([path]);
+    }
 });
 
-test("an account without admin access gets neither the reports nor the files", async ({
-    page,
-    context,
-    baseURL,
-}) => {
-    await signInAs(
-        context,
-        `reports-noaccess-${Date.now()}@vision-fake.test`,
-        baseURL!,
-    );
-    await page.goto(NOVEMBER);
-    await expect(page).not.toHaveURL(/\/admin\/finance\/reports/);
-    const file = await page.request.get(
-        "/admin/finance/reports/export?kind=report&period=month&month=2026-11",
-    );
-    // Refused, or sent to the sign-in page: never the file.
-    expect(file.headers()["content-type"] ?? "").not.toContain("spreadsheetml");
-    await page.goto(
-        "/admin/finance/reports/print?kind=expenses&period=quarter&year=2026&quarter=4",
-    );
-    await expect(page).not.toHaveURL(/\/admin\/finance\/reports/);
+test("the bucket refuses other file types", async () => {
+    const { supabase: core } = await signedInClient(fakeUsers.deacon);
+    const text = await core.storage
+        .from(BUCKET)
+        .upload(`${randomUUID()}.pdf`, Buffer.from("hello"), {
+            contentType: "text/plain",
+        });
+    expect(text.error).not.toBeNull();
 });

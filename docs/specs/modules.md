@@ -136,9 +136,9 @@ Trigger `audit.log_change()` ghi `insert/update/delete` kèm `old_data`, `new_da
 | Mục | Nội dung |
 |---|---|
 | Trang | `/admin` (`page.tsx`) |
-| Hiển thị theo quyền | Thẻ số liệu (thành viên, ban ngành, nhóm nhỏ, kế hoạch sắp tới trong 30 ngày); danh sách **kế hoạch trong 2 tháng tới** (không hiện công việc, cuộn khi nhiều, quyết định 39); số dư và thu/chi tháng này của từng quỹ; biểu đồ thu/chi 6 tháng theo quỹ (`FundChart`); Invoice chờ xử lý; lịch 7 ngày; lối tắt (`QuickActions`: thêm tín hữu, mời người dùng, tài khoản) |
+| Hiển thị theo quyền | Thẻ số liệu (thành viên, ban ngành, nhóm nhỏ, kế hoạch sắp tới trong 30 ngày); danh sách **kế hoạch trong 2 tháng tới** (không hiện công việc, cuộn khi nhiều, quyết định 39); Invoice chờ xử lý; lịch 7 ngày; lối tắt (`QuickActions`: thêm tín hữu, mời người dùng, tài khoản) |
 | Quyền | `requireActiveUser`; người không có `admin.access` thấy trang trống hướng dẫn |
-| Dữ liệu | `people`, `groups`, `plans`, `funds`/`finance_transactions` (`finance_summary`), `expense_requests` (`pending_finance_work_count`) |
+| Dữ liệu | `people`, `groups`, `plans`, `expense_requests` (`pending_finance_work_count`) |
 | Chưa có | Cảnh báo nhật ký quá 6 tháng cho System admin (3.6) |
 | Test | `dashboard.spec.ts` |
 
@@ -170,26 +170,17 @@ Trigger `audit.log_change()` ghi `insert/update/delete` kèm `old_data`, `new_da
 | Quy tắc | **Thông tin tổ chức, không cấp quyền** (quyết định 20). Không xóa được vai trò còn người được gán (restrict); xóa tín hữu thì gỡ phân công (cascade) |
 | Test | `leaders.spec.ts`, pgTAP `09-leaders` |
 
-### 3.3 Quỹ (Tài chính)
-
-Một mục menu `/finance`, các thẻ (tab) bên trong (`finance/layout.tsx`, `FinanceTabs.tsx`).
-
-| Thẻ | Trang | Chức năng |
-|---|---|---|
-| Tổng quan | `/finance` (`FundDetail.tsx`) | Danh sách quỹ và số dư; bấm một quỹ thì cùng trang hiện thu/chi riêng của quỹ |
-| Giao dịch | `/finance/entries/new`, `/[id]`, `/[id]/edit` | Ghi thu/chi theo quỹ; chọn tài khoản tiền, loại, **người dâng** (chỉ khoản thu); đính **biên nhận**; sửa; **hủy kèm lý do** |
-| Báo cáo | `/finance/reports`, `/reports/print`, `/reports/export` | Báo cáo theo kỳ, biểu đồ so sánh quỹ, xuất Excel, bản in |
-| Cài đặt | `/finance/settings`, `settings/{funds,accounts,categories}/...`, `settings/opening/new` | Quản lý quỹ, tài khoản tiền (tiền mặt/ngân hàng, 4 số cuối), loại thu chi, số dư đầu kỳ |
+### 3.3 Tài chính (file báo cáo)
 
 | Mục | Nội dung |
 |---|---|
-| Quyền | Xem: `finance.view` (mọi người dùng admin). Ghi giao dịch: `finance.record`. Quỹ và tài khoản: `finance.manage_funds`. Loại thu chi: `finance.manage_categories` |
-| Mã | `src/lib/finance/*` (`ledger`, `summary`, `report`, `export`, `money`, `format`, `files`, `file-storage`, `upload-client`, `upload-errors`, `action-errors`, `periods`), `src/lib/validation/finance.ts` |
-| Dữ liệu | `funds`, `money_accounts`, `finance_categories`, `finance_transactions`; bucket `finance-files` |
-| RPC / trigger | `finance_summary`, `finance_report`, `finance_signed_amount`, `void_transaction`, `finance_actor_names`, `finance_donor_names`, `finance_group_options`, `finance_before_write`, `finance_transactions_guard`, `finance_no_delete` |
-| Quy tắc | Tiền `bigint` VND; không xóa, chỉ hủy kèm lý do; quỹ/tài khoản/loại chỉ lưu trữ; không sổ cái chung, **không chuyển quỹ**, không bình luận/duyệt báo cáo (quyết định 27) |
-| Hướng dẫn | `docs/guides/finance/huong-dan-thu-quy.md` |
-| Test | `finance-{entries,files,overview,receipts,reports,requests,settings}.spec.ts`, pgTAP `03-finance` |
+| Trang | `/finance` (`?year=`), tải về `/finance/[id]/file` |
+| Chức năng | File báo cáo tài chính theo tháng: tải lên, tải về, sửa thông tin, xóa (quyết định 76) |
+| Quyền | Xem: `finance.view` (mọi người dùng admin). Tải lên, sửa, xóa: `finance.manage` |
+| Mã | `finance/{page,actions,ReportDialog}`, `src/lib/finance/report-files.ts`, `src/lib/validation/finance-reports.ts`; phần còn lại của `src/lib/finance/` dùng cho Invoice |
+| Dữ liệu | `finance_reports`; bucket `finance-reports` |
+| Quy tắc | PDF, XLS, XLSX, tối đa 20 MB, kiểm tra byte đầu; không thay file của một báo cáo; mọi thao tác ghi nhật ký |
+| Test | `finance-reports.spec.ts`, pgTAP `03-finance` |
 
 ### 3.4 Departments (ban ngành)
 
@@ -286,10 +277,10 @@ Trang `/resources`, `/resources/sermons/{new,[id]}`, `/resources/books/{new,[id]
 | Mục | Nội dung |
 |---|---|
 | Trang | `/invoices`, `/invoices/new`, `/invoices/[id]` |
-| Chức năng | Ban ngành/nhóm nhỏ tạo đề nghị (mục đích, số tiền dự kiến, nhóm, đính file); người tạo hủy khi còn chờ; ban lãnh đạo duyệt hoặc từ chối kèm lý do; ghi nhận chi sang quỹ |
-| Quyền | Tạo: `expense_requests.create`; duyệt, từ chối: `expense_requests.review`; ghi nhận chi: `finance.record` (hàm `pay_expense_request` kiểm); không tự duyệt đề nghị của mình |
+| Chức năng | Ban ngành/nhóm nhỏ tạo đề nghị (mục đích, số tiền dự kiến, nhóm, đính file); người tạo hủy khi còn chờ; ban lãnh đạo duyệt hoặc từ chối kèm lý do; đánh dấu đã chi (số tiền, ngày) |
+| Quyền | Tạo: `expense_requests.create`; duyệt, từ chối: `expense_requests.review`; đánh dấu đã chi: `finance.manage` (hàm `pay_expense_request` kiểm); không tự duyệt đề nghị của mình |
 | Mã | `invoices/{actions,data}.ts`, `RequestForm.tsx` |
-| Dữ liệu | `expense_requests` → `finance_transactions`; bucket `finance-files` |
+| Dữ liệu | `expense_requests`; bucket `finance-files` |
 | RPC | `submit_expense_request`, `cancel_expense_request`, `review_expense_request`, `pay_expense_request`, `attach_expense_request_file`, `pending_finance_work_count`; trigger `expense_requests_before_write` |
 | Luồng | `pending → approved/rejected/cancelled`, `approved → paid` (xem `architecture.md` mục 6.4) |
 | Ai thấy | Người tạo, người có `expense_requests.review`, người có `finance.view` |
@@ -352,7 +343,7 @@ Song ngữ `/` và `/vi/...`; `robots.txt` luôn chặn (`src/app/robots.ts`), s
 | Dashboard | `admin.access` | - | nhiều bảng (chỉ đọc) |
 | Members | `members.view` | `members.manage` | `people`, `group_members` |
 | Ban lãnh đạo | `members.view` | `members.manage` | `leader_assignments`, `church_roles` |
-| Quỹ | `finance.view` | `finance.record`, `.manage_funds`, `.manage_categories` | `funds`, `money_accounts`, `finance_categories`, `finance_transactions` |
+| Tài chính | `finance.view` | `finance.manage` | `finance_reports` |
 | Departments, Cell groups | `groups.view` | `groups.manage` | `groups`, `group_members` |
 | Plans | `plans.view` | `plans.manage` (PIC: công việc của mình) | `plans`, `plan_tasks`, `plan_subtasks`, `plan_categories` |
 | Documents | `documents.view` | `documents.manage` | `documents`, `document_types` |
@@ -360,7 +351,7 @@ Song ngữ `/` và `/vi/...`; `robots.txt` luôn chặn (`src/app/robots.ts`), s
 | Home Page, About Us, Visit Us, Contact | `admin.access` | `content.manage` | `page_blocks`, `church_info` |
 | Events (công khai) | `admin.access` | `content.manage` | `public_events` |
 | Calendar | `plans.view` hoặc `groups.view` | - (chỉ xem) | `plans`, `groups` |
-| Invoice | `expense_requests.create` hoặc `.review` | tạo: `.create`; duyệt, từ chối: `.review`; chi: `finance.record` | `expense_requests` |
+| Invoice | `expense_requests.create` hoặc `.review` | tạo: `.create`; duyệt, từ chối: `.review`; đánh dấu đã chi: `finance.manage` | `expense_requests` |
 | Roles | `members.view` | `members.manage` | `church_roles` |
 | Functions → Departments | `groups.view` | `groups.manage` | `groups` |
 | Functions → Loại tài liệu | `documents.view` | `documents.manage` | `document_types` |

@@ -41,8 +41,6 @@ export const STATUS_TONES = {
         rejected: "danger",
         cancelled: "neutral",
     },
-    /** Finance funds, money accounts, categories (006 US1). */
-    financeItem: { active: "success", archived: "neutral", voided: "danger" },
     /** Events (005 US4). */
     event: { draft: "neutral", published: "success", cancelled: "danger" },
     /** Posts, ministries and resources (spec 3.3, decision 22). */

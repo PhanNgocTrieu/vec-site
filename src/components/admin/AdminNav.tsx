@@ -91,7 +91,7 @@ export function AdminNav({
     const t = useTranslations("Admin.nav");
     const id = useId();
     const pathname = usePathname();
-    // One entry only, even when a page sits under several (finance pages).
+    // One entry only, even when a page sits under several (functions pages).
     const currentHref = currentNavHref(pathname, items);
     const currentSection = sectionOf(pathname, items);
     const stored = useSyncExternalStore(

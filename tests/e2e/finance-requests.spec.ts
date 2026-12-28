@@ -9,12 +9,11 @@ import {
 } from "./helpers/supabase-session";
 
 // Expense requests. A group lead (English) asks, a Core Team member (Vietnamese)
-// approves, the Head Unit (English) pays from the Building fund, and the lead sees it
+// approves, the Head Unit (English) marks it as paid, and the lead sees it
 // paid. Nobody reviews their own request. Purposes are unique per run and
 // project; requests are never deleted (fake data on Supabase local).
 test.skip(!process.env.SUPABASE_SECRET_KEY, "needs Supabase local");
 
-const BUILDING = "eeeeeeee-0000-4000-8000-000000000103";
 const MEDIA_TEAM_NAME = "Media Team";
 
 const field = (page: Page, label: string, exact = false) =>
@@ -82,41 +81,24 @@ test("a lead asks, a Core Team member approves, the Head Unit pays, the lead see
             "1,200,000",
         );
         await field(payer.page, "Amount paid (VND)").fill("1,150,000");
-        await field(payer.page, "From fund").selectOption(BUILDING);
-        await payer.page
-            .getByRole("button", { name: "Record the payment" })
-            .click();
+        await payer.page.getByRole("button", { name: "Mark as paid" }).click();
         await expect(payer.page.getByRole("status")).toContainText(
-            "Payment recorded.",
+            "Marked as paid.",
         );
-        await expect(
-            payer.page.getByRole("link", { name: "Ledger entry" }),
-        ).toBeVisible();
+        await expect(payer.page.getByRole("main")).toContainText("₫1,150,000");
     } finally {
         await payer.context.close();
     }
-    const [paid] = queryLocal<{
-        amount: number;
-        kind: string;
-        fund_id: string;
-    }>(
-        `select t.amount, t.kind, t.fund_id from public.expense_requests r
-         join public.finance_transactions t on t.id = r.transaction_id
-         where r.id = '${id}'`,
+    const [paid] = queryLocal<{ status: string; paid_amount: number }>(
+        `select status, paid_amount from public.expense_requests where id = '${id}'`,
     );
-    expect(paid).toEqual({
-        amount: 1150000,
-        kind: "expense",
-        fund_id: BUILDING,
-    });
+    expect(paid).toEqual({ status: "paid", paid_amount: 1150000 });
 
-    // The lead sees it paid, with its ledger entry (every admin user reads finance).
+    // The lead sees it paid, and how much.
     await page.goto(`/admin/invoices/${id}`);
     await expect(page.getByRole("main")).toContainText("Paid");
-    await expect(page.getByRole("main")).toContainText("Paid by");
-    await expect(
-        page.getByRole("link", { name: "Ledger entry" }),
-    ).toBeVisible();
+    await expect(page.getByRole("main")).toContainText("Marked as paid by");
+    await expect(page.getByRole("main")).toContainText("₫1,150,000");
 });
 
 test("a rejected request shows its reason to the person who asked", async ({

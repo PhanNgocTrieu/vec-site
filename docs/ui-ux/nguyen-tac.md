@@ -3,7 +3,7 @@
 ## Người dùng
 
 - Tình nguyện viên của Hội Thánh, phần lớn **không rành máy tính**; có người nước ngoài.
-- Dùng cả **máy tính** và **điện thoại** (ví dụ thủ quỹ ghi thu chi ngay tại buổi nhóm).
+- Dùng cả **máy tính** và **điện thoại** (ví dụ xem lịch phân công ngay tại buổi nhóm).
 - Mỗi người một **chức vụ** quyết định họ thấy gì, sửa được gì. Mục không có quyền thì **không hiện** trong menu; gõ thẳng địa chỉ thì thấy trang "Không có quyền truy cập".
 
 ## Nguyên tắc

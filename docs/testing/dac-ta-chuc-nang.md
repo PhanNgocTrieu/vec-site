@@ -10,7 +10,7 @@ Website và hệ thống quản trị của Hội Thánh Vision English Church (
 
 | Phần | Trạng thái | Có test không |
 |---|---|---|
-| **Trang quản trị** (`/admin`): quản lý tín hữu, nhóm, kế hoạch, quỹ, đề nghị chi, tài liệu, nội dung | Đang hoàn thiện, **là phần cần test** | Có |
+| **Trang quản trị** (`/admin`): quản lý tín hữu, nhóm, kế hoạch, báo cáo tài chính, đề nghị chi, tài liệu, nội dung | Đang hoàn thiện, **là phần cần test** | Có |
 | **Trang công khai** (`/`, `/vi`) | Tạm dừng, sau này thành trang "Coming soon" | **Không**: không ghi lỗi trang công khai |
 
 Người dùng trang quản trị phần lớn là tình nguyện viên không rành máy tính, có cả người nước ngoài. Vì vậy hệ thống cần: chữ rõ ràng, có hỏi lại trước khi xoá, báo lỗi dễ hiểu, dùng được trên điện thoại, đủ hai ngôn ngữ Anh và Việt.
@@ -49,8 +49,7 @@ Ký hiệu: **Đủ** = xem, thêm, sửa, xoá; **Xem** = chỉ xem; **—** = 
 | Tổng quan (Dashboard) | Xem (có nút "Thêm người") | Xem (không có nút "Thêm người") | Xem (có thêm nút "Mời người dùng") |
 | Tín hữu | Đủ | Xem | Đủ + gắn tài khoản admin vào hồ sơ |
 | Ban lãnh đạo | Đủ | Xem | Đủ |
-| Tổng quan tài chính (kèm chi tiết từng quỹ), Báo cáo | Đủ (ghi thu chi, huỷ, chứng từ) | Xem, xuất Excel, in | Đủ |
-| Cài đặt tài chính | Đủ | — | Đủ |
+| Tài chính (file báo cáo theo tháng) | Đủ (tải lên, sửa, xoá) | Xem, tải về | Đủ |
 | Ban ngành, Nhóm nhỏ | Đủ | Xem | Đủ |
 | Kế hoạch (Plans) | Đủ | Xem | Đủ |
 | Tài liệu | Đủ | Xem, tải về | Đủ |
@@ -95,7 +94,6 @@ Ký hiệu: **Đủ** = xem, thêm, sửa, xoá; **Xem** = chỉ xem; **—** = 
 - **Thao tác nhanh**: Thêm người (ai sửa được tín hữu), Mời người dùng (Quản trị hệ thống, Quản trị viên phụ), Thông tin cá nhân (mọi người).
 - **Chờ duyệt**: số đề nghị chi đang chờ, link tới Đề nghị chi.
 - **Kế hoạch sắp tới**: các kế hoạch đang diễn ra hoặc bắt đầu trong **2 tháng tới** (không hiện công việc), gần nhất trước, kèm trạng thái; cuộn được khi nhiều; bấm để mở kế hoạch.
-- **Quỹ**: số dư từng quỹ, thu/chi tháng này, biểu đồ thu chi theo quỹ 6 tháng gần nhất.
 
 ### 4.3 Thông tin cá nhân (`/admin/account`)
 
@@ -120,7 +118,7 @@ Mọi người dùng, mở bằng tên ở cuối menu hoặc thao tác nhanh tr
 - Hai người cùng sửa một hồ sơ: người lưu sau được báo "Có người khác đã sửa hồ sơ này…", nội dung đã nhập vẫn còn.
 - Quản trị hệ thống: mục **Tài khoản admin** trong hồ sơ để gắn/gỡ một tài khoản admin vào người này. Gắn xong tài khoản lấy tên của người này; hồ sơ tạm tạo từ tài khoản (chỉ tên và email) mất đi. Gỡ thì tài khoản có lại một hồ sơ tạm.
 - **Xuất Excel** (người sửa được tín hữu): tải toàn bộ danh sách, không theo bộ lọc, cả người đã chuyển đi hay đã qua đời; không có ghi chú riêng. Người chỉ xem không có nút này.
-- **Xóa hồ sơ** (người sửa được tín hữu, mọi hồ sơ): thùng rác ở mỗi dòng danh sách hoặc nút **Xóa** trong hồ sơ, có hỏi lại. Mất theo: cột mốc, tên trong nhóm và Ban lãnh đạo, PIC của công việc. Khoản dâng giữ nguyên, chỉ bỏ tên người dâng. Hồ sơ đang gắn **tài khoản admin** thì không xóa được, có hướng dẫn.
+- **Xóa hồ sơ** (người sửa được tín hữu, mọi hồ sơ): thùng rác ở mỗi dòng danh sách hoặc nút **Xóa** trong hồ sơ, có hỏi lại. Mất theo: cột mốc, tên trong nhóm và Ban lãnh đạo, PIC của công việc. Hồ sơ đang gắn **tài khoản admin** thì không xóa được, có hướng dẫn.
 - **Cảnh báo chung email** (người quản lý): khi hai tín hữu trở lên có cùng email, đầu trang Tín hữu và trang hồ sơ của họ hiện khung vàng ghi email và tên từng người (bấm để mở) để xem có bị trùng không. Chỉ nhắc, không tự gộp hay xóa.
 
 ### 4.5 Ban lãnh đạo (Quản lý)
@@ -134,28 +132,14 @@ Mọi người dùng, mở bằng tên ở cuối menu hoặc thao tác nhanh tr
 
 ### 4.6 Tài chính (Quản lý)
 
-Tài chính là **một mục** trong menu (Quản lý → Tài chính). Các trang của nó là ba **thẻ** nằm phía trên nội dung: **Tổng quan**, **Báo cáo**, **Cài đặt**. Thẻ đang xem được gạch chân, mục Tài chính trong menu luôn sáng khi ở bất kỳ thẻ nào. Thẻ **Cài đặt** chỉ hiện với người quản lý quỹ và loại thu chi (Ban lãnh đạo, Quản trị hệ thống). Trang con (chi tiết một quỹ, một bút toán) vẫn giữ thẻ Tổng quan.
+Nơi **lưu file báo cáo tài chính theo tháng** (Quản lý → Tài chính). Hệ thống không ghi thu chi, không có quỹ.
 
-**Tổng quan tài chính**: số dư các quỹ (hôm nay), thu và chi trong năm, bảng từng quỹ, đổi năm. Tên mỗi quỹ là liên kết: bấm vào thì **cùng trang** đổi sang chi tiết quỹ đó (địa chỉ có `?fund=`); liên kết "Tổng quan" ở đầu trang quay lại danh sách quỹ.
-
-**Chi tiết một quỹ** (không có sổ chung của mọi quỹ; chỉ tiền vào/ra của quỹ đang xem):
-
-- Số dư của quỹ và theo từng tài khoản tiền; danh sách bút toán theo **tháng**, lọc theo tài khoản tiền và loại (Thu/Chi/Số dư đầu kỳ); dòng tổng thu/chi của tháng.
-- **Ghi thu chi** (người có quyền ghi sổ): quỹ đã được chọn sẵn. Loại (Thu/Chi), Ngày, Quỹ, Tài khoản tiền, Số tiền (VND, số nguyên > 0), Loại thu chi, Nội dung, **Chứng từ** (PDF/JPG/PNG, tối đa 10 MB), **Người dâng** (chỉ với khoản thu; để trống nếu ẩn danh).
-- Khoản chi lớn hơn số dư quỹ: hỏi "Vượt số dư quỹ… Vẫn ghi?".
-- **Sửa** bút toán; **Thêm/Thay chứng từ** (file cũ vẫn giữ). File không phải ảnh/PDF thật (ví dụ đổi đuôi) bị từ chối.
-- **Huỷ bút toán**: bắt buộc ghi lý do; bút toán vẫn hiện, gạch ngang, không tính vào số dư; không hoàn tác.
-- **Không có chuyển quỹ.** Muốn chuyển tiền sang quỹ khác thì ghi một khoản chi ở quỹ này và một khoản thu ở quỹ kia, nêu rõ trong Nội dung.
-
-**Báo cáo**: kỳ **Tháng / Quý / Năm**, kỳ trước/kỳ sau. Biểu đồ so sánh thu/chi các quỹ ở đầu trang, bảng các quỹ (đầu kỳ, thu, chi, cuối kỳ), thu/chi theo loại, theo tháng, biểu đồ (năm: theo tháng; quý: theo từng quỹ), danh sách bút toán đã huỷ (không tính vào tổng). **Xuất Excel**, **In / PDF** (bản in ghi tên Hội Thánh, kỳ, người xuất, không có menu), với quý thêm **Chi tiêu quý** (Excel và bản in).
-
-**Cài đặt tài chính** (Ban lãnh đạo, Quản trị hệ thống):
-
-- **Quỹ**: thêm, sửa (tên Anh/Việt, mô tả), đánh dấu **nhận tiền dâng** (chỉ một quỹ một lúc), **Ngưng dùng / Dùng lại**. Không xoá.
-- **Tài khoản tiền**: tiền mặt hoặc ngân hàng; ngân hàng chỉ lưu tên ngân hàng và **đúng 4 số cuối**.
-- **Loại thu chi**: tên, dùng cho Thu hoặc Chi.
-- **Số dư đầu kỳ**: quỹ, tài khoản tiền, ngày, số tiền.
-- Mục đã ngưng dùng không chọn được cho bút toán mới, nhưng vẫn ở trong sổ và báo cáo.
+- Danh sách của **một năm**, tháng gần nhất ở trên; mũi tên để xem năm trước, năm sau. Tháng chưa có file ghi "Chưa có file."; tháng chưa tới không hiện.
+- Mỗi file: tiêu đề, ghi chú, loại và dung lượng, người tải lên, ngày giờ. Một tháng có thể có nhiều file.
+- **Tải lên** (nút **+**; Ban lãnh đạo, Quản trị hệ thống, Quản trị viên phụ): File (**PDF hoặc Excel**, tối đa 20 MB), Tháng, Năm, Tiêu đề (bắt buộc, lấy sẵn tên file), Ghi chú. File đổi đuôi (nội dung không phải PDF/Excel) bị từ chối.
+- **Tải về**: mọi người dùng admin; file giữ tên gốc.
+- **Sửa** (bút chì): tháng, năm, tiêu đề, ghi chú; không đổi được file.
+- **Xoá**: có hỏi lại; mất cả file, không lấy lại được.
 
 ### 4.7 Ban ngành, Nhóm nhỏ (Quản lý)
 
@@ -217,13 +201,13 @@ Năm mục để quản lý nội dung cho trang công khai: **Trang chủ**, **
 
 ### 4.12 Đề nghị chi (Invoice)
 
-Luồng: **Gửi** → **Duyệt** hoặc **Từ chối** → **Chi** (ghi khoản chi vào quỹ).
+Luồng: **Gửi** → **Duyệt** hoặc **Từ chối** → **Đánh dấu đã chi**.
 
 - **Gửi đề nghị**: Số tiền dùng vào việc gì (bắt buộc), Số tiền dự kiến, Ban ngành/nhóm (không bắt buộc), Báo giá/hoá đơn (PDF/JPG/PNG, tối đa 10 MB).
-- Trang Đề nghị chi chia khu: **Chờ bạn duyệt** (người duyệt), **Đã duyệt, chờ chi** (người ghi sổ), **Đề nghị của tôi**, **Tất cả đề nghị**.
+- Trang Đề nghị chi chia khu: **Chờ bạn duyệt** (người duyệt), **Đã duyệt, chờ chi** (Ban lãnh đạo, Quản trị hệ thống, Quản trị viên phụ), **Đề nghị của tôi**, **Tất cả đề nghị**.
 - Người gửi **huỷ** được đề nghị của mình khi còn chờ duyệt.
 - Người duyệt: **Duyệt**, hoặc **Từ chối** kèm lý do (người gửi thấy lý do). **Không ai duyệt đề nghị của chính mình.**
-- **Chi**: số tiền chi, ngày, từ quỹ, từ tài khoản tiền, loại thu chi, ghi chú → tạo bút toán chi trong quỹ đã chọn, ghi "Đề nghị chi: …"; đề nghị thành **Đã chi**.
+- **Đánh dấu đã chi**: số tiền đã chi (điền sẵn số dự kiến), ngày chi (điền sẵn hôm nay); đề nghị thành **Đã chi**, trang đề nghị hiện số tiền, ngày chi và người ghi. Không nối với quỹ nào.
 - Trạng thái: Chờ duyệt, Đã duyệt chờ chi, Bị từ chối, Đã huỷ, Đã chi.
 
 ### 4.13 Chức năng
@@ -249,4 +233,4 @@ Không ghi lỗi cho các phần sau:
 
 ## Lịch phân công (Quản lý → Schedule)
 
-Xem theo tháng tại `/admin/schedule`, mỗi Chúa Nhật một dòng, ngày tự sinh. Bảng **Phân công** (Responsibility): Chúa Nhật, Người giảng, Thông dịch, Hậu cần, Chào đón. Nút tháng trước, tháng này, tháng sau. Head Unit, Core Team Leader, Core Team, System admin và Sub-admin gõ thẳng vào ô, rời ô là lưu; các ô tên gõ tự do, ghi được nhiều tên, có gợi ý người trong Ban lãnh đạo. Leader và Staff chỉ xem.
+Xem theo tháng tại `/admin/schedule`, mỗi Chúa Nhật một dòng, ngày tự sinh. Bảng **Phân công** (Responsibility): Chúa Nhật, Dẫn thờ phượng, Người giảng, Thông dịch, Hậu cần, Chào đón. Nút tháng trước, tháng này, tháng sau. Head Unit, Core Team Leader, Core Team, System admin và Sub-admin gõ thẳng vào ô, rời ô là lưu; các ô tên gõ tự do, ghi được nhiều tên, có gợi ý người trong Ban lãnh đạo. Leader và Staff chỉ xem.

@@ -6,7 +6,7 @@ type Result<T = undefined> =
     | { ok: false; error: string };
 
 /**
- * Browser side of a finance file (receipt or quote): asks the server for a signed link,
+ * Browser side of a quote: asks the server for a signed link,
  * uploads the file straight to Storage, then lets the server check and link it. Returns
  * the first refusal, as a key of Finance.errors.
  */

@@ -8,7 +8,7 @@ import { Label } from "@/components/ui/label";
 import type { PersonChoice } from "@/lib/members/lookup";
 
 /**
- * Find a person by name and choose one (adding to a group, naming a donor). `children`
+ * Find a person by name and choose one (adding to a group). `children`
  * renders what comes after the choice (relation or role, the add button); call `done`
  * once added to start over.
  */

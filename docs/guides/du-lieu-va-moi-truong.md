@@ -7,7 +7,7 @@ Tài liệu cho người không chuyên backend: hiểu vì sao đưa bản mớ
 Hệ thống gồm hai phần chạy ở hai nơi khác nhau:
 
 - **Code** (các trang, nút, biểu mẫu): chạy trên **Vercel**. Mỗi lần đưa bản mới lên, Vercel **thay toàn bộ code** bằng bản mới. Code không chứa dữ liệu của Hội Thánh.
-- **Database** (tín hữu, quỹ, chương trình, tài khoản…): nằm trên **Supabase**, một máy chủ riêng. Database **không bị thay** khi code thay; nó ở đó liên tục, code mới đọc và ghi vào cùng database đó.
+- **Database** (tín hữu, chương trình, tài khoản…): nằm trên **Supabase**, một máy chủ riêng. Database **không bị thay** khi code thay; nó ở đó liên tục, code mới đọc và ghi vào cùng database đó.
 
 Ví dụ dễ hình dung: code là **phần mềm kế toán**, database là **cuốn sổ**. Cài phiên bản phần mềm mới không làm mất cuốn sổ.
 
@@ -39,7 +39,7 @@ Ba database hoàn toàn tách nhau: xóa hay thử nghiệm ở local, staging k
 
 ## 4. Dữ liệu giả (seed)
 
-`fake-data/seed/` là bộ dữ liệu giả (tín hữu, nhóm, quỹ, chương trình… tên có "(giả)" hoặc "Fake"). Nó **chỉ được nạp khi đặt lại** một database (local hoặc staging), **không bao giờ** lên production.
+`fake-data/seed/` là bộ dữ liệu giả (tín hữu, nhóm, đề nghị chi, chương trình… tên có "(giả)" hoặc "Fake"). Nó **chỉ được nạp khi đặt lại** một database (local hoặc staging), **không bao giờ** lên production.
 
 Hệ quả cần biết: một tính năng mới lên staging bằng migration sẽ có bảng mới **trống**. Tester tự tạo dữ liệu `[TEST]` để thử.
 

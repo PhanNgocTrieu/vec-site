@@ -1,7 +1,7 @@
 import "server-only";
 import type { createClient } from "@/lib/supabase/server";
 
-/** A person found by name, to add to a group or name as a donor. */
+/** A person found by name, to add to a group. */
 export type PersonChoice = {
     id: string;
     fullName: string;

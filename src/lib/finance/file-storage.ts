@@ -12,14 +12,13 @@ import {
     financeTypeOfMime,
     FINANCE_FILES_BUCKET,
     MAX_FINANCE_FILE_BYTES,
-    transactionFilePath,
     type FinanceFileProblem,
     type FinanceFileType,
 } from "./files";
 
 type Supabase = Awaited<ReturnType<typeof createClient>>;
 
-/** How long a link to a receipt works: long enough to open it, too short to pass around. */
+/** How long a link to a quote works: long enough to open it, too short to pass around. */
 export const FINANCE_FILE_URL_SECONDS = 60;
 
 export type FinanceUploadProblem = FinanceFileProblem | "denied" | "missing";
@@ -51,21 +50,6 @@ async function prepareFinanceUpload(
     return link ?? { problem: "denied" };
 }
 
-/** Step 1 for a receipt of a transaction (finance.record). */
-export function prepareTransactionUpload(
-    supabase: Supabase,
-    transactionId: string,
-    size: number,
-    mime: string,
-) {
-    return prepareFinanceUpload(
-        supabase,
-        (fileId, type) => transactionFilePath(transactionId, fileId, type),
-        size,
-        mime,
-    );
-}
-
 /** Step 1 for a quote of one's own pending expense request. */
 export function prepareExpenseRequestUpload(
     supabase: Supabase,
@@ -82,8 +66,8 @@ export function prepareExpenseRequestUpload(
 }
 
 /**
- * Step 3: the uploaded file must sit in `folder` (`transactions/<id>` or
- * `expense-requests/<id>`), be at most 10 MB, and its first bytes must match its
+ * Step 3: the uploaded file must sit in `folder`
+ * (`expense-requests/<id>`), be at most 10 MB, and its first bytes must match its
  * extension. A refused file is deleted again.
  */
 export async function checkUploadedFinanceFile(
@@ -111,7 +95,7 @@ export async function checkUploadedFinanceFile(
 
 /**
  * A short-lived link to a finance file, made with the user's own session: Storage gives
- * one only when the user may read the file (finance.view). Null otherwise.
+ * one only when the user may read the request. Null otherwise.
  */
 export async function financeFileUrl(
     supabase: Supabase,

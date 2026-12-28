@@ -29,8 +29,8 @@ set local role authenticated;
 select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000001');
 select set_eq('select public.my_permissions()',
     array['admin.access', 'members.view', 'members.manage', 'groups.view', 'groups.manage',
-          'plans.view', 'plans.manage', 'finance.view', 'finance.record',
-          'finance.manage_funds', 'finance.manage_categories', 'expense_requests.create',
+          'plans.view', 'plans.manage', 'finance.view', 'finance.manage',
+          'expense_requests.create',
           'expense_requests.review', 'documents.view', 'documents.manage',
           'content.manage', 'sermons.view', 'sermons.manage', 'org_chart.manage']::text[],
     'Head Unit: everything except Settings');

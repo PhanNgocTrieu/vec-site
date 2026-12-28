@@ -41,7 +41,7 @@ Lệnh `staging:setup` hỏi gõ tên host staging rồi:
 1. **đặt lại** database staging: xóa hết, chạy lại mọi migration. `--no-fake-data` để database trống; bỏ cờ này thì nạp dữ liệu giả `fake-data/seed/`;
 2. tạo tài khoản cho từng dòng trong file (không gửi email: tester đăng nhập bằng Google);
 3. chạy workflow **Deploy staging** (cần đã đăng nhập GitHub CLI `gh`);
-4. in số tín hữu, chương trình, quỹ, tài khoản trên staging để kiểm tra.
+4. in số tín hữu, chương trình, tài khoản trên staging để kiểm tra.
 
 ### 1.3 Giữa đợt test (giữ dữ liệu)
 

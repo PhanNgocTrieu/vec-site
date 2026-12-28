@@ -26,7 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /**
  * Management → Schedule (spec 3.2, decision 74): every Sunday of a month, who is responsible
- * for what (preacher, interpreter, logistics, welcoming). sermons.view reads, sermons.manage
+ * for what (worship leader, preacher, interpreter, logistics, welcoming). sermons.view reads, sermons.manage
  * types straight into the list.
  */
 export default async function SchedulePage({
@@ -46,7 +46,9 @@ export default async function SchedulePage({
     const [schedule, leaders] = await Promise.all([
         supabase
             .from("sermon_schedule")
-            .select("sunday, preacher, interpreter, logistics, welcoming")
+            .select(
+                "sunday, worship_leader, preacher, interpreter, logistics, welcoming",
+            )
             .in("sunday", sundays),
         canManage
             ? supabase
@@ -74,6 +76,7 @@ export default async function SchedulePage({
                 day: "numeric",
                 month: "numeric",
             }),
+            worship_leader: found?.worship_leader ?? "",
             preacher: found?.preacher ?? "",
             interpreter: found?.interpreter ?? "",
             logistics: found?.logistics ?? "",
