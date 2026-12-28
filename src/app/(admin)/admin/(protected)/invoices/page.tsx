@@ -36,7 +36,7 @@ const DONE = ["sent", "cancelled"] as const;
 
 /**
  * Expense requests (006 US7). Everyone sees their own; reviewers (Core Team, Core Team
- * Leader, Head Unit) see those waiting for them; finance.record sees the approved ones to
+ * Leader, Head Unit) see those waiting for them; finance.manage sees the approved ones to
  * pay; finance viewers and reviewers see them all. RLS shows requesters only their own.
  */
 export default async function ExpenseRequestsPage() {
@@ -49,7 +49,7 @@ export default async function ExpenseRequestsPage() {
     const locale = await getLocale();
     const create = can(user, "expense_requests.create");
     const review = can(user, "expense_requests.review");
-    const record = can(user, "finance.record");
+    const record = can(user, "finance.manage");
     const viewAll = review || can(user, "finance.view");
 
     const supabase = await createClient();

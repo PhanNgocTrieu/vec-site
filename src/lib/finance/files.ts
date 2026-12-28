@@ -1,4 +1,4 @@
-// Receipts and quotes in the private finance-files bucket (006 plan D15). Pure rules shared
+// Quotes of expense requests in the private finance-files bucket. Pure rules shared
 // by the upload helpers and their tests; the Storage calls are in file-storage.ts.
 
 export const FINANCE_FILES_BUCKET = "finance-files";
@@ -51,18 +51,6 @@ export function checkFinanceFile(
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
-/** transactions/<transaction id>/<new uuid>.<ext>: the path the ledger column accepts. */
-export function transactionFilePath(
-    transactionId: string,
-    fileId: string,
-    type: FinanceFileType,
-): string {
-    if (!UUID.test(transactionId) || !UUID.test(fileId)) {
-        throw new Error("Finance file paths are built from ids only");
-    }
-    return `transactions/${transactionId}/${fileId}.${type}`;
-}
-
 /** expense-requests/<request id>/<new uuid>.<ext>: the path a request's quote takes. */
 export function expenseRequestFilePath(
     requestId: string,
@@ -78,7 +66,7 @@ export function expenseRequestFilePath(
 const FILE_NAME =
     "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\\.(pdf|jpg|png)";
 
-/** The type of a finance file path for this folder (`transactions/<id>` ...), or null. */
+/** The type of a finance file path for this folder (`expense-requests/<id>`), or null. */
 export function financeFileTypeIn(
     folder: string,
     path: string,

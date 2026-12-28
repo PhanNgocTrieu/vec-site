@@ -16,7 +16,7 @@ import {
     type ExpenseRequestInput,
 } from "@/lib/validation/finance";
 import { cn } from "@/lib/utils";
-import { FormAlert, SelectField, TextField } from "../finance/settings/fields";
+import { FormAlert, SelectField, TextField } from "./fields";
 import { sendFinanceFile } from "@/lib/finance/upload-client";
 import { attachQuote, prepareQuoteUpload, submitRequest } from "./actions";
 

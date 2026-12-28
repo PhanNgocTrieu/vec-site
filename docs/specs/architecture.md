@@ -89,7 +89,7 @@ Quy tắc xuyên suốt (không thương lượng, từ `CLAUDE.md`):
 
 1. **Quyền kiểm tra 3 lớp**: menu ẩn mục không có quyền (tiện lợi); trang và server action gọi `requirePermission()` / `requireActiveUser()` / `checkPermission()`; database chặn lần cuối bằng RLS `has_permission()`.
 2. **Khóa secret chỉ ở server** (`src/lib/supabase/admin.ts`, `server-only`), không bao giờ `NEXT_PUBLIC_`.
-3. **Logic nặng ở database** khi cần nhất quán: chuyển trạng thái Invoice, hủy giao dịch, báo cáo quỹ, xóa người dùng, liên kết tài khoản đều là hàm RPC, ghi `audit.log` bằng trigger.
+3. **Logic nặng ở database** khi cần nhất quán: chuyển trạng thái Invoice, xóa người dùng, liên kết tài khoản đều là hàm RPC, ghi `audit.log` bằng trigger.
 4. **Schema chỉ đổi bằng migration**; sau đó `pnpm db:types`.
 5. **Zod dùng chung** client và server (`src/lib/validation/`).
 6. Mọi chuỗi giao diện đi qua next-intl (`messages/en.json`, `vi.json`).
@@ -145,9 +145,9 @@ Lỗi hiển thị: `code_invalid`, `link_invalid`, `not_invited`, `disabled`, `
 3. Database: RLS kiểm `has_permission()`; trigger kiểm ràng buộc, tăng `version`, ghi `audit.log`.
 4. Server action gọi `updateTag`/`revalidatePath` nếu có trang cache; trả kết quả cho `DoneToast`.
 
-### 6.3 Tải file (tài liệu, biên nhận, ảnh)
+### 6.3 Tải file (tài liệu, báo cáo tài chính, báo giá, ảnh)
 
-Server kiểm quyền, tạo **signed upload URL**; trình duyệt tải thẳng lên Storage; server kiểm lại vài byte đầu của file rồi mới lưu dòng dữ liệu. Tải xuống đi qua route có kiểm quyền (`documents/[id]/file`, `content-file/...`, `avatar/...`) hoặc signed URL ngắn hạn.
+Server kiểm quyền, tạo **signed upload URL**; trình duyệt tải thẳng lên Storage; server kiểm lại vài byte đầu của file rồi mới lưu dòng dữ liệu. Tải xuống đi qua route có kiểm quyền (`documents/[id]/file`, `finance/[id]/file`, `content-file/...`, `avatar/...`) hoặc signed URL ngắn hạn.
 
 ### 6.4 Invoice (đề nghị chi)
 
@@ -157,17 +157,17 @@ stateDiagram-v2
     pending --> cancelled: nguoi de nghi huy
     pending --> approved: review_expense_request(approve)
     pending --> rejected: review_expense_request(reject, co ly do)
-    approved --> paid: pay_expense_request() tao giao dich chi
+    approved --> paid: pay_expense_request() ghi so tien va ngay
     paid --> [*]
     rejected --> [*]
     cancelled --> [*]
 ```
 
-Người duyệt không được duyệt đề nghị của chính mình. Khi chi, hệ thống tạo một dòng `finance_transactions(kind=expense)` và gắn `transaction_id`.
+Người duyệt không được duyệt đề nghị của chính mình. Khi chi, hệ thống chỉ ghi `paid_amount`, `paid_on` và người ghi.
 
-### 6.5 Tài chính theo quỹ
+### 6.5 Tài chính: file báo cáo
 
-Quỹ → tài khoản tiền (tiền mặt/ngân hàng) → giao dịch `income | expense | opening`. Số dư của quỹ = tổng có dấu các giao dịch **chưa hủy**. Hủy bằng `void_transaction()` kèm lý do, không xóa. Báo cáo: `finance_summary(năm)` theo tháng và quỹ, `finance_report(từ, đến)` cho kỳ; xuất Excel và bản in PDF. Chuyển tiền giữa quỹ không còn là chức năng (quyết định 27).
+Mỗi báo cáo là một file PDF hoặc Excel gắn với một tháng (`finance_reports`, bucket `finance-reports`), tải lên và tải về như Documents (6.3). Không còn quỹ, sổ thu chi hay báo cáo tự tính (quyết định 76).
 
 ## 7. Cache và hiệu năng
 
@@ -194,7 +194,7 @@ Quỹ → tài khoản tiền (tiền mặt/ngân hàng) → giao dịch `income
 | File độc hại | Bucket private, giới hạn kích thước và MIME, kiểm byte đầu, tên file là UUID |
 | Dữ liệu giả vào production | `pnpm check:no-fake-data` (chạy trong `deploy.yml`) |
 
-Lưu giữ dữ liệu: nhật ký giữ 6 tháng rồi tải về và xóa tay (quyết định 25); hồ sơ người ngừng sinh hoạt ≥ 1 năm có thể xóa (quyết định 24, chưa làm); giao dịch quỹ không bao giờ xóa (quyết định 26).
+Lưu giữ dữ liệu: nhật ký giữ 6 tháng rồi tải về và xóa tay (quyết định 25); hồ sơ người ngừng sinh hoạt ≥ 1 năm có thể xóa (quyết định 24, chưa làm); file báo cáo tài chính lưu đến khi có người xóa (quyết định 76).
 
 ## 10. Biến môi trường
 

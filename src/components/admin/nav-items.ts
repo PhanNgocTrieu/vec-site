@@ -79,8 +79,7 @@ export const NAV_ITEMS: readonly (NavItem & {
         section: "management",
         permission: "members.view",
     },
-    // One entry for all of finance; its pages (overview, ledger, reports, settings) are
-    // tabs inside, see finance/layout.tsx.
+    // Finance reports as files, by month (3.2, decision 76).
     {
         key: "finance",
         href: "/admin/finance",

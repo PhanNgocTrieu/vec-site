@@ -660,14 +660,6 @@
             "none": "No invoice is waiting for approval.",
             "count": "{count, plural, one {# invoice is} other {# invoices are}} waiting for approval."
         },
-        "funds": {
-            "title": "Funds",
-            "all": "Finance overview",
-            "none": "No fund yet. Add the funds in finance settings.",
-            "incomeThisMonth": "Income this month",
-            "expenseThisMonth": "Expense this month",
-            "chartTitle": "Income and expense by fund, last 6 months"
-        },
         "upcoming": {
             "title": "Upcoming programs",
             "all": "All programs",
@@ -677,228 +669,55 @@
         }
     },
     "Finance": {
-        "overview": {
-            "title": "Finance overview",
-            "intro": "The funds and their balances. Open a fund to see the money in and out of it.",
-            "yearNav": "Choose a year",
-            "previousYear": "Previous year",
-            "nextYear": "Next year",
-            "totalBalance": "Balance of all funds",
-            "balanceNote": "At the end of {month}",
-            "balanceToday": "Up to today, {date}",
-            "income": "Income in {year}",
-            "expense": "Spending in {year}",
-            "fundsTitle": "Funds",
-            "fundsCaption": "Income, spending and balance of each fund this year",
-            "columns": {
-                "fund": "Fund",
-                "income": "Income (VND)",
-                "expense": "Spending (VND)",
-                "balance": "Balance (VND)"
-            },
-            "amountsNote": "Income and spending since the start of the year.",
-            "emptyTitle": "No funds yet",
-            "emptyBody": "The Head Unit or the Core Team adds the church's funds in Finance settings."
-        },
-        "settings": {
-            "title": "Finance settings",
-            "intro": "The church's funds, where its money is kept, and the categories used in reports. Nothing here is deleted: what is no longer used stays in past entries and reports.",
-            "active": "In use",
-            "archived": "Not in use",
-            "edit": "Edit",
-            "editLabel": "Edit {name}",
-            "funds": {
-                "title": "Funds",
-                "add": "Add a fund",
-                "empty": "No funds yet. Add the church's first fund.",
-                "offeringFund": "Receives offerings"
-            },
-            "accounts": {
-                "title": "Money accounts",
-                "add": "Add a money account",
-                "empty": "No money accounts yet. Add the cash box or a bank account.",
-                "cash": "Cash",
-                "bankDetails": "{bank} · account ending {last4}"
-            },
-            "categories": {
-                "title": "Income and spending categories",
-                "add": "Add a category",
-                "empty": "No categories yet.",
-                "income": "Income",
-                "expense": "Spending"
-            },
-            "opening": {
-                "title": "Opening balances",
-                "add": "Add an opening balance",
-                "empty": "No opening balance yet",
-                "intro": "What each fund holds in each money account on the day the church starts using this ledger.",
-                "line": "{date} · {amount}"
-            },
-            "archive": {
-                "archive": "Stop using",
-                "archiveLabel": "Stop using {name}",
-                "restore": "Use again",
-                "restoreLabel": "Use {name} again",
-                "confirmTitle": "Stop using {name}?",
-                "confirmBody": "Its past entries stay in the ledger and the reports, but it can no longer be chosen for new ones. You can use it again later.",
-                "cancel": "Cancel"
-            },
-            "done": {
-                "fundAdded": "Fund added.",
-                "fundSaved": "Fund saved.",
-                "accountAdded": "Money account added.",
-                "accountSaved": "Money account saved.",
-                "categoryAdded": "Category added.",
-                "categorySaved": "Category saved.",
-                "openingAdded": "Opening balance added."
-            },
-            "form": {
-                "newFund": "Add a fund",
-                "editFund": "Edit {name}",
-                "newAccount": "Add a money account",
-                "editAccount": "Edit {name}",
-                "accountIntro": "For a bank account, only the bank's name and the last four digits are kept: never the full account number.",
-                "newCategory": "Add a category",
-                "editCategory": "Edit {name}",
-                "newOpening": "Add an opening balance",
-                "nameEn": "Name in English",
-                "nameVi": "Name in Vietnamese",
-                "nameHint": "Give at least one name; the other language shows it when its own is missing.",
-                "descriptionEn": "Description in English (optional)",
-                "descriptionVi": "Description in Vietnamese (optional)",
-                "receivesOfferings": "Offerings at services go to this fund",
-                "receivesOfferingsHint": "Only one fund at a time. Offering counts choose it first; the counter can change it.",
-                "kind": "Type",
-                "kinds": {
-                    "cash": "Cash",
-                    "bank": "Bank account"
-                },
-                "accountName": "Name",
-                "accountNameHint": "How people will know it, for example \"Cash box\" or \"Main account\".",
-                "bankName": "Bank",
-                "accountLast4": "Last 4 digits of the account number",
-                "accountLast4Hint": "Only these four digits are kept.",
-                "direction": "Used for",
-                "directions": {
-                    "income": "Income",
-                    "expense": "Spending"
-                },
-                "fund": "Fund",
-                "account": "Money account",
-                "occurredOn": "Date",
-                "openingDateHint": "Usually the first day of the first month you enter.",
-                "amount": "Amount (VND)",
-                "amountHint": "Whole đồng, for example 1.500.000 or 1500000.",
-                "add": "Add",
-                "save": "Save",
-                "saving": "Saving…"
-            }
-        },
-        "ledger": {
-            "title": "Finance overview",
-            "add": "Record income or expense",
-            "newTitle": "Record income or expense",
-            "editTitle": "Correct the entry",
-            "entry": "Ledger entry",
-            "balances": {
-                "accounts": "Balance by money account"
-            },
-            "filters": {
-                "label": "Filter the ledger",
+        "reports": {
+            "title": "Finance",
+            "intro": "Finance reports as files, month by month. Upload a report with the + button.",
+            "introReadOnly": "Finance reports as files, month by month.",
+            "listTitle": "Reports of {year}",
+            "yearNav": "Year",
+            "previousYear": "Go to {year}",
+            "nextYear": "Go to {year}",
+            "noFile": "No file yet.",
+            "noneYet": "No report for this year yet.",
+            "add": "Upload a report",
+            "edit": "Edit the report",
+            "editLabel": "Edit {title}",
+            "close": "Close",
+            "upload": "Upload",
+            "save": "Save",
+            "cancel": "Cancel",
+            "added": "Report uploaded.",
+            "saved": "Report saved.",
+            "download": "Download",
+            "downloadLabel": "Download {title}",
+            "delete": "Delete",
+            "deleteLabel": "Delete {title}",
+            "deleteTitle": "Delete “{title}”?",
+            "deleteText": "The report and its file are removed for good. Download it first if you need a copy.",
+            "fileHint": "PDF or Excel, up to 20 MB.",
+            "fields": {
+                "file": "File",
                 "month": "Month",
-                "account": "Money account",
-                "kind": "Kind",
-                "all": "All",
-                "apply": "Show"
+                "year": "Year",
+                "title": "Title",
+                "note": "Note (optional)"
             },
-            "rows": "Entries in {month}",
-            "empty": "No entry for this month and filter.",
-            "columns": {
-                "date": "Date",
-                "what": "Description",
-                "fund": "Fund",
-                "account": "Money account",
-                "amount": "Amount",
-                "kind": "Kind",
-                "category": "Category",
-                "donor": "Given by",
-                "source": "Comes from",
-                "recordedBy": "Recorded"
-            },
-            "kind": {
-                "income": "Income",
-                "expense": "Expense",
-                "opening": "Opening balance"
-            },
-            "donor": "Given by {name}",
-            "voided": "Voided",
-            "edit": "Correct",
-            "someone": "a former user",
-            "recordedAt": "By {name}, {time}",
-            "voidedBy": "Voided by {name}, {time}",
-            "fromRequest": "Expense request: {purpose}",
-            "form": {
-                "kind": "Kind",
-                "kinds": {
-                    "income": "Income",
-                    "expense": "Expense"
-                },
-                "date": "Date",
-                "fund": "Fund",
-                "account": "Money account",
-                "amount": "Amount (VND)",
-                "amountHint": "Whole đồng, for example 1.500.000.",
-                "category": "Category",
-                "noCategory": "No category",
-                "description": "Description (optional)",
-                "receipt": "Receipt (optional)",
-                "receiptHint": "PDF, JPG or PNG, up to 10 MB.",
-                "donor": "Given by (optional)",
-                "donorHint": "For a named gift, such as a bank transfer with a name. Leave empty for an anonymous gift.",
-                "findDonor": "Find the giver",
-                "useDonor": "Record {name} as the giver",
-                "removeDonor": "Remove {name} as the giver",
-                "remove": "Remove",
-                "add": "Record",
-                "save": "Save",
-                "overBalance": {
-                    "title": "More than the fund holds",
-                    "body": "This expense is more than the fund holds now ({balance}). Record it anyway?",
-                    "cancel": "Go back",
-                    "confirm": "Record anyway"
-                }
-            },
-            "void": {
-                "button": "Void",
-                "title": "Void this entry?",
-                "body": "It stays in the ledger, struck through with your reason, and stops counting. This cannot be undone.",
-                "reason": "Reason",
-                "cancel": "Cancel",
-                "confirm": "Void"
-            },
-            "receipt": {
-                "title": "Receipt",
-                "open": "Open the receipt",
-                "none": "No receipt.",
-                "add": "Add a receipt",
-                "replace": "Replace the receipt",
-                "hint": "PDF, JPG or PNG, up to 10 MB. The earlier file is kept.",
-                "upload": "Upload"
-            },
-            "done": {
-                "added": "Entry recorded.",
-                "saved": "Entry saved.",
-                "voided": "Entry voided.",
-                "receipt": "Receipt added.",
-                "savedNoFile": "Entry saved, but the receipt could not be attached. Check the file type and size, then add it below."
-            },
-            "fundIntro": "Money in and out of this fund only. A move to or from another fund is written in the description.",
-            "fundBalance": "Balance of this fund",
-            "monthTotals": "This month: income {income}, expense {expense}. Voided entries are not counted."
+            "errors": {
+                "titleRequired": "Enter a title.",
+                "tooLong": "This is too long.",
+                "fileRequired": "Choose a file to upload.",
+                "wrongType": "This file is not accepted. Only PDF and Excel files are stored.",
+                "tooLarge": "This file is larger than 20 MB.",
+                "uploadMissing": "The file did not arrive. Try again.",
+                "invalid": "Some details are not valid. Check and try again.",
+                "notFound": "This report no longer exists. Reload the page.",
+                "failed": "Something went wrong. Try again in a moment.",
+                "network": "Could not reach the server. Check the connection and try again."
+            }
         },
         "requests": {
             "title": "Expense requests",
-            "intro": "Ask for money a ministry or small group needs. A Core Team member, the Core Team Leader or the Head Unit approves it, then it is paid from a fund.",
+            "intro": "Ask for money a ministry or small group needs. A Core Team member, the Core Team Leader or the Head Unit approves it, then marks it as paid.",
             "add": "New request",
             "newTitle": "New expense request",
             "newIntro": "Say what the money is for and about how much. You will see here when it is approved and paid.",
@@ -930,7 +749,6 @@
             "someone": "a former user",
             "by": "{name}, {time}",
             "details": "Details",
-            "ledgerEntry": "Ledger entry",
             "openQuote": "Open the quote",
             "noQuote": "No quote.",
             "rejectReason": "Why it was rejected",
@@ -943,7 +761,9 @@
                 "requested": "Asked by",
                 "approved": "Approved by",
                 "rejected": "Rejected by",
-                "paid": "Paid by",
+                "paidAmount": "Amount paid",
+                "paidOn": "Paid on",
+                "paid": "Marked as paid by",
                 "quote": "Quote"
             },
             "form": {
@@ -978,16 +798,11 @@
                 "sendReject": "Reject the request"
             },
             "pay": {
-                "title": "Pay",
-                "hint": "Records an expense in the ledger, linked to this request.",
+                "title": "Mark as paid",
+                "hint": "Records how much was paid and when. The request is then closed.",
                 "amount": "Amount paid (VND)",
-                "date": "Date",
-                "fund": "From fund",
-                "account": "From money account",
-                "category": "Category",
-                "noCategory": "No category",
-                "note": "Note (optional)",
-                "submit": "Record the payment"
+                "date": "Date paid",
+                "submit": "Mark as paid"
             },
             "done": {
                 "sent": "Request sent.",
@@ -995,176 +810,28 @@
                 "cancelled": "Request cancelled.",
                 "approved": "Request approved.",
                 "rejected": "Request rejected.",
-                "paid": "Payment recorded."
-            }
-        },
-        "reports": {
-            "title": "Finance reports",
-            "intro": "Income, spending and balances of each fund for a month, a quarter or a year. Voided entries are listed apart and never counted.",
-            "kindNav": "Report period",
-            "kinds": {
-                "month": "Month",
-                "quarter": "Quarter",
-                "year": "Year"
-            },
-            "periodNav": "Choose the period",
-            "previous": "Earlier period",
-            "next": "Later period",
-            "period": {
-                "month": "{month}",
-                "quarter": "Quarter {quarter}, {year}",
-                "year": "Year {year}"
-            },
-            "actions": {
-                "label": "Files",
-                "excel": "Export Excel",
-                "print": "Print / PDF",
-                "expensesExcel": "Quarter expenses (Excel)",
-                "expensesPrint": "Quarter expenses (print)"
-            },
-            "status": {
-                "open": "Open",
-                "closed": "Closed",
-                "closedBy": "Closed on {time} by {name}.",
-                "reopenedBy": "Reopened on {time} by {name}: {reason}",
-                "someone": "someone"
-            },
-            "funds": {
-                "title": "Funds",
-                "caption": "Opening balance, income, spending, transfers and closing balance of each fund",
-                "total": "All funds",
-                "archived": "{name} (archived)",
-                "columns": {
-                    "fund": "Fund",
-                    "opening": "Opening balance (VND)",
-                    "openingEntries": "Opening entries (VND)",
-                    "income": "Income (VND)",
-                    "expense": "Spending (VND)",
-                    "closing": "Closing balance (VND)"
-                }
-            },
-            "categories": {
-                "incomeTitle": "Income by category",
-                "expenseTitle": "Spending by category",
-                "incomeCaption": "Income of the period by category",
-                "expenseCaption": "Spending of the period by category",
-                "category": "Category",
-                "amount": "Amount (VND)",
-                "none": "No category",
-                "total": "Total",
-                "empty": "Nothing in this period."
-            },
-            "months": {
-                "title": "By month",
-                "caption": "Income and spending of each month",
-                "month": "Month",
-                "income": "Income (VND)",
-                "expense": "Spending (VND)",
-                "total": "Total",
-                "fundFilter": "Show one fund",
-                "allFunds": "All funds"
-            },
-            "chart": {
-                "title": "Income and spending by month",
-                "income": "Income",
-                "expense": "Spending",
-                "note": "The same numbers are in the table “By month”.",
-                "byFundTitle": "Income and expense by fund",
-                "compareTitle": "Funds compared",
-                "closing": "Closing balance: {amount}"
-            },
-            "voided": {
-                "title": "Voided entries",
-                "caption": "Entries of the period that were voided, with the reason",
-                "intro": "Kept for the record; they do not count in any total.",
-                "empty": "No voided entries in this period.",
-                "columns": {
-                    "date": "Date",
-                    "fund": "Fund",
-                    "kind": "Kind",
-                    "amount": "Amount (VND)",
-                    "description": "Description",
-                    "reason": "Reason"
-                }
-            },
-            "expenses": {
-                "title": "Expenses of the quarter",
-                "caption": "Every expense of the quarter, by date",
-                "empty": "No expenses in this quarter.",
-                "total": "Total",
-                "columns": {
-                    "date": "Date",
-                    "fund": "Fund",
-                    "category": "Category",
-                    "account": "Money account",
-                    "description": "Description",
-                    "amount": "Amount (VND)"
-                }
-            },
-            "emptyTitle": "No funds yet",
-            "emptyBody": "The Head Unit or the Core Team adds the church's funds in Finance settings.",
-            "file": {
-                "reportTitle": "Finance report: {period}",
-                "expensesTitle": "Expenses: {period}",
-                "exportedAt": "Exported on {time}",
-                "exportedBy": "Exported by {name}",
-                "amountsNote": "Amounts in VND. Voided entries are not counted.",
-                "reportSheet": "Report",
-                "expensesSheet": "Expenses",
-                "reportName": "Finance report {key}",
-                "expensesName": "Expenses {key}"
-            },
-            "print": {
-                "back": "Back to the report",
-                "print": "Print or save as PDF",
-                "hint": "In the print window, choose “Save as PDF” to keep a PDF file."
+                "paid": "Marked as paid."
             }
         },
         "errors": {
             "invalid": "Some details are not valid. Check them and try again.",
             "notFound": "This item no longer exists. Reload the page.",
-            "offeringFundTaken": "Another fund already receives offerings. Untick it on that fund first.",
-            "archived": "That fund, money account or category is no longer in use.",
             "failed": "Something went wrong. Try again in a moment.",
-            "nameRequired": "Enter a name.",
             "tooLong": "This is too long.",
-            "bankNameRequired": "Enter the bank's name.",
-            "last4Invalid": "Enter exactly four digits.",
             "amountRequired": "Enter an amount.",
             "amountInvalid": "Enter a whole amount in đồng, above zero, for example 1.500.000.",
             "dateRequired": "Choose a date.",
-            "fundRequired": "Choose a fund.",
-            "accountRequired": "Choose a money account.",
-            "serviceNameRequired": "Enter the service.",
-            "fundTwice": "Each fund appears once.",
-            "mismatchNoteRequired": "Say what does not match.",
-            "stale": "Someone changed this count meanwhile. Reload the page and check the amounts again.",
-            "notWaiting": "This count is no longer waiting for this step. Reload the page.",
+            "stale": "Someone changed this meanwhile. Reload the page and check it again.",
+            "notWaiting": "This request is no longer waiting for this step. Reload the page.",
             "forbidden": "You cannot do this.",
             "network": "Could not reach the server. Your entries are still here: check the connection and try again.",
             "reasonRequired": "Give a reason.",
-            "donorIncomeOnly": "Only income has a giver.",
             "purposeRequired": "Say what the money is for.",
             "ownRequest": "Someone else must review your request.",
             "fileTooLarge": "The file is larger than 10 MB.",
             "fileWrongType": "Only PDF, JPG or PNG files.",
-            "fileEmpty": "Choose a file.",
-            "commentRequired": "Write something first.",
-            "commentTooLong": "A comment can be at most 2,000 characters."
-        },
-        "tabs": {
-            "label": "Finance sections",
-            "overview": "Overview",
-            "reports": "Reports",
-            "settings": "Settings"
+            "fileEmpty": "Choose a file."
         }
-    },
-    "FundChart": {
-        "income": "Income",
-        "expense": "Expense",
-        "month": "Month",
-        "showFigures": "Show the figures",
-        "tableCaption": "Income and expense of {fund} by month"
     },
     "Functions": {
         "departments": {

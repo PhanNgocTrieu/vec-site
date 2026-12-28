@@ -49,17 +49,14 @@ const { count: people, error: peopleError } = await admin
     );
 if (peopleError) fail(`Could not read people: ${peopleError.code}`);
 
-// Finance (006): the fake funds and money accounts of fake-data/seed/10-finance.sql.
-let finance = 0;
-for (const table of ["funds", "money_accounts"] as const) {
-    const { count, error } = await admin
-        .from(table)
-        .select("id", { count: "exact", head: true })
-        .gte("id", FAKE_FINANCE_IDS.first)
-        .lte("id", FAKE_FINANCE_IDS.last);
-    if (error) fail(`Could not read ${table}: ${error.code}`);
-    finance += count ?? 0;
-}
+// Expense requests: the fake ones of fake-data/seed/10-finance.sql.
+const { count: requests, error: requestsError } = await admin
+    .from("expense_requests")
+    .select("id", { count: "exact", head: true })
+    .gte("id", FAKE_FINANCE_IDS.first)
+    .lte("id", FAKE_FINANCE_IDS.last);
+if (requestsError)
+    fail(`Could not read expense requests: ${requestsError.code}`);
 
 // Plans: fake ids.
 const { count: plans, error: plansError } = await admin
@@ -83,11 +80,11 @@ for (let page = 1; ; page++) {
     if (data.users.length < 1000) break;
 }
 
-if (profiles || authUsers || people || finance || plans) {
+if (profiles || authUsers || people || requests || plans) {
     fail(
-        `FAIL ${target.host}: fake data found (${profiles ?? 0} profiles, ${authUsers} Auth users, ${people ?? 0} people, ${finance} funds or money accounts, ${plans ?? 0} plans). Fake data must never reach this database.`,
+        `FAIL ${target.host}: fake data found (${profiles ?? 0} profiles, ${authUsers} Auth users, ${people ?? 0} people, ${requests ?? 0} expense requests, ${plans ?? 0} plans). Fake data must never reach this database.`,
     );
 }
 console.log(
-    `OK   ${target.host}: no fake accounts, people, finance, newcomer or plan data.`,
+    `OK   ${target.host}: no fake accounts, people, expense requests or plans.`,
 );

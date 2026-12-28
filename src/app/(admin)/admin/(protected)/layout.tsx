@@ -26,7 +26,7 @@ export default async function ProtectedLayout({
     // Requests waiting for this user to review or pay. Zero for everyone else, so it is
     // asked only when it can count.
     if (
-        (["expense_requests.review", "finance.record"] as const).some((p) =>
+        (["expense_requests.review", "finance.manage"] as const).some((p) =>
             can(user, p),
         )
     ) {

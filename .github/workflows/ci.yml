@@ -55,7 +55,7 @@ jobs:
               run: pnpm ai:sync --check
 
             # Starting applies every migration and the seed in fake-data/seed/. Services the
-            # tests do not use are left out to save time. Storage stays: finance receipts
+            # tests do not use are left out to save time. Storage stays: finance reports
             # (006 T002) are tested end to end.
             - name: Start Supabase local
               run: pnpm exec supabase start -x studio,imgproxy,edge-runtime,logflare,vector,supavisor,realtime </dev/null

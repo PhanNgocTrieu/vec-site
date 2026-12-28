@@ -20,7 +20,7 @@ Mọi thay đổi giao diện (trang mới, nút mới, đổi luồng, đổi b
 | [tong-quan.md](tong-quan.md) | Dashboard, Lịch, Thông tin cá nhân |
 | [tin-huu.md](tin-huu.md) | Tín hữu (danh sách, hồ sơ, cột mốc), Ban lãnh đạo |
 | [chuong-trinh.md](chuong-trinh.md) | Chương trình (Programs): timing chart, danh sách, trang chương trình, khung chương trình, công việc |
-| [tai-chinh.md](tai-chinh.md) | Tài chính (Tổng quan, Báo cáo, Cài đặt), Đề nghị chi |
+| [tai-chinh.md](tai-chinh.md) | Tài chính (file báo cáo theo tháng), Đề nghị chi |
 | [nhom-va-tai-lieu.md](nhom-va-tai-lieu.md) | Ban ngành, Nhóm nhỏ, Tài liệu |
 | [van-hanh.md](van-hanh.md) | Bài viết, Mục vụ, Tài nguyên, Trang công khai, Sự kiện |
 | [chuc-nang-va-cai-dat.md](chuc-nang-va-cai-dat.md) | Chức năng (danh mục), Cài đặt → Người dùng |

@@ -1,11 +1,10 @@
 import "server-only";
 import { can } from "@/lib/auth/permissions";
 import type { CurrentUser } from "@/lib/auth/session";
-import { fundName } from "@/lib/finance/summary";
 import { createClient } from "@/lib/supabase/server";
 
 export const REQUEST_COLUMNS =
-    "id, requested_by, group_id, purpose, amount_estimate, attachment_path, status, reviewed_by, reviewed_at, reject_reason, transaction_id, paid_by, paid_at, version, created_at";
+    "id, requested_by, group_id, purpose, amount_estimate, attachment_path, status, reviewed_by, reviewed_at, reject_reason, paid_amount, paid_on, paid_by, paid_at, version, created_at";
 
 export type RequestRow = {
     id: string;
@@ -18,7 +17,8 @@ export type RequestRow = {
     reviewed_by: string | null;
     reviewed_at: string | null;
     reject_reason: string | null;
-    transaction_id: string | null;
+    paid_amount: number | null;
+    paid_on: string | null;
     paid_by: string | null;
     paid_at: string | null;
     version: number;
@@ -27,10 +27,7 @@ export type RequestRow = {
 
 /** Group names for requests (finance_group_options(): every user who may ask). */
 export async function groupNames(user: CurrentUser, locale: string) {
-    if (
-        !can(user, "expense_requests.create") &&
-        !can(user, "finance.manage_funds")
-    ) {
+    if (!can(user, "expense_requests.create")) {
         return { options: [], byId: new Map<string, string>() };
     }
     const supabase = await createClient();
@@ -39,7 +36,10 @@ export async function groupNames(user: CurrentUser, locale: string) {
     const options = (data ?? []).map((g) => ({
         id: g.id,
         kind: g.kind,
-        name: fundName(g, locale),
+        name:
+            (locale === "vi"
+                ? g.name_vi || g.name_en
+                : g.name_en || g.name_vi) ?? "",
     }));
     return { options, byId: new Map(options.map((g) => [g.id, g.name])) };
 }

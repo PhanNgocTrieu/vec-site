@@ -11,7 +11,6 @@ import {
     UserRoundPlus,
 } from "lucide-react";
 import { EmptyState } from "@/components/admin/EmptyState";
-import { FundChart } from "@/components/admin/FundChart";
 import {
     QuickActions,
     type QuickAction,
@@ -24,12 +23,7 @@ import { STATUS_TONE } from "@/lib/plans/progress";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { formatVnd } from "@/lib/finance/money";
 import { createClient } from "@/lib/supabase/server";
-import {
-    loadFunds,
-    loadPendingInvoices,
-    loadStats,
-    loadUpcomingPlans,
-} from "./data";
+import { loadPendingInvoices, loadStats, loadUpcomingPlans } from "./data";
 
 /** Background of the greeting: a flat sample in public/images until a real photo replaces it. */
 const DASHBOARD_PICTURE = "/images/dashboard-hero.svg";
@@ -56,8 +50,7 @@ function partOfDay(now: Date): "morning" | "afternoon" | "evening" {
 
 /**
  * Dashboard (spec-structure.md 3.1), by what the viewer may see: figures, invoices
- * waiting for a decision, the next 7 days of events, fund balances and a 6-month chart of
- * income and expense by fund, then shortcuts. Each part is read through the same RLS as
+ * waiting for a decision, the programs of the next 2 months, then shortcuts. Each part is read through the same RLS as
  * its own page.
  */
 export default async function AdminHome() {
@@ -83,33 +76,13 @@ export default async function AdminHome() {
 
     const supabase = await createClient();
     const now = new Date();
-    const [stats, invoices, week, funds] = await Promise.all([
+    const [stats, invoices, week] = await Promise.all([
         loadStats(supabase, user, now),
         loadPendingInvoices(supabase),
         loadUpcomingPlans(supabase, user, now),
-        loadFunds(supabase, user, locale),
     ]);
 
     const money = (n: number) => formatVnd(n, locale);
-    // Short enough to fit under a column on a phone: "Oct", or "T10" in Vietnamese.
-    const monthLabel = (month: string) =>
-        locale === "vi"
-            ? `T${Number(month.slice(5, 7))}`
-            : new Intl.DateTimeFormat("en-GB", {
-                  month: "short",
-                  timeZone: "UTC",
-              }).format(new Date(`${month}T00:00:00Z`));
-    const thisMonth = funds?.reduce(
-        (sum, f) => {
-            const m = f.months[f.months.length - 1];
-            return {
-                income: sum.income + m.income,
-                expense: sum.expense + m.expense,
-            };
-        },
-        { income: 0, expense: 0 },
-    );
-
     const quick: (QuickAction & { show: boolean })[] = [
         {
             show: can(user, "members.manage"),
@@ -345,68 +318,6 @@ export default async function AdminHome() {
                     </section>
                 )}
             </div>
-
-            {funds && thisMonth && (
-                <section aria-labelledby="dash-funds" className={card}>
-                    <div className="flex flex-wrap items-baseline justify-between gap-2">
-                        <h2 id="dash-funds" className={heading}>
-                            {t("funds.title")}
-                        </h2>
-                        <Link href="/admin/finance" className={more}>
-                            {t("funds.all")}
-                        </Link>
-                    </div>
-                    {funds.length === 0 ? (
-                        <p className="text-ink-muted text-sm">
-                            {t("funds.none")}
-                        </p>
-                    ) : (
-                        <>
-                            <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-                                {funds.map((f) => (
-                                    <div
-                                        key={f.id}
-                                        className="bg-surface-muted flex min-w-0 flex-col gap-1 rounded-md p-4"
-                                    >
-                                        <dt className="text-ink text-sm font-medium">
-                                            {f.name}
-                                        </dt>
-                                        <dd className="font-heading text-heading tabular text-2xl font-semibold break-words">
-                                            {money(f.balance)}
-                                        </dd>
-                                    </div>
-                                ))}
-                            </dl>
-                            <dl className="text-ink flex flex-wrap gap-x-8 gap-y-2 text-sm">
-                                <div className="flex gap-2">
-                                    <dt className="text-ink-muted">
-                                        {t("funds.incomeThisMonth")}
-                                    </dt>
-                                    <dd className="tabular font-semibold">
-                                        {money(thisMonth.income)}
-                                    </dd>
-                                </div>
-                                <div className="flex gap-2">
-                                    <dt className="text-ink-muted">
-                                        {t("funds.expenseThisMonth")}
-                                    </dt>
-                                    <dd className="tabular font-semibold">
-                                        {money(thisMonth.expense)}
-                                    </dd>
-                                </div>
-                            </dl>
-                            <h3 className="text-ink mt-2 font-semibold">
-                                {t("funds.chartTitle")}
-                            </h3>
-                            <FundChart
-                                funds={funds}
-                                monthLabel={monthLabel}
-                                money={money}
-                            />
-                        </>
-                    )}
-                </section>
-            )}
 
             <div className="max-w-xl">
                 <QuickActions

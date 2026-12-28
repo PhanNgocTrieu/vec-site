@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Suspense } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -9,11 +8,10 @@ import { PageHeader } from "@/components/admin/PageHeader";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { can, requireAnyPermission } from "@/lib/auth/permissions";
 import { financeFileUrl } from "@/lib/finance/file-storage";
-import { formatMoment } from "@/lib/finance/format";
+import { formatDay, formatMoment } from "@/lib/finance/format";
 import { formatVnd, formatVndNumber } from "@/lib/finance/money";
 import { todayInVietnam } from "@/lib/finance/periods";
 import { createClient } from "@/lib/supabase/server";
-import { ledgerChoices } from "../../finance/entries/data";
 import {
     REQUEST_COLUMNS,
     groupNames,
@@ -42,7 +40,7 @@ const DONE = [
 /**
  * One expense request (006 US7): what it is for, who asked, who reviewed and paid. The
  * requester cancels it while pending; a reviewer who is not the requester approves or
- * rejects it; finance.record pays an approved one. The database checks each step again.
+ * rejects it; finance.manage marks an approved one as paid. The database checks each step again.
  */
 export default async function ExpenseRequestPage({
     params,
@@ -71,14 +69,13 @@ export default async function ExpenseRequestPage({
         can(user, "expense_requests.review") &&
         !mine &&
         req.status === "pending";
-    const canPay = can(user, "finance.record") && req.status === "approved";
-    const [people, groups, fileUrl, choices] = await Promise.all([
+    const canPay = can(user, "finance.manage") && req.status === "approved";
+    const [people, groups, fileUrl] = await Promise.all([
         requestPeople([req]),
         groupNames(user, locale),
         req.attachment_path
             ? financeFileUrl(supabase, req.attachment_path)
             : Promise.resolve(null),
-        canPay ? ledgerChoices(locale) : Promise.resolve(null),
     ]);
     const who = (uid: string | null) =>
         (uid && people.get(uid)) || t("someone");
@@ -113,27 +110,23 @@ export default async function ExpenseRequestPage({
             }),
         ]);
     }
-    if (req.paid_at) {
-        facts.push([
-            t("fields.paid"),
-            <span key="p">
-                {t("by", {
+    if (req.paid_at && req.paid_amount !== null && req.paid_on) {
+        facts.push(
+            [
+                t("fields.paidAmount"),
+                <span key="m" className="tabular font-semibold">
+                    {formatVnd(req.paid_amount, locale)}
+                </span>,
+            ],
+            [t("fields.paidOn"), formatDay(req.paid_on, locale)],
+            [
+                t("fields.paid"),
+                t("by", {
                     name: who(req.paid_by),
                     time: formatMoment(req.paid_at, locale),
-                })}
-                {req.transaction_id && can(user, "finance.view") && (
-                    <>
-                        {" · "}
-                        <Link
-                            href={`/admin/finance/entries/${req.transaction_id}`}
-                            className="underline underline-offset-4"
-                        >
-                            {t("ledgerEntry")}
-                        </Link>
-                    </>
-                )}
-            </span>,
-        ]);
+                }),
+            ],
+        );
     }
     facts.push([
         t("fields.quote"),
@@ -238,7 +231,7 @@ export default async function ExpenseRequestPage({
                 </section>
             )}
 
-            {canPay && choices && (
+            {canPay && (
                 <section aria-labelledby="request-pay" className={card}>
                     <h2
                         id="request-pay"
@@ -249,25 +242,12 @@ export default async function ExpenseRequestPage({
                     <PayRequest
                         id={req.id}
                         version={req.version}
-                        funds={choices.funds.filter((f) => !f.archived)}
-                        accounts={choices.accounts.filter((a) => !a.archived)}
-                        categories={choices.categories.filter(
-                            (c) => !c.archived && c.direction === "expense",
-                        )}
                         defaults={{
-                            fundId:
-                                choices.funds.find((f) => !f.archived)?.id ??
-                                "",
-                            accountId:
-                                choices.accounts.find((a) => !a.archived)?.id ??
-                                "",
                             amount: formatVndNumber(
                                 req.amount_estimate,
                                 locale,
                             ),
-                            occurredOn: todayInVietnam(),
-                            categoryId: "",
-                            note: "",
+                            paidOn: todayInVietnam(),
                         }}
                     />
                 </section>

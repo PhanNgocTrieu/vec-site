@@ -7,7 +7,6 @@ export type FinanceError =
     | "stale"
     | "ownRequest"
     | "notWaiting"
-    | "archived"
     | "forbidden"
     | "fileTooLarge"
     | "fileWrongType"
@@ -40,10 +39,6 @@ export function financeFailure(
         case "55000":
             return { ok: false, error: "notWaiting" };
         case "22023":
-            return {
-                ok: false,
-                error: says("archived") ? "archived" : "invalid",
-            };
         case "23514":
         case "23505":
             return { ok: false, error: "invalid" };

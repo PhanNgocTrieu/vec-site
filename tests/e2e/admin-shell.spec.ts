@@ -23,7 +23,6 @@ const DEPARTMENTS = "/admin/departments";
 const PLANS = "/admin/plans";
 const SERMONS = "/admin/schedule";
 const FINANCE = "/admin/finance";
-const LEDGER = "/admin/finance";
 const REQUESTS = "/admin/invoices";
 const LEADERS = "/admin/leaders";
 const ROLES = "/admin/functions/roles";
@@ -40,7 +39,6 @@ const CALENDAR = "/admin/calendar";
 const FUNCTIONS_DEPARTMENTS = "/admin/functions/departments";
 const DOCUMENT_TYPES = "/admin/functions/document-types";
 const PLAN_CATEGORIES = "/admin/functions/plan-categories";
-const FINANCE_SETTINGS = "/admin/finance/settings";
 
 // The menu in the sections of spec-structure.md 3: Dashboard (with Calendar below it), Management, Operation,
 // Invoice, Functions, Settings. Head Unit and Core Team manage
@@ -134,13 +132,8 @@ test("typing a URL without the permission shows the forbidden page", async ({
     baseURL,
 }) => {
     await signInAs(context, fakeUsers.leader, baseURL!);
-    // Staff read; adding people, plans or funds and managing users need more.
-    for (const path of [
-        USERS,
-        `${PEOPLE}/new`,
-        `${PLANS}/new`,
-        FINANCE_SETTINGS,
-    ]) {
+    // Staff read; adding people or plans and managing users need more.
+    for (const path of [USERS, `${PEOPLE}/new`, `${PLANS}/new`]) {
         await page.goto(path);
         await expect(page).toHaveURL(/\/admin\/forbidden$/);
         await expect(
@@ -216,9 +209,6 @@ test("the forbidden page follows the user's language", async ({
     await expect(
         page.getByRole("heading", { name: "Không có quyền truy cập" }),
     ).toBeVisible();
-    // Finance settings are allowed for Core Team.
-    await page.goto(FINANCE_SETTINGS);
-    await expect(page).toHaveURL(/\/admin\/finance\/settings$/);
 });
 
 // Personnel open the admin without a responsibility: the dashboard does not say
@@ -313,7 +303,7 @@ test("menu sections fold, open with the current page and stay as left (010 US7)"
     test.skip(testInfo.project.name !== "desktop", "desktop sidebar");
     await signInAs(context, fakeUsers.pastoral, baseURL!);
     // A page in Management: only its section is open the first time.
-    await page.goto(LEDGER);
+    await page.goto(FINANCE);
     const aside = page.locator("aside");
     const heading = (name: string) =>
         aside.getByRole("button", { name: new RegExp(`^${name}`) });

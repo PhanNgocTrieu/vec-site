@@ -1,7 +1,5 @@
 import "server-only";
 import { can, type ActiveUser } from "@/lib/auth/permissions";
-import { todayInVietnam } from "@/lib/finance/periods";
-import { fundName, type SummaryRow } from "@/lib/finance/summary";
 import type { TaskStatus } from "@/lib/plans/progress";
 import { createClient } from "@/lib/supabase/server";
 import { picChoices, planStatuses } from "./plans/data";
@@ -174,68 +172,4 @@ export async function loadPendingInvoices(
             createdAt: r.created_at,
         })),
     };
-}
-
-export type FundMonth = { month: string; income: number; expense: number };
-export type FundFigures = {
-    id: string;
-    name: string;
-    balance: number;
-    /** The last 6 months, oldest first; the last one is the current month. */
-    months: FundMonth[];
-};
-
-/** "YYYY-MM-01" of the month `back` months before the one of `today`. */
-function monthStart(today: string, back: number): string {
-    const year = Number(today.slice(0, 4));
-    const month = Number(today.slice(5, 7)) - 1 - back;
-    const d = new Date(Date.UTC(year, month, 1));
-    return d.toISOString().slice(0, 10);
-}
-
-/**
- * Balance of each fund today and its income and expense over the last 6 months, from
- * finance_summary() (finance.view; totals only, no entry details).
- */
-export async function loadFunds(
-    supabase: Supabase,
-    user: ActiveUser,
-    locale: string,
-): Promise<FundFigures[] | null> {
-    if (!can(user, "finance.view")) return null;
-    const today = todayInVietnam();
-    const months = Array.from({ length: 6 }, (_, i) =>
-        monthStart(today, 5 - i),
-    );
-    const years = [...new Set(months.map((m) => Number(m.slice(0, 4))))];
-
-    const results = await Promise.all(
-        years.map((year) => supabase.rpc("finance_summary", { p_year: year })),
-    );
-    const rows: SummaryRow[] = [];
-    for (const { data, error } of results) {
-        if (error) {
-            console.error("Dashboard funds failed:", error.code);
-            return null;
-        }
-        rows.push(...data);
-    }
-
-    const current = months[months.length - 1];
-    const funds = new Map<string, FundFigures>();
-    for (const r of rows) {
-        if (!months.includes(r.month)) continue;
-        const f = funds.get(r.fund_id) ?? {
-            id: r.fund_id,
-            name: fundName(r, locale),
-            balance: 0,
-            months: months.map((month) => ({ month, income: 0, expense: 0 })),
-        };
-        const m = f.months.find((x) => x.month === r.month)!;
-        m.income = r.income;
-        m.expense = r.expense;
-        if (r.month === current) f.balance = r.closing_balance;
-        funds.set(r.fund_id, f);
-    }
-    return [...funds.values()];
 }

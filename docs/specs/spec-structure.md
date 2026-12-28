@@ -81,14 +81,13 @@ Các file liên quan: `src/lib/supabase/{env,server,browser,admin,proxy}.ts`, `s
 
 - **RLS bật trên mọi bảng**, mỗi bảng mới có policy và test RLS (pgTAP) trong cùng migration/PR.
 - Kiểm tra quyền **ở cả server**: `requirePermission()`, `requireActiveUser()`, `checkPermission()` trong `src/lib/auth/permissions.ts`. Mọi trang admin và server action đều gọi một trong các hàm này; không chỉ ẩn giao diện.
-- Ghi `audit_log` (ở database) cho mọi thêm/sửa/xóa trên dữ liệu thành viên và quỹ. Nhật ký giữ 6 tháng, sau đó System admin tải về rồi xóa bằng tay (quyết định 25).
+- Ghi `audit_log` (ở database) cho mọi thêm/sửa/xóa trên dữ liệu thành viên và tài chính. Nhật ký giữ 6 tháng, sau đó System admin tải về rồi xóa bằng tay (quyết định 25).
 - Dữ liệu tôn giáo là dữ liệu nhạy cảm theo luật Việt Nam: không lộ danh sách, thông tin liên lạc ra trang công khai.
 - Không có dữ liệu thật trong repo; dữ liệu giả chỉ trong `fake-data/`, không bao giờ nạp vào production (`pnpm check:no-fake-data`).
 
 ### 2.5 Quy tắc tiền (giữ)
 
-- Không xóa cứng giao dịch quỹ: **hủy (void) kèm lý do**, vẫn hiện trong báo cáo.
-- Quỹ là dữ liệu cấu hình, không hard-code.
+- Không xóa đề nghị chi: chỉ hủy, từ chối kèm lý do, hoặc đánh dấu đã chi. File báo cáo tài chính xóa được, có hỏi lại, và nhật ký ghi lại (quyết định 76).
 - Tiền lưu bằng số nguyên VND (`bigint`), không dùng số thực.
 
 ### 2.6 Database và migration
@@ -123,10 +122,8 @@ Chỉ gồm các mục dưới đây. Mỗi mục ghi trạng thái so với cod
 
 - **Thẻ số liệu**: tổng số thành viên, số ban ngành, số nhóm nhỏ, số plan sắp tới trong 30 ngày.
 - **Plan sắp tới**: danh sách các plan trong 2 tháng tới (không hiện task), theo thứ tự ưu tiên (gần hạn trước), cuộn được khi nhiều (quyết định 39).
-- **Quỹ**: số dư từng quỹ (Quỹ tự trị, Quỹ truyền giáo, Quỹ kêu gọi), thu/chi tháng này.
 - **Cần xử lý**: Invoice chờ duyệt.
 - **Lịch 7 ngày tới**: sự kiện (lấy từ Calendar).
-- **Biểu đồ**: thu/chi theo quỹ trong 6 tháng gần nhất.
 
 ### 3.1b Calendar (ngay dưới Dashboard)
 
@@ -138,7 +135,7 @@ Mục riêng ở đầu menu, ngay dưới Dashboard, không nằm trong Operati
 |---|---|---|
 | **Members** | Tất cả thành viên trong Hội Thánh. **Xóa hồ sơ** (quyết định 73). **Thông tin chi tiết** theo danh sách của Hội Thánh (2026-12-21): dân tộc, báp-têm, trung tín, ngày tham gia Vision, Hội thánh trước đây, hôn nhân (+ ngày kết hôn), nơi ở tách thôn/xã/huyện/tỉnh, chuyên ngành, trường, nghề nghiệp; ô chưa điền hiện "-". **Cột mốc (milestones)** (2026-12-21, thay quyết định bỏ milestones cũ): mỗi người có một danh sách cột mốc trong Hội Thánh (ví dụ "Gia nhập Hội Thánh", "Phép báp-têm"); nội dung tự gõ, không chọn từ danh sách; có ngày (không bắt buộc); thêm bằng nút "+", sửa và xóa bằng nút trên từng dòng; ai có `members.view` xem, `members.manage` sửa. **Nhập danh sách Excel** bằng lệnh `pnpm import:members` (không có màn hình nhập). **Xuất Excel** (quyết định 62). Mỗi tài khoản admin luôn có một hồ sơ ở đây (quyết định 61) | [có sẵn] `/admin/people`; xóa hồ sơ [mới] |
 | **Ban lãnh đạo (Leader Team)** | Quản lý thông tin ban lãnh đạo: Head Unit, Core Team và Staffs; là thành viên được bổ nhiệm vai trò khác (phần Roles); quản lý danh sách thông tin về vai trò của các staff. Đầu trang là **sơ đồ tổ chức** theo chức vụ, không có tên người, tải được ảnh PNG; dưới sơ đồ là danh sách người của từng đơn vị (quyết định 66–68) | [có sẵn] `/admin/leaders` |
-| **Quỹ** | Quỹ tự trị, Quỹ truyền giáo, Quỹ kêu gọi; menu một mục Tài chính, ba thẻ: Tổng quan (danh sách quỹ và số dư; bấm một quỹ để xem tiền vào/ra của riêng quỹ đó), Báo cáo (biểu đồ theo quỹ), Cài đặt (quản lý quỹ, tài khoản tiền, loại thu chi, số dư đầu kỳ); nhập xuất In/Out theo từng quỹ, có **người dâng** và **biên nhận** (chứng từ); xuất báo cáo quỹ kèm diagram/chart. Không có bình luận, duyệt báo cáo | [có sẵn] `/admin/finance` (sổ thu chi, báo cáo, biểu đồ theo quỹ trong báo cáo quý/năm và bản in PDF) |
+| **Tài chính** | Nơi **lưu file báo cáo tài chính theo tháng**, không quản lý quỹ hay thu chi trên hệ thống (quyết định 76). Mỗi năm một danh sách theo tháng, mỗi tháng một hoặc nhiều file PDF hoặc Excel (tối đa 20 MB) kèm tiêu đề, ghi chú, người tải lên và ngày tải; tháng chưa có file ghi rõ "Chưa có file". Mọi người dùng admin xem và tải về (`finance.view`); Head Unit, Core Team Leader, Core Team, System admin và Sub-admin tải lên, sửa, xóa (`finance.manage`) | [có sẵn] `/admin/finance` |
 | **Departments** | Quản trị thành viên ban ngành: Worship Team, Media Team, Translating Team, Treasurer Team (thông tin, **giờ nhóm** của từng ban); ban mới được thêm vào khi tạo ở Functions → Departments. Một người tham gia bao nhiêu ban cũng được. Không có kế hoạch riêng: dùng Events | [có sẵn] `/admin/departments` |
 | **Plans** (trên giao diện gọi là **Programs / Chương trình**, quyết định 50–52) | Thay Events (quyết định 28, 34–38). Trang có hai tab: **Overview** (timing chart: mỗi dòng một plan, cột là các ngày 1/1–31/12 của năm, cuộn ngang, thời lượng là thanh mũi tên start → end tô theo trạng thái; bấm plan để xem task của plan) và **List** (bảng plan: tên, bắt đầu, kết thúc, PIC, trạng thái, loại; lọc theo loại, sắp theo hạn; thêm/sửa/xóa). Plan có: tên, mô tả, loại (cài ở Functions), địa chỉ, đối tượng (chữ tự gõ), bắt đầu, kết thúc, PIC. Trạng thái chỉ có To Do / In Progress / Done (3 màu), tự tính từ trạng thái các task. Trong plan: bảng task (công việc, hạn, PIC, trạng thái, việc nhỏ, ghi chú) sửa trực tiếp, xổ xuống xem subtask (quyết định 54–56) | [mới] `/admin/plans` (thay `/admin/events`) |
 | **Schedule** (Lịch phân công; trước 2026-12-27 là Sermon schedule) | Xem theo tháng, mỗi Chúa Nhật một dòng. Bảng **Responsibility**: ngày (tự sinh), **Worship leader**, **Preacher**, **Interpreter**, **Logistics**, **Welcoming**, đều gõ tên, gợi ý từ Ban lãnh đạo. Điền trực tiếp trên dòng. Mọi người dùng admin xem (`sermons.view`); Head Unit, Core Team Leader, Core Team, System admin và Sub-admin sửa (`sermons.manage`). Không nối với Resources → Sermons | [có sẵn] `/admin/schedule` (`/admin/sermons` chuyển sang đây) |
@@ -161,7 +158,8 @@ Mục riêng ở đầu menu, ngay dưới Dashboard, không nằm trong Operati
 ### 3.4 Invoice  [có sẵn] `/admin/invoices`
 
 - Ban ngành / nhóm nhỏ tạo nhu cầu, trình lên ban lãnh đạo; ban lãnh đạo duyệt hoặc từ chối.
-- Đã tách khỏi `/admin/finance/requests` thành mục menu riêng `/admin/invoices`.
+- **Đánh dấu đã chi**: khi khoản tiền đã được chi, người có `finance.manage` ghi số tiền và ngày chi; không nối với quỹ (quyết định 76).
+- Trang riêng `/admin/invoices`.
 
 ### 3.5 Functions
 
@@ -273,7 +271,7 @@ src/
 │           │   ── Management ──
 │           ├── members/              # Members
 │           ├── leaders/              # Ban lãnh đạo
-│           ├── funds/                # Quỹ
+│           ├── finance/              # Tài chính: file báo cáo theo tháng
 │           ├── departments/          # Departments
 │           ├── events/               # Events: create contents, manage list of content
 │           ├── cell-groups/          # Cell groups
@@ -357,7 +355,7 @@ tests/unit/                           # [bỏ]
 12. Bỏ: ghi chú mục vụ, bình luận nhóm, xuất/xóa hồ sơ theo yêu cầu (hồ sơ chỉ có thông tin cơ bản; xóa hồ sơ người đã rời Hội Thánh: xem quyết định 24), bình luận và duyệt báo cáo quỹ, đăng ký tham dự sự kiện.
 13. Không giới hạn số nhóm / ban ngành mỗi người.
 14. Giờ nhóm: giữ, sửa ở trang quản trị của từng ban ngành / nhóm nhỏ.
-15. Quỹ: giữ người dâng và biên nhận (chứng từ).
+15. Quỹ: giữ người dâng và biên nhận (chứng từ). *(Thay bằng quyết định 76.)*
 16. Departments **không có kế hoạch** (plan/visit bỏ hẳn): Events thay cho kế hoạch.
 17. Post, Ministries, Resources: làm **trang quản trị trước** (nhập nội dung song ngữ), hiển thị trên public page sau.
 18. Public page "Coming soon": **để sau**, khi admin xong.
@@ -380,7 +378,7 @@ tests/unit/                           # [bỏ]
     - Dữ liệu đi kèm: danh sách nhóm/ban của người đó bị xóa theo; giao dịch quỹ người đó đã dâng **giữ nguyên số tiền**, chỉ bỏ liên kết người dâng.
     - Hồ sơ đang gắn với một tài khoản admin: phải xóa tài khoản ở Settings → Users trước.
 25. **Nhật ký (audit log) giữ 6 tháng**. Quá 6 tháng: Dashboard của System admin hiện cảnh báo; System admin báo cho mọi người, tải về từng tháng (CSV) ở Settings → Nhật ký, lưu file vào repo **private** `vec-priv-docs` (làm ngoài hệ thống), rồi bấm Xóa tháng đó. Không tự động xóa. Chỉ hàm xóa này được phép xóa nhật ký; mọi cách sửa/xóa khác vẫn bị chặn.
-26. **Quỹ giữ nguyên**: không xóa giao dịch quỹ, kể cả giao dịch đã hủy hay đã cũ (mục 2.5).
+26. *(Thay bằng quyết định 76.)* **Quỹ giữ nguyên**: không xóa giao dịch quỹ, kể cả giao dịch đã hủy hay đã cũ (mục 2.5).
 
 Lưu ý thêm mục Documents bao gồm 2 cái:
 - các văn bản của Hội Thánh
@@ -388,7 +386,7 @@ Lưu ý thêm mục Documents bao gồm 2 cái:
 
 ### Chốt 2026-12-19
 
-27. **Tài chính theo từng quỹ**: không có sổ cái chung của mọi quỹ. Thẻ Tổng quan liệt kê các quỹ và số dư; bấm một quỹ thì cùng trang đổi sang danh sách thu/chi của riêng quỹ đó. **Bỏ chức năng chuyển quỹ**: chuyển tiền giữa các quỹ chỉ ghi trong nội dung của bút toán thu/chi. Báo cáo có biểu đồ so sánh các quỹ; Cài đặt giữ quỹ, tài khoản tiền, loại thu chi, số dư đầu kỳ.
+27. *(Thay bằng quyết định 76.)* **Tài chính theo từng quỹ**: không có sổ cái chung của mọi quỹ. Thẻ Tổng quan liệt kê các quỹ và số dư; bấm một quỹ thì cùng trang đổi sang danh sách thu/chi của riêng quỹ đó. **Bỏ chức năng chuyển quỹ**: chuyển tiền giữa các quỹ chỉ ghi trong nội dung của bút toán thu/chi. Báo cáo có biểu đồ so sánh các quỹ; Cài đặt giữ quỹ, tài khoản tiền, loại thu chi, số dư đầu kỳ.
 28. **Events đổi thành Plans** (thay hẳn, không giữ song song). Plan có thời gian **bắt đầu và kết thúc** bắt buộc: nếu trong một ngày thì bắt đầu và kết thúc cùng ngày, kèm giờ cụ thể. Bảng và trang Events cũ, kể cả trang Events công khai, bị xóa theo mục 9.1; Calendar lấy dữ liệu từ Plans.
 29. **Plans có hai phần**: (1) **timing chart**: dòng thời gian một năm, mỗi plan là một thanh theo thời gian của nó (Giáng Sinh nằm ở tháng 12), đổi năm được; (2) quản lý danh sách plan: thêm, sửa, xóa.
 30. **Task và subtask**: trong plan thêm task; mỗi task có thể có **PIC** (quyết định 55). Người cập nhật được chia task thành **subtask**; subtask **không bắt buộc** giao cho ai, nhưng có thể giao cho một thành viên đang sinh hoạt (kể cả người ngoài ban lãnh đạo, không cần tài khoản). Người được giao chỉ để biết đang nhờ ai: **PIC của task cập nhật tiến độ**, người đó không cần làm gì trên hệ thống.
@@ -453,6 +451,10 @@ Lưu ý thêm mục Documents bao gồm 2 cái:
 73. **Xóa mọi hồ sơ tín hữu** (thay điều kiện "ngừng sinh hoạt từ 1 năm" và cột `inactive_since` của quyết định 24): người giữ `members.manage` xóa được bất kỳ hồ sơ nào, ở danh sách hoặc trang hồ sơ, có hộp xác nhận. Trừ hồ sơ đang gắn tài khoản admin: gắn tài khoản sang hồ sơ khác hoặc xóa người dùng trước (database tự chặn). Cột mốc, nhóm, Ban lãnh đạo mất theo; công việc mất PIC; khoản dâng, kể cả đã hủy, giữ nguyên, chỉ bỏ tên người dâng. Nhật ký ghi lại việc xóa.
 74. **Sermon schedule đổi tên thành Schedule**, một trang duy nhất: bảng **Responsibility** gồm Sunday date, Preacher, Interpreter, Logistics, Welcoming. Bỏ đề tài và Kinh Thánh (dữ liệu cũ còn trong database, không hiện). Địa chỉ trang là `/admin/schedule`, địa chỉ cũ tự chuyển sang; quyền và tên bảng dữ liệu giữ `sermons`.
 75. **Schedule có thêm cột Worship leader** (Dẫn thờ phượng), đứng trước Preacher.
+
+### Chốt 2026-12-28
+
+76. **Tài chính chỉ lưu file báo cáo** (thay quyết định 15, 26, 27): trang Tài chính là danh sách file báo cáo **theo tháng** (PDF, Excel), tải lên, tải về, sửa thông tin, xóa. **Bỏ hẳn** quỹ, tài khoản tiền, loại thu chi, sổ thu chi, người dâng, biên nhận, số dư đầu kỳ, báo cáo tự tính, cài đặt tài chính, và phần Quỹ ở Dashboard. **Đề nghị chi** giữ gửi và duyệt; bước chi chỉ là **đánh dấu đã chi** (số tiền, ngày chi). Quyền: `finance.view` xem, `finance.manage` tải lên, sửa, xóa và đánh dấu đã chi; bỏ `finance.record`, `finance.manage_funds`, `finance.manage_categories`.
 
 ### Chốt 2026-12-24
 
