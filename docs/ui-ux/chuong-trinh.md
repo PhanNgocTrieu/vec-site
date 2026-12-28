@@ -133,14 +133,14 @@ Lịch phân công                             [‹] [Tháng này] [›]
 
 ```
 ┌ Hậu cần · 2026 ───────────────────────────────── [‹] [›] ┐
-│ Tháng 1 │ Tháng 2 │ Tháng 3 │ Tháng 4 │ Tháng 5 │ Tháng 6 │
-│ …       │ …       │ …       │ …       │ …       │ …       │
-│ Tháng 7 │ …                                                │
+│ Tháng 1      │ Tháng 2      │ Tháng 3      │ Tháng 4      │
+│ [Nhóm… ▾]    │ [- ▾]        │ [- ▾]        │ [- ▾]        │
+│ Tháng 5      │ …                                          │
 └───────────────────────────────────────────────────────────┘
 ```
 
-- 12 tháng của năm đang xem, mỗi tháng một người phụ trách. Gõ thẳng vào ô, rời ô là lưu, có gợi ý tên như bảng trên. [‹] [›] ở góc khung chuyển năm.
-- Điện thoại: 2 tháng một hàng. Người chỉ xem thấy chữ.
+- 12 tháng của năm đang xem, mỗi tháng một nhóm nhỏ phụ trách. Chọn nhóm trong ô chọn là lưu ngay; "-" là chưa phân. Tên gõ từ trước hiện ở ô chọn cho đến khi chọn nhóm. [‹] [›] ở góc khung chuyển năm.
+- Máy tính 4 tháng một hàng, điện thoại mỗi tháng một dòng. Người chỉ xem thấy chữ.
 
 ### Thông báo (dưới khung Hậu cần)
 

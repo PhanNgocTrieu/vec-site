@@ -1515,6 +1515,7 @@ export type Database = {
             schedule_logistics: {
                 Row: {
                     created_at: string;
+                    group_id: string | null;
                     month: string;
                     person: string | null;
                     updated_at: string;
@@ -1522,17 +1523,27 @@ export type Database = {
                 ComputedFields: never;
                 Insert: {
                     created_at?: string;
+                    group_id?: string | null;
                     month: string;
                     person?: string | null;
                     updated_at?: string;
                 };
                 Update: {
                     created_at?: string;
+                    group_id?: string | null;
                     month?: string;
                     person?: string | null;
                     updated_at?: string;
                 };
-                Relationships: [];
+                Relationships: [
+                    {
+                        foreignKeyName: "schedule_logistics_group_id_fkey";
+                        columns: ["group_id"];
+                        isOneToOne: false;
+                        referencedRelation: "groups";
+                        referencedColumns: ["id"];
+                    },
+                ];
             };
             sermon_schedule: {
                 Row: {

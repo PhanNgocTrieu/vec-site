@@ -33,11 +33,10 @@ export const sermonCellSchema = z
     })
     .refine((v) => v.value.length <= SERMON_MAX[v.field]);
 
-/** Who is in charge of logistics in a month (its first day); "" clears it. */
-export const LOGISTICS_MAX = 200;
+/** The cell group in charge of logistics in a month (its first day); "" clears it. */
 export const logisticsSchema = z.object({
     month: z.iso.date().refine((d) => d.endsWith("-01")),
-    person: z.string().trim().max(LOGISTICS_MAX),
+    groupId: z.union([z.literal(""), z.uuid()]),
 });
 
 // An announcement card. Error messages are keys under
