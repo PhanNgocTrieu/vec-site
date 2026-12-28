@@ -90,7 +90,7 @@ export function RowCard({
     className?: string;
 }) {
     return (
-        <li className={cn("flex flex-col gap-2 px-4 py-3", className)}>
+        <li data-row className={cn("flex flex-col gap-2 px-4 py-3", className)}>
             {children}
         </li>
     );

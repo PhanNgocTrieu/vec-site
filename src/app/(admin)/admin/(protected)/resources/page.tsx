@@ -153,7 +153,7 @@ export default async function ResourcesPage({
                         href={`/admin/resources?tab=${k}`}
                         aria-current={k === tab ? "page" : undefined}
                         className={cn(
-                            "inline-flex min-h-9 items-center rounded-full border px-3 text-sm font-medium",
+                            "inline-flex min-h-9 items-center rounded-full border px-3 text-sm font-medium transition-colors",
                             k === tab
                                 ? "bg-primary text-primary-foreground border-primary"
                                 : "border-line bg-surface text-ink hover:bg-muted",

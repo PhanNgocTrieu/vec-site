@@ -39,6 +39,16 @@ test("with reduced motion, buttons and cards do not animate", async ({
         (el) => getComputedStyle(el).transitionDuration,
     );
     expect(parseFloat(duration)).toBeLessThan(0.001);
+    // Neither do the rows of a list (spec decision 77).
+    await page.goto("/admin/people");
+    const row = page
+        .locator("tbody > tr, [data-row]")
+        .filter({ visible: true })
+        .first();
+    const animation = await row.evaluate(
+        (el) => getComputedStyle(el).animationDuration,
+    );
+    expect(parseFloat(animation)).toBeLessThan(0.001);
 });
 
 for (const [path, as] of [

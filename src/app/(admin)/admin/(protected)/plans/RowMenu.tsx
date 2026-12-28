@@ -55,6 +55,14 @@ export function RowMenu({
     const t = useTranslations("Plans");
     const { run, pending, error } = useAction();
     const [confirming, setConfirming] = useState(false);
+    const [deleting, setDeleting] = useState(false);
+    const remove = () => {
+        setDeleting(true);
+        run(
+            () => deleteProgramItem(itemId),
+            () => setDeleting(false),
+        );
+    };
     const move = (label: string, can: boolean, up: boolean, slot: boolean) => (
         <DropdownMenuItem
             disabled={!can}
@@ -127,13 +135,14 @@ export function RowMenu({
                         <AlertDialogCancel>{t("cancel")}</AlertDialogCancel>
                         <AlertDialogAction
                             variant="destructive"
-                            onClick={() => run(() => deleteProgramItem(itemId))}
+                            onClick={remove}
                         >
                             {t("delete")}
                         </AlertDialogAction>
                     </AlertDialogFooter>
                 </AlertDialogContent>
             </AlertDialog>
+            {deleting && <span hidden data-leaving />}
             <ErrorText error={error} />
         </>
     );

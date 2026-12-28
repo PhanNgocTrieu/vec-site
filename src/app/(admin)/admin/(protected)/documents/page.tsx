@@ -88,7 +88,7 @@ export default async function DocumentsPage({
             href={to}
             aria-current={active ? "page" : undefined}
             className={cn(
-                "inline-flex min-h-9 items-center rounded-full border px-3 text-sm font-medium",
+                "inline-flex min-h-9 items-center rounded-full border px-3 text-sm font-medium transition-colors",
                 active
                     ? "bg-primary text-primary-foreground border-primary"
                     : "border-line bg-surface text-ink hover:bg-muted",
