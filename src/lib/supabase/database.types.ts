@@ -1471,24 +1471,36 @@ export type Database = {
                 Row: {
                     created_at: string;
                     created_by: string | null;
-                    file_path: string;
+                    file_path: string | null;
                     id: string;
+                    location: string | null;
                     sunday: string;
+                    time_text: string | null;
+                    title: string;
+                    updated_at: string;
                 };
                 ComputedFields: never;
                 Insert: {
                     created_at?: string;
                     created_by?: string | null;
-                    file_path: string;
+                    file_path?: string | null;
                     id?: string;
+                    location?: string | null;
                     sunday: string;
+                    time_text?: string | null;
+                    title: string;
+                    updated_at?: string;
                 };
                 Update: {
                     created_at?: string;
                     created_by?: string | null;
-                    file_path?: string;
+                    file_path?: string | null;
                     id?: string;
+                    location?: string | null;
                     sunday?: string;
+                    time_text?: string | null;
+                    title?: string;
+                    updated_at?: string;
                 };
                 Relationships: [
                     {
@@ -1499,6 +1511,28 @@ export type Database = {
                         referencedColumns: ["id"];
                     },
                 ];
+            };
+            schedule_logistics: {
+                Row: {
+                    created_at: string;
+                    month: string;
+                    person: string | null;
+                    updated_at: string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    created_at?: string;
+                    month: string;
+                    person?: string | null;
+                    updated_at?: string;
+                };
+                Update: {
+                    created_at?: string;
+                    month?: string;
+                    person?: string | null;
+                    updated_at?: string;
+                };
+                Relationships: [];
             };
             sermon_schedule: {
                 Row: {

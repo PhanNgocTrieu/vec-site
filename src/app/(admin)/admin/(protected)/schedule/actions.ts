@@ -2,10 +2,21 @@
 
 import { requirePermission } from "@/lib/auth/permissions";
 import { createClient } from "@/lib/supabase/server";
-import { sermonCellSchema, type SermonField } from "@/lib/validation/sermons";
+import {
+    logisticsSchema,
+    sermonCellSchema,
+    type SermonField,
+} from "@/lib/validation/sermons";
 
 export type SermonResult =
     { ok: true } | { ok: false; error: "forbidden" | "invalid" | "failed" };
+
+function result(error: { code?: string } | null): SermonResult {
+    if (!error) return { ok: true };
+    if (error.code === "42501") return { ok: false, error: "forbidden" };
+    console.error("Save schedule failed:", error.code ?? "unknown");
+    return { ok: false, error: "failed" };
+}
 
 /** Saves one cell of a Sunday (sermons.manage; RLS checks it again). */
 export async function saveSermonCell(
@@ -27,13 +38,27 @@ export async function saveSermonCell(
             worship_leader: v.field === "worship_leader" ? cell : undefined,
             preacher: v.field === "preacher" ? cell : undefined,
             interpreter: v.field === "interpreter" ? cell : undefined,
-            logistics: v.field === "logistics" ? cell : undefined,
             welcoming: v.field === "welcoming" ? cell : undefined,
         },
         { onConflict: "sunday" },
     );
-    if (!error) return { ok: true };
-    if (error.code === "42501") return { ok: false, error: "forbidden" };
-    console.error("Save schedule failed:", error.code ?? "unknown");
-    return { ok: false, error: "failed" };
+    return result(error);
+}
+
+/** Saves who is in charge of logistics in a month (sermons.manage; RLS checks it again). */
+export async function saveLogistics(
+    month: string,
+    value: string,
+): Promise<SermonResult> {
+    await requirePermission("sermons.manage");
+    const parsed = logisticsSchema.safeParse({ month, person: value });
+    if (!parsed.success) return { ok: false, error: "invalid" };
+    const supabase = await createClient();
+    const { error } = await supabase
+        .from("schedule_logistics")
+        .upsert(
+            { month: parsed.data.month, person: parsed.data.person || null },
+            { onConflict: "month" },
+        );
+    return result(error);
 }
