@@ -33,6 +33,7 @@ import Link, { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
 import { useId, useLayoutEffect, useState, useSyncExternalStore } from "react";
 import { cn } from "@/lib/utils";
+import { SlideMark } from "./TabMotion";
 import {
     currentNavHref,
     navSections,
@@ -113,7 +114,11 @@ export function AdminNav({
     }, [currentSection]);
 
     return (
-        <nav aria-label={t("label")} className="flex flex-col gap-3">
+        <nav
+            data-slide-group
+            aria-label={t("label")}
+            className="flex flex-col gap-3"
+        >
             {navSections(items).map(({ section, items: entries }) => {
                 const headingId = `${id}-${section}`;
                 const listId = `${id}-${section}-list`;
@@ -203,9 +208,12 @@ function NavLink({
                 className={cn(
                     "hover:bg-sidebar-accent focus-visible:ring-sidebar-ring relative isolate flex min-h-11 items-center gap-3 rounded-md px-3 py-2 text-[0.9375rem] font-medium transition-colors outline-none focus-visible:ring-2",
                     current &&
-                        "bg-sidebar-primary text-sidebar-primary-foreground hover:bg-sidebar-primary",
+                        "text-sidebar-primary-foreground hover:bg-transparent",
                 )}
             >
+                {current && (
+                    <SlideMark className="bg-sidebar-primary inset-0 -z-10 size-full rounded-md" />
+                )}
                 <PendingHighlight />
                 <Icon className="size-5 shrink-0" aria-hidden />
                 {t(key)}
