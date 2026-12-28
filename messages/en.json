@@ -1644,7 +1644,6 @@
             "worship_leader": "Worship leader",
             "preacher": "Preacher",
             "interpreter": "Interpreter",
-            "logistics": "Logistics",
             "welcoming": "Welcoming"
         },
         "errors": {
@@ -1654,35 +1653,55 @@
         },
         "tableTitle": "Responsibility · {month}",
         "announcements": {
-            "title": "Announcements",
-            "add": "Add announcements",
+            "title": "Announcements · {month}",
+            "add": "Add announcement",
+            "edit": "Edit",
+            "onDay": "{action}, {day}",
             "close": "Close",
-            "sunday": "Sunday",
-            "images": "Images",
-            "imagesHint": "You can choose several images at once.",
-            "upload": "Upload",
-            "empty": "No announcements this month.",
-            "emptyBody": "Add images with the + button.",
-            "image": "Announcement {number}, {day}",
-            "previous": "Previous image",
-            "next": "Next image",
+            "cancel": "Cancel",
+            "save": "Save",
+            "actions": "Actions for {title}",
+            "copyNext": "Copy to next week",
+            "copyTo": "Copy to…",
+            "moveTo": "Move to…",
+            "removeImage": "Remove image",
+            "timeHint": "As you would say it: Sat 15/3, 19:00.",
+            "fields": {
+                "title": "Title",
+                "time": "Date and time (optional)",
+                "location": "Location (optional)",
+                "image": "Image (optional)"
+            },
+            "view": {
+                "time": "Date and time",
+                "location": "Location"
+            },
             "delete": {
-                "label": "Delete {name}",
-                "title": "Delete this image?",
-                "text": "{name} will be deleted for everyone. This cannot be undone.",
-                "confirm": "Delete",
-                "cancel": "Cancel"
+                "button": "Delete",
+                "title": "Delete “{title}”?",
+                "text": "The card of {day} will be deleted for everyone. Its copies on other Sundays stay."
             },
             "done": {
-                "added": "Announcements added.",
+                "saved": "Announcement saved.",
+                "copied": "Announcement copied.",
+                "moved": "Announcement moved.",
                 "deleted": "Announcement deleted."
             },
             "errors": {
-                "fileRequired": "Choose at least one image.",
-                "refused": "Could not add: {files}. Check that they are images, then try again.",
-                "notFound": "This image is no longer there. Reload the page.",
-                "failed": "Could not delete. Try again."
+                "titleRequired": "Enter a title.",
+                "tooLong": "This is too long.",
+                "invalid": "Something was not valid.",
+                "badImage": "This image could not be read. Choose another file.",
+                "notFound": "This announcement is no longer there. Reload the page.",
+                "failed": "Could not save. Try again."
             }
+        },
+        "logistics": {
+            "title": "Logistics · {year}",
+            "years": "Choose the year",
+            "previous": "Previous year",
+            "next": "Next year",
+            "cellLabel": "Logistics, {month}"
         }
     },
     "OrgChart": {

@@ -1,11 +1,11 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import { fakeUsers } from "@fake-data/fixtures/users";
 import { queryLocal } from "./helpers/db";
 import { hydrated } from "./helpers/hydration";
 import { signInAs, signedInClient } from "./helpers/supabase-session";
 
-// Announcement images on the Schedule (spec decision 79): by Sunday, added and deleted by
-// who fills in the schedule, seen by every admin.
+// The Schedule's logistics by month and announcement cards by Sunday (spec decision 80):
+// written by who fills in the schedule, seen by every admin.
 test.skip(!process.env.SUPABASE_SECRET_KEY, "needs Supabase local");
 
 const BUCKET = "announcements";
@@ -13,24 +13,89 @@ const PNG = Buffer.from(
     "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
     "base64",
 );
-const image = (name: string) => ({ name, mimeType: "image/png", buffer: PNG });
 
-test("announcement images are added to a Sunday, opened large, and deleted; Staff only look", async ({
+/** Opens the page as the user, ready to be used. */
+async function open(page: Page, month: string) {
+    await page.goto(`/admin/schedule?month=${month}`);
+    await hydrated(page, "[data-sunday]");
+}
+
+test("logistics has one person per month, twelve months a year", async ({
     page,
     context,
     baseURL,
 }, testInfo) => {
-    // A month of its own per project, so parallel runs do not share images.
-    const month = testInfo.project.name === "desktop" ? "2042-06" : "2042-08";
-    const inMonth = `to_char(sunday, 'YYYY-MM') = '${month}'`;
-    const rows = () =>
-        queryLocal<{ id: string; sunday: string; file_path: string }>(
-            `select id, sunday::text, file_path from public.schedule_announcements where ${inMonth} order by created_at`,
+    const year = testInfo.project.name === "desktop" ? 2051 : 2053;
+    const clear = () =>
+        queryLocal(
+            `delete from public.schedule_logistics where extract(year from month) = ${year} returning month`,
         );
+    clear();
+    try {
+        await signInAs(context, fakeUsers.deacon, baseURL!);
+        await open(page, `${year}-06`);
+        const card = page.getByRole("region", { name: `Hậu cần · ${year}` });
+        await expect(card.locator("[data-logistics]")).toHaveCount(12);
+        const march = card.getByLabel("Hậu cần, Tháng 3");
+        await march.fill("Fake Helper");
+        await march.blur();
+        await expect
+            .poll(() =>
+                queryLocal<{ row: string }>(
+                    `select concat_ws('|', month, person) as row from public.schedule_logistics where extract(year from month) = ${year}`,
+                ).map((r) => r.row),
+            )
+            .toEqual([`${year}-03-01|Fake Helper`]);
+        // Another month of the same year shows it; another year does not.
+        await open(page, `${year}-01`);
+        await expect(march).toHaveValue("Fake Helper");
+        await card.getByRole("link", { name: "Năm sau" }).click();
+        await expect(page).toHaveURL(new RegExp(`month=${year + 1}-01$`));
+        await expect(
+            page
+                .getByRole("region", { name: `Hậu cần · ${year + 1}` })
+                .getByLabel("Hậu cần, Tháng 3"),
+        ).toHaveValue("");
+
+        // Staff read it, with nothing to type into.
+        await context.clearCookies();
+        await signInAs(context, fakeUsers.staffNoResponsibility, baseURL!);
+        await page.goto(`/admin/schedule?month=${year}-06`);
+        await expect(
+            page.locator(`[data-logistics="${year}-03-01"]`),
+        ).toContainText("Fake Helper");
+        await expect(page.locator("[data-logistics] input")).toHaveCount(0);
+    } finally {
+        clear();
+    }
+});
+
+test("announcement cards are added, opened, edited, copied, moved and deleted; Staff only look", async ({
+    page,
+    context,
+    baseURL,
+}, testInfo) => {
+    test.slow();
+    const desktop = testInfo.project.name === "desktop";
+    // Months of its own per project, so parallel runs do not share cards.
+    const [month, after] = desktop
+        ? ["2042-06", "2042-07"]
+        : ["2042-08", "2042-09"];
+    const inMonths = `to_char(sunday, 'YYYY-MM') in ('${month}', '${after}')`;
+    const rows = () =>
+        queryLocal<{ id: string; row: string; file_path: string | null }>(
+            `select id, concat_ws('|', sunday, title, time_text, location) as row, file_path
+             from public.schedule_announcements where ${inMonths} order by sunday, created_at`,
+        );
+    const files = () =>
+        queryLocal<{ n: number }>(
+            `select count(*)::int as n from storage.objects o where bucket_id = '${BUCKET}'
+             and name in (select file_path from public.schedule_announcements where ${inMonths})`,
+        )[0].n;
     const clear = async () => {
-        const left = queryLocal<{ file_path: string }>(
-            `delete from public.schedule_announcements where ${inMonth} returning file_path`,
-        ).map((r) => r.file_path);
+        const left = queryLocal<{ file_path: string | null }>(
+            `delete from public.schedule_announcements where ${inMonths} returning file_path`,
+        ).flatMap((r) => r.file_path ?? []);
         if (left.length === 0) return;
         const { supabase: core } = await signedInClient(fakeUsers.deacon);
         await core.storage.from(BUCKET).remove(left);
@@ -38,114 +103,152 @@ test("announcement images are added to a Sunday, opened large, and deleted; Staf
     await clear();
     try {
         await signInAs(context, fakeUsers.sysadmin, baseURL!);
-        await page.goto(`/admin/schedule?month=${month}`);
-        await hydrated(page, "[data-sunday] input");
-        const card = page.getByRole("region", { name: /^Announcements/ });
-        await expect(card).toContainText("No announcements this month.");
-
-        await card.getByRole("button", { name: "Add announcements" }).click();
+        await open(page, month);
+        const columns = page.locator("[data-announcement-day]");
+        const sundays = await columns.evaluateAll((all) =>
+            all.map((c) => (c as HTMLElement).dataset.announcementDay!),
+        );
+        expect(sundays.length).toBe(
+            await page.locator("[data-sunday]").count(),
+        );
+        const cardsOf = (i: number) =>
+            columns.nth(i).locator("[data-announcement]");
+        const toast = (text: string) =>
+            page.getByRole("status").filter({ hasText: text });
         const dialog = page.getByRole("dialog");
-        const upload = dialog.getByRole("button", { name: "Upload" });
-        await upload.click();
-        await expect(dialog.getByRole("alert")).toHaveText(
-            "Choose at least one image.",
-        );
-        // The second Sunday; one of the files is not an image: the others go in.
-        await dialog.getByLabel("Sunday").selectOption({ index: 1 });
-        await dialog.getByLabel("Images").setInputFiles([
-            image("one.png"),
-            {
-                name: "notes.png",
-                mimeType: "image/png",
-                buffer: Buffer.from("not an image"),
-            },
-            image("two.png"),
-        ]);
-        await upload.click();
-        await expect(dialog.getByRole("alert")).toContainText(
-            "Could not add: notes.png.",
-        );
-        await dialog.getByRole("button", { name: "Close" }).click();
-        const tiles = card.locator("[data-announcement]");
-        await expect(tiles).toHaveCount(2);
-        const saved = rows();
-        expect(saved).toHaveLength(2);
-        await expect(
-            card.locator(`[data-announcement-day="${saved[0].sunday}"]`),
-        ).toHaveCount(1);
+        const act = async (card: Locator, ...path: string[]) => {
+            await card.getByRole("button", { name: /^Actions for/ }).click();
+            for (const name of path)
+                await page.getByRole("menuitem", { name }).last().click();
+        };
 
-        // Another one, then the "added" message.
-        await card.getByRole("button", { name: "Add announcements" }).click();
-        await dialog.getByLabel("Images").setInputFiles(image("three.png"));
-        await upload.click();
-        await expect(
-            page
-                .getByRole("status")
-                .filter({ hasText: "Announcements added." }),
-        ).toBeVisible();
-        await expect(dialog).toBeHidden();
-        await expect(tiles).toHaveCount(3);
+        // Only the title is required.
+        await columns
+            .first()
+            .getByRole("button", { name: /^Add announcement/ })
+            .click();
+        await dialog.getByRole("button", { name: "Save" }).click();
+        await expect(dialog.getByText("Enter a title.")).toBeVisible();
+        await dialog.getByLabel("Title").fill("Fake picnic");
+        await dialog.getByRole("button", { name: "Save" }).click();
+        await expect(toast("Announcement saved.")).toBeVisible();
+        await expect(cardsOf(0)).toHaveCount(1);
         await expect(page).toHaveURL(new RegExp(`month=${month}$`));
 
-        // Large, then the next one; closing goes back to the image last seen.
-        const first = tiles.first().getByRole("button").first();
-        await first.click();
-        await expect(dialog).toContainText("1 / 3");
-        const large = dialog.getByRole("img");
-        await expect(large).toHaveJSProperty("complete", true);
-        expect(
-            await large.evaluate((el: HTMLImageElement) => el.naturalWidth),
-        ).toBeGreaterThan(0);
-        await page.keyboard.press("ArrowRight");
-        await expect(dialog).toContainText("2 / 3");
-        await dialog.getByRole("button", { name: "Next image" }).click();
-        await expect(dialog).toContainText("3 / 3");
+        // Open it, then edit: a time, a place and an image. A file that is no image is refused.
+        await cardsOf(0)
+            .getByRole("button", { name: "Fake picnic" })
+            .first()
+            .click();
+        await expect(
+            dialog.getByRole("heading", { name: "Fake picnic" }),
+        ).toBeVisible();
+        await expect(dialog.getByText("Location")).toHaveCount(0);
+        await dialog.getByRole("button", { name: "Edit" }).click();
+        await dialog.getByLabel("Date and time").fill("Sat 7/6, 08:00");
+        await dialog.getByLabel("Location").fill("Fake park");
+        await dialog.getByLabel("Image").setInputFiles({
+            name: "notes.png",
+            mimeType: "image/png",
+            buffer: Buffer.from("not an image"),
+        });
+        await dialog.getByRole("button", { name: "Save" }).click();
+        await expect(dialog.getByRole("alert")).toContainText(
+            "This image could not be read.",
+        );
+        await dialog.getByLabel("Image").setInputFiles({
+            name: "poster.png",
+            mimeType: "image/png",
+            buffer: PNG,
+        });
+        await dialog.getByRole("button", { name: "Save" }).click();
+        await expect(dialog).toBeHidden();
+        await expect
+            .poll(() => rows().map((r) => r.row))
+            .toEqual([`${sundays[0]}|Fake picnic|Sat 7/6, 08:00|Fake park`]);
+        await cardsOf(0)
+            .getByRole("button", { name: "Fake picnic" })
+            .first()
+            .click();
+        await expect(dialog).toContainText("Sat 7/6, 08:00");
+        await expect(dialog).toContainText("Fake park");
+        const picture = dialog.getByRole("img");
+        await expect
+            .poll(() =>
+                picture.evaluate((el: HTMLImageElement) => el.naturalWidth),
+            )
+            .toBeGreaterThan(0);
+        const src = (await picture.getAttribute("src"))!;
         await page.keyboard.press("Escape");
         await expect(dialog).toBeHidden();
-        await expect(tiles.nth(2).getByRole("button").first()).toBeFocused();
-
-        // The image is a JPEG for signed-in admin users only.
-        const target = rows()[0];
-        const src = `/admin/schedule/announcements/${target.id}`;
         const file = await page.request.get(src);
-        expect(file.status()).toBe(200);
         expect(file.headers()["content-type"]).toBe("image/jpeg");
         const anonymous = await fetch(`${baseURL}${src}`, {
             redirect: "manual",
         });
         expect(anonymous.status).not.toBe(200);
 
-        // Deleting takes the file away too.
-        const gone = await page
-            .locator(`#announcement-${target.id}`)
-            .getByRole("img")
-            .getAttribute("alt");
-        await card.getByRole("button", { name: `Delete ${gone}` }).click();
-        await page
-            .getByRole("alertdialog")
-            .getByRole("button", { name: "Delete" })
-            .click();
-        await expect(
-            page
-                .getByRole("status")
-                .filter({ hasText: "Announcement deleted." }),
-        ).toBeVisible();
-        await expect(tiles).toHaveCount(2);
+        // Copy to next week: a card of its own, with its own image.
+        await act(cardsOf(0), "Copy to next week");
+        await expect(cardsOf(1)).toHaveCount(1);
+        await expect(cardsOf(0)).toHaveCount(1);
+        const paths = rows().map((r) => r.file_path);
+        expect(new Set(paths).size).toBe(2);
+        expect(files()).toBe(2);
+
+        // Move the copy one week on: dragged with a mouse, from the menu on a phone.
+        if (desktop) await cardsOf(1).dragTo(columns.nth(2));
+        else {
+            const third = await columns.nth(2).getByRole("heading").innerText();
+            await cardsOf(1)
+                .getByRole("button", { name: /^Actions for/ })
+                .click();
+            await page.getByRole("menuitem", { name: "Move to…" }).click();
+            await page
+                .getByRole("menuitem", { name: third, exact: true })
+                .click();
+        }
+        await expect(cardsOf(2)).toHaveCount(1);
+        await expect(cardsOf(1)).toHaveCount(0);
+        await expect
+            .poll(() => rows().map((r) => r.row.split("|")[0]))
+            .toEqual([sundays[0], sundays[2]]);
+
+        // Deleting one leaves the other, and takes its image away.
+        await act(cardsOf(0), "Delete");
+        const confirm = page.getByRole("alertdialog");
+        await expect(confirm).toContainText("Delete “Fake picnic”?");
+        await confirm.getByRole("button", { name: "Delete" }).click();
+        await expect(toast("Announcement deleted.")).toBeVisible();
+        await expect(cardsOf(0)).toHaveCount(0);
+        await expect(cardsOf(2)).toHaveCount(1);
+        expect(files()).toBe(1);
         expect(
             queryLocal<{ n: number }>(
-                `select count(*)::int as n from storage.objects where bucket_id = '${BUCKET}' and name = '${target.file_path}'`,
+                `select count(*)::int as n from storage.objects where bucket_id = '${BUCKET}' and name in ('${paths.join("','")}')`,
             )[0].n,
-        ).toBe(0);
+        ).toBe(1);
 
-        // Staff look at them, in their language, with nothing to add or delete.
+        // The last week goes on in the next month.
+        queryLocal(
+            `update public.schedule_announcements set sunday = '${sundays.at(-1)}' where ${inMonths} returning id`,
+        );
+        await open(page, month);
+        await act(cardsOf(sundays.length - 1), "Copy to next week");
+        await expect(toast("Announcement copied.")).toBeVisible();
+        await open(page, after);
+        await expect(cardsOf(0)).toHaveCount(1);
+
+        // Staff open cards, with nothing to add or change.
         await context.clearCookies();
         await signInAs(context, fakeUsers.staffNoResponsibility, baseURL!);
-        await page.goto(`/admin/schedule?month=${month}`);
-        const staffTiles = page.locator("[data-announcement]");
-        await expect(staffTiles).toHaveCount(2);
-        await expect(staffTiles.getByRole("button")).toHaveCount(2);
+        await open(page, after);
+        await expect(cardsOf(0).getByRole("button")).toHaveCount(1);
+        await expect(columns.getByRole("button")).toHaveCount(1);
+        await cardsOf(0).getByRole("button").click();
+        await expect(dialog).toContainText("Fake park");
         await expect(
-            page.getByRole("button", { name: /^(Add|Delete|Thêm|Xoá)/ }),
+            dialog.getByRole("button", { name: /^(Edit|Sửa)$/ }),
         ).toHaveCount(0);
     } finally {
         await clear();

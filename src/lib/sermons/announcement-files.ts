@@ -11,6 +11,9 @@ export const ANNOUNCEMENT_MAX_SIDE = 2000;
 export const ANNOUNCEMENT_PATH =
     /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.jpg$/;
 
-/** Where the page loads an image from (who may see the schedule). */
-export const announcementSrc = (id: string) =>
-    `/admin/schedule/announcements/${id}`;
+/**
+ * Where the page loads a card's image from (who may see the schedule). The file is part of
+ * the address: a replaced image is a new address, so the browser may keep each one.
+ */
+export const announcementSrc = (id: string, path: string) =>
+    `/admin/schedule/announcements/${id}?v=${path.slice(0, 8)}`;

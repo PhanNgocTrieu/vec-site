@@ -5,7 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 
 /**
  * An announcement image (sermons.view), read with the caller's session, so RLS and the
- * Storage policies apply. The image behind an id never changes: the browser keeps it.
+ * Storage policies apply. Another image has another address (announcementSrc).
  */
 export async function GET(
     _request: Request,
@@ -23,7 +23,7 @@ export async function GET(
         .select("file_path")
         .eq("id", id)
         .maybeSingle();
-    if (!row) return new Response(null, { status: 404 });
+    if (!row?.file_path) return new Response(null, { status: 404 });
     const { data } = await supabase.storage
         .from(ANNOUNCEMENTS_BUCKET)
         .download(row.file_path);

@@ -120,8 +120,8 @@ Mọi người dùng admin xem; ban lãnh đạo (và Quản trị hệ thống)
 ```
 Lịch phân công                             [‹] [Tháng này] [›]
 ┌ Phân công · Tháng 3 năm 2026 ────────────────────────────────┐
-│ Chúa Nhật │ Cầu nguyện khai lễ │ Dẫn thờ phượng │ Người giảng │ Thông dịch │ Hậu cần │ Chào đón │
-│ CN, 1/3   │ …                   │ …              │ …           │ …          │ …       │ …        │
+│ Chúa Nhật │ Cầu nguyện khai lễ │ Dẫn thờ phượng │ Người giảng │ Thông dịch │ Chào đón │
+│ CN, 1/3   │ …                   │ …              │ …           │ …          │ …       │
 └───────────────────────────────────────────────────────────────┘
 ```
 
@@ -129,27 +129,42 @@ Lịch phân công                             [‹] [Tháng này] [›]
 - Gõ thẳng vào ô, rời ô (hoặc Enter) là lưu. Gõ tên bất kỳ, ghi được nhiều tên, có gợi ý người trong Ban lãnh đạo. Tên dài tự xuống dòng để hiện đủ.
 - Người chỉ xem thấy chữ, không có ô nhập. Điện thoại: mỗi Chúa Nhật xếp dọc, có nhãn.
 
-### Thông báo (dưới bảng phân công)
+### Hậu cần (ngay dưới bảng phân công)
 
 ```
-┌ Thông báo · 3 ─────────────────────────────────────────── [+] ┐
-│ CN, 1/3                                                       │
-│ [ảnh      🗑] [ảnh      🗑] [ảnh      🗑]                      │
-└───────────────────────────────────────────────────────────────┘
+┌ Hậu cần · 2026 ───────────────────────────────── [‹] [›] ┐
+│ Tháng 1 │ Tháng 2 │ Tháng 3 │ Tháng 4 │ Tháng 5 │ Tháng 6 │
+│ …       │ …       │ …       │ …       │ …       │ …       │
+│ Tháng 7 │ …                                                │
+└───────────────────────────────────────────────────────────┘
 ```
 
-- Thư viện ảnh thông báo của tháng đang xem, xếp theo Chúa Nhật; chỉ hiện Chúa Nhật có ảnh. Máy tính 3 đến 4 ảnh một hàng, điện thoại 2 ảnh.
-- **[+]**: popup chọn Chúa Nhật (sẵn Chúa Nhật sắp tới) và một hoặc nhiều ảnh, bấm **Tải lên**. Ảnh được thu nhỏ trước khi gửi. File không phải ảnh bị báo tên, các ảnh khác vẫn được thêm.
-- Bấm vào ảnh để xem lớn; nút ‹ › hoặc phím mũi tên để sang ảnh khác, Esc để đóng.
-- **🗑** hỏi lại trước khi xóa. Người chỉ xem không thấy [+] và 🗑.
-- Chưa có ảnh: "Tháng này chưa có thông báo."
+- 12 tháng của năm đang xem, mỗi tháng một người phụ trách. Gõ thẳng vào ô, rời ô là lưu, có gợi ý tên như bảng trên. [‹] [›] ở góc khung chuyển năm.
+- Điện thoại: 2 tháng một hàng. Người chỉ xem thấy chữ.
+
+### Thông báo (dưới khung Hậu cần)
+
+```
+┌ Thông báo · Tháng 3 năm 2026 ─────────────────────────────┐
+│ CN, 1/3 [+]  │ CN, 8/3 [+]  │ CN, 15/3 [+] │ CN, 22/3 [+] │
+│ ⠿ Tiêu đề  … │ ⠿ Tiêu đề  … │              │              │
+│ ⠿ Tiêu đề  … │              │              │              │
+└───────────────────────────────────────────────────────────┘
+```
+
+- Mỗi Chúa Nhật một cột (4 hoặc 5 cột tùy tháng), điện thoại xếp dọc. Mỗi thông báo là một thẻ có tiêu đề; thẻ có ảnh thì thêm biểu tượng ảnh.
+- **Bấm vào thẻ**: popup hiện tiêu đề, ngày giờ, địa điểm và ảnh (chỉ mục nào có), kèm nút **Sửa**.
+- **[+]** ở đầu cột: popup thêm thẻ. Tiêu đề bắt buộc; ngày giờ (ghi chữ tự do), địa điểm, ảnh không bắt buộc. Ảnh được thu nhỏ trước khi gửi.
+- **[…]** trên thẻ: Sửa, Chép sang tuần sau, Chép sang…, Chuyển sang… (chọn Chúa Nhật, có cả Chúa Nhật đầu tháng sau), Xóa (có hỏi lại).
+- **Kéo thả** thẻ sang cột khác bằng chuột; cột nhận thẻ đổi nền vàng nhạt. Điện thoại dùng **Chuyển sang…**.
+- Người chỉ xem: bấm xem được thẻ, không có [+], […] và không kéo được.
 
 ```mermaid
 flowchart LR
-    A[Schedule] -->|+| B[Popup: Chúa Nhật, ảnh]
-    B -->|Tải lên| A
-    A -->|bấm ảnh| C[Xem ảnh lớn]
-    C -->|đóng| A
-    A -->|🗑, xác nhận| D[Ảnh bị xóa]
-    D --> A
+    A[Schedule: các cột Chúa Nhật] -->|bấm thẻ| B[Popup nội dung]
+    B -->|Sửa| C[Popup biểu mẫu]
+    A -->|+| C
+    C -->|Lưu| A
+    A -->|"… Chép / Chuyển, hoặc kéo thả"| D[Thẻ ở Chúa Nhật khác]
+    A -->|"… Xóa, xác nhận"| E[Thẻ bị xóa]
 ```

@@ -5,7 +5,6 @@ export const SERMON_MAX = {
     worship_leader: 200,
     preacher: 120,
     interpreter: 120,
-    logistics: 200,
     welcoming: 200,
 } as const;
 
@@ -17,7 +16,6 @@ export const SCHEDULE_FIELDS = [
     "worship_leader",
     "preacher",
     "interpreter",
-    "logistics",
     "welcoming",
 ] as const satisfies SermonField[];
 
@@ -34,3 +32,28 @@ export const sermonCellSchema = z
         value: z.string().trim(),
     })
     .refine((v) => v.value.length <= SERMON_MAX[v.field]);
+
+/** Who is in charge of logistics in a month (its first day); "" clears it. */
+export const LOGISTICS_MAX = 200;
+export const logisticsSchema = z.object({
+    month: z.iso.date().refine((d) => d.endsWith("-01")),
+    person: z.string().trim().max(LOGISTICS_MAX),
+});
+
+// An announcement card. Error messages are keys under
+// `SermonSchedule.announcements.errors`.
+export const ANNOUNCEMENT_MAX = {
+    title: 200,
+    time: 120,
+    location: 200,
+} as const;
+export const announcementSchema = z.object({
+    title: z
+        .string()
+        .trim()
+        .min(1, "titleRequired")
+        .max(ANNOUNCEMENT_MAX.title, "tooLong"),
+    time: z.string().trim().max(ANNOUNCEMENT_MAX.time, "tooLong"),
+    location: z.string().trim().max(ANNOUNCEMENT_MAX.location, "tooLong"),
+});
+export type AnnouncementInput = z.input<typeof announcementSchema>;
