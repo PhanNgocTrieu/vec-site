@@ -1652,7 +1652,38 @@
             "invalid": "Thông tin chưa hợp lệ.",
             "failed": "Không lưu được. Hãy thử lại."
         },
-        "tableTitle": "Phân công · {month}"
+        "tableTitle": "Phân công · {month}",
+        "announcements": {
+            "title": "Thông báo",
+            "add": "Thêm thông báo",
+            "close": "Đóng",
+            "sunday": "Chúa Nhật",
+            "images": "Ảnh",
+            "imagesHint": "Có thể chọn nhiều ảnh cùng lúc.",
+            "upload": "Tải lên",
+            "empty": "Tháng này chưa có thông báo.",
+            "emptyBody": "Bấm nút + để thêm ảnh.",
+            "image": "Thông báo {number}, {day}",
+            "previous": "Ảnh trước",
+            "next": "Ảnh sau",
+            "delete": {
+                "label": "Xoá {name}",
+                "title": "Xoá ảnh này?",
+                "text": "{name} sẽ bị xoá với tất cả mọi người và không lấy lại được.",
+                "confirm": "Xoá",
+                "cancel": "Huỷ"
+            },
+            "done": {
+                "added": "Đã thêm thông báo.",
+                "deleted": "Đã xoá thông báo."
+            },
+            "errors": {
+                "fileRequired": "Chọn ít nhất một ảnh.",
+                "refused": "Không thêm được: {files}. Hãy kiểm tra đó có phải là ảnh không rồi thử lại.",
+                "notFound": "Ảnh này không còn nữa. Hãy tải lại trang.",
+                "failed": "Không xoá được. Hãy thử lại."
+            }
+        }
     },
     "OrgChart": {
         "title": "Sơ đồ tổ chức",
