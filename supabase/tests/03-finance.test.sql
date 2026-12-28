@@ -90,7 +90,7 @@ select isnt_empty(
 reset role;
 select is((select count(*)::int from audit.log
            where table_name = 'public.finance_reports'
-             and actor_id = 'aaaaaaaa-0000-4000-8000-000000000002'), 3,
+             and coalesce(new_data, old_data) ->> 'title' = 'Fake November report'), 3,
     'adding, editing and deleting are in the audit log');
 select throws_ok(
     $$delete from public.expense_requests where purpose = 'Fake guitar strings'$$,
