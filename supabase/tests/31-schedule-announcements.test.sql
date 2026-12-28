@@ -42,10 +42,10 @@ select lives_ok(
       values ('announcements', 'f1f1f1f1-0000-4000-8000-000000000001.jpg')$$,
     'and uploads its image');
 select lives_ok(
-    $$insert into public.schedule_logistics (month, person) values ('2045-01-01', 'Fake Helper')$$,
-    'Core Team names who is in charge of logistics in a month');
+    $$insert into public.schedule_logistics (month, group_id) values ('2045-01-01', 'dddddddd-0000-4000-8000-000000000001')$$,
+    'Core Team chooses the cell group in charge of logistics in a month');
 select throws_ok(
-    $$insert into public.schedule_logistics (month, person) values ('2045-02-05', 'Fake Helper')$$,
+    $$insert into public.schedule_logistics (month, group_id) values ('2045-02-05', 'dddddddd-0000-4000-8000-000000000001')$$,
     '23514', null, 'a month is its first day');
 select throws_ok(
     $$delete from public.schedule_logistics where month = '2045-01-01'$$,
@@ -60,8 +60,8 @@ select is(
     (select count(*)::int from storage.objects where bucket_id = 'announcements'
         and name = 'f1f1f1f1-0000-4000-8000-000000000001.jpg'),
     1, 'and the image');
-select is((select person from public.schedule_logistics where month = '2045-01-01'),
-    'Fake Helper', 'and who is in charge of logistics');
+select is((select group_id from public.schedule_logistics where month = '2045-01-01'),
+    'dddddddd-0000-4000-8000-000000000001'::uuid, 'and the group in charge of logistics');
 select throws_ok(
     $$insert into public.schedule_announcements (sunday, title) values ('2045-01-01', 'Fake')$$,
     '42501', null, 'Staff cannot add a card');
@@ -73,7 +73,7 @@ select throws_ok(
       values ('announcements', 'f1f1f1f1-0000-4000-8000-000000000004.jpg')$$,
     '42501', null, 'nor upload an image');
 select is_empty(
-    $$update public.schedule_logistics set person = 'Changed' where month = '2045-01-01' returning month$$,
+    $$update public.schedule_logistics set group_id = null where month = '2045-01-01' returning month$$,
     'nor change logistics');
 select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000003');
 select is_empty(

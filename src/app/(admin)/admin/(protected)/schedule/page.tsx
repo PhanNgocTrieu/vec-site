@@ -17,6 +17,7 @@ import {
 } from "@/lib/sermons/month";
 import { NAMES_LIST } from "@/lib/sermons/names-list";
 import { createClient } from "@/lib/supabase/server";
+import { groupName } from "../plans/pic";
 import { AnnouncementBoard } from "./AnnouncementBoard";
 import { LogisticsMonths } from "./LogisticsMonths";
 import { SermonRows } from "./SermonRows";
@@ -32,8 +33,8 @@ export async function generateMetadata(): Promise<Metadata> {
 /**
  * Management → Schedule (spec 3.2, decision 74): every Sunday of a month, who is responsible
  * for what (opening prayer, worship leader, preacher, interpreter, welcoming).
- * sermons.view reads, sermons.manage types straight into the list. Below it, who
- * is in charge of logistics each month of the year, then the announcement cards of these
+ * sermons.view reads, sermons.manage types straight into the list. Below it, the
+ * cell group in charge of logistics each month of the year, then the announcement cards of these
  * Sundays (decision 80).
  */
 export default async function SchedulePage({
@@ -55,31 +56,37 @@ export default async function SchedulePage({
     );
 
     const supabase = await createClient();
-    const [schedule, leaders, logistics, announcements] = await Promise.all([
-        supabase
-            .from("sermon_schedule")
-            .select(
-                "sunday, opening_prayer, worship_leader, preacher, interpreter, welcoming",
-            )
-            .in("sunday", sundays),
-        canManage
-            ? supabase
-                  .from("leader_assignments")
-                  .select("person_other, people(full_name)")
-            : null,
-        supabase
-            .from("schedule_logistics")
-            .select("month, person")
-            .in("month", yearMonths),
-        supabase
-            .from("schedule_announcements")
-            .select("id, sunday, title, time_text, location, file_path")
-            .in("sunday", sundays)
-            .order("created_at"),
-    ]);
+    const [schedule, leaders, logistics, groups, announcements] =
+        await Promise.all([
+            supabase
+                .from("sermon_schedule")
+                .select(
+                    "sunday, opening_prayer, worship_leader, preacher, interpreter, welcoming",
+                )
+                .in("sunday", sundays),
+            canManage
+                ? supabase
+                      .from("leader_assignments")
+                      .select("person_other, people(full_name)")
+                : null,
+            supabase
+                .from("schedule_logistics")
+                .select("month, group_id, person")
+                .in("month", yearMonths),
+            supabase
+                .from("groups")
+                .select("id, name_en, name_vi, archived_at")
+                .eq("kind", "small_group"),
+            supabase
+                .from("schedule_announcements")
+                .select("id, sunday, title, time_text, location, file_path")
+                .in("sunday", sundays)
+                .order("created_at"),
+        ]);
     if (schedule.error) throw schedule.error;
     if (leaders?.error) throw leaders.error;
     if (logistics.error) throw logistics.error;
+    if (groups.error) throw groups.error;
     if (announcements.error) throw announcements.error;
 
     const format = (day: string, options: Intl.DateTimeFormatOptions) =>
@@ -113,6 +120,19 @@ export default async function SchedulePage({
             ),
         ),
     ].sort((a, b) => a.localeCompare(b, locale));
+
+    // An archived group is offered only where it is already chosen.
+    const cellGroups = groups.data
+        .map((g) => ({
+            id: g.id,
+            name: groupName(g, locale),
+            archived: g.archived_at !== null,
+        }))
+        .filter(
+            (g) =>
+                !g.archived || logistics.data.some((l) => l.group_id === g.id),
+        )
+        .sort((a, b) => a.name.localeCompare(b.name, locale));
 
     const [nextSunday] = sundaysOf(addMonths(month, 1));
 
@@ -184,14 +204,20 @@ export default async function SchedulePage({
                     <FreshForm>
                         <LogisticsMonths
                             key={year}
-                            months={yearMonths.map((first) => ({
-                                month: first,
-                                name: capital(format(first, { month: "long" })),
-                                person:
-                                    logistics.data.find(
-                                        (l) => l.month === first,
-                                    )?.person ?? "",
-                            }))}
+                            months={yearMonths.map((first) => {
+                                const found = logistics.data.find(
+                                    (l) => l.month === first,
+                                );
+                                return {
+                                    month: first,
+                                    name: capital(
+                                        format(first, { month: "long" }),
+                                    ),
+                                    groupId: found?.group_id ?? "",
+                                    typed: found?.person ?? "",
+                                };
+                            })}
+                            groups={cellGroups}
                             canManage={canManage}
                         />
                     </FreshForm>

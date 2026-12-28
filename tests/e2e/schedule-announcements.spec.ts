@@ -14,13 +14,19 @@ const PNG = Buffer.from(
     "base64",
 );
 
+/** A seeded cell group (fake-data/seed/04-groups.sql). */
+const GROUP = {
+    id: "dddddddd-0000-4000-8000-000000000001",
+    name: "Nhóm Hải Châu (giả)",
+};
+
 /** Opens the page as the user, ready to be used. */
 async function open(page: Page, month: string) {
     await page.goto(`/admin/schedule?month=${month}`);
     await hydrated(page, "[data-sunday]");
 }
 
-test("logistics has one person per month, twelve months a year", async ({
+test("logistics has one cell group per month, twelve months a year", async ({
     page,
     context,
     baseURL,
@@ -37,18 +43,24 @@ test("logistics has one person per month, twelve months a year", async ({
         const card = page.getByRole("region", { name: `Hậu cần · ${year}` });
         await expect(card.locator("[data-logistics]")).toHaveCount(12);
         const march = card.getByLabel("Hậu cần, Tháng 3");
-        await march.fill("Fake Helper");
-        await march.blur();
+        // Cell groups only: no members, no departments.
+        await expect(march.locator("option")).toHaveCount(
+            1 +
+                queryLocal<{ n: number }>(
+                    "select count(*)::int as n from public.groups where kind = 'small_group' and archived_at is null",
+                )[0].n,
+        );
+        await march.selectOption({ label: GROUP.name });
         await expect
             .poll(() =>
                 queryLocal<{ row: string }>(
-                    `select concat_ws('|', month, person) as row from public.schedule_logistics where extract(year from month) = ${year}`,
+                    `select concat_ws('|', month, group_id) as row from public.schedule_logistics where extract(year from month) = ${year}`,
                 ).map((r) => r.row),
             )
-            .toEqual([`${year}-03-01|Fake Helper`]);
+            .toEqual([`${year}-03-01|${GROUP.id}`]);
         // Another month of the same year shows it; another year does not.
         await open(page, `${year}-01`);
-        await expect(march).toHaveValue("Fake Helper");
+        await expect(march).toHaveValue(GROUP.id);
         await card.getByRole("link", { name: "Năm sau" }).click();
         await expect(page).toHaveURL(new RegExp(`month=${year + 1}-01$`));
         await expect(
@@ -63,8 +75,8 @@ test("logistics has one person per month, twelve months a year", async ({
         await page.goto(`/admin/schedule?month=${year}-06`);
         await expect(
             page.locator(`[data-logistics="${year}-03-01"]`),
-        ).toContainText("Fake Helper");
-        await expect(page.locator("[data-logistics] input")).toHaveCount(0);
+        ).toContainText(/Nhóm Hải Châu|Hai Chau group/);
+        await expect(page.locator("[data-logistics] select")).toHaveCount(0);
     } finally {
         clear();
     }

@@ -45,20 +45,32 @@ export async function saveSermonCell(
     return result(error);
 }
 
-/** Saves who is in charge of logistics in a month (sermons.manage; RLS checks it again). */
+/** Saves the cell group in charge of logistics in a month (sermons.manage; RLS checks it again). */
 export async function saveLogistics(
     month: string,
-    value: string,
+    groupId: string,
 ): Promise<SermonResult> {
     await requirePermission("sermons.manage");
-    const parsed = logisticsSchema.safeParse({ month, person: value });
+    const parsed = logisticsSchema.safeParse({ month, groupId });
     if (!parsed.success) return { ok: false, error: "invalid" };
     const supabase = await createClient();
-    const { error } = await supabase
-        .from("schedule_logistics")
-        .upsert(
-            { month: parsed.data.month, person: parsed.data.person || null },
-            { onConflict: "month" },
-        );
+    if (parsed.data.groupId) {
+        const { data: group } = await supabase
+            .from("groups")
+            .select("kind")
+            .eq("id", parsed.data.groupId)
+            .maybeSingle();
+        if (group?.kind !== "small_group")
+            return { ok: false, error: "invalid" };
+    }
+    const { error } = await supabase.from("schedule_logistics").upsert(
+        {
+            month: parsed.data.month,
+            group_id: parsed.data.groupId || null,
+            // The name typed before groups were chosen from a list.
+            person: null,
+        },
+        { onConflict: "month" },
+    );
     return result(error);
 }
