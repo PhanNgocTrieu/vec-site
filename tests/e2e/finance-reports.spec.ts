@@ -6,8 +6,8 @@ import { hydrated } from "./helpers/hydration";
 import { signInAs, signedInClient } from "./helpers/supabase-session";
 
 // Finance (spec 3.2, decision 76): report files by month. Head Unit / Core Team upload,
-// edit and delete; Staff read and download. Each project works in its own past year, which
-// holds nothing else.
+// edit and delete; Staff read and download. One list by year then month, newest first, with
+// only the months that hold a file.
 test.skip(!process.env.SUPABASE_SECRET_KEY, "needs Supabase local");
 
 const BUCKET = "finance-reports";
@@ -25,20 +25,28 @@ test("upload a report under a month, download, move and delete it", async ({
     baseURL,
 }, testInfo) => {
     const title = `Báo cáo thử ${testInfo.project.name} ${Date.now()}`;
-    const year = testInfo.project.name === "mobile" ? 2002 : 2001;
+    // A year of its own per project, among the years to choose from.
+    const year =
+        new Date().getFullYear() - (testInfo.project.name === "mobile" ? 9 : 8);
+    // What an interrupted run left behind would keep its month listed.
+    queryLocal(
+        `delete from public.finance_reports where title like 'Báo cáo thử ${testInfo.project.name} %' returning id`,
+    );
     await signInAs(context, fakeUsers.deacon, baseURL!);
-    await page.goto(`/admin/finance?year=${year}`);
+    await page.goto("/admin/finance");
     await hydrated(page, "main");
     await expect(
         page.getByRole("heading", { level: 1, name: "Tài chính" }),
     ).toBeVisible();
-    // A past year lists its 12 months, with or without a file.
-    await expect(page.locator("[data-month]")).toHaveCount(12);
+    // Months without a file are not listed.
+    const month = (m: number) =>
+        page.locator(`[data-month="${year}-0${m}-01"]`);
+    await expect(month(3)).toHaveCount(0);
 
     await page.getByRole("button", { name: "Tải báo cáo lên" }).click();
     const dialog = page.getByRole("dialog");
     await dialog.getByLabel("Tháng").selectOption("3");
-    await expect(dialog.getByLabel("Năm")).toHaveValue(String(year));
+    await dialog.getByLabel("Năm").selectOption(String(year));
     await dialog.getByRole("button", { name: "Tải lên" }).click();
     await expect(dialog.getByText("Nhập tiêu đề.")).toBeVisible();
     await dialog.getByLabel("Tiêu đề").fill(title);
@@ -62,12 +70,18 @@ test("upload a report under a month, download, move and delete it", async ({
     await dialog.getByRole("button", { name: "Tải lên" }).click();
     await expect(page.getByRole("status")).toHaveText("Đã tải báo cáo lên.");
     await expect(dialog).toBeHidden();
-    const inMonth = (month: number) =>
-        page
-            .locator(`[data-month="${month}"] [data-report]`)
-            .filter({ hasText: title });
+    const inMonth = (m: number) =>
+        month(m).locator("[data-report]").filter({ hasText: title });
     await expect(inMonth(3)).toContainText("XLSX");
     await expect(inMonth(3)).toContainText(fakeUsers.deacon.fullName);
+    // Newest first, whatever the year.
+    const listed = await page
+        .locator("[data-month]")
+        .evaluateAll((all) =>
+            all.map((m) => (m as HTMLElement).dataset.month!),
+        );
+    expect(listed).toEqual([...listed].sort().reverse());
+    expect(new Set(listed).size).toBe(listed.length);
 
     // The download is the file itself, under its own name.
     const [{ id, file_path }] = queryLocal<{ id: string; file_path: string }>(
@@ -85,14 +99,14 @@ test("upload a report under a month, download, move and delete it", async ({
     await dialog.getByRole("button", { name: "Lưu" }).click();
     await expect(page.getByRole("status")).toHaveText("Đã lưu báo cáo.");
     await expect(inMonth(4)).toContainText("Bản đã duyệt");
-    await expect(inMonth(3)).toHaveCount(0);
+    await expect(month(3)).toHaveCount(0);
 
     await page.getByRole("button", { name: `Xoá ${title}` }).click();
     await page
         .getByRole("alertdialog")
         .getByRole("button", { name: "Xoá" })
         .click();
-    await expect(inMonth(4)).toHaveCount(0);
+    await expect(month(4)).toHaveCount(0);
     expect(
         queryLocal<{ n: number }>(
             `select count(*)::int as n from storage.objects
@@ -125,7 +139,7 @@ test("Staff read and download reports but do not change them", async ({
 
     try {
         await signInAs(context, fakeUsers.leader, baseURL!);
-        await page.goto(`/admin/finance?year=${year}`);
+        await page.goto("/admin/finance");
         const link = page.getByRole("link", { name: `Download ${title}` });
         await expect(link).toBeVisible();
         const file = await page.request.get((await link.getAttribute("href"))!);

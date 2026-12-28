@@ -87,6 +87,7 @@ export async function saveAnnouncement(
         title: parsed.data.title,
         time_text: parsed.data.time || null,
         location: parsed.data.location || null,
+        content: parsed.data.content || null,
         // undefined leaves the column as it is.
         file_path: image === "keep" ? undefined : upload,
     };
@@ -152,7 +153,7 @@ export async function copyAnnouncement(
     const supabase = await createClient();
     const { data: card, error: readError } = await supabase
         .from("schedule_announcements")
-        .select("title, time_text, location, file_path")
+        .select("title, time_text, location, content, file_path")
         .eq("id", id)
         .maybeSingle();
     if (readError) return failure(readError.code, "Copy");

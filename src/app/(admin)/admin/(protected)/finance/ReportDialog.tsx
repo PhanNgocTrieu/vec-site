@@ -46,8 +46,7 @@ type FormError = ReportActionError | "fileRequired" | "network";
 /**
  * Uploads a finance report (the "+" button, no `report`) or edits one's month, title and
  * note (the pencil button). The file goes from the browser straight to Storage through a
- * signed link; the server then checks it and lists it. The popup closes when saved, and
- * the page shows the year the report is filed under.
+ * signed link; the server then checks it and lists it. The popup closes when saved.
  */
 export function ReportDialog({
     report,
@@ -121,7 +120,7 @@ export function ReportDialog({
                 setFile(null);
                 reset(report ? values : defaults);
                 router.push(
-                    `/admin/finance?year=${values.year}&done=${report ? "saved" : "added"}`,
+                    `/admin/finance?done=${report ? "saved" : "added"}`,
                 );
             } catch {
                 setFormError("network");

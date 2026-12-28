@@ -673,12 +673,8 @@
             "title": "Finance",
             "intro": "Finance reports as files, month by month. Upload a report with the + button.",
             "introReadOnly": "Finance reports as files, month by month.",
-            "listTitle": "Reports of {year}",
-            "yearNav": "Year",
-            "previousYear": "Go to {year}",
-            "nextYear": "Go to {year}",
-            "noFile": "No file yet.",
-            "noneYet": "No report for this year yet.",
+            "listTitle": "Reports",
+            "noneYet": "No report has been uploaded yet.",
             "add": "Upload a report",
             "edit": "Edit the report",
             "editLabel": "Edit {title}",
@@ -1670,6 +1666,7 @@
                 "title": "Title",
                 "time": "Date and time (optional)",
                 "location": "Location (optional)",
+                "content": "Content (optional)",
                 "image": "Image (optional)"
             },
             "view": {

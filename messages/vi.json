@@ -673,12 +673,8 @@
             "title": "Tài chính",
             "intro": "Báo cáo tài chính dạng file, lưu theo tháng. Bấm nút + để tải báo cáo lên.",
             "introReadOnly": "Báo cáo tài chính dạng file, lưu theo tháng.",
-            "listTitle": "Báo cáo năm {year}",
-            "yearNav": "Năm",
-            "previousYear": "Xem năm {year}",
-            "nextYear": "Xem năm {year}",
-            "noFile": "Chưa có file.",
-            "noneYet": "Năm này chưa có báo cáo nào.",
+            "listTitle": "Danh sách báo cáo",
+            "noneYet": "Chưa có báo cáo nào.",
             "add": "Tải báo cáo lên",
             "edit": "Sửa báo cáo",
             "editLabel": "Sửa {title}",
@@ -1670,6 +1666,7 @@
                 "title": "Tiêu đề",
                 "time": "Ngày giờ (không bắt buộc)",
                 "location": "Địa điểm (không bắt buộc)",
+                "content": "Nội dung (không bắt buộc)",
                 "image": "Ảnh (không bắt buộc)"
             },
             "view": {

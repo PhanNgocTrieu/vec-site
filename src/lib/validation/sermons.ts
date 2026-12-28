@@ -45,6 +45,7 @@ export const ANNOUNCEMENT_MAX = {
     title: 200,
     time: 120,
     location: 200,
+    content: 5000,
 } as const;
 export const announcementSchema = z.object({
     title: z
@@ -54,5 +55,6 @@ export const announcementSchema = z.object({
         .max(ANNOUNCEMENT_MAX.title, "tooLong"),
     time: z.string().trim().max(ANNOUNCEMENT_MAX.time, "tooLong"),
     location: z.string().trim().max(ANNOUNCEMENT_MAX.location, "tooLong"),
+    content: z.string().trim().max(ANNOUNCEMENT_MAX.content, "tooLong"),
 });
 export type AnnouncementInput = z.input<typeof announcementSchema>;
