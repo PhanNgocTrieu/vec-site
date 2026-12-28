@@ -128,3 +128,28 @@ Lịch phân công                             [‹] [Tháng này] [›]
 - Mỗi Chúa Nhật trong tháng một dòng, ngày tự sinh; ô trống hiện "-". Nút tháng ở đầu trang.
 - Gõ thẳng vào ô, rời ô (hoặc Enter) là lưu. Gõ tên bất kỳ, ghi được nhiều tên, có gợi ý người trong Ban lãnh đạo. Tên dài tự xuống dòng để hiện đủ.
 - Người chỉ xem thấy chữ, không có ô nhập. Điện thoại: mỗi Chúa Nhật xếp dọc, có nhãn.
+
+### Thông báo (dưới bảng phân công)
+
+```
+┌ Thông báo · 3 ─────────────────────────────────────────── [+] ┐
+│ CN, 1/3                                                       │
+│ [ảnh      🗑] [ảnh      🗑] [ảnh      🗑]                      │
+└───────────────────────────────────────────────────────────────┘
+```
+
+- Thư viện ảnh thông báo của tháng đang xem, xếp theo Chúa Nhật; chỉ hiện Chúa Nhật có ảnh. Máy tính 3 đến 4 ảnh một hàng, điện thoại 2 ảnh.
+- **[+]**: popup chọn Chúa Nhật (sẵn Chúa Nhật sắp tới) và một hoặc nhiều ảnh, bấm **Tải lên**. Ảnh được thu nhỏ trước khi gửi. File không phải ảnh bị báo tên, các ảnh khác vẫn được thêm.
+- Bấm vào ảnh để xem lớn; nút ‹ › hoặc phím mũi tên để sang ảnh khác, Esc để đóng.
+- **🗑** hỏi lại trước khi xóa. Người chỉ xem không thấy [+] và 🗑.
+- Chưa có ảnh: "Tháng này chưa có thông báo."
+
+```mermaid
+flowchart LR
+    A[Schedule] -->|+| B[Popup: Chúa Nhật, ảnh]
+    B -->|Tải lên| A
+    A -->|bấm ảnh| C[Xem ảnh lớn]
+    C -->|đóng| A
+    A -->|🗑, xác nhận| D[Ảnh bị xóa]
+    D --> A
+```

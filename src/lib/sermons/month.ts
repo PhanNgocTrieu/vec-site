@@ -1,10 +1,13 @@
 import { EVENT_TIME_ZONE } from "@/lib/events/time";
 
+/** "yyyy-mm-dd" of today in Vietnam. */
+export const today = () =>
+    new Intl.DateTimeFormat("en-CA", { timeZone: EVENT_TIME_ZONE }).format(
+        new Date(),
+    );
+
 /** "yyyy-mm" of today in Vietnam. */
-export const currentMonth = () =>
-    new Intl.DateTimeFormat("en-CA", { timeZone: EVENT_TIME_ZONE })
-        .format(new Date())
-        .slice(0, 7);
+export const currentMonth = () => today().slice(0, 7);
 
 export const isMonth = (v: string) => /^(19|20)\d\d-(0[1-9]|1[0-2])$/.test(v);
 

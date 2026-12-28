@@ -2,8 +2,11 @@ import { FreshForm } from "@/components/admin/FreshForm";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { Suspense } from "react";
+import { ChevronLeft, ChevronRight, Images } from "lucide-react";
 import { DataTableCard } from "@/components/admin/DataTableCard";
+import { DoneToast } from "@/components/admin/DoneToast";
+import { EmptyState } from "@/components/admin/EmptyState";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { Button } from "@/components/ui/button";
 import { can, requirePermission } from "@/lib/auth/permissions";
@@ -12,8 +15,11 @@ import {
     currentMonth,
     isMonth,
     sundaysOf,
+    today,
 } from "@/lib/sermons/month";
 import { createClient } from "@/lib/supabase/server";
+import { AddAnnouncements } from "./AddAnnouncements";
+import { AnnouncementGallery } from "./AnnouncementGallery";
 import { SermonRows } from "./SermonRows";
 
 // Admin pages render per request (see the admin layout).
@@ -27,7 +33,8 @@ export async function generateMetadata(): Promise<Metadata> {
 /**
  * Management → Schedule (spec 3.2, decision 74): every Sunday of a month, who is responsible
  * for what (opening prayer, worship leader, preacher, interpreter, logistics, welcoming).
- * sermons.view reads, sermons.manage types straight into the list.
+ * sermons.view reads, sermons.manage types straight into the list. Below it, the
+ * announcement images of these Sundays (decision 79).
  */
 export default async function SchedulePage({
     searchParams,
@@ -43,7 +50,7 @@ export default async function SchedulePage({
     const sundays = sundaysOf(month);
 
     const supabase = await createClient();
-    const [schedule, leaders] = await Promise.all([
+    const [schedule, leaders, announcements] = await Promise.all([
         supabase
             .from("sermon_schedule")
             .select(
@@ -55,9 +62,15 @@ export default async function SchedulePage({
                   .from("leader_assignments")
                   .select("person_other, people(full_name)")
             : null,
+        supabase
+            .from("schedule_announcements")
+            .select("id, sunday")
+            .in("sunday", sundays)
+            .order("created_at"),
     ]);
     if (schedule.error) throw schedule.error;
     if (leaders?.error) throw leaders.error;
+    if (announcements.error) throw announcements.error;
 
     const format = (day: string, options: Intl.DateTimeFormatOptions) =>
         new Intl.DateTimeFormat(tag, { timeZone: "UTC", ...options }).format(
@@ -92,6 +105,17 @@ export default async function SchedulePage({
         ),
     ].sort((a, b) => a.localeCompare(b, locale));
 
+    const days = rows
+        .map(({ sunday, day }) => ({
+            sunday,
+            day,
+            ids: announcements.data
+                .filter((a) => a.sunday === sunday)
+                .map((a) => a.id),
+        }))
+        .filter((d) => d.ids.length > 0);
+    const monthTitle = monthName.charAt(0).toUpperCase() + monthName.slice(1);
+
     const step = (by: number, label: string, Icon: typeof ChevronLeft) => (
         <Button asChild variant="outline" size="icon">
             <Link
@@ -124,10 +148,7 @@ export default async function SchedulePage({
             />
             <DataTableCard
                 headingId="schedule-month"
-                title={t("tableTitle", {
-                    month:
-                        monthName.charAt(0).toUpperCase() + monthName.slice(1),
-                })}
+                title={t("tableTitle", { month: monthTitle })}
                 // A new month starts with fresh rows.
                 cards={
                     <FreshForm>
@@ -140,6 +161,56 @@ export default async function SchedulePage({
                     </FreshForm>
                 }
             />
+            <DataTableCard
+                headingId="schedule-announcements"
+                title={t("announcements.title")}
+                count={announcements.data.length}
+                actions={
+                    canManage && (
+                        <AddAnnouncements
+                            key={month}
+                            month={month}
+                            sundays={rows.map((r) => ({
+                                value: r.sunday,
+                                label: r.day,
+                            }))}
+                            // The Sunday coming up, when this month has it.
+                            defaultSunday={
+                                sundays.find((s) => s >= today()) ?? sundays[0]
+                            }
+                        />
+                    )
+                }
+                empty={
+                    days.length === 0 ? (
+                        <EmptyState
+                            icon={Images}
+                            headingLevel="h3"
+                            title={t("announcements.empty")}
+                            body={
+                                canManage
+                                    ? t("announcements.emptyBody")
+                                    : undefined
+                            }
+                        />
+                    ) : undefined
+                }
+                cards={
+                    <AnnouncementGallery
+                        days={days}
+                        month={month}
+                        canManage={canManage}
+                    />
+                }
+            />
+            <Suspense>
+                <DoneToast
+                    messages={{
+                        announcementAdded: t("announcements.done.added"),
+                        announcementDeleted: t("announcements.done.deleted"),
+                    }}
+                />
+            </Suspense>
         </div>
     );
 }

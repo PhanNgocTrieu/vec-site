@@ -234,3 +234,5 @@ Không ghi lỗi cho các phần sau:
 ## Lịch phân công (Quản lý → Schedule)
 
 Xem theo tháng tại `/admin/schedule`, mỗi Chúa Nhật một dòng, ngày tự sinh. Bảng **Phân công** (Responsibility): Chúa Nhật, Cầu nguyện khai lễ, Dẫn thờ phượng, Người giảng, Thông dịch, Hậu cần, Chào đón. Nút tháng trước, tháng này, tháng sau. Head Unit, Core Team Leader, Core Team, System admin và Sub-admin gõ thẳng vào ô, rời ô là lưu; các ô tên gõ tự do, ghi được nhiều tên, có gợi ý người trong Ban lãnh đạo. Leader và Staff chỉ xem.
+
+**Thông báo** (dưới bảng): thư viện ảnh theo từng Chúa Nhật của tháng đang xem. Người điền được lịch bấm **+**, chọn Chúa Nhật và một hoặc nhiều ảnh, hoặc bấm thùng rác để xoá (có hỏi lại). Bấm ảnh để xem lớn, chuyển ảnh bằng nút hoặc phím mũi tên. Leader và Staff chỉ xem. Ảnh không lên trang công khai.

@@ -1467,6 +1467,39 @@ export type Database = {
                     },
                 ];
             };
+            schedule_announcements: {
+                Row: {
+                    created_at: string;
+                    created_by: string | null;
+                    file_path: string;
+                    id: string;
+                    sunday: string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    created_at?: string;
+                    created_by?: string | null;
+                    file_path: string;
+                    id?: string;
+                    sunday: string;
+                };
+                Update: {
+                    created_at?: string;
+                    created_by?: string | null;
+                    file_path?: string;
+                    id?: string;
+                    sunday?: string;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "schedule_announcements_created_by_fkey";
+                        columns: ["created_by"];
+                        isOneToOne: false;
+                        referencedRelation: "profiles";
+                        referencedColumns: ["id"];
+                    },
+                ];
+            };
             sermon_schedule: {
                 Row: {
                     created_at: string;

@@ -1652,7 +1652,38 @@
             "invalid": "Something was not valid.",
             "failed": "Could not save. Try again."
         },
-        "tableTitle": "Responsibility · {month}"
+        "tableTitle": "Responsibility · {month}",
+        "announcements": {
+            "title": "Announcements",
+            "add": "Add announcements",
+            "close": "Close",
+            "sunday": "Sunday",
+            "images": "Images",
+            "imagesHint": "You can choose several images at once.",
+            "upload": "Upload",
+            "empty": "No announcements this month.",
+            "emptyBody": "Add images with the + button.",
+            "image": "Announcement {number}, {day}",
+            "previous": "Previous image",
+            "next": "Next image",
+            "delete": {
+                "label": "Delete {name}",
+                "title": "Delete this image?",
+                "text": "{name} will be deleted for everyone. This cannot be undone.",
+                "confirm": "Delete",
+                "cancel": "Cancel"
+            },
+            "done": {
+                "added": "Announcements added.",
+                "deleted": "Announcement deleted."
+            },
+            "errors": {
+                "fileRequired": "Choose at least one image.",
+                "refused": "Could not add: {files}. Check that they are images, then try again.",
+                "notFound": "This image is no longer there. Reload the page.",
+                "failed": "Could not delete. Try again."
+            }
+        }
     },
     "OrgChart": {
         "title": "Org chart",
