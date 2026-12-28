@@ -230,9 +230,12 @@ function MemberControls({
     // changed the role of someone already in the group, or after a refusal).
     const [shownRole, showRole] = useOptimistic(member.role);
 
+    const [leaving, showLeaving] = useOptimistic(false);
+
     const run = (role: GroupRole | null) =>
         startTransition(async () => {
             if (role) showRole(role);
+            else showLeaving(true);
             const res = await setGroupRole(groupId, member.personId, role);
             setResult(res);
             router.refresh();
@@ -240,6 +243,7 @@ function MemberControls({
 
     return (
         <div
+            data-leaving={leaving || undefined}
             className={cn(
                 "flex flex-wrap items-center gap-2",
                 show === "remove" && "justify-end",

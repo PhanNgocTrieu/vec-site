@@ -38,8 +38,23 @@ test("Core Team deletes members from the list and from the profile", async ({
         await page.getByRole("button", { name: `Delete ${one}` }).click();
         await confirm(page, "Cancel");
         expect(count(first)).toBe(1);
+        // While it is being deleted (held here for a moment), its row fades, no other row.
+        let release = () => {};
+        const held = new Promise<void>((resolve) => (release = resolve));
+        await page.route("**/admin/people*", async (route) => {
+            if (route.request().method() === "POST") await held;
+            await route.continue();
+        });
+        const opacity = (name: string) =>
+            page
+                .locator("tbody > tr, [data-row]")
+                .filter({ hasText: name, visible: true })
+                .evaluate((el) => Number(getComputedStyle(el).opacity));
         await page.getByRole("button", { name: `Delete ${one}` }).click();
         await confirm(page, "Delete");
+        await expect.poll(() => opacity(one)).toBeLessThan(0.5);
+        await expect.poll(() => opacity(two)).toBe(1);
+        release();
         await expect(done).toBeVisible();
         // The same search, without them.
         await expect(page).toHaveURL(new RegExp(`q=${tag}`));

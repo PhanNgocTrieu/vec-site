@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SlideMark } from "@/components/admin/TabMotion";
+import { TabPanel } from "@/components/admin/TabPanel";
 import { Suspense } from "react";
 import { Download, FileText, Upload } from "lucide-react";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
@@ -88,12 +90,15 @@ export default async function DocumentsPage({
             href={to}
             aria-current={active ? "page" : undefined}
             className={cn(
-                "inline-flex min-h-9 items-center rounded-full border px-3 text-sm font-medium",
+                "relative isolate inline-flex min-h-9 items-center rounded-full border px-3 text-sm font-medium transition-colors",
                 active
-                    ? "bg-primary text-primary-foreground border-primary"
+                    ? "text-primary-foreground border-transparent"
                     : "border-line bg-surface text-ink hover:bg-muted",
             )}
         >
+            {active && (
+                <SlideMark className="bg-primary -inset-px -z-10 h-[calc(100%+2px)] w-[calc(100%+2px)] rounded-full" />
+            )}
             {label}
         </Link>
     );
@@ -146,111 +151,124 @@ export default async function DocumentsPage({
                     )
                 }
             />
-            <nav aria-label={t("partNav")} className="flex flex-wrap gap-2">
+            <nav
+                data-slide-group
+                aria-label={t("partNav")}
+                className="flex flex-wrap gap-2"
+            >
                 {DOCUMENT_PARTS.map((p) =>
                     pill(href(p), p === part, t(`parts.${p}`)),
                 )}
             </nav>
-            <nav aria-label={t("categoryNav")} className="flex flex-wrap gap-2">
+            <nav
+                data-slide-group
+                aria-label={t("categoryNav")}
+                className="flex flex-wrap gap-2"
+            >
                 {pill(href(part), !category, t("allCategories"))}
                 {types.map((c) =>
                     pill(href(part, c.value), c.value === category, c.label),
                 )}
             </nav>
-            <DataTableCard
-                headingId="document-list"
-                title={t(`parts.${part}`)}
-                count={data.length}
-                empty={
-                    data.length === 0 ? (
-                        <EmptyState
-                            icon={FileText}
-                            headingLevel="h3"
-                            title={t("empty")}
-                            body={canManage ? t("emptyBody") : undefined}
-                        />
-                    ) : undefined
-                }
-                table={
-                    <Table>
-                        <caption className="sr-only">
-                            {t(`parts.${part}`)}
-                        </caption>
-                        <TableHeader>
-                            <TableRow>
-                                <TableHead scope="col">
-                                    {t("fields.title")}
-                                </TableHead>
-                                <TableHead scope="col">
-                                    {t("fields.category")}
-                                </TableHead>
-                                <TableHead scope="col">
-                                    {t("fields.documentDate")}
-                                </TableHead>
-                                <TableHead scope="col">
-                                    {t("fields.group")}
-                                </TableHead>
-                                <TableHead scope="col">
-                                    {t("fileColumn")}
-                                </TableHead>
-                                <TableHead scope="col">
-                                    <span className="sr-only">
-                                        {t("download")}
-                                    </span>
-                                </TableHead>
-                            </TableRow>
-                        </TableHeader>
-                        <TableBody>
+            <TabPanel key={`${part}-${category ?? ""}`}>
+                <DataTableCard
+                    headingId="document-list"
+                    title={t(`parts.${part}`)}
+                    count={data.length}
+                    empty={
+                        data.length === 0 ? (
+                            <EmptyState
+                                icon={FileText}
+                                headingLevel="h3"
+                                title={t("empty")}
+                                body={canManage ? t("emptyBody") : undefined}
+                            />
+                        ) : undefined
+                    }
+                    table={
+                        <Table>
+                            <caption className="sr-only">
+                                {t(`parts.${part}`)}
+                            </caption>
+                            <TableHeader>
+                                <TableRow>
+                                    <TableHead scope="col">
+                                        {t("fields.title")}
+                                    </TableHead>
+                                    <TableHead scope="col">
+                                        {t("fields.category")}
+                                    </TableHead>
+                                    <TableHead scope="col">
+                                        {t("fields.documentDate")}
+                                    </TableHead>
+                                    <TableHead scope="col">
+                                        {t("fields.group")}
+                                    </TableHead>
+                                    <TableHead scope="col">
+                                        {t("fileColumn")}
+                                    </TableHead>
+                                    <TableHead scope="col">
+                                        <span className="sr-only">
+                                            {t("download")}
+                                        </span>
+                                    </TableHead>
+                                </TableRow>
+                            </TableHeader>
+                            <TableBody>
+                                {data.map((d) => (
+                                    <TableRow key={d.id} data-document>
+                                        <th
+                                            scope="row"
+                                            className="px-4 py-2 text-left align-middle font-normal"
+                                        >
+                                            {title(d)}
+                                        </th>
+                                        <TableCell>
+                                            {d.document_types &&
+                                                pickName(
+                                                    d.document_types,
+                                                    locale,
+                                                )}
+                                        </TableCell>
+                                        <TableCell className="whitespace-nowrap">
+                                            {date(d.document_date)}
+                                        </TableCell>
+                                        <TableCell>
+                                            {d.groups
+                                                ? pickName(d.groups, locale)
+                                                : "—"}
+                                        </TableCell>
+                                        <TableCell className="text-ink-muted whitespace-nowrap">
+                                            {`${d.file_name.split(".").pop()?.toUpperCase()} · ${fileSize(d.file_size, locale)}`}
+                                        </TableCell>
+                                        <TableCell className="text-right">
+                                            {download(d)}
+                                        </TableCell>
+                                    </TableRow>
+                                ))}
+                            </TableBody>
+                        </Table>
+                    }
+                    cards={
+                        <RowCards>
                             {data.map((d) => (
-                                <TableRow key={d.id} data-document>
-                                    <th
-                                        scope="row"
-                                        className="px-4 py-2 text-left align-middle font-normal"
+                                <RowCard key={d.id}>
+                                    <div
+                                        data-document
+                                        className="flex flex-col gap-2"
                                     >
                                         {title(d)}
-                                    </th>
-                                    <TableCell>
-                                        {d.document_types &&
-                                            pickName(d.document_types, locale)}
-                                    </TableCell>
-                                    <TableCell className="whitespace-nowrap">
-                                        {date(d.document_date)}
-                                    </TableCell>
-                                    <TableCell>
-                                        {d.groups
-                                            ? pickName(d.groups, locale)
-                                            : "—"}
-                                    </TableCell>
-                                    <TableCell className="text-ink-muted whitespace-nowrap">
-                                        {`${d.file_name.split(".").pop()?.toUpperCase()} · ${fileSize(d.file_size, locale)}`}
-                                    </TableCell>
-                                    <TableCell className="text-right">
-                                        {download(d)}
-                                    </TableCell>
-                                </TableRow>
+                                        <p className="text-ink-muted text-sm">
+                                            {date(d.document_date)} · {meta(d)}
+                                        </p>
+                                        <div>{download(d)}</div>
+                                    </div>
+                                </RowCard>
                             ))}
-                        </TableBody>
-                    </Table>
-                }
-                cards={
-                    <RowCards>
-                        {data.map((d) => (
-                            <RowCard key={d.id}>
-                                <div
-                                    data-document
-                                    className="flex flex-col gap-2"
-                                >
-                                    {title(d)}
-                                    <p className="text-ink-muted text-sm">
-                                        {date(d.document_date)} · {meta(d)}
-                                    </p>
-                                    <div>{download(d)}</div>
-                                </div>
-                            </RowCard>
-                        ))}
-                    </RowCards>
-                }
-            />
+                        </RowCards>
+                    }
+                />
+            </TabPanel>
         </div>
     );
 }

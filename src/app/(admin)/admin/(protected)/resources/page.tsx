@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SlideMark } from "@/components/admin/TabMotion";
+import { TabPanel } from "@/components/admin/TabPanel";
 import { Suspense } from "react";
 import { BookOpen, Mic, Plus } from "lucide-react";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
@@ -146,98 +148,107 @@ export default async function ResourcesPage({
                     )
                 }
             />
-            <nav aria-label={t("tabsLabel")} className="flex flex-wrap gap-2">
+            <nav
+                data-slide-group
+                aria-label={t("tabsLabel")}
+                className="flex flex-wrap gap-2"
+            >
                 {TABS.map((k) => (
                     <Link
                         key={k}
                         href={`/admin/resources?tab=${k}`}
                         aria-current={k === tab ? "page" : undefined}
                         className={cn(
-                            "inline-flex min-h-9 items-center rounded-full border px-3 text-sm font-medium",
+                            "relative isolate inline-flex min-h-9 items-center rounded-full border px-3 text-sm font-medium transition-colors",
                             k === tab
-                                ? "bg-primary text-primary-foreground border-primary"
+                                ? "text-primary-foreground border-transparent"
                                 : "border-line bg-surface text-ink hover:bg-muted",
                         )}
                     >
+                        {k === tab && (
+                            <SlideMark className="bg-primary -inset-px -z-10 h-[calc(100%+2px)] w-[calc(100%+2px)] rounded-full" />
+                        )}
                         {t(`tabs.${k}`)}
                     </Link>
                 ))}
             </nav>
-            <DataTableCard
-                headingId="resource-list"
-                title={t(`tabs.${tab}`)}
-                count={rows.length}
-                empty={
-                    rows.length === 0 ? (
-                        <EmptyState
-                            icon={tab === "books" ? BookOpen : Mic}
-                            headingLevel="h3"
-                            title={ts("empty")}
-                            body={canManage ? ts("emptyBody") : undefined}
-                        />
-                    ) : undefined
-                }
-                table={
-                    <Table>
-                        <caption className="sr-only">
-                            {t(`tabs.${tab}`)}
-                        </caption>
-                        <TableHeader>
-                            <TableRow>
-                                <TableHead scope="col">
-                                    {ts("fields.title")}
-                                </TableHead>
-                                <TableHead scope="col">
-                                    {ts("columns.by")}
-                                </TableHead>
-                                <TableHead scope="col">
-                                    {ts("columns.date")}
-                                </TableHead>
-                                <TableHead scope="col">
-                                    {tc("status")}
-                                </TableHead>
-                            </TableRow>
-                        </TableHeader>
-                        <TableBody>
-                            {rows.map((r) => (
-                                <TableRow key={r.id} data-resource>
-                                    <th
-                                        scope="row"
-                                        className="px-4 py-2 text-left align-middle font-normal"
-                                    >
-                                        {title(r)}
-                                    </th>
-                                    <TableCell>{r.by}</TableCell>
-                                    <TableCell className="whitespace-nowrap">
-                                        {r.date}
-                                    </TableCell>
-                                    <TableCell>{status(r)}</TableCell>
+            <TabPanel key={tab}>
+                <DataTableCard
+                    headingId="resource-list"
+                    title={t(`tabs.${tab}`)}
+                    count={rows.length}
+                    empty={
+                        rows.length === 0 ? (
+                            <EmptyState
+                                icon={tab === "books" ? BookOpen : Mic}
+                                headingLevel="h3"
+                                title={ts("empty")}
+                                body={canManage ? ts("emptyBody") : undefined}
+                            />
+                        ) : undefined
+                    }
+                    table={
+                        <Table>
+                            <caption className="sr-only">
+                                {t(`tabs.${tab}`)}
+                            </caption>
+                            <TableHeader>
+                                <TableRow>
+                                    <TableHead scope="col">
+                                        {ts("fields.title")}
+                                    </TableHead>
+                                    <TableHead scope="col">
+                                        {ts("columns.by")}
+                                    </TableHead>
+                                    <TableHead scope="col">
+                                        {ts("columns.date")}
+                                    </TableHead>
+                                    <TableHead scope="col">
+                                        {tc("status")}
+                                    </TableHead>
                                 </TableRow>
-                            ))}
-                        </TableBody>
-                    </Table>
-                }
-                cards={
-                    <RowCards>
-                        {rows.map((r) => (
-                            <RowCard key={r.id}>
-                                <div
-                                    data-resource
-                                    className="flex flex-col gap-2"
-                                >
-                                    <div className="flex items-start justify-between gap-2">
-                                        {title(r)}
-                                        {status(r)}
+                            </TableHeader>
+                            <TableBody>
+                                {rows.map((r) => (
+                                    <TableRow key={r.id} data-resource>
+                                        <th
+                                            scope="row"
+                                            className="px-4 py-2 text-left align-middle font-normal"
+                                        >
+                                            {title(r)}
+                                        </th>
+                                        <TableCell>{r.by}</TableCell>
+                                        <TableCell className="whitespace-nowrap">
+                                            {r.date}
+                                        </TableCell>
+                                        <TableCell>{status(r)}</TableCell>
+                                    </TableRow>
+                                ))}
+                            </TableBody>
+                        </Table>
+                    }
+                    cards={
+                        <RowCards>
+                            {rows.map((r) => (
+                                <RowCard key={r.id}>
+                                    <div
+                                        data-resource
+                                        className="flex flex-col gap-2"
+                                    >
+                                        <div className="flex items-start justify-between gap-2">
+                                            {title(r)}
+                                            {status(r)}
+                                        </div>
+                                        <p className="text-ink-muted text-sm">
+                                            {r.by} · {r.date}
+                                        </p>
                                     </div>
-                                    <p className="text-ink-muted text-sm">
-                                        {r.by} · {r.date}
-                                    </p>
-                                </div>
-                            </RowCard>
-                        ))}
-                    </RowCards>
-                }
-            />
+                                </RowCard>
+                            ))}
+                        </RowCards>
+                    }
+                />
+            </TabPanel>
         </div>
     );
 }

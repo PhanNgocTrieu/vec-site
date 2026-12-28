@@ -31,8 +31,9 @@ import {
 import { useTranslations } from "next-intl";
 import Link, { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
-import { useId, useLayoutEffect, useSyncExternalStore } from "react";
+import { useId, useLayoutEffect, useState, useSyncExternalStore } from "react";
 import { cn } from "@/lib/utils";
+import { SlideMark } from "./TabMotion";
 import {
     currentNavHref,
     navSections,
@@ -91,6 +92,8 @@ export function AdminNav({
     const t = useTranslations("Admin.nav");
     const id = useId();
     const pathname = usePathname();
+    // Unfolds smoothly only when someone opens it, not when a page loads.
+    const [toggled, setToggled] = useState<string | null>(null);
     // One entry only, even when a page sits under several (functions pages).
     const currentHref = currentNavHref(pathname, items);
     const currentSection = sectionOf(pathname, items);
@@ -111,7 +114,11 @@ export function AdminNav({
     }, [currentSection]);
 
     return (
-        <nav aria-label={t("label")} className="flex flex-col gap-3">
+        <nav
+            data-slide-group
+            aria-label={t("label")}
+            className="flex flex-col gap-3"
+        >
             {navSections(items).map(({ section, items: entries }) => {
                 const headingId = `${id}-${section}`;
                 const listId = `${id}-${section}-list`;
@@ -127,7 +134,10 @@ export function AdminNav({
                                 type="button"
                                 aria-expanded={isOpen}
                                 aria-controls={listId}
-                                onClick={() => toggleSection(section)}
+                                onClick={() => {
+                                    setToggled(section);
+                                    toggleSection(section);
+                                }}
                                 className="text-sidebar-muted hover:bg-sidebar-accent hover:text-sidebar-foreground focus-visible:ring-sidebar-ring flex min-h-11 items-center gap-2 rounded-md px-3 text-left text-xs font-semibold tracking-wide uppercase transition-colors outline-none focus-visible:ring-2"
                             >
                                 <span className="flex-1">
@@ -139,7 +149,7 @@ export function AdminNav({
                                 <ChevronDown
                                     aria-hidden
                                     className={cn(
-                                        "size-4 shrink-0 transition-transform duration-(--motion-fast)",
+                                        "size-4 shrink-0 transition-transform duration-(--motion-base)",
                                         isOpen && "rotate-180",
                                     )}
                                 />
@@ -149,6 +159,7 @@ export function AdminNav({
                             id={listId}
                             hidden={!isOpen}
                             aria-labelledby={folds ? headingId : undefined}
+                            data-unfold={toggled === section || undefined}
                             className="flex flex-col gap-1"
                         >
                             {entries.map((item) => (
@@ -197,9 +208,12 @@ function NavLink({
                 className={cn(
                     "hover:bg-sidebar-accent focus-visible:ring-sidebar-ring relative isolate flex min-h-11 items-center gap-3 rounded-md px-3 py-2 text-[0.9375rem] font-medium transition-colors outline-none focus-visible:ring-2",
                     current &&
-                        "bg-sidebar-primary text-sidebar-primary-foreground hover:bg-sidebar-primary",
+                        "text-sidebar-primary-foreground hover:bg-transparent",
                 )}
             >
+                {current && (
+                    <SlideMark className="bg-sidebar-primary inset-0 -z-10 size-full rounded-md" />
+                )}
                 <PendingHighlight />
                 <Icon className="size-5 shrink-0" aria-hidden />
                 {t(key)}
