@@ -20,7 +20,7 @@ Copy the shape of `supabase/migrations/20261221140000_person_milestones.sql` (ta
 - `id uuid primary key default gen_random_uuid()`, `created_by`, `created_at`, `updated_at`, and `version int` when two people may edit the same row (filled by triggers; `updated_at` by `public.set_updated_at()`).
 - Constraints in the table: `check` on lengths and allowed values, `not null`, foreign keys with an explicit `on delete`.
 - Translatable content: one column per language (`title_en`, `title_vi`), English is the fallback.
-- Money: `bigint` VND. Never `numeric`/`float`. Finance rows are never deleted: `voided_at`, `voided_by`, `void_reason` instead.
+- Money: `bigint` VND. Never `numeric`/`float`. Expense requests are never deleted: a status closes them.
 - Functions: `set search_path = ''`, fully qualified names (`public.x`), `security definer` only when the caller must not read the table directly; then `revoke all ... from public, anon, authenticated` and grant `execute` to the right role.
 
 ## 3. Permissions

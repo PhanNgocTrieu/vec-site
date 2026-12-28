@@ -660,14 +660,6 @@
             "none": "Không có hoá đơn nào chờ duyệt.",
             "count": "Có {count} hoá đơn đang chờ duyệt."
         },
-        "funds": {
-            "title": "Quỹ",
-            "all": "Tổng quan tài chính",
-            "none": "Chưa có quỹ nào. Hãy thêm quỹ trong phần cài đặt tài chính.",
-            "incomeThisMonth": "Thu tháng này",
-            "expenseThisMonth": "Chi tháng này",
-            "chartTitle": "Thu chi theo quỹ, 6 tháng gần nhất"
-        },
         "upcoming": {
             "title": "Chương trình sắp tới",
             "all": "Tất cả chương trình",
@@ -677,228 +669,55 @@
         }
     },
     "Finance": {
-        "overview": {
-            "title": "Tổng quan tài chính",
-            "intro": "Các quỹ và số dư của từng quỹ. Mở một quỹ để xem tiền vào và ra của quỹ đó.",
-            "yearNav": "Chọn năm",
-            "previousYear": "Năm trước",
-            "nextYear": "Năm sau",
-            "totalBalance": "Số dư các quỹ",
-            "balanceNote": "Tính đến cuối {month}",
-            "balanceToday": "Tính đến hôm nay, {date}",
-            "income": "Thu năm {year}",
-            "expense": "Chi năm {year}",
-            "fundsTitle": "Các quỹ",
-            "fundsCaption": "Thu, chi và số dư của từng quỹ trong năm",
-            "columns": {
-                "fund": "Quỹ",
-                "income": "Thu (VND)",
-                "expense": "Chi (VND)",
-                "balance": "Số dư (VND)"
-            },
-            "amountsNote": "Thu và chi từ đầu năm.",
-            "emptyTitle": "Chưa có quỹ nào",
-            "emptyBody": "Head Unit hoặc Core Team thêm các quỹ của Hội Thánh ở Cài đặt tài chính."
-        },
-        "settings": {
-            "title": "Cài đặt tài chính",
-            "intro": "Các quỹ của Hội Thánh, nơi giữ tiền và các loại thu chi dùng trong báo cáo. Không xóa gì ở đây: mục ngưng dùng vẫn còn trong các khoản cũ và báo cáo.",
-            "active": "Đang dùng",
-            "archived": "Ngưng dùng",
-            "edit": "Sửa",
-            "editLabel": "Sửa {name}",
-            "funds": {
-                "title": "Quỹ",
-                "add": "Thêm quỹ",
-                "empty": "Chưa có quỹ nào. Thêm quỹ đầu tiên của Hội Thánh.",
-                "offeringFund": "Nhận tiền dâng"
-            },
-            "accounts": {
-                "title": "Tài khoản tiền",
-                "add": "Thêm tài khoản tiền",
-                "empty": "Chưa có tài khoản tiền. Thêm két tiền mặt hoặc tài khoản ngân hàng.",
-                "cash": "Tiền mặt",
-                "bankDetails": "{bank} · tài khoản đuôi {last4}"
-            },
-            "categories": {
-                "title": "Loại thu chi",
-                "add": "Thêm loại",
-                "empty": "Chưa có loại thu chi.",
-                "income": "Thu",
-                "expense": "Chi"
-            },
-            "opening": {
-                "title": "Số dư đầu kỳ",
-                "add": "Thêm số dư đầu kỳ",
-                "empty": "Chưa có số dư đầu kỳ",
-                "intro": "Số tiền mỗi quỹ đang có ở mỗi tài khoản tiền vào ngày Hội Thánh bắt đầu dùng sổ quỹ này.",
-                "line": "{date} · {amount}"
-            },
-            "archive": {
-                "archive": "Ngưng dùng",
-                "archiveLabel": "Ngưng dùng {name}",
-                "restore": "Dùng lại",
-                "restoreLabel": "Dùng lại {name}",
-                "confirmTitle": "Ngưng dùng {name}?",
-                "confirmBody": "Các khoản cũ vẫn còn trong sổ quỹ và báo cáo, nhưng không chọn được cho khoản mới. Bạn có thể dùng lại sau.",
-                "cancel": "Hủy"
-            },
-            "done": {
-                "fundAdded": "Đã thêm quỹ.",
-                "fundSaved": "Đã lưu quỹ.",
-                "accountAdded": "Đã thêm tài khoản tiền.",
-                "accountSaved": "Đã lưu tài khoản tiền.",
-                "categoryAdded": "Đã thêm loại.",
-                "categorySaved": "Đã lưu loại.",
-                "openingAdded": "Đã thêm số dư đầu kỳ."
-            },
-            "form": {
-                "newFund": "Thêm quỹ",
-                "editFund": "Sửa {name}",
-                "newAccount": "Thêm tài khoản tiền",
-                "editAccount": "Sửa {name}",
-                "accountIntro": "Với tài khoản ngân hàng, chỉ lưu tên ngân hàng và 4 số cuối, không bao giờ lưu số tài khoản đầy đủ.",
-                "newCategory": "Thêm loại thu chi",
-                "editCategory": "Sửa {name}",
-                "newOpening": "Thêm số dư đầu kỳ",
-                "nameEn": "Tên tiếng Anh",
-                "nameVi": "Tên tiếng Việt",
-                "nameHint": "Cần ít nhất một tên; ngôn ngữ thiếu tên sẽ hiện tên còn lại.",
-                "descriptionEn": "Mô tả tiếng Anh (không bắt buộc)",
-                "descriptionVi": "Mô tả tiếng Việt (không bắt buộc)",
-                "receivesOfferings": "Tiền dâng buổi nhóm vào quỹ này",
-                "receivesOfferingsHint": "Mỗi lúc chỉ một quỹ. Biên bản kiểm đếm chọn sẵn quỹ này; người kiểm đếm đổi được.",
-                "kind": "Loại",
-                "kinds": {
-                    "cash": "Tiền mặt",
-                    "bank": "Tài khoản ngân hàng"
-                },
-                "accountName": "Tên",
-                "accountNameHint": "Tên mọi người dễ nhận ra, ví dụ \"Két tiền mặt\" hoặc \"Tài khoản chính\".",
-                "bankName": "Ngân hàng",
-                "accountLast4": "4 số cuối của số tài khoản",
-                "accountLast4Hint": "Chỉ lưu 4 số này.",
-                "direction": "Dùng cho",
-                "directions": {
-                    "income": "Thu",
-                    "expense": "Chi"
-                },
-                "fund": "Quỹ",
-                "account": "Tài khoản tiền",
-                "occurredOn": "Ngày",
-                "openingDateHint": "Thường là ngày đầu của tháng đầu tiên bạn nhập.",
-                "amount": "Số tiền (VND)",
-                "amountHint": "Số nguyên đồng, ví dụ 1.500.000 hoặc 1500000.",
-                "add": "Thêm",
-                "save": "Lưu",
-                "saving": "Đang lưu…"
-            }
-        },
-        "ledger": {
-            "title": "Tổng quan tài chính",
-            "add": "Ghi thu chi",
-            "newTitle": "Ghi thu chi",
-            "editTitle": "Sửa bút toán",
-            "entry": "Bút toán",
-            "balances": {
-                "accounts": "Số dư theo tài khoản tiền"
-            },
-            "filters": {
-                "label": "Lọc sổ quỹ",
+        "reports": {
+            "title": "Tài chính",
+            "intro": "Báo cáo tài chính dạng file, lưu theo tháng. Bấm nút + để tải báo cáo lên.",
+            "introReadOnly": "Báo cáo tài chính dạng file, lưu theo tháng.",
+            "listTitle": "Báo cáo năm {year}",
+            "yearNav": "Năm",
+            "previousYear": "Xem năm {year}",
+            "nextYear": "Xem năm {year}",
+            "noFile": "Chưa có file.",
+            "noneYet": "Năm này chưa có báo cáo nào.",
+            "add": "Tải báo cáo lên",
+            "edit": "Sửa báo cáo",
+            "editLabel": "Sửa {title}",
+            "close": "Đóng",
+            "upload": "Tải lên",
+            "save": "Lưu",
+            "cancel": "Huỷ",
+            "added": "Đã tải báo cáo lên.",
+            "saved": "Đã lưu báo cáo.",
+            "download": "Tải về",
+            "downloadLabel": "Tải về {title}",
+            "delete": "Xoá",
+            "deleteLabel": "Xoá {title}",
+            "deleteTitle": "Xoá “{title}”?",
+            "deleteText": "Báo cáo và file sẽ bị xoá hẳn. Hãy tải về trước nếu cần giữ một bản.",
+            "fileHint": "PDF hoặc Excel, tối đa 20 MB.",
+            "fields": {
+                "file": "File",
                 "month": "Tháng",
-                "account": "Tài khoản tiền",
-                "kind": "Loại bút toán",
-                "all": "Tất cả",
-                "apply": "Xem"
+                "year": "Năm",
+                "title": "Tiêu đề",
+                "note": "Ghi chú (không bắt buộc)"
             },
-            "rows": "Bút toán {month}",
-            "empty": "Không có bút toán nào trong tháng và bộ lọc này.",
-            "columns": {
-                "date": "Ngày",
-                "what": "Nội dung",
-                "fund": "Quỹ",
-                "account": "Tài khoản tiền",
-                "amount": "Số tiền",
-                "kind": "Loại bút toán",
-                "category": "Loại thu chi",
-                "donor": "Người dâng",
-                "source": "Nguồn",
-                "recordedBy": "Người ghi"
-            },
-            "kind": {
-                "income": "Thu",
-                "expense": "Chi",
-                "opening": "Số dư đầu kỳ"
-            },
-            "donor": "{name} dâng",
-            "voided": "Đã hủy",
-            "edit": "Sửa",
-            "someone": "người dùng cũ",
-            "recordedAt": "{name}, {time}",
-            "voidedBy": "{name} hủy, {time}",
-            "fromRequest": "Đề nghị chi: {purpose}",
-            "form": {
-                "kind": "Loại",
-                "kinds": {
-                    "income": "Thu",
-                    "expense": "Chi"
-                },
-                "date": "Ngày",
-                "fund": "Quỹ",
-                "account": "Tài khoản tiền",
-                "amount": "Số tiền (VND)",
-                "amountHint": "Số nguyên đồng, ví dụ 1.500.000.",
-                "category": "Loại thu chi",
-                "noCategory": "Không chọn loại",
-                "description": "Nội dung (không bắt buộc)",
-                "receipt": "Chứng từ (không bắt buộc)",
-                "receiptHint": "PDF, JPG hoặc PNG, tối đa 10 MB.",
-                "donor": "Người dâng (không bắt buộc)",
-                "donorHint": "Cho khoản dâng có tên, ví dụ chuyển khoản ghi tên. Để trống nếu dâng ẩn danh.",
-                "findDonor": "Tìm người dâng",
-                "useDonor": "Ghi {name} là người dâng",
-                "removeDonor": "Bỏ {name} khỏi người dâng",
-                "remove": "Bỏ",
-                "add": "Ghi",
-                "save": "Lưu",
-                "overBalance": {
-                    "title": "Vượt số dư quỹ",
-                    "body": "Khoản chi này lớn hơn số dư hiện tại của quỹ ({balance}). Vẫn ghi?",
-                    "cancel": "Quay lại",
-                    "confirm": "Vẫn ghi"
-                }
-            },
-            "void": {
-                "button": "Hủy bút toán",
-                "title": "Hủy bút toán này?",
-                "body": "Bút toán vẫn nằm trong sổ, gạch ngang kèm lý do của bạn, và không còn tính vào số dư. Không hoàn tác được.",
-                "reason": "Lý do",
-                "cancel": "Quay lại",
-                "confirm": "Hủy bút toán"
-            },
-            "receipt": {
-                "title": "Chứng từ",
-                "open": "Mở chứng từ",
-                "none": "Chưa có chứng từ.",
-                "add": "Thêm chứng từ",
-                "replace": "Thay chứng từ",
-                "hint": "PDF, JPG hoặc PNG, tối đa 10 MB. File cũ vẫn được giữ.",
-                "upload": "Tải lên"
-            },
-            "done": {
-                "added": "Đã ghi bút toán.",
-                "saved": "Đã lưu bút toán.",
-                "voided": "Đã hủy bút toán.",
-                "receipt": "Đã thêm chứng từ.",
-                "savedNoFile": "Đã lưu bút toán, nhưng không đính kèm được chứng từ. Hãy kiểm tra loại và dung lượng file, rồi thêm ở bên dưới."
-            },
-            "fundIntro": "Chỉ tiền vào và ra của quỹ này. Khoản chuyển sang hoặc từ quỹ khác ghi trong phần nội dung.",
-            "fundBalance": "Số dư của quỹ này",
-            "monthTotals": "Tháng này: thu {income}, chi {expense}. Bút toán đã hủy không tính."
+            "errors": {
+                "titleRequired": "Nhập tiêu đề.",
+                "tooLong": "Quá dài.",
+                "fileRequired": "Chọn file để tải lên.",
+                "wrongType": "Không nhận file này. Chỉ lưu file PDF và Excel.",
+                "tooLarge": "File lớn hơn 20 MB.",
+                "uploadMissing": "File chưa lên tới nơi. Hãy thử lại.",
+                "invalid": "Có thông tin chưa hợp lệ. Kiểm tra lại rồi thử lại.",
+                "notFound": "Báo cáo này không còn nữa. Tải lại trang.",
+                "failed": "Có lỗi xảy ra. Thử lại sau giây lát.",
+                "network": "Không kết nối được máy chủ. Hãy kiểm tra kết nối rồi thử lại."
+            }
         },
         "requests": {
             "title": "Đề nghị chi",
-            "intro": "Đề nghị khoản tiền ban ngành hay nhóm nhỏ cần. Core Team, Core Team Leader hoặc Head Unit duyệt, rồi khoản tiền được chi từ quỹ.",
+            "intro": "Đề nghị khoản tiền ban ngành hay nhóm nhỏ cần. Core Team, Core Team Leader hoặc Head Unit duyệt, rồi đánh dấu khi đã chi.",
             "add": "Gửi đề nghị",
             "newTitle": "Gửi đề nghị chi",
             "newIntro": "Ghi số tiền dùng vào việc gì và khoảng bao nhiêu. Bạn sẽ thấy ở đây khi đề nghị được duyệt và được chi.",
@@ -930,7 +749,6 @@
             "someone": "người dùng cũ",
             "by": "{name}, {time}",
             "details": "Chi tiết",
-            "ledgerEntry": "Bút toán",
             "openQuote": "Mở báo giá",
             "noQuote": "Không có báo giá.",
             "rejectReason": "Lý do từ chối",
@@ -943,7 +761,9 @@
                 "requested": "Người gửi",
                 "approved": "Người duyệt",
                 "rejected": "Người từ chối",
-                "paid": "Người chi",
+                "paidAmount": "Số tiền đã chi",
+                "paidOn": "Ngày chi",
+                "paid": "Người ghi đã chi",
                 "quote": "Báo giá"
             },
             "form": {
@@ -978,16 +798,11 @@
                 "sendReject": "Từ chối đề nghị"
             },
             "pay": {
-                "title": "Chi",
-                "hint": "Ghi một khoản chi vào sổ quỹ, liên kết với đề nghị này.",
+                "title": "Đánh dấu đã chi",
+                "hint": "Ghi lại số tiền đã chi và ngày chi. Sau đó đề nghị kết thúc.",
                 "amount": "Số tiền chi (VND)",
-                "date": "Ngày",
-                "fund": "Từ quỹ",
-                "account": "Từ tài khoản tiền",
-                "category": "Loại thu chi",
-                "noCategory": "Không chọn loại",
-                "note": "Ghi chú (không bắt buộc)",
-                "submit": "Ghi khoản chi"
+                "date": "Ngày chi",
+                "submit": "Đánh dấu đã chi"
             },
             "done": {
                 "sent": "Đã gửi đề nghị.",
@@ -995,176 +810,28 @@
                 "cancelled": "Đã hủy đề nghị.",
                 "approved": "Đã duyệt đề nghị.",
                 "rejected": "Đã từ chối đề nghị.",
-                "paid": "Đã ghi khoản chi."
-            }
-        },
-        "reports": {
-            "title": "Báo cáo tài chính",
-            "intro": "Thu, chi và số dư của từng quỹ theo tháng, quý hoặc năm. Bút toán đã hủy được liệt kê riêng và không bao giờ tính vào tổng.",
-            "kindNav": "Kỳ báo cáo",
-            "kinds": {
-                "month": "Tháng",
-                "quarter": "Quý",
-                "year": "Năm"
-            },
-            "periodNav": "Chọn kỳ",
-            "previous": "Kỳ trước",
-            "next": "Kỳ sau",
-            "period": {
-                "month": "{month}",
-                "quarter": "Quý {quarter} năm {year}",
-                "year": "Năm {year}"
-            },
-            "actions": {
-                "label": "Tệp",
-                "excel": "Xuất Excel",
-                "print": "In / PDF",
-                "expensesExcel": "Chi tiêu quý (Excel)",
-                "expensesPrint": "Chi tiêu quý (bản in)"
-            },
-            "status": {
-                "open": "Đang mở",
-                "closed": "Đã khóa sổ",
-                "closedBy": "Khóa sổ lúc {time}, bởi {name}.",
-                "reopenedBy": "Đã mở lại lúc {time}, bởi {name}: {reason}",
-                "someone": "một người"
-            },
-            "funds": {
-                "title": "Các quỹ",
-                "caption": "Số dư đầu kỳ, thu, chi, chuyển quỹ và số dư cuối kỳ của từng quỹ",
-                "total": "Tất cả các quỹ",
-                "archived": "{name} (đã lưu trữ)",
-                "columns": {
-                    "fund": "Quỹ",
-                    "opening": "Số dư đầu kỳ (VND)",
-                    "openingEntries": "Số dư khai báo (VND)",
-                    "income": "Thu (VND)",
-                    "expense": "Chi (VND)",
-                    "closing": "Số dư cuối kỳ (VND)"
-                }
-            },
-            "categories": {
-                "incomeTitle": "Thu theo loại",
-                "expenseTitle": "Chi theo loại",
-                "incomeCaption": "Các khoản thu trong kỳ theo loại",
-                "expenseCaption": "Các khoản chi trong kỳ theo loại",
-                "category": "Loại",
-                "amount": "Số tiền (VND)",
-                "none": "Chưa phân loại",
-                "total": "Tổng",
-                "empty": "Không có khoản nào trong kỳ."
-            },
-            "months": {
-                "title": "Theo tháng",
-                "caption": "Thu và chi của từng tháng",
-                "month": "Tháng",
-                "income": "Thu (VND)",
-                "expense": "Chi (VND)",
-                "total": "Tổng",
-                "fundFilter": "Xem một quỹ",
-                "allFunds": "Tất cả các quỹ"
-            },
-            "chart": {
-                "title": "Thu và chi theo tháng",
-                "income": "Thu",
-                "expense": "Chi",
-                "note": "Số liệu chi tiết ở bảng “Theo tháng”.",
-                "byFundTitle": "Thu chi theo từng quỹ",
-                "compareTitle": "So sánh các quỹ",
-                "closing": "Số dư cuối kỳ: {amount}"
-            },
-            "voided": {
-                "title": "Bút toán đã hủy",
-                "caption": "Các bút toán trong kỳ đã bị hủy, kèm lý do",
-                "intro": "Giữ lại để đối chiếu; không tính vào tổng nào.",
-                "empty": "Không có bút toán nào bị hủy trong kỳ.",
-                "columns": {
-                    "date": "Ngày",
-                    "fund": "Quỹ",
-                    "kind": "Loại",
-                    "amount": "Số tiền (VND)",
-                    "description": "Nội dung",
-                    "reason": "Lý do"
-                }
-            },
-            "expenses": {
-                "title": "Các khoản chi trong quý",
-                "caption": "Mọi khoản chi trong quý, theo ngày",
-                "empty": "Không có khoản chi nào trong quý.",
-                "total": "Tổng",
-                "columns": {
-                    "date": "Ngày",
-                    "fund": "Quỹ",
-                    "category": "Loại",
-                    "account": "Tài khoản tiền",
-                    "description": "Nội dung",
-                    "amount": "Số tiền (VND)"
-                }
-            },
-            "emptyTitle": "Chưa có quỹ nào",
-            "emptyBody": "Head Unit hoặc Core Team thêm các quỹ của Hội Thánh trong Cài đặt tài chính.",
-            "file": {
-                "reportTitle": "Báo cáo tài chính: {period}",
-                "expensesTitle": "Chi tiêu: {period}",
-                "exportedAt": "Xuất lúc {time}",
-                "exportedBy": "Người xuất: {name}",
-                "amountsNote": "Số tiền tính bằng VND. Không tính các bút toán đã hủy.",
-                "reportSheet": "Báo cáo",
-                "expensesSheet": "Chi tiêu",
-                "reportName": "Báo cáo tài chính {key}",
-                "expensesName": "Chi tiêu {key}"
-            },
-            "print": {
-                "back": "Quay lại báo cáo",
-                "print": "In hoặc lưu PDF",
-                "hint": "Trong cửa sổ in, chọn “Lưu thành PDF” để có tệp PDF."
+                "paid": "Đã đánh dấu là đã chi."
             }
         },
         "errors": {
             "invalid": "Có thông tin chưa hợp lệ. Kiểm tra lại rồi thử lại.",
             "notFound": "Mục này không còn nữa. Tải lại trang.",
-            "offeringFundTaken": "Đã có quỹ khác nhận tiền dâng. Bỏ chọn ở quỹ đó trước.",
-            "archived": "Quỹ, tài khoản tiền hoặc loại đó đã ngưng dùng.",
             "failed": "Có lỗi xảy ra. Thử lại sau giây lát.",
-            "nameRequired": "Nhập tên.",
             "tooLong": "Quá dài.",
-            "bankNameRequired": "Nhập tên ngân hàng.",
-            "last4Invalid": "Nhập đúng 4 chữ số.",
             "amountRequired": "Nhập số tiền.",
             "amountInvalid": "Nhập số nguyên đồng, lớn hơn 0, ví dụ 1.500.000.",
             "dateRequired": "Chọn ngày.",
-            "fundRequired": "Chọn quỹ.",
-            "accountRequired": "Chọn tài khoản tiền.",
-            "serviceNameRequired": "Nhập buổi nhóm.",
-            "fundTwice": "Mỗi quỹ chỉ một dòng.",
-            "mismatchNoteRequired": "Hãy ghi chỗ không khớp.",
-            "stale": "Có người vừa thay đổi biên bản này. Hãy tải lại trang và kiểm lại số tiền.",
-            "notWaiting": "Biên bản này không còn chờ bước này. Hãy tải lại trang.",
+            "stale": "Có người vừa thay đổi mục này. Hãy tải lại trang và kiểm tra lại.",
+            "notWaiting": "Đề nghị này không còn chờ bước này. Hãy tải lại trang.",
             "forbidden": "Bạn không được làm việc này.",
             "network": "Không kết nối được máy chủ. Dữ liệu bạn nhập vẫn còn: hãy kiểm tra kết nối rồi thử lại.",
             "reasonRequired": "Hãy ghi lý do.",
-            "donorIncomeOnly": "Chỉ khoản thu mới có người dâng.",
             "purposeRequired": "Hãy ghi số tiền dùng vào việc gì.",
             "ownRequest": "Cần người khác duyệt đề nghị của bạn.",
             "fileTooLarge": "File lớn hơn 10 MB.",
             "fileWrongType": "Chỉ nhận file PDF, JPG hoặc PNG.",
-            "fileEmpty": "Hãy chọn một file.",
-            "commentRequired": "Hãy viết nội dung trước.",
-            "commentTooLong": "Bình luận dài tối đa 2.000 ký tự."
-        },
-        "tabs": {
-            "label": "Các mục tài chính",
-            "overview": "Tổng quan",
-            "reports": "Báo cáo",
-            "settings": "Cài đặt"
+            "fileEmpty": "Hãy chọn một file."
         }
-    },
-    "FundChart": {
-        "income": "Thu",
-        "expense": "Chi",
-        "month": "Tháng",
-        "showFigures": "Xem số liệu",
-        "tableCaption": "Thu chi của {fund} theo tháng"
     },
     "Functions": {
         "departments": {

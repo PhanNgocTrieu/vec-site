@@ -9,14 +9,6 @@ export const formatDay = (date: string, locale: string) =>
         timeZone: "UTC",
     }).format(new Date(`${date}T00:00:00Z`));
 
-/** A month ("YYYY-MM-DD", any day of it), e.g. "December 2026" or "tháng 12 năm 2026". */
-export const formatMonth = (date: string, locale: string) =>
-    new Intl.DateTimeFormat(intlLocale(locale), {
-        month: "long",
-        year: "numeric",
-        timeZone: "UTC",
-    }).format(new Date(`${date.slice(0, 7)}-01T00:00:00Z`));
-
 /** A moment, in Vietnam's time. */
 export const formatMoment = (at: string, locale: string) =>
     new Intl.DateTimeFormat(intlLocale(locale), {

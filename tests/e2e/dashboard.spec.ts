@@ -4,8 +4,7 @@ import { queryLocal } from "./helpers/db";
 import { signInAs } from "./helpers/supabase-session";
 
 // The dashboard (spec-structure.md 3.1): figures, invoices waiting for approval, the next
-// 2 months of plans, fund balances and a 6-month chart, read through the same RLS as their
-// own pages; shortcuts by permission; an empty state without admin access.
+// 2 months of plans, read through the same RLS as their own pages; shortcuts by permission; an empty state without admin access.
 test.skip(!process.env.SUPABASE_SECRET_KEY, "needs Supabase local");
 
 test("Core Team sees the real member count and the add shortcut", async ({
@@ -45,7 +44,6 @@ test("Staff see the figures but not the add shortcut", async ({
     await expect(
         page.getByRole("link", { name: /^Cell groups \d/ }),
     ).toBeVisible();
-    await expect(page.getByRole("region", { name: "Funds" })).toBeVisible();
     await expect(page.getByRole("link", { name: /^Add a person/ })).toHaveCount(
         0,
     );
@@ -82,7 +80,7 @@ test("Personnel without a responsibility see the dashboard, not the empty state"
     ).toHaveCount(0);
 });
 
-test("figures, invoices waiting, the week's plans and the funds match the database", async ({
+test("figures, invoices waiting, and the week's plans match the database", async ({
     page,
     context,
     baseURL,
@@ -91,7 +89,6 @@ test("figures, invoices waiting, the week's plans and the funds match the databa
         departments: number;
         cell_groups: number;
         pending: number;
-        general: string;
     }>(
         `select
             (select count(*)::int from public.groups
@@ -99,10 +96,7 @@ test("figures, invoices waiting, the week's plans and the funds match the databa
             (select count(*)::int from public.groups
               where kind = 'small_group' and archived_at is null) as cell_groups,
             (select count(*)::int from public.expense_requests
-              where status = 'pending') as pending,
-            (select coalesce(sum(public.finance_signed_amount(t.kind, t.amount)), 0)::text
-               from public.finance_transactions t join public.funds f on f.id = t.fund_id
-              where f.name_en = 'General fund (fake)' and t.voided_at is null) as general`,
+              where status = 'pending') as pending`,
     );
     // A plan two days ahead, so the week is not empty; removed afterwards.
     const slug = `dashboard-week-${testInfo.project.name}-${Date.now()}`;
@@ -141,25 +135,6 @@ test("figures, invoices waiting, the week's plans and the funds match the databa
         await expect(
             week.getByRole("link", { name: new RegExp(`^${slug} \\(fake\\)`) }),
         ).toBeVisible();
-
-        const funds = page.getByRole("region", { name: "Funds" });
-        const balance = new Intl.NumberFormat("en-US").format(
-            Number(db.general),
-        );
-        await expect(
-            funds.getByRole("definition").filter({ hasText: balance }),
-        ).toHaveCount(1);
-        const chart = funds.getByRole("figure", {
-            name: "General fund (fake)",
-        });
-        await chart.getByText("Show the figures").click();
-        await expect(
-            chart
-                .getByRole("table", {
-                    name: "Income and expense of General fund (fake) by month",
-                })
-                .getByRole("row"),
-        ).toHaveCount(7);
     } finally {
         queryLocal(
             `delete from public.plans where title = '${slug} (fake)' returning id`,
@@ -167,7 +142,7 @@ test("figures, invoices waiting, the week's plans and the funds match the databa
     }
 });
 
-test("Vietnamese dashboard shows the week and the funds in Vietnamese", async ({
+test("Vietnamese dashboard shows the week in Vietnamese", async ({
     page,
     context,
     baseURL,
@@ -178,10 +153,4 @@ test("Vietnamese dashboard shows the week and the funds in Vietnamese", async ({
         page.getByRole("region", { name: "Chương trình sắp tới" }),
     ).toBeVisible();
     await expect(page.getByRole("region", { name: "Chờ duyệt" })).toBeVisible();
-    const funds = page.getByRole("region", { name: "Quỹ" });
-    await expect(
-        funds.getByRole("heading", {
-            name: "Thu chi theo quỹ, 6 tháng gần nhất",
-        }),
-    ).toBeVisible();
 });

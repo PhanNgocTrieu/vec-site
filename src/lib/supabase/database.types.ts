@@ -249,15 +249,16 @@ export type Database = {
                     created_at: string;
                     group_id: string | null;
                     id: string;
+                    paid_amount: number | null;
                     paid_at: string | null;
                     paid_by: string | null;
+                    paid_on: string | null;
                     purpose: string;
                     reject_reason: string | null;
                     requested_by: string | null;
                     reviewed_at: string | null;
                     reviewed_by: string | null;
                     status: string;
-                    transaction_id: string | null;
                     updated_at: string;
                     version: number;
                 };
@@ -268,15 +269,16 @@ export type Database = {
                     created_at?: string;
                     group_id?: string | null;
                     id?: string;
+                    paid_amount?: number | null;
                     paid_at?: string | null;
                     paid_by?: string | null;
+                    paid_on?: string | null;
                     purpose: string;
                     reject_reason?: string | null;
                     requested_by?: string | null;
                     reviewed_at?: string | null;
                     reviewed_by?: string | null;
                     status?: string;
-                    transaction_id?: string | null;
                     updated_at?: string;
                     version?: number;
                 };
@@ -286,15 +288,16 @@ export type Database = {
                     created_at?: string;
                     group_id?: string | null;
                     id?: string;
+                    paid_amount?: number | null;
                     paid_at?: string | null;
                     paid_by?: string | null;
+                    paid_on?: string | null;
                     purpose?: string;
                     reject_reason?: string | null;
                     requested_by?: string | null;
                     reviewed_at?: string | null;
                     reviewed_by?: string | null;
                     status?: string;
-                    transaction_id?: string | null;
                     updated_at?: string;
                     version?: number;
                 };
@@ -327,192 +330,55 @@ export type Database = {
                         referencedRelation: "profiles";
                         referencedColumns: ["id"];
                     },
-                    {
-                        foreignKeyName: "expense_requests_transaction_id_fkey";
-                        columns: ["transaction_id"];
-                        isOneToOne: false;
-                        referencedRelation: "finance_transactions";
-                        referencedColumns: ["id"];
-                    },
                 ];
             };
-            finance_categories: {
+            finance_reports: {
                 Row: {
-                    archived_at: string | null;
-                    created_at: string;
-                    direction: string;
-                    id: string;
-                    name_en: string | null;
-                    name_vi: string | null;
-                    sort_order: number;
-                    updated_at: string;
-                };
-                ComputedFields: never;
-                Insert: {
-                    archived_at?: string | null;
-                    created_at?: string;
-                    direction: string;
-                    id?: string;
-                    name_en?: string | null;
-                    name_vi?: string | null;
-                    sort_order?: number;
-                    updated_at?: string;
-                };
-                Update: {
-                    archived_at?: string | null;
-                    created_at?: string;
-                    direction?: string;
-                    id?: string;
-                    name_en?: string | null;
-                    name_vi?: string | null;
-                    sort_order?: number;
-                    updated_at?: string;
-                };
-                Relationships: [];
-            };
-            finance_transactions: {
-                Row: {
-                    account_id: string;
-                    amount: number;
-                    attachment_path: string | null;
-                    category_id: string | null;
                     created_at: string;
                     created_by: string | null;
-                    description: string | null;
-                    donor_person_id: string | null;
-                    fund_id: string;
+                    file_name: string;
+                    file_path: string;
+                    file_size: number;
                     id: string;
-                    kind: string;
-                    occurred_on: string;
+                    month: string;
+                    note: string | null;
+                    title: string;
                     updated_at: string;
-                    version: number;
-                    void_reason: string | null;
-                    voided_at: string | null;
-                    voided_by: string | null;
                 };
                 ComputedFields: never;
                 Insert: {
-                    account_id: string;
-                    amount: number;
-                    attachment_path?: string | null;
-                    category_id?: string | null;
                     created_at?: string;
                     created_by?: string | null;
-                    description?: string | null;
-                    donor_person_id?: string | null;
-                    fund_id: string;
+                    file_name: string;
+                    file_path: string;
+                    file_size: number;
                     id?: string;
-                    kind: string;
-                    occurred_on: string;
+                    month: string;
+                    note?: string | null;
+                    title: string;
                     updated_at?: string;
-                    version?: number;
-                    void_reason?: string | null;
-                    voided_at?: string | null;
-                    voided_by?: string | null;
                 };
                 Update: {
-                    account_id?: string;
-                    amount?: number;
-                    attachment_path?: string | null;
-                    category_id?: string | null;
                     created_at?: string;
                     created_by?: string | null;
-                    description?: string | null;
-                    donor_person_id?: string | null;
-                    fund_id?: string;
+                    file_name?: string;
+                    file_path?: string;
+                    file_size?: number;
                     id?: string;
-                    kind?: string;
-                    occurred_on?: string;
+                    month?: string;
+                    note?: string | null;
+                    title?: string;
                     updated_at?: string;
-                    version?: number;
-                    void_reason?: string | null;
-                    voided_at?: string | null;
-                    voided_by?: string | null;
                 };
                 Relationships: [
                     {
-                        foreignKeyName: "finance_transactions_account_id_fkey";
-                        columns: ["account_id"];
-                        isOneToOne: false;
-                        referencedRelation: "money_accounts";
-                        referencedColumns: ["id"];
-                    },
-                    {
-                        foreignKeyName: "finance_transactions_category_id_fkey";
-                        columns: ["category_id"];
-                        isOneToOne: false;
-                        referencedRelation: "finance_categories";
-                        referencedColumns: ["id"];
-                    },
-                    {
-                        foreignKeyName: "finance_transactions_created_by_fkey";
+                        foreignKeyName: "finance_reports_created_by_fkey";
                         columns: ["created_by"];
                         isOneToOne: false;
                         referencedRelation: "profiles";
                         referencedColumns: ["id"];
                     },
-                    {
-                        foreignKeyName: "finance_transactions_donor_person_id_fkey";
-                        columns: ["donor_person_id"];
-                        isOneToOne: false;
-                        referencedRelation: "people";
-                        referencedColumns: ["id"];
-                    },
-                    {
-                        foreignKeyName: "finance_transactions_fund_id_fkey";
-                        columns: ["fund_id"];
-                        isOneToOne: false;
-                        referencedRelation: "funds";
-                        referencedColumns: ["id"];
-                    },
-                    {
-                        foreignKeyName: "finance_transactions_voided_by_fkey";
-                        columns: ["voided_by"];
-                        isOneToOne: false;
-                        referencedRelation: "profiles";
-                        referencedColumns: ["id"];
-                    },
                 ];
-            };
-            funds: {
-                Row: {
-                    archived_at: string | null;
-                    created_at: string;
-                    description_en: string | null;
-                    description_vi: string | null;
-                    id: string;
-                    name_en: string | null;
-                    name_vi: string | null;
-                    receives_offerings: boolean;
-                    sort_order: number;
-                    updated_at: string;
-                };
-                ComputedFields: never;
-                Insert: {
-                    archived_at?: string | null;
-                    created_at?: string;
-                    description_en?: string | null;
-                    description_vi?: string | null;
-                    id?: string;
-                    name_en?: string | null;
-                    name_vi?: string | null;
-                    receives_offerings?: boolean;
-                    sort_order?: number;
-                    updated_at?: string;
-                };
-                Update: {
-                    archived_at?: string | null;
-                    created_at?: string;
-                    description_en?: string | null;
-                    description_vi?: string | null;
-                    id?: string;
-                    name_en?: string | null;
-                    name_vi?: string | null;
-                    receives_offerings?: boolean;
-                    sort_order?: number;
-                    updated_at?: string;
-                };
-                Relationships: [];
             };
             group_members: {
                 Row: {
@@ -732,43 +598,6 @@ export type Database = {
                         referencedColumns: ["id"];
                     },
                 ];
-            };
-            money_accounts: {
-                Row: {
-                    account_last4: string | null;
-                    archived_at: string | null;
-                    bank_name: string | null;
-                    created_at: string;
-                    id: string;
-                    kind: string;
-                    name: string;
-                    sort_order: number;
-                    updated_at: string;
-                };
-                ComputedFields: never;
-                Insert: {
-                    account_last4?: string | null;
-                    archived_at?: string | null;
-                    bank_name?: string | null;
-                    created_at?: string;
-                    id?: string;
-                    kind: string;
-                    name: string;
-                    sort_order?: number;
-                    updated_at?: string;
-                };
-                Update: {
-                    account_last4?: string | null;
-                    archived_at?: string | null;
-                    bank_name?: string | null;
-                    created_at?: string;
-                    id?: string;
-                    kind?: string;
-                    name?: string;
-                    sort_order?: number;
-                    updated_at?: string;
-                };
-                Relationships: [];
             };
             page_blocks: {
                 Row: {
@@ -1814,13 +1643,6 @@ export type Database = {
                     id: string;
                 }[];
             };
-            finance_donor_names: {
-                Args: { p_ids: string[] };
-                Returns: {
-                    full_name: string;
-                    id: string;
-                }[];
-            };
             finance_group_options: {
                 Args: Record<PropertyKey, never>;
                 Returns: {
@@ -1833,26 +1655,6 @@ export type Database = {
             finance_internal: {
                 Args: Record<PropertyKey, never>;
                 Returns: boolean;
-            };
-            finance_report: {
-                Args: { p_from: string; p_to: string };
-                Returns: Json;
-            };
-            finance_signed_amount: {
-                Args: { p_amount: number; p_kind: string };
-                Returns: number;
-            };
-            finance_summary: {
-                Args: { p_year: number };
-                Returns: {
-                    closing_balance: number;
-                    expense: number;
-                    fund_id: string;
-                    income: number;
-                    month: string;
-                    name_en: string;
-                    name_vi: string;
-                }[];
             };
             group_roster: {
                 Args: { p_group_id?: string };
@@ -1908,16 +1710,12 @@ export type Database = {
             };
             pay_expense_request: {
                 Args: {
-                    p_account_id: string;
                     p_amount: number;
-                    p_category_id?: string;
-                    p_fund_id: string;
                     p_id: string;
-                    p_note: string;
-                    p_occurred_on: string;
+                    p_paid_on: string;
                     p_version: number;
                 };
-                Returns: string;
+                Returns: undefined;
             };
             pending_finance_work_count: {
                 Args: Record<PropertyKey, never>;
@@ -2051,10 +1849,6 @@ export type Database = {
                     new_responsibility_codes: string[];
                     target_user_id: string;
                 };
-                Returns: undefined;
-            };
-            void_transaction: {
-                Args: { p_id: string; p_reason: string; p_version: number };
                 Returns: undefined;
             };
         };

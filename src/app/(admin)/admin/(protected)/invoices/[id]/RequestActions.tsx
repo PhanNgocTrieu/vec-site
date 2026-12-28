@@ -26,12 +26,7 @@ import {
     type PayRequestInput,
 } from "@/lib/validation/finance";
 import { cn } from "@/lib/utils";
-import {
-    FormAlert,
-    SelectField,
-    DateRow,
-    TextField,
-} from "../../finance/settings/fields";
+import { FormAlert, DateRow, TextField } from "../fields";
 import { cancelRequest, payRequest, reviewRequest } from "../actions";
 
 type AnyResult = { ok: true } | { ok: false; error: string };
@@ -220,22 +215,14 @@ export function ReviewRequest({
     );
 }
 
-type Choice = { id: string; name: string };
-
-/** Someone with finance.record pays an approved request: the real amount, fund, money account. */
+/** Someone with finance.manage marks an approved request as paid: the real amount and day. */
 export function PayRequest({
     id,
     version,
-    funds,
-    accounts,
-    categories,
     defaults,
 }: {
     id: string;
     version: number;
-    funds: Choice[];
-    accounts: Choice[];
-    categories: Choice[];
     defaults: PayRequestInput;
 }) {
     const t = useTranslations("Finance.requests.pay");
@@ -250,13 +237,6 @@ export function PayRequest({
         resolver: zodResolver(payRequestSchema),
         defaultValues: defaults,
     });
-    const options = (list: Choice[]) =>
-        list.map((o) => (
-            <option key={o.id} value={o.id}>
-                {o.name}
-            </option>
-        ));
-
     return (
         <form
             noValidate
@@ -280,44 +260,10 @@ export function PayRequest({
                 id="payDate"
                 label={t("date")}
                 className="w-full sm:w-56"
-                error={errors.occurredOn?.message}
+                error={errors.paidOn?.message}
                 control={control}
-                name="occurredOn"
+                name="paidOn"
             />
-            <SelectField
-                id="payFund"
-                label={t("fund")}
-                error={errors.fundId?.message}
-                registration={register("fundId")}
-            >
-                {options(funds)}
-            </SelectField>
-            <SelectField
-                id="payAccount"
-                label={t("account")}
-                error={errors.accountId?.message}
-                registration={register("accountId")}
-            >
-                {options(accounts)}
-            </SelectField>
-            <SelectField
-                id="payCategory"
-                label={t("category")}
-                registration={register("categoryId")}
-            >
-                <option value="">{t("noCategory")}</option>
-                {options(categories)}
-            </SelectField>
-            <div className="flex flex-col gap-2">
-                <Label htmlFor="payNote">{t("note")}</Label>
-                <textarea
-                    id="payNote"
-                    rows={2}
-                    maxLength={NOTE_MAX}
-                    className={cn(NATIVE_FIELD, "py-2")}
-                    {...register("note")}
-                />
-            </div>
             <Button
                 type="submit"
                 className="h-10 self-start px-5"

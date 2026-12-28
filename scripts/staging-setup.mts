@@ -329,14 +329,14 @@ if (deploy) {
 }
 
 // --- Summary --------------------------------------------------------------------------------
-const count = async (table: "people" | "profiles" | "plans" | "funds") => {
+const count = async (table: "people" | "profiles" | "plans") => {
     const { count: n, error } = await admin
         .from(table)
         .select("*", { count: "exact", head: true });
     return error ? "?" : String(n);
 };
 console.log(
-    `\nOn ${target.host}: ${await count("people")} people, ${await count("plans")} programs, ${await count("funds")} funds, ${await count("profiles")} accounts.`,
+    `\nOn ${target.host}: ${await count("people")} people, ${await count("plans")} programs, ${await count("profiles")} accounts.`,
 );
 console.log(
     "Next: send testers the staging address (docs/guides/staging-testing.md, 1.4); they sign in with Google using the email above.",

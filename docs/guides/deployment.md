@@ -19,7 +19,7 @@ Tài liệu cho người triển khai và vận hành hệ thống. Cài đặt 
 | Staging    | project `ahrsviqufjcniwgrbfkh` | Nhánh `staging` (địa chỉ cố định cho tester) và bản preview Vercel của mỗi PR | Do tester tạo                     |
 | Production | project `cbrhzhtxvhdnzryzwtcr` | Vercel production                                                           | Thật                    |
 
-Tester làm việc trên **staging** ([`staging-testing.md`](staging-testing.md)). Không tạo dữ liệu thử trên production: dữ liệu quỹ không xóa được và mọi thay đổi đều được ghi nhật ký.
+Tester làm việc trên **staging** ([`staging-testing.md`](staging-testing.md)). Không tạo dữ liệu thử trên production: đề nghị chi không xóa được và mọi thay đổi đều được ghi nhật ký.
 
 ## 2. Biến môi trường và secret
 
@@ -57,7 +57,7 @@ Mỗi lần merge vào `main`, production chỉ **nhận thêm những thay đ�
 - **Seed không bao giờ chạy trên production** (`db push` không chạy seed; seed chỉ dùng cho local, CI và khi đặt lại staging). Sau mỗi lần deploy, workflow kiểm tra production không có dữ liệu giả.
 - Thay đổi có thể làm mất dữ liệu (xóa cột hoặc bảng, đổi kiểu dữ liệu, đổi tên) chỉ làm theo hai bước ở hai lần release: thêm cái mới và chuyển code sang dùng nó; lần sau mới xóa cái cũ, sau khi chắc không còn dữ liệu cần giữ. Đổi tên Plan thành Program (2026-12-22) vì vậy chỉ đổi chữ trên giao diện, không đổi tên bảng.
 - **Không bao giờ** sửa cấu trúc trên Supabase dashboard, không chạy `db reset` hay sửa một migration đã lên production: muốn thay đổi thì viết **migration mới**.
-- Dữ liệu (người, quỹ, giao dịch...) được thêm qua giao diện hoặc qua script như `pnpm import:members` ([nhap-danh-sach-tin-huu.md](nhap-danh-sach-tin-huu.md)), cũng chỉ thêm, không thay toàn bộ.
+- Dữ liệu (người, chương trình, báo cáo...) được thêm qua giao diện hoặc qua script như `pnpm import:members` ([nhap-danh-sach-tin-huu.md](nhap-danh-sach-tin-huu.md)), cũng chỉ thêm, không thay toàn bộ.
 
 ### Đưa migration lên staging bằng tay
 

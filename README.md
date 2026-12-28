@@ -5,7 +5,7 @@
 Trang web công khai và hệ thống quản trị nội bộ cho Hội Thánh **Vision English Church** (dưới 300 tín hữu), do Ban Media vận hành hằng ngày.
 
 - **Trang công khai**: hiện chỉ là trang "Coming soon" và trang quyền riêng tư; song ngữ, tiếng Anh mặc định ở `/`, tiếng Việt ở `/vi`.
-- **Khu quản trị** (`/admin`): tín hữu, ban lãnh đạo, ban ngành, nhóm nhỏ, chương trình, quỹ, đề nghị chi, tài liệu, nội dung cho trang công khai; song ngữ Anh/Việt, chỉ người được mời mới đăng nhập được.
+- **Khu quản trị** (`/admin`): tín hữu, ban lãnh đạo, ban ngành, nhóm nhỏ, chương trình, báo cáo tài chính, đề nghị chi, tài liệu, nội dung cho trang công khai; song ngữ Anh/Việt, chỉ người được mời mới đăng nhập được.
 
 > [!IMPORTANT]
 > Repo này **công khai**. Không bao giờ commit secret, dữ liệu thật hay email thật. Dữ liệu giả chỉ nằm trong [`fake-data/`](fake-data/).
@@ -33,7 +33,6 @@ Trang web công khai và hệ thống quản trị nội bộ cho Hội Thánh *
 | [`docs/testing/`](docs/testing/)                                                       | Cho tester: đặc tả chức năng, hướng dẫn test, bộ test case Excel             |
 | [`docs/guides/public-content.md`](docs/guides/public-content.md)                       | Trang công khai hiện nay ("Coming soon"), checklist ra mắt trang thật        |
 | [`docs/guides/nhap-danh-sach-tin-huu.md`](docs/guides/nhap-danh-sach-tin-huu.md)       | Nhập và cập nhật danh sách tín hữu từ Excel                                  |
-| [`docs/guides/finance/huong-dan-thu-quy.md`](docs/guides/finance/huong-dan-thu-quy.md) | Hướng dẫn thủ quỹ                                                            |
 | [`fake-data/README.md`](fake-data/README.md)                                           | Tài khoản thử và dữ liệu giả                                                 |
 | [`CLAUDE.md`](CLAUDE.md)                                                               | Quy tắc làm việc trong repo, cho người và AI agent (bản cho Cursor, Antigravity... ở `AGENTS.md`, sinh bởi `pnpm ai:sync`) |
 | [`docs/reports/`](docs/reports/)                                                       | Báo cáo công việc hằng ngày                                                  |
@@ -44,8 +43,8 @@ Menu quản trị có 6 phần, mỗi phần thu gọn được; phần chứa t
 
 | Phần           | Mục                                                                                     |
 | -------------- | --------------------------------------------------------------------------------------- |
-| **Dashboard**  | Số liệu tổng quan, số dư quỹ, việc cần xử lý; Lịch                                      |
-| **Management** | Tín hữu, Ban lãnh đạo, Quỹ (tổng quan và chi tiết từng quỹ, báo cáo, cài đặt), Ban ngành, Chương trình (khung chương trình, công việc, xem và xuất ảnh/PDF), Nhóm nhỏ, Tài liệu |
+| **Dashboard**  | Số liệu tổng quan, việc cần xử lý; Lịch                                      |
+| **Management** | Tín hữu, Ban lãnh đạo, Tài chính (file báo cáo theo tháng), Ban ngành, Chương trình (khung chương trình, công việc, xem và xuất ảnh/PDF), Nhóm nhỏ, Tài liệu |
 | **Operation**  | Bài viết, Mục vụ, Tài nguyên (bài giảng, sách); nội dung trang công khai: Trang chủ, Giới thiệu, Đến thăm, Liên hệ, Sự kiện |
 | **Invoice**    | Đề nghị chi: tạo, duyệt, chi                                                             |
 | **Functions**  | Vai trò trong Hội Thánh, Danh sách ban ngành, Loại tài liệu, Loại chương trình          |
@@ -61,10 +60,10 @@ Quyền = **một chức vụ** + các **trách nhiệm** (System admin, Sub-adm
 | ----------------------------------------------------------------------------- | ----------------------------------------------------- |
 | Xem tín hữu, nhóm, chương trình, tài chính; gửi đề nghị chi; quản lý nội dung   | Mọi người dùng trang quản trị                         |
 | Thêm, sửa tín hữu, ban ngành, nhóm nhỏ, chương trình, tài liệu                 | Head Unit, Core Team Leader, Core Team, System admin  |
-| Ghi sổ, cài đặt quỹ, duyệt và chi đề nghị (không tự duyệt đề nghị của mình)   | Head Unit, Core Team Leader, Core Team, System admin  |
+| Tải báo cáo tài chính, duyệt và đánh dấu đã chi đề nghị (không tự duyệt đề nghị của mình)   | Head Unit, Core Team Leader, Core Team, System admin  |
 | Mời, sửa quyền, xóa người dùng; gắn tài khoản với hồ sơ                        | System admin, Sub-admin (trừ tài khoản System admin)  |
 
-Dữ liệu tài chính **không bao giờ bị xóa**: hủy kèm lý do, hoặc ngưng dùng.
+Đề nghị chi **không bao giờ bị xóa**: hủy, từ chối kèm lý do, hoặc đánh dấu đã chi.
 
 ## Công nghệ
 
@@ -101,7 +100,7 @@ Dữ liệu tài chính **không bao giờ bị xóa**: hủy kèm lý do, hoặ
 ├── fake-data/                       # nơi duy nhất chứa dữ liệu giả
 ├── docs/
 │   ├── specs/                       # spec của dự án (nguồn chính)
-│   ├── guides/                      # phát triển, deploy, staging, nội dung, thủ quỹ
+│   ├── guides/                      # phát triển, deploy, staging, nội dung
 │   ├── ui-ux/                       # giao diện bằng chữ + Mermaid; index.html sinh bởi pnpm docs:ui
 │   ├── testing/                     # cho tester: đặc tả chức năng, test case Excel
 │   ├── church/                      # tài liệu công khai của Hội Thánh
@@ -192,7 +191,7 @@ Thông tin tôn giáo là dữ liệu cá nhân nhạy cảm theo luật Việt 
 
 - RLS bật trên mọi bảng; quyền được kiểm tra lại ở server, không chỉ ẩn giao diện.
 - Khóa secret của Supabase chỉ dùng ở server, không bao giờ ở biến `NEXT_PUBLIC_`.
-- Mọi thêm, sửa, xóa trên dữ liệu thành viên và quỹ được ghi vào nhật ký (`audit_log`).
+- Mọi thêm, sửa, xóa trên dữ liệu thành viên và tài chính được ghi vào nhật ký (`audit_log`).
 - Không có dữ liệu thật trong repo; dữ liệu giả không bao giờ được nạp vào production (`pnpm check:no-fake-data`).
 - Không đăng ký công khai: chỉ email được mời mới đăng nhập được.
 

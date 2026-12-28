@@ -134,28 +134,25 @@ export async function reviewRequest(
         : { ok: true };
 }
 
-/** Someone with finance.record pays an approved request: an expense in the ledger, linked to it. */
+/** Someone with finance.manage marks an approved request as paid: how much, and which day. */
 export async function payRequest(
     id: string,
     input: PayRequestInput,
     version: number,
-): Promise<FinanceResult<string>> {
-    await requirePermission("finance.record");
+): Promise<FinanceResult> {
+    await requirePermission("finance.manage");
     if (!isUuid(id)) return { ok: false, error: "notFound" };
     const parsed = payRequestSchema.safeParse(input);
     if (!parsed.success) return { ok: false, error: "invalid" };
     const v = parsed.data;
     const supabase = await createClient();
-    const { data, error } = await supabase.rpc("pay_expense_request", {
+    const { error } = await supabase.rpc("pay_expense_request", {
         p_id: id,
-        p_fund_id: v.fundId,
-        p_account_id: v.accountId,
         p_amount: v.amount,
-        p_occurred_on: v.occurredOn,
-        p_note: v.note,
+        p_paid_on: v.paidOn,
         p_version: version,
-        p_category_id: v.categoryId || (null as unknown as string),
     });
-    if (error) return failure(error.code, error.message, "Pay request");
-    return { ok: true, value: data };
+    return error
+        ? failure(error.code, error.message, "Pay request")
+        : { ok: true };
 }

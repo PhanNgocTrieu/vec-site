@@ -11,7 +11,6 @@ Bố cục từ trên xuống:
 3. **Thao tác nhanh**: Thêm người (ai sửa được tín hữu), Mời người dùng (Quản trị hệ thống, Quản trị viên phụ), Thông tin cá nhân (mọi người).
 4. **Chờ duyệt**: số đề nghị chi đang chờ → Đề nghị chi.
 5. **Chương trình sắp tới**: đang diễn ra hoặc bắt đầu trong 2 tháng tới, gần nhất trước, có trạng thái; cuộn khi nhiều; bấm mở chương trình.
-6. **Quỹ**: số dư từng quỹ, thu/chi tháng này, biểu đồ thu chi 6 tháng.
 
 ```mermaid
 flowchart LR
@@ -19,7 +18,6 @@ flowchart LR
     D --> Q["Thao tác nhanh"] --> P["Thêm người / Mời người dùng / Thông tin cá nhân"]
     D --> W["Chờ duyệt"] --> I["Đề nghị chi"]
     D --> U["Chương trình sắp tới"] --> PR["Trang chương trình"]
-    D --> F["Quỹ"] --> FI["Tài chính"]
 ```
 
 ## Lịch (`/admin/calendar`)

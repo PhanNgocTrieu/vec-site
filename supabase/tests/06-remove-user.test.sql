@@ -1,7 +1,7 @@
 -- Settings → Users: removing a user (spec-structure.md 3.6, decision 9.5). Only System admin
 -- removes; the Auth account goes, records they made stay with no author.
 -- Accounts: pastoral …01, leader …03 (asked for expense requests, linked to Lê Hoàng Long),
--- treasurer …05 (recorded and voided seed transactions), sysadmin …09.
+-- treasurer …05 (paid a seed expense request), sysadmin …09.
 begin;
 select plan(13);
 
@@ -10,8 +10,7 @@ create function pg_temp.act_as(id text) returns void language sql as $$
 $$;
 
 create temporary table before_counts as
-select (select count(*) from public.finance_transactions) as transactions,
-       (select count(*) from public.expense_requests) as requests;
+select (select count(*) from public.expense_requests) as requests;
 grant select on before_counts to authenticated;
 
 set local role authenticated;
@@ -31,7 +30,7 @@ select throws_ok(
 
 select lives_ok(
     $$select public.remove_user('aaaaaaaa-0000-4000-8000-000000000005')$$,
-    'System admin removes someone who recorded and voided transactions');
+    'System admin removes someone who paid an expense request');
 select lives_ok(
     $$select public.remove_user('aaaaaaaa-0000-4000-8000-000000000003')$$,
     'System admin removes someone who asked for expense requests');
@@ -45,12 +44,12 @@ select is((select count(*)::int from public.profiles
 select is((select count(*)::int from auth.users
            where id in ('aaaaaaaa-0000-4000-8000-000000000005', 'aaaaaaaa-0000-4000-8000-000000000003')),
           0, 'their Auth accounts are gone (they cannot sign in)');
-select is((select count(*) from public.finance_transactions), (select transactions from before_counts),
-          'every transaction stays');
+select is((select count(*) from public.expense_requests), (select requests from before_counts),
+          'every expense request stays');
 select is(
-    (select row(voided_at is not null, voided_by, created_by)::text from public.finance_transactions
-      where void_reason = 'Nhập trùng với khoản ngày 10/11.'),
-    row(true, null::uuid, null::uuid)::text, 'a voided transaction stays voided, with no author');
+    (select row(status, paid_amount, paid_by)::text from public.expense_requests
+      where id = 'eeeeeeee-0000-4000-8000-000000000604'),
+    row('paid', 1200000, null::uuid)::text, 'a paid request stays paid, with no payer');
 select is(
     (select row(status, requested_by)::text from public.expense_requests
       where id = 'eeeeeeee-0000-4000-8000-000000000601'),
