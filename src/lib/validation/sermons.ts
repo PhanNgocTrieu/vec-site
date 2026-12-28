@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 export const SERMON_MAX = {
+    opening_prayer: 200,
     worship_leader: 200,
     preacher: 120,
     interpreter: 120,
@@ -12,6 +13,7 @@ export type SermonField = keyof typeof SERMON_MAX;
 
 /** The columns of the schedule, in order. */
 export const SCHEDULE_FIELDS = [
+    "opening_prayer",
     "worship_leader",
     "preacher",
     "interpreter",

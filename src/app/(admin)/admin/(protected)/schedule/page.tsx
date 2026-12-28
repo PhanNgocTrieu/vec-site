@@ -26,8 +26,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /**
  * Management → Schedule (spec 3.2, decision 74): every Sunday of a month, who is responsible
- * for what (worship leader, preacher, interpreter, logistics, welcoming). sermons.view reads, sermons.manage
- * types straight into the list.
+ * for what (opening prayer, worship leader, preacher, interpreter, logistics, welcoming).
+ * sermons.view reads, sermons.manage types straight into the list.
  */
 export default async function SchedulePage({
     searchParams,
@@ -47,7 +47,7 @@ export default async function SchedulePage({
         supabase
             .from("sermon_schedule")
             .select(
-                "sunday, worship_leader, preacher, interpreter, logistics, welcoming",
+                "sunday, opening_prayer, worship_leader, preacher, interpreter, logistics, welcoming",
             )
             .in("sunday", sundays),
         canManage
@@ -76,6 +76,7 @@ export default async function SchedulePage({
                 day: "numeric",
                 month: "numeric",
             }),
+            opening_prayer: found?.opening_prayer ?? "",
             worship_leader: found?.worship_leader ?? "",
             preacher: found?.preacher ?? "",
             interpreter: found?.interpreter ?? "",
