@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SlideMark } from "@/components/admin/TabMotion";
+import { TabPanel } from "@/components/admin/TabPanel";
 import { Suspense } from "react";
 import {
     ChevronLeft,
@@ -157,7 +159,11 @@ export default async function PlansPage({
         />
     );
     const tabs = (
-        <nav aria-label={t("tabs.label")} className="border-line border-b">
+        <nav
+            aria-label={t("tabs.label")}
+            data-slide-group
+            className="border-line border-b"
+        >
             <ul className="flex gap-1">
                 {(["overview", "list"] as const).map((id) => (
                     <li key={id}>
@@ -169,13 +175,16 @@ export default async function PlansPage({
                             }
                             aria-current={id === tab ? "page" : undefined}
                             className={cn(
-                                "focus-visible:ring-ring -mb-px block rounded-t-md border-b-2 px-4 py-2.5 text-sm font-medium transition-colors duration-(--motion-base) outline-none focus-visible:ring-2",
+                                "focus-visible:ring-ring relative -mb-px block rounded-t-md border-b-2 border-transparent px-4 py-2.5 text-sm font-medium transition-colors duration-(--motion-base) outline-none focus-visible:ring-2",
                                 id === tab
-                                    ? "border-gold text-heading"
-                                    : "text-ink-muted hover:text-heading border-transparent",
+                                    ? "text-heading"
+                                    : "text-ink-muted hover:text-heading",
                             )}
                         >
                             {t(`tabs.${id}`)}
+                            {id === tab && (
+                                <SlideMark className="bg-gold -bottom-0.5 left-0 h-0.5 w-full" />
+                            )}
                         </Link>
                     </li>
                 ))}
@@ -481,15 +490,6 @@ export default async function PlansPage({
                     }
                 />
             </TabPanel>
-        </div>
-    );
-}
-
-/** What a tab shows: fades in when the tab changes (each tab has its own key). */
-function TabPanel({ children }: { children: React.ReactNode }) {
-    return (
-        <div className="animate-in fade-in-0 flex flex-col gap-6 duration-(--motion-slow) ease-out">
-            {children}
         </div>
     );
 }

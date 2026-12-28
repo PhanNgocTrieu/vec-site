@@ -42,7 +42,8 @@ Nhẹ và ngắn (dưới 1/4 giây), chỉ để người dùng thấy việc g
 | Popup, hộp hỏi lại, menu, ô chọn ngày | hiện dần và lớn nhẹ từ nút vừa bấm (popup ở giữa màn hình); đóng nhanh hơn mở |
 | Dòng mới trong danh sách | hiện dần vào chỗ của nó |
 | Dòng đang bị xóa | mờ đi trong lúc xóa rồi biến mất; nếu không xóa được thì hiện rõ lại kèm lý do |
-| Chuyển tab (Chương trình, Tài nguyên…) | màu tab đổi dần, nội dung mới hiện dần |
+| Chuyển tab (Chương trình, Tài nguyên, Tài liệu, nhóm hiện có / đã lưu trữ) | vệt màu trượt từ tab cũ sang tab mới, nội dung mới hiện dần |
+| Chuyển trang ở menu bên trái | ô đánh dấu trượt sang mục mới, trang mới hiện dần; trang tải nhanh thì không nháy khung chờ |
 | Mở một mục của menu bên trái | danh sách mở ra từ từ; gấp lại thì ngay lập tức |
 | Thông báo xong | trượt lên khi hiện, trượt xuống và mờ dần khi tắt |
 

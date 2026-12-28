@@ -177,6 +177,17 @@
         interpolate-size: allow-keywords;
         animation: unfold var(--motion-base) var(--motion-ease);
     }
+    /* The mark of the current tab or menu entry (SlideMark), moving from the last one. */
+    [data-sliding] {
+        animation: slide-from var(--motion-slow) var(--motion-ease);
+    }
+}
+@keyframes slide-from {
+    from {
+        translate: var(--slide-x) var(--slide-y);
+        width: var(--slide-width);
+        height: var(--slide-height);
+    }
 }
 @keyframes row-in {
     from {

@@ -1,3 +1,5 @@
+import { SlideMark } from "@/components/admin/TabMotion";
+import { TabPanel } from "@/components/admin/TabPanel";
 import { InitialsAvatar } from "@/components/ui/initials-avatar";
 import { getLocale, getTranslations } from "next-intl/server";
 import { PageHeader } from "@/components/admin/PageHeader";
@@ -89,12 +91,15 @@ export async function GroupList({
             href={href}
             aria-current={active ? "page" : undefined}
             className={cn(
-                "rounded-full border px-4 py-2 text-sm font-medium transition-colors",
+                "relative isolate rounded-full border px-4 py-2 text-sm font-medium transition-colors",
                 active
-                    ? "bg-primary text-primary-foreground border-transparent"
+                    ? "text-primary-foreground border-transparent"
                     : "border-line bg-surface hover:bg-surface-muted",
             )}
         >
+            {active && (
+                <SlideMark className="bg-primary -inset-px -z-10 h-[calc(100%+2px)] w-[calc(100%+2px)] rounded-full" />
+            )}
             {label}
         </Link>
     );
@@ -137,53 +142,59 @@ export async function GroupList({
                 </p>
             )}
 
-            <nav aria-label={t("filter")} className="flex flex-wrap gap-2">
+            <nav
+                data-slide-group
+                aria-label={t("filter")}
+                className="flex flex-wrap gap-2"
+            >
                 {pill(path, !showArchived, t("showCurrent"))}
                 {pill(`${path}?archived=1`, showArchived, t("showArchived"))}
             </nav>
 
-            {groups.length === 0 ? (
-                <div className="border-line bg-surface rounded-card border">
-                    <EmptyState icon={UsersRound} title={t("empty")} />
-                </div>
-            ) : !showArchived ? (
-                <FreshForm>
-                    <GroupTable
-                        title={t(`listTitle.${kind}`)}
-                        groups={groups}
-                        canManage={canManage}
-                        linkProfiles={can(user, "members.view")}
-                    />
-                </FreshForm>
-            ) : (
-                <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-                    {groups.map((g) => (
-                        <li
-                            key={g.id}
-                            data-group
-                            className="border-line bg-surface shadow-card rounded-card flex flex-col gap-3 border p-4 text-sm transition-shadow hover:shadow-md"
-                        >
-                            <div className="flex items-start gap-3">
-                                <InitialsAvatar id={g.id} name={g.name} />
-                                <div className="flex min-w-0 flex-col">
-                                    <Link
-                                        href={`/admin/groups/${g.id}`}
-                                        data-group-name
-                                        className="text-heading font-semibold break-words underline-offset-4 hover:underline"
-                                    >
-                                        {g.name}
-                                    </Link>
-                                    <span className="text-ink-muted">
-                                        {t("memberCount", {
-                                            count: g.members.length,
-                                        })}
-                                    </span>
+            <TabPanel key={showArchived ? "archived" : "current"}>
+                {groups.length === 0 ? (
+                    <div className="border-line bg-surface rounded-card border">
+                        <EmptyState icon={UsersRound} title={t("empty")} />
+                    </div>
+                ) : !showArchived ? (
+                    <FreshForm>
+                        <GroupTable
+                            title={t(`listTitle.${kind}`)}
+                            groups={groups}
+                            canManage={canManage}
+                            linkProfiles={can(user, "members.view")}
+                        />
+                    </FreshForm>
+                ) : (
+                    <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                        {groups.map((g) => (
+                            <li
+                                key={g.id}
+                                data-group
+                                className="border-line bg-surface shadow-card rounded-card flex flex-col gap-3 border p-4 text-sm transition-shadow hover:shadow-md"
+                            >
+                                <div className="flex items-start gap-3">
+                                    <InitialsAvatar id={g.id} name={g.name} />
+                                    <div className="flex min-w-0 flex-col">
+                                        <Link
+                                            href={`/admin/groups/${g.id}`}
+                                            data-group-name
+                                            className="text-heading font-semibold break-words underline-offset-4 hover:underline"
+                                        >
+                                            {g.name}
+                                        </Link>
+                                        <span className="text-ink-muted">
+                                            {t("memberCount", {
+                                                count: g.members.length,
+                                            })}
+                                        </span>
+                                    </div>
                                 </div>
-                            </div>
-                        </li>
-                    ))}
-                </ul>
-            )}
+                            </li>
+                        ))}
+                    </ul>
+                )}
+            </TabPanel>
         </section>
     );
 }
