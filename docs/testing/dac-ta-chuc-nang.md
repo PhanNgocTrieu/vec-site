@@ -134,7 +134,7 @@ Mọi người dùng, mở bằng tên ở cuối menu hoặc thao tác nhanh tr
 
 Nơi **lưu file báo cáo tài chính theo tháng** (Quản lý → Tài chính). Hệ thống không ghi thu chi, không có quỹ.
 
-- Danh sách của **một năm**, tháng gần nhất ở trên; mũi tên để xem năm trước, năm sau. Tháng chưa có file ghi "Chưa có file."; tháng chưa tới không hiện.
+- Một danh sách chung, xếp theo **năm** rồi theo **tháng**, mới nhất ở trên. Chỉ hiện tháng đã có file.
 - Mỗi file: tiêu đề, ghi chú, loại và dung lượng, người tải lên, ngày giờ. Một tháng có thể có nhiều file.
 - **Tải lên** (nút **+**; Ban lãnh đạo, Quản trị hệ thống, Quản trị viên phụ): File (**PDF hoặc Excel**, tối đa 20 MB), Tháng, Năm, Tiêu đề (bắt buộc, lấy sẵn tên file), Ghi chú. File đổi đuôi (nội dung không phải PDF/Excel) bị từ chối.
 - **Tải về**: mọi người dùng admin; file giữ tên gốc.
@@ -233,4 +233,8 @@ Không ghi lỗi cho các phần sau:
 
 ## Lịch phân công (Quản lý → Schedule)
 
-Xem theo tháng tại `/admin/schedule`, mỗi Chúa Nhật một dòng, ngày tự sinh. Bảng **Phân công** (Responsibility): Chúa Nhật, Dẫn thờ phượng, Người giảng, Thông dịch, Hậu cần, Chào đón. Nút tháng trước, tháng này, tháng sau. Head Unit, Core Team Leader, Core Team, System admin và Sub-admin gõ thẳng vào ô, rời ô là lưu; các ô tên gõ tự do, ghi được nhiều tên, có gợi ý người trong Ban lãnh đạo. Leader và Staff chỉ xem.
+Xem theo tháng tại `/admin/schedule`, mỗi Chúa Nhật một dòng, ngày tự sinh. Bảng **Phân công** (Responsibility): Chúa Nhật, Cầu nguyện khai lễ, Dẫn thờ phượng, Người giảng, Thông dịch, Chào đón. Nút tháng trước, tháng này, tháng sau. Head Unit, Core Team Leader, Core Team, System admin và Sub-admin gõ thẳng vào ô, rời ô là lưu; các ô tên gõ tự do, ghi được nhiều tên, có gợi ý người trong Ban lãnh đạo. Leader và Staff chỉ xem.
+
+**Hậu cần** (ngay dưới bảng): 12 tháng của năm, mỗi tháng một nhóm nhỏ phụ trách, chọn từ danh sách nhóm nhỏ, chọn là lưu; có nút chuyển năm.
+
+**Thông báo** (dưới Hậu cần): mỗi Chúa Nhật của tháng một cột, mỗi thông báo một thẻ. Bấm thẻ để xem tiêu đề, ngày giờ, địa điểm, nội dung (giữ nguyên xuống dòng, tối đa 5000 ký tự) và ảnh. Người điền được lịch bấm **+** ở đầu cột để thêm (chỉ tiêu đề là bắt buộc), bấm **…** trên thẻ để sửa, chép, chuyển sang Chúa Nhật khác (kể cả Chúa Nhật đầu tháng sau) hoặc xoá, hoặc kéo thẻ sang cột khác bằng chuột. Bản chép là thẻ riêng. Leader và Staff chỉ xem. Không lên trang công khai.

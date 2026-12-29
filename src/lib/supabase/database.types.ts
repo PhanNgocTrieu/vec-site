@@ -1467,12 +1467,94 @@ export type Database = {
                     },
                 ];
             };
+            schedule_announcements: {
+                Row: {
+                    content: string | null;
+                    created_at: string;
+                    created_by: string | null;
+                    file_path: string | null;
+                    id: string;
+                    location: string | null;
+                    sunday: string;
+                    time_text: string | null;
+                    title: string;
+                    updated_at: string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    content?: string | null;
+                    created_at?: string;
+                    created_by?: string | null;
+                    file_path?: string | null;
+                    id?: string;
+                    location?: string | null;
+                    sunday: string;
+                    time_text?: string | null;
+                    title: string;
+                    updated_at?: string;
+                };
+                Update: {
+                    content?: string | null;
+                    created_at?: string;
+                    created_by?: string | null;
+                    file_path?: string | null;
+                    id?: string;
+                    location?: string | null;
+                    sunday?: string;
+                    time_text?: string | null;
+                    title?: string;
+                    updated_at?: string;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "schedule_announcements_created_by_fkey";
+                        columns: ["created_by"];
+                        isOneToOne: false;
+                        referencedRelation: "profiles";
+                        referencedColumns: ["id"];
+                    },
+                ];
+            };
+            schedule_logistics: {
+                Row: {
+                    created_at: string;
+                    group_id: string | null;
+                    month: string;
+                    person: string | null;
+                    updated_at: string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    created_at?: string;
+                    group_id?: string | null;
+                    month: string;
+                    person?: string | null;
+                    updated_at?: string;
+                };
+                Update: {
+                    created_at?: string;
+                    group_id?: string | null;
+                    month?: string;
+                    person?: string | null;
+                    updated_at?: string;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "schedule_logistics_group_id_fkey";
+                        columns: ["group_id"];
+                        isOneToOne: false;
+                        referencedRelation: "groups";
+                        referencedColumns: ["id"];
+                    },
+                ];
+            };
             sermon_schedule: {
                 Row: {
                     created_at: string;
                     id: string;
                     interpreter: string | null;
                     logistics: string | null;
+                    opening_prayer: string | null;
                     preacher: string | null;
                     scripture: string | null;
                     sunday: string;
@@ -1487,6 +1569,7 @@ export type Database = {
                     id?: string;
                     interpreter?: string | null;
                     logistics?: string | null;
+                    opening_prayer?: string | null;
                     preacher?: string | null;
                     scripture?: string | null;
                     sunday: string;
@@ -1500,6 +1583,7 @@ export type Database = {
                     id?: string;
                     interpreter?: string | null;
                     logistics?: string | null;
+                    opening_prayer?: string | null;
                     preacher?: string | null;
                     scripture?: string | null;
                     sunday?: string;

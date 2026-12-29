@@ -120,11 +120,51 @@ Mọi người dùng admin xem; ban lãnh đạo (và Quản trị hệ thống)
 ```
 Lịch phân công                             [‹] [Tháng này] [›]
 ┌ Phân công · Tháng 3 năm 2026 ────────────────────────────────┐
-│ Chúa Nhật │ Dẫn thờ phượng │ Người giảng │ Thông dịch │ Hậu cần │ Chào đón │
-│ CN, 1/3   │ …              │ …           │ …          │ …       │ …        │
+│ Chúa Nhật │ Cầu nguyện khai lễ │ Dẫn thờ phượng │ Người giảng │ Thông dịch │ Chào đón │
+│ CN, 1/3   │ …                   │ …              │ …           │ …          │ …       │
 └───────────────────────────────────────────────────────────────┘
 ```
 
 - Mỗi Chúa Nhật trong tháng một dòng, ngày tự sinh; ô trống hiện "-". Nút tháng ở đầu trang.
 - Gõ thẳng vào ô, rời ô (hoặc Enter) là lưu. Gõ tên bất kỳ, ghi được nhiều tên, có gợi ý người trong Ban lãnh đạo. Tên dài tự xuống dòng để hiện đủ.
 - Người chỉ xem thấy chữ, không có ô nhập. Điện thoại: mỗi Chúa Nhật xếp dọc, có nhãn.
+
+### Hậu cần (ngay dưới bảng phân công)
+
+```
+┌ Hậu cần · 2026 ───────────────────────────────── [‹] [›] ┐
+│ Tháng 1      │ Tháng 2      │ Tháng 3      │ Tháng 4      │
+│ [Nhóm… ▾]    │ [- ▾]        │ [- ▾]        │ [- ▾]        │
+│ Tháng 5      │ …                                          │
+└───────────────────────────────────────────────────────────┘
+```
+
+- 12 tháng của năm đang xem, mỗi tháng một nhóm nhỏ phụ trách. Chọn nhóm trong ô chọn là lưu ngay; "-" là chưa phân. Tên gõ từ trước hiện ở ô chọn cho đến khi chọn nhóm. [‹] [›] ở góc khung chuyển năm.
+- Máy tính 4 tháng một hàng, điện thoại mỗi tháng một dòng. Người chỉ xem thấy chữ.
+
+### Thông báo (dưới khung Hậu cần)
+
+```
+┌ Thông báo · Tháng 3 năm 2026 ─────────────────────────────┐
+│ CN, 1/3 [+]  │ CN, 8/3 [+]  │ CN, 15/3 [+] │ CN, 22/3 [+] │
+│ ⠿ Tiêu đề  … │ ⠿ Tiêu đề  … │              │              │
+│ ⠿ Tiêu đề  … │              │              │              │
+└───────────────────────────────────────────────────────────┘
+```
+
+- Mỗi Chúa Nhật một cột (4 hoặc 5 cột tùy tháng), điện thoại xếp dọc. Mỗi thông báo là một thẻ có tiêu đề; thẻ có ảnh thì thêm biểu tượng ảnh.
+- **Bấm vào thẻ**: popup hiện tiêu đề, ngày giờ, địa điểm, nội dung (giữ nguyên xuống dòng) và ảnh (chỉ mục nào có), kèm nút **Sửa**.
+- **[+]** ở đầu cột: popup thêm thẻ. Tiêu đề bắt buộc; ngày giờ (ghi chữ tự do), địa điểm, nội dung (ô nhiều dòng), ảnh không bắt buộc. Ảnh được thu nhỏ trước khi gửi.
+- **[…]** trên thẻ: Sửa, Chép sang tuần sau, Chép sang…, Chuyển sang… (chọn Chúa Nhật, có cả Chúa Nhật đầu tháng sau), Xóa (có hỏi lại).
+- **Kéo thả** thẻ sang cột khác bằng chuột; cột nhận thẻ đổi nền vàng nhạt. Điện thoại dùng **Chuyển sang…**.
+- Người chỉ xem: bấm xem được thẻ, không có [+], […] và không kéo được.
+
+```mermaid
+flowchart LR
+    A[Schedule: các cột Chúa Nhật] -->|bấm thẻ| B[Popup nội dung]
+    B -->|Sửa| C[Popup biểu mẫu]
+    A -->|+| C
+    C -->|Lưu| A
+    A -->|"… Chép / Chuyển, hoặc kéo thả"| D[Thẻ ở Chúa Nhật khác]
+    A -->|"… Xóa, xác nhận"| E[Thẻ bị xóa]
+```

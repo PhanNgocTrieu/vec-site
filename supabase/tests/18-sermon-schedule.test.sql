@@ -13,7 +13,7 @@ select lives_ok(
     $$insert into public.sermon_schedule (sunday, title) values ('2045-01-01', 'Fake title')$$,
     'Core Team fills a Sunday');
 select lives_ok(
-    $$update public.sermon_schedule set worship_leader = 'Fake Singer', preacher = 'Fake preacher', logistics = 'Fake One, Fake Two', welcoming = 'Fake Greeter' where sunday = '2045-01-01'$$,
+    $$update public.sermon_schedule set opening_prayer = 'Fake Prayer', worship_leader = 'Fake Singer', preacher = 'Fake preacher', logistics = 'Fake One, Fake Two', welcoming = 'Fake Greeter' where sunday = '2045-01-01'$$,
     'and changes it');
 select throws_ok(
     $$insert into public.sermon_schedule (sunday) values ('2045-01-02')$$,
@@ -35,8 +35,8 @@ select is(
     'Fake title', 'Staff cannot change');
 update public.sermon_schedule set welcoming = 'Changed' where sunday = '2045-01-01';
 select is(
-    (select concat_ws('|', worship_leader, logistics, welcoming) from public.sermon_schedule where sunday = '2045-01-01'),
-    'Fake Singer|Fake One, Fake Two|Fake Greeter', 'Staff read the worship leader, logistics and welcoming, and cannot change them');
+    (select concat_ws('|', opening_prayer, worship_leader, logistics, welcoming) from public.sermon_schedule where sunday = '2045-01-01'),
+    'Fake Prayer|Fake Singer|Fake One, Fake Two|Fake Greeter', 'Staff read the opening prayer, worship leader, logistics and welcoming, and cannot change them');
 reset role;
 select throws_ok(
     $$update public.sermon_schedule set logistics = repeat('x', 201) where sunday = '2045-01-01'$$,

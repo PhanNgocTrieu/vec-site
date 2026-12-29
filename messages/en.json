@@ -673,12 +673,8 @@
             "title": "Finance",
             "intro": "Finance reports as files, month by month. Upload a report with the + button.",
             "introReadOnly": "Finance reports as files, month by month.",
-            "listTitle": "Reports of {year}",
-            "yearNav": "Year",
-            "previousYear": "Go to {year}",
-            "nextYear": "Go to {year}",
-            "noFile": "No file yet.",
-            "noneYet": "No report for this year yet.",
+            "listTitle": "Reports",
+            "noneYet": "No report has been uploaded yet.",
             "add": "Upload a report",
             "edit": "Edit the report",
             "editLabel": "Edit {title}",
@@ -1640,10 +1636,10 @@
         "cellLabel": "{field}, {day}",
         "fields": {
             "sunday": "Sunday date",
+            "opening_prayer": "Opening prayer",
             "worship_leader": "Worship leader",
             "preacher": "Preacher",
             "interpreter": "Interpreter",
-            "logistics": "Logistics",
             "welcoming": "Welcoming"
         },
         "errors": {
@@ -1651,7 +1647,59 @@
             "invalid": "Something was not valid.",
             "failed": "Could not save. Try again."
         },
-        "tableTitle": "Responsibility · {month}"
+        "tableTitle": "Responsibility · {month}",
+        "announcements": {
+            "title": "Announcements · {month}",
+            "add": "Add announcement",
+            "edit": "Edit",
+            "onDay": "{action}, {day}",
+            "close": "Close",
+            "cancel": "Cancel",
+            "save": "Save",
+            "actions": "Actions for {title}",
+            "copyNext": "Copy to next week",
+            "copyTo": "Copy to…",
+            "moveTo": "Move to…",
+            "removeImage": "Remove image",
+            "timeHint": "As you would say it: Sat 15/3, 19:00.",
+            "fields": {
+                "title": "Title",
+                "time": "Date and time (optional)",
+                "location": "Location (optional)",
+                "content": "Content (optional)",
+                "image": "Image (optional)"
+            },
+            "view": {
+                "time": "Date and time",
+                "location": "Location"
+            },
+            "delete": {
+                "button": "Delete",
+                "title": "Delete “{title}”?",
+                "text": "The card of {day} will be deleted for everyone. Its copies on other Sundays stay."
+            },
+            "done": {
+                "saved": "Announcement saved.",
+                "copied": "Announcement copied.",
+                "moved": "Announcement moved.",
+                "deleted": "Announcement deleted."
+            },
+            "errors": {
+                "titleRequired": "Enter a title.",
+                "tooLong": "This is too long.",
+                "invalid": "Something was not valid.",
+                "badImage": "This image could not be read. Choose another file.",
+                "notFound": "This announcement is no longer there. Reload the page.",
+                "failed": "Could not save. Try again."
+            }
+        },
+        "logistics": {
+            "title": "Logistics · {year}",
+            "years": "Choose the year",
+            "previous": "Previous year",
+            "next": "Next year",
+            "cellLabel": "Logistics, {month}"
+        }
     },
     "OrgChart": {
         "title": "Org chart",

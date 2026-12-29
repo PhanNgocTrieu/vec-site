@@ -673,12 +673,8 @@
             "title": "Tài chính",
             "intro": "Báo cáo tài chính dạng file, lưu theo tháng. Bấm nút + để tải báo cáo lên.",
             "introReadOnly": "Báo cáo tài chính dạng file, lưu theo tháng.",
-            "listTitle": "Báo cáo năm {year}",
-            "yearNav": "Năm",
-            "previousYear": "Xem năm {year}",
-            "nextYear": "Xem năm {year}",
-            "noFile": "Chưa có file.",
-            "noneYet": "Năm này chưa có báo cáo nào.",
+            "listTitle": "Danh sách báo cáo",
+            "noneYet": "Chưa có báo cáo nào.",
             "add": "Tải báo cáo lên",
             "edit": "Sửa báo cáo",
             "editLabel": "Sửa {title}",
@@ -1640,10 +1636,10 @@
         "cellLabel": "{field}, {day}",
         "fields": {
             "sunday": "Chúa Nhật",
+            "opening_prayer": "Cầu nguyện khai lễ",
             "worship_leader": "Dẫn thờ phượng",
             "preacher": "Người giảng",
             "interpreter": "Thông dịch",
-            "logistics": "Hậu cần",
             "welcoming": "Chào đón"
         },
         "errors": {
@@ -1651,7 +1647,59 @@
             "invalid": "Thông tin chưa hợp lệ.",
             "failed": "Không lưu được. Hãy thử lại."
         },
-        "tableTitle": "Phân công · {month}"
+        "tableTitle": "Phân công · {month}",
+        "announcements": {
+            "title": "Thông báo · {month}",
+            "add": "Thêm thông báo",
+            "edit": "Sửa",
+            "onDay": "{action}, {day}",
+            "close": "Đóng",
+            "cancel": "Huỷ",
+            "save": "Lưu",
+            "actions": "Thao tác với {title}",
+            "copyNext": "Chép sang tuần sau",
+            "copyTo": "Chép sang…",
+            "moveTo": "Chuyển sang…",
+            "removeImage": "Bỏ ảnh",
+            "timeHint": "Ghi như khi nói: Thứ Bảy 15/3, 19:00.",
+            "fields": {
+                "title": "Tiêu đề",
+                "time": "Ngày giờ (không bắt buộc)",
+                "location": "Địa điểm (không bắt buộc)",
+                "content": "Nội dung (không bắt buộc)",
+                "image": "Ảnh (không bắt buộc)"
+            },
+            "view": {
+                "time": "Ngày giờ",
+                "location": "Địa điểm"
+            },
+            "delete": {
+                "button": "Xoá",
+                "title": "Xoá “{title}”?",
+                "text": "Thẻ của {day} sẽ bị xoá với tất cả mọi người. Bản chép ở các Chúa Nhật khác vẫn còn."
+            },
+            "done": {
+                "saved": "Đã lưu thông báo.",
+                "copied": "Đã chép thông báo.",
+                "moved": "Đã chuyển thông báo.",
+                "deleted": "Đã xoá thông báo."
+            },
+            "errors": {
+                "titleRequired": "Nhập tiêu đề.",
+                "tooLong": "Nội dung quá dài.",
+                "invalid": "Thông tin chưa hợp lệ.",
+                "badImage": "Không đọc được ảnh này. Hãy chọn file khác.",
+                "notFound": "Thông báo này không còn nữa. Hãy tải lại trang.",
+                "failed": "Không lưu được. Hãy thử lại."
+            }
+        },
+        "logistics": {
+            "title": "Hậu cần · {year}",
+            "years": "Chọn năm",
+            "previous": "Năm trước",
+            "next": "Năm sau",
+            "cellLabel": "Hậu cần, {month}"
+        }
     },
     "OrgChart": {
         "title": "Sơ đồ tổ chức",

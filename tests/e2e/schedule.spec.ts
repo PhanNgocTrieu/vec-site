@@ -15,7 +15,7 @@ test("the schedule lists who does what each Sunday of a month, and is typed into
     const month = testInfo.project.name === "desktop" ? "2041-09" : "2041-12";
     const sundays = () =>
         queryLocal<{ row: string }>(
-            `select concat_ws('|', sunday, worship_leader, preacher, interpreter, logistics, welcoming) as row
+            `select concat_ws('|', sunday, opening_prayer, worship_leader, preacher, interpreter, welcoming) as row
              from public.sermon_schedule where to_char(sunday, 'YYYY-MM') = '${month}'
              order by sunday`,
         ).map((r) => r.row);
@@ -37,10 +37,10 @@ test("the schedule lists who does what each Sunday of a month, and is typed into
         const day = `${month}-01`;
         // The columns in the order the owner gave.
         const typed = {
+            "Cầu nguyện khai lễ": "Fake Prayer",
             "Dẫn thờ phượng": "Fake Singer",
             "Người giảng": "Fake Guest",
             "Thông dịch": "Fake Interpreter",
-            "Hậu cần": "Fake One, Fake Two",
             "Chào đón": "Fake Greeter",
         };
         const cells = rows.first().getByRole("combobox");
@@ -55,10 +55,10 @@ test("the schedule lists who does what each Sunday of a month, and is typed into
         await expect
             .poll(sundays)
             .toEqual([
-                `${day}|Fake Singer|Fake Guest|Fake Interpreter|Fake One, Fake Two|Fake Greeter`,
+                `${day}|Fake Prayer|Fake Singer|Fake Guest|Fake Interpreter|Fake Greeter`,
             ]);
         await page.reload();
-        await expect(cells.nth(3)).toHaveValue("Fake One, Fake Two");
+        await expect(cells.nth(4)).toHaveValue("Fake Greeter");
 
         // Staff read it, with nothing to type into.
         await context.clearCookies();
