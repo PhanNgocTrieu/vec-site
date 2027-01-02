@@ -116,6 +116,18 @@ export const personSchema = z.object({
     consent: z.boolean(),
 });
 
+/** What the member list edits in its popup; the rest stays on the edit page. */
+export const quickPersonSchema = personSchema.pick({
+    fullName: true,
+    phone: true,
+    email: true,
+    faith: true,
+    activity: true,
+    faithful: true,
+    consent: true,
+});
+export type QuickPersonInput = z.input<typeof quickPersonSchema>;
+
 export type PersonInput = z.input<typeof personSchema>;
 export type PersonValues = z.output<typeof personSchema>;
 
@@ -147,17 +159,23 @@ export const emptyPerson = (): PersonInput => ({
     consent: true,
 });
 
+/** Columns the popup of the list writes (consent_on is decided by the action). */
+export const quickPersonColumns = (v: z.output<typeof quickPersonSchema>) => ({
+    full_name: v.fullName,
+    phone: v.phone || null,
+    email: v.email || null,
+    faith: v.faith as (typeof FAITHS)[number],
+    activity: v.activity,
+    faithful: v.faithful === "" ? null : v.faithful === "yes",
+});
+
 /** Columns of public.people written by the form (consent_on is decided by the action). */
 export const personColumns = (v: PersonValues) => ({
-    full_name: v.fullName,
+    ...quickPersonColumns(v),
     other_name: v.otherName || null,
     gender: v.gender || null,
     birth_date: v.birthDate || null,
-    phone: v.phone || null,
-    email: v.email || null,
     address: v.address || null,
-    faith: v.faith as (typeof FAITHS)[number],
-    activity: v.activity,
     note: v.note || null,
     ethnicity: v.ethnicity || null,
     baptism: v.baptism || null,
@@ -172,7 +190,6 @@ export const personColumns = (v: PersonValues) => ({
     occupation: v.occupation || null,
     joined_on: v.joinedOn || null,
     former_church: v.formerChurch || null,
-    faithful: v.faithful === "" ? null : v.faithful === "yes",
 });
 
 export const MILESTONE_MAX = 300;

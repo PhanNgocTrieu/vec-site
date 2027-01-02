@@ -11,6 +11,12 @@ const count = (id: string) =>
         `select count(*)::int as n from public.people where id = '${id}'`,
     )[0].n;
 
+/** "Delete" in the "…" menu of a row of the list. */
+async function askDelete(page: Page, name: string) {
+    await page.getByRole("button", { name: `Actions for ${name}` }).click();
+    await page.getByRole("menuitem", { name: "Delete" }).click();
+}
+
 async function confirm(page: Page, button: "Delete" | "Cancel") {
     await page
         .getByRole("alertdialog")
@@ -35,7 +41,7 @@ test("Core Team deletes members from the list and from the profile", async ({
     try {
         await signInAs(context, fakeUsers.pastoral, baseURL!);
         await page.goto(`/admin/people?q=${tag}`);
-        await page.getByRole("button", { name: `Delete ${one}` }).click();
+        await askDelete(page, one);
         await confirm(page, "Cancel");
         expect(count(first)).toBe(1);
         // While it is being deleted (held here for a moment), its row fades, no other row.
@@ -50,7 +56,7 @@ test("Core Team deletes members from the list and from the profile", async ({
                 .locator("tbody > tr, [data-row]")
                 .filter({ hasText: name, visible: true })
                 .evaluate((el) => Number(getComputedStyle(el).opacity));
-        await page.getByRole("button", { name: `Delete ${one}` }).click();
+        await askDelete(page, one);
         await confirm(page, "Delete");
         await expect.poll(() => opacity(one)).toBeLessThan(0.5);
         await expect.poll(() => opacity(two)).toBe(1);
@@ -103,6 +109,9 @@ test("a member with an admin account is kept, with the way out; Staff have no de
     for (const path of ["/admin/people", `/admin/people/${linked.id}`]) {
         await page.goto(path);
         await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+        await expect(
+            page.getByRole("button", { name: /^Actions for/ }),
+        ).toHaveCount(0);
         await expect(page.getByRole("button", { name: /^Delete/ })).toHaveCount(
             0,
         );

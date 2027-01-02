@@ -12,6 +12,7 @@ export function PersonCell({
     sub,
     href,
     nameProps,
+    size = "lg",
 }: {
     id: string;
     name: string;
@@ -19,10 +20,12 @@ export function PersonCell({
     href?: string;
     /** Extra attributes on the name (data hooks used by tests and scripts). */
     nameProps?: Record<`data-${string}`, string | boolean>;
+    /** "sm" for a list with low rows. */
+    size?: "sm" | "lg";
 }) {
     return (
         <span className="flex min-w-0 items-center gap-3">
-            <InitialsAvatar id={id} name={name} size="lg" />
+            <InitialsAvatar id={id} name={name} size={size} />
             <span className="flex min-w-0 flex-col">
                 {href ? (
                     <Link

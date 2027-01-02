@@ -473,6 +473,7 @@ Lưu ý thêm mục Documents bao gồm 2 cái:
 ### Chốt 2027-01-02
 
 84. **Trạng thái chương trình chọn tay** (thay phần "tự tính" ở quyết định 35): người quản lý (`plans.manage`) chọn To Do / In Progress / Done ngay ở danh sách hoặc trang chương trình, không phụ thuộc trạng thái task. **Done thì khóa**: không sửa thông tin, khung chương trình, task và subtask, kể cả PIC; database tự chặn. Muốn sửa lại thì đổi trạng thái về To Do hoặc In Progress. Vẫn xóa được chương trình đã Done. Chương trình có sẵn giữ trạng thái đang hiện.
+85. **Members gọn hơn** (thay hàng chữ cái A–Z ở quyết định 63 và nút Xác nhận ở dòng của quyết định 64): tìm và lọc trên **một dòng**, bỏ A–Z; bấm tiêu đề cột để **sắp xếp**; bút chì ở mỗi dòng mở popup **sửa nhanh** các thông tin hay đổi; Mở hồ sơ, Xác nhận đồng ý và Xóa nằm trong nút **…** cuối dòng.
 
 ### Chốt 2026-12-24
 

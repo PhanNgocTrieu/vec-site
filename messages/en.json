@@ -288,7 +288,6 @@
         "count": "{count, plural, =0 {No one} one {# person} other {# people}}",
         "search": "Search",
         "searchPlaceholder": "Name, phone or email (accents optional)",
-        "all": "All",
         "clear": "Clear filters",
         "activityAll": "Everyone",
         "filters": {
@@ -471,15 +470,9 @@
             "faithfulYes": "Yes",
             "faithfulNo": "No",
             "consentYes": "Confirmed",
-            "consentNo": "Not confirmed",
-            "confirm": "Confirm",
-            "confirmLabel": "Confirm consent: {name}"
+            "consentNo": "Not confirmed"
         },
         "filterButton": "{count, plural, =0 {Filters} other {Filters (#)}}",
-        "letters": {
-            "label": "By first letter",
-            "hint": "The letter is the first one of the last word of the name (Nguyễn Văn An: A)."
-        },
         "sameEmail": {
             "title": "Some members share an email. Check whether someone was entered twice.",
             "hint": "People of one family may share an email: then there is nothing to do."
@@ -491,6 +484,15 @@
             "title": "Delete {name}?",
             "text": "Their record, milestones, groups and place in the Leader team are deleted for good. Tasks they are PIC of have no PIC any more. Donations stay in the funds, without the donor's name.",
             "hasAccount": "This record is linked to an admin account, so it was not deleted. If the person has another record, open that one and link the account to it under “Admin account”. Otherwise remove the user first in Settings → Users."
+        },
+        "sortBy": "Sort by {column}",
+        "quick": {
+            "actions": "Actions for {name}",
+            "open": "Open the profile",
+            "confirm": "Confirm consent",
+            "full": "Edit all details",
+            "close": "Close",
+            "consent": "Agreed to give their details to the church"
         }
     },
     "PersonPicker": {

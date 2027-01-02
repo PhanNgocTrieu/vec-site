@@ -5,9 +5,12 @@ import { requirePermission } from "@/lib/auth/permissions";
 import { createClient } from "@/lib/supabase/server";
 import {
     personColumns,
+    quickPersonColumns,
     personSchema,
+    quickPersonSchema,
     todayIso,
     type PersonInput,
+    type QuickPersonInput,
 } from "@/lib/validation/person";
 
 export type Duplicate = {
@@ -101,8 +104,36 @@ export async function updatePerson(
         return { ok: false, error: "notFound" };
     const parsed = personSchema.safeParse(input);
     if (!parsed.success) return { ok: false, error: "invalid" };
-    const v = parsed.data;
+    return saveVersion(
+        id,
+        version,
+        personColumns(parsed.data),
+        parsed.data.consent,
+    );
+}
 
+/** Saves what the popup of the list shows (members.manage); the other details stay. */
+export async function updatePersonQuick(
+    id: string,
+    version: number,
+    input: QuickPersonInput,
+): Promise<PersonActionResult> {
+    await requirePermission("members.manage");
+    if (!isUuid(id) || !Number.isInteger(version))
+        return { ok: false, error: "notFound" };
+    const parsed = quickPersonSchema.safeParse(input);
+    if (!parsed.success) return { ok: false, error: "invalid" };
+    const v = parsed.data;
+    return saveVersion(id, version, quickPersonColumns(v), v.consent);
+}
+
+/** Writes the columns when nobody changed the person since `version`, else "stale". */
+async function saveVersion(
+    id: string,
+    version: number,
+    columns: Partial<ReturnType<typeof personColumns>>,
+    consent: boolean,
+): Promise<PersonActionResult> {
     const supabase = await createClient();
     const { data: current, error: readError } = await supabase
         .from("people")
@@ -116,9 +147,9 @@ export async function updatePerson(
     const { data, error } = await supabase
         .from("people")
         .update({
-            ...personColumns(v),
+            ...columns,
             // Keep the date consent was first recorded; untick clears it.
-            consent_on: v.consent ? (current.consent_on ?? todayIso()) : null,
+            consent_on: consent ? (current.consent_on ?? todayIso()) : null,
         })
         .eq("id", id)
         .eq("version", version)

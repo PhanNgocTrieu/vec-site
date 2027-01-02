@@ -106,8 +106,9 @@ Mọi người dùng, mở bằng tên ở cuối menu hoặc thao tác nhanh tr
 
 ### 4.4 Tín hữu (Quản lý)
 
-- Danh sách: Họ tên, Điện thoại, Email, Nhóm, **Trung tín** (Có / Không / —), **Đồng ý** (Đã xác nhận / Chưa xác nhận). **Tìm** theo tên, số điện thoại, email; **gõ không dấu cũng tìm được**. **Lọc**, chọn là áp dụng ngay: Nhóm, Đức tin (Tín hữu/Thân hữu), Sinh hoạt (Đang sinh hoạt/Đã chuyển đi/Đã qua đời), Giới tính, Đồng ý. **Hàng chữ cái A–Z**: theo chữ đầu của tên gọi (chữ cuối trong họ tên); chữ mờ là không có ai. Phân trang.
-- **Xác nhận** đồng ý ngay trên dòng chưa xác nhận (người sửa được tín hữu); bỏ xác nhận ở trang Sửa.
+- Danh sách: Họ tên, Điện thoại, Email, Nhóm, **Trung tín** (Có / Không / —), **Đồng ý** (Đã xác nhận / Chưa xác nhận). **Tìm** theo tên, số điện thoại, email; **gõ không dấu cũng tìm được**. **Lọc**, chọn là áp dụng ngay: Nhóm, Đức tin (Tín hữu/Thân hữu), Sinh hoạt (Đang sinh hoạt/Đã chuyển đi/Đã qua đời), Giới tính, Đồng ý. Máy tính: tìm và lọc trên một dòng. **Sắp xếp**: bấm tiêu đề cột, bấm lần nữa để đảo chiều; ô trống ở cuối. Phân trang.
+- **Sửa nhanh** (người sửa được tín hữu): bút chì ở mỗi dòng mở popup sửa Họ tên, Điện thoại, Email, Đức tin, Sinh hoạt, Trung tín, đồng ý. Nút **…** cuối dòng: Mở hồ sơ, Xác nhận đồng ý, Xóa.
+- **Xác nhận đồng ý** trong nút … của dòng chưa xác nhận (người sửa được tín hữu); bỏ xác nhận ở popup Sửa nhanh hoặc trang Sửa.
 - **Thêm người**: Họ tên (bắt buộc, ít nhất 2 ký tự), Tên gọi khác, Đức tin (bắt buộc), Sinh hoạt, Giới tính, Ngày sinh (không ở tương lai), Điện thoại (ít nhất 8 chữ số), Email, Địa chỉ, Ghi chú, ô xác nhận đồng ý cung cấp thông tin.
 - **Bố cục form** (2026-12-22): cùng 6 nhóm với hồ sơ: Thông tin cá nhân, Liên hệ, Địa chỉ, Đời sống hội thánh, Học vấn và công việc, Khác.
 - **Thông tin chi tiết** (thêm 2026-12-21, đều không bắt buộc): Dân tộc, Báp-têm (Đã/Chưa), Trung tín, Ngày tham gia Vision, Hội thánh trước đây, Hôn nhân (Độc thân/Đã kết hôn) và Ngày kết hôn, Thôn, Xã, Huyện, Tỉnh, Chuyên ngành, Trường, Nghề nghiệp. Ô chưa điền hiện dấu "-" trong hồ sơ.
@@ -118,7 +119,7 @@ Mọi người dùng, mở bằng tên ở cuối menu hoặc thao tác nhanh tr
 - Hai người cùng sửa một hồ sơ: người lưu sau được báo "Có người khác đã sửa hồ sơ này…", nội dung đã nhập vẫn còn.
 - Quản trị hệ thống: mục **Tài khoản admin** trong hồ sơ để gắn/gỡ một tài khoản admin vào người này. Gắn xong tài khoản lấy tên của người này; hồ sơ tạm tạo từ tài khoản (chỉ tên và email) mất đi. Gỡ thì tài khoản có lại một hồ sơ tạm.
 - **Xuất Excel** (người sửa được tín hữu): tải toàn bộ danh sách, không theo bộ lọc, cả người đã chuyển đi hay đã qua đời; không có ghi chú riêng. Người chỉ xem không có nút này.
-- **Xóa hồ sơ** (người sửa được tín hữu, mọi hồ sơ): thùng rác ở mỗi dòng danh sách hoặc nút **Xóa** trong hồ sơ, có hỏi lại. Mất theo: cột mốc, tên trong nhóm và Ban lãnh đạo, PIC của công việc. Hồ sơ đang gắn **tài khoản admin** thì không xóa được, có hướng dẫn.
+- **Xóa hồ sơ** (người sửa được tín hữu, mọi hồ sơ): mục **Xóa** trong nút … ở mỗi dòng danh sách hoặc nút **Xóa** trong hồ sơ, có hỏi lại. Mất theo: cột mốc, tên trong nhóm và Ban lãnh đạo, PIC của công việc. Hồ sơ đang gắn **tài khoản admin** thì không xóa được, có hướng dẫn.
 - **Cảnh báo chung email** (người quản lý): khi hai tín hữu trở lên có cùng email, đầu trang Tín hữu và trang hồ sơ của họ hiện khung vàng ghi email và tên từng người (bấm để mở) để xem có bị trùng không. Chỉ nhắc, không tự gộp hay xóa.
 
 ### 4.5 Ban lãnh đạo (Quản lý)

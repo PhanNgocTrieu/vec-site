@@ -1,4 +1,4 @@
-// People list filters. They live in the URL (?q=&faith=…&initial=&page=) so a filtered
+// People list filters. They live in the URL (?q=&faith=…&sort=&page=) so a filtered
 // list can be shared and the back button works. Unknown or malformed values are dropped.
 
 export const FAITHS = ["believer", "non_believer"] as const;
@@ -11,6 +11,17 @@ export const FAITHFULS = ["yes", "no"] as const;
 /** The activity filter: one activity, or "all" (default: active only). */
 export const ACTIVITY_FILTERS = [...ACTIVITIES, "all"] as const;
 
+/** The columns of the list; each one sorts it. */
+export const PEOPLE_SORTS = [
+    "name",
+    "phone",
+    "email",
+    "groups",
+    "faithful",
+    "consent",
+] as const;
+export type PeopleSort = (typeof PEOPLE_SORTS)[number];
+
 export const PEOPLE_PAGE_SIZE = 25;
 const MAX_QUERY = 100;
 
@@ -21,8 +32,9 @@ export type PeopleFilters = {
     gender?: (typeof GENDERS)[number];
     group?: string;
     unconfirmed?: true;
-    /** First letter of the given name (A-Z, no accents). */
-    initial?: string;
+    /** By name unless given. */
+    sort?: PeopleSort;
+    desc?: true;
     page?: number;
 };
 
@@ -45,7 +57,6 @@ export function parsePeopleFilters(
     const q = one(params.q)?.trim().slice(0, MAX_QUERY);
     const group = one(params.group);
     const page = Number(one(params.page));
-    const initial = one(params.initial)?.toUpperCase();
     const filters: PeopleFilters = {
         q: q || undefined,
         faith: pick(one(params.faith), FAITHS),
@@ -53,7 +64,8 @@ export function parsePeopleFilters(
         gender: pick(one(params.gender), GENDERS),
         group: group && known.groups.includes(group) ? group : undefined,
         unconfirmed: one(params.unconfirmed) === "1" ? true : undefined,
-        initial: /^[A-Z]$/.test(initial ?? "") ? initial : undefined,
+        sort: pick(one(params.sort), PEOPLE_SORTS),
+        desc: one(params.desc) === "1" ? true : undefined,
         page: Number.isInteger(page) && page > 1 ? page : undefined,
     };
     return Object.fromEntries(
@@ -61,9 +73,9 @@ export function parsePeopleFilters(
     ) as PeopleFilters;
 }
 
-/** Whether anything narrows the default list (paging does not). */
+/** Whether anything narrows the default list (paging and sorting do not). */
 export function hasPeopleFilters(f: PeopleFilters): boolean {
-    return Object.keys(f).some((k) => k !== "page");
+    return Object.keys(f).some((k) => !["page", "sort", "desc"].includes(k));
 }
 
 /** Arguments for public.search_people(). */
@@ -76,7 +88,8 @@ export function searchArgs(f: PeopleFilters) {
         gender: f.gender,
         group_id: f.group,
         unconfirmed: f.unconfirmed ?? false,
-        initial: f.initial,
+        sort: f.sort ?? "name",
+        descending: f.desc ?? false,
         page: f.page ?? 1,
         page_size: PEOPLE_PAGE_SIZE,
     };

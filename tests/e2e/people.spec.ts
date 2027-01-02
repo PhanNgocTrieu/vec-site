@@ -72,21 +72,6 @@ test("Staff search without accents and filter", async ({
             .filter({ hasText: "Nguyễn Văn An" }),
     ).toContainText("Son Tra group (fake) (Lead)");
 
-    // The A-Z bar narrows the search: given names (the last word) with B.
-    const letters = page.getByRole("navigation", { name: "By first letter" });
-    await letters.getByRole("link", { name: "B", exact: true }).click();
-    await expect(page).toHaveURL(/initial=B/);
-    await expect(names(page)).toContainText(["Nguyễn Văn Bình"]);
-    await expect(names(page).filter({ hasText: "Nguyễn Văn An" })).toHaveCount(
-        0,
-    );
-    // Letters without anyone are not links; "All" drops the letter and keeps the search.
-    await expect(
-        letters.getByRole("link", { name: "Z", exact: true }),
-    ).toHaveCount(0);
-    await letters.getByRole("link", { name: "All" }).click();
-    await expect(page).toHaveURL(/\?q=nguyen\+van$/);
-
     // A filter applies as soon as it is chosen; on phones the filters fold.
     await page.getByRole("searchbox", { name: "Search" }).fill("");
     await expect(page).toHaveURL(/\/admin\/people$/);
@@ -186,14 +171,17 @@ test("whoever edits members confirms consent from the list; others only read it"
         await context.clearCookies();
         await signInAs(context, fakeUsers.pastoral, baseURL!);
         await page.goto(url);
-        await row
-            .getByRole("button", { name: `Confirm consent: ${name}` })
-            .click();
+        const menu = row.getByRole("button", { name: `Actions for ${name}` });
+        const item = page.getByRole("menuitem", { name: "Confirm consent" });
+        await menu.click();
+        await item.click();
         await expect(row).not.toContainText("Not confirmed");
         await expect(row).toContainText("Confirmed");
+        await menu.click();
         await expect(
-            row.getByRole("button", { name: /^Confirm consent/ }),
-        ).toHaveCount(0);
+            page.getByRole("menuitem", { name: "Open the profile" }),
+        ).toBeVisible();
+        await expect(item).toHaveCount(0);
         const [saved] = queryLocal<{ ok: boolean }>(
             `select consent_on is not null as ok from public.people where full_name = '${name}'`,
         );
@@ -203,4 +191,90 @@ test("whoever edits members confirms consent from the list; others only read it"
             `delete from public.people where full_name = '${name}' returning id`,
         );
     }
+});
+
+test("a person is edited from the list in a popup, without leaving the list", async ({
+    page,
+    context,
+    baseURL,
+}, testInfo) => {
+    const tag = `${testInfo.project.name}${Date.now()}`;
+    const name = `Fake Quick ${tag}`;
+    const [{ id }] = queryLocal<{ id: string }>(
+        `insert into public.people (full_name, faith, occupation) values ('${name}', 'believer', 'Fake baker') returning id`,
+    );
+    const url = `/admin/people?q=${tag}`;
+    try {
+        await signInAs(context, fakeUsers.pastoral, baseURL!);
+        await page.goto(url);
+        const row = page.locator("[data-person]:visible");
+        const edit = row.getByRole("button", { name: `Edit ${name}` });
+        const dialog = page.getByRole("dialog");
+        await edit.click();
+        await dialog.getByLabel("Phone").fill("123");
+        await dialog.getByRole("button", { name: "Save" }).click();
+        await expect(dialog).toContainText("at least 8 digits");
+        await dialog.getByLabel("Phone").fill("0900 000 111");
+        await dialog.getByLabel("Trung tín").selectOption("yes");
+        await dialog.getByRole("button", { name: "Save" }).click();
+        await expect(dialog).toBeHidden();
+        await expect(row).toContainText("0900 000 111");
+        await expect(row).toContainText("Not confirmed");
+        await expect(page).toHaveURL(new RegExp(`q=${tag}$`));
+        // What the popup does not show is kept.
+        const saved = () =>
+            queryLocal<{ row: string }>(
+                `select concat_ws('|', phone, faithful, occupation) as row from public.people where id = '${id}'`,
+            )[0].row;
+        expect(saved()).toBe("0900 000 111|t|Fake baker");
+
+        // Someone else saved meanwhile: nothing is overwritten.
+        await edit.click();
+        queryLocal(
+            `update public.people set phone = '0900 000 222' where id = '${id}' returning id`,
+        );
+        await dialog.getByLabel("Phone").fill("0900 000 333");
+        await dialog.getByRole("button", { name: "Save" }).click();
+        await expect(dialog.getByRole("alert")).toContainText(
+            "Someone else changed this profile",
+        );
+        expect(saved()).toContain("0900 000 222");
+        await dialog.getByRole("link", { name: "Edit all details" }).click();
+        await expect(page).toHaveURL(`/admin/people/${id}/edit`);
+    } finally {
+        queryLocal(`delete from public.people where id = '${id}' returning id`);
+    }
+});
+
+test("a column heading sorts the list, again the other way; filters keep the sort", async ({
+    page,
+    context,
+    baseURL,
+    isMobile,
+}) => {
+    test.skip(isMobile, "phones show cards, without headings");
+    await signInAs(context, fakeUsers.secretary, baseURL!);
+    await page.goto("/admin/people");
+    const heading = (name: string) =>
+        page.getByRole("columnheader", { name, exact: true });
+    await expect(heading("Name")).toHaveAttribute("aria-sort", "ascending");
+    await heading("Name").getByRole("link").click();
+    await expect(page).toHaveURL(/\?desc=1$/);
+    await expect(heading("Name")).toHaveAttribute("aria-sort", "descending");
+    await heading("Email").getByRole("link").click();
+    await expect(page).toHaveURL(/\?sort=email$/);
+    await page.getByLabel("Gender").selectOption("female");
+    await expect(page).toHaveURL(/sort=email&gender=female$/);
+    const emails = await page
+        .locator("tbody [data-person] td:nth-of-type(2)")
+        .allInnerTexts();
+    const filled = emails.filter((e) => e !== "—");
+    // People without an email come last.
+    expect(emails.slice(0, filled.length)).toEqual(filled);
+    // Search and filters fit on one line.
+    const search = (await page.getByRole("searchbox").boundingBox())!;
+    const gender = (await page.getByLabel("Gender").boundingBox())!;
+    expect(gender.y).toBeCloseTo(search.y, 0);
+    await page.getByRole("link", { name: "Clear filters" }).click();
+    await expect(page).toHaveURL(/\?sort=email$/);
 });
