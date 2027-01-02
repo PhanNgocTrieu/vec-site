@@ -61,58 +61,56 @@ Cùng 6 nhóm với khung Thông tin của hồ sơ, từ trên xuống: **Thôn
 
 ## Ban lãnh đạo (`/admin/leaders`, menu Quản lý)
 
-Sơ đồ tổ chức theo **chức vụ** (không có tên người), dưới sơ đồ là danh sách người trong từng đơn vị. Thông tin tổ chức, không cấp quyền. Ai xem được tín hữu thì xem được.
+Trang chỉ có **sơ đồ tổ chức, có tên người** dưới từng chức vụ. Thêm, sửa, xóa ngay trên sơ đồ. Thông tin tổ chức, không cấp quyền. Ai xem được tín hữu thì xem được.
 
 ```
 Ban lãnh đạo            [Vai trò của từng khối] [Tải ảnh]
 Sơ đồ tổ chức
-┌ Head Unit ─────────────────────────────────┐ ┌ System ┐
-│ [Mục sư phụ tá] [Mục sư quản nhiệm] [..cộng sự] │ │ Admin  │
-├ Core Team ─────────────────────────────────┤ │        │
-│ [Core Team A] [Trưởng Core Team] [Core Team B] │ │        │
-├ Ban nhân sự ───────────────────────────────┤ │        │
-│ Ban ngành [..][..]     Nhóm nhỏ [..][..]   │ │        │
-├ Hội chúng ─────────────────────────────────┤ │        │
-└────────────────────────────────────────────┘ └────────┘
-┌ Head Unit          [+] ┐ ┌ Core Team              [+] ┐
-│ Tên            ↑ ↓ ✎ 🗑 │ │ ★ Tên (Trưởng, nền vàng) ✎ 🗑│
-│ Vai trò · chức danh · từ│ │ ☆ Tên              ↑ ↓ ✎ 🗑 │
-└────────────────────────┘ └────────────────────────────┘
-Ban nhân sự
-Ban ngành
-┌ Tên ban            [+] ┐ ┌ Tên ban                [+] ┐
-│ Người phụ trách [chọn] │ │ Người phụ trách [chọn]     │
-│ ★ Tên (Trưởng)     ✎ 🗑 │ │ Chưa có ai.                │
-└────────────────────────┘ └────────────────────────────┘
-Nhóm nhỏ: như Ban ngành
+┌ Head Unit ───────────────────────────── [+] ┐ ┌ System ┐
+│ ┌Mục sư phụ tá┐ ┌Mục sư quản nhiệm┐ ┌Cộng sự┐ │ │ Admin  │
+│ │ Tên         │ │ Tên             │ │Chưa có│ │ │        │
+├ Core Team ───────────────────────────── [+] ┤ │        │
+│ ┌Core Team A┐ ┌Trưởng Core Team┐ ┌Core Team B┐│ │        │
+│ │ Tên       │ │ Tên            │ │ Tên       ││ │        │
+├ Ban nhân sự ────────────────────────────────┤ │        │
+│ ┌Ban Thờ Phượng┐ ┌Ban Truyền Thông┐ ┌Nhóm…┐  │ │        │
+│ │ Ban ngành    │ │ Ban ngành      │ │Nhóm nhỏ│ │        │
+│ │ Tên ★, Tên   │ │ Chưa có ai.    │ │ Tên   │ │ │        │
+│ │ [+] [phụ trách]│ [+] [phụ trách]│ │ …     │ │ │        │
+├ Hội chúng ──────────────────────────────────┤ │        │
+└─────────────────────────────────────────────┘ └────────┘
 Khác: người có vai trò không thuộc khối nào (chỉ hiện khi có)
 ```
 
 **Sơ đồ**
 
-- Head Unit: mỗi vai trò thuộc khối là một ô, kể cả chưa có ai; vai trò đứng đầu (thứ tự nhỏ nhất) ở giữa, màu vàng.
-- Core Team: Trưởng Core Team màu đỏ; mỗi thành viên một ô, đánh chữ A, B, C… theo thứ tự trong danh sách, mỗi ô một màu.
-- Ban ngành, nhóm nhỏ: mỗi ban/nhóm một ô, màu theo người Core Team phụ trách; chưa chọn thì màu tím.
-- **Căn hàng khi thêm ô:** các ô trong khối rộng bằng nhau, chia đều thành các hàng canh giữa (tối đa 4 ô một hàng; thẻ ban/nhóm 2 ô, trên 8 ban/nhóm thì 3 ô). Ô đứng đầu nằm giữa khi hai bên bằng nhau, nếu không thì nằm riêng một hàng phía trên. Trên điện thoại: hai ô một hàng, ô đứng đầu chiếm cả hàng đầu.
-- **Tải ảnh**: file PNG giống sơ đồ, cũng không có tên người.
+- Ba khối Head Unit, Core Team, Ban nhân sự **luôn hiện**, kể cả chưa có ai (ô ghi "Chưa có ai.").
+- Head Unit: mỗi vai trò một ô, tên những người giữ vai trò đó ở dưới; vai trò đứng đầu (thứ tự nhỏ nhất) ở giữa, màu vàng.
+- Core Team: Trưởng Core Team màu đỏ; mỗi thành viên một ô, đánh chữ A, B, C… khi có từ hai người, mỗi ô một màu.
+- Ban nhân sự: **mọi mục vụ đang hoạt động**, mỗi mục vụ một ô có nhãn Ban ngành hoặc Nhóm nhỏ. Mục vụ vừa tạo ở trang Mục vụ tự hiện ở đây. Bấm tên mục vụ để mở trang của nó. Màu ô theo người Core Team phụ trách (có ghi "Người phụ trách: …"); chưa chọn thì màu tím.
+- **Căn hàng khi thêm ô:** các ô trong khối rộng bằng nhau, cao bằng nhau trong một hàng, chia đều thành các hàng canh giữa (tối đa 4 ô một hàng). Ô đứng đầu nằm giữa khi hai bên bằng nhau, nếu không thì nằm riêng một hàng phía trên. Trên điện thoại và màn hình hẹp: hai ô một hàng, ô đứng đầu chiếm cả hàng đầu.
+- **Tải ảnh**: file PNG giống sơ đồ, có tên người; trưởng mục vụ in đậm, ghi "(Trưởng)".
 
-**Danh sách người**
+**Thêm và sửa**
 
-- **[+]** và **[✎]** mở popup: **Người*** (gõ tên, gợi ý tín hữu, nhận tên ngoài danh sách), **Vai trò** (chỉ hiện khi khối có nhiều vai trò), **Chức danh**, **Từ ngày**. Trong popup sửa có link **Chuyển sang đơn vị khác**: mở trang bổ nhiệm, đổi vai trò hoặc ban/nhóm. **[🗑]** hỏi lại; hồ sơ tín hữu vẫn còn. Mỗi thay đổi lưu ngay; lỗi hiện thông báo đỏ.
-- **Ngôi sao** đánh dấu trưởng của đơn vị (nền vàng, đứng đầu danh sách, không có mũi tên). Core Team: chỉ một người, người trước đó về lại thành viên. Ban ngành, nhóm nhỏ: một hoặc nhiều người; chuyển sang ban/nhóm khác thì thôi làm trưởng. Bấm lần nữa để bỏ. Head Unit không có ngôi sao. Không đổi quyền đăng nhập.
-- Bấm tên một tín hữu mở hồ sơ; người ngoài danh sách không có link.
+- **[+]** ở Head Unit, Core Team, từng mục vụ mở popup: **Người*** (gõ tên, gợi ý tín hữu, nhận tên ngoài danh sách), **Vai trò** (chỉ hiện khi khối có nhiều vai trò, ví dụ Mục sư quản nhiệm hay Mục sư cộng sự), **Chức danh**, **Từ ngày**; ở mục vụ có thêm ô **Là trưởng của …**.
+- **Bấm vào tên** mở cùng popup để sửa, thêm: **Thứ tự** (mũi tên lên, xuống), **Mở hồ sơ** (nếu là tín hữu), **Chuyển sang đơn vị khác** (trang bổ nhiệm), **Xóa** (hỏi lại; hồ sơ tín hữu vẫn còn).
+- Trưởng của mục vụ có ngôi sao, đứng đầu ô; một mục vụ có thể nhiều trưởng. Core Team chỉ một Trưởng: chọn vai trò Trưởng cho người khác thì người trước đó về lại thành viên. Không đổi quyền đăng nhập.
+- Biểu tượng người có bánh răng ở mục vụ mở popup chọn **Người phụ trách** trong Core Team, chọn là lưu.
 
 | Ai | Thấy gì |
 |---|---|
 | Head Unit, Core Team Leader, System admin, Sub-admin | Đủ các nút |
-| Core Team | Thêm, sửa, xóa, ngôi sao; không có mũi tên thứ tự, người phụ trách chỉ đọc |
-| Leader, Staff | Chỉ xem, tải ảnh được |
+| Core Team | Thêm, sửa, xóa, đặt trưởng; không có thứ tự và nút chọn người phụ trách |
+| Leader, Staff | Chỉ xem, tải ảnh được; bấm tên một tín hữu thì mở hồ sơ |
 
 ```mermaid
 flowchart LR
-    B["Ban lãnh đạo: sơ đồ và danh sách"] -->|Tải ảnh| P["File PNG"]
-    B -->|"+ hoặc bút chì"| D["Popup: Người, Vai trò, Chức danh, Từ ngày"] -->|Lưu| B
-    D -->|Chuyển sang đơn vị khác| E["Trang bổ nhiệm: Sửa, Đưa ra (hỏi lại)"] --> B
-    B -->|Vai trò của từng khối| R["Chức năng → Vai trò: thêm vai trò, chọn Khối trên sơ đồ"]
-    R --> B
+    B["Ban lãnh đạo: sơ đồ có tên"] -->|Tải ảnh| P["File PNG"]
+    B -->|"+ hoặc bấm tên"| D["Popup: Người, Vai trò, Chức danh, Từ ngày, Là trưởng"] -->|Lưu| B
+    D -->|Xóa, hỏi lại| B
+    D -->|Chuyển sang đơn vị khác| E["Trang bổ nhiệm"] --> B
+    B -->|Người phụ trách| O["Popup chọn người Core Team"] --> B
+    B -->|Bấm tên mục vụ| G["Trang của mục vụ"]
+    B -->|Vai trò của từng khối| R["Chức năng → Vai trò: thêm vai trò, chọn Khối trên sơ đồ"] --> B
 ```

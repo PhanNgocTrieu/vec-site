@@ -70,7 +70,10 @@ export const leaderColumns = (v: z.output<typeof leaderSchema>) => ({
 });
 
 /** A person in a unit of the leader team page: the unit itself says the group. */
-export const unitPersonSchema = leaderSchema.omit({ groupId: true });
+export const unitPersonSchema = leaderSchema
+    .omit({ groupId: true })
+    /** Leads the ministry; ignored in Head Unit and Core Team. */
+    .extend({ leader: z.boolean() });
 export type UnitPersonInput = z.input<typeof unitPersonSchema>;
 
 export const unitPersonColumns = (v: z.output<typeof unitPersonSchema>) => ({

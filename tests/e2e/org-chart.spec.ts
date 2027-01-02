@@ -4,10 +4,11 @@ import { queryLocal } from "./helpers/db";
 import { hydrated } from "./helpers/hydration";
 import { signInAs } from "./helpers/supabase-session";
 
-// The org chart on the Leader team page: positions, departments and cell groups, no names.
+// The org chart on the Leader team page (spec decision 87): who holds each position is in
+// its box, every ministry in use is in the Staff Team.
 test.skip(!process.env.SUPABASE_SECRET_KEY, "needs Supabase local");
 
-test("the chart shows positions without names, and a group in its overseer's colour", async ({
+test("names show in the boxes, and a new ministry shows by itself in its overseer's colour", async ({
     page,
     context,
     baseURL,
@@ -23,42 +24,44 @@ test("the chart shows positions without names, and a group in its overseer's col
         await signInAs(context, fakeUsers.pastoral, baseURL!);
         await page.goto("/admin/leaders");
         await hydrated(page, "main button");
-        const core = page.getByRole("region", {
-            name: "Core Team",
-            exact: true,
-        });
-        await core
-            .getByRole("button", { name: "Add a person: Core Team" })
+        const block = (title: string) =>
+            page.getByRole("region", { name: title, exact: true });
+        for (const text of [
+            "Senior Pastor",
+            "Assistant Pastor",
+            "Co-worker Pastor",
+        ])
+            await expect(block("Head Unit")).toContainText(text);
+        await expect(block("Core Team")).toContainText("Core Team Leader");
+        for (const text of ["The Assembly", "System Admin"])
+            await expect(page.locator("[data-org-chart]")).toContainText(text);
+
+        // The new group is there with nobody in it; "+" adds a name under it.
+        const box = block("Staff Team").getByRole("group", { name: group });
+        await expect(box).toContainText("Cell group");
+        await expect(box).toContainText("No one yet.");
+        await expect(box).toHaveAttribute("data-color", "purple");
+        await box
+            .getByRole("button", { name: `Add a person: ${group}` })
             .click();
         const dialog = page.getByRole("dialog");
         await dialog.getByRole("combobox", { name: "Person" }).fill(name);
         await dialog.getByRole("button", { name: "Save" }).click();
         await expect(dialog).toHaveCount(0);
-        const row = core.locator("[data-org-person]").filter({ hasText: name });
-        await expect(row).toContainText(/Core Team [A-Z]/);
+        await expect(box.locator("[data-org-person]")).toHaveText([name]);
 
-        const chart = page.locator("[data-org-chart]");
-        for (const text of [
-            "Senior Pastor",
-            "Assistant Pastor",
-            "Co-worker Pastor",
-            "Core Team Leader",
-            "Core Team A",
-            "The Assembly",
-            "System Admin",
-        ])
-            await expect(chart).toContainText(text);
-        await expect(chart).not.toContainText(name);
-        await expect(chart).not.toContainText("Fake Senior Pastor");
-
-        const box = chart.locator("[data-org-box]").filter({ hasText: group });
-        await expect(box).toHaveAttribute("data-color", "purple");
-        const overseer = page.getByLabel(`Overseen by: ${group}`);
+        await box
+            .getByRole("button", { name: `Overseen by: ${group}` })
+            .click();
+        const overseer = dialog.getByLabel("Overseen by", { exact: true });
         const value = await overseer
-            .locator("option", { hasText: name })
+            .locator("option")
+            .nth(1)
             .getAttribute("value");
         await overseer.selectOption(value!);
+        await expect(dialog).toHaveCount(0);
         await expect(box).not.toHaveAttribute("data-color", "purple");
+        await expect(box).toContainText("Overseen by: ");
 
         const image = await page.request.get("/admin/leaders/image");
         expect(image.headers()["content-type"]).toBe("image/png");
@@ -95,7 +98,11 @@ test("the boxes stay in centred rows as a block grows", async ({
             .locator("[data-org-box]")
             .first()
             .evaluate(() =>
-                [...document.querySelectorAll("[data-org-chart] .flex-wrap")]
+                [
+                    ...document.querySelectorAll(
+                        "[data-org-chart] [data-org-row]",
+                    ),
+                ]
                     .map((row) => {
                         const r = row.getBoundingClientRect();
                         const boxes = [...row.children].map((b) =>
@@ -131,27 +138,31 @@ test("Core Team changes the people, not their order or who oversees", async ({
     try {
         await page.goto("/admin/leaders");
         await hydrated(page, "main button");
-        const list = page.getByRole("region", { name: "Ban Thờ Phượng" });
-        await list.getByRole("button", { name: /^Thêm người/ }).click();
+        const box = page.getByRole("group", { name: "Ban Thờ Phượng" });
+        await box.getByRole("button", { name: /^Thêm người/ }).click();
         const dialog = page.getByRole("dialog");
         await dialog.getByRole("combobox", { name: "Người" }).fill(name);
         await dialog.getByRole("button", { name: "Lưu" }).click();
-        await expect(list).toContainText(name);
-        // Leaders of a department are marked and first; there may be several.
-        const mine = list
-            .locator("[data-org-person]")
-            .filter({ hasText: name });
-        await mine
-            .getByRole("button", { name: `Đặt làm trưởng: ${name}` })
-            .click();
-        await expect(mine).toHaveAttribute("data-leader", "true");
-        await expect(mine).toContainText("Trưởng");
-        await mine.getByRole("button", { name: `Bỏ trưởng: ${name}` }).click();
-        await expect(mine).not.toHaveAttribute("data-leader", "true");
+        const mine = box.locator("[data-org-person]").filter({ hasText: name });
+        await expect(mine).toBeVisible();
+        // Leaders of a ministry are starred and first; there may be several.
+        for (const leads of [true, false]) {
+            await mine.getByRole("button", { name: `Sửa: ${name}` }).click();
+            await expect(
+                dialog.getByRole("button", { name: /^Đưa (lên|xuống)/ }),
+            ).toHaveCount(0);
+            await dialog
+                .getByLabel("Là trưởng của Ban Thờ Phượng")
+                .setChecked(leads);
+            await dialog.getByRole("button", { name: "Lưu" }).click();
+            await expect(dialog).toHaveCount(0);
+            await expect(mine.getByRole("img", { name: "Trưởng" })).toHaveCount(
+                leads ? 1 : 0,
+            );
+        }
         await expect(
-            page.getByRole("button", { name: /^Đưa (lên|xuống)/ }),
+            page.getByRole("button", { name: /^Người phụ trách/ }),
         ).toHaveCount(0);
-        await expect(page.getByLabel(/^Người phụ trách/)).toHaveCount(0);
     } finally {
         queryLocal(
             `delete from public.leader_assignments where person_other = '${name}' returning id`,

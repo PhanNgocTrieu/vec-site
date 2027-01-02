@@ -10,9 +10,8 @@ import { Button } from "@/components/ui/button";
 import { can, requirePermission } from "@/lib/auth/permissions";
 import { createClient } from "@/lib/supabase/server";
 import { picOptions } from "../plans/pic-options";
-import { loadLeaderTeam } from "./chart";
+import { loadOrgChart } from "./chart";
 import { OrgChart } from "./OrgChart";
-import { UnitLists } from "./UnitLists";
 
 // Admin pages render per request (see the admin layout).
 export const instant = false;
@@ -23,10 +22,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * Management → Leader team (spec 3.2; decisions 20, 66): the org chart of positions, then
- * the people of each unit. Information only: admin permissions stay in Settings → Users.
- * members.view reads; members.manage changes the people; org_chart.manage also orders them
- * and sets who oversees each department and cell group.
+ * Management → Leader team (spec 3.2; decisions 20, 87): the org chart with the people in
+ * each box, added and edited there. Information only: admin permissions stay in Settings →
+ * Users. members.view reads; members.manage changes the people; org_chart.manage also
+ * orders them and sets who oversees each ministry.
  */
 export default async function LeadersPage() {
     const user = await requirePermission("members.view");
@@ -36,8 +35,8 @@ export default async function LeadersPage() {
     const locale = await getLocale();
 
     const supabase = await createClient();
-    const [{ chart, ...team }, members] = await Promise.all([
-        loadLeaderTeam(supabase, locale),
+    const [chart, members] = await Promise.all([
+        loadOrgChart(supabase, locale),
         canManage
             ? picOptions(supabase, locale).then((o) =>
                   o.members.map((m) => m.label),
@@ -82,16 +81,15 @@ export default async function LeadersPage() {
                 >
                     {tc("title")}
                 </h2>
-                <OrgChart chart={chart} />
+                <FreshForm>
+                    <OrgChart
+                        chart={chart}
+                        members={members}
+                        canManage={canManage}
+                        canArrange={can(user, "org_chart.manage")}
+                    />
+                </FreshForm>
             </section>
-            <FreshForm>
-                <UnitLists
-                    team={team}
-                    members={members}
-                    canManage={canManage}
-                    canArrange={can(user, "org_chart.manage")}
-                />
-            </FreshForm>
         </div>
     );
 }

@@ -29,24 +29,18 @@ test("a role is added, a member appointed, edited and taken off; a role in use s
     ).toBeVisible();
 
     try {
-        // Leader team: a role without a block has its people under "Others".
+        // Someone whose role has no block on the chart is listed under it.
+        queryLocal(
+            `insert into public.leader_assignments (role_id, person_id, title)
+             select r.id, p.id, 'Fake helper' from public.church_roles r, public.people p
+             where r.name_en = '${role}' and p.full_name = 'Nguyễn Minh Khang' returning id`,
+        );
         await page.goto("/admin/leaders");
-        const others = page.getByRole("region", { name: "Others" });
         await hydrated(page, "main button");
-        await others
-            .getByRole("button", { name: "Add a person: Others" })
-            .click();
-        const dialog = page.getByRole("dialog");
-        await dialog
-            .getByRole("combobox", { name: "Person" })
-            .fill("Nguyễn Minh Khang");
-        const roles = dialog.getByLabel("Role");
-        // One role: nothing to choose (the other project may have added its own).
-        if (await roles.count()) await roles.selectOption({ label: role });
-        await dialog.getByLabel("Title (optional)").fill("Fake helper");
-        await dialog.getByRole("button", { name: "Save" }).click();
-        await expect(dialog).toHaveCount(0);
-        const row = page.locator("[data-org-person]").filter({ hasText: role });
+        const row = page
+            .getByRole("region", { name: "Others" })
+            .locator("[data-org-person]")
+            .filter({ hasText: role });
         await expect(row).toContainText("Nguyễn Minh Khang");
         await expect(row).toContainText("Fake helper");
 
@@ -66,22 +60,20 @@ test("a role is added, a member appointed, edited and taken off; a role in use s
 
         // Edit the appointment, then take them off.
         await page.goto("/admin/leaders");
-        await row
-            .getByRole("link", { name: "Edit: Nguyễn Minh Khang" })
-            .click();
+        await row.getByRole("link", { name: "Nguyễn Minh Khang" }).click();
         await page.getByLabel("Title").fill("Fake helper, renamed");
         await page
             .getByLabel("Leads")
             .selectOption({ label: "Media Team · Department" });
         await page.getByRole("button", { name: "Save" }).click();
         await expect(page.getByRole("status")).toHaveText("Saved.");
-        // Given a department, they are in its list.
+        // Given a department, they are in its box.
         await page.goto("/admin/leaders");
         const media = page
-            .getByRole("region", { name: "Media Team" })
+            .getByRole("group", { name: "Media Team" })
             .locator("[data-org-person]")
-            .filter({ hasText: role });
-        await expect(media).toContainText("Fake helper, renamed");
+            .filter({ hasText: `Fake helper, renamed` });
+        await expect(media).toContainText("Nguyễn Minh Khang");
         await media
             .getByRole("button", { name: "Edit: Nguyễn Minh Khang" })
             .click();
