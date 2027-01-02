@@ -113,7 +113,7 @@ export async function GroupTable({
             headingId="group-members"
             title={t("members")}
             table={
-                <div className="overflow-x-auto">
+                <div className="relative overflow-x-auto">
                     <table
                         className="w-full table-fixed text-[0.9375rem]"
                         style={{ minWidth: `${groups.length * COLUMN_REM}rem` }}
