@@ -9,6 +9,7 @@ import {
     TableHeader,
     TableRow,
 } from "@/components/ui/table";
+import type { PersonChoice } from "@/lib/members/lookup";
 import type { GroupKind, GroupRole } from "@/lib/validation/group";
 import { cn } from "@/lib/utils";
 import { AddMemberRow } from "./AddMemberRow";
@@ -32,11 +33,14 @@ export async function GroupTable({
     title,
     groups,
     canManage,
+    people,
     linkProfiles,
 }: {
     title: string;
     groups: GroupColumn[];
     canManage: boolean;
+    /** Everyone who can be added to a group. */
+    people: PersonChoice[];
     linkProfiles: boolean;
 }) {
     const t = await getTranslations("Groups");
@@ -105,6 +109,7 @@ export async function GroupTable({
             groupId={g.id}
             groupName={g.name}
             memberIds={g.members.map((m) => m.personId)}
+            people={people}
         />
     );
 

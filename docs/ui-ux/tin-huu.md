@@ -54,7 +54,7 @@ Cùng 6 nhóm với khung Thông tin của hồ sơ, từ trên xuống: **Thôn
    - **Học vấn và công việc**: trường đại học/cao đẳng, chuyên ngành, nghề nghiệp.
    - **Khác**: ghi chú, xác nhận đồng ý, tài khoản admin.
 2. **Cột mốc**: danh sách (mới nhất trước; dòng không có ngày ở cuối). [+] mở popup: Cột mốc* (tự gõ), Ngày. Mỗi dòng [✎] (popup) và [Xóa]. Người chỉ xem không thấy nút.
-3. **Tài khoản admin** (Quản trị hệ thống, Quản trị viên phụ): gắn/gỡ một tài khoản admin vào hồ sơ. Danh sách chọn gồm các tài khoản chưa gắn với hồ sơ thật. Gắn xong, tài khoản lấy tên của người này và hồ sơ tạm của tài khoản mất đi; gỡ thì tài khoản có lại một hồ sơ tạm (tên, email).
+3. **Tài khoản admin** (Quản trị hệ thống, Quản trị viên phụ): gắn/gỡ một tài khoản admin vào hồ sơ. Danh sách thả xuống gồm các tài khoản chưa gắn với hồ sơ thật, gõ để tìm. Gắn xong, tài khoản lấy tên của người này và hồ sơ tạm của tài khoản mất đi; gỡ thì tài khoản có lại một hồ sơ tạm (tên, email).
 4. **Nhóm**: các nhóm đang tham gia và vai trò, bấm để mở nhóm.
 
 **Xóa hồ sơ** (người quản lý): mục **Xóa** trong nút **…** ở cuối mỗi dòng danh sách và nút **Xóa** đầu trang hồ sơ, luôn hỏi lại và nói rõ những gì mất theo (cột mốc, các nhóm, Ban lãnh đạo, PIC) và những gì giữ lại (khoản dâng, chỉ bỏ tên). Xóa xong về danh sách, báo "Đã xóa tín hữu." Hồ sơ đang gắn tài khoản admin thì không xóa, dòng báo đỏ chỉ cách làm: gắn tài khoản sang hồ sơ kia, hoặc xóa người dùng trước. Nhập danh sách Excel không có màn hình (lệnh `pnpm import:members`, [hướng dẫn](../guides/nhap-danh-sach-tin-huu.md)).
@@ -93,7 +93,7 @@ Khác: người có vai trò không thuộc khối nào (chỉ hiện khi có)
 
 **Thêm và sửa**
 
-- **[+]** ở Head Unit, Core Team, từng mục vụ mở popup: **Người*** (gõ tên, gợi ý tín hữu, nhận tên ngoài danh sách), **Vai trò** (chỉ hiện khi khối có nhiều vai trò, ví dụ Mục sư quản nhiệm hay Mục sư cộng sự), **Chức danh**, **Từ ngày**; ở mục vụ có thêm ô **Là trưởng của …**.
+- **[+]** ở Head Unit, Core Team, từng mục vụ mở popup: **Người*** (danh sách tín hữu thả xuống, gõ để tìm, nhận tên ngoài danh sách), **Vai trò** (chỉ hiện khi khối có nhiều vai trò, ví dụ Mục sư quản nhiệm hay Mục sư cộng sự), **Chức danh**, **Từ ngày**; ở mục vụ có thêm ô **Là trưởng của …**.
 - **Bấm vào tên** mở cùng popup để sửa, thêm: **Thứ tự** (mũi tên lên, xuống), **Mở hồ sơ** (nếu là tín hữu), **Chuyển sang đơn vị khác** (trang bổ nhiệm), **Xóa** (hỏi lại; hồ sơ tín hữu vẫn còn).
 - Trưởng của mục vụ có ngôi sao, đứng đầu ô; một mục vụ có thể nhiều trưởng. Core Team chỉ một Trưởng: chọn vai trò Trưởng cho người khác thì người trước đó về lại thành viên. Không đổi quyền đăng nhập.
 - Biểu tượng người có bánh răng ở mục vụ mở popup chọn **Người phụ trách** trong Core Team, chọn là lưu.

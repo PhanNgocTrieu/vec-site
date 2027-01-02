@@ -24,7 +24,7 @@ flowchart TD
 
 Trang nhóm: thông tin, số thành viên, Trưởng nhóm (cảnh báo khi chưa có), giờ sinh hoạt hằng tuần, danh sách thành viên và thành viên trước đây.
 
-**Thêm thành viên ngay trong danh sách**: dòng cuối danh sách luôn có ô gõ tên (không dấu cũng được), ô vai trò và nút **Thêm vào nhóm**. Gõ tên thì gợi ý hiện ngay dưới ô; chọn bằng chuột hoặc phím mũi tên và Enter. Thêm xong, ô trống lại để thêm người tiếp theo. Người đã ở trong nhóm được ghi rõ và chỉ đổi vai trò. Không ai trùng tên: báo "Không tìm thấy ai có tên này". Người chỉ xem và nhóm đã lưu trữ không có dòng này.
+**Thêm thành viên ngay trong danh sách**: dòng cuối danh sách luôn có ô gõ tên (không dấu cũng được), ô vai trò và nút **Thêm vào nhóm**. Bấm vào ô là danh sách tên thả xuống (tối đa 10 tên, còn lại cuộn hoặc gõ để tìm). Thêm xong, ô trống lại để thêm người tiếp theo. Người đã ở trong nhóm được ghi rõ và chỉ đổi vai trò. Không ai trùng tên: báo "Không tìm thấy ai có tên này". Người chỉ xem và nhóm đã lưu trữ không có dòng này.
 
 ## Tài liệu (`/admin/documents`)
 

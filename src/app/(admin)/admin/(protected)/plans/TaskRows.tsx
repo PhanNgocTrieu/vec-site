@@ -15,11 +15,11 @@ import {
 import { useTranslations } from "next-intl";
 import { useId, useState } from "react";
 import { ConfirmDelete } from "@/components/admin/ConfirmDelete";
+import { PersonSelect } from "@/components/admin/PersonSelect";
 import { StatusSelect } from "@/components/admin/StatusSelect";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { NATIVE_FIELD } from "@/components/ui/native-field";
-import { NativeSelect } from "@/components/ui/native-select";
 import { cn } from "@/lib/utils";
 import { TASK_NOTES_MAX, TASK_TITLE_MAX } from "@/lib/validation/plans";
 import {
@@ -184,7 +184,16 @@ function SubtaskRow({
             n: index + 1,
             task,
         });
-    const known = members.some((m) => m.value === `p:${who}`);
+    const people = members.map((m) => ({
+        id: m.value.slice(2),
+        name: m.label,
+    }));
+    // Someone no longer active stays shown where they were chosen.
+    if (subtask.assigneeId && !people.some((p) => p.id === subtask.assigneeId))
+        people.unshift({
+            id: subtask.assigneeId,
+            name: subtask.assigneeName ?? "-",
+        });
     return (
         <li data-row data-subtask={subtask.id} className="bg-surface-muted/40">
             <div className={cn("grid gap-2 p-3 xl:p-0", COLUMNS)}>
@@ -206,30 +215,19 @@ function SubtaskRow({
                 <Cell name="" />
                 <Cell name={t("task.fields.pic")}>
                     {canWork ? (
-                        <NativeSelect
-                            className={cn(BARE, "h-9 w-full min-w-0 pl-2")}
+                        <PersonSelect
                             aria-label={label("pic")}
+                            none="-"
+                            className={cn(BARE, "h-9 pl-2")}
+                            options={people}
                             value={who}
-                            onChange={(e) => {
-                                const assigneeId = e.target.value;
+                            onChange={(assigneeId) => {
                                 setWho(assigneeId);
                                 run(() =>
                                     saveSubtask(subtask.id, { assigneeId }),
                                 );
                             }}
-                        >
-                            <option value="">-</option>
-                            {who && !known && (
-                                <option value={who}>
-                                    {subtask.assigneeName}
-                                </option>
-                            )}
-                            {members.map((m) => (
-                                <option key={m.value} value={m.value.slice(2)}>
-                                    {m.label}
-                                </option>
-                            ))}
-                        </NativeSelect>
+                        />
                     ) : (
                         <Text>{subtask.assigneeName}</Text>
                     )}

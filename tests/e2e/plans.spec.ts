@@ -66,9 +66,10 @@ test("a plan manager adds a plan with a task and subtasks; the PIC's progress sh
         await expect(subs).toHaveCount(1);
         await subs.getByRole("textbox").fill("Phone the hall");
         await subs.getByRole("textbox").blur();
-        await subs
-            .getByLabel("PIC, subtask 1 of Book the venue")
-            .selectOption({ label: "Trần Thị Bích" });
+        const who = subs.getByLabel("PIC, subtask 1 of Book the venue");
+        await who.fill("tran thi bich");
+        await subs.getByRole("option", { name: "Trần Thị Bích" }).click();
+        await expect(who).toHaveValue("Trần Thị Bích");
         await subs
             .getByLabel("Status, subtask 1 of Book the venue")
             .selectOption("done");

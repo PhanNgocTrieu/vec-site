@@ -6,9 +6,10 @@ import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useId, useState, useTransition } from "react";
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { ConfirmDelete } from "@/components/admin/ConfirmDelete";
 import { DateField } from "@/components/admin/DateTimeFields";
+import { NameCombobox } from "@/components/admin/NameCombobox";
 import { Button } from "@/components/ui/button";
 import {
     Dialog,
@@ -181,21 +182,27 @@ export function PersonDialog({
                         <Label htmlFor={`${id}-person`}>
                             {tl("fields.person")}
                         </Label>
-                        <Input
-                            id={`${id}-person`}
-                            list={`${id}-members`}
-                            autoComplete="off"
-                            maxLength={LEADER_NAME_MAX}
-                            placeholder={tl("personPlaceholder")}
-                            className="h-10"
-                            {...invalid("person")}
-                            {...register("person")}
+                        <Controller
+                            control={control}
+                            name="person"
+                            render={({ field: { onChange, ...rest } }) => (
+                                <NameCombobox
+                                    id={`${id}-person`}
+                                    maxLength={LEADER_NAME_MAX}
+                                    placeholder={tl("personPlaceholder")}
+                                    listLabel={tl("memberList")}
+                                    options={members.map((name) => ({
+                                        id: name,
+                                        name,
+                                    }))}
+                                    {...invalid("person")}
+                                    {...rest}
+                                    selectedId={rest.value}
+                                    onValueChange={onChange}
+                                    onPick={(o) => onChange(o.name)}
+                                />
+                            )}
                         />
-                        <datalist id={`${id}-members`}>
-                            {members.map((m) => (
-                                <option key={m} value={m} />
-                            ))}
-                        </datalist>
                         {error("person")}
                     </div>
                     {positions.length !== 1 && (

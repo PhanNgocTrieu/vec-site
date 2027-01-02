@@ -15,7 +15,6 @@ import {
     isMonth,
     sundaysOf,
 } from "@/lib/sermons/month";
-import { NAMES_LIST } from "@/lib/sermons/names-list";
 import { createClient } from "@/lib/supabase/server";
 import { groupName } from "../plans/pic";
 import { AnnouncementBoard } from "./AnnouncementBoard";
@@ -177,6 +176,7 @@ export default async function SchedulePage({
                         <SermonRows
                             key={month}
                             rows={rows}
+                            names={names}
                             canManage={canManage}
                         />
                     </FreshForm>
@@ -252,13 +252,6 @@ export default async function SchedulePage({
                     />
                 }
             />
-            {canManage && (
-                <datalist id={NAMES_LIST}>
-                    {names.map((name) => (
-                        <option key={name} value={name} />
-                    ))}
-                </datalist>
-            )}
             <Suspense>
                 <DoneToast
                     messages={{

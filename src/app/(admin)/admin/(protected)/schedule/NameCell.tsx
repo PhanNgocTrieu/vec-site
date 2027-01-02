@@ -2,9 +2,8 @@
 
 import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
-import { Input } from "@/components/ui/input";
+import { NameCombobox } from "@/components/admin/NameCombobox";
 import { cn } from "@/lib/utils";
-import { NAMES_LIST } from "@/lib/sermons/names-list";
 import type { SermonResult } from "./actions";
 
 /**
@@ -15,12 +14,15 @@ export function NameCell({
     label,
     maxLength,
     initial,
+    names,
     canManage,
     save,
 }: {
     label: string;
     maxLength: number;
     initial: string;
+    /** Names offered in the drop list; any other can be typed. */
+    names: string[];
     canManage: boolean;
     save: (value: string) => Promise<SermonResult>;
 }) {
@@ -38,8 +40,11 @@ export function NameCell({
             </p>
         );
 
-    const leave = () => {
-        const next = value.trim();
+    /** The name being typed: a cell may hold several ("An, Bình"). */
+    const last = value.match(/[^,;&/+]*$/)![0].trimStart();
+
+    const leave = (text: string) => {
+        const next = text.trim();
         if (next === saved) return;
         const before = saved;
         setSaved(next);
@@ -66,14 +71,24 @@ export function NameCell({
                 >
                     {value || "-"}
                 </span>
-                <Input
+                <NameCombobox
                     aria-label={label}
-                    list={NAMES_LIST}
                     maxLength={maxLength}
-                    className="absolute inset-0 h-full text-sm opacity-0 focus:opacity-100 md:text-sm lg:px-1.5 [&::-webkit-calendar-picker-indicator]:hidden!"
+                    listLabel={t("nameList")}
+                    wrapperClassName="absolute inset-0"
+                    chevronClassName="hidden group-focus-within:block"
+                    className="h-full text-sm opacity-0 focus:opacity-100 md:text-sm lg:pl-1.5"
+                    options={names.map((name) => ({ id: name, name }))}
                     value={value}
-                    onChange={(e) => setValue(e.target.value)}
-                    onBlur={leave}
+                    query={last}
+                    onValueChange={setValue}
+                    onPick={(o) => {
+                        const next =
+                            value.slice(0, value.length - last.length) + o.name;
+                        setValue(next);
+                        leave(next);
+                    }}
+                    onBlur={() => leave(value)}
                     onKeyDown={(e) => {
                         if (e.key === "Enter") e.currentTarget.blur();
                     }}

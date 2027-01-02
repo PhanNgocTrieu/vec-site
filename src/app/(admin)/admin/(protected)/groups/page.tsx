@@ -8,6 +8,7 @@ import { EmptyState } from "@/components/admin/EmptyState";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { can, requirePermission } from "@/lib/auth/permissions";
+import { peopleChoices } from "@/lib/members/lookup";
 import { createClient } from "@/lib/supabase/server";
 import {
     GROUP_KINDS,
@@ -70,10 +71,11 @@ export default async function GroupsPage({
     query = showArchived
         ? query.not("archived_at", "is", null)
         : query.is("archived_at", null);
-    const [{ data, error }, roster] = await Promise.all([
+    const [{ data, error }, roster, people] = await Promise.all([
         query,
         // Names and roles through group_roster().
         supabase.rpc("group_roster"),
+        canManage ? peopleChoices(supabase) : [],
     ]);
     if (error) throw error;
     if (roster.error) throw roster.error;
@@ -199,6 +201,7 @@ export default async function GroupsPage({
                             title={t("title")}
                             groups={groups}
                             canManage={canManage}
+                            people={people}
                             linkProfiles={can(user, "members.view")}
                         />
                     </FreshForm>

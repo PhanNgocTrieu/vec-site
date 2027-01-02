@@ -4,8 +4,9 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useId, useState, useTransition } from "react";
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { DateTimeField } from "@/components/admin/DateTimeFields";
+import { PersonSelect } from "@/components/admin/PersonSelect";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -126,27 +127,6 @@ export function PlanForm({
             </div>
         );
     };
-    const choice = (
-        name: "categoryId" | "picId",
-        options: Choice[],
-        empty: string,
-    ) => (
-        <div className="flex flex-col gap-1.5">
-            <Label htmlFor={fid(name)}>{t(`fields.${name}`)}</Label>
-            <NativeSelect
-                id={fid(name)}
-                className="h-11 w-full"
-                {...register(name)}
-            >
-                <option value="">{empty}</option>
-                {options.map((o) => (
-                    <option key={o.value} value={o.value}>
-                        {o.label}
-                    </option>
-                ))}
-            </NativeSelect>
-        </div>
-    );
     const time = (name: "startsAt" | "endsAt") => {
         const message = errors[name]?.message;
         return (
@@ -197,8 +177,42 @@ export function PlanForm({
                 {text("object", PLAN_OBJECT_MAX)}
             </div>
             <div className="grid gap-4 md:grid-cols-2">
-                {choice("categoryId", categories, t("noCategory"))}
-                {choice("picId", pics, t("noPic"))}
+                <div className="flex flex-col gap-1.5">
+                    <Label htmlFor={fid("categoryId")}>
+                        {t("fields.categoryId")}
+                    </Label>
+                    <NativeSelect
+                        id={fid("categoryId")}
+                        className="h-11 w-full"
+                        {...register("categoryId")}
+                    >
+                        <option value="">{t("noCategory")}</option>
+                        {categories.map((c) => (
+                            <option key={c.value} value={c.value}>
+                                {c.label}
+                            </option>
+                        ))}
+                    </NativeSelect>
+                </div>
+                <div className="flex flex-col gap-1.5">
+                    <Label htmlFor={fid("picId")}>{t("fields.picId")}</Label>
+                    <Controller
+                        control={control}
+                        name="picId"
+                        render={({ field }) => (
+                            <PersonSelect
+                                id={fid("picId")}
+                                className="h-11"
+                                none={t("noPic")}
+                                options={pics.map((p) => ({
+                                    id: p.value,
+                                    name: p.label,
+                                }))}
+                                {...field}
+                            />
+                        )}
+                    />
+                </div>
             </div>
             <div>
                 <Button type="submit" className="h-11 px-5" pending={pending}>

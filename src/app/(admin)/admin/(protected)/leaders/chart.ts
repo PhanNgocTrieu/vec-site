@@ -1,5 +1,6 @@
 import "server-only";
 
+import type { NameOption } from "@/components/admin/NameCombobox";
 import type { createClient } from "@/lib/supabase/server";
 import type { GroupKind } from "@/lib/validation/group";
 
@@ -67,7 +68,7 @@ export type OrgChartData = {
     /** In no box: their role has no block, or their group is no longer in use. */
     other: UnitPerson[];
     /** The Core Team, to choose who looks after a ministry. */
-    overseers: Choice[];
+    overseers: NameOption[];
     /** The roles one can be given in each block. */
     positions: Record<"headUnit" | "coreTeam" | GroupKind, Choice[]>;
 };
@@ -207,8 +208,9 @@ export async function loadOrgChart(
             .map(person),
         overseers: [...rowsAt("core_leader"), ...rowsAt("core_team")].map(
             (a) => ({
-                value: a.id,
-                label: `${person(a).name} (${roleName.get(a.role_id)})`,
+                id: a.id,
+                name: person(a).name,
+                hint: roleName.get(a.role_id),
             }),
         ),
         positions: {

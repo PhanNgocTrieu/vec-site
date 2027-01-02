@@ -41,10 +41,14 @@ function DialogOverlay({
     );
 }
 
-/** A popup with its own close button. Radix keeps focus inside and closes on Escape. */
+/**
+ * A popup with its own close button. Radix keeps focus inside and closes on Escape, unless
+ * a drop list is open in it: then Escape closes that list only.
+ */
 function DialogContent({
     className,
     closeLabel,
+    onEscapeKeyDown,
     children,
     ...props
 }: React.ComponentProps<typeof DialogPrimitive.Content> & {
@@ -60,6 +64,15 @@ function DialogContent({
                     "bg-popover text-popover-foreground ring-foreground/10 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-96 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-98 fixed top-1/2 left-1/2 z-50 grid max-h-[90dvh] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 gap-4 overflow-y-auto rounded-xl p-5 ring-1 duration-(--motion-slow) ease-out outline-none data-closed:duration-(--motion-fast)",
                     className,
                 )}
+                onEscapeKeyDown={(e) => {
+                    onEscapeKeyDown?.(e);
+                    if (
+                        document.activeElement?.matches(
+                            '[role="combobox"][aria-expanded="true"]',
+                        )
+                    )
+                        e.preventDefault();
+                }}
                 {...props}
             >
                 {children}

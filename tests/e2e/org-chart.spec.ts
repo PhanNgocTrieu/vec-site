@@ -53,12 +53,9 @@ test("names show in the boxes, and a new ministry shows by itself in its oversee
         await box
             .getByRole("button", { name: `Overseen by: ${group}` })
             .click();
-        const overseer = dialog.getByLabel("Overseen by", { exact: true });
-        const value = await overseer
-            .locator("option")
-            .nth(1)
-            .getAttribute("value");
-        await overseer.selectOption(value!);
+        await dialog.getByLabel("Overseen by", { exact: true }).click();
+        // The first row is "no one" only when someone is chosen.
+        await dialog.getByRole("option").first().click();
         await expect(dialog).toHaveCount(0);
         await expect(box).not.toHaveAttribute("data-color", "purple");
         await expect(box).toContainText("Overseen by: ");

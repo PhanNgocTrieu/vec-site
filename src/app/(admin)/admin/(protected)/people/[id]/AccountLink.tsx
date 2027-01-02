@@ -14,9 +14,9 @@ import {
     AlertDialogTitle,
     AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import { PersonSelect } from "@/components/admin/PersonSelect";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
-import { NativeSelect } from "@/components/ui/native-select";
 import { linkAccount, type AccountLinkResult } from "./actions";
 
 /**
@@ -108,19 +108,17 @@ export function AccountLink({
                 >
                     <div className="flex min-w-0 flex-col gap-1.5">
                         <Label htmlFor="link-account">{t("choose")}</Label>
-                        <NativeSelect
+                        <PersonSelect
                             id="link-account"
-                            className="max-w-full min-w-0"
+                            wrapperClassName="w-64 max-w-full"
+                            none={t("placeholder")}
+                            options={accounts.map((a) => ({
+                                id: a.id,
+                                name: a.fullName,
+                            }))}
                             value={choice}
-                            onChange={(e) => setChoice(e.target.value)}
-                        >
-                            <option value="">{t("placeholder")}</option>
-                            {accounts.map((a) => (
-                                <option key={a.id} value={a.id}>
-                                    {a.fullName}
-                                </option>
-                            ))}
-                        </NativeSelect>
+                            onChange={setChoice}
+                        />
                     </div>
                     <Button
                         type="submit"

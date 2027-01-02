@@ -7,6 +7,7 @@ import {
     chartRows,
     type ChartBox,
     type ChartLevel,
+    type Choice,
     type MinistryBox,
     type OrgChartData,
     type OrgColor,
@@ -146,7 +147,7 @@ export async function OrgChart({
     const person = (
         p: UnitPerson,
         block: string,
-        roles: OrgChartData["overseers"],
+        roles: Choice[],
         order: string[],
         groupId: string | null,
     ) => (
@@ -199,7 +200,7 @@ export async function OrgChart({
     const box = (
         b: ChartBox,
         block: string,
-        roles: OrgChartData["overseers"],
+        roles: Choice[],
         groupId: string | null,
         head?: React.ReactNode,
         foot?: React.ReactNode,
@@ -224,7 +225,7 @@ export async function OrgChart({
     );
     const adder = (
         unit: string,
-        roles: OrgChartData["overseers"],
+        roles: Choice[],
         groupId: string | null = null,
     ) => (
         <PersonDialog
@@ -235,7 +236,7 @@ export async function OrgChart({
         />
     );
     const ministry = (g: MinistryBox) => {
-        const overseer = chart.overseers.find((o) => o.value === g.overseerId);
+        const overseer = chart.overseers.find((o) => o.id === g.overseerId);
         return box(
             g,
             g.title,
@@ -255,7 +256,7 @@ export async function OrgChart({
             <>
                 {overseer && (
                     <p className="text-ink-muted px-2 pb-1.5 text-xs break-words">
-                        {t("overseer")}: {overseer.label}
+                        {t("overseer")}: {overseer.name} ({overseer.hint})
                     </p>
                 )}
                 {(canManage || canArrange) && (
