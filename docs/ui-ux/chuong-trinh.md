@@ -28,15 +28,15 @@ Sau khi bấm "Mở chương trình", popup tự đóng; bấm Back quay lại t
 
 - Mỗi dòng một chương trình; cột là từng ngày 1/1–31/12; **cuộn ngang**, mở sẵn ở hôm nay (vạch mảnh). Nút Năm trước / Năm sau.
 - Thanh mũi tên từ bắt đầu đến kết thúc, màu theo trạng thái: xám **Chưa làm**, vàng **Đang làm**, xanh **Xong** (chú thích màu ở trên).
-- Trạng thái **tự tính** từ trạng thái công việc (chưa có công việc hoặc tất cả Chưa làm = Chưa làm, tất cả Xong = Xong, còn lại = Đang làm).
+- Trạng thái do người quản lý **chọn tay**, không tính từ công việc. **Xong thì khóa**: chỉ còn đổi trạng thái và xóa.
 
 ## Tab Danh sách
 
-Bảng: tên và loại, bắt đầu, kết thúc, PIC, trạng thái, nút Sửa / Xóa (người quản lý). Bộ lọc và sắp xếp có nút Áp dụng / Bỏ lọc.
+Bảng: tên và loại, bắt đầu, kết thúc, PIC, trạng thái, nút Sửa / Xóa (người quản lý). Người quản lý **đổi trạng thái ngay trên dòng**, lưu liền; chương trình Xong không còn nút Sửa. Người khác thấy nhãn trạng thái. Bộ lọc và sắp xếp có nút Áp dụng / Bỏ lọc.
 
 ## Thêm / sửa chương trình (trang biểu mẫu)
 
-Tên* → **Thực trạng** | **Mục tiêu** (hai ô cạnh nhau, có gợi ý) → Mô tả → Bắt đầu*, Kết thúc* → Địa chỉ, Đối tượng → Loại, PIC → Lưu. Không có ô trạng thái.
+Tên* → **Thực trạng** | **Mục tiêu** (hai ô cạnh nhau, có gợi ý) → Mô tả → Bắt đầu*, Kết thúc* → Địa chỉ, Đối tượng → Loại, PIC → Lưu. Không có ô trạng thái. Chương trình đã Xong thì trang sửa tự quay về trang chương trình.
 
 ## Trang chương trình (`/admin/plans/[id]`)
 
@@ -54,6 +54,8 @@ Từ trên xuống:
 │  Công việc │ Hạn │ PIC │ Trạng thái │ Việc nhỏ │ Ghi chú │ 🗑             │
 └──────────────────────────────────────────────────────────────────────────┘
 ```
+
+- **Trạng thái** ở khung Thông tin là ô chọn với người quản lý. Khi Xong: đầu trang có dải xanh báo đã khóa, mọi ô nhập và nút thêm, sửa, xóa của khung chương trình và công việc biến mất; PIC cũng không sửa. Đổi trạng thái để mở lại.
 
 ### Khung chương trình
 

@@ -2,7 +2,7 @@ import "server-only";
 
 import { fromTimeInput } from "@/lib/events/time";
 import type { createClient } from "@/lib/supabase/server";
-import { planStatus, type TaskStatus } from "@/lib/plans/progress";
+import type { TaskStatus } from "@/lib/plans/progress";
 import type { PlanInput } from "@/lib/validation/plans";
 import { picName, picValue, type TaskView } from "./pic";
 
@@ -20,10 +20,11 @@ export type PlanRow = {
     pic_id: string | null;
     starts_at: string;
     ends_at: string;
+    status: string;
 };
 
 export const PLAN_COLUMNS =
-    "id, title, description, situation, goal, address, object, category_id, pic_id, starts_at, ends_at";
+    "id, title, description, situation, goal, address, object, category_id, pic_id, starts_at, ends_at, status";
 
 export type Choice = { value: string; label: string };
 
@@ -140,25 +141,4 @@ export async function taskViews(
             status: s.status as TaskStatus,
         })),
     }));
-}
-
-/** The derived status of the given plans, from their tasks. */
-export async function planStatuses(
-    supabase: Supabase,
-    planIds: string[],
-): Promise<Map<string, TaskStatus>> {
-    const result = new Map<string, TaskStatus>();
-    if (!planIds.length) return result;
-    const tasks = await supabase
-        .from("plan_tasks")
-        .select("plan_id, status")
-        .in("plan_id", planIds);
-    if (tasks.error) throw tasks.error;
-    for (const id of planIds) {
-        const own = tasks.data
-            .filter((x) => x.plan_id === id)
-            .map((x) => x.status);
-        result.set(id, planStatus(own));
-    }
-    return result;
 }

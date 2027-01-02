@@ -1358,6 +1358,7 @@
             "deleteBody": "Việc nhỏ sẽ bị xóa."
         },
         "errors": {
+            "locked": "Chương trình đã xong nên đã khoá. Đổi trạng thái để sửa lại.",
             "forbidden": "Bạn không được thay đổi mục này.",
             "invalid": "Một số thông tin chưa hợp lệ.",
             "notFound": "Mục này không còn nữa.",
@@ -1382,6 +1383,9 @@
             "overview": "Tổng quan",
             "list": "Danh sách"
         },
+        "statusLabel": "Trạng thái của {title}",
+        "locked": "Chương trình đã xong nên đã khoá. Muốn sửa, đổi trạng thái về Đang làm.",
+        "lockedReadOnly": "Chương trình đã xong, nội dung không thay đổi nữa.",
         "status": {
             "todo": "Chưa làm",
             "in_progress": "Đang làm",

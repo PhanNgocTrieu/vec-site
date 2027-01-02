@@ -15,6 +15,9 @@ create function pg_temp.order_of() returns text language sql as $$
       from public.plan_program_items where frame_id = pg_temp.frame();
 $$;
 
+-- The seeded retreat is done, so locked: open it for this test.
+update public.plans set status = 'in_progress' where id = '99999999-0000-4000-8000-000000000202';
+
 set local role authenticated;
 select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000002');
 select lives_ok(

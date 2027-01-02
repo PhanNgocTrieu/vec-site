@@ -2,7 +2,7 @@
 -- manages everything; the PIC (staff …04) works on their own task only; another reader
 -- (leader …03) changes nothing.
 begin;
-select plan(28);
+select plan(42);
 
 create function pg_temp.act_as(id text) returns void language sql as $$
     select set_config('request.jwt.claims', json_build_object('sub', id, 'role', 'authenticated')::text, true);
@@ -79,8 +79,54 @@ select throws_ok(
     $$update public.plan_tasks set pic_other = 'Fake guest' where id = '77777777-0000-4000-8000-0000000000b1'$$,
     '23514', null, 'a task has one PIC');
 
--- Deleting.
+-- A program that is done is locked, for the manager and for the PIC.
+select is((select status from public.plans where id = '77777777-0000-4000-8000-0000000000a1'),
+    'todo', 'the status does not follow the tasks');
+select throws_ok(
+    $$update public.plans set status = 'paused' where id = '77777777-0000-4000-8000-0000000000a1'$$,
+    '23514', null, 'a program has one of three statuses');
+select lives_ok(
+    $$insert into public.plan_frames (id, plan_id, title)
+      values ('77777777-0000-4000-8000-0000000000e1', '77777777-0000-4000-8000-0000000000a1', 'Fake day')$$,
+    'Core Team adds a frame');
+select isnt_empty(
+    $$update public.plans set status = 'done' where id = '77777777-0000-4000-8000-0000000000a1' returning id$$,
+    'Core Team marks the program as done');
+select throws_ok(
+    $$update public.plans set title = 'Renamed' where id = '77777777-0000-4000-8000-0000000000a1'$$,
+    '55000', null, 'its details are locked');
+select throws_ok(
+    $$insert into public.plan_tasks (plan_id) values ('77777777-0000-4000-8000-0000000000a1')$$,
+    '55000', null, 'no task is added');
+select throws_ok(
+    $$delete from public.plan_tasks where id = '77777777-0000-4000-8000-0000000000b1'$$,
+    '55000', null, 'or deleted');
+select throws_ok(
+    $$insert into public.plan_program_items (plan_id, frame_id)
+      values ('77777777-0000-4000-8000-0000000000a1', '77777777-0000-4000-8000-0000000000e1')$$,
+    '55000', null, 'nor a program row added');
+select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000003');
+select throws_ok(
+    $$select public.update_my_task('77777777-0000-4000-8000-0000000000b1', 'todo', null)$$,
+    '55000', null, 'the PIC does not change their task');
+select throws_ok(
+    $$update public.plan_subtasks set status = 'todo' where id = '77777777-0000-4000-8000-0000000000c1'$$,
+    '55000', null, 'nor a subtask');
+select is_empty(
+    $$update public.plans set status = 'todo' where id = '77777777-0000-4000-8000-0000000000a1' returning id$$,
+    'nor reopens the program');
 select pg_temp.act_as('aaaaaaaa-0000-4000-8000-000000000002');
+select isnt_empty(
+    $$update public.plans set status = 'in_progress' where id = '77777777-0000-4000-8000-0000000000a1' returning id$$,
+    'Core Team opens it again');
+select isnt_empty(
+    $$update public.plan_tasks set title = 'Fake task again' where id = '77777777-0000-4000-8000-0000000000b1' returning id$$,
+    'and its tasks change again');
+
+-- Deleting: also a program that is done.
+select isnt_empty(
+    $$update public.plans set status = 'done' where id = '77777777-0000-4000-8000-0000000000a1' returning id$$,
+    'the program is done again');
 select isnt_empty(
     $$delete from public.plans where id = '77777777-0000-4000-8000-0000000000a1' returning id$$,
     'Core Team deletes the plan');

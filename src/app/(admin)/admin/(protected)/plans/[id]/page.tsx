@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { Lock } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { z } from "zod";
 import { ConfirmDelete } from "@/components/admin/ConfirmDelete";
@@ -12,7 +13,7 @@ import { Button } from "@/components/ui/button";
 import { can, requirePermission } from "@/lib/auth/permissions";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { formatPlanTime } from "@/lib/plans/format";
-import { planStatus, STATUS_TONE } from "@/lib/plans/progress";
+import { STATUS_TONE, type TaskStatus } from "@/lib/plans/progress";
 import { createClient } from "@/lib/supabase/server";
 import { deletePlan } from "../actions";
 import {
@@ -23,6 +24,7 @@ import {
     type PlanRow,
 } from "../data";
 import { ProgramFrame } from "../ProgramFrame";
+import { PlanStatus } from "../PlanStatus";
 import { TaskList } from "../TaskList";
 
 // Admin pages render per request (see the admin layout).
@@ -39,6 +41,7 @@ export async function generateMetadata({
 /**
  * One plan (plans.view): its details, and its tasks with their PIC, status, notes and
  * subtasks. plans.manage edits the plan and its tasks; a task's PIC works on their own.
+ * Once it is done, only its status changes.
  */
 export default async function PlanPage({
     params,
@@ -61,8 +64,10 @@ export default async function PlanPage({
     if (!plan.data) notFound();
     const row = plan.data as PlanRow;
 
-    const statuses = views.map((v) => v.status);
-    const status = planStatus(statuses);
+    const status = row.status as TaskStatus;
+    // Done: nothing changes until the status goes back (decision 84).
+    const locked = status === "done";
+    const canEdit = canManage && !locked;
     const title = row.title;
     const description = row.description ?? "";
     const category = categories.find((c) => c.value === row.category_id);
@@ -84,11 +89,13 @@ export default async function PlanPage({
                 actions={
                     canManage && (
                         <div className="flex flex-wrap items-center gap-2">
-                            <Button asChild variant="outline">
-                                <Link href={`/admin/plans/${row.id}/edit`}>
-                                    {t("edit")}
-                                </Link>
-                            </Button>
+                            {canEdit && (
+                                <Button asChild variant="outline">
+                                    <Link href={`/admin/plans/${row.id}/edit`}>
+                                        {t("edit")}
+                                    </Link>
+                                </Button>
+                            )}
                             <ConfirmDelete
                                 action={deletePlan.bind(null, row.id)}
                                 doneHref="/admin/plans?done=deleted"
@@ -108,6 +115,15 @@ export default async function PlanPage({
                     )
                 }
             />
+            {locked && (
+                <p
+                    data-plan-locked
+                    className="bg-success-bg text-success-fg rounded-card flex items-center gap-2 p-4 text-sm"
+                >
+                    <Lock aria-hidden className="size-4 shrink-0" />
+                    {t(canManage ? "locked" : "lockedReadOnly")}
+                </p>
+            )}
             <section
                 aria-labelledby="plan-purpose"
                 className="grid gap-4 md:grid-cols-2"
@@ -144,10 +160,18 @@ export default async function PlanPage({
                 <dl className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-[auto_1fr]">
                     <dt className="text-ink-muted">{t("columns.status")}</dt>
                     <dd>
-                        <StatusBadge
-                            tone={STATUS_TONE[status]}
-                            label={t(`status.${status}`)}
-                        />
+                        {canManage ? (
+                            <PlanStatus
+                                id={row.id}
+                                title={title}
+                                status={status}
+                            />
+                        ) : (
+                            <StatusBadge
+                                tone={STATUS_TONE[status]}
+                                label={t(`status.${status}`)}
+                            />
+                        )}
                     </dd>
                     <dt className="text-ink-muted">{t("fields.startsAt")}</dt>
                     <dd>{formatPlanTime(row.starts_at, locale)}</dd>
@@ -196,7 +220,7 @@ export default async function PlanPage({
                     supabase={supabase}
                     plan={row}
                     pics={pics}
-                    canManage={canManage}
+                    canManage={canEdit}
                 />
             </FreshForm>
 
@@ -206,8 +230,8 @@ export default async function PlanPage({
                         supabase={supabase}
                         planId={row.id}
                         tasks={views}
-                        canManage={canManage}
-                        userId={user.id}
+                        canManage={canEdit}
+                        userId={locked ? null : user.id}
                     />
                 </FreshForm>
             </div>

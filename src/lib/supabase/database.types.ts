@@ -1119,6 +1119,7 @@ export type Database = {
                     pic_id: string | null;
                     situation: string | null;
                     starts_at: string;
+                    status: string;
                     title: string;
                     updated_at: string;
                 };
@@ -1136,6 +1137,7 @@ export type Database = {
                     pic_id?: string | null;
                     situation?: string | null;
                     starts_at: string;
+                    status?: string;
                     title: string;
                     updated_at?: string;
                 };
@@ -1152,6 +1154,7 @@ export type Database = {
                     pic_id?: string | null;
                     situation?: string | null;
                     starts_at?: string;
+                    status?: string;
                     title?: string;
                     updated_at?: string;
                 };

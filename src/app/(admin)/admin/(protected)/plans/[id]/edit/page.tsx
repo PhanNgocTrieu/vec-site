@@ -1,6 +1,6 @@
 import { FreshForm } from "@/components/admin/FreshForm";
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { z } from "zod";
 import { PageHeader } from "@/components/admin/PageHeader";
@@ -23,7 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
     return { title: t("editHeading") };
 }
 
-/** Edit a plan (plans.manage). */
+/** Edit a plan (plans.manage); one that is done is locked. */
 export default async function EditPlanPage({
     params,
 }: PageProps<"/admin/plans/[id]/edit">) {
@@ -41,6 +41,7 @@ export default async function EditPlanPage({
     if (error) throw error;
     if (!data) notFound();
     const plan = data as PlanRow;
+    if (plan.status === "done") redirect(`/admin/plans/${plan.id}`);
     return (
         <section className="flex flex-col gap-6">
             <PageHeader
