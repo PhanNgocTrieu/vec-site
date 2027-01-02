@@ -136,10 +136,9 @@ Mục riêng ở đầu menu, ngay dưới Dashboard, không nằm trong Operati
 | **Members** | Tất cả thành viên trong Hội Thánh. **Xóa hồ sơ** (quyết định 73). **Thông tin chi tiết** theo danh sách của Hội Thánh (2026-12-21): dân tộc, báp-têm, trung tín, ngày tham gia Vision, Hội thánh trước đây, hôn nhân (+ ngày kết hôn), nơi ở tách thôn/xã/huyện/tỉnh, chuyên ngành, trường, nghề nghiệp; ô chưa điền hiện "-". **Cột mốc (milestones)** (2026-12-21, thay quyết định bỏ milestones cũ): mỗi người có một danh sách cột mốc trong Hội Thánh (ví dụ "Gia nhập Hội Thánh", "Phép báp-têm"); nội dung tự gõ, không chọn từ danh sách; có ngày (không bắt buộc); thêm bằng nút "+", sửa và xóa bằng nút trên từng dòng; ai có `members.view` xem, `members.manage` sửa. **Nhập danh sách Excel** bằng lệnh `pnpm import:members` (không có màn hình nhập). **Xuất Excel** (quyết định 62). Mỗi tài khoản admin luôn có một hồ sơ ở đây (quyết định 61) | [có sẵn] `/admin/people`; xóa hồ sơ [mới] |
 | **Ban lãnh đạo (Leader Team)** | Quản lý thông tin ban lãnh đạo: Head Unit, Core Team và Staffs; là thành viên được bổ nhiệm vai trò khác (phần Roles); quản lý danh sách thông tin về vai trò của các staff. Đầu trang là **sơ đồ tổ chức** theo chức vụ, không có tên người, tải được ảnh PNG; dưới sơ đồ là danh sách người của từng đơn vị (quyết định 66–68) | [có sẵn] `/admin/leaders` |
 | **Tài chính** | Nơi **lưu file báo cáo tài chính theo tháng**, không quản lý quỹ hay thu chi trên hệ thống (quyết định 76). Một danh sách xếp theo năm rồi theo tháng, mới nhất ở trên, **chỉ hiện tháng đã có file** (quyết định 83); mỗi tháng một hoặc nhiều file PDF hoặc Excel (tối đa 20 MB) kèm tiêu đề, ghi chú, người tải lên và ngày tải. Mọi người dùng admin xem và tải về (`finance.view`); Head Unit, Core Team Leader, Core Team, System admin và Sub-admin tải lên, sửa, xóa (`finance.manage`) | [có sẵn] `/admin/finance` |
-| **Departments** | Quản trị thành viên ban ngành: Worship Team, Media Team, Translating Team, Treasurer Team (thông tin, **giờ nhóm** của từng ban); ban mới được thêm vào khi tạo ở Functions → Departments. Một người tham gia bao nhiêu ban cũng được. Không có kế hoạch riêng: dùng Events | [có sẵn] `/admin/departments` |
+| **Ministries** (Mục vụ) | Ban ngành và nhóm nhỏ trong **một danh sách** (quyết định 86), mỗi mục vụ có nhãn Ban ngành hoặc Nhóm nhỏ, lọc được theo loại; thông tin, **giờ nhóm**, thành viên; thêm, sửa, lưu trữ, xóa ngay tại đây. Một người tham gia bao nhiêu ban, nhóm cũng được. Không có kế hoạch riêng: dùng Programs | [có sẵn] `/admin/groups` |
 | **Plans** (trên giao diện gọi là **Programs / Chương trình**, quyết định 50–52) | Thay Events (quyết định 28, 34–38). Trang có hai tab: **Overview** (timing chart: mỗi dòng một plan, cột là các ngày 1/1–31/12 của năm, cuộn ngang, thời lượng là thanh mũi tên start → end tô theo trạng thái; bấm plan để xem task của plan) và **List** (bảng plan: tên, bắt đầu, kết thúc, PIC, trạng thái, loại; lọc theo loại, sắp theo hạn; thêm/sửa/xóa). Plan có: tên, mô tả, loại (cài ở Functions), địa chỉ, đối tượng (chữ tự gõ), bắt đầu, kết thúc, PIC. Trạng thái chỉ có To Do / In Progress / Done (3 màu), chọn tay; Done thì khóa (quyết định 84). Trong plan: bảng task (công việc, hạn, PIC, trạng thái, việc nhỏ, ghi chú) sửa trực tiếp, xổ xuống xem subtask (quyết định 54–56) | [mới] `/admin/plans` (thay `/admin/events`) |
 | **Schedule** (Lịch phân công; trước 2026-12-27 là Sermon schedule) | Xem theo tháng, mỗi Chúa Nhật một dòng. Bảng **Responsibility**: ngày (tự sinh), **Opening prayer**, **Worship leader**, **Preacher**, **Interpreter**, **Welcoming**, đều gõ tên, gợi ý từ Ban lãnh đạo. Điền trực tiếp trên dòng. Dưới bảng là khung **Logistics** (12 tháng của năm, mỗi tháng một nhóm nhỏ phụ trách, chọn từ danh sách) rồi **Announcements**: thẻ thông báo theo cột từng Chúa Nhật (quyết định 80). Mọi người dùng admin xem (`sermons.view`); Head Unit, Core Team Leader, Core Team, System admin và Sub-admin sửa (`sermons.manage`). Không nối với Resources → Sermons | [có sẵn] `/admin/schedule` (`/admin/sermons` chuyển sang đây) |
-| **Cell groups** | Quản lý danh sách nhóm nhỏ, **giờ nhóm** của từng nhóm. Một người tham gia bao nhiêu nhóm cũng được | [có sẵn] `/admin/cell-groups` |
 | **Documents** | Tạo, quản lý, phân loại, xuất tài liệu. Gồm hai phần: (1) **các văn bản của Hội Thánh** (Programs, Appeal...); (2) **các bản ghi được tạo**: Meeting notes, Department notes, Cell group notes... (ghi nội dung, lưu được, xuất PDF để lưu hoặc gửi; thay cho mục Meetings) | [có sẵn] `/admin/documents` (chỉ tải file, quyết định 21) |
 
 ### 3.3 Operation
@@ -147,7 +146,7 @@ Mục riêng ở đầu menu, ngay dưới Dashboard, không nằm trong Operati
 | Mục | Mô tả | Trạng thái |
 |---|---|---|
 | **Post** | Bài viết đưa ra public page: danh sách bài viết, sắp xếp thời gian đăng, tạo nội dung (poster, bài giảng, nhạc...) | [có sẵn] `/admin/posts` (trang quản trị; hiển thị public page sau, quyết định 22) |
-| **Ministries** | Thông tin mục vụ; sự kiện, hoạt động của mục vụ; thêm/sửa/xóa nội dung; lịch đăng mục vụ lên public page; danh sách mục vụ của Hội Thánh | [có sẵn] `/admin/ministries` (trang quản trị; hiển thị public page sau) |
+| **Ministry posts** (Bài viết mục vụ; trước 2027-01-02 là Ministries) | Thông tin mục vụ; sự kiện, hoạt động của mục vụ; thêm/sửa/xóa nội dung; lịch đăng mục vụ lên public page; danh sách mục vụ của Hội Thánh | [có sẵn] `/admin/ministries` (trang quản trị; hiển thị public page sau) |
 | **Home Page** | Nội dung trang chủ của public page: các **khối nội dung** (banner, lời chào, giới thiệu ngắn...) song ngữ, bật/tắt, đổi thứ tự. Sự kiện nổi bật trên trang chủ chọn ở Events (quyết định 43–44) | [mới] `/admin/pages/home` (hiển thị public page sau) |
 | **About Us** | Về Hội Thánh: các khối nội dung như Giới thiệu, What we believe, Statement of faith, Vision/Mission (tham khảo ligonier.org) | [mới] `/admin/pages/about` (hiển thị public page sau) |
 | **Visit Us** | Thông tin để đến tham gia: **Thông tin Hội Thánh** (địa chỉ, giờ nhóm, điện thoại, email, link bản đồ, Facebook, YouTube) và các khối nội dung. Thông tin này cũng hiện ở **Footer** của public page (quyết định 45) | [có sẵn] trang public `/visit`; quản trị [mới] `/admin/pages/visit` |
@@ -167,7 +166,6 @@ Mục riêng ở đầu menu, ngay dưới Dashboard, không nằm trong Operati
   - Head Unit: Mục sư quản nhiệm (có thể có thêm mục sư phụ tá).
   - Core Team (Deacon): lãnh đạo của ban nhân sự; 1 Core Team Leader, 2 Core Team.
   - Nhân sự: nhân sự ban ngành, nhân sự nhóm nhỏ.
-- **Departments**: thêm/xóa/sửa ban ngành. [có sẵn] `/admin/functions/departments`.
 - **Documents → Loại tài liệu**: thêm/sửa/xóa các loại (category) của hai phần Documents; loại đang có tài liệu dùng thì không xóa (quyết định 33). [mới] `/admin/functions/document-types`.
 - **Plan categories**: thêm/sửa/xóa các loại của Plans; loại đang có plan dùng thì không xóa (quyết định 35). [mới] `/admin/functions/plan-categories`.
 - Định nghĩa vai trò (giữ của bản gốc):
@@ -272,9 +270,8 @@ src/
 │           ├── members/              # Members
 │           ├── leaders/              # Ban lãnh đạo
 │           ├── finance/              # Tài chính: file báo cáo theo tháng
-│           ├── departments/          # Departments
+│           ├── groups/               # Ministries: ban ngành và nhóm nhỏ
 │           ├── events/               # Events: create contents, manage list of content
-│           ├── cell-groups/          # Cell groups
 │           ├── documents/            # Documents (Meeting notes, Department notes, Cell group notes, ...)
 │           │
 │           │   ── Operation ──
@@ -290,7 +287,6 @@ src/
 │           │
 │           │   ── Functions ──
 │           ├── roles/
-│           ├── function-departments/ # thêm/xóa/sửa ban ngành (tên thư mục chốt sau)
 │           │
 │           │   ── Settings (System admin) ──
 │           ├── users/
@@ -474,6 +470,7 @@ Lưu ý thêm mục Documents bao gồm 2 cái:
 
 84. **Trạng thái chương trình chọn tay** (thay phần "tự tính" ở quyết định 35): người quản lý (`plans.manage`) chọn To Do / In Progress / Done ngay ở danh sách hoặc trang chương trình, không phụ thuộc trạng thái task. **Done thì khóa**: không sửa thông tin, khung chương trình, task và subtask, kể cả PIC; database tự chặn. Muốn sửa lại thì đổi trạng thái về To Do hoặc In Progress. Vẫn xóa được chương trình đã Done. Chương trình có sẵn giữ trạng thái đang hiện.
 85. **Members gọn hơn** (thay hàng chữ cái A–Z ở quyết định 63 và nút Xác nhận ở dòng của quyết định 64): tìm và lọc trên **một dòng**, bỏ A–Z; bấm tiêu đề cột để **sắp xếp**; bút chì ở mỗi dòng mở popup **sửa nhanh** các thông tin hay đổi; Mở hồ sơ, Xác nhận đồng ý và Xóa nằm trong nút **…** cuối dòng.
+86. **Gộp Departments và Cell groups thành Ministries** (Mục vụ): một mục menu, một danh sách, mỗi mục vụ giữ loại **Ban ngành** hoặc **Nhóm nhỏ** và lọc được theo loại. Thêm, đổi tên, lưu trữ, xóa cả hai loại ở đây nên bỏ mục Functions → Departments. Logistics vẫn chỉ chọn nhóm nhỏ. Dữ liệu cũ giữ nguyên, địa chỉ cũ tự chuyển sang trang mới. Mục **Ministries** ở Operation (nội dung cho public page) đổi tên thành **Ministry posts** (Bài viết mục vụ).
 
 ### Chốt 2026-12-24
 

@@ -1,7 +1,6 @@
 "use client";
 
 import {
-    Building2,
     CalendarHeart,
     CalendarRange,
     BookOpenText,
@@ -18,7 +17,6 @@ import {
     Mail,
     MapPin,
     Newspaper,
-    ListTree,
     PiggyBank,
     ReceiptText,
     ShieldUser,
@@ -54,10 +52,9 @@ const ICONS: Record<NavKey, LucideIcon> = {
     people: Contact,
     leaders: UserStar,
     finance: PiggyBank,
-    departments: Building2,
+    groups: UsersRound,
     plans: ChartGantt,
     sermons: BookOpenText,
-    cellGroups: UsersRound,
     posts: Newspaper,
     ministries: HandHeart,
     resources: Library,
@@ -70,7 +67,6 @@ const ICONS: Record<NavKey, LucideIcon> = {
     documents: FileText,
     expenseRequests: ReceiptText,
     roles: ShieldUser,
-    functionsDepartments: ListTree,
     documentTypes: Files,
     planCategories: Tags,
     users: Users,

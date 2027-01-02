@@ -5,10 +5,9 @@ export type NavKey =
     | "people"
     | "leaders"
     | "finance"
-    | "departments"
+    | "groups"
     | "plans"
     | "sermons"
-    | "cellGroups"
     | "posts"
     | "ministries"
     | "resources"
@@ -21,15 +20,13 @@ export type NavKey =
     | "documents"
     | "expenseRequests"
     | "roles"
-    | "functionsDepartments"
     | "documentTypes"
     | "planCategories"
     | "users";
 
 /**
  * Menu sections (spec-structure.md section 3). `top` (Dashboard) has no heading and is
- * always open; the others fold. A section with no entry for this user is not shown
- * (departments are added and deleted in Functions, cell groups from their list).
+ * always open; the others fold. A section with no entry for this user is not shown.
  */
 export const NAV_SECTIONS = [
     "top",
@@ -86,9 +83,10 @@ export const NAV_ITEMS: readonly (NavItem & {
         section: "management",
         permission: "finance.view",
     },
+    // Departments and cell groups in one list (3.2, decision 86).
     {
-        key: "departments",
-        href: "/admin/departments",
+        key: "groups",
+        href: "/admin/groups",
         section: "management",
         permission: "groups.view",
     },
@@ -103,12 +101,6 @@ export const NAV_ITEMS: readonly (NavItem & {
         href: "/admin/schedule",
         section: "management",
         permission: "sermons.view",
-    },
-    {
-        key: "cellGroups",
-        href: "/admin/cell-groups",
-        section: "management",
-        permission: "groups.view",
     },
     // Church documents and records, uploaded files (3.2).
     {
@@ -181,13 +173,6 @@ export const NAV_ITEMS: readonly (NavItem & {
         href: "/admin/functions/roles",
         section: "functions",
         permission: "members.view",
-    },
-    // The church's departments: add, rename, delete (3.5); groups.view reads.
-    {
-        key: "functionsDepartments",
-        href: "/admin/functions/departments",
-        section: "functions",
-        permission: "groups.view",
     },
     // The types documents are filed under (3.5, decision 33); documents.view reads.
     {

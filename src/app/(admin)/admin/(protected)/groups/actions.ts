@@ -117,7 +117,7 @@ export async function setGroupArchived(
 
 /**
  * Deletes a department or cell group that never had anyone, any event or any expense
- * request (Functions → Departments, spec 3.5). With history the database refuses
+ * request (its page, decision 86). With history the database refuses
  * (foreign keys: restrict, 23503): archive it instead, so its history stays.
  */
 export async function deleteGroup(id: string): Promise<GroupActionResult> {

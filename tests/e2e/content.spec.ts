@@ -118,7 +118,7 @@ test("add a ministry run by a department, in Vietnamese, then delete it", async 
     const name = `Mục vụ giả ${testInfo.project.name} ${Date.now()}`;
     await signInAs(context, fakeUsers.deacon, baseURL!);
     await page.goto("/admin/ministries");
-    await page.getByRole("link", { name: "Thêm mục vụ" }).click();
+    await page.getByRole("link", { name: "Thêm bài viết mục vụ" }).click();
     await page
         .getByRole("group", { name: "Tiếng Việt" })
         .getByLabel("Tên")
@@ -130,7 +130,7 @@ test("add a ministry run by a department, in Vietnamese, then delete it", async 
     await page.getByRole("combobox", { name: "Ban ngành" }).selectOption({
         index: 1,
     });
-    await page.getByRole("button", { name: "Lưu mục vụ" }).click();
+    await page.getByRole("button", { name: "Lưu bài viết mục vụ" }).click();
     await landed(page, /\/admin\/ministries(\?|$)/, "Đã lưu.");
     const card = page.locator("[data-ministry]").filter({ hasText: name });
     await expect(card).toContainText("Bản nháp");

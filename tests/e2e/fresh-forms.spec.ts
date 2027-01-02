@@ -21,11 +21,11 @@ test("adding a second group starts from an empty form", async ({
     const field = page.getByRole("textbox", { name: "Name in English" });
     try {
         await signInAs(context, fakeUsers.pastoral, baseURL!);
-        await page.goto("/admin/cell-groups");
+        await page.goto("/admin/groups");
         await hydrated(page, "main");
         await add.click();
         await field.fill(name);
-        await page.getByRole("button", { name: "Create group" }).click();
+        await page.getByRole("button", { name: "Create ministry" }).click();
         await expect(page.getByRole("heading", { name })).toBeVisible();
 
         // Links, not page loads: only those keep the page.
@@ -70,7 +70,7 @@ test("editing again shows what someone else saved meanwhile", async ({
     const field = page.getByRole("textbox", { name: "Description" });
     try {
         await signInAs(context, fakeUsers.pastoral, baseURL!);
-        await page.goto("/admin/cell-groups");
+        await page.goto("/admin/groups");
         await hydrated(page, "main");
         await page.getByRole("link", { name }).first().click();
         await edit.click();

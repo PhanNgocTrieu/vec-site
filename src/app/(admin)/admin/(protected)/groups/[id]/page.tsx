@@ -18,7 +18,7 @@ import {
     type GroupRole,
 } from "@/lib/validation/group";
 import { meetingOf } from "@/lib/members/group-schedule";
-import { GROUP_LIST_PATH } from "../GroupList";
+import { DeleteGroup } from "./DeleteGroup";
 import { GroupMembers } from "./GroupMembers";
 
 // Admin pages render per request (see the admin layout).
@@ -133,21 +133,19 @@ export default async function GroupPage({
             </Suspense>
             <PageHeader
                 title={name}
-                crumbs={[
-                    {
-                        label: t(`listTitle.${group.kind as GroupKind}`),
-                        href: GROUP_LIST_PATH[group.kind as GroupKind],
-                    },
-                ]}
+                crumbs={[{ label: t("title"), href: "/admin/groups" }]}
                 description={t(`kind.${group.kind as GroupKind}`)}
                 actions={
                     canManage && (
-                        <Button asChild variant="outline">
-                            <Link href={`/admin/groups/${group.id}/edit`}>
-                                <Pencil aria-hidden />
-                                {t("editInfo")}
-                            </Link>
-                        </Button>
+                        <>
+                            <Button asChild variant="outline">
+                                <Link href={`/admin/groups/${group.id}/edit`}>
+                                    <Pencil aria-hidden />
+                                    {t("editInfo")}
+                                </Link>
+                            </Button>
+                            <DeleteGroup id={group.id} name={name} />
+                        </>
                     )
                 }
             />

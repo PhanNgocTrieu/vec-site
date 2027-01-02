@@ -15,12 +15,11 @@ import {
     AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
-import { deleteGroup, type GroupActionResult } from "../../groups/actions";
+import { deleteGroup, type GroupActionResult } from "../actions";
 
-/** Delete one department after a confirmation; says why when it cannot be deleted. */
-export function DeleteDepartment({ id, name }: { id: string; name: string }) {
-    const t = useTranslations("Functions.departments");
-    const tg = useTranslations("Groups");
+/** Delete one ministry after a confirmation; says why when it cannot be deleted. */
+export function DeleteGroup({ id, name }: { id: string; name: string }) {
+    const t = useTranslations("Groups");
     const router = useRouter();
     const [pending, startTransition] = useTransition();
     const [result, setResult] = useState<GroupActionResult | null>(null);
@@ -30,8 +29,7 @@ export function DeleteDepartment({ id, name }: { id: string; name: string }) {
         startTransition(async () => {
             const res = await deleteGroup(id);
             setResult(res);
-            if (res.ok)
-                router.push("/admin/functions/departments?done=deleted");
+            if (res.ok) router.push("/admin/groups?done=deleted");
         });
     };
 
@@ -43,31 +41,30 @@ export function DeleteDepartment({ id, name }: { id: string; name: string }) {
             <AlertDialog>
                 <AlertDialogTrigger asChild>
                     <Button
-                        variant="ghost"
-                        size="sm"
+                        variant="outline"
                         className="text-danger-fg"
                         pending={pending}
-                        aria-label={t("deleteLabel", { name })}
+                        aria-label={t("delete.label", { name })}
                     >
-                        {t("delete")}
+                        {t("delete.button")}
                     </Button>
                 </AlertDialogTrigger>
                 <AlertDialogContent>
                     <AlertDialogHeader>
                         <AlertDialogTitle>
-                            {t("confirmTitle", { name })}
+                            {t("delete.title", { name })}
                         </AlertDialogTitle>
                         <AlertDialogDescription>
-                            {t("confirmText")}
+                            {t("delete.text")}
                         </AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
-                        <AlertDialogCancel>{tg("cancel")}</AlertDialogCancel>
+                        <AlertDialogCancel>{t("cancel")}</AlertDialogCancel>
                         <AlertDialogAction
                             variant="destructive"
                             onClick={remove}
                         >
-                            {t("confirmDelete")}
+                            {t("delete.confirm")}
                         </AlertDialogAction>
                     </AlertDialogFooter>
                 </AlertDialogContent>
@@ -78,8 +75,8 @@ export function DeleteDepartment({ id, name }: { id: string; name: string }) {
                     className="bg-danger-bg text-danger-fg max-w-xs rounded-md p-2 text-left text-sm"
                 >
                     {result.error === "hasHistory"
-                        ? t("hasHistory")
-                        : tg(`errors.${result.error}`)}
+                        ? t("delete.hasHistory")
+                        : t(`errors.${result.error}`)}
                 </p>
             )}
         </div>

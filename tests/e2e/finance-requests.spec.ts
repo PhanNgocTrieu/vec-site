@@ -34,7 +34,7 @@ test("a lead asks, a Core Team member approves, the Head Unit pays, the lead see
     await expect(page.getByText("Say what the money is for.")).toBeVisible();
     await field(page, "What is the money for?").fill(purpose);
     await field(page, "About how much (VND)").fill("1,200,000");
-    await field(page, "Ministry or small group (optional)").selectOption({
+    await field(page, "Department or cell group (optional)").selectOption({
         label: MEDIA_TEAM_NAME,
     });
     await page.getByRole("button", { name: "Send the request" }).click();

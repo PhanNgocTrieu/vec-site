@@ -9,11 +9,11 @@
 | Nhóm | Bảng | Dùng cho |
 |---|---|---|
 | Tài khoản và quyền | `auth.users` (Supabase), `profiles`, `positions`, `responsibilities`, `permissions`, `position_permissions`, `responsibility_permissions`, `user_responsibilities` | Ai được vào admin, làm được gì (Settings → Users) |
-| Tín hữu và tổ chức | `people`, `groups`, `group_members`, `church_roles`, `leader_assignments` | Members, Departments, Cell groups, Ban lãnh đạo, Roles |
+| Tín hữu và tổ chức | `people`, `groups`, `group_members`, `church_roles`, `leader_assignments` | Members, Ministries, Ban lãnh đạo, Roles |
 | Kế hoạch | `plans`, `plan_categories`, `plan_tasks`, `plan_subtasks` | Plans, Calendar, Dashboard |
 | Tài chính | `finance_reports`, `expense_requests` | Tài chính, Invoice |
 | Tài liệu | `documents`, `document_types` | Documents, Functions → Loại tài liệu |
-| Nội dung public | `posts`, `ministries`, `sermons`, `books`, `page_blocks`, `church_info`, `public_events` | Operation: Post, Ministries, Resources, Home Page, About Us, Visit Us, Contact, Events |
+| Nội dung public | `posts`, `ministries`, `sermons`, `books`, `page_blocks`, `church_info`, `public_events` | Operation: Post, Ministry posts, Resources, Home Page, About Us, Visit Us, Contact, Events |
 | Hệ thống | `audit.log`, `audit.table_permissions` | Nhật ký |
 
 Tổng cộng 33 bảng của dự án (31 ở schema `public`, 2 ở schema `audit`), chưa kể `auth.users` của Supabase; 5 bucket Storage (`finance-files`, `finance-reports`, `avatars`, `documents`, `content`). Mọi bảng bật RLS.
