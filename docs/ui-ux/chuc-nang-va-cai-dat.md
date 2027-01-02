@@ -2,12 +2,11 @@
 
 ## Chức năng: các danh mục
 
-Bốn danh mục, cùng một mẫu: danh sách → trang thêm / trang sửa → xóa có hỏi lại (chỉ khi chưa được dùng).
+Ba danh mục, cùng một mẫu: danh sách → trang thêm / trang sửa → xóa có hỏi lại (chỉ khi chưa được dùng).
 
 | Mục | Đường dẫn | Ai sửa | Xóa được khi |
 |---|---|---|---|
 | Vai trò (cho Ban lãnh đạo) | `/admin/functions/roles` | Ban lãnh đạo, Quản trị hệ thống | chưa ai giữ vai trò |
-| Danh mục ban ngành | `/admin/functions/departments` | Ban lãnh đạo, Quản trị hệ thống | ban chưa từng có thành viên, chương trình, đề nghị chi (nếu không thì lưu trữ) |
 | Loại tài liệu | `/admin/functions/document-types` | Ban lãnh đạo, Quản trị hệ thống | chưa có tài liệu dùng |
 | Loại chương trình | `/admin/functions/plan-categories` | người quản lý chương trình | chưa có chương trình dùng |
 

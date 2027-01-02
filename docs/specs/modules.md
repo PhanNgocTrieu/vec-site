@@ -18,14 +18,13 @@ flowchart LR
         MEM[Members]
         LEAD[Ban lanh dao]
         FIN[Quy / Tai chinh]
-        DEP[Departments]
-        CG[Cell groups]
+        DEP[Ministries - ban nganh va nhom nho]
         PLN[Plans]
         DOC[Documents]
     end
     subgraph Operation
         POST[Post]
-        MIN[Ministries]
+        MIN[Ministry posts]
         RES[Resources]
         HOME[Home Page]
         ABOUT[About Us]
@@ -38,7 +37,6 @@ flowchart LR
     end
     subgraph Functions
         ROLE[Roles]
-        FDEP[Departments - them/xoa/sua]
         FPC[Plan categories]
         FDT[Document types]
     end
@@ -50,17 +48,13 @@ flowchart LR
     PUB[Public site]
 
     MEM --- DEP
-    MEM --- CG
     MEM --- LEAD
     ROLE --> LEAD
-    FDEP --> DEP
     FPC --> PLN
     FDT --> DOC
     PLN --> CAL
     DEP --> CAL
-    CG --> CAL
     DEP --> INV
-    CG --> INV
     INV --> FIN
     MEM -.nguoi dang.-> FIN
     DEP --> MIN
@@ -85,7 +79,7 @@ Nét liền: dùng dữ liệu của nhau. Nét chấm: dữ liệu hiển thị
 
 ### Phân biệt tên
 
-Một bảng `groups` phục vụ hai module: **Departments** (`kind = ministry`, ban ngành) và **Cell groups** (`kind = small_group`, nhóm nhỏ). Menu Management → Departments/Cell groups là nơi quản trị nhóm và thành viên; Functions → Departments là nơi **thêm, sửa, xóa** ban ngành.
+Một bảng `groups` chứa ban ngành (`kind = ministry`) và nhóm nhỏ (`kind = small_group`). Menu Management → Ministries là nơi duy nhất thêm, sửa, lưu trữ, xóa và quản trị thành viên của cả hai (quyết định 86).
 
 ## 1. Nền tảng (mọi module dùng)
 
@@ -182,22 +176,22 @@ Trigger `audit.log_change()` ghi `insert/update/delete` kèm `old_data`, `new_da
 | Quy tắc | PDF, XLS, XLSX, tối đa 20 MB, kiểm tra byte đầu; không thay file của một báo cáo; mọi thao tác ghi nhật ký |
 | Test | `finance-reports.spec.ts`, pgTAP `03-finance` |
 
-### 3.4 Departments (ban ngành)
+### 3.4 Ministries (ban ngành và nhóm nhỏ)
 
 | Mục | Nội dung |
 |---|---|
-| Trang | `/departments` (danh sách), `/groups/[id]`, `/groups/[id]/edit`, `/groups/new` |
+| Trang | `/groups` (danh sách, `?kind=`), `/groups/[id]`, `/groups/[id]/edit`, `/groups/new` |
 | Chức năng | Xem/sửa thông tin ban, **giờ nhóm hằng tuần**, thành viên và vai trò (lead, deputy, member), ngày vào/ra; một người ở nhiều ban cũng được |
 | Quyền | Xem: `groups.view`; ghi: `groups.manage` |
-| Mã | `groups/{actions.ts,GroupForm.tsx,GroupList.tsx}`, `src/lib/validation/group.ts`, `src/lib/members/group-schedule.ts` |
-| Dữ liệu | `groups` (`kind = ministry`), `group_members` |
+| Mã | `groups/{actions.ts,GroupForm.tsx,GroupTable.tsx}`, `groups/[id]/DeleteGroup.tsx`, `src/lib/validation/group.ts`, `src/lib/members/group-schedule.ts` |
+| Dữ liệu | `groups` (`kind = ministry` hoặc `small_group`), `group_members` |
 | RPC / trigger | `group_roster`, `change_group_role`, `guard_group_members`, `guard_group_archive` |
 | Quy tắc | Không có kế hoạch riêng (dùng Plans); nhóm lưu trữ (`archived_at`) thay vì xóa khi còn dữ liệu |
 | Test | `groups.exclusive.spec.ts`, pgTAP `02-members-groups` |
 
 ### 3.5 Cell groups (nhóm nhỏ)
 
-Giống Departments nhưng `kind = small_group`. Trang: `/cell-groups`, dùng chung `/groups/[id]`, `/groups/new`. Quyền và mã như 3.4.
+Đã gộp vào 3.4; `/departments`, `/cell-groups` và `/functions/departments` chỉ còn chuyển hướng.
 
 ### 3.6 Plans (kế hoạch, thay Events)
 
@@ -231,7 +225,7 @@ Dùng chung: `src/lib/content/{actions,check,files,publish}.ts`, `src/lib/valida
 
 Trang `/posts`, `/posts/new`, `/posts/[id]`. Loại: announcement, poster, sermon, music. Tiêu đề và nội dung en/vi, ảnh bìa, ngày đăng. Bảng `posts` (`created_by` đặt bởi mặc định `auth.uid()`, người dùng không tự ghi được).
 
-### 4.2 Ministries
+### 4.2 Ministry posts (bài viết mục vụ)
 
 Trang `/ministries`, `/ministries/new`, `/ministries/[id]`. Tên và mô tả en/vi, ảnh, ban ngành liên quan (`group_id`), thứ tự, ngày đăng. Bảng `ministries`.
 
@@ -299,9 +293,9 @@ Trang `/resources`, `/resources/sermons/{new,[id]}`, `/resources/books/{new,[id]
 | Quy tắc | Thông tin, **không phải quyền**; không xóa được vai trò còn người được gán |
 | Test | `leaders.spec.ts`, pgTAP `09-leaders` |
 
-### 6.2 Departments (thêm, sửa, xóa ban ngành)
+### 6.2 Departments (đã bỏ)
 
-Trang `/functions/departments` (`DeleteDepartment.tsx`). Tạo, đổi tên, xóa ban ngành (bảng `groups`, `kind = ministry`); bốn ban có sẵn: Worship, Media, Translation, Treasury. Quyền: xem `groups.view`; ghi `groups.manage`.
+Thêm, sửa, xóa ban ngành nay ở Ministries (3.4).
 
 ### 6.3 Loại tài liệu
 
@@ -344,16 +338,15 @@ Song ngữ `/` và `/vi/...`; `robots.txt` luôn chặn (`src/app/robots.ts`), s
 | Members | `members.view` | `members.manage` | `people`, `group_members` |
 | Ban lãnh đạo | `members.view` | `members.manage` | `leader_assignments`, `church_roles` |
 | Tài chính | `finance.view` | `finance.manage` | `finance_reports` |
-| Departments, Cell groups | `groups.view` | `groups.manage` | `groups`, `group_members` |
+| Ministries | `groups.view` | `groups.manage` | `groups`, `group_members` |
 | Plans | `plans.view` | `plans.manage` (PIC: công việc của mình) | `plans`, `plan_tasks`, `plan_subtasks`, `plan_categories` |
 | Documents | `documents.view` | `documents.manage` | `documents`, `document_types` |
-| Post, Ministries, Resources | `admin.access` | `content.manage` | `posts`, `ministries`, `sermons`, `books` |
+| Post, Ministry posts, Resources | `admin.access` | `content.manage` | `posts`, `ministries`, `sermons`, `books` |
 | Home Page, About Us, Visit Us, Contact | `admin.access` | `content.manage` | `page_blocks`, `church_info` |
 | Events (công khai) | `admin.access` | `content.manage` | `public_events` |
 | Calendar | `plans.view` hoặc `groups.view` | - (chỉ xem) | `plans`, `groups` |
 | Invoice | `expense_requests.create` hoặc `.review` | tạo: `.create`; duyệt, từ chối: `.review`; đánh dấu đã chi: `finance.manage` | `expense_requests` |
 | Roles | `members.view` | `members.manage` | `church_roles` |
-| Functions → Departments | `groups.view` | `groups.manage` | `groups` |
 | Functions → Loại tài liệu | `documents.view` | `documents.manage` | `document_types` |
 | Functions → Loại kế hoạch | `plans.view` | `plans.manage` | `plan_categories` |
 | Users | `users.manage` | `users.manage` | `profiles`, `user_responsibilities` |

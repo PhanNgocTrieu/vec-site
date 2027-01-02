@@ -44,10 +44,10 @@ Menu quản trị có 6 phần, mỗi phần thu gọn được; phần chứa t
 | Phần           | Mục                                                                                     |
 | -------------- | --------------------------------------------------------------------------------------- |
 | **Dashboard**  | Số liệu tổng quan, việc cần xử lý; Lịch                                      |
-| **Management** | Tín hữu, Ban lãnh đạo, Tài chính (file báo cáo theo tháng), Ban ngành, Chương trình (khung chương trình, công việc, xem và xuất ảnh/PDF), Nhóm nhỏ, Tài liệu |
-| **Operation**  | Bài viết, Mục vụ, Tài nguyên (bài giảng, sách); nội dung trang công khai: Trang chủ, Giới thiệu, Đến thăm, Liên hệ, Sự kiện |
+| **Management** | Tín hữu, Ban lãnh đạo, Tài chính (file báo cáo theo tháng), Mục vụ (ban ngành, nhóm nhỏ), Chương trình (khung chương trình, công việc, xem và xuất ảnh/PDF), Tài liệu |
+| **Operation**  | Bài viết, Bài viết mục vụ, Tài nguyên (bài giảng, sách); nội dung trang công khai: Trang chủ, Giới thiệu, Đến thăm, Liên hệ, Sự kiện |
 | **Invoice**    | Đề nghị chi: tạo, duyệt, chi                                                             |
-| **Functions**  | Vai trò trong Hội Thánh, Danh sách ban ngành, Loại tài liệu, Loại chương trình          |
+| **Functions**  | Vai trò trong Hội Thánh, Loại tài liệu, Loại chương trình          |
 | **Settings**   | Người dùng (System admin, Sub-admin)                                                     |
 
 Mỗi người dùng tự sửa thông tin cơ bản, email, ảnh đại diện và ngôn ngữ của mình ở `/admin/account`.

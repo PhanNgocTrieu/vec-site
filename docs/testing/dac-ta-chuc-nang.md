@@ -50,13 +50,13 @@ Ký hiệu: **Đủ** = xem, thêm, sửa, xoá; **Xem** = chỉ xem; **—** = 
 | Tín hữu | Đủ | Xem | Đủ + gắn tài khoản admin vào hồ sơ |
 | Ban lãnh đạo | Đủ | Xem | Đủ |
 | Tài chính (file báo cáo theo tháng) | Đủ (tải lên, sửa, xoá) | Xem, tải về | Đủ |
-| Ban ngành, Nhóm nhỏ | Đủ | Xem | Đủ |
+| Mục vụ (ban ngành, nhóm nhỏ) | Đủ | Xem | Đủ |
 | Kế hoạch (Plans) | Đủ | Xem | Đủ |
 | Tài liệu | Đủ | Xem, tải về | Đủ |
-| Bài viết, Mục vụ, Tài nguyên | Đủ | **Đủ** | Đủ |
+| Bài viết, Bài viết mục vụ, Tài nguyên | Đủ | **Đủ** | Đủ |
 | Lịch | Xem | Xem | Xem |
 | Đề nghị chi | Gửi, duyệt/từ chối (không tự duyệt đề nghị của mình), chi | Gửi, huỷ đề nghị của mình, xem | Tất cả |
-| Vai trò, Danh mục ban ngành | Đủ | Xem | Đủ |
+| Vai trò | Đủ | Xem | Đủ |
 | Cài đặt → Người dùng | — | — | Đủ |
 | Thông tin cá nhân (của chính mình) | Đủ | Đủ | Đủ |
 
@@ -142,12 +142,12 @@ Nơi **lưu file báo cáo tài chính theo tháng** (Quản lý → Tài chính
 - **Sửa** (bút chì): tháng, năm, tiêu đề, ghi chú; không đổi được file.
 - **Xoá**: có hỏi lại; mất cả file, không lấy lại được.
 
-### 4.7 Ban ngành, Nhóm nhỏ (Quản lý)
+### 4.7 Mục vụ: ban ngành và nhóm nhỏ (Quản lý)
 
-- **Ban ngành**: danh sách ban (Worship Team, Media Team…). Thêm, đổi tên, xoá ban ở **Chức năng → Danh mục ban ngành** (4.13).
-- **Nhóm nhỏ**: danh sách nhóm; **Thêm nhóm** (tên Việt/Anh, cần ít nhất một tên; mô tả).
+- Ban ngành và nhóm nhỏ chung một danh sách, mỗi mục vụ có nhãn loại; lọc **Tất cả / Ban ngành / Nhóm nhỏ**. **Thêm mục vụ**: loại, tên Việt/Anh (cần ít nhất một tên), mô tả, giờ sinh hoạt.
+- **Xoá** ở trang của mục vụ: chỉ khi chưa từng có thành viên, sự kiện hay đề nghị chi; nếu không thì lưu trữ.
 - Trang một nhóm/ban: thông tin, số thành viên, Trưởng nhóm, **giờ sinh hoạt** hằng tuần (thứ, giờ bắt đầu, kết thúc; để trống cả ba nếu không cố định; kết thúc phải sau bắt đầu).
-- **Danh sách** ở cả hai trang là bảng, **mỗi ban ngành (nhóm nhỏ) một cột**: tên, số thành viên, "Chưa có Trưởng" nếu thiếu, rồi tên từng thành viên (Trưởng, Phó đứng trước). Người quản lý thêm thành viên ngay ở ô cuối mỗi cột. Điện thoại: mỗi nhóm một khối.
+- **Danh sách** là bảng, **mỗi mục vụ một cột**: tên, nhãn loại, số thành viên, "Chưa có Trưởng" nếu thiếu, rồi tên từng thành viên (Trưởng, Phó đứng trước). Người quản lý thêm thành viên ngay ở ô cuối mỗi cột. Điện thoại: mỗi nhóm một khối.
 - **Thành viên**: thêm ngay ở dòng cuối danh sách (gõ tên, chọn người trong gợi ý, chọn vai trò Trưởng/Phó/Thành viên, bấm **Thêm vào nhóm**; người đã ở trong nhóm thì đổi vai trò), **Gỡ** khỏi nhóm (có hỏi lại; lưu vào "Thành viên trước đây"). Một người ở bao nhiêu nhóm cũng được. Nhóm chưa có Trưởng có cảnh báo.
 - **Lưu trữ nhóm**: chỉ khi đã gỡ hết thành viên; nhóm lưu trữ không nhận thêm người, ẩn khỏi danh sách (xem ở bộ lọc "Đã lưu trữ"), **Dùng lại** được.
 
@@ -176,13 +176,13 @@ Trang có hai tab: **Tổng quan** và **Danh sách**.
 - Trang tài liệu: **Tải về**, sửa thông tin, **Xoá** (xoá cả file, có hỏi lại).
 - **Chức năng → Loại tài liệu** (Ban lãnh đạo, Quản trị hệ thống thêm/sửa/xóa; mọi admin xem): mỗi loại thuộc một phần, có tên tiếng Việt/Anh và thứ tự. Loại đang có tài liệu dùng thì **không xóa được**.
 
-### 4.10 Bài viết, Mục vụ, Tài nguyên (Vận hành)
+### 4.10 Bài viết, Bài viết mục vụ, Tài nguyên (Vận hành)
 
 Nội dung cho trang công khai sau này. Hiện **chỉ trang quản trị thấy**. Mọi chức vụ đều thêm/sửa/xoá được.
 
 - Chung: nội dung **song ngữ** (cần ít nhất tiêu đề/tên ở một ngôn ngữ); **Trang công khai**: Bản nháp / Đăng ngay / Hẹn giờ đăng (ngày giờ Việt Nam); trạng thái Bản nháp / Đã hẹn giờ / Đã đăng; xoá có hỏi lại và xoá cả ảnh/file.
 - **Bài viết**: Loại (Thông báo, Poster, Bài giảng, Nhạc), Tiêu đề, Nội dung, **Ảnh bìa** (JPEG/PNG/WebP, tối đa 10 MB). Danh sách: bản nháp ở trên, rồi theo thời gian đăng.
-- **Mục vụ**: Tên, Mô tả, Ban ngành phụ trách , Thứ tự trong danh sách (0–9999), Ảnh.
+- **Bài viết mục vụ**: Tên, Mô tả, Ban ngành phụ trách , Thứ tự trong danh sách (0–9999), Ảnh.
 - **Tài nguyên**: hai thẻ **Bài giảng** (Tiêu đề, Tóm tắt, Người giảng, Ngày giảng, Liên kết video/âm thanh phải bắt đầu bằng `https://`) và **Sách** (Tên sách, Tác giả, Mô tả, Liên kết đọc/mua, Tệp PDF tối đa 20 MB).
 
 ### 4.10b Trang công khai và Sự kiện (Vận hành)
@@ -215,7 +215,6 @@ Luồng: **Gửi** → **Duyệt** hoặc **Từ chối** → **Đánh dấu đ�
 ### 4.13 Chức năng
 
 - **Vai trò**: danh mục vai trò dùng cho Ban lãnh đạo (tên Việt/Anh, mô tả, thứ tự, **khối trên sơ đồ**). Thêm, sửa; **xoá chỉ khi chưa ai giữ** vai trò đó. Không liên quan quyền vào trang quản trị.
-- **Danh mục ban ngành**: thêm, đổi tên ban ngành; **xoá chỉ khi ban chưa từng có** thành viên, kế hoạch hay đề nghị chi; nếu không thì lưu trữ ban.
 
 ### 4.14 Cài đặt → Người dùng (Quản trị hệ thống, Quản trị viên phụ)
 

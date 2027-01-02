@@ -21,8 +21,8 @@ Mọi thay đổi giao diện (trang mới, nút mới, đổi luồng, đổi b
 | [tin-huu.md](tin-huu.md) | Tín hữu (danh sách, hồ sơ, cột mốc), Ban lãnh đạo |
 | [chuong-trinh.md](chuong-trinh.md) | Chương trình (Programs): timing chart, danh sách, trang chương trình, khung chương trình, công việc |
 | [tai-chinh.md](tai-chinh.md) | Tài chính (file báo cáo theo tháng), Đề nghị chi |
-| [nhom-va-tai-lieu.md](nhom-va-tai-lieu.md) | Ban ngành, Nhóm nhỏ, Tài liệu |
-| [van-hanh.md](van-hanh.md) | Bài viết, Mục vụ, Tài nguyên, Trang công khai, Sự kiện |
+| [nhom-va-tai-lieu.md](nhom-va-tai-lieu.md) | Mục vụ (ban ngành, nhóm nhỏ), Tài liệu |
+| [van-hanh.md](van-hanh.md) | Bài viết, Bài viết mục vụ, Tài nguyên, Trang công khai, Sự kiện |
 | [chuc-nang-va-cai-dat.md](chuc-nang-va-cai-dat.md) | Chức năng (danh mục), Cài đặt → Người dùng |
 | [trang-cong-khai.md](trang-cong-khai.md) | Trang công khai: "Sắp ra mắt", quyền riêng tư, trang lỗi |
 
@@ -47,17 +47,15 @@ flowchart LR
     QL --> People["Tín hữu"]
     QL --> Leaders["Ban lãnh đạo"]
     QL --> Fin["Tài chính"]
-    QL --> Dep["Ban ngành"]
+    QL --> Dep["Mục vụ"]
     QL --> Prog["Chương trình"]
-    QL --> Cell["Nhóm nhỏ"]
     QL --> Docs["Tài liệu"]
     VH --> Posts["Bài viết"]
-    VH --> Min["Mục vụ"]
+    VH --> Min["Bài viết mục vụ"]
     VH --> Res["Tài nguyên"]
     VH --> Pages["Trang chủ, Giới thiệu, Đến thăm, Liên hệ"]
     VH --> Ev["Sự kiện"]
     CN --> Roles["Vai trò"]
-    CN --> DepCat["Danh mục ban ngành"]
     CN --> DocTypes["Loại tài liệu"]
     CN --> ProgCat["Loại chương trình"]
     CD --> Users["Người dùng"]

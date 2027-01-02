@@ -18,8 +18,7 @@ test.skip(!process.env.SUPABASE_SECRET_KEY, "needs Supabase local");
 const DASHBOARD = "/admin";
 const PEOPLE = "/admin/people";
 const USERS = "/admin/users";
-const CELL_GROUPS = "/admin/cell-groups";
-const DEPARTMENTS = "/admin/departments";
+const GROUPS = "/admin/groups";
 const PLANS = "/admin/plans";
 const SERMONS = "/admin/schedule";
 const FINANCE = "/admin/finance";
@@ -36,7 +35,6 @@ const VISIT_US = "/admin/pages/visit";
 const CONTACT = "/admin/pages/contact";
 const EVENTS = "/admin/events";
 const CALENDAR = "/admin/calendar";
-const FUNCTIONS_DEPARTMENTS = "/admin/functions/departments";
 const DOCUMENT_TYPES = "/admin/functions/document-types";
 const PLAN_CATEGORIES = "/admin/functions/plan-categories";
 
@@ -49,10 +47,9 @@ const LEADERSHIP = [
     PEOPLE,
     LEADERS,
     FINANCE,
-    DEPARTMENTS,
+    GROUPS,
     PLANS,
     SERMONS,
-    CELL_GROUPS,
     DOCUMENTS,
     POSTS,
     MINISTRIES,
@@ -64,7 +61,6 @@ const LEADERSHIP = [
     EVENTS,
     REQUESTS,
     ROLES,
-    FUNCTIONS_DEPARTMENTS,
     DOCUMENT_TYPES,
     PLAN_CATEGORIES,
 ];
@@ -74,10 +70,9 @@ const STAFF = [
     PEOPLE,
     LEADERS,
     FINANCE,
-    DEPARTMENTS,
+    GROUPS,
     PLANS,
     SERMONS,
-    CELL_GROUPS,
     DOCUMENTS,
     POSTS,
     MINISTRIES,
@@ -89,7 +84,6 @@ const STAFF = [
     EVENTS,
     REQUESTS,
     ROLES,
-    FUNCTIONS_DEPARTMENTS,
     DOCUMENT_TYPES,
     PLAN_CATEGORIES,
 ];
@@ -255,16 +249,15 @@ test("the menu is a sidebar on desktop and a drawer on mobile", async ({
             "Members",
             "Leader team",
             "Finance",
-            "Departments",
+            "Ministries",
             "Programs",
             "Schedule",
-            "Cell groups",
             "Documents",
         ]);
-        await management.getByRole("link", { name: "Departments" }).click();
-        await expect(page).toHaveURL(/\/admin\/departments$/);
+        await management.getByRole("link", { name: "Ministries" }).click();
+        await expect(page).toHaveURL(/\/admin\/groups$/);
         await expect(
-            management.getByRole("link", { name: "Departments" }),
+            management.getByRole("link", { name: "Ministries" }),
         ).toHaveAttribute("aria-current", "page");
         return;
     }
@@ -274,7 +267,7 @@ test("the menu is a sidebar on desktop and a drawer on mobile", async ({
     const drawer = page.getByRole("dialog");
     // Every entry, most of them in folded sections (010 US7), and the signed-in
     // person at the bottom, opening Personal information.
-    await expect(drawer.locator("a")).toHaveCount(25);
+    await expect(drawer.locator("a")).toHaveCount(23);
     await expect(drawer.getByRole("link")).toHaveText([
         "Dashboard",
         "Calendar",
@@ -292,7 +285,9 @@ test("the menu is a sidebar on desktop and a drawer on mobile", async ({
     await drawer.getByRole("link", { name: "Members" }).click();
     await expect(page).toHaveURL(/\/admin\/people$/);
     await expect(drawer).toBeHidden();
-    await expect(page.getByRole("heading", { name: "Members" })).toBeVisible();
+    await expect(
+        page.getByRole("heading", { level: 1, name: "Members" }),
+    ).toBeVisible();
 });
 
 test("menu sections fold, open with the current page and stay as left (010 US7)", async ({

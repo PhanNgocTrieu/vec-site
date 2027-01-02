@@ -48,12 +48,19 @@ test("the Head Unit creates a cell group, adds a lead and a member, and archives
     const member = addPerson(`Fake T012 Member ${tag}`);
     try {
         await signInAs(context, fakeUsers.pastoral, baseURL!);
-        // From Cell groups, the new group is a cell group already.
-        await page.goto("/admin/cell-groups");
-        await page.getByRole("link", { name: "Add group" }).click();
-        await expect(page.getByLabel("Kind")).toHaveValue("small_group");
+        // From the list of cell groups, the new one is a cell group already.
+        await page.goto("/admin/groups");
+        await page
+            .getByRole("navigation", { name: "Filter by kind" })
+            .getByRole("link", { name: "Cell groups" })
+            .click();
+        await expect(page).toHaveURL(/\?kind=small_group$/);
+        await page.getByRole("link", { name: "Add ministry" }).click();
+        await expect(page.getByRole("combobox", { name: "Kind" })).toHaveValue(
+            "small_group",
+        );
         await page.getByLabel("Name in Vietnamese").fill(group);
-        await page.getByRole("button", { name: "Create group" }).click();
+        await page.getByRole("button", { name: "Create ministry" }).click();
         await expect(page.getByRole("heading", { name: group })).toBeVisible();
 
         // No lead yet: warned.
@@ -64,20 +71,25 @@ test("the Head Unit creates a cell group, adds a lead and a member, and archives
         await addToGroup(page, `Fake T012 Member ${tag}`, "Member");
         await expect(page.getByRole("note")).toHaveCount(0);
 
-        // The list: lead, count; Cell groups and Departments are separate lists.
-        await page.goto("/admin/cell-groups");
-        const table = page.getByRole("table", { name: "Cell groups" });
+        // One list: kind, lead, count; filtered by kind.
+        await page.goto("/admin/groups");
+        const table = page.getByRole("table", { name: "Ministries" });
         await expect(
-            table.getByRole("columnheader", { name: `${group} 2 members` }),
+            table.getByRole("columnheader", {
+                name: `${group} Cell group 2 members`,
+            }),
         ).toBeVisible();
         await expect(
             table.getByRole("cell", { name: `Fake T012 Lead ${tag} Lead` }),
         ).toBeVisible();
+        // Old addresses still work.
         await page.goto("/admin/departments");
+        await expect(page).toHaveURL(/\/admin\/groups\?kind=ministry$/);
+        await expect(page.locator("[data-group]").first()).toBeVisible();
         await expect(page.getByText(group)).toHaveCount(0);
 
         // A group with people cannot be archived; take them out first.
-        await page.goto("/admin/cell-groups");
+        await page.goto("/admin/groups");
         await page.getByRole("link", { name: group }).click();
         await expect(
             page.getByRole("heading", { level: 1, name: group }),
@@ -122,9 +134,9 @@ test("the Head Unit creates a cell group, adds a lead and a member, and archives
         await expect(
             page.getByRole("form", { name: /^Add a member to/ }),
         ).toHaveCount(0);
-        await page.goto("/admin/cell-groups");
+        await page.goto("/admin/groups");
         await expect(page.getByText(group)).toHaveCount(0);
-        await page.goto("/admin/cell-groups?archived=1");
+        await page.goto("/admin/groups?archived=1");
         await expect(page.getByText(group)).toBeVisible();
     } finally {
         queryLocal(
@@ -145,25 +157,16 @@ test("Staff view groups but do not change them", async ({
         "select id from public.groups where name_en = 'Media Team'",
     )[0].id;
     await signInAs(context, fakeUsers.leader, baseURL!);
-    for (const list of ["/admin/departments", "/admin/cell-groups"]) {
+    for (const list of ["/admin/groups", "/admin/groups?kind=small_group"]) {
         await page.goto(list);
         await expect(page.locator("[data-group]").first()).toBeVisible();
-        await expect(page.getByRole("link", { name: "Add group" })).toHaveCount(
-            0,
-        );
+        await expect(
+            page.getByRole("link", { name: "Add ministry" }),
+        ).toHaveCount(0);
         // The columns show the people, without the field to add one.
         await expect(page.getByRole("columnheader").first()).toBeVisible();
         await expect(page.getByRole("combobox")).toHaveCount(0);
     }
-    // The department list in Functions: read only.
-    await page.goto("/admin/functions/departments");
-    await expect(
-        page.locator("[data-department]:visible").first(),
-    ).toBeVisible();
-    await expect(
-        page.getByRole("link", { name: "Add department" }),
-    ).toHaveCount(0);
-    await expect(page.getByRole("button", { name: /^Delete/ })).toHaveCount(0);
     for (const group of [media, HAI_CHAU]) {
         await page.goto(`/admin/groups/${group}`);
         await expect(
@@ -178,6 +181,9 @@ test("Staff view groups but do not change them", async ({
         await expect(
             page.getByRole("link", { name: "Edit information" }),
         ).toHaveCount(0);
+        await expect(page.getByRole("button", { name: /^Delete/ })).toHaveCount(
+            0,
+        );
         await expect(page.getByRole("combobox")).toHaveCount(0);
     }
     await page.goto("/admin/groups/new");
@@ -248,8 +254,8 @@ test("the lists show one column per group, and people are added at its foot", as
     const media = queryLocal<{ id: string }>(
         "select id from public.groups where name_en = 'Media Team'",
     )[0].id;
-    /** Adds through the field of one column; the name then shows in that column only. */
-    async function addInColumn(group: string) {
+    /** Adds through the field of one column; the name then shows in exactly `groups`. */
+    async function addInColumn(group: string, groups: string[]) {
         const table = page.getByRole("table");
         const form = page.getByRole("form", {
             name: `Add a member to ${group}`,
@@ -260,21 +266,30 @@ test("the lists show one column per group, and people are added at its foot", as
         await form.getByLabel("Role").selectOption({ label: "Deputy" });
         await form.getByRole("button", { name: "Add to group" }).click();
         await expect(form.getByRole("status")).toHaveText(`${name} was added.`);
-        const cell = table.getByRole("cell", { name: `${name} Deputy` });
-        await expect(cell).toHaveCount(1);
-        const column = await cell.evaluate(
-            (td) =>
-                (td as HTMLTableCellElement).closest("table")!.tHead!.rows[0]
-                    .cells[(td as HTMLTableCellElement).cellIndex].textContent,
-        );
-        expect(column).toContain(group);
+        // The headings of the columns this person is now in.
+        await expect
+            .poll(() =>
+                table
+                    .getByRole("cell", { name: `${name} Deputy` })
+                    .evaluateAll((cells) =>
+                        cells.map((td) => {
+                            const cell = td as HTMLTableCellElement;
+                            return cell.closest("table")!.tHead!.rows[0].cells[
+                                cell.cellIndex
+                            ].textContent;
+                        }),
+                    ),
+            )
+            .toEqual(groups.map((g) => expect.stringContaining(g) as unknown));
     }
     try {
         await signInAs(context, fakeUsers.pastoral, baseURL!);
-        await page.goto("/admin/departments");
-        await addInColumn("Media Team");
-        await page.goto("/admin/cell-groups");
-        await addInColumn("Hai Chau group (fake)");
+        await page.goto("/admin/groups");
+        await addInColumn("Media Team", ["Media Team"]);
+        await addInColumn("Hai Chau group (fake)", [
+            "Media Team",
+            "Hai Chau group (fake)",
+        ]);
         expect(
             queryLocal<{ group_id: string }>(
                 `select group_id from public.group_members where person_id = '${person}' and role = 'deputy' and ended_on is null`,
@@ -350,54 +365,50 @@ test("meeting times for departments and cell groups", async ({
     }
 });
 
-test("Functions → Department list: add, rename and delete a department; one with history stays", async ({
+test("a department is added and deleted in Ministries; one with history stays", async ({
     page,
     context,
     baseURL,
 }) => {
     const name = `Fake department ${Date.now()}`;
     await signInAs(context, fakeUsers.deacon, baseURL!);
-    // Management → Departments points to Functions for adding.
-    await page.goto("/admin/departments");
-    await expect(page.getByRole("link", { name: "Thêm nhóm" })).toHaveCount(0);
-    await page
-        .getByRole("link", { name: "Functions → Danh mục ban ngành" })
-        .click();
-    await expect(page).toHaveURL(/\/admin\/functions\/departments$/);
-
-    await page.getByRole("link", { name: "Thêm ban ngành" }).click();
-    await expect(page.getByLabel("Loại")).toHaveValue("ministry");
+    await page.goto("/admin/groups");
+    await page.getByRole("link", { name: "Thêm mục vụ" }).click();
+    await expect(page.getByRole("combobox", { name: "Loại" })).toHaveValue(
+        "ministry",
+    );
     await page.getByLabel("Tên tiếng Việt").fill(name);
-    await page.getByRole("button", { name: "Tạo nhóm" }).click();
+    await page.getByRole("button", { name: "Tạo mục vụ" }).click();
     await expect(page.getByRole("heading", { name })).toBeVisible();
 
-    await page.goto("/admin/functions/departments");
-    const row = page.locator("[data-department]:visible").filter({
-        hasText: name,
-    });
-    await expect(row).toContainText("Đang dùng");
-    await row.getByRole("button", { name: `Xoá ${name}` }).click();
-    await page
-        .getByRole("alertdialog")
-        .getByRole("button", { name: "Xoá" })
-        .click();
+    const remove = async (group: string) => {
+        await page.getByRole("button", { name: `Xoá ${group}` }).click();
+        await page
+            .getByRole("alertdialog")
+            .getByRole("button", { name: "Xoá" })
+            .click();
+    };
+    await remove(name);
     await expect(
-        page.getByRole("status").filter({ hasText: "Đã xoá ban ngành." }),
+        page.getByRole("status").filter({ hasText: "Đã xoá." }),
     ).toBeVisible();
+    await expect(page).toHaveURL(/\/admin\/groups/);
+    // Next.js keeps the pages just left in the document, hidden.
+    await expect(page.locator("[data-group]:visible").first()).toBeVisible();
     await expect(
-        page.locator("[data-department]:visible").filter({ hasText: name }),
+        page.locator("[data-group]:visible").filter({ hasText: name }),
     ).toHaveCount(0);
 
     // Media Team has members: refused, with the way out.
-    const media = page
-        .locator("[data-department]:visible")
-        .filter({ hasText: "Media Team" });
-    await media.getByRole("button", { name: /^Xoá/ }).click();
-    await page
-        .getByRole("alertdialog")
-        .getByRole("button", { name: "Xoá" })
-        .click();
-    await expect(media.getByRole("alert")).toContainText("không xoá được");
+    const media = queryLocal<{ id: string }>(
+        "select id from public.groups where name_en = 'Media Team'",
+    )[0].id;
+    await page.goto(`/admin/groups/${media}`);
+    const title = await page.getByRole("heading", { level: 1 }).innerText();
+    await remove(title);
+    await expect(page.getByRole("main").getByRole("alert")).toContainText(
+        "không xoá được",
+    );
     expect(
         queryLocal<{ n: number }>(
             "select count(*)::int as n from public.groups where name_en = 'Media Team'",

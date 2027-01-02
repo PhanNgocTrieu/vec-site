@@ -9,11 +9,13 @@ import {
     TableHeader,
     TableRow,
 } from "@/components/ui/table";
-import type { GroupRole } from "@/lib/validation/group";
+import type { GroupKind, GroupRole } from "@/lib/validation/group";
+import { cn } from "@/lib/utils";
 import { AddMemberRow } from "./AddMemberRow";
 
 export type GroupColumn = {
     id: string;
+    kind: GroupKind;
     name: string;
     members: { personId: string; fullName: string; role: GroupRole }[];
 };
@@ -22,8 +24,8 @@ export type GroupColumn = {
 const COLUMN_REM = 14;
 
 /**
- * Every department (or cell group) as one column with its people below, leads first
- * (owner, 2026-12-27); whoever may edit adds people at the foot of each column. One block
+ * Every department and cell group as one column with its kind and its people below, leads
+ * first (owner, 2026-12-27); whoever may edit adds people at the foot of each column. One block
  * per group on phones.
  */
 export async function GroupTable({
@@ -50,6 +52,17 @@ export async function GroupTable({
             >
                 {g.name}
             </Link>
+            <span
+                data-kind={g.kind}
+                className={cn(
+                    "my-0.5 w-fit rounded-full px-2 py-0.5 text-xs font-medium",
+                    g.kind === "ministry"
+                        ? "bg-info-bg text-info-fg"
+                        : "bg-gold-soft text-ink",
+                )}
+            >
+                {t(`kind.${g.kind}`)}
+            </span>
             <span className="text-ink-muted text-sm font-normal">
                 {t("memberCount", { count: g.members.length })}
             </span>

@@ -55,8 +55,6 @@
             "people": "Tín hữu",
             "users": "Người dùng",
             "waiting": "{count} đang chờ",
-            "cellGroups": "Nhóm nhỏ",
-            "departments": "Ban ngành",
             "expenseRequests": "Đề nghị chi",
             "sections": {
                 "management": "Quản lý",
@@ -65,13 +63,13 @@
                 "functions": "Chức năng",
                 "settings": "Cài đặt"
             },
-            "functionsDepartments": "Danh mục ban ngành",
             "calendar": "Lịch",
             "leaders": "Ban lãnh đạo",
             "roles": "Vai trò",
             "documents": "Tài liệu",
             "posts": "Bài viết",
-            "ministries": "Mục vụ",
+            "groups": "Mục vụ",
+            "ministries": "Bài viết mục vụ",
             "resources": "Tài nguyên",
             "finance": "Tài chính",
             "documentTypes": "Loại tài liệu",
@@ -506,14 +504,14 @@
         "chooseAnother": "Chọn người khác"
     },
     "Groups": {
-        "title": "Ban ngành và nhóm nhỏ",
-        "detailTitle": "Nhóm",
-        "count": "{count, plural, =0 {Chưa có nhóm} other {# nhóm}}",
-        "addButton": "Thêm nhóm",
-        "addTitle": "Thêm nhóm",
-        "addIntro": "Tạo nhóm trước, rồi thêm người vào.",
-        "empty": "Không có nhóm nào ở đây.",
-        "filter": "Lọc nhóm",
+        "title": "Mục vụ",
+        "detailTitle": "Mục vụ",
+        "count": "{count, plural, =0 {Chưa có mục vụ} other {# mục vụ}}",
+        "addButton": "Thêm mục vụ",
+        "addTitle": "Thêm mục vụ",
+        "addIntro": "Tạo trước, rồi thêm người vào.",
+        "empty": "Không có mục vụ nào ở đây.",
+        "filter": "Lọc mục vụ",
         "showArchived": "Đã lưu trữ",
         "kind": {
             "ministry": "Ban ngành",
@@ -535,7 +533,7 @@
             "description": "Mô tả"
         },
         "nameHint": "Cần ít nhất một tên; thiếu tên ngôn ngữ nào thì hiện tên còn lại.",
-        "create": "Tạo nhóm",
+        "create": "Tạo mục vụ",
         "save": "Lưu",
         "saved": "Đã lưu.",
         "archivedNotice": "Nhóm này đã lưu trữ: không nhận thêm thành viên. Lịch sử vẫn giữ.",
@@ -568,10 +566,6 @@
             "meetingEndBeforeStart": "Giờ kết thúc phải sau giờ bắt đầu.",
             "invalidTime": "Nhập giờ dạng 18:00."
         },
-        "listTitle": {
-            "small_group": "Nhóm nhỏ",
-            "ministry": "Ban ngành"
-        },
         "showCurrent": "Đang hoạt động",
         "meeting": {
             "legend": "Giờ sinh hoạt",
@@ -592,7 +586,6 @@
                 "7": "Chủ Nhật"
             }
         },
-        "addInFunctions": "Thêm hoặc xoá ban ngành ở <link>Functions → Danh mục ban ngành</link>.",
         "addMemberButton": "Thêm thành viên",
         "editInfo": "Sửa thông tin",
         "archiveHeading": "Lưu trữ",
@@ -612,7 +605,22 @@
         "inGroup": "(đã ở trong nhóm)",
         "memberAdded": "Đã thêm {name}.",
         "addMemberPlaceholder": "Gõ tên để thêm người",
-        "addMemberTo": "Thêm thành viên vào {group}"
+        "addMemberTo": "Thêm thành viên vào {group}",
+        "kindFilter": {
+            "label": "Lọc theo loại",
+            "all": "Tất cả",
+            "ministry": "Ban ngành",
+            "small_group": "Nhóm nhỏ"
+        },
+        "delete": {
+            "button": "Xoá",
+            "label": "Xoá {name}",
+            "title": "Xoá {name}?",
+            "text": "Mục vụ sẽ bị xoá hẳn. Chỉ xoá được khi chưa từng có thành viên, sự kiện hay đề nghị chi; nếu không, hãy lưu trữ ở Sửa thông tin.",
+            "confirm": "Xoá",
+            "hasHistory": "Mục vụ này có thành viên (hiện tại hoặc trước đây), sự kiện hoặc đề nghị chi nên không xoá được. Hãy lưu trữ ở Sửa thông tin: lịch sử vẫn được giữ.",
+            "done": "Đã xoá."
+        }
     },
     "AccountLink": {
         "linkedTo": "Đã gắn với tài khoản {name}.",
@@ -831,28 +839,7 @@
             "fileEmpty": "Hãy chọn một file."
         }
     },
-    "Functions": {
-        "departments": {
-            "title": "Danh mục ban ngành",
-            "intro": "Các ban ngành của Hội Thánh. Thêm, đổi tên hoặc xoá ban ngành ở đây; thành viên và giờ nhóm quản lý ở Management → Ban ngành.",
-            "listTitle": "Ban ngành",
-            "add": "Thêm ban ngành",
-            "edit": "Sửa",
-            "editLabel": "Sửa {name}",
-            "delete": "Xoá",
-            "deleteLabel": "Xoá {name}",
-            "confirmTitle": "Xoá {name}?",
-            "confirmText": "Ban ngành sẽ bị xoá hẳn. Chỉ xoá được ban chưa từng có thành viên, sự kiện hay đề nghị chi; nếu không, hãy lưu trữ ban ở trang của ban.",
-            "confirmDelete": "Xoá",
-            "hasHistory": "Ban này có thành viên (hiện tại hoặc trước đây), sự kiện hoặc đề nghị chi nên không xoá được. Hãy lưu trữ ban ở trang của ban: lịch sử vẫn được giữ.",
-            "deleted": "Đã xoá ban ngành.",
-            "status": "Trạng thái",
-            "active": "Đang dùng",
-            "archived": "Đã lưu trữ",
-            "actions": "Thao tác",
-            "emptyBody": "Thêm ban ngành đầu tiên bằng nút ở trên."
-        }
-    },
+    "Functions": {},
     "Calendar": {
         "title": "Lịch",
         "intro": "Chương trình và giờ nhóm hằng tuần của ban ngành, nhóm nhỏ, để tránh trùng lịch. Muốn sửa thì mở trang của mục đó.",
@@ -1118,19 +1105,19 @@
         }
     },
     "Ministries": {
-        "title": "Mục vụ",
-        "intro": "Các mục vụ của Hội Thánh cho trang công khai, kèm ban ngành phụ trách.",
-        "add": "Thêm mục vụ",
-        "addTitle": "Thêm mục vụ",
-        "create": "Lưu mục vụ",
-        "detailTitle": "Mục vụ",
-        "editForm": "Mục vụ",
-        "empty": "Chưa có mục vụ nào.",
+        "title": "Bài viết mục vụ",
+        "intro": "Nội dung giới thiệu từng mục vụ cho trang công khai, kèm ban ngành phụ trách.",
+        "add": "Thêm bài viết mục vụ",
+        "addTitle": "Thêm bài viết mục vụ",
+        "create": "Lưu bài viết mục vụ",
+        "detailTitle": "Bài viết mục vụ",
+        "editForm": "Bài viết mục vụ",
+        "empty": "Chưa có bài viết mục vụ nào.",
         "emptyBody": "Thêm mục vụ đầu tiên bằng nút ở trên.",
         "runBy": "Do {name} phụ trách",
         "noDepartment": "Không",
         "departmentHint": "Sự kiện của ban sẽ hiện ở trang mục vụ.",
-        "deleteHeading": "Xoá mục vụ này",
+        "deleteHeading": "Xoá bài viết này",
         "fields": {
             "name": "Tên",
             "description": "Mô tả",

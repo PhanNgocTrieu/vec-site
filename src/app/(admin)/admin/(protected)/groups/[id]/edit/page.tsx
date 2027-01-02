@@ -9,7 +9,6 @@ import { meetingOf } from "@/lib/members/group-schedule";
 import { createClient } from "@/lib/supabase/server";
 import type { GroupKind } from "@/lib/validation/group";
 import { GroupForm } from "../../GroupForm";
-import { GROUP_LIST_PATH } from "../../GroupList";
 import { GroupArchive } from "../GroupMembers";
 
 // Admin pages render per request (see the admin layout).
@@ -62,10 +61,7 @@ export default async function EditGroupPage({
             <PageHeader
                 title={t("editInfo")}
                 crumbs={[
-                    {
-                        label: t(`listTitle.${kind}`),
-                        href: GROUP_LIST_PATH[kind],
-                    },
+                    { label: t("title"), href: "/admin/groups" },
                     { label: name, href: `/admin/groups/${group.id}` },
                 ]}
             />

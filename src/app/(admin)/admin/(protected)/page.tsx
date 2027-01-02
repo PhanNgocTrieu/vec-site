@@ -169,7 +169,7 @@ export default async function AdminHome() {
                         icon={Building2}
                         label={t("stats.departments")}
                         value={format.number(stats.departments)}
-                        href="/admin/departments"
+                        href="/admin/groups?kind=ministry"
                     />
                 )}
                 {stats.cellGroups !== null && (
@@ -177,7 +177,7 @@ export default async function AdminHome() {
                         icon={UsersRound}
                         label={t("stats.cellGroups")}
                         value={format.number(stats.cellGroups)}
-                        href="/admin/cell-groups"
+                        href="/admin/groups?kind=small_group"
                     />
                 )}
                 {stats.upcomingEvents !== null && (

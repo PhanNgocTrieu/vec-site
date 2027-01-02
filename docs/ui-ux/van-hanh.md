@@ -7,7 +7,7 @@ Mọi người dùng admin xem; mọi chức vụ thêm/sửa/xóa. Nội dung *
 - Tiêu đề/nội dung có ô **tiếng Việt** và **tiếng Anh**; cần ít nhất một.
 - **Lịch đăng**: Bản nháp / Đăng ngay / Hẹn giờ (giờ Việt Nam) → nhãn Bản nháp, Đã hẹn giờ, Đã đăng.
 
-## Bài viết, Mục vụ, Tài nguyên (trang biểu mẫu riêng, có ảnh/file)
+## Bài viết, Bài viết mục vụ, Tài nguyên (trang biểu mẫu riêng, có ảnh/file)
 
 ```mermaid
 flowchart LR
@@ -17,7 +17,7 @@ flowchart LR
 ```
 
 - **Bài viết**: loại (Thông báo, Poster, Bài giảng, Nhạc), ảnh bìa; bản nháp ở trên.
-- **Mục vụ**: tên, mô tả, ban phụ trách, thứ tự, ảnh.
+- **Bài viết mục vụ** (giới thiệu từng mục vụ cho trang công khai; khác với **Quản lý → Mục vụ**): tên, mô tả, ban phụ trách, thứ tự, ảnh.
 - **Tài nguyên**: hai thẻ **Bài giảng** (người giảng, ngày, link https) và **Sách** (tác giả, link, PDF).
 
 ## Trang chủ, Giới thiệu, Đến thăm, Liên hệ (`/admin/pages/...`)

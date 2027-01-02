@@ -1,19 +1,24 @@
-# Ban ngành, Nhóm nhỏ, Tài liệu
+# Mục vụ, Tài liệu
 
-## Ban ngành (`/admin/departments`) và Nhóm nhỏ (`/admin/cell-groups`)
+## Mục vụ (`/admin/groups`)
 
-Quản lý: Ban lãnh đạo, Quản trị hệ thống. Xem: Leader, Staff. Ban ngành được thêm/đổi tên/xóa ở **Chức năng → Danh mục ban ngành**; nhóm nhỏ thêm ngay từ danh sách.
+Ban ngành và nhóm nhỏ nằm chung một danh sách, mỗi mục vụ có nhãn **Ban ngành** hoặc **Nhóm nhỏ**. Quản lý: Ban lãnh đạo, Quản trị hệ thống. Xem: Leader, Staff. Thêm bằng nút **Thêm mục vụ** đầu trang; đổi tên, lưu trữ và xóa ở trang của mục vụ. Địa chỉ cũ của Ban ngành, Nhóm nhỏ và Danh mục ban ngành tự chuyển sang đây.
 
-**Danh sách là một bảng, mỗi ban ngành (nhóm nhỏ) một cột.** Đầu cột: tên (bấm để mở trang nhóm), số thành viên, chữ đỏ "Chưa có Trưởng" khi thiếu. Dưới là tên từng thành viên, Trưởng và Phó đứng trước, có nhãn vai trò; bấm tên mở hồ sơ. Cuối cột, người quản lý có ô **Thêm thành viên**: gõ tên, chọn người, ô vai trò và nút thêm hiện ra. Nhiều nhóm thì bảng cuộn ngang. Điện thoại: mỗi nhóm một khối, xếp dọc. Bộ lọc "Đã lưu trữ" hiện các nhóm cũ dạng thẻ.
+Hai hàng nút lọc: **Tất cả / Ban ngành / Nhóm nhỏ** và **Đang hoạt động / Đã lưu trữ**.
+
+**Danh sách là một bảng, mỗi mục vụ một cột,** ban ngành đứng trước. Đầu cột: tên (bấm để mở trang mục vụ), nhãn loại, số thành viên, chữ đỏ "Chưa có Trưởng" khi thiếu. Dưới là tên từng thành viên, Trưởng và Phó đứng trước, có nhãn vai trò; bấm tên mở hồ sơ. Cuối cột, người quản lý có ô **Thêm thành viên**: gõ tên, chọn người, ô vai trò và nút thêm hiện ra. Nhiều nhóm thì bảng cuộn ngang. Điện thoại: mỗi nhóm một khối, xếp dọc. Bộ lọc "Đã lưu trữ" hiện các nhóm cũ dạng thẻ.
 
 ```mermaid
 flowchart TD
-    L["Bảng: mỗi nhóm một cột"] -->|"Thêm nhóm (nhóm nhỏ)"| N["Trang thêm nhóm"] --> G
+    L["Bảng: mỗi nhóm một cột"] -->|"Thêm mục vụ"| N["Trang thêm: loại, tên, mô tả, giờ sinh hoạt"] --> G
     L -->|Bấm tên| G["Trang nhóm"]
     L -->|Ô cuối cột| A
     G -->|Sửa| E["Trang sửa: tên, mô tả, giờ sinh hoạt"]
     G -->|Dòng cuối danh sách thành viên| A["Gõ tên → chọn người → vai trò Trưởng/Phó/Thành viên → Thêm vào nhóm"]
     G -->|Gỡ, hỏi lại| F["Chuyển vào Thành viên trước đây"]
+    G -->|Xóa, hỏi lại| X{"Từng có người, sự kiện, đề nghị chi?"}
+    X -->|Không| L
+    X -->|Có| XK["Không xóa, chỉ cách lưu trữ"]
     G -->|Lưu trữ khi hết thành viên| AR["Ẩn khỏi danh sách; bộ lọc Đã lưu trữ; Dùng lại"]
 ```
 
