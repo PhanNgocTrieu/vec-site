@@ -501,7 +501,7 @@ export function TaskRows({
     tasks: TaskView[];
     options: PicOptions;
     canManage: boolean;
-    userId: string;
+    userId: string | null;
 }) {
     const t = useTranslations("Plans");
     return (
@@ -535,7 +535,10 @@ export function TaskRows({
                         index={i}
                         options={options}
                         canManage={canManage}
-                        canWork={canManage || task.picProfileId === userId}
+                        canWork={
+                            canManage ||
+                            (userId !== null && task.picProfileId === userId)
+                        }
                     />
                 ))}
             </ul>

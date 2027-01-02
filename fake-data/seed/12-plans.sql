@@ -88,3 +88,7 @@ from (values
 ) as v (n, plan_id, frame_id, start_time, end_time, title, details, group_name, person_id, note)
 left join public.groups g on g.name_en = v.group_name and g.kind = 'ministry'
 order by v.n;
+
+-- Statuses last: a program that is done takes no more changes.
+update public.plans set status = 'in_progress' where id = '99999999-0000-4000-8000-000000000201';
+update public.plans set status = 'done' where id = '99999999-0000-4000-8000-000000000202';

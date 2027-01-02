@@ -2,6 +2,7 @@
 
 import { z } from "zod";
 import { requirePermission } from "@/lib/auth/permissions";
+import { TASK_STATUSES, type TaskStatus } from "@/lib/plans/progress";
 import { createClient } from "@/lib/supabase/server";
 import {
     frameTitleSchema,
@@ -19,7 +20,8 @@ import {
 } from "@/lib/validation/plans";
 import { planColumns } from "./data";
 
-export type PlanError = "forbidden" | "invalid" | "notFound" | "failed";
+export type PlanError =
+    "forbidden" | "invalid" | "notFound" | "locked" | "failed";
 export type PlanResult<T = object> =
     ({ ok: true } & T) | { ok: false; error: PlanError };
 
@@ -30,6 +32,8 @@ function failure(
     context: string,
 ): { ok: false; error: PlanError } {
     if (code === "42501") return { ok: false, error: "forbidden" };
+    // The program is done (trigger guard_done_plan).
+    if (code === "55000") return { ok: false, error: "locked" };
     if (["22023", "23503", "23514", "22P02"].includes(code ?? ""))
         return { ok: false, error: "invalid" };
     console.error(`${context} failed:`, code ?? "unknown");
@@ -70,6 +74,32 @@ export async function updatePlan(
         .select("id");
     if (error) return failure(error.code, "Update plan");
     return data.length ? { ok: true } : { ok: false, error: "notFound" };
+}
+
+/** Sets a plan's status (plans.manage); done locks it, another status opens it again. */
+export async function setPlanStatus(
+    id: string,
+    status: TaskStatus,
+): Promise<PlanResult> {
+    await requirePermission("plans.manage");
+    if (!isUuid(id) || !TASK_STATUSES.includes(status))
+        return { ok: false, error: "invalid" };
+    const supabase = await createClient();
+    // One already in this status is left alone (a done plan takes no other update).
+    const { data, error } = await supabase
+        .from("plans")
+        .update({ status })
+        .eq("id", id)
+        .neq("status", status)
+        .select("id");
+    if (error) return failure(error.code, "Set plan status");
+    if (data.length) return { ok: true };
+    const same = await supabase
+        .from("plans")
+        .select("id")
+        .eq("id", id)
+        .maybeSingle();
+    return same.data ? { ok: true } : { ok: false, error: "notFound" };
 }
 
 /** Deletes a plan with its tasks and subtasks (plans.manage). */

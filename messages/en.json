@@ -1358,6 +1358,7 @@
             "deleteBody": "The subtask is deleted."
         },
         "errors": {
+            "locked": "This program is done and locked. Set its status back to change it.",
             "forbidden": "You cannot change this.",
             "invalid": "Something in the form was not valid.",
             "notFound": "This is no longer there.",
@@ -1382,6 +1383,9 @@
             "overview": "Overview",
             "list": "List"
         },
+        "statusLabel": "Status of {title}",
+        "locked": "This program is done and locked. To change anything, set its status back to In Progress.",
+        "lockedReadOnly": "This program is done. Nothing in it changes any more.",
         "status": {
             "todo": "To Do",
             "in_progress": "In Progress",

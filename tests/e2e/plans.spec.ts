@@ -118,11 +118,37 @@ test("a plan manager adds a plan with a task and subtasks; the PIC's progress sh
         await expect(popup).toBeHidden();
         const bar = await chart.locator("[data-chart-bar]").boundingBox();
         expect(bar?.width ?? 0).toBeGreaterThan(10);
+        // The status is chosen in the list, whatever its tasks say; done locks the program.
         await page.goto("/admin/plans?tab=list");
-        // All its tasks are done: the program is Done.
+        await hydrated(page, "[data-plan] select");
+        const line = page
+            .locator("[data-plan]:visible")
+            .filter({ hasText: title });
+        const status = line.getByLabel(`Status of ${title}`);
+        await expect(status).toHaveValue("todo");
+        const edit = line.getByRole("link", { name: `Edit ${title}` });
+        await expect(edit).toBeVisible();
+        await status.selectOption("done");
+        await expect(edit).toHaveCount(0);
+        await line.getByRole("link", { name: title }).click();
+        await expect(page.locator("[data-plan-locked]")).toBeVisible();
+        await expect(row).toHaveCount(1);
+        await expect(row.locator("input, select, textarea")).toHaveCount(0);
+        await expect(page.locator(addTask)).toHaveCount(0);
         await expect(
-            page.locator("[data-plan]:visible").filter({ hasText: title }),
-        ).toContainText("Done");
+            page.locator('main button[aria-label="Add program frame"]'),
+        ).toHaveCount(0);
+        const program = page.url();
+        await page.goto(`${program}/edit`);
+        await expect(page).toHaveURL(program);
+        // Another status opens it again.
+        await hydrated(page, "main dl select");
+        await page.getByLabel(`Status of ${title}`).selectOption("in_progress");
+        await expect(page.locator("[data-plan-locked]")).toHaveCount(0);
+        await expect(row.getByLabel("Task, task 1")).toHaveValue(
+            "Book the venue",
+        );
+        await page.goto("/admin/plans?tab=list");
 
         // Deleting the plan takes its tasks with it.
         await page
@@ -250,7 +276,7 @@ test("plan categories are set in Functions and the list filters by status", asyn
             .click();
         await expect(page.getByText("Category deleted.")).toBeVisible();
 
-        // The list: only plans in the chosen status (a plan's status comes from its tasks).
+        // The list: only plans in the chosen status (the seeded retreat is done).
         await page.goto("/admin/plans?tab=list&status=done");
         await expect(
             page.locator("[data-plan]:visible").filter({

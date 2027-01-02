@@ -22,8 +22,8 @@ export async function TaskList({
     planId: string;
     tasks: TaskView[];
     canManage: boolean;
-    /** The signed-in user: the PIC of a task works on it. */
-    userId: string;
+    /** The signed-in user: the PIC of a task works on it. Null: nobody does, it is locked. */
+    userId: string | null;
 }) {
     const t = await getTranslations("Plans");
     const options = await picOptions(supabase, await getLocale());

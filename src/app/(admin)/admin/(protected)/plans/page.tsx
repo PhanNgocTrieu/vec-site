@@ -34,7 +34,6 @@ import {
 import { can, requirePermission } from "@/lib/auth/permissions";
 import { formatPlanDate, formatPlanTime } from "@/lib/plans/format";
 import {
-    planStatus,
     STATUS_TONE,
     TASK_STATUSES,
     type TaskStatus,
@@ -44,6 +43,7 @@ import { cn } from "@/lib/utils";
 import { deletePlan } from "./actions";
 import { picChoices, planCategories } from "./data";
 import { picName as taskPic } from "./pic";
+import { PlanStatus } from "./PlanStatus";
 import { TimingChart, type ChartPlan } from "./TimingChart";
 
 // Admin pages render per request (see the admin layout).
@@ -74,7 +74,8 @@ type Sort = (typeof SORTS)[number];
 /**
  * Plans (spec 3.2, decisions 28-38, plans.view): two tabs. Overview is the timing chart of a
  * year; List is the table of plans with a filter by category and status and a sort.
- * plans.manage adds, edits and deletes plans.
+ * plans.manage adds, edits and deletes plans and
+ * sets their status in the list; one that is done is locked (decision 84).
  */
 export default async function PlansPage({
     searchParams,
@@ -95,7 +96,7 @@ export default async function PlansPage({
         supabase
             .from("plans")
             .select(
-                "id, title, address, object, category_id, pic_id, starts_at, ends_at",
+                "id, title, address, object, category_id, pic_id, starts_at, ends_at, status",
             )
             .order("ends_at")
             .order("starts_at"),
@@ -124,7 +125,6 @@ export default async function PlansPage({
                 pic: taskPic(x, locale),
                 status: x.status as TaskStatus,
             }));
-        const statuses = own.map((x) => x.status);
         return {
             id: p.id,
             title: p.title,
@@ -138,7 +138,7 @@ export default async function PlansPage({
                 : null,
             pic: p.pic_id ? (picName.get(p.pic_id) ?? null) : null,
             tasks: own,
-            status: planStatus(statuses),
+            status: p.status as TaskStatus,
         };
     });
 
@@ -263,21 +263,30 @@ export default async function PlansPage({
                   : a.endsAt.localeCompare(b.endsAt),
         );
     const filtered = Boolean(categoryFilter || statusFilter);
-    const statusBadge = (s: TaskStatus) => (
-        <StatusBadge tone={STATUS_TONE[s]} label={t(`status.${s}`)} />
-    );
+    const status = (r: (typeof rows)[number]) =>
+        canManage ? (
+            <PlanStatus id={r.id} title={r.title} status={r.status} />
+        ) : (
+            <StatusBadge
+                tone={STATUS_TONE[r.status]}
+                label={t(`status.${r.status}`)}
+            />
+        );
     const actions = (r: (typeof rows)[number]) =>
         canManage && (
             <div className="flex items-center justify-end gap-1">
-                <Button asChild variant="ghost" size="sm">
-                    <Link
-                        href={`/admin/plans/${r.id}/edit`}
-                        aria-label={t("editLabel", { title: r.title })}
-                    >
-                        <Pencil aria-hidden />
-                        {t("edit")}
-                    </Link>
-                </Button>
+                {/* A program that is done is locked. */}
+                {r.status !== "done" && (
+                    <Button asChild variant="ghost" size="sm">
+                        <Link
+                            href={`/admin/plans/${r.id}/edit`}
+                            aria-label={t("editLabel", { title: r.title })}
+                        >
+                            <Pencil aria-hidden />
+                            {t("edit")}
+                        </Link>
+                    </Button>
+                )}
                 <ConfirmDelete
                     action={deletePlan.bind(null, r.id)}
                     doneHref="/admin/plans?tab=list&done=deleted"
@@ -447,9 +456,7 @@ export default async function PlansPage({
                                         <TableCell className="max-w-48 break-words">
                                             {r.pic ?? "—"}
                                         </TableCell>
-                                        <TableCell>
-                                            {statusBadge(r.status)}
-                                        </TableCell>
+                                        <TableCell>{status(r)}</TableCell>
                                         {canManage && (
                                             <TableCell>{actions(r)}</TableCell>
                                         )}
@@ -472,7 +479,7 @@ export default async function PlansPage({
                                         >
                                             {r.title}
                                         </Link>
-                                        <div>{statusBadge(r.status)}</div>
+                                        <div>{status(r)}</div>
                                         <p className="text-sm">
                                             {formatPlanTime(r.startsAt, locale)}{" "}
                                             → {formatPlanTime(r.endsAt, locale)}

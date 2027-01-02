@@ -2,7 +2,7 @@ import "server-only";
 import { can, type ActiveUser } from "@/lib/auth/permissions";
 import type { TaskStatus } from "@/lib/plans/progress";
 import { createClient } from "@/lib/supabase/server";
-import { picChoices, planStatuses } from "./plans/data";
+import { picChoices } from "./plans/data";
 
 // The dashboard (spec-structure.md 3.1). Every figure is read as the signed-in user, so
 // each one follows the same RLS as its own page; a part the user may not see is null and
@@ -89,7 +89,7 @@ export type UpcomingPlan = {
 
 /**
  * Plans running now or starting within two months (spec decision 39), soonest first, with
- * their derived status. Tasks are not listed.
+ * their status. Tasks are not listed.
  */
 export async function loadUpcomingPlans(
     supabase: Supabase,
@@ -99,7 +99,7 @@ export async function loadUpcomingPlans(
     if (!can(user, "plans.view")) return null;
     const { data, error } = await supabase
         .from("plans")
-        .select("id, title, starts_at, ends_at, pic_id")
+        .select("id, title, starts_at, ends_at, pic_id, status")
         .gte("ends_at", now.toISOString())
         .lt("starts_at", new Date(now.getTime() + 61 * DAY).toISOString())
         .order("starts_at")
@@ -110,13 +110,7 @@ export async function loadUpcomingPlans(
         return null;
     }
     try {
-        const [statuses, pics] = await Promise.all([
-            planStatuses(
-                supabase,
-                data.map((p) => p.id),
-            ),
-            picChoices(supabase),
-        ]);
+        const pics = await picChoices(supabase);
         const picName = new Map(pics.map((p) => [p.value, p.label]));
         return data.map((p) => ({
             id: p.id,
@@ -124,11 +118,11 @@ export async function loadUpcomingPlans(
             startsAt: p.starts_at,
             endsAt: p.ends_at,
             pic: p.pic_id ? (picName.get(p.pic_id) ?? null) : null,
-            status: statuses.get(p.id) ?? "todo",
+            status: p.status as TaskStatus,
         }));
     } catch (e) {
         console.error(
-            "Dashboard plan status failed:",
+            "Dashboard plan PICs failed:",
             (e as { code?: string }).code,
         );
         return null;
