@@ -63,7 +63,7 @@ Thứ tự diễn ra của chương trình (ví dụ Retreat: Phá băng → Há
 
 - Một chương trình có nhiều **khung** (ví dụ mỗi ngày một khung). Nút **+** ở góc phải thêm ngay một khung tên "Ngày n" (sửa được) với một dòng trống; không mở popup.
 - **Sửa trực tiếp trên danh sách**: Thời gian (bắt đầu, kết thúc), **Tiết mục**, **Chi tiết**, **PIC**, **Ghi chú**; ô trống hiện "-". Rời ô là lưu. Kết thúc trước bắt đầu thì báo lỗi ngay dưới dòng và không lưu giờ đó.
-- **PIC**: gõ tên trên một ô, có gợi ý ban ngành, Cell Group, tín hữu; tên khác giữ nguyên (khách mời). Chỉ một PIC.
+- **PIC**: bấm vào ô là danh sách thả xuống gồm ban ngành, nhóm nhỏ, tín hữu (gõ để tìm); tên khác giữ nguyên (khách mời). Chỉ một PIC.
 - **Một hàng một dòng**: cuối mỗi dòng chỉ có nút **…**: Đưa dòng lên / xuống (cả khung giờ), Đưa dòng phụ lên / xuống (khi có dòng phụ), Thêm dòng phụ, Xóa (có hỏi lại). Dòng phụ dùng chung ô Thời gian với dòng chính.
 - **Chi tiết** và Ghi chú xuống dòng được (Enter).
 - Thứ tự dòng do người dùng xếp (không tự sắp theo giờ). Nút **+** trên thanh tiêu đề khung thêm dòng mới ở cuối khung.
@@ -128,7 +128,7 @@ Lịch phân công                             [‹] [Tháng này] [›]
 ```
 
 - Mỗi Chúa Nhật trong tháng một dòng, ngày tự sinh; ô trống hiện "-". Nút tháng ở đầu trang.
-- Gõ thẳng vào ô, rời ô (hoặc Enter) là lưu. Gõ tên bất kỳ, ghi được nhiều tên, có gợi ý người trong Ban lãnh đạo. Tên dài tự xuống dòng để hiện đủ.
+- Gõ thẳng vào ô, rời ô (hoặc Enter) là lưu. Bấm vào ô là danh sách người trong Ban lãnh đạo thả xuống; gõ được tên bất kỳ. Ghi nhiều tên cách nhau bằng dấu phẩy, danh sách tìm theo tên đang gõ sau cùng. Tên dài tự xuống dòng để hiện đủ.
 - Người chỉ xem thấy chữ, không có ô nhập. Điện thoại: mỗi Chúa Nhật xếp dọc, có nhãn.
 
 ### Hậu cần (ngay dưới bảng phân công)

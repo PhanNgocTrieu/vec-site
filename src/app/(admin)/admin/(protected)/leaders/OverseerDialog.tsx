@@ -4,6 +4,8 @@ import { UserCog } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
+import type { NameOption } from "@/components/admin/NameCombobox";
+import { PersonSelect } from "@/components/admin/PersonSelect";
 import { Button } from "@/components/ui/button";
 import {
     Dialog,
@@ -12,9 +14,7 @@ import {
     DialogTitle,
     DialogTrigger,
 } from "@/components/ui/dialog";
-import { NativeSelect } from "@/components/ui/native-select";
 import { setOverseer } from "./actions";
-import type { Choice } from "./chart";
 
 /** Chooses who in the Core Team looks after a ministry; its box takes their colour. */
 export function OverseerDialog({
@@ -26,7 +26,7 @@ export function OverseerDialog({
     groupId: string;
     name: string;
     value: string;
-    overseers: Choice[];
+    overseers: NameOption[];
 }) {
     const t = useTranslations("OrgChart");
     const router = useRouter();
@@ -66,29 +66,23 @@ export function OverseerDialog({
                         {t("failed")}
                     </p>
                 )}
-                <NativeSelect
-                    className="w-full"
+                <PersonSelect
                     aria-label={t("overseer")}
-                    defaultValue={value}
+                    none={t("none")}
+                    onlyPicked
+                    options={overseers}
+                    value={value}
                     disabled={pending}
-                    onChange={(e) => {
-                        const next = e.target.value;
+                    onChange={(next) =>
                         startTransition(async () => {
                             const res = await setOverseer(groupId, next);
                             setFailed(!res.ok);
                             if (!res.ok) return;
                             setOpen(false);
                             router.refresh();
-                        });
-                    }}
-                >
-                    <option value="">{t("none")}</option>
-                    {overseers.map((o) => (
-                        <option key={o.value} value={o.value}>
-                            {o.label}
-                        </option>
-                    ))}
-                </NativeSelect>
+                        })
+                    }
+                />
                 <p className="text-ink-muted text-sm">{t("overseerHint")}</p>
             </DialogContent>
         </Dialog>

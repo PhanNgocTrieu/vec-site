@@ -32,7 +32,7 @@ Everything for one page lives next to its `page.tsx` under `src/app/(admin)/admi
 
 ## 3. UI rules
 
-- Build from the shared components: `PageHeader`, `DataTableCard` (`RowCards` on phones), `PersonCell`, `EmptyState`, `DoneToast`, `StatCard`, `ConfirmDelete`, `PrintButton` (`src/components/admin/`), and `src/components/ui/` (shadcn: `button`, `input`, `dialog`, `table`, `alert-dialog`, `status-badge`...). Every dropdown is `NativeSelect` (`ui/native-select.tsx`), never a bare `<select>`. Live examples: `/admin/style-guide` (System admin).
+- Build from the shared components: `PageHeader`, `DataTableCard` (`RowCards` on phones), `PersonCell`, `EmptyState`, `DoneToast`, `StatCard`, `ConfirmDelete`, `PrintButton` (`src/components/admin/`), and `src/components/ui/` (shadcn: `button`, `input`, `dialog`, `table`, `alert-dialog`, `status-badge`...). Every dropdown is `NativeSelect` (`ui/native-select.tsx`), never a bare `<select>`; a person's name is chosen with `PersonSelect` or `NameCombobox` (`src/components/admin/`). Live examples: `/admin/style-guide` (System admin).
 - Admin colours have a dark mode: a new colour gets both values in `tokens.css` (`admin-theme` and `.dark`). Join Tailwind classes with `cn()`, never a template string (Prettier strips the spaces).
 - Colours, fonts, radii only from design tokens (`src/styles/tokens.css`): `bg-surface`, `text-ink`, `text-heading`, `bg-gold-soft`... No raw hex, no `bg-white`/`text-black`.
 - Volunteers use this: clear labels, an `alert-dialog` confirmation before every delete, an `EmptyState` that says what to do next.

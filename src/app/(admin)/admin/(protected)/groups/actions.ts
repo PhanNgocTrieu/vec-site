@@ -2,7 +2,6 @@
 
 import { z } from "zod";
 import { requirePermission } from "@/lib/auth/permissions";
-import { lookupPeople, type PersonChoice } from "@/lib/members/lookup";
 import { createClient } from "@/lib/supabase/server";
 import {
     groupRoleSchema,
@@ -132,12 +131,6 @@ export async function deleteGroup(id: string): Promise<GroupActionResult> {
     if (error?.code === "23503") return { ok: false, error: "hasHistory" };
     if (error) return failure(error.code, "Delete group");
     return data.length ? { ok: true, id } : { ok: false, error: "notFound" };
-}
-
-/** People matching a name, to add to a group (groups.manage). */
-export async function findPeople(query: string): Promise<PersonChoice[]> {
-    await requirePermission("groups.manage");
-    return lookupPeople(await createClient(), query);
 }
 
 /**

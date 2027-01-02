@@ -40,9 +40,8 @@ test("System admin links an account to a person; others cannot link", async ({
         await signInAs(admin, fakeUsers.sysadmin, baseURL!);
         await page.goto(`/admin/people/${person}`);
         const section = page.getByRole("region", { name: "Admin account" });
-        await section
-            .getByLabel("Link an admin account")
-            .selectOption({ value: account });
+        await section.getByLabel("Link an admin account").fill("test person");
+        await section.getByRole("option", { name: "Test Person" }).click();
         await section.getByRole("button", { name: "Link" }).click();
         // The account takes the member's name; the record made from it is gone.
         await expect(section.locator("[data-linked-account]")).toHaveText(

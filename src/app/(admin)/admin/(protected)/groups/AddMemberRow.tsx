@@ -3,33 +3,34 @@
 import { UserPlus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import { useEffect, useId, useRef, useState, useTransition } from "react";
+import { useId, useRef, useState, useTransition } from "react";
+import { NameCombobox } from "@/components/admin/NameCombobox";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { NativeSelect } from "@/components/ui/native-select";
 import type { PersonChoice } from "@/lib/members/lookup";
+import { nameMatches } from "@/lib/members/names";
 import { cn } from "@/lib/utils";
 import { GROUP_ROLES, type GroupRole } from "@/lib/validation/group";
-import { findPeople, setGroupRole, type GroupActionResult } from "./actions";
-
-/** Waits for a pause in typing before asking the server. */
-const SEARCH_DELAY_MS = 250;
+import { setGroupRole, type GroupActionResult } from "./actions";
 
 /**
- * The last row of the members list (owner, 2026-12-27): type a name, pick the person among
- * the suggestions, choose the role, add. It stays ready for the next person. `compact` is for
+ * The last row of the members list (owner, 2026-12-27): type a name, pick the person in
+ * the drop list, choose the role, add. It stays ready for the next person. `compact` is for
  * the foot of a column in the list of groups: role and button only once someone is chosen.
  */
 export function AddMemberRow({
     groupId,
     groupName,
     memberIds,
+    people,
     compact = false,
 }: {
     groupId: string;
     groupName: string;
     memberIds: string[];
+    /** Everyone who can be added. */
+    people: PersonChoice[];
     compact?: boolean;
 }) {
     const t = useTranslations("Groups");
@@ -38,63 +39,18 @@ export function AddMemberRow({
     const router = useRouter();
     const id = useId();
     const input = useRef<HTMLInputElement>(null);
-    const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-    /** Counts the searches, so a slow answer never replaces a newer one. */
-    const search = useRef(0);
     const [query, setQuery] = useState("");
-    const [results, setResults] = useState<PersonChoice[] | null>(null);
-    const [active, setActive] = useState(-1);
     const [chosen, setChosen] = useState<PersonChoice | null>(null);
     const [role, setRole] = useState<GroupRole>("member");
     const [result, setResult] = useState<GroupActionResult | null>(null);
     const [added, setAdded] = useState<string | null>(null);
     const [pending, startTransition] = useTransition();
 
-    useEffect(() => () => clearTimeout(timer.current), []);
-
-    const close = () => {
-        clearTimeout(timer.current);
-        search.current++;
-        setResults(null);
-        setActive(-1);
-    };
     const type = (value: string) => {
         setQuery(value);
         setChosen(null);
         setResult(null);
         setAdded(null);
-        close();
-        if (!value.trim()) return;
-        const mine = search.current;
-        timer.current = setTimeout(async () => {
-            const found = await findPeople(value);
-            if (mine === search.current) setResults(found);
-        }, SEARCH_DELAY_MS);
-    };
-    const choose = (person: PersonChoice) => {
-        close();
-        setChosen(person);
-        setQuery(person.fullName);
-        input.current?.focus();
-    };
-
-    const onKeyDown = (e: React.KeyboardEvent) => {
-        // Enter also ends a word in Vietnamese input methods.
-        if (!results?.length || e.nativeEvent.isComposing) return;
-        if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-            e.preventDefault();
-            const step = e.key === "ArrowDown" ? 1 : -1;
-            const from = active === -1 && step === -1 ? 0 : active;
-            setActive((from + step + results.length) % results.length);
-        } else if (e.key === "Escape") {
-            e.preventDefault();
-            close();
-        } else if (e.key === "Enter") {
-            e.preventDefault();
-            const person =
-                results[active] ?? (results.length === 1 ? results[0] : null);
-            if (person) choose(person);
-        }
     };
 
     const add = (e: React.FormEvent) => {
@@ -114,7 +70,8 @@ export function AddMemberRow({
     };
 
     const alreadyIn = chosen !== null && memberIds.includes(chosen.id);
-    const open = results !== null && results.length > 0;
+    const noneFound =
+        !chosen && !people.some((p) => nameMatches(p.fullName, query));
 
     return (
         <form
@@ -126,27 +83,33 @@ export function AddMemberRow({
                 <Label htmlFor={`${id}-person`} className="sr-only">
                     {tp("findPerson")}
                 </Label>
-                <Input
+                <NameCombobox
                     ref={input}
                     id={`${id}-person`}
-                    role="combobox"
-                    aria-autocomplete="list"
-                    aria-expanded={open}
-                    aria-controls={open ? `${id}-results` : undefined}
-                    aria-activedescendant={
-                        open && active >= 0 ? `${id}-${active}` : undefined
-                    }
+                    strict
+                    listLabel={tp("list")}
+                    options={people.map((p) => ({
+                        id: p.id,
+                        name: p.fullName,
+                        hint: memberIds.includes(p.id)
+                            ? t("inGroup")
+                            : undefined,
+                    }))}
                     value={query}
-                    onChange={(e) => type(e.target.value)}
-                    onKeyDown={onKeyDown}
+                    onValueChange={type}
+                    onPick={(o) => {
+                        setQuery(o.name);
+                        setChosen({ id: o.id, fullName: o.name });
+                        setResult(null);
+                        setAdded(null);
+                    }}
                     placeholder={
                         compact
                             ? t("addMemberButton")
                             : t("addMemberPlaceholder")
                     }
-                    autoComplete="off"
-                    className={cn(
-                        "h-10 w-full",
+                    wrapperClassName={cn(
+                        "w-full",
                         !compact && "sm:w-auto sm:min-w-56 sm:flex-1",
                     )}
                 />
@@ -182,41 +145,8 @@ export function AddMemberRow({
                     </>
                 )}
             </div>
-            {open && (
-                <ul
-                    id={`${id}-results`}
-                    role="listbox"
-                    aria-label={tp("results")}
-                    className="border-line bg-surface max-h-64 overflow-y-auto rounded-md border p-1 text-sm"
-                >
-                    {results.map((p, i) => (
-                        <li
-                            key={p.id}
-                            id={`${id}-${i}`}
-                            role="option"
-                            aria-selected={i === active}
-                            // Keeps the focus in the name field.
-                            onMouseDown={(e) => e.preventDefault()}
-                            onMouseEnter={() => setActive(i)}
-                            onClick={() => choose(p)}
-                            className={cn(
-                                "cursor-pointer rounded px-3 py-2",
-                                i === active && "bg-surface-muted",
-                            )}
-                        >
-                            {p.fullName}
-                            {memberIds.includes(p.id) && (
-                                <span className="text-ink-muted">
-                                    {" "}
-                                    {t("inGroup")}
-                                </span>
-                            )}
-                        </li>
-                    ))}
-                </ul>
-            )}
             <p role="status" className="text-ink-muted text-sm empty:hidden">
-                {results?.length === 0
+                {noneFound
                     ? tp("noneFound")
                     : alreadyIn
                       ? t("alreadyIn", { name: chosen.fullName })

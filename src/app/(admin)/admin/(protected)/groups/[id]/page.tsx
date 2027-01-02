@@ -19,6 +19,7 @@ import {
 } from "@/lib/validation/group";
 import { meetingOf } from "@/lib/members/group-schedule";
 import { DeleteGroup } from "./DeleteGroup";
+import { peopleChoices } from "@/lib/members/lookup";
 import { GroupMembers } from "./GroupMembers";
 
 // Admin pages render per request (see the admin layout).
@@ -94,6 +95,7 @@ export default async function GroupPage({
 
     const leads = current.filter((m) => m.role === "lead");
     const archived = group.archived_at !== null;
+    const people = canManage && !archived ? await peopleChoices(supabase) : [];
     const info: { label: string; value: React.ReactNode; wide?: boolean }[] = [
         {
             label: t("fields.kind"),
@@ -201,6 +203,7 @@ export default async function GroupPage({
                     members={current}
                     canManage={canManage}
                     canAdd={canManage && !archived}
+                    people={people}
                     linkProfiles={can(user, "members.view")}
                 />
             </FreshForm>

@@ -35,7 +35,15 @@ const ICONS = {
 const COLUMNS = "lg:grid-cols-[8.5rem_repeat(5,minmax(0,1fr))] lg:gap-0";
 const CELL = "lg:border-line lg:border-r lg:last:border-r-0 lg:p-1.5";
 
-function Row({ row, canManage }: { row: SermonRowData; canManage: boolean }) {
+function Row({
+    row,
+    names,
+    canManage,
+}: {
+    row: SermonRowData;
+    names: string[];
+    canManage: boolean;
+}) {
     const t = useTranslations("SermonSchedule");
     return (
         <li
@@ -69,6 +77,7 @@ function Row({ row, canManage }: { row: SermonRowData; canManage: boolean }) {
                         })}
                         maxLength={SERMON_MAX[field]}
                         initial={row[field]}
+                        names={names}
                         canManage={canManage}
                         save={(value) =>
                             saveSermonCell(row.sunday, field, value)
@@ -83,9 +92,12 @@ function Row({ row, canManage }: { row: SermonRowData; canManage: boolean }) {
 /** The Sundays of a month, filled in cell by cell (sermons.manage); text only for readers. */
 export function SermonRows({
     rows,
+    names,
     canManage,
 }: {
     rows: SermonRowData[];
+    /** Names offered in every cell. */
+    names: string[];
     canManage: boolean;
 }) {
     const t = useTranslations("SermonSchedule");
@@ -119,7 +131,12 @@ export function SermonRows({
             </div>
             <ul className="divide-line divide-y">
                 {rows.map((row) => (
-                    <Row key={row.sunday} row={row} canManage={canManage} />
+                    <Row
+                        key={row.sunday}
+                        row={row}
+                        names={names}
+                        canManage={canManage}
+                    />
                 ))}
             </ul>
         </div>

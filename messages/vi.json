@@ -501,7 +501,8 @@
         "results": "Kết quả tìm",
         "choose": "Chọn",
         "chooseLabel": "Chọn {name}",
-        "chooseAnother": "Chọn người khác"
+        "chooseAnother": "Chọn người khác",
+        "list": "Danh sách tên"
     },
     "Groups": {
         "title": "Mục vụ",
@@ -958,7 +959,8 @@
             "personRequired": "Hãy gõ tên."
         },
         "personPlaceholder": "Gõ tên (tín hữu hoặc người khác)",
-        "rolesLink": "Vai trò của từng khối"
+        "rolesLink": "Vai trò của từng khối",
+        "memberList": "Tín hữu"
     },
     "Documents": {
         "title": "Tài liệu",
@@ -1456,7 +1458,8 @@
             "printHint": "Trong cửa sổ in, chọn \"Lưu thành PDF\" để lưu file PDF.",
             "print": "In",
             "pic": "Người phụ trách (PIC)"
-        }
+        },
+        "picList": "Ban ngành, nhóm nhỏ và tín hữu"
     },
     "PlanCategories": {
         "title": "Loại chương trình",
@@ -1692,7 +1695,8 @@
             "previous": "Năm trước",
             "next": "Năm sau",
             "cellLabel": "Hậu cần, {month}"
-        }
+        },
+        "nameList": "Danh sách tên"
     },
     "OrgChart": {
         "title": "Sơ đồ tổ chức",

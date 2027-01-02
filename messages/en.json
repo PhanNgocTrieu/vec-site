@@ -501,7 +501,8 @@
         "results": "People found",
         "choose": "Choose",
         "chooseLabel": "Choose {name}",
-        "chooseAnother": "Choose someone else"
+        "chooseAnother": "Choose someone else",
+        "list": "Names"
     },
     "Groups": {
         "title": "Ministries",
@@ -958,7 +959,8 @@
             "personRequired": "Type a name."
         },
         "personPlaceholder": "Type a name (a member, or anyone else)",
-        "rolesLink": "Roles of each block"
+        "rolesLink": "Roles of each block",
+        "memberList": "Members"
     },
     "Documents": {
         "title": "Documents",
@@ -1456,7 +1458,8 @@
             "printHint": "In the print window, choose \"Save as PDF\" to keep a PDF file.",
             "print": "Print",
             "pic": "Person in charge (PIC)"
-        }
+        },
+        "picList": "Departments, cell groups and members"
     },
     "PlanCategories": {
         "title": "Program categories",
@@ -1692,7 +1695,8 @@
             "previous": "Previous year",
             "next": "Next year",
             "cellLabel": "Logistics, {month}"
-        }
+        },
+        "nameList": "Names"
     },
     "OrgChart": {
         "title": "Org chart",

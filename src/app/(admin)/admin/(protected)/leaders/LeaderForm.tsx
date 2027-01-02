@@ -4,8 +4,9 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useId, useState, useTransition } from "react";
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { DateField } from "@/components/admin/DateTimeFields";
+import { NameCombobox } from "@/components/admin/NameCombobox";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -105,21 +106,27 @@ export function LeaderForm({
             )}
             <div className="flex flex-col gap-2">
                 <Label htmlFor={field("person")}>{t("fields.person")}</Label>
-                <Input
-                    id={field("person")}
-                    list={`${id}-members`}
-                    autoComplete="off"
-                    maxLength={LEADER_NAME_MAX}
-                    className="h-10"
-                    placeholder={t("personPlaceholder")}
-                    {...invalid("person")}
-                    {...register("person")}
+                <Controller
+                    control={control}
+                    name="person"
+                    render={({ field: { onChange, ...rest } }) => (
+                        <NameCombobox
+                            id={field("person")}
+                            maxLength={LEADER_NAME_MAX}
+                            placeholder={t("personPlaceholder")}
+                            listLabel={t("memberList")}
+                            options={members.map((name) => ({
+                                id: name,
+                                name,
+                            }))}
+                            {...invalid("person")}
+                            {...rest}
+                            selectedId={rest.value}
+                            onValueChange={onChange}
+                            onPick={(o) => onChange(o.name)}
+                        />
+                    )}
                 />
-                <datalist id={`${id}-members`}>
-                    {members.map((m) => (
-                        <option key={m} value={m} />
-                    ))}
-                </datalist>
                 {error("person")}
             </div>
             <div className="flex flex-col gap-2">

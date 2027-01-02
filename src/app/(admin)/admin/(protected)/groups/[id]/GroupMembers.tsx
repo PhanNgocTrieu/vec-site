@@ -40,6 +40,7 @@ import {
     setGroupRole,
     type GroupActionResult,
 } from "../actions";
+import type { PersonChoice } from "@/lib/members/lookup";
 import { AddMemberRow } from "../AddMemberRow";
 import { cn } from "@/lib/utils";
 
@@ -62,6 +63,7 @@ export function GroupMembers({
     members,
     canManage,
     canAdd,
+    people,
     linkProfiles,
 }: {
     groupId: string;
@@ -70,6 +72,8 @@ export function GroupMembers({
     canManage: boolean;
     /** False for an archived group: it takes no new members. */
     canAdd: boolean;
+    /** Everyone who can be added. */
+    people: PersonChoice[];
     linkProfiles: boolean;
 }) {
     const t = useTranslations("Groups");
@@ -200,6 +204,7 @@ export function GroupMembers({
                         groupId={groupId}
                         groupName={groupName}
                         memberIds={members.map((m) => m.personId)}
+                        people={people}
                     />
                 ) : undefined
             }

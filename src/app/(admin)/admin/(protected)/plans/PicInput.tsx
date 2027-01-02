@@ -1,16 +1,17 @@
 "use client";
 
-import { useId, useState } from "react";
-import { Input } from "@/components/ui/input";
+import { useTranslations } from "next-intl";
+import { useState } from "react";
+import { NameCombobox, type NameOption } from "@/components/admin/NameCombobox";
 import { sameName } from "@/lib/members/names";
 import { cn } from "@/lib/utils";
 import { PIC_OTHER_MAX } from "@/lib/validation/plans";
 import { BARE } from "./cells";
-import type { PicOptions } from "./pic";
+import type { Choice, PicOptions } from "./pic";
 
 /**
  * The PIC of a task or a program frame row, typed on one line. A name picked from the
- * suggestions (department, cell group, church member) is linked to it; any other name is
+ * drop list (department, cell group, church member) is linked to it; any other name is
  * kept as typed (a guest). `onSave` gets the value of `picSchema`.
  */
 export function PicInput({
@@ -25,50 +26,43 @@ export function PicInput({
     label: string;
     onSave: (value: string) => void;
 }) {
-    const list = useId();
+    const t = useTranslations("Plans");
+    const tg = useTranslations("Groups.kind");
     const [text, setText] = useState(name ?? "");
     const [saved, setSaved] = useState(name ?? "");
-    const [focused, setFocused] = useState(false);
+    const named = (list: Choice[], hint?: string): NameOption[] =>
+        list.map((c) => ({ id: c.value, name: c.label, hint }));
     const choices = [
-        ...options.departments,
-        ...options.cellGroups,
-        ...options.members,
+        ...named(options.departments, tg("ministry")),
+        ...named(options.cellGroups, tg("small_group")),
+        ...named(options.members),
     ];
 
-    const save = () => {
-        setFocused(false);
-        const next = text.trim();
+    const save = (typed: string) => {
+        const next = typed.trim();
         setText(next);
         if (next === saved) return;
         setSaved(next);
-        const match = choices.find((c) => sameName(c.label, next));
-        onSave(match ? match.value : next ? `o:${next}` : "");
+        const match = choices.find((c) => sameName(c.name, next));
+        onSave(match ? match.id : next ? `o:${next}` : "");
     };
 
     return (
-        <>
-            <Input
-                aria-label={label}
-                placeholder="-"
-                list={list}
-                autoComplete="off"
-                maxLength={PIC_OTHER_MAX}
-                className={cn(BARE, "h-9 w-full min-w-0 px-2")}
-                value={text}
-                onChange={(e) => setText(e.target.value)}
-                onFocus={() => setFocused(true)}
-                onBlur={save}
-                onKeyDown={(e) => {
-                    if (e.key === "Enter") e.currentTarget.blur();
-                }}
-            />
-            {/* Only for the field in use: a long member list on every row adds up. */}
-            <datalist id={list}>
-                {focused &&
-                    choices.map((c) => (
-                        <option key={c.value} value={c.label} />
-                    ))}
-            </datalist>
-        </>
+        <NameCombobox
+            aria-label={label}
+            placeholder="-"
+            listLabel={t("picList")}
+            maxLength={PIC_OTHER_MAX}
+            className={cn(BARE, "h-9 pl-2")}
+            options={choices}
+            selectedId={choices.find((c) => sameName(c.name, saved))?.id}
+            value={text}
+            onValueChange={setText}
+            onPick={(o) => save(o.name)}
+            onBlur={() => save(text)}
+            onKeyDown={(e) => {
+                if (e.key === "Enter") e.currentTarget.blur();
+            }}
+        />
     );
 }
