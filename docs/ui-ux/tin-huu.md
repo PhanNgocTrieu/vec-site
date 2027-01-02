@@ -14,7 +14,9 @@ flowchart TD
     W -->|Bấm tên| P
     L -->|Xuất Excel| X1["File tin-huu-ngày.xlsx"]
     L -->|Bấm tên| P["Hồ sơ"]
-    L -->|Thùng rác, hỏi lại| XO{"Gắn tài khoản admin?"}
+    L -->|Bút chì| Q["Popup Sửa nhanh"] -->|Lưu| L
+    Q -->|Sửa đầy đủ thông tin| E
+    L -->|"… → Xóa, hỏi lại"| XO{"Gắn tài khoản admin?"}
     P -->|Xóa, hỏi lại| XO
     XO -->|Không| L3["Về danh sách: Đã xóa tín hữu"]
     XO -->|Có| XK["Không xóa, chỉ cách làm"]
@@ -27,8 +29,9 @@ flowchart TD
 ### Danh sách
 
 - Cột: Họ tên, Điện thoại, Email, Nhóm, **Trung tín** (nhãn Có / Không, "—" khi chưa điền), **Đồng ý** (nhãn Đã xác nhận / Chưa xác nhận). Điện thoại: các cột thành dòng trong thẻ. Mặc định chỉ người **đang sinh hoạt**.
-- **Khung tìm**, từ trên xuống: ô **Tìm** (tên, điện thoại, email; gõ không dấu được; tự tìm khi ngừng gõ) → năm ô lọc **Nhóm, Đức tin, Sinh hoạt, Giới tính, Đồng ý**, chọn là lọc ngay, ô đang lọc có nền vàng → hàng chữ cái **Tất cả, A–Z** theo chữ đầu của tên gọi (Nguyễn Văn An: A), chữ không có ai thì mờ → **Bỏ lọc** khi đang lọc. Điện thoại: các ô lọc gập sau nút **Bộ lọc (số ô đang lọc)**. Bộ lọc nằm trên địa chỉ trang (chia sẻ được, nút Back giữ bộ lọc). Phân trang.
-- Người quản lý thấy nút **Xác nhận** cạnh nhãn Chưa xác nhận: bấm là đổi thành Đã xác nhận với ngày hôm nay, không hỏi lại (bỏ được ở trang Sửa).
+- Dòng thấp để xem được nhiều người cùng lúc. **Bấm tiêu đề cột để sắp xếp**, bấm lần nữa để đảo chiều (mũi tên chỉ chiều đang xếp); ô trống luôn ở cuối. Mặc định xếp theo tên.
+- **Khung tìm trên một dòng**: ô **Tìm** (tên, điện thoại, email; gõ không dấu được; tự tìm khi ngừng gõ) → năm ô lọc **Nhóm, Đức tin, Sinh hoạt, Giới tính, Đồng ý**, chọn là lọc ngay, ô đang lọc có nền vàng → nút **X** (Bỏ lọc) khi đang tìm hoặc lọc. Điện thoại và màn hình hẹp: các ô lọc gập sau nút **Bộ lọc (số ô đang lọc)**. Tìm, lọc và sắp xếp nằm trên địa chỉ trang (chia sẻ được, nút Back giữ nguyên). Phân trang.
+- Cuối mỗi dòng (người quản lý): **bút chì** mở popup **Sửa nhanh** (Họ tên, Điện thoại, Email, Đức tin, Sinh hoạt, Trung tín, ô đồng ý; link **Sửa đầy đủ thông tin** mở trang Sửa); nút **…** có **Mở hồ sơ**, **Xác nhận đồng ý** (khi chưa xác nhận; ghi ngày hôm nay, không hỏi lại), **Xóa** (hỏi lại). Người khác vừa sửa cùng hồ sơ thì popup báo và không ghi đè.
 - Đầu trang (người quản lý): nút **Xuất Excel** tải toàn bộ danh sách, không theo bộ lọc, cả người đã chuyển đi hay đã qua đời; nút **Thêm người**.
 - **Cảnh báo chung email** (người quản lý): khung vàng trên ô tìm khi có từ hai tín hữu cùng một email, ghi email và tên từng người (bấm để mở hồ sơ) để xem có bị nhập trùng không. Chỉ nhắc, không tự gộp hay xóa; người trong gia đình dùng chung email thì bỏ qua. Trang hồ sơ cũng hiện khung này, chỉ với email của người đó.
 - Mỗi tài khoản admin luôn có một người trong danh sách: trùng email thì gắn với người có sẵn, chưa có thì tự thêm (chỉ tên và email).
@@ -54,7 +57,7 @@ Cùng 6 nhóm với khung Thông tin của hồ sơ, từ trên xuống: **Thôn
 3. **Tài khoản admin** (Quản trị hệ thống, Quản trị viên phụ): gắn/gỡ một tài khoản admin vào hồ sơ. Danh sách chọn gồm các tài khoản chưa gắn với hồ sơ thật. Gắn xong, tài khoản lấy tên của người này và hồ sơ tạm của tài khoản mất đi; gỡ thì tài khoản có lại một hồ sơ tạm (tên, email).
 4. **Nhóm**: các nhóm đang tham gia và vai trò, bấm để mở nhóm.
 
-**Xóa hồ sơ** (người quản lý): biểu tượng thùng rác ở cuối mỗi dòng danh sách và nút **Xóa** đầu trang hồ sơ, luôn hỏi lại và nói rõ những gì mất theo (cột mốc, các nhóm, Ban lãnh đạo, PIC) và những gì giữ lại (khoản dâng, chỉ bỏ tên). Xóa xong về danh sách, báo "Đã xóa tín hữu." Hồ sơ đang gắn tài khoản admin thì không xóa, dòng báo đỏ chỉ cách làm: gắn tài khoản sang hồ sơ kia, hoặc xóa người dùng trước. Nhập danh sách Excel không có màn hình (lệnh `pnpm import:members`, [hướng dẫn](../guides/nhap-danh-sach-tin-huu.md)).
+**Xóa hồ sơ** (người quản lý): mục **Xóa** trong nút **…** ở cuối mỗi dòng danh sách và nút **Xóa** đầu trang hồ sơ, luôn hỏi lại và nói rõ những gì mất theo (cột mốc, các nhóm, Ban lãnh đạo, PIC) và những gì giữ lại (khoản dâng, chỉ bỏ tên). Xóa xong về danh sách, báo "Đã xóa tín hữu." Hồ sơ đang gắn tài khoản admin thì không xóa, dòng báo đỏ chỉ cách làm: gắn tài khoản sang hồ sơ kia, hoặc xóa người dùng trước. Nhập danh sách Excel không có màn hình (lệnh `pnpm import:members`, [hướng dẫn](../guides/nhap-danh-sach-tin-huu.md)).
 
 ## Ban lãnh đạo (`/admin/leaders`, menu Quản lý)
 

@@ -2,7 +2,14 @@ import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { Suspense } from "react";
-import { Contact, Download, UserPlus } from "lucide-react";
+import {
+    ArrowDown,
+    ArrowUp,
+    ChevronsUpDown,
+    Contact,
+    Download,
+    UserPlus,
+} from "lucide-react";
 import {
     DataTableCard,
     RowCard,
@@ -36,12 +43,13 @@ import {
     hasPeopleFilters,
     pageCount,
     parsePeopleFilters,
+    PEOPLE_SORTS,
     peopleHref,
     searchArgs,
+    type PeopleSort,
 } from "@/lib/members/filter";
 import { createClient } from "@/lib/supabase/server";
-import { ConfirmConsent } from "./ConfirmConsent";
-import { DeletePerson } from "./DeletePerson";
+import { MemberActions } from "./MemberActions";
 import { cn } from "@/lib/utils";
 
 // Admin pages render per request (see the admin layout).
@@ -54,8 +62,6 @@ export async function generateMetadata(): Promise<Metadata> {
 
 type Named = { name_en: string | null; name_vi: string | null };
 type GroupRef = Named & { id: string; role: "lead" | "deputy" | "member" };
-
-const ALPHABET = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"];
 
 /** Members: everyone in the church list (members.view); add for members.manage. */
 export default async function PeoplePage({
@@ -73,7 +79,7 @@ async function PeopleList({
     canAdd,
 }: {
     params: Record<string, string | string[] | undefined>;
-    /** members.manage: the add, export, confirm and delete buttons, and the same-email warning. Editing opens from the profile. */
+    /** members.manage: the add and export buttons, the actions of each row and the same-email warning. */
     canAdd: boolean;
 }) {
     const t = await getTranslations("Members");
@@ -142,17 +148,11 @@ async function PeopleList({
                 label={t(p.faithful ? "list.faithfulYes" : "list.faithfulNo")}
             />
         );
-    // Whoever edits members confirms from the list; others read the badge.
     const consent = (p: (typeof people)[number]) => (
-        <div className="flex flex-wrap items-center gap-2">
-            <StatusBadge
-                tone={p.consent_on ? "success" : "warning"}
-                label={t(p.consent_on ? "list.consentYes" : "list.consentNo")}
-            />
-            {canAdd && !p.consent_on && (
-                <ConfirmConsent id={p.id} name={p.full_name} />
-            )}
-        </div>
+        <StatusBadge
+            tone={p.consent_on ? "success" : "warning"}
+            label={t(p.consent_on ? "list.consentYes" : "list.consentNo")}
+        />
     );
 
     // Back to the same list; the page before when this was the last row of its page.
@@ -160,14 +160,66 @@ async function PeopleList({
         ...filters,
         page: people.length === 1 && page > 1 ? page - 1 : filters.page,
     });
-    const remove = (p: (typeof people)[number]) => (
-        <DeletePerson
-            icon
+    const rowActions = (p: (typeof people)[number]) => (
+        <MemberActions
             id={p.id}
-            name={p.full_name}
-            doneHref={`${listHref}${listHref.includes("?") ? "&" : "?"}done=deleted`}
+            version={p.version}
+            confirmed={p.consent_on !== null}
+            values={{
+                fullName: p.full_name,
+                phone: p.phone ?? "",
+                email: p.email ?? "",
+                faith: p.faith as "believer" | "non_believer",
+                activity: p.activity as "active" | "moved_away" | "deceased",
+                faithful: p.faithful === null ? "" : p.faithful ? "yes" : "no",
+                consent: p.consent_on !== null,
+            }}
+            groups={(p.groups as GroupRef[]).map(name)}
+            deletedHref={`${listHref}${listHref.includes("?") ? "&" : "?"}done=deleted`}
         />
     );
+    // A column heading sorts the list; a second click turns the order round.
+    const sort = filters.sort ?? "name";
+    const sortHeading = (col: PeopleSort) => {
+        const current = sort === col;
+        const Icon = !current
+            ? ChevronsUpDown
+            : filters.desc
+              ? ArrowDown
+              : ArrowUp;
+        return (
+            <TableHead
+                key={col}
+                scope="col"
+                aria-sort={
+                    current
+                        ? filters.desc
+                            ? "descending"
+                            : "ascending"
+                        : undefined
+                }
+                className="px-3"
+            >
+                <Link
+                    href={peopleHref({
+                        ...filters,
+                        page: undefined,
+                        sort: col === "name" ? undefined : col,
+                        desc: current && !filters.desc ? true : undefined,
+                    })}
+                    scroll={false}
+                    title={t("sortBy", { column: t(`columns.${col}`) })}
+                    className={cn(
+                        "hover:text-heading inline-flex items-center gap-1",
+                        current && "text-heading",
+                    )}
+                >
+                    {t(`columns.${col}`)}
+                    <Icon aria-hidden className="size-3.5" />
+                </Link>
+            </TableHead>
+        );
+    };
 
     const selects: FilterSelect[] = [
         {
@@ -214,8 +266,6 @@ async function PeopleList({
             options: [{ value: "1", label: t("list.consentNo") }],
         },
     ];
-    // The letters that have someone; all of them when the letter itself matches no one.
-    const letters = people[0]?.initials;
     const nameSub = (p: (typeof people)[number]) =>
         [p.other_name && `(${p.other_name})`, status(p)]
             .filter(Boolean)
@@ -261,56 +311,24 @@ async function PeopleList({
 
             <section
                 aria-label={t("search")}
-                className="border-line bg-surface shadow-card rounded-card flex flex-col gap-3 border p-4"
+                className="border-line bg-surface rounded-card border p-3"
             >
                 <PeopleFilterForm
                     q={filters.q ?? ""}
-                    initial={filters.initial ?? ""}
+                    sort={{
+                        ...(filters.sort && { sort: filters.sort }),
+                        ...(filters.desc && { desc: "1" }),
+                    }}
                     selects={selects}
+                    clearHref={
+                        filtered
+                            ? peopleHref({
+                                  sort: filters.sort,
+                                  desc: filters.desc,
+                              })
+                            : null
+                    }
                 />
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                    <nav
-                        aria-label={t("letters.label")}
-                        className="flex flex-wrap gap-0.5"
-                    >
-                        <Letter
-                            href={peopleHref({
-                                ...filters,
-                                initial: undefined,
-                                page: undefined,
-                            })}
-                            current={!filters.initial}
-                        >
-                            {t("all")}
-                        </Letter>
-                        {ALPHABET.map((letter) => (
-                            <Letter
-                                key={letter}
-                                href={peopleHref({
-                                    ...filters,
-                                    initial: letter,
-                                    page: undefined,
-                                })}
-                                current={filters.initial === letter}
-                                disabled={
-                                    letters !== undefined &&
-                                    !letters.includes(letter)
-                                }
-                            >
-                                {letter}
-                            </Letter>
-                        ))}
-                    </nav>
-                    {filtered && (
-                        <Link
-                            href="/admin/people"
-                            className="text-gold-text text-sm font-medium underline underline-offset-4"
-                        >
-                            {t("clear")}
-                        </Link>
-                    )}
-                </div>
-                <p className="text-ink-muted text-sm">{t("letters.hint")}</p>
             </section>
 
             <DataTableCard
@@ -327,24 +345,11 @@ async function PeopleList({
                     ) : undefined
                 }
                 table={
-                    <Table>
+                    <Table className="text-sm [&_td]:h-11 [&_td]:px-3 [&_td]:py-1">
                         <caption className="sr-only">{t("title")}</caption>
                         <TableHeader>
                             <TableRow>
-                                {(
-                                    [
-                                        "name",
-                                        "phone",
-                                        "email",
-                                        "groups",
-                                        "faithful",
-                                        "consent",
-                                    ] as const
-                                ).map((col) => (
-                                    <TableHead key={col} scope="col">
-                                        {t(`columns.${col}`)}
-                                    </TableHead>
-                                ))}
+                                {PEOPLE_SORTS.map(sortHeading)}
                                 {canAdd && (
                                     <TableHead scope="col">
                                         <span className="sr-only">
@@ -359,10 +364,11 @@ async function PeopleList({
                                 <TableRow key={p.id} data-person>
                                     <th
                                         scope="row"
-                                        className="h-14 max-w-xs px-4 py-2 text-left align-middle font-normal"
+                                        className="h-11 max-w-xs px-3 py-1 text-left align-middle font-normal"
                                     >
                                         <PersonCell
                                             id={p.id}
+                                            size="sm"
                                             name={p.full_name}
                                             href={`/admin/people/${p.id}`}
                                             sub={nameSub(p)}
@@ -391,7 +397,9 @@ async function PeopleList({
                                         {consent(p)}
                                     </TableCell>
                                     {canAdd && (
-                                        <TableCell>{remove(p)}</TableCell>
+                                        <TableCell className="w-0">
+                                            {rowActions(p)}
+                                        </TableCell>
                                     )}
                                 </TableRow>
                             ))}
@@ -437,7 +445,7 @@ async function PeopleList({
                                         </dt>
                                         <dd>{consent(p)}</dd>
                                     </dl>
-                                    {canAdd && remove(p)}
+                                    {canAdd && rowActions(p)}
                                 </div>
                             </RowCard>
                         ))}
@@ -473,44 +481,6 @@ async function PeopleList({
                 }
             />
         </div>
-    );
-}
-
-/** One letter of the A-Z bar; without anyone behind it, it is not a link. */
-function Letter({
-    href,
-    current,
-    disabled,
-    children,
-}: {
-    href: string;
-    current: boolean;
-    disabled?: boolean;
-    children: React.ReactNode;
-}) {
-    const className =
-        "flex h-8 min-w-7 items-center justify-center rounded-md px-1.5 text-sm font-medium";
-    return disabled && !current ? (
-        <span
-            aria-hidden
-            className={cn(className, "text-muted-foreground opacity-40")}
-        >
-            {children}
-        </span>
-    ) : (
-        <Link
-            href={href}
-            scroll={false}
-            aria-current={current ? "true" : undefined}
-            className={cn(
-                className,
-                current
-                    ? "bg-primary text-primary-foreground"
-                    : "text-heading hover:bg-surface-muted",
-            )}
-        >
-            {children}
-        </Link>
     );
 }
 

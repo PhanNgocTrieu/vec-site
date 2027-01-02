@@ -1,7 +1,8 @@
 "use client";
 
-import { Search, SlidersHorizontal } from "lucide-react";
+import { Search, SlidersHorizontal, X } from "lucide-react";
 import { useTranslations } from "next-intl";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { Button } from "@/components/ui/button";
@@ -22,19 +23,23 @@ export type FilterSelect = {
 };
 
 /**
- * Search box and filters of the member list, in one bar. Everything applies by itself: the
+ * Search box and filters of the member list, on one line. Everything applies by itself: the
  * search after a short pause in typing, a filter as soon as it is chosen. The state lives
- * in the URL; the letter chosen in the A-Z bar is kept, paging starts again at page 1.
- * On phones the filters fold behind a button.
+ * in the URL; the sort is kept, paging starts again at page 1. Where the line has no room
+ * for them (phones, tablets) the filters fold behind a button.
  */
 export function PeopleFilterForm({
     q,
-    initial,
+    sort,
     selects,
+    clearHref,
 }: {
     q: string;
-    initial: string;
+    /** The sort in the URL, sent along with the filters. */
+    sort: Record<string, string>;
     selects: FilterSelect[];
+    /** The same list without search and filters; null when there is nothing to clear. */
+    clearHref: string | null;
 }) {
     const t = useTranslations("Members");
     const router = useRouter();
@@ -90,10 +95,12 @@ export function PeopleFilterForm({
                 event.preventDefault();
                 apply();
             }}
-            className="flex flex-col gap-3"
+            className="flex flex-wrap items-center gap-2 xl:flex-nowrap"
         >
-            {initial && <input type="hidden" name="initial" value={initial} />}
-            <div className="flex gap-2">
+            {Object.entries(sort).map(([name, value]) => (
+                <input key={name} type="hidden" name={name} value={value} />
+            ))}
+            <div className="flex min-w-0 flex-1 gap-2 max-xl:basis-full">
                 <div className="relative min-w-0 flex-1">
                     <Search
                         aria-hidden
@@ -116,7 +123,7 @@ export function PeopleFilterForm({
                 <Button
                     type="button"
                     variant="outline"
-                    className="h-10 lg:hidden"
+                    className="h-10 xl:hidden"
                     aria-expanded={open}
                     aria-controls="people-filters"
                     onClick={() => setOpen(!open)}
@@ -128,7 +135,7 @@ export function PeopleFilterForm({
             <div
                 id="people-filters"
                 className={cn(
-                    "grid-cols-2 gap-2 sm:grid-cols-3 lg:grid lg:grid-cols-5",
+                    "w-full grid-cols-2 gap-2 sm:grid-cols-3 xl:flex xl:w-auto",
                     open ? "grid" : "hidden",
                 )}
             >
@@ -140,7 +147,7 @@ export function PeopleFilterForm({
                         defaultValue={s.value}
                         onChange={apply}
                         className={cn(
-                            "w-full min-w-0 text-sm",
+                            "w-full min-w-0 pr-7 pl-2.5 text-sm xl:w-auto xl:max-w-36",
                             s.value && "border-gold bg-gold-soft font-medium",
                         )}
                     >
@@ -152,6 +159,22 @@ export function PeopleFilterForm({
                         ))}
                     </NativeSelect>
                 ))}
+                {clearHref && (
+                    <Button
+                        asChild
+                        variant="ghost"
+                        size="icon"
+                        className="h-10"
+                    >
+                        <Link
+                            href={clearHref}
+                            aria-label={t("clear")}
+                            title={t("clear")}
+                        >
+                            <X aria-hidden />
+                        </Link>
+                    </Button>
+                )}
             </div>
         </form>
     );

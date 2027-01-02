@@ -21,19 +21,28 @@ select is(
 select ok(
     (select count(*) from public.search_people(page_size => 100)) > 0,
     'Staff still read the list');
-select is(public.name_initial(' Đặng Thị Đào '), 'D', 'the letter is the first of the given name, Đ as D');
-select ok(
-    exists (select 1 from public.search_people(initial => 'a', page_size => 100)
-             where id = 'bbbbbbbb-0000-4000-8000-000000000001')
-    and not exists (select 1 from public.search_people(initial => 'A', page_size => 100)
-                     where public.name_initial(full_name) <> 'A'),
-    'the A-Z bar: only given names with that letter');
 select is(
-    (select initials from public.search_people(query => 'an.nguyen@vision-fake.test', initial => 'A') limit 1),
-    array['A'], 'the letters follow the other filters');
-select ok(
-    (select initials @> array['A', 'L'] from public.search_people(initial => 'A') limit 1),
-    'but not the chosen letter');
+    (select array_agg(full_name) from (select full_name from public.search_people(page_size => 100)) x),
+    (select array_agg(full_name) from (select full_name from public.search_people(page_size => 100)
+        order by public.immutable_unaccent(full_name), id) x),
+    'by name unless asked otherwise');
+select is(
+    (select array_agg(v) from (select public.immutable_unaccent(full_name) v
+        from public.search_people(sort => 'name', descending => true, page_size => 100)) x),
+    (select array_agg(v) from (select public.immutable_unaccent(full_name) v
+        from public.search_people(page_size => 100) order by 1 desc) x),
+    'or the other way round');
+select is(
+    (select array_agg(k order by n) from (select (email is null)::int k, row_number() over () n
+        from public.search_people(sort => 'email', descending => true, page_size => 100)) x),
+    (select array_agg(k order by k) from (select (email is null)::int k
+        from public.search_people(page_size => 100)) x),
+    'people without a value come last in both directions');
+select is(
+    (select s.version from public.search_people(page_size => 100) s
+      where s.id = 'bbbbbbbb-0000-4000-8000-000000000001'),
+    (select p.version from public.people p where p.id = 'bbbbbbbb-0000-4000-8000-000000000001'),
+    'the version comes along, for editing from the list');
 
 reset role;
 set local role anon;
