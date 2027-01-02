@@ -3,100 +3,125 @@ import { fakeUsers } from "@fake-data/fixtures/users";
 import { queryLocal } from "./helpers/db";
 import { signInAs } from "./helpers/supabase-session";
 
-// Editing the people of the org chart, list by list. Exclusive: the Core Team has one leader,
-// so making someone else the leader changes the seeded one for a moment (put back afterwards).
+// Editing the people on the org chart. Exclusive: the Core Team has one leader, so making
+// someone else the leader changes the seeded one for a moment (put back afterwards).
 test.skip(!process.env.SUPABASE_SECRET_KEY, "needs Supabase local");
 
 const tag = Math.random().toString(36).slice(2, 8);
 const PERSON = `Fake Chart ${tag}`;
 const SEEDED_LEADER = "abababab-0000-4000-8000-000000000003";
 
-const list = (page: Page, name: string) =>
+const block = (page: Page, name: string) =>
     page.getByRole("region", { name, exact: true });
-const row = (page: Page, where: string, name: string) =>
-    list(page, where).locator("[data-org-person]").filter({ hasText: name });
+const box = (page: Page, name: string) =>
+    page.getByRole("group", { name, exact: true });
+const nameIn = (page: Page, where: string, name: string) =>
+    box(page, where).getByRole("button", {
+        name: `Edit: ${name}`,
+        exact: true,
+    });
 
-async function add(page: Page, where: string, name: string, title = "") {
-    await list(page, where)
-        .getByRole("button", { name: `Add a person: ${where}` })
+/** "+" of a block or a ministry, filled in and saved. */
+async function add(
+    page: Page,
+    unit: string,
+    name: string,
+    { role, title = "" }: { role?: string; title?: string } = {},
+) {
+    await page
+        .getByRole("button", { name: `Add a person: ${unit}`, exact: true })
         .click();
     const dialog = page.getByRole("dialog");
     await dialog.getByRole("combobox", { name: "Person" }).fill(name);
+    if (role) await dialog.getByLabel("Role").selectOption({ label: role });
     await dialog.getByLabel("Title (optional)").fill(title);
     await dialog.getByRole("button", { name: "Save" }).click();
     await expect(dialog).toHaveCount(0);
-    await expect(row(page, where, name)).toBeVisible();
 }
 
-test("Head Unit, Core Team and departments are edited as lists under the chart", async ({
+test("people are added, changed, ordered and removed on the chart itself", async ({
     page,
     context,
     baseURL,
 }) => {
     await signInAs(context, fakeUsers.pastoral, baseURL!);
+    const dialog = page.getByRole("dialog");
+    const save = dialog.getByRole("button", { name: "Save" });
     try {
         await page.goto("/admin/leaders");
 
-        // Head Unit: an empty name is refused; add by typing, change, remove.
-        await list(page, "Head Unit")
+        // Head Unit: an empty name is refused; the role chosen is the box it lands in.
+        await page
             .getByRole("button", { name: "Add a person: Head Unit" })
             .click();
-        await page
-            .getByRole("dialog")
-            .getByRole("button", { name: "Save" })
-            .click();
+        await save.click();
         await expect(page.getByText("Type a name.")).toBeVisible();
         await page.keyboard.press("Escape");
-        await add(page, "Head Unit", `${PERSON} HU`, "Fake title");
-        await expect(row(page, "Head Unit", `${PERSON} HU`)).toContainText(
-            "Senior Pastor · Fake title",
-        );
-        await row(page, "Head Unit", `${PERSON} HU`)
-            .getByRole("button", { name: `Edit: ${PERSON} HU` })
-            .click();
-        await page.getByRole("dialog").getByLabel("Title (optional)").fill("");
-        await page
-            .getByRole("dialog")
-            .getByRole("combobox", { name: "Person" })
-            .fill(`${PERSON} HU2`);
-        await page
-            .getByRole("dialog")
-            .getByRole("button", { name: "Save" })
-            .click();
-        const renamed = row(page, "Head Unit", `${PERSON} HU2`);
-        await expect(renamed).toBeVisible();
-        await expect(renamed).not.toContainText("Fake title");
+        const COWORKER = "Co-worker Pastor";
+        await add(page, "Head Unit", `${PERSON} A`, {
+            role: COWORKER,
+            title: "Fake title",
+        });
+        await add(page, "Head Unit", `${PERSON} B`, { role: COWORKER });
+        await expect(box(page, COWORKER)).toContainText("Fake title");
+        const mine = box(page, COWORKER)
+            .locator("[data-org-person]")
+            .filter({ hasText: PERSON });
+        await expect(mine).toHaveText([/ A/, / B/]);
+
+        // Order: B goes before A.
+        await nameIn(page, COWORKER, `${PERSON} B`).click();
         // Head Unit has no leader to mark.
+        await expect(dialog.getByRole("checkbox")).toHaveCount(0);
+        await dialog
+            .getByRole("button", { name: `Move up: ${PERSON} B` })
+            .click();
+        // It is first now: nothing above it.
         await expect(
-            list(page, "Head Unit").locator("[data-leader]"),
-        ).toHaveCount(0);
-        await expect(
-            list(page, "Head Unit").getByRole("button", { name: /leader/i }),
-        ).toHaveCount(0);
-        await renamed
-            .getByRole("button", { name: `Remove: ${PERSON} HU2` })
+            dialog.getByRole("button", { name: `Move up: ${PERSON} B` }),
+        ).toBeDisabled();
+        await page.keyboard.press("Escape");
+        await expect(mine).toHaveText([/ B/, / A/]);
+
+        // Change the name, then remove.
+        await nameIn(page, COWORKER, `${PERSON} A`).click();
+        await dialog
+            .getByRole("combobox", { name: "Person" })
+            .fill(`${PERSON} C`);
+        await dialog.getByLabel("Title (optional)").fill("");
+        await save.click();
+        await expect(dialog).toHaveCount(0);
+        await expect(mine).toHaveText([/ B$/, / C$/]);
+        await nameIn(page, COWORKER, `${PERSON} C`).click();
+        await dialog
+            .getByRole("button", { name: `Remove: ${PERSON} C` })
             .click();
         await page
             .getByRole("alertdialog")
             .getByRole("button", { name: "Remove" })
             .click();
-        await expect(renamed).toHaveCount(0);
+        await expect(mine).toHaveText([/ B$/]);
+        await expect(dialog).toHaveCount(0);
 
-        // Core Team: the leader is in the list, highlighted; a new one replaces them.
-        const leaders = list(page, "Core Team").locator("[data-leader]");
-        await expect(leaders).toHaveCount(1);
-        await expect(leaders).toContainText("Core Team Leader");
-        await add(page, "Core Team", `${PERSON} CT`);
-        await row(page, "Core Team", `${PERSON} CT`)
-            .getByRole("button", {
-                name: `Make Core Team Leader: ${PERSON} CT`,
-            })
-            .click();
-        await expect(leaders).toHaveCount(1);
-        await expect(leaders).toContainText(`${PERSON} CT`);
+        // Core Team: a new leader replaces the one before, who stays in the team.
+        const before = await box(page, "Core Team Leader")
+            .locator("[data-org-person]")
+            .innerText();
+        await add(page, "Core Team", `${PERSON} CT`, {
+            role: "Core Team Leader",
+        });
+        await expect(
+            box(page, "Core Team Leader").locator("[data-org-person]"),
+        ).toHaveText([`${PERSON} CT`]);
+        await expect(block(page, "Core Team")).toContainText(before);
 
-        // A department: a member from the suggestions keeps the link to their record.
-        await add(page, "Worship Team", "Ngô Quốc Bảo", `Fake ${tag}`);
+        // A ministry: a member from the suggestions keeps the link to their record.
+        await add(page, "Worship Team", "Ngô Quốc Bảo", {
+            title: `Fake ${tag}`,
+        });
+        await expect(
+            nameIn(page, "Worship Team", "Ngô Quốc Bảo").first(),
+        ).toBeVisible();
         expect(
             queryLocal(
                 `select a.person_id, r.chart_level from public.leader_assignments a
@@ -109,11 +134,6 @@ test("Head Unit, Core Team and departments are edited as lists under the chart",
                 chart_level: "department",
             },
         ]);
-
-        await expect(row(page, "Worship Team", "Ngô Quốc Bảo")).toBeVisible();
-        await expect(page.locator("[data-org-chart]")).not.toContainText(
-            PERSON,
-        );
     } finally {
         queryLocal(
             `delete from public.leader_assignments

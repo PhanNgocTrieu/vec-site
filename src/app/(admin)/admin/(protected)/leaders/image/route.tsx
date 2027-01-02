@@ -7,9 +7,9 @@ import { createClient } from "@/lib/supabase/server";
 import { adminColors, brandColors, orgColors } from "@/styles/brand-colors";
 import {
     chartRows,
-    loadLeaderTeam,
-    staffPerRow,
+    loadOrgChart,
     type ChartBox,
+    type UnitPerson,
 } from "../chart";
 
 const WIDTH = 1754;
@@ -19,12 +19,17 @@ const ADMIN_W = 220;
 const CARD_PAD = 20;
 const BORDER = 2;
 const HEADING_H = 34;
+const ASSEMBLY_H = 120;
 /**
- * The renderer needs the image height before it lays the text out: every box has the same
- * height, with room for a title on two lines.
+ * The renderer needs the image height before it lays the text out, so every height is
+ * worked out here: the heading of a box has room for two lines of title, and a name takes
+ * the lines its length needs.
  */
-const BOX_H = 80;
+const BOX_HEAD_H = 72;
 const BOX_MAX_W = 340;
+const BOX_PAD = 12;
+const NAME = { size: 20, line: 28, char: 11.5 };
+const TITLE = { size: 16, line: 22, char: 9 };
 
 const column: CSSProperties = { display: "flex", flexDirection: "column" };
 const card: CSSProperties = {
@@ -35,16 +40,50 @@ const card: CSSProperties = {
     border: `${BORDER}px solid ${adminColors.line}`,
 };
 
-const rowsHeight = (rows: number) => rows * BOX_H + (rows - 1) * GAP;
+const label = (p: UnitPerson, leader: string) =>
+    p.leader ? `${p.name} (${leader})` : p.name;
+const lines = (text: string, width: number, char: number) =>
+    Math.max(1, Math.ceil((text.length * char) / width));
 
-/** Rows of boxes of one width, each row centred in `width`. */
-function boxRows(rows: ChartBox[][], width: number) {
-    const most = Math.max(...rows.map((r) => r.length));
+/** Rows of boxes of one width, each row centred in `width`, and how high they are. */
+function boxRows(rows: ChartBox[][], width: number, leader: string) {
+    const most = Math.max(1, ...rows.map((r) => r.length));
     const boxW = Math.min(
         BOX_MAX_W,
         Math.floor((width - (most - 1) * GAP) / most),
     );
-    return rows.map((row) => (
+    const textW = boxW - 2 * BOX_PAD - 2 * BORDER;
+    const nameH = (p: UnitPerson) =>
+        lines(label(p, leader), textW, NAME.char) * NAME.line;
+    const titleH = (p: UnitPerson) =>
+        p.title ? lines(p.title, textW, TITLE.char) * TITLE.line : 0;
+    const heights = rows.map(
+        (row) =>
+            BOX_HEAD_H +
+            2 * BOX_PAD +
+            2 * BORDER +
+            Math.max(
+                NAME.line,
+                ...row.map((b) =>
+                    b.people.reduce((sum, p) => sum + nameH(p) + titleH(p), 0),
+                ),
+            ),
+    );
+    const text = (content: string, height: number, style: CSSProperties) => (
+        <div
+            style={{
+                display: "flex",
+                height,
+                alignItems: "center",
+                justifyContent: "center",
+                textAlign: "center",
+                ...style,
+            }}
+        >
+            {content}
+        </div>
+    );
+    const view = rows.map((row, i) => (
         <div
             key={row[0].id}
             style={{ display: "flex", justifyContent: "center", gap: GAP }}
@@ -53,25 +92,49 @@ function boxRows(rows: ChartBox[][], width: number) {
                 <div
                     key={b.id}
                     style={{
-                        display: "flex",
+                        ...column,
                         width: boxW,
-                        height: BOX_H,
-                        alignItems: "center",
-                        justifyContent: "center",
-                        padding: "0 12px",
+                        height: heights[i],
                         borderRadius: 12,
+                        overflow: "hidden",
+                        border: `${BORDER}px solid ${orgColors[b.color]}`,
+                        background: brandColors.onDark,
+                    }}
+                >
+                    {text(b.title, BOX_HEAD_H, {
+                        padding: `0 ${BOX_PAD}px`,
                         background: orgColors[b.color],
                         color: brandColors.onDark,
                         fontSize: 22,
                         fontWeight: 700,
-                        textAlign: "center",
-                    }}
-                >
-                    {b.title}
+                    })}
+                    <div style={{ ...column, padding: BOX_PAD }}>
+                        {b.people.map((p) => (
+                            <div key={p.id} style={column}>
+                                {text(label(p, leader), nameH(p), {
+                                    fontSize: NAME.size,
+                                    lineHeight: `${NAME.line}px`,
+                                    fontWeight: p.leader ? 700 : 400,
+                                })}
+                                {p.title &&
+                                    text(p.title, titleH(p), {
+                                        fontSize: TITLE.size,
+                                        lineHeight: `${TITLE.line}px`,
+                                        color: adminColors.inkMuted,
+                                    })}
+                            </div>
+                        ))}
+                    </div>
                 </div>
             ))}
         </div>
     ));
+    return {
+        view,
+        height:
+            heights.reduce((sum, h) => sum + h, 0) +
+            Math.max(0, rows.length - 1) * GAP,
+    };
 }
 
 const heading = (text: string, fontSize = 26) => (
@@ -90,56 +153,44 @@ const heading = (text: string, fontSize = 26) => (
     </div>
 );
 
-/** The org chart as a PNG to save or send (members.view): positions only. Never cached. */
+/** The org chart as a PNG to save or send (members.view), with the
+ * names in their boxes. Never cached. */
 export async function GET() {
     const check = await checkPermission("members.view");
     if (!check.ok) return deniedResponse(check.status);
-    const { chart } = await loadLeaderTeam(
-        await createClient(),
-        await getLocale(),
-    );
+    const chart = await loadOrgChart(await createClient(), await getLocale());
     const t = await getTranslations("OrgChart");
-
-    const head = chartRows(chart.headUnit);
-    const core = chartRows(chart.core);
-    const perRow = staffPerRow(chart);
-    const staff = (
-        [
-            [t("departments"), chart.departments],
-            [t("cellGroups"), chart.cellGroups],
-        ] as const
-    )
-        .filter(([, boxes]) => boxes.length > 0)
-        .map(([name, others]) => ({
-            name,
-            rows: chartRows({ others }, perRow),
-        }));
 
     const inner = WIDTH - 2 * PAD - ADMIN_W - GAP;
     const content = inner - 2 * (CARD_PAD + BORDER);
-    const staffW = (content - (staff.length - 1) * GAP) / (staff.length || 1);
     const frame = 2 * (CARD_PAD + BORDER) + HEADING_H + GAP;
-    const staffRows = Math.max(0, ...staff.map((g) => g.rows.length));
+    // Every block shows, also with nobody in it.
     const blocks = [
-        head.length && frame + rowsHeight(head.length),
-        core.length && frame + rowsHeight(core.length),
-        staff.length &&
-            frame + 2 * CARD_PAD + HEADING_H + GAP + rowsHeight(staffRows),
-        120,
-    ].filter((h) => h > 0);
+        {
+            name: t("headUnit"),
+            background: brandColors.onDark,
+            rows: chartRows(chart.headUnit),
+        },
+        {
+            name: t("coreTeam"),
+            background: adminColors.surfaceMuted,
+            rows: chartRows(chart.core),
+        },
+        {
+            name: t("staffTeam"),
+            background: brandColors.onDark,
+            rows: chartRows<ChartBox>({ others: chart.ministries }),
+        },
+    ].map(({ rows, ...block }) => ({
+        ...block,
+        boxes: boxRows(rows, content, t("leader")),
+    }));
     const height =
         2 * PAD +
         50 +
         GAP +
-        blocks.reduce((sum, h) => sum + h, 0) +
-        (blocks.length - 1) * GAP;
-
-    const level = (name: string, background: string, rows: ChartBox[][]) => (
-        <div style={{ ...card, background }}>
-            {heading(name)}
-            {boxRows(rows, content)}
-        </div>
-    );
+        blocks.reduce((sum, b) => sum + frame + b.boxes.height + GAP, 0) +
+        ASSEMBLY_H;
 
     const image = new ImageResponse(
         <div
@@ -169,38 +220,19 @@ export async function GET() {
             </div>
             <div style={{ display: "flex", gap: GAP }}>
                 <div style={{ ...column, width: inner, gap: GAP }}>
-                    {head.length > 0 &&
-                        level(t("headUnit"), brandColors.onDark, head)}
-                    {core.length > 0 &&
-                        level(t("coreTeam"), adminColors.surfaceMuted, core)}
-                    {staff.length > 0 && (
-                        <div style={card}>
-                            {heading(t("staffTeam"))}
-                            <div style={{ display: "flex", gap: GAP }}>
-                                {staff.map((g) => (
-                                    <div
-                                        key={g.name}
-                                        style={{
-                                            ...column,
-                                            width: staffW,
-                                            gap: GAP,
-                                            padding: CARD_PAD,
-                                            borderRadius: 12,
-                                            background:
-                                                adminColors.surfaceMuted,
-                                        }}
-                                    >
-                                        {heading(g.name, 22)}
-                                        {boxRows(g.rows, staffW - 2 * CARD_PAD)}
-                                    </div>
-                                ))}
-                            </div>
+                    {blocks.map((b) => (
+                        <div
+                            key={b.name}
+                            style={{ ...card, background: b.background }}
+                        >
+                            {heading(b.name)}
+                            {b.boxes.view}
                         </div>
-                    )}
+                    ))}
                     <div
                         style={{
                             display: "flex",
-                            height: 120,
+                            height: ASSEMBLY_H,
                             alignItems: "center",
                             justifyContent: "center",
                             borderRadius: 16,

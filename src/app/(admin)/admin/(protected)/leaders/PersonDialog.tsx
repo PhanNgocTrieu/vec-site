@@ -1,12 +1,13 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Pencil, Plus } from "lucide-react";
+import { ArrowDown, ArrowUp, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useId, useState, useTransition } from "react";
 import { useForm } from "react-hook-form";
+import { ConfirmDelete } from "@/components/admin/ConfirmDelete";
 import { DateField } from "@/components/admin/DateTimeFields";
 import { Button } from "@/components/ui/button";
 import {
@@ -26,30 +27,40 @@ import {
     unitPersonSchema,
     type UnitPersonInput,
 } from "@/lib/validation/leaders";
-import type { LeaderActionError, LeaderActionResult } from "./actions";
-import type { Choice } from "./chart";
+import {
+    addUnitPerson,
+    orderPeople,
+    removeLeader,
+    updateUnitPerson,
+    type LeaderActionError,
+} from "./actions";
+import type { Choice, UnitPerson } from "./chart";
 
 /**
- * Adds a person to a unit ("+") or changes one (the pencil): a typed name with the members
- * suggested, their position in the unit, a title and since when.
+ * Adds a person to a block of the chart ("+"), or changes the one whose name is pressed: a
+ * typed name with the members suggested, their position, a title, since when, and in a
+ * ministry whether they lead it. For someone already there also: their place, their
+ * member record, another unit, and taking them off.
  */
 export function PersonDialog({
-    heading,
+    unit,
+    groupId,
     members,
     positions,
     person,
-    moveHref,
-    save,
+    order = [],
 }: {
-    heading: string;
+    /** The block or ministry, as named on the chart. */
+    unit: string;
+    /** The ministry; null in Head Unit and Core Team. */
+    groupId: string | null;
     members: string[];
     /** The roles of this unit; with one there is nothing to choose. */
     positions: Choice[];
     /** The one to change; none: add. */
-    person?: UnitPersonInput;
-    /** The page that moves them to another unit. */
-    moveHref?: string;
-    save: (v: UnitPersonInput) => Promise<LeaderActionResult>;
+    person?: UnitPerson;
+    /** Everyone ordered together with them; empty: no right to order. */
+    order?: string[];
 }) {
     const t = useTranslations("OrgChart");
     const tl = useTranslations("Leaders");
@@ -58,11 +69,26 @@ export function PersonDialog({
     const [open, setOpen] = useState(false);
     const [pending, startTransition] = useTransition();
     const [failed, setFailed] = useState<LeaderActionError | null>(null);
-    const defaults: UnitPersonInput = person ?? {
-        person: "",
-        roleId: positions[0]?.value ?? "",
-        title: "",
-        startedOn: "",
+    const heading = person
+        ? t("edit", { name: person.name })
+        : t("add", { list: unit });
+    const defaults: UnitPersonInput = {
+        person: person?.name ?? "",
+        roleId: person?.roleId ?? positions[0]?.value ?? "",
+        title: person?.title ?? "",
+        startedOn: person?.startedOn ?? "",
+        leader: person?.leader ?? false,
+    };
+    const at = person ? order.indexOf(person.id) : -1;
+    const move = (by: number) => {
+        const ids = [...order];
+        [ids[at], ids[at + by]] = [ids[at + by], ids[at]];
+        setFailed(null);
+        startTransition(async () => {
+            const res = await orderPeople(ids);
+            if (!res.ok) return setFailed("failed");
+            router.refresh();
+        });
     };
     const {
         register,
@@ -78,7 +104,9 @@ export function PersonDialog({
     const onSubmit = handleSubmit((values) => {
         setFailed(null);
         startTransition(async () => {
-            const res = await save(values);
+            const res = person
+                ? await updateUnitPerson(person.id, values)
+                : await addUnitPerson(groupId, values);
             if (!res.ok) return setFailed(res.error);
             setOpen(false);
             router.refresh();
@@ -109,15 +137,27 @@ export function PersonDialog({
             }}
         >
             <DialogTrigger asChild>
-                <Button
-                    type="button"
-                    variant={person ? "ghost" : "default"}
-                    size="icon-sm"
-                    aria-label={heading}
-                    title={heading}
-                >
-                    {person ? <Pencil aria-hidden /> : <Plus aria-hidden />}
-                </Button>
+                {person ? (
+                    <button
+                        type="button"
+                        aria-label={heading}
+                        className="hover:bg-surface-muted focus-visible:ring-ring max-w-full rounded-md px-1 py-0.5 outline-none focus-visible:ring-2"
+                    >
+                        <span className="text-heading font-medium break-words">
+                            {person.name}
+                        </span>
+                    </button>
+                ) : (
+                    <Button
+                        type="button"
+                        variant="outline"
+                        size="icon-sm"
+                        aria-label={heading}
+                        title={heading}
+                    >
+                        <Plus aria-hidden />
+                    </Button>
+                )}
             </DialogTrigger>
             <DialogContent closeLabel={t("close")} aria-describedby={undefined}>
                 <DialogHeader>
@@ -205,15 +245,87 @@ export function PersonDialog({
                         />
                         {error("startedOn")}
                     </div>
-                    <DialogFooter className="items-center sm:justify-between">
-                        {moveHref ? (
+                    {groupId !== null && (
+                        <label className="flex min-h-10 items-center gap-2 text-sm">
+                            <input
+                                type="checkbox"
+                                className="accent-primary size-4"
+                                {...register("leader")}
+                            />
+                            {t("leads", { unit })}
+                        </label>
+                    )}
+                    {person && (
+                        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+                            {at >= 0 && order.length > 1 && (
+                                <span className="flex items-center gap-1">
+                                    <span className="text-ink-muted">
+                                        {t("order")}
+                                    </span>
+                                    <Button
+                                        type="button"
+                                        variant="outline"
+                                        size="icon-sm"
+                                        aria-label={t("up", {
+                                            name: person.name,
+                                        })}
+                                        disabled={at === 0 || pending}
+                                        onClick={() => move(-1)}
+                                    >
+                                        <ArrowUp aria-hidden />
+                                    </Button>
+                                    <Button
+                                        type="button"
+                                        variant="outline"
+                                        size="icon-sm"
+                                        aria-label={t("down", {
+                                            name: person.name,
+                                        })}
+                                        disabled={
+                                            at === order.length - 1 || pending
+                                        }
+                                        onClick={() => move(1)}
+                                    >
+                                        <ArrowDown aria-hidden />
+                                    </Button>
+                                </span>
+                            )}
+                            {person.personId && (
+                                <Link
+                                    href={`/admin/people/${person.personId}`}
+                                    onClick={() => setOpen(false)}
+                                    className="text-heading underline underline-offset-4"
+                                >
+                                    {t("profile")}
+                                </Link>
+                            )}
                             <Link
-                                href={moveHref}
+                                href={`/admin/leaders/${person.id}`}
                                 onClick={() => setOpen(false)}
-                                className="text-heading text-sm underline underline-offset-4"
+                                className="text-heading underline underline-offset-4"
                             >
                                 {t("move")}
                             </Link>
+                        </div>
+                    )}
+                    <DialogFooter className="items-center sm:justify-between">
+                        {person ? (
+                            <ConfirmDelete
+                                action={removeLeader.bind(null, person.id)}
+                                label={t("remove", { name: person.name })}
+                                buttonLabel={t("removeConfirm")}
+                                title={t("removeTitle", {
+                                    name: person.name,
+                                    list: unit,
+                                })}
+                                text={t("removeText")}
+                                confirm={t("removeConfirm")}
+                                cancel={t("cancel")}
+                                errors={{
+                                    failed: t("failed"),
+                                    notFound: t("failed"),
+                                }}
+                            />
                         ) : (
                             <span />
                         )}

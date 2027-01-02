@@ -66,8 +66,8 @@ async function keepOneLeader(
 }
 
 /**
- * Adds a person to a unit, at the end of its list (members.manage). `groupId`: the
- * department or cell group; null for Head Unit, Core Team and the others. The name is
+ * Adds a person to a block of the chart, after the others (members.manage). `groupId`: the
+ * department or cell group; null for Head Unit and Core Team. The name is
  * typed: a member from the suggestions, or anyone else.
  */
 export async function addUnitPerson(
@@ -85,6 +85,7 @@ export async function addUnitPerson(
             ...(await leaderPerson(supabase, parsed.data.person)),
             ...unitPersonColumns(parsed.data),
             group_id: groupId,
+            is_leader: groupId !== null && parsed.data.leader,
         })
         .select("id")
         .single();
@@ -106,7 +107,7 @@ export async function updateUnitPerson(
     const supabase = await createClient();
     const current = await supabase
         .from("leader_assignments")
-        .select("person_other, people(full_name)")
+        .select("person_other, group_id, people(full_name)")
         .eq("id", id)
         .maybeSingle();
     if (current.error) return failure(current.error.code, "Read appointment");
@@ -121,6 +122,7 @@ export async function updateUnitPerson(
                 ? {}
                 : await leaderPerson(supabase, parsed.data.person)),
             ...unitPersonColumns(parsed.data),
+            is_leader: current.data.group_id !== null && parsed.data.leader,
         })
         .eq("id", id)
         .select("id");
@@ -171,49 +173,6 @@ export async function removeLeader(id: string): Promise<LeaderActionResult> {
         .select("id");
     if (error) return failure(error.code, "Remove leader");
     return data.length ? { ok: true, id } : { ok: false, error: "notFound" };
-}
-
-/** Makes someone of the Core Team its leader, or a member again (members.manage). */
-export async function setCoreLeader(
-    id: string,
-    leader: boolean,
-): Promise<OrgResult> {
-    await requirePermission("members.manage");
-    if (!isUuid(id)) return { ok: false };
-    const supabase = await createClient();
-    const roles = await coreRoles(supabase);
-    if (!roles.leader || !roles.member) return { ok: false };
-    const role = leader ? roles.leader : roles.member;
-    const { data, error } = await supabase
-        .from("leader_assignments")
-        .update({ role_id: role })
-        .eq("id", id)
-        .select("id");
-    if (error || !data.length) {
-        if (error) console.error("Set Core Team Leader failed:", error.code);
-        return { ok: false };
-    }
-    return { ok: await keepOneLeader(supabase, id, role) };
-}
-
-/**
- * Marks someone as a leader of their department or cell group, or not any more
- * (members.manage). A group may have several.
- */
-export async function setGroupLeader(
-    id: string,
-    leader: boolean,
-): Promise<OrgResult> {
-    await requirePermission("members.manage");
-    if (!isUuid(id)) return { ok: false };
-    const supabase = await createClient();
-    const { data, error } = await supabase
-        .from("leader_assignments")
-        .update({ is_leader: leader })
-        .eq("id", id)
-        .select("id");
-    if (error) console.error("Set group leader failed:", error.code);
-    return { ok: !error && data.length > 0 };
 }
 
 /** Which Core Team appointment looks after a department or cell group (org_chart.manage). */

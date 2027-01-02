@@ -157,9 +157,9 @@ Trigger `audit.log_change()` ghi `insert/update/delete` kèm `old_data`, `new_da
 | Mục | Nội dung |
 |---|---|
 | Trang | `/leaders`, `/leaders/[id]` |
-| Chức năng | Gán một tín hữu vào một vai trò (Head Unit, Core Team, Staff...) kèm chức danh, ban/nhóm phụ trách, ngày bắt đầu; sửa; gỡ |
+| Chức năng | Gán một tín hữu vào một vai trò (Head Unit, Core Team, Staff...) kèm chức danh, ban/nhóm phụ trách, ngày bắt đầu; sửa; gỡ. Trang là sơ đồ tổ chức có tên người, sửa ngay trên sơ đồ, tải ảnh PNG (quyết định 87) |
 | Quyền | Xem: `members.view`; ghi: `members.manage` |
-| Mã | `leaders/{actions,data}.ts`, `LeaderForm.tsx`, `src/lib/validation/leaders.ts` |
+| Mã | `leaders/{actions,data,chart}.ts`, `OrgChart.tsx`, `PersonDialog.tsx`, `OverseerDialog.tsx`, `image/route.tsx`, `LeaderForm.tsx`, `src/lib/validation/leaders.ts` |
 | Dữ liệu | `leader_assignments` → `church_roles`, `people`, `groups` |
 | Quy tắc | **Thông tin tổ chức, không cấp quyền** (quyết định 20). Không xóa được vai trò còn người được gán (restrict); xóa tín hữu thì gỡ phân công (cascade) |
 | Test | `leaders.spec.ts`, pgTAP `09-leaders` |
